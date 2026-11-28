@@ -687,6 +687,9 @@ local function nextGoal()
 		if free > 0 then
 			return "Next: spend your " .. free .. " stat point" .. (free == 1 and "" or "s") .. " (Heroes)"
 		end
+		if player:GetAttribute("TutorialDone") == false then
+			return "Next: start your first run" -- (a brand-new player: the tutorial shows where)
+		end
 		if (player:GetAttribute("Wins") or 0) == 0 then
 			return "Next: win a run to unlock the Engineer"
 		end

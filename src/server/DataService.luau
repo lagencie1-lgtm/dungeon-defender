@@ -159,6 +159,10 @@ local function load(player)
 	end
 end
 
+-- saves still on their way to the store, per player: a reset waits for them, so an old save can't land
+-- after the delete and bring the progress (tutorial done, heroes, everything) back
+local saving = setmetatable({}, { __mode = "k" })
+
 local function save(player)
 	local p = profiles[player]
 	if not p or player:GetAttribute("SaveLocked") then
@@ -170,9 +174,11 @@ local function save(player)
 	if player:GetAttribute("SavesOff") or not store then
 		return
 	end
+	saving[player] = (saving[player] or 0) + 1
 	pcall(function()
 		store:SetAsync("player_" .. player.UserId, p)
 	end)
+	saving[player] -= 1
 end
 
 DataService.OnLoaded = {} -- functions called with (player, profile) once a profile is loaded
@@ -196,9 +202,11 @@ function DataService.SaveNow(player)
 	if not p or player:GetAttribute("SavesOff") or player:GetAttribute("SaveLocked") or not store then
 		return false
 	end
+	saving[player] = (saving[player] or 0) + 1
 	local ok = pcall(function()
 		store:SetAsync("player_" .. player.UserId, p)
 	end)
+	saving[player] -= 1
 	return ok
 end
 
@@ -317,9 +325,17 @@ local resetAsked = setmetatable({}, { __mode = "k" }) -- [player] = when they ty
 
 -- deletes the whole save (and the Endless leaderboard entry) and sends the player out a moment later
 local function wipeSave(player)
+	if player:GetAttribute("SavesOff") or not (storeOk and store) then
+		-- Studio without API access: nothing is ever saved, so every join already starts as a new player
+		return false, "Saving is off here (Studio), so every join already starts fresh"
+	end
 	player:SetAttribute("SaveLocked", true)
+	local waited = 0
+	while (saving[player] or 0) > 0 and waited < 15 do
+		waited += task.wait(0.2)
+	end
 	local ok = true
-	if storeOk and store and not player:GetAttribute("SavesOff") then
+	do
 		ok = pcall(function()
 			store:RemoveAsync("player_" .. player.UserId)
 		end)

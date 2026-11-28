@@ -1411,3 +1411,77 @@ B’s three biggest flaws:
 2. **The tower’s upper half is lost against the tree.** Shift the tower or camera framing so the cannons and chimney sit against clear background.
 3. **The drum looks squat and muddled.** Make the wooden body taller, simplify the gold bands into distinct broad rings, and enlarge the glowing window groups so they remain legible on a phone.
 
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 5/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions match the painting | 4/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+**A is better overall.** Its darker barrels and brighter orange openings make the twin cannons easier to identify. B’s gold bands blend together more, weakening the silhouette.
+
+A’s three biggest remaining flaws:
+
+1. **The wooden drum is too short and narrow.** The concept has a substantial, tapered base that supports the guns. Make the drum taller and wider, with visible dark wooden panels.
+2. **The twin cannons are cramped.** Their silhouettes merge into a small cluster of rings. Separate the barrels slightly and enlarge their dark bodies so both read clearly at phone size.
+3. **The rear furnace and chimney barely register.** The painting’s smoking chimney gives the tower height and character. Raise and enlarge that structure, then add a small, distinct smoke plume.
+
+## the Ranger (archer) tower, level 3: a tall round stone tower with a timber lookout, two archers and a red shingle roof
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 7/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions match the painting | 5/10 | 5/10 |
+| Colours and materials | 7/10 | 6/10 |
+
+**A is better overall.** Its deeper reds, greens and shadows give the tower a clearer material hierarchy. B looks paler and more washed out.
+
+A’s three biggest remaining flaws:
+
+1. **The tower is too squat.** The stone body feels compressed beneath a broad roof. Make the stone section taller and narrow the roof slightly to recover the concept’s upright silhouette.
+2. **The archers read as two round green faces.** Their bows, bodies and poses are hard to distinguish. Enlarge the bow silhouettes and give each archer a clearer sideways aiming pose.
+3. **The stone base is visually noisy.** Bright, similarly coloured details merge at phone size. Simplify the masonry, darken the doorway and strengthen the gold band and green banners as distinct shapes.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its two crossbows read more clearly, and the tower has a stronger silhouette at phone size. Neither version yet captures the weight and clean shapes of the painting.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 6/10 | 4/10 |
+| Whole tower visible and well framed | 6/10 | 5/10 |
+| Shape and proportions | 5/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+A’s three biggest remaining flaws:
+
+1. **The bastion feels too short and thin.** Raise and widen the stone body, with a broader, tapered base and a substantial crenellated rim.
+2. **The crossbows are spindly and tangled.** Give each a thick wooden stock and a clear curved bow; simplify small ropes and fittings so the two weapons separate at phone size.
+3. **The banners and stonework lack the painting’s bold colour blocks.** Enlarge the front red banner, simplify its gold trim, and use warmer, larger stone shapes with darker joints.
+
+## the Storm Obelisk, level 1: a violet-runed stone on a pale cut-stone base with dark wooden posts and gold trim
+codex gpt-6.1-terra; A = before, B = after
+
+Assuming **A is picture 2** and **B is picture 3**:
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 4/10 | 4/10 |
+| Whole tower visible and well framed | 6/10 | 6/10 |
+| Shape and proportions | 4/10 | 4/10 |
+| Colours and materials | 4/10 | 4/10 |
+
+**B is marginally better overall**, though the screenshots are so similar that the difference is difficult to judge confidently. Both read as a small glowing white rock before they read as a crafted obelisk.
+
+The three biggest flaws in B:
+
+1. **The rune is too small and indistinct.** Enlarge and simplify the lightning mark, deepen its violet, and reduce the surrounding glow so the shape stays crisp on a phone.
+2. **The stone silhouette is too white and rounded.** Give it a taller, more angular profile with broad, warm beige facets and a clear flat face for the rune.
+3. **The supports and base merge into a bright cluster.** Enlarge the dark wooden posts, separate them visibly from the stone, add readable gold bands, and define the pale base as individual cut stones.
+

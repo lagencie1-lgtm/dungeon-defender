@@ -59,12 +59,25 @@ task.spawn(function()
 	end
 end)
 
--- the arrow floating over the place to go
--- (a calm painted-gold marker: the old spinning neon-yellow block read as a placeholder on the phone)
-local arrow = make("Part", { Name = "TutorialArrow", Size = Vector3.new(2.2, 2.8, 0.7), Anchored = true, CanCollide = false, CanQuery = false,
-	CanTouch = false, CastShadow = false, Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(240, 190, 80),
-	Transparency = 1, Parent = workspace })
-make("SpecialMesh", { MeshType = Enum.MeshType.Wedge, Scale = Vector3.new(1, 1, 1), Parent = arrow })
+-- the arrow floating over the place to go: a painted-gold arrow pointing down (a shaft and a triangle tip,
+-- built from two mirrored wedges), always turned flat to the camera. The old single wedge was turned with
+-- its flat side to the camera, so on the phone it read as a floating gold square (Lemp, 2026-11-28).
+local ARROW_W, ARROW_TIP_H, ARROW_SHAFT_H, ARROW_DEPTH = 3.2, 2.4, 2.2, 0.6
+local ARROW_GOLD = Color3.fromRGB(240, 190, 80)
+local arrow = make("Model", { Name = "TutorialArrow", Parent = workspace })
+local function arrowPart(class, size)
+	return make(class, { Size = size, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false,
+		CastShadow = false, Material = Enum.Material.SmoothPlastic, Color = ARROW_GOLD, Transparency = 1, Parent = arrow })
+end
+-- a wedge's triangle faces are its left and right sides; its tall edge is at the back (+Z)
+local tipRight = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H, ARROW_W / 2))
+local tipLeft = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H, ARROW_W / 2))
+local shaft = arrowPart("Part", Vector3.new(ARROW_DEPTH, ARROW_SHAFT_H, ARROW_W * 0.38))
+-- flipped upside down, a wedge's tall edge sits at the front and its point at the bottom front: two of them,
+-- each with that edge on the middle line, make one triangle pointing down
+local TIP_RIGHT = CFrame.new(0, 0, ARROW_W / 4) * CFrame.Angles(math.pi, 0, 0)
+local TIP_LEFT = CFrame.new(0, 0, -ARROW_W / 4) * CFrame.Angles(0, math.pi, 0) * CFrame.Angles(math.pi, 0, 0)
+local SHAFT = CFrame.new(0, (ARROW_TIP_H + ARROW_SHAFT_H) / 2 - 0.05, 0)
 local arrowTarget = nil
 
 local function show(text, target)
@@ -74,18 +87,23 @@ local function show(text, target)
 		Ui.pop(box, 1.1)
 	end
 	arrowTarget = target
-	arrow.Transparency = target and 0 or 1
+	for _, piece in arrow:GetChildren() do
+		piece.Transparency = target and 0 or 1
+	end
 end
 
 local animateArrow = RunService.RenderStepped:Connect(function()
 	if arrowTarget then
 		local t = os.clock()
-		-- a slow bob, pointing down, turned to face the camera (no spin)
+		-- a slow bob, pointing down, its flat side turned to the camera (no spin); the tip floats 5 studs up
 		local camera = workspace.CurrentCamera
 		local toCam = camera and (camera.CFrame.Position - arrowTarget) * Vector3.new(1, 0, 1) or Vector3.zAxis
 		local yaw = math.atan2(toCam.X, toCam.Z)
-		arrow.CFrame = CFrame.new(arrowTarget + Vector3.new(0, 7 + math.sin(t * 2.4) * 0.6, 0)) * CFrame.Angles(0, yaw, 0)
-			* CFrame.Angles(math.pi, 0, 0)
+		local base = CFrame.new(arrowTarget + Vector3.new(0, 5 + ARROW_TIP_H / 2 + math.sin(t * 2.4) * 0.6, 0))
+			* CFrame.Angles(0, yaw - math.pi / 2, 0) -- (local X towards the camera: the triangle faces show)
+		tipRight.CFrame = base * TIP_RIGHT
+		tipLeft.CFrame = base * TIP_LEFT
+		shaft.CFrame = base * SHAFT
 	end
 end)
 

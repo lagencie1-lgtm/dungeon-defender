@@ -140,8 +140,12 @@ while not finished do
 	local wave = GameState:GetAttribute("Wave") or 0
 	if s == "Lobby" then
 		local pad = workspace:FindFirstChild("Outpost") and workspace.Outpost:FindFirstChild("StartPad")
-		show(pick("Welcome, hero! Walk to the glowing circle to start a run", "", -- (phones: the big Start run button already says it; the arrow over the pad is enough)
-			"Welcome, hero! Walk to the glowing circle and press E to start a run"), pad and pad.Position)
+		-- (phones had no words here and only the arrow, which a new player missed: Lemp, 2026-11-28)
+		local first = Config.Maps[Config.MapOrder[1]]
+		local circle = first and (first.Name .. " circle") or "glowing circle"
+		show(pick("Welcome, hero! Walk onto the " .. circle .. " to start a run",
+			"Walk onto the " .. circle .. ", or tap Start run",
+			"Welcome, hero! Walk onto the " .. circle .. " and press E to start a run"), pad and pad.Position)
 	elseif s == "Break" and wave == 0 and myTowers() == 0 then
 		show(pick("Press " .. key(Enum.KeyCode.ButtonX) .. " for a Ranger, walk to the arrow, then press " .. key(Enum.KeyCode.ButtonA),
 			"Tap Ranger, tap by the arrow, then tap Build here",

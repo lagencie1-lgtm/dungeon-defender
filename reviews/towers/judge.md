@@ -2340,3 +2340,99 @@ codex gpt-6-astra; A = after, B = before
 
 3. **The crown lacks the concept’s power.** The orb is small, and its supporting gold shapes merge into a cup. Enlarge the sphere, separate two upward-pointing prongs, and add a few bold lightning arcs visible at phone size.
 
+
+# Round 15 (2026-11-29): Ballista L2/L3 rebuilt and repainted for reliable local models, reverted; Flame L3 yellow trim
+
+Ballista L2 repaint: both judges picked it but gold fittings rated 5.0 -> 4.3: reverted. Ballista L3: the painter refused the repaint (safety filter, "violence"; not reworded) and it went out with plain colours: both judges and the ratings preferred the old one: reverted. Ballista L2 and L3 local models still do not match their committed paint (ratings for them unreliable), and Ballista L3 cannot be repainted while the painter refuses it, which blocks its bow shape target. Flame L3 read 15.2% bright yellow-orange on film wl1 (14.9% before, at the gate): its gold and barrel sheets toned 8% more and the drum wood 5%, 14.3% on film wl2 (judges not rerun for this small brightness trim). On wl2 a fireball crossed Flame L1's rule frame (18.5%; 6.4% and 2.9% on the two films before): a capture artefact, the tower is unchanged.
+
+## the Ballista, level 2: a big crossbow on an A-frame trestle on a raised timber platform, with a gold gear and cranks
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 6/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions true to the painting | 4/10 | 5/10 |
+| Colours and materials | 5/10 | 5/10 |
+
+**B is better overall.** Its crossbow has a clearer, wider silhouette, so it reads a little faster at phone size. Both versions feel much thinner and busier than the sturdy painted design.
+
+B’s three biggest remaining flaws:
+
+1. **The trestle barely reads.** The painting has substantial, splayed wooden legs; here the supports disappear into thin gold and brown lines. Thicken the legs and open up the triangular gaps between them.
+
+2. **The crossbow is too delicate.** Its limbs and central stock merge into a tangle. Broaden the wooden stock, make the bow limbs chunkier, and separate them from the string with stronger value contrast.
+
+3. **The gear and crank are lost.** They are a major focal point in the painting but hard to pick out here. Enlarge the side gear and give it a dark outline or backing, with one clearly visible crank handle.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 4/10 | 6/10 |
+| Whole tower visible and well framed | 5/10 | 6/10 |
+| Shape and proportions true to the painting | 4/10 | 5/10 |
+| Colours and materials | 5/10 | 6/10 |
+
+**B is better overall.** Its two crossbows are easier to distinguish, and the stone-and-red base reads more clearly. Neither version yet has the weight or presence of the painting.
+
+The three biggest remaining flaws in B:
+
+1. **The weapons read as thin orange rings.** The painting has chunky wooden stocks and broad, dark bow arms. Thicken those shapes, darken the bow arms, and make both stocks visible.
+2. **The bastion feels short and cylindrical.** Give it a taller, wider stone base with a flared foot and large, distinct corner blocks.
+3. **The banners are too small to define the tower.** Enlarge the front red banner, add a pale border, and give it a clear pointed end. Keep the side banners simpler but visible.
+
+## the Ballista, level 2: a big crossbow on an A-frame trestle on a raised timber platform, with a gold gear and cranks
+codex gpt-6-astra; A = after, B = before
+
+**A — picture 2**
+
+- Reads as the painted tower at phone size: **7/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions true to the painting: **6/10**
+- Colours and materials: **6/10**
+
+Clearly a mounted crossbow. The broad bow and red bolt detail help recognition. But the mechanism looks spindly, and the support reads more like a pedestal than a heavy timber trestle.
+
+**B — picture 3**
+
+- Reads as the painted tower at phone size: **6/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions true to the painting: **5/10**
+- Colours and materials: **6/10**
+
+The diagonal bow presentation compresses the weapon’s silhouette. Bow, stock and strings overlap into a busy triangular shape. The platform is readable, but the distinctive machinery is harder to identify.
+
+**Winner: A.** Its weapon silhouette communicates “big crossbow” faster, although neither captures the painting’s chunky construction convincingly.
+
+**A’s three biggest remaining flaws:**
+
+1. **The trestle lacks weight.** Thicken the splayed timber legs and cross-bracing; make the triangular opening clearly visible beneath the weapon.
+2. **The gear and crank disappear.** Enlarge the side gear and crank handles, facing them toward the camera enough to separate their silhouettes from the frame.
+3. **Too much bright gold, too little material separation.** Darken the timber, mute the bow’s metal to warm grey, and reserve strong gold highlights for brackets, gear and crank ends.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6-astra; A = before, B = after
+
+**A is better overall.** It reads as a twin-ballista tower. B reads more like a stone tower carrying a wooden platform with bow parts attached.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 5/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to the painting | 6/10 | 4/10 |
+| Colours and materials | 7/10 | 6/10 |
+
+**A:** The two curved bows, loaded bolts, cream stone and red banners communicate the concept. However, the weapons look thin and delicate compared with the painting’s heavy siege machinery.
+
+**B:** The broad brown surfaces dominate the roof and obscure the crossbow construction. The stone base and banners still identify the tower family, but the defining twin weapons are much less convincing.
+
+**A’s three biggest remaining flaws:**
+
+1. **The crossbows lack weight.** Thicken the dark wooden bow limbs, stocks and supporting brackets. Enlarge the gold fittings so they survive at phone size.
+
+2. **The bastion looks squat and crowded beneath the weapons.** Increase the stone wall height slightly and give the front banner a longer, broader uninterrupted face. Preserve clear gaps between the large battlements.
+
+3. **Materials merge into pale, busy detail.** Darken the weapon wood, deepen shadows between stone blocks and simplify small trim. Reserve bright gold for a few large fittings; make the banners a richer crimson.
+

@@ -315,7 +315,8 @@ local owned = { Swords = {}, Titles = {}, Towers = {} }
 local towerButtons = {}
 for i, towerType in Config.TowerOrder do
 	local info = Config.Towers[towerType]
-	local b = button({ Size = UDim2.fromOffset(BUTTON_W, 100), Text = "", LayoutOrder = i, Parent = towerBar })
+	local b = button({ Name = "Tower_" .. towerType, Size = UDim2.fromOffset(BUTTON_W, 100), Text = "", LayoutOrder = i,
+		Parent = towerBar }) -- (named: the tutorial makes the Ranger card glow)
 	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
 	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
@@ -675,10 +676,18 @@ goalLabel.BackgroundColor3 = Color3.fromRGB(58, 38, 24)
 goalLabel.BackgroundTransparency = 0.12
 make("UICorner", { CornerRadius = UDim.new(0, 8), Parent = goalLabel })
 make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), Parent = goalLabel })
+-- a new player's tutorial line is this same chip, a third bigger, so it reads at a glance next to the play
+-- (the phone pictures in reviews/tutorial: at the normal size it was the smallest text on screen)
+local goalScale = make("UIScale", { Scale = 1, Parent = goalLabel })
 make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	Parent = goalLabel })
 
 local function nextGoal()
+	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
+	local hint = player:GetAttribute("TutorialHint")
+	if hint then
+		return "Next: " .. hint
+	end
 	local s = GameState:GetAttribute("State")
 	local mapId = GameState:GetAttribute("Map") or "CursedForest"
 	local mapInfo = Config.Maps[mapId] or Config.Maps.CursedForest
@@ -1210,7 +1219,7 @@ local function refreshTop()
 	local showGoal = goalLabel.Text ~= ""
 	-- phones in a run: the chip sits over the road ahead (a wall 30 studs down the road was hidden), so it shows
 	-- for GOAL_SECONDS when the goal changes, then leaves the road to the game (the wave bar still says the goal)
-	if isTouch and not inLobby and showGoal then
+	if isTouch and not inLobby and showGoal and not player:GetAttribute("TutorialHint") then
 		if goalLabel.Text ~= goalShownText then
 			goalShownText = goalLabel.Text
 			goalHideAt = os.clock() + GOAL_SECONDS
@@ -1219,6 +1228,7 @@ local function refreshTop()
 		showGoal = os.clock() < goalHideAt
 	end
 	goalLabel.Visible = showGoal
+	goalScale.Scale = player:GetAttribute("TutorialHint") and 1.35 or 1
 	-- (in a run on PC and controller: at the top, just left of the run bar in the corner; under it the chip lay on the
 	-- road ahead)
 	goalLabel.AnchorPoint = (inLobby or isTouch) and Vector2.new(0.5, 0) or Vector2.new(1, 0)
@@ -1315,6 +1325,7 @@ local function queueTop()
 	end)
 end
 GameState.AttributeChanged:Connect(queueTop)
+player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
 refreshTop()
 
 -- combo fades after a moment without kills

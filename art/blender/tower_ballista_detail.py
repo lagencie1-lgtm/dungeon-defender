@@ -126,7 +126,7 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
     as thick as the paintings draw it; the string runs from both tips back to the notch at the stock's rear; the bolt
     lies on top, iron head out front, red fletching at the back"""
     before = set(bpy.context.scene.objects)
-    LAMINATED = iron and level >= 3
+    LAMINATED = iron and level >= 3   # (2026-11-29: tried on level 2 too, its bow read as a grey hoop: both judges picked it but the bow rated 6.0 -> 4.7, reverted)
     scale *= WEAPON_UP if level < 3 else 1.0   # (level 3's pair at 1.2 lost the blind judge, 5 against 6: it keeps its size)
     st = P["stock"] * scale
     span = st * 0.9   # (round 4: the bow spans about 0.9 of the stock)
@@ -190,8 +190,8 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
                 tips.append(q)
         for tip in tips:
             if LAMINATED:   # iron tip caps; a pale cream cord three times the old one (coordinator; Astra wanted 0.16 studs)
-                K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.12 * span, 0.12 * span, 0.11 * span), IRON, key=None, tile=0.6, bevel=0.02 * span)
-                K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, 0.036 * st, 0.036 * st, STRING_CREAM, verts=8, end=False)
+                K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (min(0.12 * span, 0.6), min(0.12 * span, 0.6), min(0.11 * span, 0.55)), IRON, key=None, tile=0.6, bevel=0.02 * span)
+                K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, min(0.036 * st, 0.2), min(0.036 * st, 0.2), STRING_CREAM, verts=8, end=False)
                 continue
             if iron:
                 K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.1 * span, 0.1 * span, 0.08 * span), TIP_DARK if level < 3 else K.BRASS, key=None, tile=0.6, bevel=0.015 * span)
@@ -271,7 +271,7 @@ if level in (1, 2):
         fz += 1.2
     top = trestle(fz, P["leg_h"], P["leg_spread"], iron=(level == 2))
     # (2026-11-26: level 2's weapon larger than level 1's, so at phone size the weapon is the biggest readable thing)
-    muzzles.append(weapon("W", Vector((0, 0, top)), iron=(level == 2), scale=P.get("wscale", 1.0) if level == 2 else 1.0))
+    muzzles.append(weapon("W", Vector((0, 0, top)), iron=(level == 2), scale=P.get("wscale", 1.0) if level == 2 else 1.0, half_arc=P.get("half_arc", 100)))
     if level == 2:
         # round 5 (coordinator 2026-11-24, as painted): a small gold gear with teeth beside the stock's pivot, about a
         # third of the trestle's height across, on the side the camera sees, with two crank handles on its axle

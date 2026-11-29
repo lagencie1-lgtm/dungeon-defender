@@ -8,6 +8,9 @@ rm -rf tools/up_$k; mkdir -p tools/up_$k/1024 tools/up_$k/512
 names=""
 for l in ${LEVELS:-1 2 3}; do   # (LEVELS="3": only re-upload the levels that changed)
   n=tower_${k}_l$l
+  # (2026-11-29: keep the model the committed paint was made for: a rebuild does not reproduce its UV layout, so
+  # after a revert the local turntables and ratings came out scrambled; restore from tools/fbx_backup/)
+  mkdir -p tools/fbx_backup; [ -f art/models/$n.fbx ] && cp art/models/$n.fbx tools/fbx_backup/$n.$(date +%Y%m%d-%H%M%S).fbx
   cp $D/$n.fbx art/models/$n.fbx
   cp $D/${n}_paint.png art/models/${n}_paint.png; cp $D/${n}_paint.png tools/up_$k/1024/paint_$n.png; names="$names $n paint_$n"
   for f in $D/${n}_paint_*.png; do

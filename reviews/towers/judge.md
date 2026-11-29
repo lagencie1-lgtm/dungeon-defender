@@ -2119,3 +2119,48 @@ codex gpt-6-astra; A = before, B = after
 
 3. **The materials merge into orange and yellow.** Darken the wood, make iron visibly grey, and reserve bright gold for fittings. Enlarge the side gear and crank so they remain identifiable at phone size.
 
+
+# Round 13 (2026-11-29): Ballista L2 bow as level 3's (coordinator: from the run camera it read as a grey hoop), reverted
+
+Level 3's warm laminated limbs with dark curled tips and a cream cord, the arc 100 -> 80 degrees. Both judges picked it (Astra 7 vs 5, Terra 5 vs 4) but the 3-run ratings put the bow 6.0 -> 4.7 and the stock 6.7 -> 6.0: reverted. The local level 2 model the committed paint was made for was overwritten by this round, so level 2's local turntable is unreliable until its next repaint; tower_finish.sh now keeps every replaced model in tools/fbx_backup/.
+
+## the Ballista, level 2: a big crossbow on an A-frame trestle on a raised timber platform, with a gold gear and cranks
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its brighter bow and stronger diagonal make the weapon easier to pick out at phone size, even though neither version captures the concept’s solid, grounded silhouette.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 5/10 | 4/10 |
+| Whole tower visible and well framed | 6/10 | 6/10 |
+| Shape and proportions | 4/10 | 4/10 |
+| Colours and materials | 5/10 | 4/10 |
+
+Three biggest flaws in A:
+
+1. **The trestle barely reads.** The concept has chunky, splayed wooden legs; the game model looks like a thin central post. Make the A-frame legs wider and thicker, with visible cross-bracing.
+2. **The bow is a bright tangle.** Its limbs, string and bolt merge into a small loop. Give the limbs a clear dark silhouette, separate the pale string from them, and make the central bolt thicker.
+3. **The gear and platform lack character.** The gold gear and cranks are hard to distinguish, while the base reads as a small box. Enlarge the side gear and crank, and broaden the timber platform with darker wood and distinct metal fittings.
+
+## the Ballista, level 2: a big crossbow on an A-frame trestle on a raised timber platform, with a gold gear and cranks
+codex gpt-6-astra; A = after, B = before
+
+**A is better overall.** It has a broader, heavier crossbow silhouette and feels closer to the painting’s chunky construction. B looks like a slimmer mounted weapon; too much of the tower’s character disappears at phone size.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 5/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to the painting | 6/10 | 5/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+Both towers fit within the image, but neither reproduces the concept’s clear separation between heavy crossbow, mechanical pivot and sturdy timber support.
+
+**A’s three biggest remaining flaws:**
+
+1. **The crossbow reads too much as a golden loop.** The painting has a thick, dark wooden bow with isolated gold fittings. Darken and thicken the wooden limbs, restrict gold to the brackets, and make the straight stock more prominent.
+
+2. **The support looks spindly beneath the weapon.** The concept’s broad A-frame gives it weight and stability. Thicken and spread the angled legs, enlarge their iron feet, and leave a clear triangular opening between the timbers.
+
+3. **The winding mechanism gets lost in small bright details.** The large side gear and crank should identify this tower immediately. Enlarge the visible gear, simplify its teeth, and extend one chunky crank against a darker wooden background.
+

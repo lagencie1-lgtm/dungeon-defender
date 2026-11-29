@@ -1859,3 +1859,133 @@ codex gpt-6-astra; A = after, B = before
 2. **The bastion lacks the painting’s bulk.** Widen the stone body, enlarge the crenellations and make the supporting mounts visibly substantial.
 3. **Banners disappear into tiny red fragments.** Enlarge the central banner into one uninterrupted red shape with a bold gold border; simplify surrounding trim.
 
+
+# Round 10 (2026-11-29): Astra point 2 (three colour areas) on the Flame Cannon, all three levels, reverted
+
+Idea from Astra: keep the gold and bronze but one broad band per barrel instead of three, one drum band instead of two, collar studs 16 -> 6, the fire one orange-red identity colour (windows and coals included), level 3 toned as in round 8. Results: level 1 both judges picked the old one; level 2 judges split and it went to 20.5% bright yellow-orange (gate 15%); level 3 Terra picked the new one, Astra the old, rating 5.0 -> 5.3 with the bore 3.0 -> 4.7 but hopper/chimney/windows 4.0 -> 3.3. Cold name test at half size fell to 87% tower / 67% level. All reverted. The level 3 bore idea (+1.7) is worth trying alone.
+
+## the Flame Cannon, level 1: a bronze cannon with a glowing fiery bore on a banded wooden drum
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 4/10 | 5/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions match the painting | 3/10 | 3/10 |
+| Colours and materials | 4/10 | 5/10 |
+
+**B is better overall.** Its glowing muzzle makes the fire theme easier to read, although both versions look more like a small upright wheel on a stand than the squat, heavy cannon in the painting.
+
+The three biggest remaining flaws in B:
+
+1. **The barrel is too small and face-on.** Enlarge and lengthen it, tilt it upward, and show more of its dark bronze body behind the muzzle.
+2. **The wooden support reads as a thin box.** Give it thick, angled timber legs and broad crossbeams around the barrel, with visible gold bolts.
+3. **The bore looks like a flat yellow disc.** Darken the centre and rim, then add layered orange and yellow flame shapes inside to suggest depth and heat.
+
+## the Flame Cannon, level 2: a bronze cannon on a banded wooden drum, a coal hopper behind
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 4/10 |
+| Whole tower visible and well framed | 6/10 | 6/10 |
+| Shape and proportions true to the painting | 4/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+**A is better overall.** Its brighter barrel and base make the cannon easier to pick out. B’s darker finish loses too much detail at phone size.
+
+A’s three biggest remaining flaws:
+
+1. **The coal hopper barely reads.** Make it a larger, distinct box behind the barrel, with a visible gold rim and chunky black coals.
+2. **The supporting structure is too slight.** Widen the wooden drum and add the concept’s prominent angled wooden legs and round pivot cap.
+3. **The base is a glowing white ring.** Replace it with chunky, warm sandstone blocks and reduce the glow so the stone, wood and brass remain distinct.
+
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 7/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to the painting | 5/10 | 6/10 |
+| Colours and materials | 6/10 | 7/10 |
+
+**B is better overall.** Its broader, simpler cannon barrels read more clearly at phone size. A’s many bright rings make the barrels look segmented and busy.
+
+The three biggest remaining flaws in B:
+
+1. **The wooden drum is too short and visually buried.** Make the body taller and wider beneath the cannons, with a clear dark-wood silhouette.
+2. **The chimney and rear furnace don’t register.** Give the rear housing a distinct stepped outline and add a visible short chimney with a small smoke puff.
+3. **The materials run together in orange glare.** Darken and desaturate the wood, reserve bright gold for the bands, and make the windows the strongest orange accents.
+
+## the Flame Cannon, level 1: a bronze cannon with a glowing fiery bore on a banded wooden drum
+codex gpt-6-astra; A = before, B = after
+
+**A — Picture 2**
+
+- **Reads as the painted tower at phone size: 4/10.** Recognisable as a cannon, but the green-yellow centre fails to communicate fire.
+- **Whole tower visible and well framed: 7/10.** Base and barrel are visible, although the upper silhouette gets lost against the tree.
+- **Shape and proportions: 4/10.** The barrel looks like a thin upright ring. The painting has a hefty, deep bronze tube on a broad wooden support.
+- **Colours and materials: 4/10.** Warm wood comes through, but the bronze lacks weight and the bore looks lime-coloured.
+
+**B — Picture 3**
+
+- **Reads as the painted tower at phone size: 3/10.** The dark, greenish opening reads more like an empty hoop than a flame cannon.
+- **Whole tower visible and well framed: 7/10.** Essentially the same framing as A.
+- **Shape and proportions: 4/10.** Same undersized barrel and narrow, spindly support.
+- **Colours and materials: 3/10.** The darker bore further weakens the tower’s defining material and colour contrast.
+
+**Winner: A, narrowly.** Its brighter bore provides a focal point, though neither convincingly matches the painting.
+
+**A’s three biggest remaining flaws:**
+
+1. **Missing fire identity.** Replace the green centre with a recessed orange-red interior, a yellow-hot core and clearly visible flame shapes.
+2. **Barrel reads as a hoop.** Deepen and widen the barrel, thicken its lip, and expose more bronze sidewall behind the muzzle.
+3. **Support looks skeletal.** Widen the wooden drum, thicken the angled braces, and consolidate the tiny details into broad wood faces and substantial metal bands.
+
+## the Flame Cannon, level 2: a bronze cannon on a banded wooden drum, a coal hopper behind
+codex gpt-6-astra; A = after, B = before
+
+**B is better overall**, but neither fully captures the painting’s heavy, squat construction.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 7/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions true to the painting | 5/10 | 6/10 |
+| Colours and materials | 5/10 | 7/10 |
+
+**A:** The bright yellow metal makes it readable, but it looks like a gold toy cannon. The wooden structure loses importance, and the pale foundation dominates the bottom half.
+
+**B:** The darker bronze and stronger wood colouring bring it closer to the concept. However, the small silhouette still reads as a barrel sitting on a pedestal rather than a substantial siege weapon.
+
+**B’s three biggest remaining flaws:**
+
+1. **The cannon lacks weight.** The painting has a broad, swollen barrel and a thick, flared muzzle. Increase the barrel’s girth and muzzle diameter; retain a clearly dark opening around the fire.
+
+2. **The wooden support structure is too weak.** The concept’s large front brace and axle bolt are defining features. Widen that brace, enlarge the bolt, and make the wooden drum taller relative to the pale stone footing.
+
+3. **The coal hopper barely reads.** Its contents become a tiny reddish cluster. Give it a wider, unmistakably rectangular rim, several oversized charcoal lumps, and concentrated orange light between them. Keep its silhouette distinct from the barrel.
+
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6-astra; A = before, B = after
+
+**A is better overall.** It captures more of the painting’s heavy brass construction. B looks cleaner, but its oversized orange glow makes the base read like a furnace rather than a banded wooden drum.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 6/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions true to painting | 6/10 | 5/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+Both show the tower from chimney to foundation, but the tower is small enough that its defining construction becomes difficult to read.
+
+**A’s three biggest remaining flaws:**
+
+1. **The twin cannons don’t separate clearly.** Overlapping barrels and bright rings create a cluster of brass loops instead of two imposing weapons. Increase the spacing between barrels, enlarge their dark bore interiors, and simplify the intermediate bands.
+
+2. **The wooden drum is visually swallowed by gold and glow.** The painting has substantial dark timber panels between narrow luminous windows. Widen those timber sections, narrow the windows, and reduce their brightness until the base reads as wood first.
+
+3. **The brass looks yellow and glittery rather than heavy and painted.** Tiny bright accents compete across the silhouette. Shift the main metal towards ochre bronze, deepen the undersides to brown, and reserve pale gold highlights for a few broad upper edges.
+

@@ -248,9 +248,23 @@ local function scan()
 		return
 	end
 	for _, model in folder:GetChildren() do
-		if states[model] == nil and model:IsA("Model") and model:FindFirstChild("Look") then
+		-- (a rigged model is looked at again until its whole rig is here: over a real network the model can show up
+		-- before all of its bones have, and a rig read half-way had legs without feet: live v67 error)
+		local rigged = model:GetAttribute("Rigged") == true
+		if (states[model] == nil or (states[model] == false and rigged)) and model:IsA("Model") and model:FindFirstChild("Look") then
 			local bones = rigOf(model)
-			states[model] = bones and newState(model, bones) or false
+			local expected = model:GetAttribute("BoneCount")
+			local count = 0
+			for _, d in model.Look:GetDescendants() do
+				if d:IsA("Bone") then
+					count += 1
+				end
+			end
+			if bones and expected and count < expected then
+				states[model] = nil -- (not all here yet: next scan)
+			else
+				states[model] = bones and newState(model, bones) or false
+			end
 		end
 	end
 end

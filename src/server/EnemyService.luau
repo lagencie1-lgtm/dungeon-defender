@@ -60,6 +60,15 @@ local function goblinMesh(model, body, stats)
 	-- by MonsterAnim on every computer, so the whole-model waddle and the topple below stay off for it
 	if look:FindFirstChildWhichIsA("Bone", true) then
 		model:SetAttribute("Rigged", true)
+		-- how many bones the rig has: a player's computer can see the model before all of them have arrived, and
+		-- MonsterAnim waits for the whole rig (live v67: a goblin read without its feet errored every frame)
+		local n = 0
+		for _, d in look:GetDescendants() do
+			if d:IsA("Bone") then
+				n += 1
+			end
+		end
+		model:SetAttribute("BoneCount", n)
 	end
 	return skin
 end

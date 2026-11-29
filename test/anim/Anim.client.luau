@@ -261,6 +261,130 @@ end
 -- every rigged monster alone (test/anim-monsters.project.json, attribute Monsters = "EmberImp,Shade,..."): each one
 -- spawned on an empty path, filmed walking from the side and 3/4, bashing the hero, (bosses) its tells, hit, knocked
 -- out; feet against the ground, slide inside MonsterAnim, frame marks per shot
+-- every enemy type once (test/anim-allrigs.project.json): which rig it gets and which leg bones it has, walking in
+-- view so MonsterAnim animates it; MonsterAnim's own errors show in the log
+-- a rig seen half-way (test/anim-halfrig.project.json): over a real network a monster can show up before all of its
+-- bones have; here a copy of a goblin's look without its feet walks in the Enemies folder, then the feet arrive
+if cue:GetAttribute("Mode") == "halfrig" then
+	cue:FireServer("StartRun", "CursedForest", "nowaves")
+	await("RunReady", 60)
+	task.wait(14)
+	workspace:SetAttribute("MonsterAnimDebug", true)
+	local folder = workspace:WaitForChild("Enemies")
+	cue:FireServer("SpawnEnemy", "Goblin")
+	local src
+	local t0 = os.clock()
+	while not src and os.clock() - t0 < 10 do
+		for _, x in folder:GetChildren() do
+			if x:GetAttribute("Rigged") then
+				src = x
+			end
+		end
+		task.wait(0.1)
+	end
+	local look = src:FindFirstChild("Look"):Clone()
+	local feet = {}
+	for _, d in look:GetDescendants() do
+		if d:IsA("Bone") and (d.Name == "Foot.L" or d.Name == "Foot.R") then
+			table.insert(feet, { bone = d, parent = d.Parent })
+		end
+	end
+	for _, f in feet do
+		f.bone.Parent = nil
+	end
+	cue:FireServer("KillEnemy", src)
+	local fake = Instance.new("Model")
+	fake.Name = "HalfRig"
+	fake:SetAttribute("Rigged", true)
+	fake:SetAttribute("BoneCount", src:GetAttribute("BoneCount") or 18)
+	look.Parent = fake
+	local start = look:GetPivot()
+	fake.WorldPivot = start
+	fake.Parent = folder
+	say("HALFRIG", "feet taken off:", #feet, "bone count said", fake:GetAttribute("BoneCount"))
+	camera.CameraType = Enum.CameraType.Scriptable
+	local function walk(seconds)
+		local t1 = os.clock()
+		while os.clock() - t1 < seconds do
+			local dt = RunService.RenderStepped:Wait()
+			fake:PivotTo(fake:GetPivot() * CFrame.new(0, 0, -6 * dt))
+			local cf = fake:GetPivot()
+			camera.CFrame = CFrame.lookAt(cf.Position + cf.RightVector * 16 + Vector3.new(0, 6, 0), cf.Position)
+		end
+	end
+	walk(4)
+	say("HALFRIG", "without feet: FootDown", tostring(fake:GetAttribute("FootDown")))
+	for _, f in feet do
+		f.bone.Parent = f.parent
+	end
+	walk(5)
+	say("HALFRIG", "feet back: FootDown", tostring(fake:GetAttribute("FootDown")), "contacts", tostring(fake:GetAttribute("SlideContacts")),
+		"slide", string.format("%.3f", (fake:GetAttribute("SlideTotal") or 0) / math.max(fake:GetAttribute("SlideContacts") or 1, 1)))
+	fake:Destroy()
+	camera.CameraType = Enum.CameraType.Custom
+	say("DONE")
+	mark("film end")
+	cue:FireServer("Done")
+	return
+end
+
+if cue:GetAttribute("Mode") == "allrigs" then
+	cue:FireServer("StartRun", "CursedForest", "nowaves")
+	await("RunReady", 60)
+	task.wait(14)
+	local folder = workspace:WaitForChild("Enemies")
+	local names = {}
+	for name in Config.Enemies do
+		table.insert(names, name)
+	end
+	table.sort(names)
+	camera.CameraType = Enum.CameraType.Scriptable
+	for _, name in names do
+		for _, x in folder:GetChildren() do
+			cue:FireServer("KillEnemy", x)
+		end
+		task.wait(1)
+		cue:FireServer("SpawnEnemy", name)
+		local m
+		local t0 = os.clock()
+		while os.clock() - t0 < 8 do
+			for _, x in folder:GetChildren() do
+				if x.Name == name and not x:GetAttribute("Dead") then
+					m = x
+				end
+			end
+			if m then
+				local cf = m:GetPivot()
+				camera.CFrame = CFrame.lookAt(cf.Position + cf.RightVector * 18 + Vector3.new(0, 8, 0), cf.Position)
+			end
+			RunService.RenderStepped:Wait()
+		end
+		if not m then
+			say("RIG", name, "did not appear")
+		else
+			local look = m:FindFirstChild("Look")
+			local bones = {}
+			for _, d in (look and look:GetDescendants() or {}) do
+				if d:IsA("Bone") then
+					bones[(string.gsub(d.Name, "[^%w]", ""))] = true
+				end
+			end
+			local n = 0
+			for _ in bones do
+				n += 1
+			end
+			say("RIG", name, "rigged", tostring(m:GetAttribute("Rigged")), "bones", n, "UpperLegL", tostring(bones.UpperLegL == true),
+				"FootL", tostring(bones.FootL == true), "FootR", tostring(bones.FootR == true), "Body1", tostring(bones.Body1 == true),
+				"look children", look and #look:GetChildren() or 0)
+		end
+	end
+	camera.CameraType = Enum.CameraType.Custom
+	say("DONE")
+	mark("film end")
+	cue:FireServer("Done")
+	return
+end
+
 if cue:GetAttribute("Mode") == "monsters" then
 	cue:FireServer("StartRun", "CursedForest", "nowaves")
 	await("RunReady", 60)

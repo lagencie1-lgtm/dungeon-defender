@@ -14,8 +14,8 @@
   "gaps": {},
   "groups": {
    "bowW": {
-    "across": 25.2,
-    "covered": 0.124
+    "across": 30.0,
+    "covered": 0.089
    }
   }
  },
@@ -84,38 +84,30 @@
   }
  },
  "frost 2": {
-  "fails": [
-   "crystals/gem gap 1.0 px (needs 4)"
-  ],
-  "gaps": {
-   "crystals/gem": 1.0
-  },
+  "fails": [],
+  "gaps": {},
   "groups": {
    "crystals": {
     "across": 84.7,
     "covered": 0.081
-   },
-   "gem": {
-    "across": 14.0,
-    "covered": 0.009
    }
   }
  },
  "frost 3": {
   "fails": [
-   "crystals/gem gap 1.0 px (needs 4)"
+   "crystals/diamond gap 1.0 px (needs 4)"
   ],
   "gaps": {
-   "crystals/gem": 1.0
+   "crystals/diamond": 1.0
   },
   "groups": {
    "crystals": {
     "across": 74.4,
     "covered": 0.023
    },
-   "gem": {
+   "diamond": {
     "across": 15.2,
-    "covered": 0.05
+    "covered": 0.084
    }
   }
  },
@@ -162,14 +154,12 @@
   }
  },
  "storm 2": {
-  "fails": [
-   "rune 7.2 px across (needs 12)"
-  ],
+  "fails": [],
   "gaps": {},
   "groups": {
    "rune": {
-    "across": 7.2,
-    "covered": 0.565
+    "across": 17.2,
+    "covered": 0.705
    }
   }
  },

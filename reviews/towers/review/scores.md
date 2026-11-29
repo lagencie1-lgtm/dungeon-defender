@@ -7,7 +7,7 @@
 | ballista 2 | 71.3% | 19.3% | 15.6 | 0.82 |
 | ballista 3 | 82.8% | 15.4% | 12.5 | 0.65 |
 | storm 1 | 88.0% | 13.3% | 14.1 | 0.65 |
-| storm 2 | 85.3% | 17.0% | 16.5 | 0.90 |
+| storm 2 | 85.3% | 17.0% | 16.3 | 0.87 |
 | storm 3 | 81.6% | 16.7% | 14.9 | 1.02 |
 | flame 1 | 81.3% | 12.3% | 14.4 | 1.31 |
 | flame 2 | 77.8% | 17.6% | 16.3 | 0.84 |
@@ -41,7 +41,7 @@ Codex as an outside art director: painting, 16-frame turntable and phone view pe
 | level | base and footing | stone / skirt | obelisk body | runes | copper rings and horns | orb / rod | whole | weakest |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 7.0 ±0.0 | 6.0 ±0.0 | 7.0 ±0.0 | 5.0 ±0.0 | 3.7 ±0.5 | 1.0 ±0.0 | 5.3 ±0.5 | The rune reads as a flat, jagged decal rather than a carved, glowing lightning bolt; recess it into the stone and give it a clean, luminous edge that remains legible at phone size. |
-| 2 | 6.7 ±0.5 | 4.7 ±0.5 | 6.3 ±0.5 | 4.3 ±0.5 | 5.0 ±0.0 | 5.3 ±0.5 | 5.3 ±0.5 | The runes lose the concept’s luminous purple diamonds and bold glow, so enlarge and brighten the complete rune motif for phone-size readability. |
+| 2 | 7.0 ±0.0 | 4.7 ±0.5 | 7.0 ±0.0 | 4.3 ±0.5 | 5.0 ±0.0 | 5.0 ±1.0 | 5.3 ±0.5 | The glowing rune and its two diamond accents lose the concept’s shape and contrast at phone size; enlarge and brighten them, with a clear pale-purple core. |
 | 3 | 6.0 ±0.0 | 4.3 ±0.5 | 5.0 ±0.0 | 3.3 ±0.5 | 4.3 ±0.5 | 6.0 ±0.0 | 5.0 ±0.0 | The obelisk body and lightning rune lose the concept’s bold, readable silhouette at phone size; enlarge the rune and simplify the body into a darker, uninterrupted tapered face. |
 
 ### Flame Cannon

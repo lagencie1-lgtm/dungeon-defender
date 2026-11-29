@@ -2164,3 +2164,179 @@ Both towers fit within the image, but neither reproduces the concept’s clear s
 
 3. **The winding mechanism gets lost in small bright details.** The large side gear and crank should identify this tower immediately. Enlarge the visible gear, simplify its teeth, and extend one chunky crank against a darker wooden background.
 
+
+# Round 14 (2026-11-29): shape targets, Frost L3 and Storm L1-3
+
+Frost L3: a glowing pale disc filling the ring behind the diamond (as painted) and the tall back crystal moved back (diamond to crystal gap 1 -> 6.6 px): judges split (Terra new, Astra old: "a cloudy, coin-like centre"), silver ring rated 4.3 -> 3.3: reverted. Storm L1-3: the same rune on the back face too (rune 6-7 -> 14-17 px from half the directions): L1 Terra tie, Astra new, runes 5.0 -> 4.3: reverted; L2 Terra marginally new, Astra old, nothing worse: kept; L3 both judges picked the old one: reverted. Feature groups: Frost's are now the crystals and the level 3 floating diamond (the band gems are trims the paintings also set against the crystals). Cold name test, Terra, mean of three runs on film wk1: tower 100%, level 91% at phone size and 96% at half size (targets 90% / 80%).
+
+## the Frost Crystal, level 3: a silver crown of big ice crystals round a silver ring with a floating diamond, on a pale stone drum
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its centre reads more like a floating crystal; B’s dark vertical shape breaks the illusion.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 5/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions | 5/10 | 5/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+A’s three biggest remaining flaws:
+
+1. **The focal diamond disappears inside the ring.** Enlarge it, give it a crisp diamond silhouette, and separate it from the ring with a darker blue gap.
+2. **The base is too skinny and cage-like.** Widen the pale stone drum and make it solid, with the timber braces sitting against its surface.
+3. **The crown reads as a cluster of spikes.** Make the large side crystals broader and more distinct, then expose more of the silver ring behind them.
+
+## the Storm Obelisk, level 1: a violet-runed stone on a pale cut-stone base with dark wooden posts and gold trim
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 5/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions | 5/10 | 5/10 |
+| Colours and materials | 5/10 | 5/10 |
+
+**Overall: tie.** I can’t reliably see a tower difference that justifies picking A or B. Both read as a small pale stone with a purple centre, but much of the concept’s character is lost at this size.
+
+The three biggest flaws in both:
+
+1. **The lightning rune is too indistinct.** Make it a thicker, high-contrast zigzag with a restrained violet glow, so its shape survives at phone size.
+2. **The wooden supports and gold bands merge into tiny details.** Widen the dark posts and use fewer, thicker gold bands to create the concept’s clear dark-and-gold framing.
+3. **The stone silhouette feels rounded and generic.** Give it the painting’s taller, irregular faceted outline and make the pale cut-stone base a broader, clearly segmented ring.
+
+## the Storm Obelisk, level 2: a violet-runed stone obelisk on a pale stone base with dark wooden posts and gold trim
+codex gpt-6.1-terra; A = after, B = before
+
+**A is marginally better overall.** The two screenshots are extremely close; A’s violet rune appears slightly clearer at phone size.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 6/10 | 6/10 |
+| Whole tower visible and well framed | 4/10 | 4/10 |
+| Shape and proportions | 5/10 | 5/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+The three biggest flaws in A:
+
+1. **The crown disappears into the tree.** Move the tower’s placement or clear the foliage behind it so the finial and prongs have a clean silhouette.
+2. **The body looks narrow and the base too slight.** Widen the tapered stone shaft and give the pale base a broader, heavier footprint like the painting.
+3. **The materials merge into dark, noisy patches.** Lighten the pale masonry, make the wooden posts distinctly brown, and simplify the gold trim into broader, readable bands.
+
+## the Storm Obelisk, level 3: a tall violet-runed obelisk with copper rings and a glowing orb on top
+codex gpt-6.1-terra; A = before, B = after
+
+**A is better overall.** Its purple orb gives it a stronger connection to the concept. Both versions read as a magical tower, but neither captures the painted obelisk’s solid, tapering silhouette.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 4/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions | 4/10 | 4/10 |
+| Colours and materials | 5/10 | 4/10 |
+
+The three biggest flaws in **A**:
+
+1. **The body looks thin and fragmented.** The painting has a broad, continuous stone shaft. Widen the shaft, give it a clear taper, and reduce gaps between its structural pieces.
+2. **The copper rings dominate.** They read as bright hoops wrapped around a narrow frame. Pull them closer to the body, reduce their brightness, and make their copper colour deeper.
+3. **The lightning rune is too hard to see.** Make one large violet bolt the focal point on the front face, with enough contrast to read at phone size.
+
+## the Frost Crystal, level 3: a silver crown of big ice crystals round a silver ring with a floating diamond, on a pale stone drum
+codex gpt-6-astra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 6/10 |
+| Whole tower visible and well framed | 9/10 | 9/10 |
+| Shape and proportions true to the painting | 6/10 | 6/10 |
+| Colours and materials | 7/10 | 6/10 |
+
+**A is better overall.** Both capture “ice crown on a decorated stone tower,” but A preserves more separation inside the central ring. B’s pale centre merges into a cloudy, coin-like shape. Neither convincingly reproduces the painting’s floating diamond and elegant silver framework.
+
+**A’s three biggest remaining flaws:**
+
+1. **The centre reads like a small framed window, not a floating crystal.** Enlarge the diamond, give it a pointed top and bottom with three clearly contrasting blue facets, and leave visible empty space between it and the ring.
+
+2. **The crown is a squat, crowded fan.** The painting has tall outer ice blades and a commanding suspended top crystal. Raise the outer blades, separate their tips, and make the top diamond distinctly larger. Preserve gaps so the silhouette survives at phone size.
+
+3. **The base reads as dark wooden posts with bright yellow fittings.** Broaden the pale stone panels, reduce the wood’s visual weight, and mute the gold toward warm ochre. Enlarge the silver front crest and cream banner so the base has the painting’s recognisable focal details.
+
+## the Storm Obelisk, level 1: a violet-runed stone on a pale cut-stone base with dark wooden posts and gold trim
+codex gpt-6-astra; A = before, B = after
+
+**A — Picture 2**
+
+- Reads as the painted tower at phone size: **6/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions true to the painting: **6/10**
+- Colours and materials: **6/10**
+
+The basic ingredients survive, but it reads as a small enchanted gravestone. The lightning emblem loses definition, and the pale stone dominates the wooden structure.
+
+**B — Picture 3**
+
+- Reads as the painted tower at phone size: **7/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions true to the painting: **6/10**
+- Colours and materials: **7/10**
+
+The violet marking and gold fittings appear slightly clearer. The difference is modest; this is refinement, not a substantial transformation.
+
+**Winner: B, narrowly.**
+
+Its three biggest remaining flaws:
+
+1. **The lightning bolt becomes a purple smudge.** Enlarge and thicken the zigzag, give its recess a dark violet edge, and reduce the surrounding glow. The silhouette of the bolt must survive at actual phone size.
+
+2. **The stone looks too rounded and regular.** Replace the domed outline with a few large, asymmetric planes: a slanted crown, an uneven shoulder, and stronger taper. The painting depicts a rugged monolith, not a rounded headstone.
+
+3. **The supports read as little gold fittings rather than substantial timber braces.** Widen the visible wooden posts, strengthen their outward lean, and darken their broad faces. Keep the gold bands clearly separated from the pale foundation.
+
+## the Storm Obelisk, level 2: a violet-runed stone obelisk on a pale stone base with dark wooden posts and gold trim
+codex gpt-6-astra; A = after, B = before
+
+**B wins, narrowly.** Neither fully captures the painting’s heavy stone construction. Both read more like a small purple wizard tower.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 8/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions match the painting | 6/10 | 6/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+**A:** Recognisable silhouette and colour scheme, but the lightning mark feels fragmented. The upper stone body looks thin, with a disproportionately busy crown.
+
+**B:** The lightning mark reads more clearly as one bold symbol. That improves immediate recognition. Framing and construction are otherwise very similar; this is a small improvement.
+
+**B’s three biggest remaining flaws:**
+
+1. **The obelisk looks like purple fabric rather than massive stone.** Broaden its lower shoulders, establish flatter faces, and replace the saturated purple surface with muted grey-violet. Reserve bright violet for the rune.
+
+2. **The crown reads as a cluster of gold sticks.** Make the central shaft and round finial stronger, simplify the two side prongs, and preserve clear gaps between all three. Match the painting’s compact, deliberate arrangement.
+
+3. **The lower structure collapses into brown posts and a bright base ring.** Widen the visible pale masonry between posts, make the wooden supports taper more clearly, and strengthen the continuous gold belt above them. Reduce the base ring’s brightness so it stops dominating.
+
+## the Storm Obelisk, level 3: a tall violet-runed obelisk with copper rings and a glowing orb on top
+codex gpt-6-astra; A = after, B = before
+
+**B is better overall, but only slightly.** Its purple orb connects more clearly to the concept. Most of the underlying problems are shared.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 6/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to painting | 4/10 | 4/10 |
+| Colours and materials | 5/10 | 6/10 |
+
+**A:** The pale, faceted topper reads more like a crystal than a charged storm orb. The tower is visible, but its gold framework dominates the dark stone.
+
+**B:** The richer violet topper is a useful improvement. However, this still reads as a gold-ringed magical apparatus more than the painting’s heavy, carved obelisk.
+
+**B’s three biggest remaining flaws:**
+
+1. **The central obelisk lacks mass.** The concept has a broad, continuous, tapering stone face; this looks thin and segmented inside oversized hoops. Widen the stone shaft, tighten the rings around it, and reduce the projecting gold collars.
+
+2. **The signature lightning rune barely reads.** That large violet bolt should identify the tower immediately. Enlarge it on the camera-facing stone panel, simplify its silhouette, and give it a bright centre with restrained purple glow.
+
+3. **The crown lacks the concept’s power.** The orb is small, and its supporting gold shapes merge into a cup. Enlarge the sphere, separate two upward-pointing prongs, and add a few bold lightning arcs visible at phone size.
+

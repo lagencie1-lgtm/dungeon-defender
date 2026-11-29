@@ -24,7 +24,9 @@ FEATURES = {
     "ballista": [("bow{w}", r"^(?P<w>W(?:-1|1)?)(Arm\d|Bow(?!Block)|Lamination|Lam\d|Curl|Cap|Lash|String)")],
     "storm": [("rune", r"^Rune(?!Stone|Cut|Diamond\dCut)"), ("orb", r"^Orb")],
     "flame": [("barrel{w}", r"^Barrel(?P<w>-1|1)?")],
-    "frost": [("crystals", r"^Shard"), ("gem", r"^(Gem|Diamond)")],
+    # (2026-11-29: Frost's defining parts are the crystals and level 3's floating diamond; the gems set in the silver
+    # band are trims that the paintings also put right against the crystals, so they are not a feature group)
+    "frost": [("crystals", r"^Shard"), ("diamond", r"^Diamond")],
     "ranger": [("roof", r"^(Roof|Rib|CrownSpike|CrownBase)")],
 }
 PITCH, DIST, FOV, W, H, TURNS = 32.0, 20.5, 70.0, 1280, 720, 8

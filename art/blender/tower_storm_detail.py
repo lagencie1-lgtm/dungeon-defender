@@ -221,6 +221,12 @@ def obelisk(z0, w, top_w, h, coils=False):
     K.paint.paint(o, None, SLATE)
     face_c = FWD * ((w + top_w) / 4 + 0.04) + Vector((0, 0, z0 + h * 0.48))
     rune("Rune", face_c, FWD + Vector((0, 0, (w - top_w) / (2 * h))), 0.75 * (w + top_w) / 2)
+    # (2026-11-29, feature gate: the rune read at only 6-7 px from half the directions, the camera sees a tower from
+    # any side; the same rune on the back face too. A bold rune on all four faces lost the judge: it broke the body)
+    # (level 2 only: on level 3 both judges picked the one-rune obelisk)
+    if level == 2:
+        face_b = -FWD * ((w + top_w) / 4 + 0.04) + Vector((0, 0, z0 + h * 0.48))
+        rune("RuneBack", face_b, -FWD + Vector((0, 0, (w - top_w) / (2 * h))), 0.75 * (w + top_w) / 2)
     if coils:   # round 2: two thick copper rings round the obelisk with gold clamps (as painted), not a thin helix
         for j, t in enumerate((0.3, 0.62)):
             rr = (w + (top_w - w) * t) * 0.74 + 0.3

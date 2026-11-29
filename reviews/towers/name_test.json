@@ -58,5 +58,29 @@
    "model": "codex gpt-6.1-terra",
    "tower": 100
   }
+ },
+ "rules_wk1 gpt-6.1-terra": {
+  "half": {
+   "level": 100,
+   "model": "codex gpt-6.1-terra",
+   "tower": 100
+  },
+  "phone": {
+   "level": 87,
+   "model": "codex gpt-6.1-terra",
+   "tower": 100
+  }
+ },
+ "rules_wk1 gpt-6.1-terra (mean of 3 runs)": {
+  "half": {
+   "level": 96,
+   "model": "codex gpt-6.1-terra",
+   "tower": 100
+  },
+  "phone": {
+   "level": 91,
+   "model": "codex gpt-6.1-terra",
+   "tower": 100
+  }
  }
 }

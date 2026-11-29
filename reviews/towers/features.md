@@ -21,3 +21,13 @@ every gap between groups at least 4 px. Ranger's group is its roof (its archers 
 | frost 1 | crystals: 46.4 (7%) | - | ok |
 | frost 2 | crystals: 84.7 (8%), gem: 14.0 (1%) | crystals/gem: 1.0 | FAIL: crystals/gem gap 1.0 px (needs 4) |
 | frost 3 | crystals: 74.4 (2%), gem: 15.2 (5%) | crystals/gem: 1.0 | FAIL: crystals/gem gap 1.0 px (needs 4) |
+
+## Cold name test
+
+Only the fifteen shuffled phone cut-outs (name labels removed) and the five tower names, no paintings;
+at the phone's size and at half size. Targets: 90% right tower, 80% right tower and level.
+
+| film, model | phone size: tower / level | half size: tower / level |
+|---|---|---|
+| rules_we4 gpt-6-astra | 100% / 100% | 100% / 87% |
+| rules_we4 gpt-6.1-terra | 100% / 100% | 100% / 73% |

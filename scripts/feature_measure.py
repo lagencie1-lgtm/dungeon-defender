@@ -102,6 +102,15 @@ def main():
         g = ", ".join(f"{n}: {v['across']} ({round(100 * v['covered'])}%)" for n, v in sorted(m["groups"].items()))
         gp = ", ".join(f"{p}: {v}" for p, v in sorted(m["gaps"].items())) or "-"
         lines.append(f"| {k} | {g} | {gp} | {'FAIL: ' + '; '.join(m['fails']) if m['fails'] else 'ok'} |")
+    nt = os.path.join(ROOT, "reviews", "towers", "name_test.json")
+    if os.path.exists(nt):   # (the cold name test, scripts/tower_name_test.py --cold: targets 90 % tower, 80 % level)
+        lines += ["", "## Cold name test", "", "Only the fifteen shuffled phone cut-outs (name labels removed) and the five tower names, no paintings;",
+                  "at the phone's size and at half size. Targets: 90% right tower, 80% right tower and level.", "",
+                  "| film, model | phone size: tower / level | half size: tower / level |", "|---|---|---|"]
+        for k, v in sorted(json.load(open(nt)).items()):
+            def cell(r):
+                return f"{r['tower']}% / {r['level']}%" if r else "-"
+            lines.append(f"| {k} | {cell(v.get('phone'))} | {cell(v.get('half'))} |")
     open(os.path.join(ROOT, "reviews", "towers", "features.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 

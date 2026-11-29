@@ -156,14 +156,14 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_frost_l3", Height = 10.83, Muzzle = Vector3.new(0.00, 7.65, 0.00) },
 	},
 	StormObelisk = {
-		{ Name = "tower_storm_l1", Height = 5.43, Muzzle = Vector3.new(0.00, 4.32, 0.00) },
+		{ Name = "tower_storm_l1", Height = 5.20, Muzzle = Vector3.new(0.00, 4.32, 0.00) },
 		{ Name = "tower_storm_l2", Height = 10.37, Muzzle = Vector3.new(0.00, 10.11, 0.00) },
 		{ Name = "tower_storm_l3", Height = 11.94, Muzzle = Vector3.new(0.00, 10.84, 0.00) },
 	},
 	Ballista = {
 		{ Name = "tower_ballista_l1", Height = 6.80, Muzzle = Vector3.new(-1.19, 6.28, 4.42) },
 		{ Name = "tower_ballista_l2", Height = 7.75, Muzzle = Vector3.new(-1.30, 7.19, 4.84) },
-		{ Name = "tower_ballista_l3", Height = 6.22, Muzzle = Vector3.new(-3.22, 5.84, -5.06), Muzzles = { Vector3.new(-3.22, 5.84, -5.06), Vector3.new(-3.22, 5.84, 5.06) } },
+		{ Name = "tower_ballista_l3", Height = 6.22, Muzzle = Vector3.new(-3.53, 5.84, -5.28), Muzzles = { Vector3.new(-3.53, 5.84, -5.28), Vector3.new(-3.53, 5.84, 5.28) } },
 	},
 }
 TowerService.LevelLooks = LEVEL_LOOKS

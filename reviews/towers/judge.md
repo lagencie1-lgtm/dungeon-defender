@@ -1485,3 +1485,90 @@ The three biggest flaws in B:
 2. **The stone silhouette is too white and rounded.** Give it a taller, more angular profile with broad, warm beige facets and a clear flat face for the rune.
 3. **The supports and base merge into a bright cluster.** Enlarge the dark wooden posts, separate them visibly from the stone, add readable gold bands, and define the pale base as individual cut stones.
 
+
+# Round 6 (2026-11-29): model changes, Ballista L3 bows and Storm L1 rune; Terra and Astra (gpt-6-astra) as blind judges
+
+Ideas from Astra (reviews/towers/astra/): Storm L1, the whole change (the boulder became a broad chipped slab with a flat face tilted 12 degrees toward the camera, the rune cut 0.30 studs deep with dark violet walls and the glow 0.10 below the face, wider strokes, heavier splayed posts and gold bands with rivets); Ballista L3, the bows as one smooth chamfered strip per limb instead of overlapping blocks, and bigger steel arrowheads. Kept from the coordinator over Astra: limb size (about 2x the old cross-section, Astra had 0.68 x 0.50 studs) and the cream cords 3x thicker (Astra wanted 0.16 studs). Astra judged its own Storm edit, so its Storm vote counts for less.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its two crossbows read more clearly, though neither version captures the weight or detail of the painted bastion.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 5/10 |
+| Whole tower visible and well framed | 7/10 | 6/10 |
+| Shape and proportions match the painting | 5/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+**A’s three biggest remaining flaws:**
+
+1. **The crossbows merge into a bright tangle.** Separate their silhouettes, thicken the dark wooden stocks, and simplify the pale strings and gold trim.
+2. **The bastion is too squat and delicate.** Make the stone base taller and broader, with a more pronounced taper and chunky battlements.
+3. **The banners barely register.** Enlarge the central red banner, give it a clear gold border, and reduce competing small details around it.
+
+## the Storm Obelisk, level 1: a violet-runed stone on a pale cut-stone base with dark wooden posts and gold trim
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its stone and supports have more separation, so it reads more clearly as the painted tower. Both versions lose a lot of the concept’s character at phone size.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 5/10 | 4/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions | 5/10 | 4/10 |
+| Colours and materials | 5/10 | 3/10 |
+
+The three biggest flaws in **A**:
+
+1. **The rune is too small and faint.** Make the lightning bolt broader and brighter, with a darker violet edge so its shape survives at phone size.
+2. **The wooden posts and gold bands merge into tiny brown-and-yellow blobs.** Enlarge the front posts and make the bands thicker, with a clear dark gap between the wood and pale stone.
+3. **The stone reads as a smooth, rounded lump.** Give it a taller, broader faceted silhouette and a few large, deliberate planes that echo the angular painted obelisk.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6-astra; A = before, B = after
+
+**B is better overall.** Its broader crossbows give it a stronger silhouette and make the twin-weapon upgrade easier to recognise at phone size. A looks more like a stone tower topped with thin wooden machinery.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 6/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to the painting | 5/10 | 6/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+Both show the complete tower, but neither captures the painting’s heavy, compact construction convincingly.
+
+**B’s three biggest remaining flaws:**
+
+1. **The crossbows read as open loops and thin sticks.** The painting has massive wooden stocks, thick dark bow arms and conspicuous bolts. Thicken those solid components, darken the bow arms, and enlarge the red bolt feathers. Reduce the visual prominence of the pale strings.
+
+2. **The bastion looks too delicate beneath the weapons.** Small stone divisions and narrow supports weaken its weight. Widen the stone body, enlarge the battlements, and give the base a heavier, stepped footprint. Aim for fewer, larger shapes.
+
+3. **The colour hierarchy is washed out.** Pale stone and light wood blend together; the red banners lack the painting’s commanding presence. Use warmer, darker brown timber, stronger shadow beneath the battlements, and broader crimson banners with simple gold borders. Keep gold highlights concentrated on the weapon mounts.
+
+## the Storm Obelisk, level 1: a violet-runed stone on a pale cut-stone base with dark wooden posts and gold trim
+codex gpt-6-astra; A = after, B = before
+
+**A = Picture 2. B = Picture 3.**
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 4/10 |
+| Whole tower visible and well framed | 8/10 | 7/10 |
+| Shape and proportions true to the painting | 6/10 | 3/10 |
+| Colours and materials | 7/10 | 5/10 |
+
+**A wins clearly.** It reads as a standing runestone with timber supports and gold fittings. B reads more like a pointed rock pile with scattered gold pieces. Its narrowing silhouette loses the concept’s broad, substantial stone face.
+
+A is recognisable, but still feels like a simplified miniature of the concept rather than a convincing translation.
+
+**A’s three biggest remaining flaws:**
+
+1. **The stone is too rounded and regular.** The concept has an uneven, roughly hewn crown and broad angular shoulders; A looks closer to a rounded gravestone. Break up the crown, flatten some large faces, and give the shoulders an asymmetric outline.
+
+2. **The lightning rune loses its identity.** At phone size it reads as a small purple mark rather than the tower’s defining symbol. Enlarge and thicken the zigzag, deepen its violet border, and keep the surrounding glow tight enough to preserve the shape.
+
+3. **The supports and base lack weight.** The wooden posts read as small attachments, while the pale base becomes a thin scalloped ring. Thicken the front posts, broaden their gold bands, and make the foundation fewer, larger, visibly chunky cut-stone blocks.
+

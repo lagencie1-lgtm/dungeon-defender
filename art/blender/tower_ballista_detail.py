@@ -17,11 +17,11 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)
+args = sys.argv[sys.argv.index("--") + 1:]
+out, level = args[0], int(args[1])
 import sculpt as S  # noqa: E402
 import tower_kit as K  # noqa: E402
 
-args = sys.argv[sys.argv.index("--") + 1:]
-out, level = args[0], int(args[1])
 FRONT = -75
 rad = math.radians
 IRON = (0.47, 0.42, 0.45)
@@ -82,6 +82,43 @@ def place_all(objs, m):
         o.matrix_world = m @ o.matrix_world
 
 
+def l3_bow_strip(name, points, span, laminate=False):
+    """(2026-11-29, idea from Astra, gpt-6-astra: one joined chamfered strip per limb, so the bow's edge is a clean
+    sweep, not the scalloped edge of overlapping blocks.) Sizes per the coordinator: about twice the old iron
+    cross-section, 1.19 x 0.84 studs at the middle tapering to 0.54 x 0.38 at the ends (at least 4 px at 720p)"""
+    verts, faces = [], []
+    section = ((-0.8, -1), (0.8, -1), (1, -0.8), (1, 0.8),
+               (0.8, 1), (-0.8, 1), (-1, 0.8), (-1, -0.8))
+    for i, p in enumerate(points):
+        tangent = (points[min(i + 1, len(points) - 1)] - points[max(0, i - 1)]).normalized()
+        normal = Vector((-tangent.y, tangent.x, 0))
+        taper = max(0.0, 1.0 - abs(p.x) / (span / 2))
+        width, height = 0.54 + 0.65 * taper, 0.38 + 0.46 * taper
+        offset = 0.0
+        if laminate:
+            offset, width, height = height / 2 + 0.012, width * 0.5, 0.035
+        for u, v in section:
+            verts.append(tuple(p + normal * (u * width / 2) + Vector((0, 0, offset + v * height / 2))))
+    faces.append(tuple(reversed(range(8))))
+    for i in range(len(points) - 1):
+        for j in range(8):
+            faces.append((i * 8 + j, i * 8 + (j + 1) % 8,
+                          (i + 1) * 8 + (j + 1) % 8, (i + 1) * 8 + j))
+    faces.append(tuple((len(points) - 1) * 8 + j for j in range(8)))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    obj = K._link(name, mesh, BOW_WOOD if laminate else BOW_WOOD_LIGHT, tile=0.8)
+    if not laminate:
+        # Dark tips use material slots on the same continuous shell.
+        tip_mat = K.paint.material("_flat", TIP_DARK, 0.8)
+        obj.data.materials.append(tip_mat)
+        for face in mesh.polygons:
+            if face.center.x < -span * 0.46 or face.center.x > span * 0.46:
+                face.material_index = len(obj.data.materials) - 1
+    return obj
+
+
 def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_arc=100):
     """stock, bow, string and bolt, built at the origin pointing along +Y, then turned to the aim and tilted up.
     Round 2 (coordinator 2026-11-24, "a real bow with two arms, a string and a bolt on every level"): the bow is a big
@@ -89,6 +126,7 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
     as thick as the paintings draw it; the string runs from both tips back to the notch at the stock's rear; the bolt
     lies on top, iron head out front, red fletching at the back"""
     before = set(bpy.context.scene.objects)
+    LAMINATED = iron and level >= 3
     scale *= WEAPON_UP if level < 3 else 1.0   # (level 3's pair at 1.2 lost the blind judge, 5 against 6: it keeps its size)
     st = P["stock"] * scale
     span = st * 0.9   # (round 4: the bow spans about 0.9 of the stock)
@@ -124,13 +162,37 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
             taper = 1.0 - 0.55 * abs(mid.x) / (span / 2)
             yaw = math.atan2(d.y, d.x)
             w_ = 0.18 * span * taper   # (round 5b: 1.5 times thicker, so the arc reads at phone size)
-            if iron:   # flat, tapered iron
+            if LAMINATED:
+                continue   # level 3 uses one joined strip below
+            elif iron:   # flat, tapered iron
                 K.block(name + f"Arm{i}", tuple(mid), (d.length * 1.1, w_, w_ * 0.6), IRON, (0, 0, yaw), key=None, tile=0.8, bevel=0.02 * span)
             else:      # squared timber
                 K.block(name + f"Arm{i}", tuple(mid), (d.length * 1.1, w_, w_ * 0.9), BOW_WOOD_LIGHT, (0, 0, yaw), key=None, tile=0.8, bevel=0.02 * span)
+        if LAMINATED:
+            # Conservative phone estimate, including 45-degree foreshortening.
+            assert 0.38 * math.cos(rad(45)) * 26 >= 4, "L3 limb below 4px target"   # (1 stud ~ 26 px at 720p)
+            l3_bow_strip(name + "Bow", pts, span)
+            l3_bow_strip(name + "Lamination", pts[2:-2], span, laminate=True)
         K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), K.BRASS if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
         notch = (0, -st * 0.38, ztop + 0.01 * st)
-        for tip in (pts[0], pts[-1]):
+        tips = (pts[0], pts[-1])
+        if LAMINATED:   # recurve: each tip flicks forward again in three short dark segments; the string hooks on the flick
+            tips = []
+            for e, (a_, b_) in ((-1, (pts[1], pts[0])), (1, (pts[-2], pts[-1]))):
+                d0 = (b_ - a_).normalized()
+                q = b_.copy()
+                seg = (b_ - a_).length * 0.8
+                for j in range(3):
+                    dj = Matrix.Rotation(rad(28 * (j + 1)) * (-1 if e < 0 else 1), 3, "Z") @ d0
+                    q2 = q + dj * seg
+                    K.block(name + f"Curl{e}{j}", tuple((q + q2) / 2), (seg * 1.04, 0.54, 0.38), TIP_DARK, (0, 0, math.atan2(dj.y, dj.x)), key=None, tile=0.8, bevel=0.025)
+                    q = q2
+                tips.append(q)
+        for tip in tips:
+            if LAMINATED:   # iron tip caps; a pale cream cord three times the old one (coordinator; Astra wanted 0.16 studs)
+                K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.12 * span, 0.12 * span, 0.11 * span), IRON, key=None, tile=0.6, bevel=0.02 * span)
+                K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, 0.036 * st, 0.036 * st, STRING_CREAM, verts=8, end=False)
+                continue
             if iron:
                 K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.1 * span, 0.1 * span, 0.08 * span), TIP_DARK if level < 3 else K.BRASS, key=None, tile=0.6, bevel=0.015 * span)
             else:
@@ -139,7 +201,7 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
         # the bolt in the groove, iron head out front, small red fletching at its tail
         zb = sh / 2 + 0.03 * st
         K.limb(name + "Bolt", (0, -st * 0.38, zb), (0, st * 0.6, zb), 0.025 * st, 0.025 * st, WEAPON_DARK, verts=6, end=False)
-        K.cone(name + "Head", (0, st * (0.68 if level < 3 else 0.66), zb), (0.085 if level < 3 else 0.06) * st, (0.2 if level < 3 else 0.14) * st, STEEL if level < 3 else IRON, rot=(rad(-90), 0, 0), verts=4)
+        K.cone(name + "Head", (0, st * (0.68 if level < 3 else 0.69), zb), 0.085 * st, 0.2 * st, STEEL, rot=(rad(-90), 0, 0), verts=4)
         for s_ in (-1, 1):
             K.block(name + f"Fletch{s_}", (s_ * 0.03 * st, -st * 0.3, zb + 0.035 * st), (0.012 * st, 0.13 * st, 0.07 * st), RED, (0, s_ * rad(32), 0), key=None, bevel=0.0)
     # the layout gate (docs/tower-pipeline.md "pose against the object's layout"): the bow's tips level with each
@@ -153,7 +215,7 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
     m = Matrix.Translation(base) @ Matrix.Rotation(A + rad(yaw_off) - rad(90), 4, "Z") @ Matrix.Rotation(rad(P["pitch"]), 4, "X")
     place_all(made, m)
     BOWLINES.append([list(m @ q) for q in pts])   # (the bow's centre line in the world, for scripts/bow_gate.py)
-    return m @ Vector((0, st * (0.78 if level < 3 else 0.72), zb))   # (the bolt's iron head)
+    return m @ Vector((0, st * (0.78 if level < 3 else 0.79), zb))   # (the bolt's iron head)
 
 
 def trestle(base_z, h, spread, iron=False, scale=1.0):

@@ -5,8 +5,8 @@
 | ranger 3 | 80.1% | 26.4% | 10.4 | 0.91 |
 | ballista 1 | 67.5% | 26.0% | 16.7 | 0.74 |
 | ballista 2 | 70.1% | 19.6% | 17.0 | 0.73 |
-| ballista 3 | 83.1% | 16.1% | 11.2 | 0.77 |
-| storm 1 | 85.6% | 17.5% | 17.5 | 0.74 |
+| ballista 3 | 82.8% | 15.4% | 12.5 | 0.65 |
+| storm 1 | 88.0% | 13.3% | 14.1 | 0.65 |
 | storm 2 | 85.3% | 17.0% | 16.5 | 0.90 |
 | storm 3 | 81.6% | 16.7% | 14.9 | 1.02 |
 | flame 1 | 81.3% | 12.3% | 14.4 | 1.31 |
@@ -32,17 +32,17 @@ Codex as an outside art director: painting, 16-frame turntable and phone view pe
 
 | level | base and footing | trestle | stock and bolt | bow and string | level extras (gear, platform, bastion) | gold and iron fittings | whole | weakest |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 7.0 ±0.0 | 6.0 ±0.0 | 5.0 ±0.0 | 5.0 ±0.0 | 6.7 ±0.5 | 4.0 ±0.0 | 5.0 ±0.0 | The oversized, segmented bow and indistinct stock merge into a thin silhouette on phone; reshape the bow into a smooth, substantial wooden arc and give the stock and bolt clearer separation. |
-| 2 | 4.3 ±0.5 | 5.7 ±0.5 | 6.0 ±0.0 | 5.0 ±0.0 | 4.0 ±0.0 | 4.7 ±0.5 | 5.0 ±0.0 | The chunky square wooden base overwhelms the delicate mechanism at phone size; replace it with the concept’s low round stone footing and enlarge the gear and fittings. |
-| 3 | 6.0 ±0.0 | 4.3 ±0.5 | 5.7 ±0.5 | 2.3 ±0.5 | 5.0 ±0.0 | 5.0 ±1.0 | 4.3 ±0.5 | The bows and strings disappear at phone size, making the weapons read as flat beams; enlarge the curved limbs and thicken the strings to restore the ballista silhouette. |
+| 1 | 6.3 ±0.5 | 5.7 ±0.5 | 4.7 ±0.5 | 4.7 ±0.5 | 6.7 ±0.5 | 4.0 ±0.0 | 5.0 ±0.0 | The stock and bolt merge into a long, flat silhouette at phone size; thicken the wooden stock and give the bolt a contrasting shaft, larger arrowhead, and clearly visible red fletching. |
+| 2 | 4.7 ±0.5 | 6.0 ±0.0 | 6.0 ±0.0 | 6.0 ±1.0 | 4.0 ±0.0 | 5.0 ±0.0 | 5.0 ±0.0 | The solid wooden box and tiny, obscured mechanism erase the concept's open trestle silhouette; remove the box and enlarge the side gear and crank so they read at phone size. |
+| 3 | 6.3 ±0.5 | 4.7 ±0.5 | 5.3 ±0.5 | 3.7 ±0.5 | 4.7 ±0.5 | 5.0 ±0.0 | 4.7 ±0.5 | The bows collapse into thin, flat lines at phone size; give each bow a taller, thicker curved silhouette and strengthen the string contrast. |
 
 ### Storm Obelisk
 
 | level | base and footing | stone / skirt | obelisk body | runes | copper rings and horns | orb / rod | whole | weakest |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 7.0 ±0.0 | 5.0 ±0.0 | 6.0 ±0.0 | 3.0 ±0.0 | 3.7 ±0.5 | 2.0 ±0.0 | 4.0 ±0.0 | The oversized floating lightning assembly obscures the obelisk and breaks the concept's carved-stone silhouette; embed a simpler glowing rune directly into a flatter front face. |
-| 2 | 6.3 ±0.5 | 4.3 ±0.5 | 6.0 ±0.0 | 4.3 ±0.5 | 4.7 ±0.5 | 5.0 ±0.0 | 5.0 ±0.0 | The lower skirt is too busy and fragmented, losing the concept’s broad pale stone arches and strong dark timber supports; simplify and enlarge those shapes for a clear phone-size silhouette. |
-| 3 | 6.0 ±0.0 | 4.3 ±0.5 | 5.0 ±0.0 | 3.0 ±0.0 | 4.0 ±0.0 | 5.3 ±0.5 | 4.3 ±0.5 | The obelisk’s defining lightning rune disappears at phone size; enlarge and brighten it, and clear the rings away from its silhouette. |
+| 1 | 7.0 ±0.0 | 6.0 ±0.0 | 7.0 ±0.0 | 5.0 ±0.0 | 3.7 ±0.5 | 1.0 ±0.0 | 5.3 ±0.5 | The rune reads as a flat, jagged decal rather than a carved, glowing lightning bolt; recess it into the stone and give it a clean, luminous edge that remains legible at phone size. |
+| 2 | 6.7 ±0.5 | 4.7 ±0.5 | 6.3 ±0.5 | 4.3 ±0.5 | 5.0 ±0.0 | 5.3 ±0.5 | 5.3 ±0.5 | The runes lose the concept’s luminous purple diamonds and bold glow, so enlarge and brighten the complete rune motif for phone-size readability. |
+| 3 | 6.0 ±0.0 | 4.3 ±0.5 | 5.0 ±0.0 | 3.3 ±0.5 | 4.3 ±0.5 | 6.0 ±0.0 | 5.0 ±0.0 | The obelisk body and lightning rune lose the concept’s bold, readable silhouette at phone size; enlarge the rune and simplify the body into a darker, uninterrupted tapered face. |
 
 ### Flame Cannon
 

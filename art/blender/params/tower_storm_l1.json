@@ -4,5 +4,7 @@
  "foot_n": 10,
  "stone_w": 2.0,
  "stone_h": 4.4,
- "stone_d": 2.12
+ "stone_d": 2.12,
+ "face_tilt": 12,
+ "rune_size": 1.65
 }

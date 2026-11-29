@@ -315,7 +315,8 @@ local owned = { Swords = {}, Titles = {}, Towers = {} }
 local towerButtons = {}
 for i, towerType in Config.TowerOrder do
 	local info = Config.Towers[towerType]
-	local b = button({ Size = UDim2.fromOffset(BUTTON_W, 100), Text = "", LayoutOrder = i, Parent = towerBar })
+	local b = button({ Name = "Tower_" .. towerType, Size = UDim2.fromOffset(BUTTON_W, 100), Text = "", LayoutOrder = i,
+		Parent = towerBar }) -- (named: the tutorial makes the Ranger card glow)
 	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
 	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
@@ -679,6 +680,11 @@ make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyS
 	Parent = goalLabel })
 
 local function nextGoal()
+	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
+	local hint = player:GetAttribute("TutorialHint")
+	if hint then
+		return "Next: " .. hint
+	end
 	local s = GameState:GetAttribute("State")
 	local mapId = GameState:GetAttribute("Map") or "CursedForest"
 	local mapInfo = Config.Maps[mapId] or Config.Maps.CursedForest
@@ -686,9 +692,6 @@ local function nextGoal()
 		local free = player:GetAttribute("StatPointsFree") or 0
 		if free > 0 then
 			return "Next: spend your " .. free .. " stat point" .. (free == 1 and "" or "s") .. " (Heroes)"
-		end
-		if player:GetAttribute("TutorialDone") == false then
-			return "Next: start your first run" -- (a brand-new player: the tutorial shows where)
 		end
 		if (player:GetAttribute("Wins") or 0) == 0 then
 			return "Next: win a run to unlock the Engineer"
@@ -1213,7 +1216,7 @@ local function refreshTop()
 	local showGoal = goalLabel.Text ~= ""
 	-- phones in a run: the chip sits over the road ahead (a wall 30 studs down the road was hidden), so it shows
 	-- for GOAL_SECONDS when the goal changes, then leaves the road to the game (the wave bar still says the goal)
-	if isTouch and not inLobby and showGoal then
+	if isTouch and not inLobby and showGoal and not player:GetAttribute("TutorialHint") then
 		if goalLabel.Text ~= goalShownText then
 			goalShownText = goalLabel.Text
 			goalHideAt = os.clock() + GOAL_SECONDS
@@ -1318,6 +1321,7 @@ local function queueTop()
 	end)
 end
 GameState.AttributeChanged:Connect(queueTop)
+player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
 refreshTop()
 
 -- combo fades after a moment without kills

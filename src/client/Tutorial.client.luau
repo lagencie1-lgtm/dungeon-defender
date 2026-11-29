@@ -45,7 +45,7 @@ end
 local glow = make("Frame", { Name = "TutorialGlow", BackgroundTransparency = 1, Size = UDim2.new(1, 10, 1, 10),
 	Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 50, Active = false },
 	{ corner(12) })
-local glowStroke = make("UIStroke", { Color = Color3.fromRGB(255, 214, 110), Thickness = 3,
+local glowStroke = make("UIStroke", { Color = Color3.fromRGB(255, 214, 110), Thickness = 5, -- (3 read as the buttons' own gold border on the phone)
 	ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = glow })
 local hud = player:WaitForChild("PlayerGui"):WaitForChild("RealmGuardiansHud", 30)
 local function findButton(name)
@@ -72,7 +72,7 @@ end
 -- built from two mirrored wedges), always turned flat to the camera. The old single wedge was turned with
 -- its flat side to the camera, so on the phone it read as a floating gold square (Lemp, 2026-11-28).
 local ARROW_W, ARROW_TIP_H, ARROW_SHAFT_H, ARROW_DEPTH = 6.4, 4.8, 4.4, 1
-local ARROW_GOLD = Color3.fromRGB(240, 190, 80)
+local ARROW_GOLD = Color3.fromRGB(232, 160, 40) -- (deeper: 240,190,80 washed out to pale butter in daylight on the phone)
 local arrow = make("Model", { Name = "TutorialArrow", Parent = workspace })
 local function arrowPart(class, size)
 	return make(class, { Size = size, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false,
@@ -102,7 +102,7 @@ end
 
 local animateArrow = RunService.RenderStepped:Connect(function()
 	if glow.Parent then
-		glowStroke.Transparency = 0.15 + 0.35 * (0.5 + 0.5 * math.sin(os.clock() * 3))
+		glowStroke.Transparency = 0.05 + 0.3 * (0.5 + 0.5 * math.sin(os.clock() * 3))
 	end
 	if arrowTarget then
 		local t = os.clock()

@@ -676,6 +676,9 @@ goalLabel.BackgroundColor3 = Color3.fromRGB(58, 38, 24)
 goalLabel.BackgroundTransparency = 0.12
 make("UICorner", { CornerRadius = UDim.new(0, 8), Parent = goalLabel })
 make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), Parent = goalLabel })
+-- a new player's tutorial line is this same chip, a third bigger, so it reads at a glance next to the play
+-- (the phone pictures in reviews/tutorial: at the normal size it was the smallest text on screen)
+local goalScale = make("UIScale", { Scale = 1, Parent = goalLabel })
 make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	Parent = goalLabel })
 
@@ -1225,6 +1228,7 @@ local function refreshTop()
 		showGoal = os.clock() < goalHideAt
 	end
 	goalLabel.Visible = showGoal
+	goalScale.Scale = player:GetAttribute("TutorialHint") and 1.35 or 1
 	-- (in a run on PC and controller: at the top, just left of the run bar in the corner; under it the chip lay on the
 	-- road ahead)
 	goalLabel.AnchorPoint = (inLobby or isTouch) and Vector2.new(0.5, 0) or Vector2.new(1, 0)

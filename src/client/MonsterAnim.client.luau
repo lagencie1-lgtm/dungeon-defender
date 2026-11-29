@@ -786,9 +786,13 @@ local function animate(st, dt, now)
 	-- the planted foot, where it really ended up: the leg solve assumes an ideal leg, the real one is a little
 	-- slanted and uneven, which let the foot creep (0.09 studs a contact). Turn the planted leg by what is left so
 	-- the foot sits on the spot it landed on (one correction step, in the same frame).
-	if st.down then
+	-- (only for a leg that really has a foot and a thigh bone: a monster whose rig lacks one, or a look swapped while
+	-- a foot was down, skips the correction instead of erroring every frame; live v67 bug)
+	local plantFoot = st.down and st.joints["Foot" .. st.down]
+	local plantThigh = st.down and st.joints["UpperLeg" .. st.down]
+	if plantFoot and plantThigh and plantFoot.bone and plantFoot.bone.Parent then
 		local side = st.down
-		local foot = st.joints["Foot" .. side]
+		local foot = plantFoot
 		local p = foot.bone.TransformedWorldCFrame.Position
 		if side ~= st.plantSide or not st.plantPos then
 			st.plantSide, st.plantPos = side, p

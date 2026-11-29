@@ -272,7 +272,8 @@ else:
     side = Vector((-math.sin(a), math.cos(a), 0))
     for s in (-1, 1):
         c = side * (s * 0.7)
-        K.block(f"Cheek{s}", (c.x + side.x * s * 0.6, c.y + side.y * s * 0.6, top + 1.6), (1.1, 0.3, 1.2), K.BRASS, (0, 0, a), key="brass", tile=0.6, bevel=0.08)
+        # Full-size mounting plates seated in the housing, clear of the barrels.
+        K.block(f"Cheek{s}", (c.x + side.x * s * 0.6, c.y + side.y * s * 0.6, top + 0.95), (1.1, 0.3, 1.2), K.BRASS, (0, 0, a), key="brass", tile=0.6, bevel=0.08)
     chim = Vector((-math.cos(a), -math.sin(a), 0)) * 1.2 - side * 0.8
     K.lathe("Chimney", [(0.32, top + 1.0), (0.32, top + 2.6), (0.42, top + 2.65), (0.42, top + 2.85), (0.28, top + 2.85)], IRON_DARK, key=None, verts=12).matrix_world = \
         Matrix.Translation((chim.x, chim.y, 0))
@@ -281,7 +282,8 @@ else:
             K.ball(f"Smoke{k}", (chim.x + dx, chim.y, top + dz), r, (0.92, 0.9, 0.86), seg=10)
     muzzles = []
     for s in (-1, 1):
-        fr = aim_frame(P["barrel_z"], P["tilt"], side=s * P["barrel_r"] * 1.3)   # (two barrels side by side with a gap, not one)
+        # (2026-11-29, Astra point 1: the two barrels 1 px apart read as one lump: whole assemblies further apart)
+        fr = aim_frame(P["barrel_z"], P["tilt"], side=s * P["barrel_r"] * P.get("barrel_spacing", 1.7))
         barrel(f"Barrel{s}", fr, P["barrel_r"], P["barrel_len"], BRONZE_DARK, bands=3, rivets=False, thin=True)
         muzzles.append(fr @ Vector((0, 0, P["barrel_len"] * 0.85)))
 

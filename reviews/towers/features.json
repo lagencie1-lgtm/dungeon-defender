@@ -58,20 +58,18 @@
   }
  },
  "flame 3": {
-  "fails": [
-   "barrel-1/barrel1 gap 1.0 px (needs 4)"
-  ],
+  "fails": [],
   "gaps": {
-   "barrel-1/barrel1": 1.0
+   "barrel-1/barrel1": 7.0
   },
   "groups": {
    "barrel-1": {
-    "across": 56.7,
-    "covered": 0.029
+    "across": 61.1,
+    "covered": 0.051
    },
    "barrel1": {
-    "across": 58.7,
-    "covered": 0.074
+    "across": 60.7,
+    "covered": 0.076
    }
   }
  },

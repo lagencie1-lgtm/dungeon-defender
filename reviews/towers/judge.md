@@ -1673,3 +1673,50 @@ Its three biggest remaining flaws:
 2. **The rune is unreadable.** Put one large, bright violet lightning bolt on the camera-facing surface. Remove nearby small glowing details so the bolt survives at phone size.
 3. **The crown lacks presence.** Enlarge the orb and make the two gold prongs thicker and clearly separated. Leave a visible gap beneath the floating orb; use restrained violet glow to distinguish it from the gold cradle.
 
+
+# Round 8 (2026-11-29): Astra point 1 on Flame L3, kept
+
+Idea from Astra: the two barrels 0.44 studs further apart each (spacing 1.3 -> 1.7 barrel radii, barrels 1 -> 7 px apart at the run camera), the brass cheek plates lowered 0.65 studs into the housing. The fresh paint came out 24.6% bright yellow-orange in the film (gate 15%); toning the gold and barrel sheets (bright yellow-orange 30% darker) and the drum wood (orange 30% darker) took it to 13.7% over three more films (22.8, 19.3, 13.7). Both judges picked the new one at every step; final judging below. Ratings 4.3 -> 5.0, no part worse beyond the spread.
+
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its cannon barrels and gold bands read more clearly at phone size. B’s upper structure breaks into a cluttered mass, making the twin-cannon silhouette harder to recognize.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 4/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions | 5/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+**A’s three biggest remaining flaws:**
+
+1. **The twin cannons merge.** Separate their silhouettes and give both muzzles a clear, bright orange opening.
+2. **The wooden drum is too short and indistinct.** Make the lower body taller and broader, with large dark wood panels and three clearly spaced glowing windows.
+3. **Gold dominates the materials.** Darken the cannon barrels and wooden body; reserve bright gold for rims, bands and a few large rivets. This will restore the painting’s warm bronze-and-wood contrast.
+
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6-astra; A = after, B = before
+
+**A is better overall.** It reads as a twin-barrel flame tower. B reads as a jumble of bronze machinery, losing the concept’s strongest feature.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 8/10 | 5/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to the painting | 7/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+**A:** The two open muzzles give it a recognisable silhouette. The wooden drum, gold bands and pale foundation broadly match the painting. However, the lower tower looks compressed and excessively bright.
+
+**B:** Both barrels are harder to distinguish. The crowded central assembly obscures their length and makes the tower feel squat. Small metallic details compete instead of forming clear, substantial shapes.
+
+**A’s three biggest remaining flaws:**
+
+1. **The wooden drum lacks the painting’s height and weight.** Increase the drum’s height roughly 20%, preserving broad, dark wooden panels between the bands. It should feel like a substantial furnace supporting heavy artillery.
+
+2. **The furnace glow washes out the lower structure.** Reduce emission and bloom until individual windows remain distinct. Keep the wood dark brown and the foundation warm grey rather than luminous cream.
+
+3. **The barrels still merge into a busy gold cluster.** Separate their silhouettes slightly and simplify the small rings and fittings. Give each cannon a broad brown-bronze body, one thick gold muzzle rim and a clearly visible orange interior.
+

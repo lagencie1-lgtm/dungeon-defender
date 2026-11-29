@@ -17,7 +17,7 @@ every gap between groups at least 4 px. Ranger's group is its roof (its archers 
 | storm 3 | orb: 59.9 (1%), rune: 6.4 (75%) | orb/rune: 68.9 | FAIL: rune 6.4 px across (needs 12) |
 | flame 1 | barrel: 68.0 (3%) | - | ok |
 | flame 2 | barrel: 63.5 (22%) | - | ok |
-| flame 3 | barrel-1: 56.7 (3%), barrel1: 58.7 (7%) | barrel-1/barrel1: 1.0 | FAIL: barrel-1/barrel1 gap 1.0 px (needs 4) |
+| flame 3 | barrel-1: 61.1 (5%), barrel1: 60.7 (8%) | barrel-1/barrel1: 7.0 | ok |
 | frost 1 | crystals: 46.4 (7%) | - | ok |
 | frost 2 | crystals: 84.7 (8%), gem: 14.0 (1%) | crystals/gem: 1.0 | FAIL: crystals/gem gap 1.0 px (needs 4) |
 | frost 3 | crystals: 74.4 (2%), gem: 15.2 (5%) | crystals/gem: 1.0 | FAIL: crystals/gem gap 1.0 px (needs 4) |

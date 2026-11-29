@@ -11,7 +11,7 @@
 | storm 3 | 81.6% | 16.7% | 14.9 | 1.02 |
 | flame 1 | 81.3% | 12.3% | 14.4 | 1.31 |
 | flame 2 | 77.8% | 17.6% | 16.3 | 0.84 |
-| flame 3 | 78.9% | 21.2% | 20.2 | 0.77 |
+| flame 3 | 79.2% | 20.9% | 16.0 | 0.73 |
 | frost 1 | 88.0% | 11.5% | 11.6 | 1.02 |
 | frost 2 | 86.0% | 12.7% | 10.3 | 1.03 |
 | frost 3 | 79.4% | 23.3% | 11.5 | 0.96 |
@@ -48,9 +48,9 @@ Codex as an outside art director: painting, 16-frame turntable and phone view pe
 
 | level | base and footing | drum / boiler | barrel(s) | bore and fire | gold and bronze fittings | hopper, chimney, windows | whole | weakest |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 7.0 ±0.0 | 5.3 ±0.5 | 5.7 ±0.5 | 3.0 ±0.0 | 4.0 ±0.0 | 8.7 ±1.0 | 5.0 ±0.0 | The bore reads as a flat orange disk rather than a deep, fire-filled opening; add a dark recessed interior and layered flame shapes with a bright yellow core. |
-| 2 | 6.7 ±0.5 | 4.7 ±0.5 | 6.0 ±0.0 | 3.7 ±0.5 | 5.0 ±0.0 | 4.3 ±0.5 | 5.0 ±0.0 | The tower reads as a small cannon on a generic wooden drum rather than the concept's substantial braced machine; enlarge the barrel and add the prominent angled timber supports and gold pivots. |
-| 3 | 6.0 ±0.0 | 4.3 ±0.5 | 6.0 ±0.0 | 3.3 ±0.5 | 4.3 ±0.5 | 4.0 ±0.0 | 4.3 ±0.5 | The tower reads as a muddy wooden barrel with dark red muzzles rather than a powerful flame cannon; brighten and enlarge the fiery bores, strengthen the gold fittings, and simplify the boiler silhouette for phone size. |
+| 1 | 6.7 ±0.5 | 5.0 ±0.0 | 5.3 ±0.5 | 3.0 ±0.0 | 4.0 ±0.0 | 9.3 ±1.0 | 4.7 ±0.5 | The bore reads as a flat orange disc rather than a deep, fire-filled opening; add a dark inner rim and bold layered flames that remain visible at phone size. |
+| 2 | 6.0 ±0.0 | 4.3 ±0.5 | 6.0 ±0.0 | 4.0 ±0.0 | 5.0 ±0.0 | 4.3 ±0.5 | 5.0 ±0.0 | The model loses the concept's chunky, braced silhouette at phone size; enlarge the angled wooden supports and pivot caps, and simplify the drum so they remain visible. |
+| 3 | 6.7 ±0.5 | 5.0 ±0.0 | 5.7 ±0.5 | 3.0 ±0.0 | 5.0 ±0.0 | 4.0 ±0.0 | 5.0 ±0.0 | The barrels read as dark wooden tubes with red plugs instead of powerful fire cannons; enlarge and brighten the glowing orange-yellow bores so they read clearly at phone size. |
 
 ### Frost Crystal
 

@@ -8,5 +8,6 @@
  "barrel_len": 3.924,
  "tilt": 32,
  "barrel_z": 4.651,
- "aim": 85
+ "aim": 85,
+ "barrel_spacing": 1.7
 }

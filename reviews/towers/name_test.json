@@ -34,5 +34,29 @@
    "model": "codex gpt-6.1-terra",
    "tower": 100
   }
+ },
+ "rules_wi2 gpt-6-astra": {
+  "half": {
+   "level": 100,
+   "model": "codex gpt-6-astra",
+   "tower": 100
+  },
+  "phone": {
+   "level": 87,
+   "model": "codex gpt-6-astra",
+   "tower": 100
+  }
+ },
+ "rules_wi2 gpt-6.1-terra": {
+  "half": {
+   "level": 60,
+   "model": "codex gpt-6.1-terra",
+   "tower": 87
+  },
+  "phone": {
+   "level": 87,
+   "model": "codex gpt-6.1-terra",
+   "tower": 100
+  }
  }
 }

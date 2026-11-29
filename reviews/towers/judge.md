@@ -2034,3 +2034,88 @@ Both show the complete tower, but neither delivers the concept’s imposing mass
 
 3. **The gold and fire merge into yellow noise.** The base is especially harsh, while the bronze lacks broad, readable shading. Darken the bronze to warm brown, mute the gold, and confine the strongest yellow to the window centres and cannon interiors.
 
+
+# Round 12 (2026-11-29): level read at half size (coordinator: the upgrade must show on small phones)
+
+Ballista L2: the painting's brass gear and crank 1.5 times larger, thicker, on both sides of the trestle (the camera sees a tower from any side): both judges picked it (6 vs 5 each), rated 5.0 -> 5.3, no part worse: kept. Storm L3: the orb 1.1 -> 1.45 studs with four glowing violet-white arcs: both judges picked the old one (Astra: the pale orb with arcs "looks closer to a flower or crystal cluster"), orb rated 6.0 -> 5.0: reverted. Cold name test on the kept state (film wi2): Terra 100% / 87% at phone size, 87% / 60% at half size; Astra 100% / 87% and 100% / 100%. Terra's half-size level read swings between runs (73, 100, 87, 60% on four films), so one run is not a reliable measure. Pictures: reviews/towers/round11_12_before_after.png.
+
+## the Storm Obelisk, level 3: a tall violet-runed obelisk with copper rings and a big glowing orb crackling with lightning on top
+codex gpt-6.1-terra; A = before, B = after
+
+**A is better overall.** Its darker orb and cleaner silhouette feel closer to the concept. Both versions communicate “magical tower,” but neither yet reads clearly as the painted Storm Obelisk at phone size.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 5/10 | 4/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions | 4/10 | 4/10 |
+| Colours and materials | 5/10 | 4/10 |
+
+A’s three biggest remaining flaws:
+
+1. **The obelisk body disappears behind the rings.** Make the dark violet tapered shaft broader and more solid, and reduce the rings’ thickness so the central mass reads first.
+2. **The orb is too small and weak.** Enlarge it substantially, deepen its violet colour, and add a few bold lightning shapes that remain visible on a phone.
+3. **The front rune and material separation are lost.** Add one large, bright violet lightning rune on the front; darken the wood and stone around it while keeping the gold trim and copper rings distinct.
+
+## the Ballista, level 2: a big crossbow on an A-frame trestle on a raised timber platform, with a gold gear and cranks
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its crossbow and red-fletched bolt read more clearly at phone size, though neither version captures the painting’s sturdy trestle.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 6/10 | 5/10 |
+| Whole tower visible and well framed | 6/10 | 6/10 |
+| Shape and proportions | 4/10 | 4/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+The three biggest flaws in **A**:
+
+1. **The support looks spindly.** The painting has a broad, heavy A-frame; the game tower looks like a thin pole under a box. Widen the legs, thicken the beams and add a visible diagonal brace.
+2. **The gear and crank are lost.** They are a defining feature in the concept but barely register in the screenshot. Enlarge the gold gear and put a simple, dark-handled crank on the camera-facing side.
+3. **The crossbow is visually tangled.** The bow, string and bolt merge into a thin, noisy cluster. Thicken the bow limbs, simplify the string and give the red fletching a larger, clean silhouette.
+
+## the Storm Obelisk, level 3: a tall violet-runed obelisk with copper rings and a big glowing orb crackling with lightning on top
+codex gpt-6-astra; A = after, B = before
+
+| Criterion | A (Picture 2) | B (Picture 3) |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 7/10 |
+| Whole tower visible and well framed | 9/10 | 9/10 |
+| Shape and proportions true to the painting | 5/10 | 6/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+**B is better overall.** Its orb reads as a cleaner purple sphere, and the tower’s upper silhouette is more coherent. A’s pale, fragmented orb looks closer to a flower or crystal cluster. Both show the complete tower, but neither captures the painting’s heavy, imposing obelisk.
+
+**B’s three biggest remaining flaws:**
+
+1. **The body looks like a skinny framework wrapped in hoops.** The painting has a broad, solid, tapered stone shaft; here, the copper rings dominate. Widen the shaft, especially through its middle and lower sections, and pull the rings closer to its surface.
+
+2. **The signature lightning rune disappears.** Tiny purple patches cannot carry the tower’s identity at phone size. Give the camera-facing panel one large, uninterrupted violet lightning bolt. Increase its contrast against darker, quieter stone and keep metalwork clear of it.
+
+3. **The crown lacks electrical power.** The orb is undersized relative to the surrounding hardware, with no clearly readable lightning. Enlarge it roughly 25%, deepen its violet core, and add two or three thick, bright lightning arcs. Simplify the gold supports so they cradle the sphere without obscuring it.
+
+## the Ballista, level 2: a big crossbow on an A-frame trestle on a raised timber platform, with a gold gear and cranks
+codex gpt-6-astra; A = before, B = after
+
+**B is better overall, but only slightly.** It reads more clearly as a large crossbow. Neither captures the painting’s sturdy construction convincingly.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 6/10 |
+| Whole tower visible and well framed | 7/10 | 7/10 |
+| Shape and proportions true to the painting | 4/10 | 5/10 |
+| Colours and materials | 5/10 | 5/10 |
+
+**A:** The weapon looks narrow and cluttered. Its thin diagonal pieces compete with the main wooden stock, making the firing direction harder to read. The base is visible, but the supporting structure has little presence.
+
+**B:** The wider, more continuous bow silhouette makes the weapon easier to recognise. However, the tower still reads as a delicate mechanism perched on a box, rather than the painting’s heavy siege engine.
+
+**B’s three biggest remaining flaws:**
+
+1. **The A-frame trestle barely reads.** The painting has thick, splayed legs and a strong triangular opening. Thicken and spread the legs, enlarge that opening, and give the front feet substantial iron shoes.
+
+2. **The crossbow lacks mass.** Thin strings and bright edges dominate the chunky wooden stock. Thicken the stock and bow limbs; simplify the string silhouette and enlarge the gold limb brackets.
+
+3. **The materials merge into orange and yellow.** Darken the wood, make iron visibly grey, and reserve bright gold for fittings. Enlarge the side gear and crank so they remain identifiable at phone size.
+

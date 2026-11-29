@@ -10,7 +10,7 @@ every gap between groups at least 4 px. Ranger's group is its roof (its archers 
 | ranger 2 | roof: 141.5 (1%) | - | ok |
 | ranger 3 | roof: 128.0 (2%) | - | ok |
 | ballista 1 | bowW: 28.0 (11%) | - | ok |
-| ballista 2 | bowW: 25.2 (10%) | - | ok |
+| ballista 2 | bowW: 25.2 (12%) | - | ok |
 | ballista 3 | bowW-1: 32.0 (6%), bowW1: 32.0 (6%) | bowW-1/bowW1: 1.0 | FAIL: bowW-1/bowW1 gap 1.0 px (needs 4) |
 | storm 1 | rune: 5.6 (60%) | - | FAIL: rune 5.6 px across (needs 12) |
 | storm 2 | rune: 7.2 (56%) | - | FAIL: rune 7.2 px across (needs 12) |
@@ -31,3 +31,6 @@ at the phone's size and at half size. Targets: 90% right tower, 80% right tower 
 |---|---|---|
 | rules_we4 gpt-6-astra | 100% / 100% | 100% / 87% |
 | rules_we4 gpt-6.1-terra | 100% / 100% | 100% / 73% |
+| rules_wh1 gpt-6.1-terra | 100% / 100% | 100% / 100% |
+| rules_wi2 gpt-6-astra | 100% / 87% | 100% / 100% |
+| rules_wi2 gpt-6.1-terra | 100% / 87% | 87% / 60% |

@@ -275,23 +275,27 @@ if level in (1, 2):
     if level == 2:
         # round 5 (coordinator 2026-11-24, as painted): a small gold gear with teeth beside the stock's pivot, about a
         # third of the trestle's height across, on the side the camera sees, with two crank handles on its axle
-        r = (P["leg_h"] + 0.75) / 4.3   # (2026-11-26: larger, the painting's level 2 mark that level 1 doesn't have)
-        c = -SIDE * (P["leg_spread"] * 0.75 + 0.45) - FWD * 0.15 + Vector((0, 0, top - 0.45))   # (outside the A-frame on that side)
-        ax = Matrix.Translation(c) @ Matrix.Rotation(rad(90), 4, Vector((FWD.x, FWD.y, 0)))
-        g = K.lathe("Gear", [(0.0, -0.12), (r, -0.12), (r, 0.12), (0.0, 0.12)], K.BRASS, key="brass", verts=24)
-        g.matrix_world = ax
-        for k in range(12):   # the teeth
-            a_ = k * math.pi / 6
-            d = FWD * math.cos(a_) + Vector((0, 0, math.sin(a_)))
-            K.block(f"Tooth{k}", tuple(c + d * (r + 0.07)), (0.16, 0.22, 0.16), K.BRASS, (0, 0, 0), key="brass", tile=0.5, bevel=0.03)
-        K.ball("GearHub", tuple(c - SIDE * 0.14), r * 0.35, K.BRASS, seg=10)
-        K.limb("Axle", tuple(c + SIDE * 0.5), tuple(c - SIDE * 0.55), 0.08, 0.08, IRON, verts=8)
-        e = c - SIDE * 0.55
-        bar0, bar1 = e + Vector((0, 0, r * 1.1)), e - Vector((0, 0, r * 1.1))
-        K.limb("CrankBar", tuple(bar0), tuple(bar1), 0.07, 0.07, IRON, verts=6)
-        for q in (bar0, bar1):   # the two handles
-            K.limb(f"Handle{q.z:.1f}", tuple(q), tuple(q - SIDE * 0.3), 0.06, 0.06, IRON, verts=6)
-            K.ball(f"Knob{q.z:.1f}", tuple(q - SIDE * 0.36), 0.13, K.BRASS, seg=8)
+        # (2026-11-29, coordinator: at half phone size a judge mixed up levels 1 and 2. The painting's level 2 mark is the
+        # brass gear with its crank: now 1.5 times larger, thicker, on BOTH sides (the camera sees a tower from any
+        # side), with a heavy crank, so level 2 has a round brass shape level 1 never has)
+        r = 1.5 * (P["leg_h"] + 0.75) / 4.3
+        for side_ in (-1, 1):
+            c = side_ * SIDE * (P["leg_spread"] * 0.75 + 0.55) - FWD * 0.15 + Vector((0, 0, top - 0.45))   # (outside the A-frame)
+            ax = Matrix.Translation(c) @ Matrix.Rotation(rad(90), 4, Vector((FWD.x, FWD.y, 0)))
+            g = K.lathe(f"Gear{side_}", [(0.0, -0.18), (r, -0.18), (r, 0.18), (0.0, 0.18)], K.BRASS, key="brass", verts=24)
+            g.matrix_world = ax
+            for k in range(10):   # the teeth, fewer and bigger
+                a_ = k * math.pi / 5
+                d = FWD * math.cos(a_) + Vector((0, 0, math.sin(a_)))
+                K.block(f"Tooth{side_}{k}", tuple(c + d * (r + 0.1)), (0.3, 0.36, 0.26), K.BRASS, (0, 0, 0), key="brass", tile=0.5, bevel=0.04)
+            K.ball(f"GearHub{side_}", tuple(c + side_ * SIDE * 0.2), r * 0.35, K.BRASS, seg=10)
+            K.limb(f"Axle{side_}", tuple(c - side_ * SIDE * 0.5), tuple(c + side_ * SIDE * 0.6), 0.12, 0.12, IRON, verts=8)
+            e = c + side_ * SIDE * 0.6
+            bar0, bar1 = e + Vector((0, 0, r * 1.05)), e - Vector((0, 0, r * 1.05))
+            K.limb(f"CrankBar{side_}", tuple(bar0), tuple(bar1), 0.12, 0.12, IRON, verts=6)
+            for q in (bar0, bar1):   # the two handles
+                K.limb(f"Handle{side_}{q.z:.1f}", tuple(q), tuple(q + side_ * SIDE * 0.4), 0.1, 0.1, IRON, verts=6)
+                K.ball(f"Knob{side_}{q.z:.1f}", tuple(q + side_ * SIDE * 0.48), 0.2, K.BRASS, seg=8)
 else:
     # the bastion: cut stone wall, crenellations, a wooden deck, three red banners
     K.stone_wall("Wall", fz, fz + P["wall_h"], P["wall_r"] * 1.18, P["wall_r"], 4, 13, depth=0.5)   # (wide at the foot, as painted)

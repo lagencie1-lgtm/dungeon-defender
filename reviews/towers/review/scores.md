@@ -4,7 +4,7 @@
 | ranger 2 | 74.0% | 32.2% | 9.8 | 1.13 |
 | ranger 3 | 80.1% | 26.4% | 10.4 | 0.91 |
 | ballista 1 | 67.5% | 26.0% | 16.7 | 0.74 |
-| ballista 2 | 70.1% | 19.6% | 17.0 | 0.73 |
+| ballista 2 | 71.3% | 19.3% | 15.6 | 0.82 |
 | ballista 3 | 82.8% | 15.4% | 12.5 | 0.65 |
 | storm 1 | 88.0% | 13.3% | 14.1 | 0.65 |
 | storm 2 | 85.3% | 17.0% | 16.5 | 0.90 |
@@ -33,7 +33,7 @@ Codex as an outside art director: painting, 16-frame turntable and phone view pe
 | level | base and footing | trestle | stock and bolt | bow and string | level extras (gear, platform, bastion) | gold and iron fittings | whole | weakest |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 6.3 ±0.5 | 5.7 ±0.5 | 4.7 ±0.5 | 4.7 ±0.5 | 6.7 ±0.5 | 4.0 ±0.0 | 5.0 ±0.0 | The stock and bolt merge into a long, flat silhouette at phone size; thicken the wooden stock and give the bolt a contrasting shaft, larger arrowhead, and clearly visible red fletching. |
-| 2 | 4.7 ±0.5 | 6.0 ±0.0 | 6.0 ±0.0 | 6.0 ±1.0 | 4.0 ±0.0 | 5.0 ±0.0 | 5.0 ±0.0 | The solid wooden box and tiny, obscured mechanism erase the concept's open trestle silhouette; remove the box and enlarge the side gear and crank so they read at phone size. |
+| 2 | 5.3 ±0.5 | 6.0 ±0.0 | 6.7 ±0.5 | 6.0 ±0.0 | 4.0 ±0.0 | 5.0 ±0.0 | 5.3 ±0.5 | The gear and side fittings merge into a flat yellow mass at phone size; give the gear a distinct toothed silhouette, darker recesses, and a clearly separated crank. |
 | 3 | 6.3 ±0.5 | 4.7 ±0.5 | 5.3 ±0.5 | 3.7 ±0.5 | 4.7 ±0.5 | 5.0 ±0.0 | 4.7 ±0.5 | The bows collapse into thin, flat lines at phone size; give each bow a taller, thicker curved silhouette and strengthen the string contrast. |
 
 ### Storm Obelisk

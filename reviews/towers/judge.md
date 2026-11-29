@@ -1989,3 +1989,48 @@ Both show the tower from chimney to foundation, but the tower is small enough th
 
 3. **The brass looks yellow and glittery rather than heavy and painted.** Tiny bright accents compete across the silhouette. Shift the main metal towards ochre bronze, deepen the undersides to brown, and reserve pale gold highlights for a few broad upper edges.
 
+
+# Round 11 (2026-11-29): Flame L3 bore alone (from Astra round 10), kept
+
+Idea from Astra, level 3 only: brighter orange-red fire tongues in the bores and one broad gold band per barrel instead of three; paint toned as in round 8. Both judges picked it (Terra 6 = 6 reads, better overall for the chunkier barrels; Astra 7 vs 6). Bore and fire 3.0 -> 5.0, no part worse; bright yellow-orange 14.9% (gate 15%). Cold name test on this film: 100% tower and level at phone and half size (Terra). Note: local rebuilds of reverted levels do not reproduce the UV layout their paint was made for (Flame L2 turntable came out scrambled and rated 4.0); the original model files were copied back from the shared tree; Ballista L3 has no saved original, so its local turntable and rating are unreliable until it is next rebuilt and repainted.
+
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 6/10 |
+| Whole tower visible and well framed | 6/10 | 6/10 |
+| Shape and proportions true to the painting | 5/10 | 4/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+**A is better overall.** Its shorter barrels give it a chunkier silhouette closer to the concept. B’s long, heavily ringed barrels dominate the tower and make the twin-cannon arrangement harder to read.
+
+A’s three biggest remaining flaws:
+
+1. **The twin barrels merge into a dark cluster.** Separate their tips more clearly and give each a distinct bright opening.
+2. **The wooden drum is too short and busy.** Make it taller and broader, with fewer, larger gold bands and clearly spaced glowing windows.
+3. **The tower gets lost against the tree.** Give its upper silhouette a clearer outline and simplify the small protruding details so the cannons and chimney read at phone size.
+
+## the Flame Cannon, level 3: twin bronze cannons on a tall banded wooden drum with glowing windows
+codex gpt-6-astra; A = after, B = before
+
+**A is better overall.** Its broader, less cluttered barrels come closer to the painting’s heavy bronze cannons. B’s extra bright rings make the barrels look segmented and weaken their silhouette at phone size.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7 | 6 |
+| Whole tower visible and well framed | 8 | 8 |
+| Shape and proportions true to the painting | 6 | 5 |
+| Colours and materials | 6 | 5 |
+
+Both show the complete tower, but neither delivers the concept’s imposing mass. They read as small furnace turrets rather than heavy twin artillery.
+
+**A’s three biggest remaining flaws:**
+
+1. **The wooden drum loses its bulk.** The lower tower reads as a bright, busy pedestal instead of a tall, solid wooden body. Widen the drum, give its dark wooden panels more uninterrupted area, and make the upper gold belt one clear, thick shape.
+
+2. **The cannon mouths lack the painting’s dominance.** The concept leads with two huge, thick-lipped openings; here they feel comparatively small. Enlarge both mouths and their rims, keeping enough separation that each opening reads clearly.
+
+3. **The gold and fire merge into yellow noise.** The base is especially harsh, while the bronze lacks broad, readable shading. Darken the bronze to warm brown, mute the gold, and confine the strongest yellow to the window centres and cannon interiors.
+

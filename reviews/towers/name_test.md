@@ -130,3 +130,47 @@ right tower 15/15 (100%, target 90%), right tower and level 13/15 (87%, target 8
 | Flame Cannon 3 | Flame Cannon 3 | yes | yes |
 | Storm Obelisk 3 | Storm Obelisk 3 | yes | yes |
 
+## cold, phone size: rules_wh1 (codex gpt-6.1-terra)
+
+right tower 15/15 (100%, target 90%), right tower and level 15/15 (100%, target 80%)
+
+| shown | named | tower | level |
+|---|---|---|---|
+| Ranger (archer tower) 3 | Ranger 3 | yes | yes |
+| Frost Crystal 2 | Frost Crystal 2 | yes | yes |
+| Ballista 1 | Ballista 1 | yes | yes |
+| Frost Crystal 3 | Frost Crystal 3 | yes | yes |
+| Ballista 3 | Ballista 3 | yes | yes |
+| Storm Obelisk 3 | Storm Obelisk 3 | yes | yes |
+| Flame Cannon 1 | Flame Cannon 1 | yes | yes |
+| Ranger (archer tower) 1 | Ranger 1 | yes | yes |
+| Storm Obelisk 1 | Storm Obelisk 1 | yes | yes |
+| Flame Cannon 2 | Flame Cannon 2 | yes | yes |
+| Frost Crystal 1 | Frost Crystal 1 | yes | yes |
+| Flame Cannon 3 | Flame Cannon 3 | yes | yes |
+| Storm Obelisk 2 | Storm Obelisk 2 | yes | yes |
+| Ranger (archer tower) 2 | Ranger 2 | yes | yes |
+| Ballista 2 | Ballista 2 | yes | yes |
+
+## cold, half size: rules_wh1 (codex gpt-6.1-terra)
+
+right tower 15/15 (100%, target 90%), right tower and level 15/15 (100%, target 80%)
+
+| shown | named | tower | level |
+|---|---|---|---|
+| Frost Crystal 3 | Frost Crystal 3 | yes | yes |
+| Storm Obelisk 2 | Storm Obelisk 2 | yes | yes |
+| Ranger (archer tower) 3 | Ranger 3 | yes | yes |
+| Storm Obelisk 1 | Storm Obelisk 1 | yes | yes |
+| Frost Crystal 1 | Frost Crystal 1 | yes | yes |
+| Ranger (archer tower) 1 | Ranger 1 | yes | yes |
+| Ballista 2 | Ballista 2 | yes | yes |
+| Frost Crystal 2 | Frost Crystal 2 | yes | yes |
+| Storm Obelisk 3 | Storm Obelisk 3 | yes | yes |
+| Ballista 3 | Ballista 3 | yes | yes |
+| Ranger (archer tower) 2 | Ranger 2 | yes | yes |
+| Flame Cannon 1 | Flame Cannon 1 | yes | yes |
+| Flame Cannon 2 | Flame Cannon 2 | yes | yes |
+| Ballista 1 | Ballista 1 | yes | yes |
+| Flame Cannon 3 | Flame Cannon 3 | yes | yes |
+

@@ -114,9 +114,9 @@ def barrel(name, frame, r, length, color, bands=3, rivets=True, fire=True, thin=
         back = K.lathe(name + "Breech", [(0.01, -length * 0.42), (r * 0.6, -length * 0.4), (r * 0.85, -length * 0.35)], color, key=None, verts=24, cap=False)
         back.matrix_world = frame
         mouth.matrix_world = frame
-        for k in range(bands):   # a few broad gold bands
-            zb = -length * 0.2 + k * length * 0.32
-            b = K.lathe(f"{name}Band{k}", [(r * 1.02, zb), (r * 1.1, zb + 0.05), (r * 1.1, zb + 0.32), (r * 1.02, zb + 0.37)], K.BRASS, key=None, verts=24, cap=False)
+        for k in range(bands):   # a few broad gold bands (one band: in the middle of the tube, a little wider)
+            zb = -length * 0.2 + k * length * 0.32 if bands > 1 else length * 0.12 - 0.06
+            b = K.lathe(f"{name}Band{k}", [(r * 1.02, zb), (r * 1.1, zb + 0.05), (r * 1.1, zb + (0.44 if bands == 1 else 0.32)), (r * 1.02, zb + (0.49 if bands == 1 else 0.37))], K.BRASS, key=None, verts=24, cap=False)
             b.matrix_world = frame
         if rivets:
             for k in range(10):
@@ -132,7 +132,10 @@ def barrel(name, frame, r, length, color, bands=3, rivets=True, fire=True, thin=
         if FIRE_LAYERS:
             import random
             frng = random.Random(len(name))
-            for layer, (n_, rr_, hh_, col) in enumerate(((6, 0.24, 0.2, (0.62, 0.09, 0.04)), (4, 0.17, 0.17, (0.86, 0.24, 0.04)))):
+            # (2026-11-29, idea from Astra, level 3 only: brighter orange-red tongues read as fire in the bore at phone
+            # size, bore and fire rated 3.0 -> 4.7; levels 1-2 keep the deep red, a brighter level 1 bore read greenish)
+            tongues = ((0.95, 0.22, 0.04), (1.0, 0.44, 0.06)) if level == 3 else ((0.62, 0.09, 0.04), (0.86, 0.24, 0.04))
+            for layer, (n_, rr_, hh_, col) in enumerate(((6, 0.24, 0.2, tongues[0]), (4, 0.17, 0.17, tongues[1]))):
                 made_ = []
                 for k_ in range(n_):
                     ang = 2 * math.pi * (k_ + 0.5 * layer) / n_ + frng.uniform(-0.2, 0.2)
@@ -170,7 +173,7 @@ def barrel(name, frame, r, length, color, bands=3, rivets=True, fire=True, thin=
         # (round 2: a small flame glowing inside the bore, not a flat disc: a short cone just inside the mouth)
         tongue = K.cone(name + "Flame", (0, 0, length * 0.72), r * 0.6, length * 0.22, (1.0, 0.75, 0.2), verts=10)
         tongue.matrix_world = frame @ tongue.matrix_world
-        S.glow(tongue, (1.0, 0.72, 0.2))
+        S.glow(tongue, (1.0, 0.46, 0.08) if level == 3 else (1.0, 0.72, 0.2))
 
 
 def footing():
@@ -284,7 +287,7 @@ else:
     for s in (-1, 1):
         # (2026-11-29, Astra point 1: the two barrels 1 px apart read as one lump: whole assemblies further apart)
         fr = aim_frame(P["barrel_z"], P["tilt"], side=s * P["barrel_r"] * P.get("barrel_spacing", 1.7))
-        barrel(f"Barrel{s}", fr, P["barrel_r"], P["barrel_len"], BRONZE_DARK, bands=3, rivets=False, thin=True)
+        barrel(f"Barrel{s}", fr, P["barrel_r"], P["barrel_len"], BRONZE_DARK, bands=1, rivets=False, thin=True)   # (Astra: one broad band, the barrel reads as one clean tube)
         muzzles.append(fr @ Vector((0, 0, P["barrel_len"] * 0.85)))
 
 if not os.environ.get("HTD_FAST"):

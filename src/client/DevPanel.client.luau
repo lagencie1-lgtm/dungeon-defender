@@ -46,9 +46,10 @@ local gui = make("ScreenGui", { Name = "DevPanel", ResetOnSpawn = false, Display
 local root = make("Frame", { Name = "Root", BackgroundTransparency = 1, Parent = gui })
 Ui.fitRoot(gui, root, 520, 330)
 
--- the tab: small, on the right edge in the middle, away from the hero buttons and the joystick
-local tab = button({ Name = "DevTab", Size = UDim2.fromOffset(52, 44), Position = UDim2.new(1, -4, 0.5, -60),
-	AnchorPoint = Vector2.new(1, 0.5), Text = "DEV", BackgroundColor3 = Color3.fromRGB(90, 40, 40), ZIndex = 2, Parent = root })
+-- the tab: small, in the top right corner. (It sat on the right edge in the middle, right over the phone's Sword
+-- button, and hid the tutorial's glow on it: reviews/tutorial/iphone_new-5-Sword.jpg, 2026-11-29)
+local tab = button({ Name = "DevTab", Size = UDim2.fromOffset(52, 36), Position = UDim2.new(1, -4, 0, 4),
+	AnchorPoint = Vector2.new(1, 0), Text = "DEV", BackgroundColor3 = Color3.fromRGB(90, 40, 40), ZIndex = 2, Parent = root })
 Gamepad.Hint(tab, Enum.KeyCode.ButtonR3, UDim2.fromOffset(2, 2))
 
 local COLS, CELL_W, CELL_H, GAP = 2, 170, 52, 8

@@ -77,3 +77,21 @@ A’s three biggest remaining flaws:
 1. **The crowns repeat too much.** Similar clustered shapes make neighboring trees feel copied. Create several distinct crown profiles: tall and narrow, broad and flat, and irregular or broken.
 2. **The lighting is patchy rather than directional.** Bright yellow-green spots appear across the crowns without a consistent shadow side. Establish one light direction and group darker, cooler foliage underneath and on the opposite side.
 3. **Some crowns sit like caps on trunks.** Branches are often hidden or end abruptly at the foliage. Add a few visible, tapered limbs that fork into the major crown masses, especially on foreground trees.
+
+## Judge (blind: A = OLD, B = NEW; codex gpt-6.1-terra)
+Files: trees6-forest-overview-game.jpg, paint1-forest-overview-game.jpg, trees6-forest-hero-game.jpg, paint1-forest-hero-game.jpg
+
+**B is better overall, narrowly.** Across both views, its warmer trunks and slightly clearer foliage highlights give it more of a painted fantasy feel. The crown design is still very similar in both sets, so neither is a decisive improvement in shape.
+
+| View | Set | Painted look | Shape | Light | Fit |
+|---|---|---:|---:|---:|---:|
+| Overview | A | 5/10 | 5/10 | 6/10 | 6/10 |
+| Overview | B | 6/10 | 5/10 | 7/10 | 7/10 |
+| Hero | A | 5/10 | 6/10 | 6/10 | 6/10 |
+| Hero | B | 6/10 | 6/10 | 7/10 | 7/10 |
+
+B’s three biggest remaining flaws:
+
+1. **The crowns still look like clusters of shiny green balls.** Replace some round lobes with broader, irregular leaf masses; soften the bright yellow-green patches and break them into smaller, directional brush marks.
+2. **The canopy structure feels repetitive.** Make a few larger branches visible beneath the foliage, then vary crown width, height and gaps so neighbouring trees have distinct silhouettes.
+3. **The lighting is too patchy.** Establish one consistent light direction: keep the upper light-facing masses warm, and group the undersides and interior foliage into larger, cooler shadows.

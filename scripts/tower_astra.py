@@ -57,7 +57,7 @@ anticipation before a shot). Plain English, under 300 words."""
 def copy_builder(kind, level, work):
     os.makedirs(os.path.join(work, "params"), exist_ok=True)
     blender = os.path.join(ROOT, "art", "blender")
-    for f in (f"tower_{kind}_detail.py", "tower_kit.py", "sculpt.py"):
+    for f in (f"tower_{kind}_detail.py", "tower_kit.py", "sculpt.py", "feature_px.py"):
         shutil.copy(os.path.join(blender, f), os.path.join(work, f))
     shutil.copy(os.path.join(blender, "params", f"tower_{kind}_l{level}.json"), os.path.join(work, "params"))
 

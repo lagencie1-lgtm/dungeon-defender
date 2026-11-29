@@ -1,0 +1,39 @@
+--- repo/tower_ballista_detail.py
++++ astra/tower_ballista_detail.py
+@@ -19,6 +19,9 @@
+ sys.path.append(HERE)
+ args = sys.argv[sys.argv.index("--") + 1:]
+ out, level = args[0], int(args[1])
++# Isolated L3 review copies still use the project's painting/export utilities.
++if level == 3:
++    sys.path.append(os.path.abspath(os.path.join(HERE, "../../../art/blender")))
+ import sculpt as S  # noqa: E402
+ import tower_kit as K  # noqa: E402
+ 
+@@ -173,7 +176,10 @@
+             assert 0.38 * math.cos(rad(45)) * 26 >= 4, "L3 limb below 4px target"   # (1 stud ~ 26 px at 720p)
+             l3_bow_strip(name + "Bow", pts, span)
+             l3_bow_strip(name + "Lamination", pts[2:-2], span, laminate=True)
+-        K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), K.BRASS if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
++        # L3's continuous limb is already seated on the stock: the extra block
++        # masks its centre at phone size. Keep the older levels' mounting blocks.
++        if level < 3:
++            K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), K.BRASS if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
+         notch = (0, -st * 0.38, ztop + 0.01 * st)
+         tips = (pts[0], pts[-1])
+         if LAMINATED:   # recurve: each tip flicks forward again in three short dark segments; the string hooks on the flick
+--- repo/params\tower_ballista_l3.json
++++ astra/params\tower_ballista_l3.json
+@@ -8,11 +8,11 @@
+  "stock": 2.6,
+  "aim": 75,
+  "pitch": 0.0,
+- "gap": 2.81,
++ "gap": 3.16,
+  "bend": 1.0,
+  "thick": 1.2,
+  "roll": 50.749,
+  "wscale": 2.1,
+  "splay": 35,
+  "half_arc": 80
+-}+}

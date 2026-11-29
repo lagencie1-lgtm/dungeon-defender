@@ -1572,3 +1572,104 @@ A is recognisable, but still feels like a simplified miniature of the concept ra
 
 3. **The supports and base lack weight.** The wooden posts read as small attachments, while the pale base becomes a thin scalloped ring. Thicken the front posts, broaden their gold bands, and make the foundation fewer, larger, visibly chunky cut-stone blocks.
 
+
+# Round 7 (2026-11-29): Astra point 1 (defining feature big and separate), both reverted
+
+Ideas from Astra: Ballista L3 weapons 0.35 studs further apart and the brass bow blocks removed (bows 1 -> 8 px apart, feature gate passes); Storm L3 a bold rune on all four obelisk faces, copper rings moved down to 3%/15%, diamonds removed (rune 6.4 -> 26.4 px, gate passes). Ballista: both judges picked the new one, but the 3-run ratings dropped bows 3.7 -> 3.0 and trestle 4.7 -> 4.0 (beyond the spread): reverted. Storm: both judges picked the old one (the runes made the body thin and broken), rated 5.0 -> 4.0: reverted. Blind name-the-tower test on film wd1: 15/15 tower and level for both gpt-6.1-terra and gpt-6-astra.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6.1-terra; A = before, B = after
+
+**B is better overall.** Both read as a stone ballista tower, but B’s two crossbows are easier to distinguish at phone size.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower | 6/10 | 7/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions | 5/10 | 6/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+B’s three biggest remaining flaws:
+
+1. **The crossbows feel thin and fragmented.** Enlarge and thicken the wooden stocks and bow arms; simplify small fittings so each weapon has one clear silhouette.
+2. **The bastion is too squat and the banners are tiny.** Give the stone base more height and add a broad central red banner that reaches well down the front.
+3. **The materials look bright and noisy.** Warm and darken the wood, give the stone larger, quieter blocks, and reserve bright gold for a few prominent fittings.
+
+## the Storm Obelisk, level 3: a tall violet-runed obelisk with copper rings and a floating glowing orb
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 6/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions | 4/10 | 5/10 |
+| Colours and materials | 5/10 | 6/10 |
+
+**B is better overall.** Its stacked copper rings and purple orb make the tower easier to identify, though the body is too thin and fragmented to match the painting.
+
+The three biggest flaws in B:
+
+1. **The obelisk barely reads as a solid shape.** Widen the tapered stone shaft and fill the gaps between its supports so it forms one strong, dark silhouette.
+2. **The lightning rune is lost.** Put one large, bright violet lightning bolt on the front face, with enough contrast to read at phone size.
+3. **The base and crown lack the concept’s weight.** Broaden the stone base and add a chunky gold collar with two upward copper prongs beneath the orb.
+
+## the Ballista, level 3: a stone bastion with red banners and two big crossbows on top
+codex gpt-6-astra; A = after, B = before
+
+**A — Picture 2**
+
+- Reads as the painted tower at phone size: **7/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions true to the painting: **6/10**
+- Colours and materials: **6/10**
+
+The twin crossbows and red-bannered stone base register. The weapons look like mounted crossbows, although the tower feels thinner and less imposing than the painting.
+
+**B — Picture 3**
+
+- Reads as the painted tower at phone size: **6/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions true to the painting: **5/10**
+- Colours and materials: **6/10**
+
+The larger foreground bow is more noticeable, but its curved silhouette reads too much like a golden ring. It overwhelms the stock and weakens the weapon’s identity.
+
+**Winner: A.** Its weapon shapes are clearer and its overall balance is closer to the concept.
+
+**The three biggest remaining flaws in A:**
+
+1. **The bastion looks squat and delicate.** The painting has a substantial stone body supporting heavy machinery. Increase the wall height, thicken the corner stones, and give the base a broader, heavier footing.
+
+2. **The crossbows lack solid wooden mass.** Thin bright curves dominate. Thicken and darken both wooden stocks, make the loaded bolts visibly substantial, and reserve gold for brackets and fittings.
+
+3. **Small details dissolve into pale visual noise.** Enlarge the central red banner, simplify the masonry into fewer large blocks, and strengthen the dark separation beneath the battlements.
+
+## the Storm Obelisk, level 3: a tall violet-runed obelisk with copper rings and a floating glowing orb
+codex gpt-6-astra; A = before, B = after
+
+**A — Picture 2**
+
+- Reads as the painted tower at phone size: **6/10**
+- Whole tower visible and well framed: **9/10**
+- Shape and proportions true to the painting: **5/10**
+- Colours and materials: **6/10**
+
+The orb, copper rings and pale stone base communicate the right identity. But the shaft looks like a narrow, open framework. The painting is a heavy, solid obelisk with hardware wrapped around it.
+
+**B — Picture 3**
+
+- Reads as the painted tower at phone size: **4/10**
+- Whole tower visible and well framed: **9/10**
+- Shape and proportions true to the painting: **3/10**
+- Colours and materials: **5/10**
+
+The long pink central spike dominates. It reads as a magical antenna mounted on a drum, losing the broad, dark, rune-carved body that defines the concept. The rings bunch together instead of supporting the tower’s height.
+
+**A is better overall.** Its silhouette and vertically separated rings preserve more of the concept.
+
+Its three biggest remaining flaws:
+
+1. **Too little solid body.** Widen the tapered shaft substantially and give it continuous, opaque dark-violet stone faces. Keep the copper rings outside that mass.
+2. **The rune is unreadable.** Put one large, bright violet lightning bolt on the camera-facing surface. Remove nearby small glowing details so the bolt survives at phone size.
+3. **The crown lacks presence.** Enlarge the orb and make the two gold prongs thicker and clearly separated. Leave a visible gap beneath the floating orb; use restrained violet glow to distinguish it from the gold cradle.
+

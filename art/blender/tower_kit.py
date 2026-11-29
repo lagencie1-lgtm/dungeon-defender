@@ -499,6 +499,12 @@ def finish_check():
         print("MUZZLE Vector3.new(%.2f, %.2f, %.2f)" % (-x, z, y))
     count = sum(len(p.vertices) - 2 for o in bpy.context.scene.objects if o.type == "MESH" for p in o.data.polygons)
     print("RAW TRIANGLES", count)
+    if os.environ.get("HTD_FEATURES"):   # (2026-11-29: the defining feature's size at the run camera, art/blender/feature_px.py)
+        import re as _re
+        import sys as _sys
+        import feature_px
+        kind = next(m.group(1) for a in _sys.argv for m in [_re.search(r"tower_(\w+?)_detail\.py", a)] if m)
+        feature_px.measure(kind, os.environ["HTD_FEATURES"])
     return count
 
 

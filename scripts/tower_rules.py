@@ -221,6 +221,16 @@ def main():
         if sum(r > 0.8 for r in ratios) >= 2:
             res["fails"].append(f"{name}: {sum(r > 0.8 for r in ratios)} bores seen nearly face-on ({ratios}, needs at "
                                 f"most one above 0.8): it reads as a face")
+    # defining features at the run camera (coordinator 2026-11-29, Astra's point 1: each tower's defining feature at
+    # least 12 px across at 720p from half the directions, 4 px gaps between feature groups), from scripts/
+    # feature_measure.py's reviews/towers/features.json. Kept apart from "fails" while the levels that fail it today
+    # are reworked: a level being reworked must pass it
+    fp = os.path.join(ROOT, "reviews", "towers", "features.json")
+    if os.path.exists(fp):
+        feats = json.load(open(fp))
+        res["features"] = {k: {"groups": v["groups"], "gaps": v["gaps"]} for k, v in feats.items()}
+        res["feature_fails"] = [f"{k}: {f}" for k, v in sorted(feats.items()) for f in v["fails"]]
+        print("FEATURES", "ok" if not res["feature_fails"] else "; ".join(res["feature_fails"]))
     json.dump(res, open(os.path.join(out, "rules.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k != "fails"}, indent=1))
     print("RULES", "PASS" if not res["fails"] else "FAIL", res["fails"])

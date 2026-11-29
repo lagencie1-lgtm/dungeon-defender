@@ -12,7 +12,7 @@ local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Ui)
-local make, corner, stroke, label = Ui.make, Ui.corner, Ui.stroke, Ui.label
+local make, corner = Ui.make, Ui.corner
 
 local player = Players.LocalPlayer
 local GameState = ReplicatedStorage:WaitForChild("GameState")
@@ -52,8 +52,18 @@ local function findButton(name)
 	local b = hud and hud:FindFirstChild(name, true)
 	return b and b:IsA("GuiObject") and b or nil
 end
+-- shown on screen: the button and every frame around it are visible
+local function shown(object)
+	while object and object:IsA("GuiObject") do
+		if not object.Visible then
+			return false
+		end
+		object = object.Parent
+	end
+	return object ~= nil
+end
 local function glowOn(button)
-	local target = button and button.Visible and button or nil
+	local target = button and shown(button) and button or nil
 	if glow.Parent ~= target then
 		glow.Parent = target
 	end
@@ -142,26 +152,26 @@ while not finished do
 	if s == "Lobby" then
 		-- (phones had no words here and only the arrow, which a new player missed: Lemp, 2026-11-28)
 		local pad = workspace:FindFirstChild("Outpost") and workspace.Outpost:FindFirstChild("StartPad")
-		show(pick("Walk onto the glowing circle", "Walk onto the glowing circle, or tap Start run",
-			"Walk onto the glowing circle"), pad and pad.Position, isTouch and findButton("StartRun") or nil)
+		show(pick("walk onto the glowing circle", "walk onto the glowing circle, or tap Start run",
+			"walk onto the glowing circle"), pad and pad.Position, isTouch and findButton("StartRun") or nil)
 	elseif s == "Break" and wave == 0 and myTowers() == 0 then
 		local confirm = findButton("ConfirmBuild")
-		if confirm and confirm.Visible then
-			show(pick("Press " .. key(Enum.KeyCode.ButtonA) .. " to build it here", "Tap Build here", "Click to build it here"),
+		if confirm and shown(confirm) then
+			show(pick("press " .. key(Enum.KeyCode.ButtonA) .. " to build it here", "tap Build here", "click to build it here"),
 				goodSpot(), confirm)
 		else
-			show(pick("Press " .. key(Enum.KeyCode.ButtonX) .. " for a Ranger, build it by the arrow",
-				"Tap Ranger, then tap by the arrow", "Press 1 for a Ranger, click by the arrow"),
+			show(pick("press " .. key(Enum.KeyCode.ButtonX) .. " for a Ranger, build it by the arrow",
+				"tap Ranger, then tap by the arrow", "press 1 for a Ranger, click by the arrow"),
 				goodSpot(), findButton("Tower_Ranger"))
 		end
 	elseif s == "Break" and wave == 0 then
-		show(pick("Press " .. key(Enum.KeyCode.ButtonL2) .. " to start the wave", "Tap Start wave", "Start the wave"),
+		show(pick("press " .. key(Enum.KeyCode.ButtonL2) .. " to start the wave", "tap Start wave", "start the wave"),
 			nil, findButton("StartWave"))
 	elseif s == "Wave" and wave == 1 then
-		show(pick("Hit goblins: " .. key(Enum.KeyCode.ButtonR2), "Run to goblins, tap Sword", "Hit goblins: press F"),
+		show(pick("hit goblins: " .. key(Enum.KeyCode.ButtonR2), "run to goblins, tap Sword", "hit goblins: press F"),
 			nil, isTouch and findButton("PrimaryAttack") or nil)
 	elseif (s == "Break" and wave >= 1) or s == "Won" or s == "Lost" then
-		show("Well done! Keep the goblins from the portal", nil, nil)
+		show("keep the goblins away from the portal", nil, nil)
 		task.wait(5)
 		finished = true
 	end

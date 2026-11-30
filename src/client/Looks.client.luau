@@ -94,6 +94,7 @@ local wardrobeSlot = GearLooks.Slots[1].Id
 -------------------------------------------------------------------------------
 local groupRow = subRow("CodexGroups")
 local codexList = scrollList("CodexList")
+codexList.Selectable = true -- (a controller scrolls it with the stick while it has the highlight)
 local groupButtons = {}
 local codexGroup = Codex.Groups[1].Id
 local season = nil -- the season state (level, pass) for "Lv 7/20" on season skins
@@ -101,14 +102,17 @@ local season = nil -- the season state (level, pass) for "Lv 7/20" on season ski
 local mode = "Wardrobe"
 local showMode -- defined below
 
+-- A row is a plain panel (no button in the bottom-left corner, where a phone's thumbstick rests). Owned gear looks
+-- get a Wear button on the right that opens the wardrobe on them; the rest show a status there.
 local function codexRow(entry, order)
-	local row = make("TextButton", { Name = entry.Id or entry.Name, Size = UDim2.new(1, -10, 0, ROW_H), Text = "",
-		AutoButtonColor = entry.Pick ~= nil and entry.Have > 0, BackgroundColor3 = Ui.PANEL, LayoutOrder = order,
-		ZIndex = 22, Parent = codexList }, { corner(10) })
+	local row = make("Frame", { Name = entry.Id or entry.Name, Size = UDim2.new(1, -10, 0, ROW_H),
+		BackgroundColor3 = Ui.PANEL, LayoutOrder = order, ZIndex = 22, Parent = codexList }, { corner(10) })
 	local got = entry.Have >= entry.Total
+	local wearable = entry.Pick ~= nil and entry.Have > 0
 	make("Frame", { Size = UDim2.fromOffset(10, ROW_H - 20), Position = UDim2.fromOffset(10, 10),
 		BackgroundColor3 = entry.Color or Ui.TEXT_DIM, ZIndex = 23, Parent = row }, { corner(4) })
-	local right = entry.Chips and 250 or 150
+	local statusWidth = 110
+	local right = statusWidth + 20 + (entry.Chips and 6 * 28 or 0)
 	label({ Size = UDim2.new(1, -40 - right, 0, 28), Position = UDim2.fromOffset(30, ROW_H / 2 - 30),
 		Text = entry.For and (entry.Name .. "  ·  " .. entry.For) or entry.Name, TextXAlignment = Enum.TextXAlignment.Left,
 		TextColor3 = (got or entry.Have > 0) and Color3.new(1, 1, 1) or Ui.TEXT_DIM, ZIndex = 23, Parent = row })
@@ -117,32 +121,33 @@ local function codexRow(entry, order)
 	if entry.Chips then
 		-- one chip per rarity: filled when found, an empty frame in that rarity's colour when not
 		for i, chip in entry.Chips do
-			make("Frame", { Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -250 + (i - 1) * 28, 0.5, -11),
+			make("Frame", { Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -right + 6 + (i - 1) * 28, 0.5, -11),
 				BackgroundColor3 = chip.Color, BackgroundTransparency = chip.Have and 0 or 0.85, ZIndex = 23, Parent = row },
 				{ corner(5), stroke(chip.Color, 2) })
 		end
-		label({ Size = UDim2.fromOffset(70, 26), Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
-			Text = entry.Have .. "/" .. entry.Total, TextColor3 = entry.Have > 0 and HAVE or Ui.TEXT_DIM,
-			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 23, Parent = row })
-	else
-		local status, color = "Not yet", Ui.TEXT_DIM
-		if got then
-			status, color = entry.Total > 1 and "All " .. entry.Total or "Yours", HAVE
-		elseif entry.Have > 0 then
-			status, color = entry.Have .. "/" .. entry.Total, HAVE
-		elseif entry.Season and season then
-			-- the season level you are at, against the level that gives it (the pass track needs the Season Pass)
-			status = "Lv " .. math.min(season.Level or 0, entry.Season.Level) .. "/" .. entry.Season.Level
-		end
-		label({ Size = UDim2.fromOffset(140, 26), Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
-			Text = status, TextColor3 = color, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 23, Parent = row })
 	end
-	if entry.Pick and entry.Have > 0 then
-		row.Activated:Connect(function()
-			Ui.playSound("Click")
+	if wearable then
+		local wear = button({ Name = "Wear", Size = UDim2.fromOffset(statusWidth, math.min(TAP, ROW_H - 12)),
+			Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), Text = "Wear",
+			BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 23, Parent = row })
+		wear.Activated:Connect(function()
 			showMode("Wardrobe", entry.Kind, entry.Pick)
 		end)
+		return
 	end
+	local status, color = "Not yet", Ui.TEXT_DIM
+	if got then
+		status, color = entry.Total > 1 and "All " .. entry.Total or "Yours", HAVE
+	elseif entry.Have > 0 then
+		status, color = entry.Have .. "/" .. entry.Total, HAVE
+	elseif entry.Season and season then
+		-- the season level you are at, against the level that gives it (the pass track needs the Season Pass)
+		status = "Lv " .. math.min(season.Level or 0, entry.Season.Level) .. "/" .. entry.Season.Level
+	elseif entry.Chips then
+		status = "0/" .. entry.Total
+	end
+	label({ Size = UDim2.fromOffset(statusWidth, 26), Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+		Text = status, TextColor3 = color, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 23, Parent = row })
 end
 
 local function refreshCount()
@@ -192,6 +197,7 @@ end
 for i, slot in GearLooks.Slots do
 	local b = button({ Name = slot.Id, Size = UDim2.new(1 / #GearLooks.Slots, -7, 1, 0), Text = slot.Name, LayoutOrder = i,
 		ZIndex = 22, Parent = slotRow })
+	Ui.evenText(b)
 	b.Activated:Connect(function()
 		wardrobeList.CanvasPosition = Vector2.zero
 		showMode("Wardrobe", slot.Id)
@@ -201,6 +207,7 @@ end
 for i, group in Codex.Groups do
 	local b = button({ Name = group.Id, Size = UDim2.new(1 / #Codex.Groups, -7, 1, 0), Text = group.Name, LayoutOrder = i,
 		ZIndex = 22, Parent = groupRow })
+	Ui.evenText(b)
 	b.Activated:Connect(function()
 		codexGroup = group.Id
 		codexList.CanvasPosition = Vector2.zero

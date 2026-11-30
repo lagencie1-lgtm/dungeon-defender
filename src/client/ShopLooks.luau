@@ -80,26 +80,28 @@ end
 function ShopLooks.new(shop, list, notify, top, tap)
 	top, tap = top or 104, tap or 44
 	local contentTop = top + tap + 8
+	-- the preview on the left, the list on the right: on a phone the bottom-left corner is where the thumb rests on
+	-- Roblox's thumbstick, so no button of this screen sits there (device pass "Thumbs"). Equip and Turn go on top.
 	local panel = make("Frame", { Name = "LookDisplay", Size = UDim2.new(0.42, -8, 1, -contentTop - 12),
-		Position = UDim2.new(1, -16, 0, contentTop), AnchorPoint = Vector2.new(1, 0), ZIndex = 22, Parent = shop,
+		Position = UDim2.fromOffset(16, contentTop), ZIndex = 22, Parent = shop,
 		BackgroundColor3 = Color3.fromRGB(47, 33, 27), Visible = false },
 		{ Ui.corner(12), Ui.stroke(Color3.fromRGB(144, 105, 56), 2) })
-	local viewport = make("ViewportFrame", { Name = "SkinPreview", Size = UDim2.new(1, -20, 1, -110),
-		Position = UDim2.fromOffset(10, 10), BackgroundColor3 = Color3.fromRGB(39, 34, 35), ZIndex = 23,
+	local action = button({ Size = UDim2.new(1, -28 - tap, 0, tap), Position = UDim2.fromOffset(10, 10),
+		Text = "", ZIndex = 24, Parent = panel })
+	local turn = button({ Size = UDim2.fromOffset(tap, tap), Position = UDim2.new(1, -10, 0, 10),
+		AnchorPoint = Vector2.new(1, 0), Text = "Turn", ZIndex = 24, Visible = false, Parent = panel })
+	local name = label({ Size = UDim2.new(1, -20, 0, 23), Position = UDim2.fromOffset(10, tap + 16),
+		TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 24, Parent = panel })
+	local detail = label({ Size = UDim2.new(1, -20, 0, 19), Position = UDim2.fromOffset(10, tap + 41),
+		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
+	local viewport = make("ViewportFrame", { Name = "SkinPreview", Size = UDim2.new(1, -20, 1, -tap - 76),
+		Position = UDim2.fromOffset(10, tap + 66), BackgroundColor3 = Color3.fromRGB(39, 34, 35), ZIndex = 23,
 		Ambient = Color3.fromRGB(185, 171, 163), LightColor = Color3.fromRGB(255, 237, 204),
 		LightDirection = Vector3.new(-1, -2, -2), Parent = panel }, { Ui.corner(7) })
 	local camera = make("Camera", { FieldOfView = 36, Parent = viewport })
 	viewport.CurrentCamera = camera
-	local status = label({ Size = UDim2.new(1, -30, 0, 34), Position = UDim2.new(0.5, 0, 0.5, -45),
+	local status = label({ Size = UDim2.new(1, -30, 0, 34), Position = UDim2.new(0.5, 0, 0.5, (tap + 56) / 2),
 		AnchorPoint = Vector2.new(0.5, 0.5), TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
-	local turn = button({ Size = UDim2.fromOffset(48, 42), Position = UDim2.new(1, -17, 1, -105),
-		AnchorPoint = Vector2.new(1, 1), Text = "Turn", ZIndex = 24, Visible = false, Parent = panel })
-	local name = label({ Size = UDim2.new(1, -20, 0, 23), Position = UDim2.new(0, 10, 1, -95),
-		TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 24, Parent = panel })
-	local detail = label({ Size = UDim2.new(1, -20, 0, 19), Position = UDim2.new(0, 10, 1, -71),
-		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
-	local action = button({ Size = UDim2.new(1, -20, 0, 44), Position = UDim2.new(0, 10, 1, -50),
-		Text = "", ZIndex = 24, Parent = panel })
 	local filters = make("Frame", { Name = "SkinCategories", Size = UDim2.new(1, -32, 0, tap),
 		Position = UDim2.fromOffset(16, top), BackgroundTransparency = 1, Visible = false, ZIndex = 21, Parent = shop },
 		{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
@@ -282,6 +284,7 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	for i, info in { { "Outfit", "Outfits" }, { "Defenders", "Defenders" }, { "Pet", "Pets" }, { "Cape", "Capes" },
 		{ "Aura", "Glows" } } do
 		local filter = button({ Size = UDim2.new(0.2, -7, 1, 0), Text = info[2], LayoutOrder = i, ZIndex = 22, Parent = filters })
+		Ui.evenText(filter)
 		filterButtons[info[1]] = filter
 		filter.Activated:Connect(function()
 			category = info[1]
@@ -304,7 +307,7 @@ function ShopLooks.new(shop, list, notify, top, tap)
 			panel.Visible = true
 			filters.Visible = kind == "Skins"
 			list.Size = UDim2.new(0.58, -32, 1, -contentTop - 12)
-			list.Position = UDim2.fromOffset(16, contentTop)
+			list.Position = UDim2.new(0.42, 16, 0, contentTop)
 			list.CanvasPosition = Vector2.zero
 			rebuild()
 			local row = pick and rows[pick]

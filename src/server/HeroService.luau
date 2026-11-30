@@ -224,7 +224,7 @@ local function hit(player, enemy, base, knock)
 		enemy.crackedUntil = Clock.now + weapon.ArmorBreak
 	end
 	-- the Cinder Maul (the Molten Golem's): now and then a hit shakes the ground and slows the enemies around it
-	local quake = weapon and cleaver.Quake
+	local quake = weapon and weapon.Quake
 	if quake and Clock.now >= (nextQuake[player] or 0) then
 		nextQuake[player] = Clock.now + quake.Every
 		Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), quake.Radius, Color3.fromRGB(255, 150, 70), 0.3)
@@ -240,7 +240,7 @@ local function hit(player, enemy, base, knock)
 		end
 	end
 	-- the Nightglass Blades (the Shadow Queen's): the enemy you hit takes more damage from your defenders for a moment
-	local mark = weapon and cleaver.Mark
+	local mark = weapon and weapon.Mark
 	if mark then
 		if not (enemy.markedUntil and Clock.now < enemy.markedUntil) then
 			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Marked", Color3.fromRGB(200, 150, 255), 0.8)

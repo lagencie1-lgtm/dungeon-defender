@@ -264,3 +264,59 @@ codex gpt-6.1-terra; A = before, B = after
 **B is slightly better overall:** the debug label in A adds clutter. Neither shot has a clear firing gesture or a readable arrow path; the flashes look more like white blobs than convincing impacts.
 
 **Most important fix:** Make the arrow visible across multiple frames, with a clear path from the archer to the target.
+
+## ranger level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 5/10 | 3/10 |
+| Projectile looks like an arrow | 4/10 | 3/10 |
+| Weapon anticipation and recoil | 2/10 | 2/10 |
+| Impact feedback | 5/10 | 4/10 |
+
+**A is better overall.** Its yellow shot and impact are easier to pick out, but the tower still looks largely static.
+
+**Most important fix:** Make the arrow’s flight unmistakable: give it a clear silhouette and a short, high-contrast trail from the weapon to the target.
+
+## frost level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 2/10 | 2/10 |
+| Projectile suits the Frost Crystal | 2/10 | 2/10 |
+| Anticipation and recoil | 2/10 | 2/10 |
+| Impact feedback | 3/10 | 2/10 |
+
+**A is slightly better overall:** the enemies give the shot more context, but neither strip clearly shows a projectile traveling from tower to target.
+
+**Most important fix:** fire a large, high-contrast ice bolt with a clear trail from the crystal to the enemy.
+
+## ballista level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 5/10 | 3/10 |
+| Projectile looks like a ballista bolt | 5/10 | 3/10 |
+| Anticipation and recoil | 3/10 | 3/10 |
+| Impact feedback | 4/10 | 4/10 |
+
+**A is better overall.** Its projectile is easier to spot, though its path is still hard to follow. In both, the damage number does most of the impact work and the weapon barely sells the force of the shot.
+
+**Most important fix:** Give the bolt a larger, unmistakable silhouette and a brief high-contrast trail from bow to target.
+
+## flame level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 5/10 | 4/10 |
+| Projectile suits a Flame Cannon | 4/10 | 4/10 |
+| Anticipation and recoil | 3/10 | 3/10 |
+| Impact feedback | 2/10 | 2/10 |
+
+**A is better overall:** its cleaner cannon silhouette makes the shot easier to follow. Both feel weak: the small orange ball could come from almost any weapon, and the hit barely registers.
+
+**Most important fix:** give the projectile a bright, directional flame trail that connects the muzzle to a clear burst on impact.

@@ -650,9 +650,16 @@ Config.TowerMastery = {
 		{ Id = "Champion", Name = "Champion", Kills = 2500, Model = "mastery_champion", Suffix = "champion",
 			Color = Color3.fromRGB(255, 210, 90) },
 	},
-	MarkHeight = 4.2, -- studs: about half a level 1 Ranger, reads on a phone without hiding the tower
-	MarkSpot = Vector3.new(-2.0, 0.55, 2.0), -- on the plinth's front-left corner (the plinth is 5 x 5, its top at 0.55)
-	MarkYaw = 35, -- degrees: the cloth faces the run camera's usual side
+	-- studs (2026-11-30, measured: art/blender/mastery_clip.py): 3.4 is 30 % of a level 1 Ranger; at 4.2 most looks'
+	-- roofs, balconies and crystals reach over the spot, so it had to stand 4-6 studs out on the ground
+	MarkHeight = 3.4,
+	-- where it stands when a look has no spot of its own (TowerService LEVEL_LOOKS "Mark": each look's spot, measured
+	-- clear of it; the corner of the 5 x 5 plinth is inside every look's footing). Y above 0: on the footing, that
+	-- high over the tower's foot; 0 or below: on the ground beside it, the spike that deep in the ground
+	MarkSpot = Vector3.new(-2.0, 0.55, 2.0),
+	-- degrees: the cloth faces the run camera's usual side (the film's camera looks along 0.6, 0, 0.8); the looks' spots
+	-- are on the right of the tower as that camera sees it, a little toward the camera, so the pole's foot shows
+	MarkYaw = 35,
 }
 Config.SellRefund = 0.7 -- you get back 70% of what you paid
 -- Trying a build must never cost you (research report: "get the early investment back"): before the first wave,

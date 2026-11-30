@@ -94,7 +94,7 @@ if ortho:
     cam.data.ortho_scale = fw if frame else (hi - lo).length * 1.05
 else:
     cam.data.lens = 50
-d = radius * 3.0
+d = radius * float(os.environ.get("HTD_DIST", "3.0"))   # (HTD_DIST: a closer camera, stronger perspective, to match a painting's; scripts/mastery_fit.py)
 cam.location = center + Vector((math.cos(az) * math.cos(el) * d, math.sin(az) * math.cos(el) * d, math.sin(el) * d))
 cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
 scene.render.filepath = out

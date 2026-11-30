@@ -32,7 +32,10 @@ args = sys.argv[sys.argv.index("--") + 1:]
 mode, fbx, tex_path = args[0], os.path.abspath(args[1]), os.path.abspath(args[2])
 CELL = 512
 ELEVATION = float(os.environ.get("PROP_ELEVATION", "35"))   # (map objects: seen from the run camera at 30-42 degrees, so their tops count)
-VIEWS = [("pic", -75), ("right", 15), ("back", 105), ("left", -165)]
+# PROP_AZ0 turns all four views (degrees): the mastery banners' cloth is thin, so their views look at it 45 degrees off
+# its faces instead of along its edges (scripts/mastery_art.py)
+_AZ0 = float(os.environ.get("PROP_AZ0", "0"))
+VIEWS = [("pic", -75 + _AZ0), ("right", 15 + _AZ0), ("back", 105 + _AZ0), ("left", -165 + _AZ0)]
 SLOT = {"pic": (0, 0), "right": (1, 0), "back": (0, 1), "left": (1, 1)}   # column, row in the sheet
 
 bpy.ops.wm.read_factory_settings(use_empty=True)

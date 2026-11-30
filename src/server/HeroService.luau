@@ -344,6 +344,11 @@ end
 
 local function wornGear(player, slot, skin)
 	local base, rarity = string.match(player:GetAttribute("Worn" .. slot) or "", "^(.-):(%d+)$")
+	-- the wardrobe: a Found look worn over this slot shows its own shape and rarity colour, whatever is equipped
+	local found = GearLooks.FoundWorn(player, slot)
+	if found then
+		base, rarity = found.Base, found.Rarity
+	end
 	return skin and skin[slot] or base, Items.Rarities[tonumber(rarity)] or Items.Rarities[1]
 end
 

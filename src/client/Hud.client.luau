@@ -11,7 +11,6 @@ local UserInputService = game:GetService("UserInputService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
-local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Memes = require(ReplicatedStorage.Shared.Memes)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Ui)
@@ -815,16 +814,11 @@ local list = make("ScrollingFrame", {
 }, { make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }) })
 
 local shopTab = "Towers"
-local TABS = { { Id = "Towers", Name = "Defenders" }, { Id = "GearLooks", Name = "Gear Looks" }, { Id = "Titles", Name = "Titles" },
+-- (gear looks moved to the Wardrobe on the Looks button, Looks.client.luau: wearing what you own is not shopping)
+local TABS = { { Id = "Towers", Name = "Defenders" }, { Id = "Titles", Name = "Titles" },
 	{ Id = "Skins", Name = "Skins" }, { Id = "Robux", Name = "Robux" }, { Id = "Codes", Name = "Codes" } }
 local tabButtons = {}
-local gearSlot = GearLooks.Slots[1]
-local gearTabs = make("Frame", { Size = UDim2.new(1, -32, 0, PANEL_TAP), Position = UDim2.fromOffset(16, LIST_TOP),
-	BackgroundTransparency = 1, ZIndex = 21, Visible = false, Parent = shopPanel },
-	{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
-		SortOrder = Enum.SortOrder.LayoutOrder }) })
-local gearButtons = {}
-local shopLooks = ShopLooks.new(shopPanel, list, showMessage)
+local shopLooks = ShopLooks.new(shopPanel, list, showMessage, LIST_TOP, PANEL_TAP)
 
 local function shopItems(kind)
 	local items = {}
@@ -911,16 +905,11 @@ function refreshShop()
 			child:Destroy()
 		end
 	end
-	local showGear = shopTab == "GearLooks"
-	gearTabs.Visible = showGear
 	for id, b in tabButtons do
 		b.BackgroundColor3 = id == shopTab and Color3.fromRGB(90, 70, 150) or Ui.PANEL
 	end
-	for id, b in gearButtons do
-		b.BackgroundColor3 = id == gearSlot.Id and Color3.fromRGB(90, 70, 150) or Ui.PANEL
-	end
-	if showGear or shopTab == "Skins" then
-		shopLooks.Show(showGear and gearSlot.Id or shopTab)
+	if shopTab == "Skins" then
+		shopLooks.Show(shopTab)
 		return
 	end
 	shopLooks.Hide()
@@ -985,16 +974,6 @@ function refreshShop()
 			rowFor(shopTab, item, i, equipped)
 		end
 	end
-end
-
-for i, slot in GearLooks.Slots do
-	local b = button({ Size = UDim2.new(0.2, -7, 1, 0), Text = slot.Name, LayoutOrder = i, ZIndex = 22, Parent = gearTabs })
-	b.Activated:Connect(function()
-		gearSlot = slot
-		list.CanvasPosition = Vector2.zero
-		refreshShop()
-	end)
-	gearButtons[slot.Id] = b
 end
 
 for i, tab in TABS do

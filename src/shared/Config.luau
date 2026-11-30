@@ -381,6 +381,17 @@ Config.Enemies = {
 	},
 	MoltenGolem = {
 		DisplayName = "Molten Golem", Look = "Golem", Model = "boss_molten_golem", Armor = 10, FireImmune = true, DropChance = 0,
+		-- two jobs (BossService), the telegraphed opening: every Every seconds (First after he appears) he stops and
+		-- heats up for Heat seconds, then his core is open for Open seconds: no armor, Weak x damage from everyone,
+		-- and he walks at Walk x speed. Heroes rush in while the defenders hold the lane.
+		Vent = { First = 9, Every = 16, Heat = 2, Open = 4.5, Weak = 1.5, Walk = 0.5 },
+		-- phase two (below Below of his health): every Every seconds he throws Rocks magma rocks at the nearest
+		-- defenders within Range. A ring shows where each lands; a hero standing in it when it lands blocks it (takes
+		-- BlockDamage). Unblocked, the rock jams that defender for Stun seconds. Two rocks need two places at once:
+		-- a solo hero blocks the one that matters most, a team splits up.
+		Throw = { Below = 0.5, First = 2, Every = 12, Rocks = 2, Range = 50, Windup = 0.8, Fly = 1.8, Radius = 5,
+			Stun = 5, BlockDamage = 15 },
+		Phase2 = "The Golem cracks open and starts throwing magma! Stand in the circle to block a rock",
 		Health = 3000, Speed = 3.5, Damage = 100, Gold = 300, Xp = 140, Gems = 50, GemChance = 1,
 		Color = Color3.fromRGB(90, 50, 40), Size = 8, Boss = true,
 	},
@@ -403,8 +414,24 @@ Config.Enemies = {
 	ShadowQueen = {
 		DisplayName = "Shadow Queen", Look = "Shade", Model = "boss_shadow_queen", Boss = true, DropChance = 0,
 		Blink = { Every = 6, Distance = 18 }, Summon = { Every = 7, Enemy = "Gloomling", Count = 4 },
+		-- two jobs (BossService), the defender jam you clear somewhere else: every Every seconds (First after she
+		-- appears) she binds the nearest defender within Range with a shadow chain. The chain is held by a Shadow
+		-- Anchor standing between her and the defender; it breaks after Hits hero hits (any hero, any attack; the
+		-- defenders can't hit it). Then the defender is free and she staggers back Knock studs and takes Weak x
+		-- damage for WeakTime seconds. Unanswered, the defender stays jammed for Hold seconds.
+		-- Phase two (below Below of her health): she binds Phase2Binds defenders at once, every Phase2Every seconds.
+		Bind = { First = 8, Every = 17, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
+			Below = 0.5, Phase2Binds = 2, Phase2Every = 14 },
+		Phase2 = "The Shadow Queen binds two defenders at once now! Break both anchors",
 		Health = 2800, Speed = 4.5, Damage = 100, Gold = 300, Xp = 150, Gems = 55, GemChance = 1,
 		Color = Color3.fromRGB(120, 40, 160), Size = 6.5,
+	},
+	-- the Shadow Queen's anchor (BossService): stands where she puts it, holds her chain on a defender, breaks after
+	-- her Bind.Hits hero hits (its health counts hits). Defenders can't hit it; it doesn't count as an enemy of the wave.
+	ShadowAnchor = {
+		DisplayName = "Shadow Anchor", Look = "Shade", Ward = true, DropChance = 0,
+		Health = 4, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
 	},
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
 	-- falls. Hit it to see what a weapon does (the King's Cleaver cracks its armor) before the next run.
@@ -419,6 +446,7 @@ Config.Enemies = {
 		-- defender within Range. BreakHits hero hits during the Windup break it: he staggers back Knock studs and takes
 		-- Weak x damage for WeakTime seconds. Unanswered, the charge jams that defender for Stun seconds.
 		Charge = { First = 7, Every = 14, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
+		Phase2 = "The Goblin King is enraged! Watch for his slams",
 		Health = 2600, Speed = 4, Damage = 100, Gold = 250, Xp = 100, Gems = 40, GemChance = 1,
 		Color = Color3.fromRGB(120, 60, 140), Size = 7, Boss = true,
 	},
@@ -786,6 +814,10 @@ Config.DailyStreakHours = 48 -- miss it longer than this and the streak resets
 -- DropChance is the small extra surprise per kill. Item = an Items.WeaponTypes id (a unique weapon).
 Config.BossRewards = {
 	GoblinKing = { Item = "KingsCleaver", Rarity = 5, Stats = { "Power", "Command", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	MoltenGolem = { Item = "CinderMaul", Rarity = 5, Stats = { "Power", "Engineering", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
 

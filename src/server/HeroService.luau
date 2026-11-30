@@ -11,6 +11,7 @@ local Ground = require(ReplicatedStorage.Shared.Ground)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local EnemyService = require(script.Parent.EnemyService)
+local MapTwistService = require(script.Parent.MapTwistService)
 local TowerService = require(script.Parent.TowerService)
 local DataService = require(script.Parent.DataService)
 local ItemService = require(script.Parent.ItemService)
@@ -1065,6 +1066,11 @@ local function useAbility(player, slot)
 		return -- challenge: hands off!
 	end
 	local heroId = selectedId(player)
+	-- the normal attack beside a map twist's rope cuts it (MapTwistService: the Forest's log traps)
+	if slot == "F" and MapTwistService.HeroStruck(player, root) then
+		player:SetAttribute("AttackCooldown", 0.4)
+		return
+	end
 	local ability = ABILITIES[heroId] and ABILITIES[heroId][slot]
 	if ability then
 		ability(player, root)

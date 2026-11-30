@@ -300,6 +300,98 @@ end)
 
 -- Trying a build never costs (research report): gear sets put a saved set back on in one go, auto-salvage turns a
 -- worse plain drop into scrap. (Refunds are checked in the rescue run below, before its first wave.)
+-- The Cursed Forest's log traps (MapTwistService, Config.MapTwists): both racks stand on the keep hill with a log;
+-- a hero facing a stake cuts the rope with the normal attack only while monsters are on the field; the log rolls
+-- over the goblins on the road below (hurt, knocked back down the road), sinks, and is back after ReloadTime.
+step("forest log traps", function()
+	local EnemyService = require(Server.EnemyService)
+	local MapTwistService = require(Server.MapTwistService)
+	local twist = Config.MapTwists.CursedForest
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	local traps = MapTwistService.Traps()
+	assert(#traps == #twist.Logs, "expected " .. #twist.Logs .. " log traps, found " .. #traps)
+	for i, trap in traps do
+		local y = trap.log and trap.log:GetPivot().Position.Y or -1
+		log("log trap", i, trap.def.Name, "ready", trap.ready, "log height", math.floor(y * 10) / 10)
+		assert(trap.ready and trap.log, trap.def.Name .. " has no log on its rack")
+		assert(y > 4, trap.def.Name .. " is not up on the keep hill (y " .. y .. ")")
+	end
+	-- a hero facing the west stake with an empty road: nothing happens
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local west = traps[1]
+	local stand = west.stakeAt - west.out * 2 + Vector3.new(0, 2, 0)
+	root.CFrame = CFrame.lookAt(stand, Vector3.new(west.stakeAt.X, stand.Y, west.stakeAt.Z))
+	task.wait(0.2)
+	assert(not MapTwistService.HeroStruck(player, root), "the rope was cut on an empty road")
+	-- goblins on the road below the west log: the hero's attack cuts the rope
+	local goblins = {}
+	local length = EnemyService.PathLength()
+	local bestD, best = 0, math.huge
+	for d = 0, length, 1 do
+		local p = EnemyService.PathPoint(d)
+		local gap = (Vector3.new(p.X, 0, p.Z) - Vector3.new(west.rest.Position.X, 0, west.rest.Position.Z)).Magnitude
+		if gap < best then
+			best, bestD = gap, d
+		end
+	end
+	for i = -1, 1 do
+		table.insert(goblins, EnemyService.Spawn("Goblin", 3, bestD + i * 3))
+	end
+	local before = {}
+	for _, g in goblins do
+		g.speedMult = 0.01 -- they wait on the road for the log
+		before[g] = g.distance
+	end
+	local hitsBefore = MapTwistService.Stats.Hits
+	assert(MapTwistService.HeroStruck(player, root), "the hero's attack by the stake did not cut the rope")
+	local deadline = os.clock() + 8
+	while west.rolling or os.clock() < deadline - 7 do
+		if os.clock() > deadline then
+			break
+		end
+		task.wait(0.1)
+	end
+	local hits = MapTwistService.Stats.Hits - hitsBefore
+	local pushed = 0
+	for _, g in goblins do
+		if g.dead or g.distance < before[g] - 3 then
+			pushed += 1
+		end
+	end
+	log("log trap: goblins hit", hits, "of", #goblins, "knocked back or killed", pushed, "rolling done", not west.rolling)
+	assert(hits >= #goblins, "the log missed goblins on the road below it")
+	assert(pushed >= #goblins, "the goblins were not knocked back down the road")
+	assert(not west.ready and not west.rolling, "the west log did not finish its roll")
+	-- the reload: back on the rack after ReloadTime game seconds (2x speed for the test)
+	Clock.scale = 4
+	local back = false
+	for _ = 1, 200 do
+		if west.ready and west.log then
+			back = true
+			break
+		end
+		task.wait(0.1)
+	end
+	Clock.scale = 1
+	log("log trap: a new log on the rack", back)
+	assert(back, "the west log did not come back after " .. twist.ReloadTime .. " s")
+	EnemyService.Clear()
+	GameService.EndGame(false)
+	GameService.ToOutpost()
+	task.wait(2)
+	assert(#MapTwistService.Traps() == 0, "the log traps stayed after the run")
+end)
+
 step("gear sets and auto-salvage", function()
 	local profile = DataService.Get(player)
 	local weaponBefore = profile.Gear.Weapon

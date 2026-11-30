@@ -743,6 +743,16 @@ def bake_atlases(name, out, budget=16000):
     scene.cycles.samples = 24
     scene.render.bake.margin = 6
     parts = []
+    # (2026-11-30) each face remembers the part it came from (face attribute htd_part, names in the scene's
+    # "htd_parts"), saved to <out>.blend when HTD_BLEND is set, for scripts/proxy_parts.py; never in the fbx
+    part_names = {}
+    if os.environ.get("HTD_BLEND"):
+        import re as _re
+        for i, o in enumerate(objs):
+            part_names[i + 1] = _re.sub(r"[\d.\-_]+$", "", o.name)
+            at_ = o.data.attributes.new("htd_part", "INT", "FACE")
+            at_.data.foreach_set("value", [i + 1] * len(o.data.polygons))
+        scene["htd_parts"] = __import__("json").dumps(part_names)
     for key, members in groups.items():
         for i, o in enumerate(members):
             o.name = f"{key}_piece_{i}"
@@ -804,6 +814,8 @@ def bake_atlases(name, out, budget=16000):
     print("HEIGHT %.2f" % max((o.matrix_world @ v.co).z for o in parts for v in o.data.vertices))
     lib.export_fbx(out)
     print("EXPORTED", out)
+    if os.environ.get("HTD_BLEND"):
+        bpy.ops.wm.save_as_mainfile(filepath=out[:-4] + ".blend")
 
 
 def _in(name, fn):
@@ -884,3 +896,63 @@ def declutter(drop=("Grass", "Pebble", "Rivet", "BandStud", "Knob"), thin=(("Tuf
         bpy.data.objects.remove(o, do_unlink=True)
     print("DECLUTTER removed %d parts" % len(gone), flush=True)
     return len(gone)
+
+
+def glow_spill(obj, center, side, up, rx, ry, color, strength=0.6, power=1.6):
+    """(2026-11-30, Storm Obelisk level 1: the rune read as "a floating purple sign rather than a glowing carving")
+    the light a glowing carving throws on the stone round it, baked into the part's paint: the stone's colour runs
+    toward `color` near `center`, by (1 - r) ** power * strength, r the elliptical distance in the face's plane
+    (rx across, ry up). The part gets its own copies of its materials (they are shared through paint.material)."""
+    from mathutils import Vector as _V
+    c, sd, u = _V(center), _V(side).normalized(), _V(up).normalized()
+    for i, m in enumerate(list(obj.data.materials)):
+        m = m.copy()
+        obj.data.materials[i] = m
+        nt = m.node_tree
+        emit = next((n for n in nt.nodes if n.type == "EMISSION"), None)
+        if emit is None or not emit.inputs["Color"].links:
+            continue
+        src = emit.inputs["Color"].links[0].from_socket
+        n = nt.nodes.new
+        geo = n("ShaderNodeNewGeometry")
+        rel = n("ShaderNodeVectorMath")
+        rel.operation = "SUBTRACT"
+        rel.inputs[1].default_value = c
+        nt.links.new(geo.outputs["Position"], rel.inputs[0])
+        parts = []
+        for axis, rr in ((sd, rx), (u, ry)):
+            d = n("ShaderNodeVectorMath")
+            d.operation = "DOT_PRODUCT"
+            d.inputs[1].default_value = axis
+            nt.links.new(rel.outputs["Vector"], d.inputs[0])
+            k = n("ShaderNodeMath")
+            k.operation = "DIVIDE"
+            k.inputs[1].default_value = rr
+            nt.links.new(d.outputs["Value"], k.inputs[0])
+            parts.append(k)
+        comb = n("ShaderNodeCombineXYZ")
+        nt.links.new(parts[0].outputs[0], comb.inputs[0])
+        nt.links.new(parts[1].outputs[0], comb.inputs[1])
+        ln = n("ShaderNodeVectorMath")
+        ln.operation = "LENGTH"
+        nt.links.new(comb.outputs[0], ln.inputs[0])
+        inv = n("ShaderNodeMapRange")   # 1 at the centre, 0 at r = 1 and beyond (clamped)
+        inv.inputs["From Min"].default_value = 1.0
+        inv.inputs["From Max"].default_value = 0.0
+        nt.links.new(ln.outputs["Value"], inv.inputs["Value"])
+        pw = n("ShaderNodeMath")
+        pw.operation = "POWER"
+        pw.inputs[1].default_value = power
+        nt.links.new(inv.outputs["Result"], pw.inputs[0])
+        f = n("ShaderNodeMath")
+        f.operation = "MULTIPLY"
+        f.inputs[1].default_value = strength
+        nt.links.new(pw.outputs[0], f.inputs[0])
+        mix = n("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MIX"
+        nt.links.new(f.outputs[0], mix.inputs["Factor"])
+        nt.links.new(src, mix.inputs[6])
+        mix.inputs[7].default_value = (*(v ** 2.2 for v in color), 1)
+        nt.links.new(mix.outputs[2], emit.inputs["Color"])
+    return obj

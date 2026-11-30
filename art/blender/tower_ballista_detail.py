@@ -44,6 +44,11 @@ TIP_DARK = (0.22, 0.14, 0.1)
 STRING_CREAM = (1.0, 0.95, 0.82)
 STEEL = (0.72, 0.72, 0.76)
 WEAPON_UP = 1.3
+# (2026-11-30, level 3 weapons as painted: a chunky planked stock, dark steel crescent bows with big gold caps at the
+# tips and the centre, a gold yoke under each stock; fewer, bigger parts read better on the phone)
+L3W = level == 3 and os.environ.get("HTD_L3_WEAPON", "1") != "0"
+STEEL_DARK = (0.4, 0.38, 0.42)
+STEEL_EDGE = (0.7, 0.7, 0.74)
 LAYOUT = []
 BOWLINES = []
 # round 2 (2026-11-24): the paintings' wood is a warm mid-dark brown (about 130, 72, 38), not the kit's pale pine
@@ -108,8 +113,8 @@ def l3_bow_strip(name, points, span, laminate=False):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
     mesh.update()
-    obj = K._link(name, mesh, BOW_WOOD if laminate else BOW_WOOD_LIGHT, tile=0.8)
-    if not laminate:
+    obj = K._link(name, mesh, (STEEL_EDGE if laminate else STEEL_DARK) if L3W else (BOW_WOOD if laminate else BOW_WOOD_LIGHT), tile=0.8)
+    if not laminate and not L3W:
         # Dark tips use material slots on the same continuous shell.
         tip_mat = K.paint.material("_flat", TIP_DARK, 0.8)
         obj.data.materials.append(tip_mat)
@@ -132,13 +137,15 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
     span = st * 0.9   # (round 4: the bow spans about 0.9 of the stock)
     # round 5 (coordinator 2026-11-24): the stock is a long slender beam (width about 0.12 of its length) with a groove
     # on top and the bolt lying in it, gold bands, a trigger block at the rear; small red fletching on the bolt's tail
-    sw, sh = 0.12 * st, 0.11 * st
+    sw, sh = (0.2 * st, 0.15 * st) if L3W else (0.12 * st, 0.11 * st)
     ztop = sh / 2 + 0.04 * st          # top of the groove's rails
     with K.atlas(atlas):   # (2026-11-27: level 3's second weapon is its own part, "Skin_barrel2", so each one turns to its target)
         K.block(name + "Stock", (0, 0, 0), (sw, st, sh), WEAPON_WOOD, key=None, tile=1.2, bevel=0.04 * st)
-        for e in (-1, 1):   # the groove: two rails along the top
+        for e in ((-1, 1) if not L3W else ()):   # the groove: two rails along the top
             K.block(name + f"Rail{e}", (e * sw * 0.36, st * 0.02, sh / 2 + 0.02 * st), (sw * 0.28, st * 0.92, 0.05 * st), WEAPON_DARK, key=None, tile=1.0, bevel=0.01 * st)
-        for k in (-0.3, 0.12, 0.42):   # gold bands round the stock
+        if L3W:   # one dark groove down the stock's top, the bolt lies in it
+            K.block(name + "Groove", (0, st * 0.02, sh / 2 + 0.005 * st), (sw * 0.34, st * 0.92, 0.03 * st), WEAPON_DARK, key=None, tile=1.0, bevel=0.004 * st)
+        for k in ((-0.3, 0.12, 0.42) if not L3W else (-0.28, 0.3)):   # gold bands round the stock
             K.block(name + f"Band{k}", (0, st * k, 0.01 * st), (sw * 1.18, 0.05 * st, sh * 1.22), K.BRASS, key=None, tile=0.6, bevel=0.01 * st)
         K.block(name + "Trigger", (0, -st * 0.45, -0.02 * st), (sw * 1.3, 0.12 * st, sh * 1.45), WEAPON_DARK, key=None, tile=0.8, bevel=0.02 * st)
         K.block(name + "TriggerPlate", (0, -st * 0.45, sh * 0.55), (sw * 1.34, 0.06 * st, 0.03 * st), K.BRASS, key=None, tile=0.6, bevel=0.005 * st)
@@ -173,10 +180,13 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
             assert 0.38 * math.cos(rad(45)) * 26 >= 4, "L3 limb below 4px target"   # (1 stud ~ 26 px at 720p)
             l3_bow_strip(name + "Bow", pts, span)
             l3_bow_strip(name + "Lamination", pts[2:-2], span, laminate=True)
-        K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), K.BRASS if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
+        if L3W:   # the gold block holding the bow at the stock's nose, as painted: big, with a dark pin
+            K.block(name + "BowBlock", (0, nose, ztop), (0.3 * span, 0.2 * span, 0.22 * span), K.BRASS, key=None, bevel=0.03 * span)
+        else:
+            K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), K.BRASS if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
         notch = (0, -st * 0.38, ztop + 0.01 * st)
         tips = (pts[0], pts[-1])
-        if LAMINATED:   # recurve: each tip flicks forward again in three short dark segments; the string hooks on the flick
+        if LAMINATED and not L3W:   # recurve: each tip flicks forward again in three short dark segments; the string hooks on the flick
             tips = []
             for e, (a_, b_) in ((-1, (pts[1], pts[0])), (1, (pts[-2], pts[-1]))):
                 d0 = (b_ - a_).normalized()
@@ -189,6 +199,10 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
                     q = q2
                 tips.append(q)
         for tip in tips:
+            if L3W:   # big gold caps on the tips (the painting's square gold blocks), the cream cord from them
+                K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.75, 0.75, 0.7), K.BRASS, key=None, tile=0.6, bevel=0.08)
+                K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, 0.17, 0.17, STRING_CREAM, verts=8, end=False)
+                continue
             if LAMINATED:   # iron tip caps; a pale cream cord three times the old one (coordinator; Astra wanted 0.16 studs)
                 K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (min(0.12 * span, 0.6), min(0.12 * span, 0.6), min(0.11 * span, 0.55)), IRON, key=None, tile=0.6, bevel=0.02 * span)
                 K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, min(0.036 * st, 0.2), min(0.036 * st, 0.2), STRING_CREAM, verts=8, end=False)
@@ -201,7 +215,7 @@ def weapon(name, base, iron=False, scale=1.0, atlas="barrel", yaw_off=0.0, half_
         # the bolt in the groove, iron head out front, small red fletching at its tail
         zb = sh / 2 + 0.03 * st
         K.limb(name + "Bolt", (0, -st * 0.38, zb), (0, st * 0.6, zb), 0.025 * st, 0.025 * st, WEAPON_DARK, verts=6, end=False)
-        K.cone(name + "Head", (0, st * (0.68 if level < 3 else 0.69), zb), 0.085 * st, 0.2 * st, STEEL, rot=(rad(-90), 0, 0), verts=4)
+        K.cone(name + "Head", (0, st * (0.68 if level < 3 else 0.69), zb), (0.11 if L3W else 0.085) * st, 0.2 * st, STEEL, rot=(rad(-90), 0, 0), verts=4)
         for s_ in (-1, 1):
             K.block(name + f"Fletch{s_}", (s_ * 0.03 * st, -st * 0.3, zb + 0.035 * st), (0.012 * st, 0.13 * st, 0.07 * st), RED, (0, s_ * rad(32), 0), key=None, bevel=0.0)
     # the layout gate (docs/tower-pipeline.md "pose against the object's layout"): the bow's tips level with each
@@ -312,6 +326,11 @@ else:
         t2 = trestle(top + 0.15, 1.3, 0.55, iron=True, scale=0.8)   # (round 4: raised so stocks and bows clear the merlons)
         place_all([o for o in set(bpy.context.scene.objects) - before], Matrix.Translation((base.x, base.y, 0)))
         for e in (-1, 1):   # the gold arched cradle each weapon sits in
+            if L3W:   # (2026-11-30: the painting's big gold yoke cheeks either side of the stock, with a dark pivot pin)
+                q = Vector((base.x, base.y, t2 - 0.25)) + SIDE * (e * 0.62)
+                K.block(f"Cradle{s}{e}", tuple(q), (0.36, 1.3, 1.35), K.BRASS, (0, 0, A), key="brass", tile=0.6, bevel=0.14)
+                K.ball(f"Pin{s}{e}", tuple(q + SIDE * (e * 0.2) + Vector((0, 0, 0.2))), 0.26, WEAPON_DARK, seg=10)
+                continue
             q = Vector((base.x, base.y, t2 - 0.35)) + SIDE * (e * 0.42)
             K.block(f"Cradle{s}{e}", tuple(q), (0.22, 0.9, 1.1), K.BRASS, (0, 0, A), key="brass", tile=0.6, bevel=0.1)
         muzzles.append(weapon(f"W{s}", Vector((base.x, base.y, t2)), iron=True, scale=P.get("wscale", 1.4), atlas="barrel" if s < 0 else "barrel2",

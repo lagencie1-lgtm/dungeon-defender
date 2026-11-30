@@ -1,19 +1,19 @@
 {
  "pole": 0.3422,
- "pole_top": 3.72,
+ "pole_top": 3.6,
  "spike": 0.3,
  "collar_h": 0.24,
  "collar_w": 0.4,
  "cap_h": 0.3628,
  "cap_w": 0.4287,
- "bar_z": 3.52,
+ "bar_z": 3.48,
  "bar_h": 0.22,
  "bar_d": 0.2,
  "bar_left": 0.471,
  "bar_right": 2.14,
  "cloth_x0": 0.2337,
  "cloth_x1": 2.0,
- "cloth_top": 3.38,
+ "cloth_top": 3.34,
  "cloth_bottom": 0.72,
  "sag": 0.07,
  "star_z": 2.62,
@@ -29,5 +29,6 @@
  "tear_x": 0.98,
  "cam_az": -133.2,
  "cam_el": 15,
- "cam_dist": 4.5858
+ "cam_dist": 4.5858,
+ "champ_cap": 0.26
 }

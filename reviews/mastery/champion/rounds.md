@@ -16,3 +16,9 @@
 - round 6: gold painted by the repaint (Astra: flat gold read as yellow blocks), graded to the picture's gold
   IoU 87.5%  width profile off 10.7%  region colour dE 14.6  (pixel dE 59.4)  detail 13.0% vs picture 14.7% (ratio 0.88)  not yet  [pass: IoU >= 90%, region dE <= 10.0, detail ratio 0.85-1.3]
   bands (dE, lightness picture/model): roof 6 (L 47/51)  lookout 10 (L 41/45)  wall 2 (L 48/49)  footing 13 (L 60/71)
+- round 7: chunky gold cap under the ball (it had been cut to a washer); repaint, painted gold, grade
+  IoU 77.9%  width profile off 15.8%  region colour dE 17.1  (pixel dE 65.5)  detail 14.7% vs picture 14.7% (ratio 0.99)  not yet  [pass: IoU >= 90%, region dE <= 10.0, detail ratio 0.85-1.3]
+  bands (dE, lightness picture/model): roof 5 (L 47/50)  lookout 10 (L 41/45)  wall 1 (L 48/49)  footing 13 (L 60/72)
+- round 8: chunky gold cap 0.26 under the ball, pole and bar 0.12 lower so the whole keeps the picture's proportions; repaint, painted gold, grade
+  IoU 84.3%  width profile off 12.9%  region colour dE 16.8  (pixel dE 61.9)  detail 14.0% vs picture 14.7% (ratio 0.95)  not yet  [pass: IoU >= 90%, region dE <= 10.0, detail ratio 0.85-1.3]
+  bands (dE, lightness picture/model): roof 8 (L 47/52)  lookout 10 (L 41/45)  wall 3 (L 48/49)  footing 15 (L 60/72)

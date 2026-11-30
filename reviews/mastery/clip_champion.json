@@ -1,22 +1,22 @@
 {
  "banner_box_game": {
   "min": [
-   -3.0164990425109863,
+   -3.0003156661987305,
    0.0,
-   -0.5666505694389343
+   -0.5540560483932495
   ],
   "max": [
-   -1.0651938915252686,
-   3.4000000953674316,
-   0.8728560209274292
+   -1.0794768333435059,
+   3.3999998569488525,
+   0.8629750609397888
   ]
  },
  "looks": {
   "tower_ranger_l1": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.186,
+   "of_points": 2003,
+   "clearance": 0.198,
    "tower_box_game": {
     "min": [
      -4.3314619064331055,
@@ -33,8 +33,8 @@
   "tower_ranger_l2": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.311,
+   "of_points": 2003,
+   "clearance": 0.318,
    "tower_box_game": {
     "min": [
      -4.856192111968994,
@@ -51,8 +51,8 @@
   "tower_ranger_l3": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.092,
+   "of_points": 2003,
+   "clearance": 0.085,
    "tower_box_game": {
     "min": [
      -5.580912113189697,
@@ -69,8 +69,8 @@
   "tower_flame_l1": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.25,
+   "of_points": 2003,
+   "clearance": 0.255,
    "tower_box_game": {
     "min": [
      -3.435382604598999,
@@ -87,8 +87,8 @@
   "tower_flame_l2": {
    "crossing_triangles": 0,
    "points_inside": 12,
-   "of_points": 2011,
-   "clearance": 0.27,
+   "of_points": 2003,
+   "clearance": 0.276,
    "tower_box_game": {
     "min": [
      -4.080618858337402,
@@ -105,8 +105,8 @@
   "tower_flame_l3": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.318,
+   "of_points": 2003,
+   "clearance": 0.325,
    "tower_box_game": {
     "min": [
      -3.9347832202911377,
@@ -123,8 +123,8 @@
   "tower_frost_l1": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.237,
+   "of_points": 2003,
+   "clearance": 0.23,
    "tower_box_game": {
     "min": [
      -4.7417378425598145,
@@ -141,8 +141,8 @@
   "tower_frost_l2": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.273,
+   "of_points": 2003,
+   "clearance": 0.279,
    "tower_box_game": {
     "min": [
      -4.001912593841553,
@@ -159,8 +159,8 @@
   "tower_frost_l3": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.333,
+   "of_points": 2003,
+   "clearance": 0.34,
    "tower_box_game": {
     "min": [
      -4.513336658477783,
@@ -177,8 +177,8 @@
   "tower_storm_l1": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.305,
+   "of_points": 2003,
+   "clearance": 0.312,
    "tower_box_game": {
     "min": [
      -3.7507145404815674,
@@ -195,8 +195,8 @@
   "tower_storm_l2": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.196,
+   "of_points": 2003,
+   "clearance": 0.159,
    "tower_box_game": {
     "min": [
      -3.938436508178711,
@@ -213,8 +213,8 @@
   "tower_storm_l3": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.282,
+   "of_points": 2003,
+   "clearance": 0.289,
    "tower_box_game": {
     "min": [
      -4.093328475952148,
@@ -231,8 +231,8 @@
   "tower_ballista_l1": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.204,
+   "of_points": 2003,
+   "clearance": 0.214,
    "tower_box_game": {
     "min": [
      -3.3910717964172363,
@@ -249,8 +249,8 @@
   "tower_ballista_l2": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.268,
+   "of_points": 2003,
+   "clearance": 0.274,
    "tower_box_game": {
     "min": [
      -3.5918807983398438,
@@ -267,8 +267,8 @@
   "tower_ballista_l3": {
    "crossing_triangles": 0,
    "points_inside": 0,
-   "of_points": 2011,
-   "clearance": 0.288,
+   "of_points": 2003,
+   "clearance": 0.295,
    "tower_box_game": {
     "min": [
      -4.315440654754639,

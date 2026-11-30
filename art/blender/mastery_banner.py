@@ -109,7 +109,7 @@ K.cone("Spike", (0, 0, P["spike"] / 2), P["collar_w"] * 0.42, P["spike"], FOOT, 
 
 # the cap
 cap_z0 = P["pole_top"] - 0.04
-cap_h = P["cap_h"] - (P["ball_r"] * 1.7 if CHAMP else 0)
+cap_h = P.get("champ_cap", 0.3) if CHAMP else P["cap_h"]   # (2026-11-30, Astra x3: the champion's cap had been cut to a thin washer under the ball; chunky as painted)
 K.block("Cap", (0, 0, cap_z0 + cap_h / 2), (P["cap_w"], P["cap_w"], cap_h), GOLD, key="brass", tile=0.6, bevel=0.06)
 K.block("CapLip", (0, 0, cap_z0 + 0.04), (P["cap_w"] + 0.06, P["cap_w"] + 0.06, 0.08), GOLD, key="brass", tile=0.6, bevel=0.03)
 for k, (dx, dy) in enumerate(((0, -1), (-1, 0))):

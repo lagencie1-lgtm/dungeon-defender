@@ -1,0 +1,310 @@
+{
+ "levels": {
+  "Ballista 1-2": 60.0,
+  "Ballista 1-3": 56.5,
+  "Ballista 2-3": 58.1,
+  "FlameCannon 1-2": 58.2,
+  "FlameCannon 1-3": 55.6,
+  "FlameCannon 2-3": 75.0,
+  "FrostCrystal 1-2": 75.2,
+  "FrostCrystal 1-3": 61.6,
+  "FrostCrystal 2-3": 59.9,
+  "Ranger 1-2": 73.1,
+  "Ranger 1-3": 65.2,
+  "Ranger 2-3": 71.5,
+  "StormObelisk 1-2": 63.8,
+  "StormObelisk 1-3": 50.5,
+  "StormObelisk 2-3": 69.0
+ },
+ "towers": {
+  "Ballista/FlameCannon level 1": 21.0,
+  "Ballista/FrostCrystal level 1": 14.6,
+  "Ballista/Ranger level 1": 0.3,
+  "Ballista/StormObelisk level 1": 26.8,
+  "FlameCannon/FrostCrystal level 1": 0.7,
+  "FlameCannon/Ranger level 1": 0.0,
+  "FlameCannon/StormObelisk level 1": 44.4,
+  "FrostCrystal/Ranger level 1": 17.5,
+  "FrostCrystal/StormObelisk level 1": 0.0,
+  "Ranger/StormObelisk level 1": 0.0,
+  "Ballista/FlameCannon level 2": 51.4,
+  "Ballista/FrostCrystal level 2": 38.4,
+  "Ballista/Ranger level 2": 0.0,
+  "Ballista/StormObelisk level 2": 13.3,
+  "FlameCannon/FrostCrystal level 2": 31.9,
+  "FlameCannon/Ranger level 2": 0.0,
+  "FlameCannon/StormObelisk level 2": 8.3,
+  "FrostCrystal/Ranger level 2": 0.6,
+  "FrostCrystal/StormObelisk level 2": 42.5,
+  "Ranger/StormObelisk level 2": 4.4,
+  "Ballista/FlameCannon level 3": 43.6,
+  "Ballista/FrostCrystal level 3": 14.6,
+  "Ballista/Ranger level 3": 0.0,
+  "Ballista/StormObelisk level 3": 4.4,
+  "FlameCannon/FrostCrystal level 3": 12.9,
+  "FlameCannon/Ranger level 3": 0.0,
+  "FlameCannon/StormObelisk level 3": 2.7,
+  "FrostCrystal/Ranger level 3": 14.5,
+  "FrostCrystal/StormObelisk level 3": 23.2,
+  "Ranger/StormObelisk level 3": 20.6
+ },
+ "stands_out": {
+  "FlameCannon 1": 21.8,
+  "FlameCannon 2": 23.3,
+  "FlameCannon 3": 29.2,
+  "FrostCrystal 1": 36.9,
+  "FrostCrystal 2": 35.6,
+  "FrostCrystal 3": 39.7,
+  "StormObelisk 1": 35.0,
+  "StormObelisk 2": 26.1,
+  "StormObelisk 3": 32.7,
+  "Ballista 1": 29.8,
+  "Ballista 2": 29.6,
+  "Ballista 3": 26.4,
+  "Ranger 1": 30.1,
+  "Ranger 2": 31.5,
+  "Ranger 3": 28.4
+ },
+ "low_effects": {
+  "FlameCannon": "approximated (shadows and post effects off)",
+  "FrostCrystal": "approximated (shadows and post effects off)",
+  "StormObelisk": "approximated (shadows and post effects off)",
+  "Ballista": "approximated (shadows and post effects off)",
+  "Ranger": "approximated (shadows and post effects off)"
+ },
+ "fails": [],
+ "bright": {
+  "FlameCannon 1": 4.3,
+  "FlameCannon 2": 5.1,
+  "FlameCannon 3": 14.3,
+  "FrostCrystal 1": 2.7,
+  "FrostCrystal 2": 3.7,
+  "FrostCrystal 3": 2.6,
+  "StormObelisk 1": 3.0,
+  "StormObelisk 2": 7.1,
+  "StormObelisk 3": 9.8,
+  "Ballista 1": 2.9,
+  "Ballista 2": 12.4,
+  "Ballista 3": 7.3,
+  "Ranger 1": 5.4,
+  "Ranger 2": 5.7,
+  "Ranger 3": 12.4
+ },
+ "gold": {
+  "FlameCannon 1": 17.0,
+  "FlameCannon 2": 20.9,
+  "FlameCannon 3": 28.2,
+  "FrostCrystal 1": 16.6,
+  "FrostCrystal 2": 19.4,
+  "FrostCrystal 3": 10.5,
+  "StormObelisk 1": 12.7,
+  "StormObelisk 2": 15.8,
+  "StormObelisk 3": 28.5,
+  "Ballista 1": 11.1,
+  "Ballista 2": 19.2,
+  "Ballista 3": 19.1,
+  "Ranger 1": 16.1,
+  "Ranger 2": 21.9,
+  "Ranger 3": 27.7
+ },
+ "top_margin": {
+  "FlameCannon 1": 41.7,
+  "FlameCannon 2": 36.7,
+  "FlameCannon 3": 32.4,
+  "FrostCrystal 1": 24.5,
+  "FrostCrystal 2": 29.5,
+  "FrostCrystal 3": 21.6,
+  "StormObelisk 1": 42.4,
+  "StormObelisk 2": 23.7,
+  "StormObelisk 3": 16.5,
+  "Ballista 1": 37.4,
+  "Ballista 2": 33.8,
+  "Ballista 3": 33.1,
+  "Ranger 1": 18.0,
+  "Ranger 2": 5.0,
+  "Ranger 3": 5.8
+ },
+ "level3_height": {
+  "ranger": 14.12,
+  "flame": 8.47,
+  "frost": 10.83,
+  "storm": 11.94,
+  "ballista": 6.55
+ },
+ "bore_ratio": {
+  "flame_l2": [
+   0.54
+  ],
+  "flame_l3": [
+   0.61,
+   0.61
+  ]
+ },
+ "features": {
+  "ballista 1": {
+   "groups": {
+    "bowW": {
+     "across": 28.0,
+     "covered": 0.106
+    }
+   },
+   "gaps": {}
+  },
+  "ballista 2": {
+   "groups": {
+    "bowW": {
+     "across": 30.0,
+     "covered": 0.089
+    }
+   },
+   "gaps": {}
+  },
+  "ballista 3": {
+   "groups": {
+    "bowW-1": {
+     "across": 32.0,
+     "covered": 0.057
+    },
+    "bowW1": {
+     "across": 32.0,
+     "covered": 0.057
+    }
+   },
+   "gaps": {
+    "bowW-1/bowW1": 1.0
+   }
+  },
+  "flame 1": {
+   "groups": {
+    "barrel": {
+     "across": 68.0,
+     "covered": 0.032
+    }
+   },
+   "gaps": {}
+  },
+  "flame 2": {
+   "groups": {
+    "barrel": {
+     "across": 63.5,
+     "covered": 0.222
+    }
+   },
+   "gaps": {}
+  },
+  "flame 3": {
+   "groups": {
+    "barrel-1": {
+     "across": 61.1,
+     "covered": 0.051
+    },
+    "barrel1": {
+     "across": 60.7,
+     "covered": 0.076
+    }
+   },
+   "gaps": {
+    "barrel-1/barrel1": 7.0
+   }
+  },
+  "frost 1": {
+   "groups": {
+    "crystals": {
+     "across": 46.4,
+     "covered": 0.074
+    }
+   },
+   "gaps": {}
+  },
+  "frost 2": {
+   "groups": {
+    "crystals": {
+     "across": 84.7,
+     "covered": 0.081
+    }
+   },
+   "gaps": {}
+  },
+  "frost 3": {
+   "groups": {
+    "crystals": {
+     "across": 74.4,
+     "covered": 0.023
+    },
+    "diamond": {
+     "across": 15.2,
+     "covered": 0.084
+    }
+   },
+   "gaps": {
+    "crystals/diamond": 1.0
+   }
+  },
+  "ranger 1": {
+   "groups": {
+    "roof": {
+     "across": 110.4,
+     "covered": 0.022
+    }
+   },
+   "gaps": {}
+  },
+  "ranger 2": {
+   "groups": {
+    "roof": {
+     "across": 141.5,
+     "covered": 0.007
+    }
+   },
+   "gaps": {}
+  },
+  "ranger 3": {
+   "groups": {
+    "roof": {
+     "across": 128.0,
+     "covered": 0.015
+    }
+   },
+   "gaps": {}
+  },
+  "storm 1": {
+   "groups": {
+    "rune": {
+     "across": 5.6,
+     "covered": 0.596
+    }
+   },
+   "gaps": {}
+  },
+  "storm 2": {
+   "groups": {
+    "rune": {
+     "across": 17.2,
+     "covered": 0.705
+    }
+   },
+   "gaps": {}
+  },
+  "storm 3": {
+   "groups": {
+    "orb": {
+     "across": 59.9,
+     "covered": 0.014
+    },
+    "rune": {
+     "across": 6.4,
+     "covered": 0.753
+    }
+   },
+   "gaps": {
+    "orb/rune": 68.9
+   }
+  }
+ },
+ "feature_fails": [
+  "ballista 3: bowW-1/bowW1 gap 1.0 px (needs 4)",
+  "frost 3: crystals/diamond gap 1.0 px (needs 4)",
+  "storm 1: rune 5.6 px across (needs 12)",
+  "storm 3: rune 6.4 px across (needs 12)"
+ ]
+}

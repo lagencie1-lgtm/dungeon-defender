@@ -1,0 +1,18 @@
+## the ballista tower, level 3, as in the painting
+codex gpt-6.1-terra; A = after, B = before
+
+**A is better overall.** Its twin weapons and gold supports give it a closer match to the painting, though neither version captures the tower’s solid, compact silhouette.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 4/10 |
+| Whole tower visible and well framed | 6/10 | 6/10 |
+| Shape and proportions | 5/10 | 4/10 |
+| Colours and materials | 6/10 | 5/10 |
+
+**A’s three biggest remaining flaws:**
+
+1. **The weapons look spindly and tangled.** Give each ballista a thicker wooden body, a clearly curved dark bow and a large gold pivot. Separate the two silhouettes so they read at phone size.
+2. **The stone tower is too squat and visually weak.** Raise and widen the masonry body, with larger cream stone blocks and a clear ring of chunky battlements.
+3. **The banners barely register.** Add one large red front banner with a simple gold border and emblem, plus two smaller side banners. Make the front banner visible beneath the weapons.
+

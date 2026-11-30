@@ -1,0 +1,25 @@
+## the storm tower, level 1, as in the painting
+codex gpt-6.1-terra; A = before, B = after
+
+**A**
+
+- Reads as the painted tower at phone size: **5/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions: **4/10**
+- Colours and materials: **5/10**
+
+**B**
+
+- Reads as the painted tower at phone size: **5/10**
+- Whole tower visible and well framed: **8/10**
+- Shape and proportions: **4/10**
+- Colours and materials: **5/10**
+
+**B is slightly better overall:** its purple rune appears a little clearer. The difference is small; both versions lose much of the concept’s character at phone size.
+
+The three biggest remaining flaws in B:
+
+1. **The stone reads as a smooth white arch.** Give it a taller, irregular rock silhouette with broad, angular beige faces and a flatter front.
+2. **The wooden supports and gold bands are too small to read.** Enlarge and darken the supports, then make the gold bands thicker and more visible on both sides.
+3. **The lightning symbol is thin and indistinct.** Widen the bolt, increase its contrast against the stone, and simplify its glow so the zigzag remains legible at phone size.
+

@@ -206,6 +206,24 @@ function Ui.button(props)
 	return b
 end
 
+-- Full-screen panels on touch (Looks, Pets): Roblox's thumbstick and jump button hide while one is open, because
+-- the panel's rows reach into both bottom corners and a tap there must press the row, not walk or jump the hero
+-- (device pass "Thumbs"). They come back when the last such panel closes.
+local touchHolders = {}
+function Ui.hideTouchControlsWhileOpen(panel)
+	if not Ui.isTouch then
+		return
+	end
+	local GuiService = game:GetService("GuiService")
+	local function update()
+		touchHolders[panel] = panel.Visible and panel.Parent ~= nil or nil
+		GuiService.TouchControlsEnabled = next(touchHolders) == nil
+	end
+	panel:GetPropertyChangedSignal("Visible"):Connect(update)
+	panel.AncestryChanged:Connect(update)
+	update()
+end
+
 -- A row of tab buttons with words of different lengths: one text size for all (scaled text made "Armor" big and
 -- "Weapons" small, and a long word touched its edges on a phone). 20 = the size of the longest tab word that fits.
 function Ui.evenText(b, size)

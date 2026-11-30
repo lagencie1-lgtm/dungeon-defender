@@ -717,6 +717,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 -- controllers: the highlight jumps into the panel when it opens, B closes it (the hatch reveal first)
+-- on touch, Roblox's thumbstick and jump button hide while the Pets screen is open (its buttons reach the corners)
+Ui.hideTouchControlsWhileOpen(panel)
 Ui.Gamepad.Panel(panel, { closeButton = closeButton, close = function()
 	panel.Visible = false
 	reveal.Visible = false

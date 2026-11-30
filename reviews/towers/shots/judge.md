@@ -320,3 +320,31 @@ codex gpt-6.1-terra; A = after, B = before
 **A is better overall:** its cleaner cannon silhouette makes the shot easier to follow. Both feel weak: the small orange ball could come from almost any weapon, and the hit barely registers.
 
 **Most important fix:** give the projectile a bright, directional flame trail that connects the muzzle to a clear burst on impact.
+
+## frost level 3 shot, round 6b vs live (2026-11-30)
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 2/10 | 3/10 |
+| Projectile fits the Frost Crystal | 3/10 | 4/10 |
+| Anticipation and recoil | 1/10 | 1/10 |
+| Impact feedback | 2/10 | 3/10 |
+
+**B is better overall:** its bright particles make the attack slightly more noticeable, but both read mainly as a white ground flash. The tower barely appears to fire.
+
+**Most important fix:** Fire a large, high-contrast ice shard along a clear path to the target, with a sharp icy burst on impact.
+
+## frost level 3 shot, round 6b vs round 6 (2026-11-30)
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 2/10 | 3/10 |
+| Projectile suits a Frost Crystal | 2/10 | 3/10 |
+| Anticipation and recoil | 1/10 | 1/10 |
+| Impact feedback | 2/10 | 2/10 |
+
+**B is marginally better overall:** its expanding effect is easier to notice, but neither strip clearly shows a projectile travelling to a target.
+
+**Most important fix:** Fire a large, high-contrast ice shard with a short cyan trail that visibly connects the crystal to the target.

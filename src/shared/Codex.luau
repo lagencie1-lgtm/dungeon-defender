@@ -126,7 +126,7 @@ function Codex.Entries(groupId, owned, ownedSkins)
 					end
 				end
 			end
-			entry.Source = (entry.Source or "?") .. " · " .. entry.Total .. " pieces, " .. set.Finish
+			entry.Source = (entry.Source or "?") .. " · " .. entry.Total .. " pieces" -- (its colours show in the wardrobe)
 			table.insert(entries, entry)
 		end
 		-- the special weapons (not the Classic one everybody starts with)

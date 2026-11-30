@@ -487,6 +487,12 @@ local function kill(enemy, player)
 	enemy.dead = true
 	local center = enemy.position + Vector3.new(0, enemy.stats.Size / 2, 0)
 	Effects.Burst(center, enemy.stats.Size * 1.2, enemy.stats.Color, 0.3)
+	if enemy.stats.Ward then
+		-- the Queen's anchor: no payout, BossService frees the defender it held
+		Sound.Play("GoblinDie", center)
+		EnemyService.OnWardBroken(enemy, player)
+		return
+	end
 	if enemy.stats.Boss then
 		Effects.Burst(center, 30, Color3.fromRGB(255, 220, 90), 1.2, 0.2)
 		Sound.Play("BossDie", center)
@@ -512,17 +518,31 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from)
 	if enemy.dead then
 		return
 	end
+	-- the Shadow Queen's anchor (BossService) counts hero hits, not damage; the defenders can't hit it
+	if enemy.stats.Ward then
+		if not player or amount < 1 then
+			return
+		end
+		amount = 1
+	end
 	-- armor takes a flat bite out of every hit (but never more than 75%)
 	local armor = enemy.stats.Armor
 	if enemy.crackedUntil and Clock.now < enemy.crackedUntil then
 		armor = nil -- cracked by the King's Cleaver: full damage from everyone for a moment
+	end
+	if enemy.openUntil and Clock.now < enemy.openUntil then
+		armor = nil -- the Molten Golem's core is open (BossService)
+	end
+	-- marked by the Nightglass Blades: more damage from the defenders (no player) for a moment
+	if not player and enemy.markedUntil and Clock.now < enemy.markedUntil then
+		amount *= 1 + (enemy.markBonus or 0)
 	end
 	if armor and amount >= 1 then
 		amount = math.max(amount - armor, amount * 0.25)
 	end
 	-- a boss that staggered out of a broken charge takes more damage for a moment (BossService)
 	if enemy.weakUntil and Clock.now < enemy.weakUntil then
-		amount *= enemy.stats.Charge.Weak
+		amount *= enemy.weakMult or 1.5
 	end
 	-- heroes hitting a boss during its charge wind-up: enough hits break the charge
 	local charging = enemy.charging
@@ -531,6 +551,7 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from)
 		if charging.hits >= enemy.stats.Charge.BreakHits then
 			enemy.charging = nil
 			enemy.weakUntil = Clock.now + enemy.stats.Charge.WeakTime
+			enemy.weakMult = enemy.stats.Charge.Weak
 			enemy.knockLeft = (enemy.knockLeft or 0) + enemy.stats.Charge.Knock
 			enemy.hitStopUntil = math.max(enemy.hitStopUntil or 0, Clock.now + 0.6)
 			enemy.nextCharge = Clock.now + enemy.stats.Charge.Every
@@ -627,6 +648,10 @@ EnemyService.OnBossSlam = function(_position, _radius) end
 EnemyService.PickChargeTarget = function(_enemy, _range) return nil end
 EnemyService.OnChargeTell = function(_enemy, _target, _seconds) end
 EnemyService.OnChargeEnd = function(_enemy, _target, _broken, _by) end
+-- set by BossService: the Molten Golem's and the Shadow Queen's jobs, run every frame for every boss. Returns how
+-- fast the boss walks now (1 = normal, 0 = stands still).
+EnemyService.BossJobs = function(_enemy, _now) return 1 end
+EnemyService.OnWardBroken = function(_ward, _by) end
 
 function EnemyService.Slow(enemy, factor, seconds)
 	local now = Clock.now
@@ -672,6 +697,17 @@ function EnemyService.InRange(position, radius, bodies)
 	return found
 end
 
+-- the same for defenders: the Shadow Queen's anchors are left out (only heroes can break them)
+function EnemyService.TowerTargets(position, radius)
+	local found = EnemyService.InRange(position, radius)
+	for i = #found, 1, -1 do
+		if found[i].stats.Ward then
+			table.remove(found, i)
+		end
+	end
+	return found
+end
+
 -- removes every enemy (they leave the list on the next frame)
 function EnemyService.Clear()
 	for _, e in active do
@@ -680,11 +716,11 @@ function EnemyService.Clear()
 	end
 end
 
--- enemies of the run (the Outpost's training knight doesn't count)
+-- enemies of the run (the Outpost's training knight and the Queen's anchors don't count)
 function EnemyService.Count()
 	local n = 0
 	for _, e in active do
-		if not e.stats.Dummy then
+		if not e.stats.Dummy and not e.stats.Ward then
 			n += 1
 		end
 	end
@@ -698,6 +734,20 @@ function EnemyService.SpawnDummy(position, look)
 	e.position = position
 	e.model:PivotTo(CFrame.lookAt(position + Vector3.new(0, stats.Size * 0.74 + Ground.Feet, 0),
 		position + Vector3.new(look.X, stats.Size * 0.74 + Ground.Feet, look.Z)))
+	return e
+end
+
+-- a monster that stands at a spot off the path (the Shadow Queen's anchor), facing `look`
+function EnemyService.SpawnAt(name, position, look)
+	local e = EnemyService.Spawn(name, 1, 0)
+	local stats = e.stats
+	e.position = position
+	e.model:PivotTo(CFrame.lookAt(position + Vector3.new(0, stats.Size * 0.74 + Ground.Feet, 0),
+		position + Vector3.new(look.X, stats.Size * 0.74 + Ground.Feet, look.Z)))
+	local bar = e.model:FindFirstChild("HealthBar")
+	if bar then
+		bar.Enabled = true -- (its bar counts the hits still needed: show it from the start)
+	end
 	return e
 end
 
@@ -750,8 +800,8 @@ function EnemyService.Start()
 				end)
 				continue
 			end
-			if e.stats.Dummy then
-				e.knockLeft = 0 -- the training knight stands where it was put (SpawnDummy)
+			if e.stats.Dummy or e.stats.Ward then
+				e.knockLeft = 0 -- the training knight and the Queen's anchors stand where they were put (SpawnAt)
 				continue
 			end
 
@@ -786,7 +836,7 @@ function EnemyService.Start()
 							e.nextCharge = now + charge.Every
 							EnemyService.OnChargeEnd(e, done.target, false, nil)
 						end
-					elseif now >= e.nextCharge and not e.slamming then
+					elseif now >= e.nextCharge and not e.slamming and not e.busy then
 						local target = EnemyService.PickChargeTarget(e, charge.Range)
 						if target then
 							e.charging = { target = target, endsAt = now + charge.Windup, hits = 0 }
@@ -797,8 +847,10 @@ function EnemyService.Start()
 						end
 					end
 				end
+				-- the Molten Golem's vent and magma throw, the Shadow Queen's chain (BossService); e.busy while one runs
+				speed *= EnemyService.BossJobs(e, now)
 				e.nextSlam = e.nextSlam or (now + 5)
-				if now >= e.nextSlam and not e.slamming and not e.charging then
+				if now >= e.nextSlam and not e.slamming and not e.charging and not e.busy then
 					e.slamming = true
 					local spot = e.position
 					local radius = 14
@@ -820,7 +872,7 @@ function EnemyService.Start()
 					speed = 0 -- it stops to wind up the slam, and to rise from it
 				end
 				-- what the boss is winding up, for MonsterAnim's tells (written only when it changes)
-				local tell = e.slamming and "slam" or e.charging and "charge" or ""
+				local tell = e.slamming and "slam" or e.charging and "charge" or e.tellJob or ""
 				if e.rigged and e.tellShown ~= tell then
 					e.tellShown = tell
 					e.model:SetAttribute("Tell", tell)

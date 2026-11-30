@@ -209,14 +209,44 @@ local function damageFor(player, base)
 	return damage, false
 end
 
+local nextQuake = {} -- [player] = when the Cinder Maul can shake the ground again
+Players.PlayerRemoving:Connect(function(player)
+	nextQuake[player] = nil
+end)
+
 local function hit(player, enemy, base, knock)
-	-- the King's Cleaver (any hero holding it): an armored enemy it hits is cracked for a moment
-	local cleaver = Items.WeaponTypes[player:GetAttribute("WeaponType") or ""]
-	if cleaver and cleaver.ArmorBreak and enemy.stats.Armor then
+	-- the bosses' weapons (any hero holding one). The King's Cleaver: an armored enemy it hits is cracked for a moment
+	local weapon = Items.WeaponTypes[player:GetAttribute("WeaponType") or ""]
+	if weapon and weapon.ArmorBreak and enemy.stats.Armor then
 		if not (enemy.crackedUntil and Clock.now < enemy.crackedUntil) then
 			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Armor cracked", Color3.fromRGB(255, 205, 90), 0.9)
 		end
-		enemy.crackedUntil = Clock.now + cleaver.ArmorBreak
+		enemy.crackedUntil = Clock.now + weapon.ArmorBreak
+	end
+	-- the Cinder Maul (the Molten Golem's): now and then a hit shakes the ground and slows the enemies around it
+	local quake = weapon and cleaver.Quake
+	if quake and Clock.now >= (nextQuake[player] or 0) then
+		nextQuake[player] = Clock.now + quake.Every
+		Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), quake.Radius, Color3.fromRGB(255, 150, 70), 0.3)
+		if enemy.stats.Dummy then
+			-- (the training knight stands still anyway: a word shows what the quake does)
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Slowed", Color3.fromRGB(255, 190, 120), 0.8)
+		else
+			for _, e in EnemyService.InRange(enemy.position, quake.Radius) do
+				if not e.stats.Ward then
+					EnemyService.Slow(e, quake.Slow, quake.Time)
+				end
+			end
+		end
+	end
+	-- the Nightglass Blades (the Shadow Queen's): the enemy you hit takes more damage from your defenders for a moment
+	local mark = weapon and cleaver.Mark
+	if mark then
+		if not (enemy.markedUntil and Clock.now < enemy.markedUntil) then
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Marked", Color3.fromRGB(200, 150, 255), 0.8)
+		end
+		enemy.markedUntil = Clock.now + mark.Time
+		enemy.markBonus = mark.Bonus
 	end
 	local damage, crit = damageFor(player, base)
 	if not enemy.stats.Dummy then
@@ -482,16 +512,16 @@ local function giveWeapon(player, character)
 		end
 		return
 	elseif heroId == "Swordmaster" and not skin.Baguette then
-		local weaponType = player:GetAttribute("WeaponType") or "Longsword"
+		local weaponLook = Items.WeaponLooks[player:GetAttribute("WeaponType") or "Longsword"] or "Long"
 		local model, length = "gear_sword_long", 4.6
-		if weaponType == "Greatsword" or weaponType == "KingsCleaver" then
+		if weaponLook == "Great" then
 			model, length = "gear_sword_great", 6.6
-		elseif weaponType == "TwinBlades" then
+		elseif weaponLook == "Twin" then
 			model, length = "gear_sword_twin", 3.4
 		end
 		if attachGear(character, hand, model, up * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, skin) then
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
-			if weaponType == "TwinBlades" and left then
+			if weaponLook == "Twin" and left then
 				local leftUp = left.CFrame * CFrame.new(0, -left.Size.Y / 2, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
 				attachGear(character, left, model, leftUp * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, skin)
 			end
@@ -559,10 +589,10 @@ local function giveWeapon(player, character)
 			weld(character, torso, pack)
 		end
 	else
-		local weaponType = player:GetAttribute("WeaponType") or "Longsword"
-		if weaponType == "Greatsword" or weaponType == "KingsCleaver" then
+		local weaponLook = Items.WeaponLooks[player:GetAttribute("WeaponType") or "Longsword"] or "Long"
+		if weaponLook == "Great" then
 			makeBlade(character, hand, skin, color, 6.5, 1.8)
-		elseif weaponType == "TwinBlades" then
+		elseif weaponLook == "Twin" then
 			makeBlade(character, hand, skin, color, 3.2, 0.9)
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
 			if left then

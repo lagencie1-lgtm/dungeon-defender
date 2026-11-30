@@ -601,7 +601,7 @@ for i, mapId in Config.MapOrder do
 		local weapon = Items.WeaponTypes[reward.Item]
 		local function showReward()
 			local first = not player:GetAttribute("BossFirst_" .. bossName)
-			statsLine.Text = string.format("Boss reward: %s (cracks armor) · %s", weapon.Name,
+			statsLine.Text = string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique",
 				first and "first win takes it" or string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0,
 					reward.Meter))
 			statsLine.TextColor3 = Items.Rarities[reward.Rarity].Color

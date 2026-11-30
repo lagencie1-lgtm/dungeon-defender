@@ -293,8 +293,9 @@ local function runGame(myRun)
 					local weapon = Items.WeaponTypes[reward.Item]
 					for _, p in Players:GetPlayers() do
 						local first = not p:GetAttribute("BossFirst_" .. group.Enemy)
-						Remotes.Notify:FireClient(p, first and ("He carries the " .. weapon.Name .. ". Beat him to take it")
-							or string.format("He carries the %s · your meter %d/%d", weapon.Name,
+						local they, them = reward.They or "He", reward.Them or "him"
+						Remotes.Notify:FireClient(p, first and (they .. " carries the " .. weapon.Name .. ". Beat " .. them .. " to take it")
+							or string.format("%s carries the %s · your meter %d/%d", they, weapon.Name,
 								p:GetAttribute("BossMeter_" .. group.Enemy) or 0, reward.Meter), Color3.fromRGB(255, 200, 90))
 					end
 				end

@@ -487,7 +487,7 @@ local function showDetail()
 		dName.Text = "Pick an item"
 		dName.TextColor3 = Color3.new(1, 1, 1)
 		dRarity.Text = ""
-		dStats.Text = "Click an item to see it.\nWeapons drop from goblins, and the Goblin King always drops a Victory Chest."
+		dStats.Text = "Click an item to see it.\nWeapons drop from monsters, and every boss drops a Victory Chest and shows its own weapon."
 		return
 	end
 	local r = rarityOf(item)

@@ -46,6 +46,9 @@ local function defaultProfile()
 	}
 end
 
+-- what the Storm Obelisk and Ballista cost in gems before they unlocked by play (refunded once, see fixUp)
+local TOWER_GEM_PRICES = { StormObelisk = 60, Ballista = 100 }
+
 -- fill in anything an older save is missing
 local function fixUp(data)
 	local fresh = defaultProfile()
@@ -71,10 +74,35 @@ local function fixUp(data)
 	if type(data.Equipped) ~= "table" then
 		data.Equipped = fresh.Equipped
 	end
+	-- 2026-11-30: towers unlock by play now, not with gems. Whoever bought one keeps it and gets its gems back, once.
+	if not data.TowerGemsRefunded then
+		data.TowerGemsRefunded = true
+		local back = 0
+		for towerType, price in TOWER_GEM_PRICES do
+			if data.Owned.Towers[towerType] == true then
+				back += price
+			end
+		end
+		if back > 0 then
+			data.Gems = (tonumber(data.Gems) or 0) + back
+			data.TowerGemsBack = back -- told once on join (load), then cleared
+		end
+	end
 	for _, slot in GearLooks.Slots do
 		if type(data.Owned[slot.Id]) ~= "table" then
 			data.Owned[slot.Id] = {}
 		end
+	end
+	-- the wardrobe keeps the look of everything already in the backpack (saves from before the wardrobe)
+	if type(data.Items) == "table" then
+		for _, item in data.Items do
+			local kind, id = GearLooks.FoundId(item)
+			if kind then
+				data.Owned[kind][id] = true
+			end
+		end
+	end
+	for _, slot in GearLooks.Slots do
 		local owned = data.Owned[slot.Id]
 		owned[slot.Default] = true
 		for _, look in GearLooks.Items[slot.Id] do
@@ -152,6 +180,13 @@ local function load(player)
 	publish(player)
 	for _, callback in DataService.OnLoaded do
 		task.spawn(callback, player, profiles[player])
+	end
+	local back = profiles[player].TowerGemsBack
+	if back then
+		profiles[player].TowerGemsBack = nil
+		task.delay(6, function()
+			Remotes.Notify:FireClient(player, "Defenders now unlock by winning maps. Your " .. back .. " gems are back!", Color3.fromRGB(120, 220, 255))
+		end)
 	end
 	if player:GetAttribute("SavesOff") then
 		task.delay(4, function()
@@ -233,6 +268,17 @@ function DataService.AddGems(player, amount)
 	publish(player)
 end
 
+-- the wardrobe: keeps the look of a gear item the player picked up (GearLooks Found looks). Returns true when it is new.
+function DataService.NoteFoundLook(player, item)
+	local p = profiles[player]
+	local kind, id = GearLooks.FoundId(item)
+	if not p or not kind or p.Owned[kind][id] then
+		return false
+	end
+	p.Owned[kind][id] = true
+	return true
+end
+
 function DataService.Owns(player, kind, id)
 	local p = profiles[player]
 	return p ~= nil and p.Owned[kind] ~= nil and p.Owned[kind][id] == true
@@ -261,10 +307,8 @@ local function findItem(kind, id)
 	elseif kind == "Titles" then
 		local item = Config.FindById(Config.Titles, id)
 		return item, item and item.Price
-	elseif kind == "Towers" then
-		local item = Config.Towers[id]
-		return item, item and item.UnlockGems
 	end
+	-- (towers are not sold: they unlock by winning a map, Config.TowerUnlocked)
 	return nil, nil
 end
 
@@ -274,6 +318,9 @@ local function buy(player, kind, id)
 	end
 	local p = profiles[player]
 	local item, price = findItem(kind, id)
+	if item and item.Found then
+		return false, "This look comes from gear drops"
+	end
 	if not p or not item or not price then
 		return false, "Unknown item"
 	end

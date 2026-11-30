@@ -367,8 +367,11 @@ function TowerService.Place(player, towerType, position)
 	if State.Get("Mode") == "RangersOnly" and towerType ~= "Ranger" then
 		return false, "Challenge: Rangers only!"
 	end
-	if info.UnlockGems and not DataService.Owns(player, "Towers", towerType) then
-		return false, "Unlock the " .. info.DisplayName .. " in the Shop first"
+	if info.UnlockMap then
+		local profile = DataService.Get(player)
+		if not Config.TowerUnlocked(towerType, profile and profile.Cleared, profile and profile.Owned.Towers) then
+			return false, Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName
+		end
 	end
 	position = Vector3.new(position.X, 0, position.Z)
 	local ok, reason = TowerService.CanPlace(position)
@@ -423,6 +426,12 @@ function TowerService.Place(player, towerType, position)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	model:SetAttribute("Owner", player.UserId)
+	-- which goblin it shoots (Config.TargetModes): the builder's last choice for this defender in this session, else
+	-- the defender's default
+	if not Config.TargetModes.None[towerType] then
+		local last = typeof(player) == "Instance" and player:GetAttribute("Target_" .. towerType)
+		model:SetAttribute("Target", last or Config.TargetModes.Default[towerType] or "First")
+	end
 	setLevelLabel(model, 1)
 	model.Parent = workspace.Towers
 
@@ -567,6 +576,48 @@ function TowerService.Sell(_player, model)
 	return true, refund
 end
 
+-- the Target button on the defender panel: First / Strongest / Flying (Config.TargetModes)
+function TowerService.SetTarget(player, model, mode)
+	local t = towers[model]
+	if not t then
+		return false, "That's not a defender"
+	end
+	if Config.TargetModes.None[t.type] then
+		return false, "It hits everything in range"
+	end
+	if typeof(mode) ~= "string" or not table.find(Config.TargetModes.Order, mode) then
+		return false, "Unknown target"
+	end
+	model:SetAttribute("Target", mode)
+	if typeof(player) == "Instance" then
+		player:SetAttribute("Target_" .. t.type, mode)
+	end
+	return true
+end
+
+-- the goblin a defender shoots from `targets` (InRange: the one furthest along the path first)
+local function pick(model, targets)
+	local mode = model and model:GetAttribute("Target") or "First"
+	if mode == "Flying" then
+		for _, e in targets do
+			if e.stats.Flying then
+				return e
+			end
+		end
+		return targets[1]
+	elseif mode == "Strongest" then
+		local best = targets[1]
+		for _, e in targets do
+			if e.health > best.health then
+				best = e
+			end
+		end
+		return best
+	end
+	return targets[1]
+end
+TowerService.PickTarget = pick
+
 -- a boss slam knocks defenders out for a moment
 function TowerService.Stun(position, radius, seconds)
 	for _, t in towers do
@@ -574,6 +625,27 @@ function TowerService.Stun(position, radius, seconds)
 			t.nextShot = math.max(t.nextShot, Clock.now + seconds)
 			Effects.Text(t.position + Vector3.new(0, 9, 0), "Stunned", Color3.fromRGB(255, 200, 120), 0.9)
 		end
+	end
+end
+
+-- one defender, by its model (a boss's job, BossService): jammed for `seconds`, until Unjam frees it
+function TowerService.Jam(model, seconds)
+	local t = towers[model]
+	if t then
+		t.nextShot = math.max(t.nextShot, Clock.now + seconds)
+		t.jammedUntil = Clock.now + seconds
+		model:SetAttribute("Jammed", true)
+	end
+end
+
+function TowerService.Unjam(model)
+	local t = towers[model]
+	if t and t.jammedUntil then
+		if Clock.now < t.jammedUntil then
+			t.nextShot = math.min(t.nextShot, Clock.now + 0.2)
+		end
+		t.jammedUntil = nil
+		model:SetAttribute("Jammed", nil)
 	end
 end
 
@@ -705,7 +777,7 @@ local function runTurrets(now)
 			tur.model:Destroy()
 			table.remove(turrets, i)
 		elseif now >= tur.nextShot then
-			local target = EnemyService.InRange(tur.position, tur.info.Range)[1]
+			local target = EnemyService.TowerTargets(tur.position, tur.info.Range)[1]
 			if target then
 				tur.nextShot = now + tur.info.Cooldown
 				local from = tur.position + Vector3.new(0, 3.4, 0)
@@ -724,12 +796,13 @@ local function shoot(t, now, model)
 		return
 	end
 	local stats = boosted(t)
-	local targets = EnemyService.InRange(t.position, stats.Range)
+	local targets = EnemyService.TowerTargets(t.position, stats.Range)
 	if #targets == 0 then
 		return
 	end
 	t.nextShot = now + stats.Cooldown
-	local first = targets[1]
+	-- (the Target button: called `first` from before there was a choice)
+	local first = pick(model, targets)
 	local hitAt = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
 
 	if t.type == "Ranger" then
@@ -798,7 +871,7 @@ local function shoot(t, now, model)
 					Effects.Particles(aim, { Texture = "Fire", Color = Color3.fromRGB(255, 190, 80), Color2 = Color3.fromRGB(255, 70, 20),
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
-					for _, e in EnemyService.InRange(aim, stats.Radius) do
+					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
 						EnemyService.Damage(e, share, nil, nil, nil, aim)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime)
 					end
@@ -824,7 +897,7 @@ local function shoot(t, now, model)
 		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range, shardsAt)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
-			for _, e in EnemyService.InRange(t.position, stats.Range) do
+			for _, e in EnemyService.TowerTargets(t.position, stats.Range) do
 				local flat = Vector3.new(e.position.X - t.position.X, 0, e.position.Z - t.position.Z)
 				task.delay(Config.FrostArrive(flat.Magnitude, stats.Range), function()
 					if e.dead or not e.health or e.health <= 0 then
@@ -847,7 +920,8 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			local current = first
 			if not current.health or current.health <= 0 or current.dead then
-				current = EnemyService.InRange(t.position, stats.Range)[1]
+				local left = EnemyService.TowerTargets(t.position, stats.Range)
+				current = #left > 0 and pick(model, left) or nil
 			end
 			if not current then
 				return
@@ -863,7 +937,7 @@ local function shoot(t, now, model)
 				EnemyService.Damage(current, stats.Damage, nil, true, nil, from)
 				from = to
 				local nextOne = nil
-				for _, e in EnemyService.InRange(current.position, 14) do
+				for _, e in EnemyService.TowerTargets(current.position, 14) do
 					if not hit[e] then
 						nextOne = e
 						break
@@ -876,13 +950,8 @@ local function shoot(t, now, model)
 			end
 		end)
 	elseif t.type == "Ballista" then
-		-- aims at the toughest goblin in range
+		-- (it always aimed at the toughest goblin in range; that is now its default Target, Config.TargetModes)
 		local target = first
-		for _, e in targets do
-			if e.health > target.health then
-				target = e
-			end
-		end
 		faceTarget(t, target.position)
 		-- (2026-11-24: level 3's two ballistae each loose a bolt, a quarter second apart, half the damage each)
 		local muzzles = t.muzzles or { t.muzzle }
@@ -913,6 +982,7 @@ function TowerService.Start()
 	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
+	Remotes.SetTowerTarget.OnServerInvoke = TowerService.SetTarget
 
 	RunService.Heartbeat:Connect(function()
 		local now = Clock.now

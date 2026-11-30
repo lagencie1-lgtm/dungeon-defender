@@ -1,5 +1,7 @@
--- Cosmetic palettes shared by the shop and the character renderer.
+-- Cosmetic palettes shared by the shop and the character renderer, and the wardrobe: every gear look a player
+-- has picked up in a drop ("Found" looks) is kept and can be worn over any stat gear (skins doc, rollout step 2).
 local Config = require(script.Parent.Config)
+local Items = require(script.Parent.Items)
 
 local GearLooks = {}
 
@@ -47,7 +49,7 @@ for _, slot in GearLooks.Slots do
 	if slot.Id == "Swords" then
 		items[1] = Config.Swords[1]
 	else
-		items[1] = { Id = slot.Default, Name = "Default", Price = 0, Color = rgb(201, 194, 179) }
+		items[1] = { Id = slot.Default, Name = "Your gear", Price = 0, Color = rgb(201, 194, 179) }
 	end
 	for _, set in GearLooks.Sets do
 		local item = table.clone(set)
@@ -61,6 +63,46 @@ for _, slot in GearLooks.Slots do
 		end
 	end
 	GearLooks.Items[slot.Id] = items
+end
+
+-- Found looks: what a dropped helmet, armor or weapon looks like on the hero (its shape and its rarity colour).
+-- Picking one up keeps that look in the wardrobe forever; it never comes from the shop.
+--   Swords      "Found:6"        a weapon's rarity glow (the weapon's shape stays the one its stats use)
+--   HelmSkins   "Found:Crown:6"  a helmet shape in a rarity colour
+--   ArmorSkins  "Found:Mail:6"
+GearLooks.FoundSlots = {
+	{ Item = "Weapon", Kind = "Swords", Field = "Sword", Bases = { "" }, Name = "Weapon glow" },
+	{ Item = "Helmet", Kind = "HelmSkins", Field = "HelmSkin", Bases = Items.ArmorNames.Helmet },
+	{ Item = "Armor", Kind = "ArmorSkins", Field = "ArmorSkin", Bases = Items.ArmorNames.Armor },
+}
+GearLooks.FoundByItemSlot = {}
+for _, found in GearLooks.FoundSlots do
+	GearLooks.FoundByItemSlot[found.Item] = found
+	for _, base in found.Bases do
+		for rarity, info in Items.Rarities do
+			local isWeapon = base == ""
+			table.insert(GearLooks.Items[found.Kind], {
+				Id = isWeapon and ("Found:" .. rarity) or ("Found:" .. base .. ":" .. rarity),
+				Name = info.Name .. " " .. (isWeapon and "glow" or base),
+				Found = true, Base = not isWeapon and base or nil, Rarity = rarity, Color = info.Color,
+			})
+		end
+	end
+end
+
+-- the Found look id for a gear item (an Items table: slot, base, rarity), or nil for slots without one
+function GearLooks.FoundId(item)
+	local found = type(item) == "table" and GearLooks.FoundByItemSlot[item.slot]
+	if not found or type(item.rarity) ~= "number" or not Items.Rarities[item.rarity] then
+		return nil, nil
+	end
+	if found.Item == "Weapon" then
+		return found.Kind, "Found:" .. item.rarity
+	end
+	if not table.find(found.Bases, item.base) then
+		return nil, nil
+	end
+	return found.Kind, "Found:" .. item.base .. ":" .. item.rarity
 end
 
 function GearLooks.OutfitItem(slot, outfitId)
@@ -84,6 +126,13 @@ end
 function GearLooks.Worn(player, kind, field)
 	local look = GearLooks.Find(kind, player:GetAttribute("Equipped" .. field))
 	return look and look.PaintTint and look or nil
+end
+
+-- the Found look worn over an item slot ("Helmet", "Armor", "Weapon"), or nil. `who` is a player or a preview model.
+function GearLooks.FoundWorn(who, itemSlot)
+	local found = GearLooks.FoundByItemSlot[itemSlot]
+	local look = found and GearLooks.Find(found.Kind, who:GetAttribute("Equipped" .. found.Field))
+	return look and look.Found and look or nil
 end
 
 return GearLooks

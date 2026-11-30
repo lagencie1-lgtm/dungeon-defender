@@ -322,7 +322,9 @@ local function animate(st, dt, now)
 	local speed = moved / math.max(dt, 1e-3)
 	-- a boss winding up a tell stands: the legs leave the stride quickly, so the crouch bends straight legs (a stride
 	-- under the crouch pushed the feet into the ground)
-	local telling = (st.slamStart and now - st.slamStart < Moves.Slam.Length) or model:GetAttribute("Tell") == "charge"
+	local tellNow = model:GetAttribute("Tell")
+	local telling = (st.slamStart and now - st.slamStart < Moves.Slam.Length) or tellNow == "charge" or tellNow == "vent"
+		or tellNow == "throw"
 	if telling then
 		st.walk *= math.exp(-dt * 12)
 		st.walkVel = 0
@@ -640,7 +642,8 @@ local function animate(st, dt, now)
 		if st.slamStart and now - st.slamStart < Moves.Slam.Length then
 			addPose(pose, sample(SLAM, now - st.slamStart), 1)
 		end
-		if tell == "charge" then
+		-- (the Molten Golem's vent and magma throw wind up in the same crouch: BossService)
+		if tell == "charge" or tell == "vent" or tell == "throw" then
 			local t = now - st.tellAt
 			addPose(pose, sample(CHARGE, t), 1)
 			if t > 1.15 then

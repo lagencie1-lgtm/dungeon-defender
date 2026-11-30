@@ -381,6 +381,17 @@ Config.Enemies = {
 	},
 	MoltenGolem = {
 		DisplayName = "Molten Golem", Look = "Golem", Model = "boss_molten_golem", Armor = 10, FireImmune = true, DropChance = 0,
+		-- two jobs (BossService), the telegraphed opening: every Every seconds (First after he appears) he stops and
+		-- heats up for Heat seconds, then his core is open for Open seconds: no armor, Weak x damage from everyone,
+		-- and he walks at Walk x speed. Heroes rush in while the defenders hold the lane.
+		Vent = { First = 9, Every = 16, Heat = 2, Open = 4.5, Weak = 1.5, Walk = 0.5 },
+		-- phase two (below Below of his health): every Every seconds he throws Rocks magma rocks at the nearest
+		-- defenders within Range. A ring shows where each lands; a hero standing in it when it lands blocks it (takes
+		-- BlockDamage). Unblocked, the rock jams that defender for Stun seconds. Two rocks need two places at once:
+		-- a solo hero blocks the one that matters most, a team splits up.
+		Throw = { Below = 0.5, First = 2, Every = 12, Rocks = 2, Range = 50, Windup = 0.8, Fly = 1.8, Radius = 5,
+			Stun = 5, BlockDamage = 15 },
+		Phase2 = "The Golem cracks open and starts throwing magma! Stand in the circle to block a rock",
 		Health = 3000, Speed = 3.5, Damage = 100, Gold = 300, Xp = 140, Gems = 50, GemChance = 1,
 		Color = Color3.fromRGB(90, 50, 40), Size = 8, Boss = true,
 	},
@@ -403,8 +414,24 @@ Config.Enemies = {
 	ShadowQueen = {
 		DisplayName = "Shadow Queen", Look = "Shade", Model = "boss_shadow_queen", Boss = true, DropChance = 0,
 		Blink = { Every = 6, Distance = 18 }, Summon = { Every = 7, Enemy = "Gloomling", Count = 4 },
+		-- two jobs (BossService), the defender jam you clear somewhere else: every Every seconds (First after she
+		-- appears) she binds the nearest defender within Range with a shadow chain. The chain is held by a Shadow
+		-- Anchor standing between her and the defender; it breaks after Hits hero hits (any hero, any attack; the
+		-- defenders can't hit it). Then the defender is free and she staggers back Knock studs and takes Weak x
+		-- damage for WeakTime seconds. Unanswered, the defender stays jammed for Hold seconds.
+		-- Phase two (below Below of her health): she binds Phase2Binds defenders at once, every Phase2Every seconds.
+		Bind = { First = 8, Every = 17, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
+			Below = 0.5, Phase2Binds = 2, Phase2Every = 14 },
+		Phase2 = "The Shadow Queen binds two defenders at once now! Break both anchors",
 		Health = 2800, Speed = 4.5, Damage = 100, Gold = 300, Xp = 150, Gems = 55, GemChance = 1,
 		Color = Color3.fromRGB(120, 40, 160), Size = 6.5,
+	},
+	-- the Shadow Queen's anchor (BossService): stands where she puts it, holds her chain on a defender, breaks after
+	-- her Bind.Hits hero hits (its health counts hits). Defenders can't hit it; it doesn't count as an enemy of the wave.
+	ShadowAnchor = {
+		DisplayName = "Shadow Anchor", Look = "Shade", Ward = true, DropChance = 0,
+		Health = 4, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
 	},
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
 	-- falls. Hit it to see what a weapon does (the King's Cleaver cracks its armor) before the next run.
@@ -419,6 +446,7 @@ Config.Enemies = {
 		-- defender within Range. BreakHits hero hits during the Windup break it: he staggers back Knock studs and takes
 		-- Weak x damage for WeakTime seconds. Unanswered, the charge jams that defender for Stun seconds.
 		Charge = { First = 7, Every = 14, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
+		Phase2 = "The Goblin King is enraged! Watch for his slams",
 		Health = 2600, Speed = 4, Damage = 100, Gold = 250, Xp = 100, Gems = 40, GemChance = 1,
 		Color = Color3.fromRGB(120, 60, 140), Size = 7, Boss = true,
 	},
@@ -541,7 +569,10 @@ end
 -------------------------------------------------------------------------------
 -- Defenders. Levels[1] is what you get when you place it.
 -- Cost on level 2 and 3 is the upgrade price.
--- UnlockGems = has to be bought once in the shop (with gems) before you can build it.
+-- UnlockMap = win this map once (any difficulty) before you can build it. Earned by play, never bought: gems are sold
+-- for Robux, so a gem price here was a paid power gate (6A money rule; skins and towers doc, 2026-11-24). Each one
+-- unlocks on the map before the one that needs it: the Ballista (armor) before Magma Fortress, the Storm Obelisk
+-- (swarms) before Crystal Caves. Players who bought one with gems keep it (Owned.Towers) and got the gems back.
 -------------------------------------------------------------------------------
 Config.Towers = {
 	Ranger = {
@@ -581,7 +612,7 @@ Config.Towers = {
 		DisplayName = "Storm Obelisk",
 		Description = "Lightning jumps between goblins",
 		Cost = 160,
-		UnlockGems = 60,
+		UnlockMap = "MagmaFortress",
 		Color = Color3.fromRGB(150, 120, 255),
 		Levels = {
 			{ Damage = 12, Range = 22, Cooldown = 1.3, Chains = 3 },
@@ -593,7 +624,7 @@ Config.Towers = {
 		DisplayName = "Ballista",
 		Description = "Huge damage, slow. Boss killer",
 		Cost = 200,
-		UnlockGems = 100,
+		UnlockMap = "CursedForest",
 		Color = Color3.fromRGB(150, 110, 70),
 		Levels = {
 			{ Damage = 70, Range = 40, Cooldown = 3.0, BossBonus = 1.5 },
@@ -602,6 +633,21 @@ Config.Towers = {
 		},
 	},
 }
+-- Which goblin a defender shoots (2026-11-30, Lemp's roadmap: a Target button on the defender panel).
+-- The button cycles through Order; Text is the one line under it that says what the choice does.
+-- First = furthest along the path, Strongest = the most health left, Flying = flyers first (maps 4 and 5 bring them;
+-- with none in range it shoots the first one). Frost Crystal hits everything in range, so it has no button.
+Config.TargetModes = {
+	Order = { "First", "Strongest", "Flying" },
+	Text = {
+		First = "Shoots the goblin closest to the portal",
+		Strongest = "Shoots the goblin with the most health",
+		Flying = "Shoots flyers first, then the first goblin",
+	},
+	Default = { Ballista = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
+	None = { FrostCrystal = true },
+}
+
 -- How a defender's shot moves (Lemp 2026-11-27: the shooting animations need polish; src/client/TowerLife.client.luau).
 -- Three beats, all on the client with springs: a wind-up (seconds), the release in one frame, a recoil that settles
 -- by spring. Projectiles fly at Speed (studs a second) on a slight arc (Arc of the distance); the server lands the
@@ -652,6 +698,27 @@ Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunte
 	Engineer = "hero_engineer" }
 
 Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista" }
+
+-- can this player build the tower? cleared = profile.Cleared ([mapId][difficultyId] = true), ownedTowers =
+-- profile.Owned.Towers (towers bought with gems before 2026-11-30 stay unlocked). Server and client both ask this.
+function Config.TowerUnlocked(towerType, cleared, ownedTowers)
+	local info = Config.Towers[towerType]
+	if not info then
+		return false
+	end
+	if not info.UnlockMap or (ownedTowers and ownedTowers[towerType] == true) then
+		return true
+	end
+	local won = cleared and cleared[info.UnlockMap]
+	return type(won) == "table" and next(won) ~= nil
+end
+
+-- the short line that says how to unlock a locked tower ("Win Cursed Forest")
+function Config.TowerUnlockText(towerType)
+	local info = Config.Towers[towerType]
+	local map = info and info.UnlockMap and Config.Maps[info.UnlockMap]
+	return map and ("Win " .. map.Name) or ""
+end
 Config.SellRefund = 0.7 -- you get back 70% of what you paid
 -- Trying a build must never cost you (research report: "get the early investment back"): before the first wave,
 -- and for RefundWindow seconds after placing or upgrading, selling gives back everything that was paid.
@@ -766,6 +833,10 @@ Config.DailyStreakHours = 48 -- miss it longer than this and the streak resets
 -- DropChance is the small extra surprise per kill. Item = an Items.WeaponTypes id (a unique weapon).
 Config.BossRewards = {
 	GoblinKing = { Item = "KingsCleaver", Rarity = 5, Stats = { "Power", "Command", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	MoltenGolem = { Item = "CinderMaul", Rarity = 5, Stats = { "Power", "Engineering", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
 

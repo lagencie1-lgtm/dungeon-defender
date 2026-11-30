@@ -80,6 +80,9 @@ end
 -- Roblox's own touch controls (only on touch devices): the jump button and where the thumb rests
 local function touchZones(viewport)
 	local zones = {}
+	if not GuiService.TouchControlsEnabled then
+		return zones -- (a full-screen panel hid Roblox's thumbstick and jump button: nothing to tap by mistake)
+	end
 	local touch = gui:FindFirstChild("TouchGui")
 	local frame = touch and touch:FindFirstChild("TouchControlFrame")
 	local jump = frame and frame:FindFirstChild("JumpButton")

@@ -124,13 +124,24 @@ local previewOk, previewError = pcall(function()
 	assert(shop.AbsoluteSize.X <= screen.X and shop.AbsoluteSize.Y <= screen.Y, "shop preview layout exceeds the screen")
 	assert(figure:FindFirstChild("HeroBoot") and figure:FindFirstChild("HeroAmulet")
 		and figure:FindFirstChild("HeroWeapon"), "outfit preview is missing gear")
-	shop:FindFirstChild("GearLooks", true).Press:Fire()
-	assert(waitFor(function()
-		local model = viewport:FindFirstChildOfClass("Model")
-		return model and model ~= figure and model:FindFirstChild("HeroWeapon")
-	end), "Gear Looks did not replace the outfit preview")
 	shop.Visible = false
 	assert(waitFor(function() return not viewport:FindFirstChildOfClass("Model") end), "closed shop kept the preview")
+	-- the gear looks live in the Wardrobe on the Looks button now
+	gui.SideMenu.Root.Dock.Looks.Press:Fire()
+	local looks = gui.LooksHud.Root.Looks
+	local wardrobeView = looks.LookDisplay.SkinPreview
+	assert(waitFor(function()
+		local model = wardrobeView:FindFirstChildOfClass("Model")
+		return looks.Visible and model and model:FindFirstChild("HeroWeapon")
+	end), "the Wardrobe did not show a weapon preview")
+	local screen2 = workspace.CurrentCamera.ViewportSize
+	assert(looks.AbsoluteSize.X <= screen2.X and looks.AbsoluteSize.Y <= screen2.Y, "Looks screen exceeds the screen")
+	looks.Codex.Press:Fire()
+	assert(waitFor(function()
+		return #looks.CodexList:GetChildren() > 5 and not wardrobeView:FindFirstChildOfClass("Model")
+	end), "the Codex did not list looks (or the wardrobe preview stayed)")
+	assert(looks.Codex.Text:match("^Codex %d+/%d+$"), "Codex tab has no count: " .. looks.Codex.Text)
+	looks.Visible = false
 
 	for _, preview in {
 		{ "Swords", "Hearthwatch" }, { "ArmorSkins", "Moonstone" }, { "Skins", "RangerRoyal" },
@@ -183,6 +194,46 @@ end)
 task.wait(10)
 local items, gear = Remotes.GetInventory:InvokeServer()
 log("inventory", items and #items or "nil")
+
+-- the codex and the wardrobe: every look says where it comes from, every picked-up gear look is kept, and wearing
+-- one changes the look only (the stats and the worn item stay)
+local codexOk, codexError = pcall(function()
+	local HttpService = game:GetService("HttpService")
+	local Codex = require(ReplicatedStorage.Shared.Codex)
+	local entries, looks = 0, 0
+	for _, group in Codex.Groups do
+		for _, entry in Codex.Entries(group.Id, {}, {}) do
+			entries += 1
+			looks += entry.Total
+			assert(type(entry.Source) == "string" and #entry.Source > 3, entry.Name .. " has no place it is earned")
+		end
+	end
+	local owned = HttpService:JSONDecode(player:GetAttribute("Owned"))
+	local found
+	for _, item in items or {} do
+		local kind, id = GearLooks.FoundId(item)
+		if kind then
+			assert(owned[kind] and owned[kind][id], "the wardrobe did not keep the look of " .. item.name)
+			found = found or { kind, id }
+		end
+	end
+	assert(not Remotes.BuyItem:InvokeServer("HelmSkins", "Found:Crown:6"), "a drop look was sold")
+	if found then
+		local slot = GearLooks.BySlot[found[1]]
+		local before = {}
+		for _, attr in { "GearPower", "GearCommand", "WornHelmet", "WornArmor", "WeaponType", "WeaponRarity" } do
+			before[attr] = player:GetAttribute(attr)
+		end
+		assert(Remotes.EquipItem:InvokeServer(found[1], found[2]), "could not wear a found look")
+		assert(waitFor(function() return player:GetAttribute("Equipped" .. slot.Field) == found[2] end), "found look not worn")
+		for attr, value in before do
+			assert(player:GetAttribute(attr) == value, "wearing a look changed " .. attr)
+		end
+		assert(Remotes.EquipItem:InvokeServer(found[1], slot.Default))
+	end
+	log("codex", entries, "rows,", looks, "looks; found look", found and found[2] or "none in the backpack")
+end)
+log("codex and wardrobe", codexOk and "OK" or ("FAILED: " .. tostring(codexError)))
 if items and #items > 0 then
 	for n = 1, math.min(5, #items) do
 		local item = items[n]

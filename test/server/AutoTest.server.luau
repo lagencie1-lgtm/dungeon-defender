@@ -31,6 +31,27 @@ while not DataService.Get(player) and waited < 20 do
 end
 log("player", player.Name, "profile", DataService.Get(player) ~= nil, "state", State.Get("State"))
 
+-- Storm Obelisk and Ballista unlock by winning a map, never with gems (2026-11-30)
+step("towers unlock by play", function()
+	assert(not Config.TowerUnlocked("Ballista", {}, {}), "Ballista open without a win")
+	assert(Config.TowerUnlocked("Ballista", { CursedForest = { Easy = true } }, {}), "Ballista still locked after a Cursed Forest win")
+	assert(not Config.TowerUnlocked("StormObelisk", { CursedForest = { Normal = true } }, {}), "Storm Obelisk open after the wrong map")
+	assert(Config.TowerUnlocked("StormObelisk", { MagmaFortress = { Normal = true } }, {}), "Storm Obelisk locked after Magma Fortress")
+	assert(Config.TowerUnlocked("StormObelisk", {}, { StormObelisk = true }), "a tower bought with gems got locked again")
+	assert(Config.TowerUnlocked("Ranger", nil, nil), "Ranger locked")
+	for towerType, info in Config.Towers do
+		assert(info.UnlockGems == nil, towerType .. " still has a gem price")
+		assert(info.UnlockMap == nil or Config.Maps[info.UnlockMap], towerType .. " unlocks on an unknown map")
+	end
+	local p = DataService.Get(player)
+	local cleared, bought = p.Cleared, p.Owned.Towers.Ballista
+	p.Cleared, p.Owned.Towers.Ballista = {}, nil
+	local ok, why = TowerService.Place(player, "Ballista", Vector3.zero)
+	p.Cleared, p.Owned.Towers.Ballista = cleared, bought
+	log("locked Ballista:", ok, why)
+	assert(ok == false and tostring(why):find("Win Cursed Forest"), "a locked Ballista could be built")
+end)
+
 step("give gold and unlocks", function()
 	local p = DataService.Get(player)
 	p.Gold = 100000
@@ -298,6 +319,49 @@ step("first-wave rescue", function()
 	task.wait(2)
 end)
 
+-- The Target button (Config.TargetModes): First = furthest along the path, Strongest = most health, Flying = flyers
+-- first; the Ballista starts on Strongest (what it always did), the Frost Crystal has no choice, a bad name is refused.
+step("tower target choice", function()
+	local pick = TowerService.PickTarget
+	local front = { health = 10, stats = {} }
+	local tough = { health = 90, stats = {} }
+	local flyer = { health = 20, stats = { Flying = true } }
+	local inRange = { front, tough, flyer } -- (InRange's order: the one furthest along first)
+	local model = Instance.new("Model")
+	model:SetAttribute("Target", "First")
+	assert(pick(model, inRange) == front, "First didn't shoot the front goblin")
+	model:SetAttribute("Target", "Strongest")
+	assert(pick(model, inRange) == tough, "Strongest didn't shoot the toughest goblin")
+	model:SetAttribute("Target", "Flying")
+	assert(pick(model, inRange) == flyer, "Flying didn't shoot the flyer")
+	assert(pick(model, { front, tough }) == front, "Flying with no flyer didn't fall back to First")
+	model:Destroy()
+	log("target choice: First, Strongest, Flying pick right")
+end)
+-- (on the placed defenders, once, right after placeTowers in the first run below)
+local targetsChecked = false
+local function checkTargets()
+	targetsChecked = true
+	local checked = 0
+	for _, m in workspace.Towers:GetChildren() do
+		checked += 1
+		local kind = m:GetAttribute("TowerType")
+		local mode = m:GetAttribute("Target")
+		if Config.TargetModes.None[kind] then
+			assert(mode == nil, kind .. " has a Target but hits everything in range")
+		elseif kind == "Ballista" then
+			assert(mode == "Strongest" or player:GetAttribute("Target_Ballista"), "a new Ballista isn't on Strongest")
+		end
+		if mode then
+			assert(not TowerService.SetTarget(player, m, "Sideways"), "a made-up target was taken")
+			assert(TowerService.SetTarget(player, m, "Flying") and m:GetAttribute("Target") == "Flying", "SetTarget didn't stick")
+			assert(TowerService.SetTarget(player, m, mode), "SetTarget back failed")
+		end
+	end
+	assert(checked >= 5, "only " .. checked .. " defenders to check")
+	log("defender targets:", checked, "defenders checked")
+end
+
 -- Trying a build never costs (research report): gear sets put a saved set back on in one go, auto-salvage turns a
 -- worse plain drop into scrap. (Refunds are checked in the rescue run below, before its first wave.)
 step("gear sets and auto-salvage", function()
@@ -455,6 +519,163 @@ step("boss charge: tell, break, jam", function()
 	task.wait(2)
 end)
 
+-- The Molten Golem's and the Shadow Queen's own rewards: the first win gives their weapon (2026-11-30)
+step("golem and queen rewards", function()
+	local profile = DataService.Get(player)
+	profile.BossFirst, profile.BossMeter = profile.BossFirst or {}, profile.BossMeter or {}
+	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades" } do
+		profile.BossFirst[bossName] = nil
+		profile.BossMeter[bossName] = nil
+		local count = #profile.Items
+		ItemService.BossReward(player, bossName, "Normal")
+		local item = profile.Items[#profile.Items]
+		log("boss reward:", bossName, item.name, item.base, "stats", item.stats.Power, item.stats.Command,
+			item.stats.Engineering, item.stats.Crit, "meter max", player:GetAttribute("BossMeterMax_" .. bossName))
+		assert(#profile.Items == count + 1 and item.base == base, "the first win against " .. bossName .. " didn't give " .. base)
+	end
+end)
+
+-- a run on a map with one Ranger beside the path (for the boss job tests)
+local function bossRun(mapId)
+	local EnemyService = require(Server.EnemyService)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", mapId)
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	State.Set("Gold", 4000)
+	local placed = nil
+	for i = 2, #Config.Path - 1 do
+		local a, b = Config.Path[i], Config.Path[i + 1]
+		local dir = (b - a).Unit
+		local side = Vector3.new(-dir.Z, 0, dir.X)
+		for _, k in { 11, -11, 14, -14, 17, -17 } do
+			placed = TowerService.Place(player, "Ranger", a:Lerp(b, 0.4) + side * k)
+			if placed then
+				break
+			end
+		end
+		if placed then
+			break
+		end
+	end
+	assert(placed, "no Ranger on " .. mapId)
+	return EnemyService
+end
+
+local function endBossRun()
+	Clock.scale = 1
+	GameService.EndGame(false)
+	GameService.ToOutpost()
+	task.wait(2)
+end
+
+local function waitFor(seconds, check)
+	for _ = 1, seconds * 10 do
+		if check() then
+			return true
+		end
+		task.wait(0.1)
+	end
+	return false
+end
+
+-- The Molten Golem (BossService): he heats up, then his core is open (no armor, more damage); below half health he
+-- throws magma at defenders, with a ring of beads where each rock lands until it lands.
+step("golem vent and magma throw", function()
+	local EnemyService = bossRun("MagmaFortress")
+	Clock.scale = 3
+	local golem = EnemyService.Spawn("MoltenGolem", 1, 0)
+	golem.stats = table.clone(golem.stats)
+	golem.stats.Throw = table.clone(golem.stats.Throw)
+	golem.stats.Throw.Range = 1000 -- (the one Ranger is in reach wherever he walks)
+	local ok, err = pcall(function()
+		assert(waitFor(20, function()
+			return golem.vent ~= nil
+		end), "the Golem never heated up")
+		local heating = golem.vent.phase == "heat" and golem.model:GetAttribute("Tell") == "vent"
+		assert(waitFor(5, function()
+			return golem.vent and golem.vent.phase == "open"
+		end), "the core never opened")
+		local before = golem.health
+		EnemyService.Damage(golem, 10, nil, false, false)
+		local open = before - golem.health
+		local marker = golem.model:FindFirstChild("CoreOpen") ~= nil
+		assert(waitFor(8, function()
+			return golem.vent == nil
+		end), "the core never closed")
+		before = golem.health
+		EnemyService.Damage(golem, 20, nil, false, false)
+		local closed = before - golem.health
+		log("golem vent: heat tell", heating, "10 damage open does", open, "marker", marker, "20 damage closed does", closed)
+		assert(open == 15 and closed < 20, "the open core doesn't drop the armor and take 1.5x")
+		-- phase two
+		golem.health = golem.maxHealth * 0.4
+		golem.nextThrow = Clock.now
+		assert(waitFor(10, function()
+			return golem.throw ~= nil
+		end), "the Golem never threw magma")
+		local beads = 0
+		for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
+			if d.Name == "ChargeLine" then
+				beads += 1
+			end
+		end
+		local target = golem.throw.targets[1]
+		assert(beads > 0 and target:FindFirstChild("ChargeTarget"), "the magma throw had no ring or marker")
+		task.wait(2.5)
+		local ringsLeft = 0
+		for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
+			if d.Name == "ChargeLine" then
+				ringsLeft += 1
+			end
+		end
+		log("golem throw: ring beads", beads, "left after landing", ringsLeft, "target jammed", target:GetAttribute("Jammed"))
+		assert(golem.throw == nil and ringsLeft == 0, "the rock didn't land or its ring stayed")
+	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
+-- The Shadow Queen (BossService): she chains the nearest defender (jammed) through a Shadow Anchor; defenders can't hit
+-- the anchor, four hero hits break it, the defender is free and she staggers.
+step("queen chain: anchor, break, free", function()
+	local EnemyService = bossRun("CrystalCaves")
+	Clock.scale = 3
+	local queen = EnemyService.Spawn("ShadowQueen", 1, 0)
+	queen.stats = table.clone(queen.stats)
+	queen.stats.Bind = table.clone(queen.stats.Bind)
+	queen.stats.Bind.Range = 1000 -- (the one Ranger is in reach wherever she walks)
+	local ok, err = pcall(function()
+		assert(waitFor(30, function()
+			return queen.binding ~= nil or queen.dead
+		end), "the Queen never chained a defender")
+		local link = queen.binding.links[1]
+		local ward, target = link.ward, link.target
+		assert(target:GetAttribute("Jammed") == true, "the chained defender isn't jammed")
+		assert(EnemyService.Count() > 0 and not table.find(EnemyService.TowerTargets(ward.position, 2), ward),
+			"defenders can aim at the anchor")
+		EnemyService.Damage(ward, 500, nil, false, false)
+		assert(not ward.dead and ward.health == 4, "a defender's hit hurt the anchor")
+		for _ = 1, 4 do
+			EnemyService.Damage(ward, 1000, player, true, false)
+		end
+		task.wait(0.3)
+		log("queen chain: anchor dead", ward.dead, "chain gone", queen.binding == nil, "defender free",
+			target:GetAttribute("Jammed") == nil, "queen weak", queen.weakUntil ~= nil and queen.weakUntil > Clock.now)
+		assert(ward.dead and queen.binding == nil and target:GetAttribute("Jammed") == nil, "four hits didn't free the defender")
+		assert(queen.weakUntil and queen.weakUntil > Clock.now, "the Queen didn't stagger")
+	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
 for _, run in RUNS do
 	local mapId, mode, seconds = run[1], run[2], run[3]
 	step("run " .. mapId .. " " .. mode, function()
@@ -483,6 +704,9 @@ for _, run in RUNS do
 		end)
 		State.Set("Gold", 100000)
 		placeTowers()
+		if not targetsChecked then
+			step("defender targets", checkTargets)
+		end
 		if not fetchTested then
 			fetchTested = true
 			-- pets fetch loot (PetMoves): gems and a gear drop 14 studs from the hero, out of the hero's own reach

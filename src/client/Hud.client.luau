@@ -11,7 +11,6 @@ local UserInputService = game:GetService("UserInputService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
-local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Memes = require(ReplicatedStorage.Shared.Memes)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Ui)
@@ -312,6 +311,7 @@ local towerBar = make("Frame", {
 	HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Bottom }) })
 
 local owned = { Swords = {}, Titles = {}, Towers = {} }
+local clearedMaps = {} -- [mapId][difficultyId] = true, from the "Cleared" attribute (refreshPlayer)
 local towerButtons = {}
 for i, towerType in Config.TowerOrder do
 	local info = Config.Towers[towerType]
@@ -328,16 +328,18 @@ for i, towerType in Config.TowerOrder do
 	end
 	local lock = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 0.6, Visible = false, ZIndex = 4, Parent = b }, { corner(10) })
-	-- locked: the tower and its name stay visible under a light shade, a small lock in the corner, the price below
+	-- locked: the tower and its name stay visible under a light shade, a small lock in the corner, and below it the
+	-- map that unlocks it (earned by play, never bought; tapping says "Win Cursed Forest to unlock the Ballista")
 	Icons.Draw(lock, "Lock", Color3.fromRGB(230, 200, 140), { Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, -28, 0, 4), ZIndex = 5 })
+	local unlockMap = info.UnlockMap and Config.Maps[info.UnlockMap]
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
-		Text = (info.UnlockGems or 0) .. " gems", TextColor3 = Ui.GEM, ZIndex = 5, Parent = lock })
+		Text = unlockMap and unlockMap.Name or "", TextColor3 = Ui.GOLD, ZIndex = 5, Parent = lock })
 	towerButtons[towerType] = { button = b, cost = cost, lock = lock }
 end
 
 local function isUnlocked(towerType)
 	local info = Config.Towers[towerType]
-	return not info.UnlockGems or owned.Towers[towerType] == true
+	return info ~= nil and Config.TowerUnlocked(towerType, clearedMaps, owned.Towers)
 end
 
 -------------------------------------------------------------------------------
@@ -522,6 +524,17 @@ local upgradeButton = button({ Name = "Upgrade", Size = UDim2.new(1, -20, 0, INF
 	BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "Upgrade", Parent = infoPanel })
 local sellButton = button({ Name = "Sell", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
 	BackgroundColor3 = Color3.fromRGB(140, 50, 50), Text = "Sell", Parent = infoPanel })
+-- (2026-11-30, Lemp's roadmap) which goblin it shoots: each press steps First -> Strongest -> Flying (Config.TargetModes);
+-- between Upgrade and Sell, so the d-pad goes Upgrade, Target, Sell and Sell stays the farthest from the thumb's first
+-- press. Frost Crystal hits everything in range: no button, and the panel is one row shorter.
+local targetButton = button({ Name = "Target", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
+	BackgroundColor3 = Color3.fromRGB(70, 90, 140), Text = "Target: First", Visible = false, Parent = infoPanel })
+local function layoutInfo(hasTarget)
+	targetButton.Visible = hasTarget
+	local rows = hasTarget and 3 or 2
+	infoPanel.Size = UDim2.fromOffset(240, 100 + INFO_BUTTON * rows + (rows - 2) * 8)
+	sellButton.Position = UDim2.fromOffset(10, 82 + (INFO_BUTTON + 8) * (rows - 1))
+end
 
 -- phones: confirm where to build
 local confirmBar = make("Frame", {
@@ -601,7 +614,7 @@ for i, mapId in Config.MapOrder do
 		local weapon = Items.WeaponTypes[reward.Item]
 		local function showReward()
 			local first = not player:GetAttribute("BossFirst_" .. bossName)
-			statsLine.Text = string.format("Boss reward: %s (cracks armor) · %s", weapon.Name,
+			statsLine.Text = string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique",
 				first and "first win takes it" or string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0,
 					reward.Meter))
 			statsLine.TextColor3 = Items.Rarities[reward.Rarity].Color
@@ -699,6 +712,12 @@ local function nextGoal()
 		if (player:GetAttribute("Wins") or 0) == 0 then
 			return "Next: win a run to unlock the Engineer"
 		end
+		for _, towerType in Config.TowerOrder do
+			if not isUnlocked(towerType) then
+				local map = Config.Maps[Config.Towers[towerType].UnlockMap]
+				return "Next: win " .. (map and map.Name or "a map") .. " to unlock the " .. Config.Towers[towerType].DisplayName
+			end
+		end
 		if player:GetAttribute("FirstWinReady") then
 			local rift = Config.Maps[Config.RiftMap()]
 			return "Next: first win today gives double gold and a bonus chest" .. (rift and (" · Rift map: " .. rift.Name) or "")
@@ -795,26 +814,20 @@ local list = make("ScrollingFrame", {
 }, { make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }) })
 
 local shopTab = "Towers"
-local TABS = { { Id = "Towers", Name = "Defenders" }, { Id = "GearLooks", Name = "Gear Looks" }, { Id = "Titles", Name = "Titles" },
+-- (gear looks moved to the Wardrobe on the Looks button, Looks.client.luau: wearing what you own is not shopping)
+local TABS = { { Id = "Towers", Name = "Defenders" }, { Id = "Titles", Name = "Titles" },
 	{ Id = "Skins", Name = "Skins" }, { Id = "Robux", Name = "Robux" }, { Id = "Codes", Name = "Codes" } }
 local tabButtons = {}
-local gearSlot = GearLooks.Slots[1]
-local gearTabs = make("Frame", { Size = UDim2.new(1, -32, 0, PANEL_TAP), Position = UDim2.fromOffset(16, LIST_TOP),
-	BackgroundTransparency = 1, ZIndex = 21, Visible = false, Parent = shopPanel },
-	{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
-		SortOrder = Enum.SortOrder.LayoutOrder }) })
-local gearButtons = {}
-local shopLooks = ShopLooks.new(shopPanel, list, showMessage)
+local shopLooks = ShopLooks.new(shopPanel, list, showMessage, LIST_TOP, PANEL_TAP)
 
 local function shopItems(kind)
 	local items = {}
 	if kind == "Towers" then
+		-- every defender and how it is earned (none is sold: they unlock by winning maps)
 		for _, towerType in Config.TowerOrder do
 			local info = Config.Towers[towerType]
-			if info.UnlockGems then
-				table.insert(items, { Id = towerType, Name = info.DisplayName, Price = info.UnlockGems,
-					Text = info.Description, Color = info.Color })
-			end
+			table.insert(items, { Id = towerType, Name = info.DisplayName, Text = info.Description, Color = info.Color,
+				Unlocked = isUnlocked(towerType), UnlockText = Config.TowerUnlockText(towerType) })
 		end
 	else
 		for _, t in Config.Titles do
@@ -839,8 +852,13 @@ local function rowFor(kind, item, order, equippedId)
 		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 
 	local isOwned = owned[kind] and owned[kind][item.Id] == true
+	if kind == "Towers" then
+		isOwned = item.Unlocked == true
+	end
 	local text, color
-	if not isOwned and item.RebirthOnly then
+	if kind == "Towers" and not isOwned then
+		text, color = item.UnlockText, Color3.fromRGB(70, 70, 80)
+	elseif not isOwned and item.RebirthOnly then
 		text, color = "Reward only", Color3.fromRGB(70, 70, 80)
 	elseif not isOwned then
 		text, color = item.Price == 0 and "Claim free" or ("Buy " .. item.Price .. " gems"), Color3.fromRGB(40, 120, 170)
@@ -854,7 +872,13 @@ local function rowFor(kind, item, order, equippedId)
 	local b = button({ Size = UDim2.fromOffset(150, PANEL_TAP), Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 		Text = text, BackgroundColor3 = color, ZIndex = 23, Parent = row })
 	b.Activated:Connect(function()
-		if (not isOwned and item.RebirthOnly) or (isOwned and (kind == "Towers" or equippedId == item.Id)) then
+		if kind == "Towers" then
+			if not isOwned then
+				showMessage(item.UnlockText .. " to unlock the " .. item.Name, Ui.GOLD)
+			end
+			return
+		end
+		if (not isOwned and item.RebirthOnly) or (isOwned and equippedId == item.Id) then
 			return
 		end
 		local ok, reason
@@ -881,16 +905,11 @@ function refreshShop()
 			child:Destroy()
 		end
 	end
-	local showGear = shopTab == "GearLooks"
-	gearTabs.Visible = showGear
 	for id, b in tabButtons do
 		b.BackgroundColor3 = id == shopTab and Color3.fromRGB(90, 70, 150) or Ui.PANEL
 	end
-	for id, b in gearButtons do
-		b.BackgroundColor3 = id == gearSlot.Id and Color3.fromRGB(90, 70, 150) or Ui.PANEL
-	end
-	if showGear or shopTab == "Skins" then
-		shopLooks.Show(showGear and gearSlot.Id or shopTab)
+	if shopTab == "Skins" then
+		shopLooks.Show(shopTab)
 		return
 	end
 	shopLooks.Hide()
@@ -955,16 +974,6 @@ function refreshShop()
 			rowFor(shopTab, item, i, equipped)
 		end
 	end
-end
-
-for i, slot in GearLooks.Slots do
-	local b = button({ Size = UDim2.new(0.2, -7, 1, 0), Text = slot.Name, LayoutOrder = i, ZIndex = 22, Parent = gearTabs })
-	b.Activated:Connect(function()
-		gearSlot = slot
-		list.CanvasPosition = Vector2.zero
-		refreshShop()
-	end)
-	gearButtons[slot.Id] = b
 end
 
 for i, tab in TABS do
@@ -1374,6 +1383,10 @@ local function refreshPlayer()
 			owned.Towers = owned.Towers or {}
 		end
 	end
+	local clearedOk, clearedData = pcall(function()
+		return HttpService:JSONDecode(player:GetAttribute("Cleared") or "{}")
+	end)
+	clearedMaps = (clearedOk and type(clearedData) == "table") and clearedData or {}
 	refreshDaily()
 	queueTop()
 end
@@ -1556,8 +1569,7 @@ local function startPlacing(towerType)
 	stopPlacing()
 	local info = Config.Towers[towerType]
 	if not isUnlocked(towerType) then
-		showMessage("Unlock the " .. info.DisplayName .. " in the Shop (" .. info.UnlockGems .. " gems)", Ui.GEM)
-		openShop("Towers")
+		showMessage(Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName, Ui.GOLD)
 		return
 	end
 	if (GameState:GetAttribute("Gold") or 0) < info.Cost then
@@ -1731,6 +1743,7 @@ cancelButton.Activated:Connect(stopPlacing)
 -------------------------------------------------------------------------------
 -- clicking your defenders: upgrade and sell
 -------------------------------------------------------------------------------
+local targetHelpUntil = 0
 local function refreshInfo()
 	if not selected or not selected.Parent then
 		closeInfo()
@@ -1741,7 +1754,17 @@ local function refreshInfo()
 	local level = selected:GetAttribute("Level")
 	local stats = info.Levels[level]
 	infoTitle.Text = info.DisplayName .. "  Lv " .. level
-	infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
+	if os.clock() < targetHelpUntil then
+		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
+	else
+		infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+	end
+	local mode = selected:GetAttribute("Target")
+	layoutInfo(mode ~= nil)
+	if mode then
+		targetButton.Text = "Target: " .. mode
+	end
 	local nextLevel = info.Levels[level + 1]
 	-- the next level's painted picture beside the panel (docs/tower-pipeline.md), when that tower has one
 	local preview = infoPanel:FindFirstChild("NextLook")
@@ -1805,6 +1828,37 @@ sellButton.Activated:Connect(function()
 	Remotes.SellTower:InvokeServer(selected)
 	closeInfo()
 end)
+
+-- the Target button: the next choice in Config.TargetModes.Order; shown at once, the server confirms
+local function cycleTarget()
+	local tower = selected
+	if not tower or not tower:GetAttribute("Target") then
+		return
+	end
+	local order = Config.TargetModes.Order
+	local at = table.find(order, tower:GetAttribute("Target")) or 0
+	local mode = order[at % #order + 1]
+	Ui.playSound("Click")
+	targetButton.Text = "Target: " .. mode
+	targetHelpUntil = os.clock() + 2.5
+	local ok, reason = Remotes.SetTowerTarget:InvokeServer(tower, mode)
+	if not ok then
+		targetHelpUntil = 0
+		showMessage(reason or "Can't change the target", Ui.BAD)
+	end
+	if selected == tower then
+		refreshInfo()
+		-- (the numbers come back once the help has been read)
+		task.delay(2.6, function()
+			if selected == tower and os.clock() >= targetHelpUntil then
+				refreshInfo()
+			end
+		end)
+	end
+end
+targetButton.Activated:Connect(cycleTarget)
+-- (the test build presses it through here, like Upgrade)
+make("BindableEvent", { Name = "Press", Parent = targetButton }).Event:Connect(cycleTarget)
 
 -- a click or tap in the world: place, or pick a defender
 local function worldClick(screenPos)

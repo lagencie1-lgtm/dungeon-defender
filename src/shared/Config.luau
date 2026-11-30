@@ -485,7 +485,10 @@ end
 -------------------------------------------------------------------------------
 -- Defenders. Levels[1] is what you get when you place it.
 -- Cost on level 2 and 3 is the upgrade price.
--- UnlockGems = has to be bought once in the shop (with gems) before you can build it.
+-- UnlockMap = win this map once (any difficulty) before you can build it. Earned by play, never bought: gems are sold
+-- for Robux, so a gem price here was a paid power gate (6A money rule; skins and towers doc, 2026-11-24). Each one
+-- unlocks on the map before the one that needs it: the Ballista (armor) before Magma Fortress, the Storm Obelisk
+-- (swarms) before Crystal Caves. Players who bought one with gems keep it (Owned.Towers) and got the gems back.
 -------------------------------------------------------------------------------
 Config.Towers = {
 	Ranger = {
@@ -525,7 +528,7 @@ Config.Towers = {
 		DisplayName = "Storm Obelisk",
 		Description = "Lightning jumps between goblins",
 		Cost = 160,
-		UnlockGems = 60,
+		UnlockMap = "MagmaFortress",
 		Color = Color3.fromRGB(150, 120, 255),
 		Levels = {
 			{ Damage = 12, Range = 22, Cooldown = 1.3, Chains = 3 },
@@ -537,7 +540,7 @@ Config.Towers = {
 		DisplayName = "Ballista",
 		Description = "Huge damage, slow. Boss killer",
 		Cost = 200,
-		UnlockGems = 100,
+		UnlockMap = "CursedForest",
 		Color = Color3.fromRGB(150, 110, 70),
 		Levels = {
 			{ Damage = 70, Range = 40, Cooldown = 3.0, BossBonus = 1.5 },
@@ -577,6 +580,27 @@ Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunte
 	Engineer = "hero_engineer" }
 
 Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista" }
+
+-- can this player build the tower? cleared = profile.Cleared ([mapId][difficultyId] = true), ownedTowers =
+-- profile.Owned.Towers (towers bought with gems before 2026-11-30 stay unlocked). Server and client both ask this.
+function Config.TowerUnlocked(towerType, cleared, ownedTowers)
+	local info = Config.Towers[towerType]
+	if not info then
+		return false
+	end
+	if not info.UnlockMap or (ownedTowers and ownedTowers[towerType] == true) then
+		return true
+	end
+	local won = cleared and cleared[info.UnlockMap]
+	return type(won) == "table" and next(won) ~= nil
+end
+
+-- the short line that says how to unlock a locked tower ("Win Cursed Forest")
+function Config.TowerUnlockText(towerType)
+	local info = Config.Towers[towerType]
+	local map = info and info.UnlockMap and Config.Maps[info.UnlockMap]
+	return map and ("Win " .. map.Name) or ""
+end
 Config.SellRefund = 0.7 -- you get back 70% of what you paid
 -- Trying a build must never cost you (research report: "get the early investment back"): before the first wave,
 -- and for RefundWindow seconds after placing or upgrading, selling gives back everything that was paid.

@@ -186,6 +186,20 @@ function GameService.EndGame(won)
 				player:SetAttribute("MythicBest", profile.MythicBest)
 				Remotes.Notify:FireClient(player, "Mythic " .. (diff.Tier + 1) .. " unlocked!", diff.Color)
 			end
+			-- the first win on this map (any difficulty) unlocks the towers that wait for it (Config.TowerUnlocked)
+			if next(profile.Cleared[mapId]) == nil then
+				for _, towerType in Config.TowerOrder do
+					local tower = Config.Towers[towerType]
+					if tower.UnlockMap == mapId and not (profile.Owned.Towers or {})[towerType] then
+						-- (after the difficulty line has faded: a phone shows one message at a time)
+						task.delay(3.6, function()
+							if player.Parent then
+								Remotes.Notify:FireClient(player, tower.DisplayName .. " unlocked! Build it in your next run", Color3.fromRGB(255, 215, 120))
+							end
+						end)
+					end
+				end
+			end
 			if not profile.Cleared[mapId][diff.Id] then
 				profile.Cleared[mapId][diff.Id] = true
 				for _, d in Config.Difficulties do

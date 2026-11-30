@@ -312,6 +312,7 @@ local towerBar = make("Frame", {
 	HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Bottom }) })
 
 local owned = { Swords = {}, Titles = {}, Towers = {} }
+local clearedMaps = {} -- [mapId][difficultyId] = true, from the "Cleared" attribute (refreshPlayer)
 local towerButtons = {}
 for i, towerType in Config.TowerOrder do
 	local info = Config.Towers[towerType]
@@ -328,16 +329,18 @@ for i, towerType in Config.TowerOrder do
 	end
 	local lock = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 0.6, Visible = false, ZIndex = 4, Parent = b }, { corner(10) })
-	-- locked: the tower and its name stay visible under a light shade, a small lock in the corner, the price below
+	-- locked: the tower and its name stay visible under a light shade, a small lock in the corner, and below it the
+	-- map that unlocks it (earned by play, never bought; tapping says "Win Cursed Forest to unlock the Ballista")
 	Icons.Draw(lock, "Lock", Color3.fromRGB(230, 200, 140), { Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, -28, 0, 4), ZIndex = 5 })
+	local unlockMap = info.UnlockMap and Config.Maps[info.UnlockMap]
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
-		Text = (info.UnlockGems or 0) .. " gems", TextColor3 = Ui.GEM, ZIndex = 5, Parent = lock })
+		Text = unlockMap and unlockMap.Name or "", TextColor3 = Ui.GOLD, ZIndex = 5, Parent = lock })
 	towerButtons[towerType] = { button = b, cost = cost, lock = lock }
 end
 
 local function isUnlocked(towerType)
 	local info = Config.Towers[towerType]
-	return not info.UnlockGems or owned.Towers[towerType] == true
+	return info ~= nil and Config.TowerUnlocked(towerType, clearedMaps, owned.Towers)
 end
 
 -------------------------------------------------------------------------------
@@ -699,6 +702,12 @@ local function nextGoal()
 		if (player:GetAttribute("Wins") or 0) == 0 then
 			return "Next: win a run to unlock the Engineer"
 		end
+		for _, towerType in Config.TowerOrder do
+			if not isUnlocked(towerType) then
+				local map = Config.Maps[Config.Towers[towerType].UnlockMap]
+				return "Next: win " .. (map and map.Name or "a map") .. " to unlock the " .. Config.Towers[towerType].DisplayName
+			end
+		end
 		if player:GetAttribute("FirstWinReady") then
 			local rift = Config.Maps[Config.RiftMap()]
 			return "Next: first win today gives double gold and a bonus chest" .. (rift and (" · Rift map: " .. rift.Name) or "")
@@ -809,12 +818,11 @@ local shopLooks = ShopLooks.new(shopPanel, list, showMessage)
 local function shopItems(kind)
 	local items = {}
 	if kind == "Towers" then
+		-- every defender and how it is earned (none is sold: they unlock by winning maps)
 		for _, towerType in Config.TowerOrder do
 			local info = Config.Towers[towerType]
-			if info.UnlockGems then
-				table.insert(items, { Id = towerType, Name = info.DisplayName, Price = info.UnlockGems,
-					Text = info.Description, Color = info.Color })
-			end
+			table.insert(items, { Id = towerType, Name = info.DisplayName, Text = info.Description, Color = info.Color,
+				Unlocked = isUnlocked(towerType), UnlockText = Config.TowerUnlockText(towerType) })
 		end
 	else
 		for _, t in Config.Titles do
@@ -839,8 +847,13 @@ local function rowFor(kind, item, order, equippedId)
 		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 
 	local isOwned = owned[kind] and owned[kind][item.Id] == true
+	if kind == "Towers" then
+		isOwned = item.Unlocked == true
+	end
 	local text, color
-	if not isOwned and item.RebirthOnly then
+	if kind == "Towers" and not isOwned then
+		text, color = item.UnlockText, Color3.fromRGB(70, 70, 80)
+	elseif not isOwned and item.RebirthOnly then
 		text, color = "Reward only", Color3.fromRGB(70, 70, 80)
 	elseif not isOwned then
 		text, color = item.Price == 0 and "Claim free" or ("Buy " .. item.Price .. " gems"), Color3.fromRGB(40, 120, 170)
@@ -854,7 +867,13 @@ local function rowFor(kind, item, order, equippedId)
 	local b = button({ Size = UDim2.fromOffset(150, PANEL_TAP), Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 		Text = text, BackgroundColor3 = color, ZIndex = 23, Parent = row })
 	b.Activated:Connect(function()
-		if (not isOwned and item.RebirthOnly) or (isOwned and (kind == "Towers" or equippedId == item.Id)) then
+		if kind == "Towers" then
+			if not isOwned then
+				showMessage(item.UnlockText .. " to unlock the " .. item.Name, Ui.GOLD)
+			end
+			return
+		end
+		if (not isOwned and item.RebirthOnly) or (isOwned and equippedId == item.Id) then
 			return
 		end
 		local ok, reason
@@ -1374,6 +1393,10 @@ local function refreshPlayer()
 			owned.Towers = owned.Towers or {}
 		end
 	end
+	local clearedOk, clearedData = pcall(function()
+		return HttpService:JSONDecode(player:GetAttribute("Cleared") or "{}")
+	end)
+	clearedMaps = (clearedOk and type(clearedData) == "table") and clearedData or {}
 	refreshDaily()
 	queueTop()
 end
@@ -1556,8 +1579,7 @@ local function startPlacing(towerType)
 	stopPlacing()
 	local info = Config.Towers[towerType]
 	if not isUnlocked(towerType) then
-		showMessage("Unlock the " .. info.DisplayName .. " in the Shop (" .. info.UnlockGems .. " gems)", Ui.GEM)
-		openShop("Towers")
+		showMessage(Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName, Ui.GOLD)
 		return
 	end
 	if (GameState:GetAttribute("Gold") or 0) < info.Cost then

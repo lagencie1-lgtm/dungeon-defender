@@ -24,7 +24,7 @@ The scripts live in `src/` as normal files. Rojo copies them into Roblox Studio 
 
 - Sounds, hit flashes, damage numbers, gold/gem pops, screen shake, wave banners, combo counter
 - Talking goblins, the **Loot Goblin** (catch it for gems), meme wave names, GG / skill issue end screens
-- **Storm Obelisk** (key 4) and **Ballista** (key 5): unlock them in the Shop with gems
+- **Ballista** (key 5) unlocks when you win Cursed Forest, **Storm Obelisk** (key 4) when you win Magma Fortress (earned by play, never sold)
 - Hero **Leap Strike** (R), sword skins (yes, a baguette) and titles over your head
 - **Gems** are saved between games: from drops (walk over them), every wave and wins
 - **Shop** (B), **Daily reward** with a 7-day streak, **Wins / Gems / Best Wave** in the player list

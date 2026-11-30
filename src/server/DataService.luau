@@ -45,6 +45,9 @@ local function defaultProfile()
 	}
 end
 
+-- what the Storm Obelisk and Ballista cost in gems before they unlocked by play (refunded once, see fixUp)
+local TOWER_GEM_PRICES = { StormObelisk = 60, Ballista = 100 }
+
 -- fill in anything an older save is missing
 local function fixUp(data)
 	local fresh = defaultProfile()
@@ -69,6 +72,20 @@ local function fixUp(data)
 	end
 	if type(data.Equipped) ~= "table" then
 		data.Equipped = fresh.Equipped
+	end
+	-- 2026-11-30: towers unlock by play now, not with gems. Whoever bought one keeps it and gets its gems back, once.
+	if not data.TowerGemsRefunded then
+		data.TowerGemsRefunded = true
+		local back = 0
+		for towerType, price in TOWER_GEM_PRICES do
+			if data.Owned.Towers[towerType] == true then
+				back += price
+			end
+		end
+		if back > 0 then
+			data.Gems = (tonumber(data.Gems) or 0) + back
+			data.TowerGemsBack = back -- told once on join (load), then cleared
+		end
 	end
 	for _, slot in GearLooks.Slots do
 		if type(data.Owned[slot.Id]) ~= "table" then
@@ -151,6 +168,13 @@ local function load(player)
 	publish(player)
 	for _, callback in DataService.OnLoaded do
 		task.spawn(callback, player, profiles[player])
+	end
+	local back = profiles[player].TowerGemsBack
+	if back then
+		profiles[player].TowerGemsBack = nil
+		task.delay(6, function()
+			Remotes.Notify:FireClient(player, "Defenders now unlock by winning maps. Your " .. back .. " gems are back!", Color3.fromRGB(120, 220, 255))
+		end)
 	end
 	if player:GetAttribute("SavesOff") then
 		task.delay(4, function()
@@ -260,10 +284,8 @@ local function findItem(kind, id)
 	elseif kind == "Titles" then
 		local item = Config.FindById(Config.Titles, id)
 		return item, item and item.Price
-	elseif kind == "Towers" then
-		local item = Config.Towers[id]
-		return item, item and item.UnlockGems
 	end
+	-- (towers are not sold: they unlock by winning a map, Config.TowerUnlocked)
 	return nil, nil
 end
 

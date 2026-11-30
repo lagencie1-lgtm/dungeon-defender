@@ -367,8 +367,11 @@ function TowerService.Place(player, towerType, position)
 	if State.Get("Mode") == "RangersOnly" and towerType ~= "Ranger" then
 		return false, "Challenge: Rangers only!"
 	end
-	if info.UnlockGems and not DataService.Owns(player, "Towers", towerType) then
-		return false, "Unlock the " .. info.DisplayName .. " in the Shop first"
+	if info.UnlockMap then
+		local profile = DataService.Get(player)
+		if not Config.TowerUnlocked(towerType, profile and profile.Cleared, profile and profile.Owned.Towers) then
+			return false, Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName
+		end
 	end
 	position = Vector3.new(position.X, 0, position.Z)
 	local ok, reason = TowerService.CanPlace(position)

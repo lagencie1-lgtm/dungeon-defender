@@ -31,6 +31,27 @@ while not DataService.Get(player) and waited < 20 do
 end
 log("player", player.Name, "profile", DataService.Get(player) ~= nil, "state", State.Get("State"))
 
+-- Storm Obelisk and Ballista unlock by winning a map, never with gems (2026-11-30)
+step("towers unlock by play", function()
+	assert(not Config.TowerUnlocked("Ballista", {}, {}), "Ballista open without a win")
+	assert(Config.TowerUnlocked("Ballista", { CursedForest = { Easy = true } }, {}), "Ballista still locked after a Cursed Forest win")
+	assert(not Config.TowerUnlocked("StormObelisk", { CursedForest = { Normal = true } }, {}), "Storm Obelisk open after the wrong map")
+	assert(Config.TowerUnlocked("StormObelisk", { MagmaFortress = { Normal = true } }, {}), "Storm Obelisk locked after Magma Fortress")
+	assert(Config.TowerUnlocked("StormObelisk", {}, { StormObelisk = true }), "a tower bought with gems got locked again")
+	assert(Config.TowerUnlocked("Ranger", nil, nil), "Ranger locked")
+	for towerType, info in Config.Towers do
+		assert(info.UnlockGems == nil, towerType .. " still has a gem price")
+		assert(info.UnlockMap == nil or Config.Maps[info.UnlockMap], towerType .. " unlocks on an unknown map")
+	end
+	local p = DataService.Get(player)
+	local cleared, bought = p.Cleared, p.Owned.Towers.Ballista
+	p.Cleared, p.Owned.Towers.Ballista = {}, nil
+	local ok, why = TowerService.Place(player, "Ballista", Vector3.zero)
+	p.Cleared, p.Owned.Towers.Ballista = cleared, bought
+	log("locked Ballista:", ok, why)
+	assert(ok == false and tostring(why):find("Win Cursed Forest"), "a locked Ballista could be built")
+end)
+
 step("give gold and unlocks", function()
 	local p = DataService.Get(player)
 	p.Gold = 100000

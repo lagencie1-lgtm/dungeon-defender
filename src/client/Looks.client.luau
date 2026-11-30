@@ -116,8 +116,10 @@ local function codexRow(entry, order)
 	label({ Size = UDim2.new(1, -40 - right, 0, 28), Position = UDim2.fromOffset(30, ROW_H / 2 - 30),
 		Text = entry.For and (entry.Name .. "  ·  " .. entry.For) or entry.Name, TextXAlignment = Enum.TextXAlignment.Left,
 		TextColor3 = (got or entry.Have > 0) and Color3.new(1, 1, 1) or Ui.TEXT_DIM, ZIndex = 23, Parent = row })
+	-- (one size for every row, cut with "..." rather than shrunk: scaled, a long line went unreadably small on a phone)
 	label({ Size = UDim2.new(1, -40 - right, 0, 22), Position = UDim2.fromOffset(30, ROW_H / 2 + 2), Text = entry.Source or "",
-		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
+		Font = Enum.Font.Gotham, TextScaled = false, TextSize = 20, TextTruncate = Enum.TextTruncate.AtEnd,
+		TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 	if entry.Chips then
 		-- one chip per rarity: filled when found, an empty frame in that rarity's colour when not
 		for i, chip in entry.Chips do
@@ -243,6 +245,15 @@ local function foundIds()
 	return ids
 end
 local knownFound = nil -- (the first read is the save: nothing in it is new)
+
+-- on touch, Roblox's thumbstick and jump button hide while this full-screen panel is open: its rows reach into
+-- both bottom corners, and a tap there must pick a look, not walk or jump the hero (device pass "Thumbs")
+local GuiService = game:GetService("GuiService")
+panel:GetPropertyChangedSignal("Visible"):Connect(function()
+	if isTouch then
+		GuiService.TouchControlsEnabled = not panel.Visible
+	end
+end)
 
 local function open(nextMode)
 	panel.Visible = true

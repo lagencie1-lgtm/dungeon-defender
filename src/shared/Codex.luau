@@ -96,7 +96,7 @@ function Codex.Entries(groupId, owned, ownedSkins)
 			local have = owned[found.Kind] or {}
 			for _, base in found.Bases do
 				local entry = { Name = base == "" and found.Name or base, Kind = found.Kind, Chips = {}, Have = 0, Total = 0,
-					Source = "Gear drops in runs. Hard and Insane drop rarer gear" }
+					Source = "Gear drops in runs (rarer on Hard and Insane)" }
 				for rarity, info in Items.Rarities do
 					local id = base == "" and ("Found:" .. rarity) or ("Found:" .. base .. ":" .. rarity)
 					local got = have[id] == true

@@ -228,8 +228,9 @@ local function iceShard()
 	local m = Instance.new("Model")
 	m.Name = "IceShard"
 	-- (round 6b: 1.4 times bigger, the judges called the first ones faint)
-	local body = part({ Size = Vector3.new(0.7, 0.7, 2.4), Material = Enum.Material.Ice, Color = Color3.fromRGB(150, 215, 255) })
-	local core = part({ Size = Vector3.new(0.34, 0.34, 2.7), Material = Enum.Material.Neon, Color = Color3.fromRGB(235, 252, 255) })
+	-- (6c: twice as thick again, 2 px on the phone film was still thin)
+	local body = part({ Size = Vector3.new(1.4, 1.4, 2.8), Material = Enum.Material.Ice, Color = Color3.fromRGB(150, 215, 255) })
+	local core = part({ Size = Vector3.new(0.7, 0.7, 3.1), Material = Enum.Material.Neon, Color = Color3.fromRGB(235, 252, 255) })
 	body.Parent = m
 	core.Parent = m
 	m.PrimaryPart = body
@@ -281,7 +282,7 @@ local function towerShot(kind, from, model, index, aim, windUp, travel, shardsAt
 					local track = enemyNear(at, 5)
 					table.insert(flights, { kind = "bolt", m = m, place = place, from = from, to = at, aim0 = at, track = track,
 						track0 = track and track:GetPivot().Position, t = 0, life = Config.FrostArrive(flat.Magnitude, radius),
-						arc = (at - from).Magnitude * 0.08, trail = 0.5, trailW = 0.22, trailT = 0.05,
+						arc = (at - from).Magnitude * 0.08, trail = 0.5, trailW = 0.4, trailT = 0.05,
 						trailC = Color3.fromRGB(190, 235, 255), ice = true })
 				end
 			end

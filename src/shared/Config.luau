@@ -626,7 +626,8 @@ Config.TowerShots = {
 	-- travelling from the crown to the target". Now the crown sinks while it gathers cold (Pull < 0: down) and pops up
 	-- on release; up to Shards ice shards fly from the crown to the first goblins in reach, landing with the wave's
 	-- edge; the server chills each goblin when the edge reaches it, FrostArrive)
-	FrostCrystal = { WindUp = 0.18, Pull = -0.6, Kick = 0.9, Part = "Skin_roof", Up = true, TurnSpeed = 60, TurnDamp = 13,
+	FrostCrystal = { WindUp = 0.18, Pull = -1.6, Kick = 1.8, Part = "Skin_roof"   -- (6c: at -0.6 the crown moved 1-2 px on the phone film)
+		, Up = true, TurnSpeed = 60, TurnDamp = 13,
 		WaveLife = 0.45, Shards = 3, ShardMinFlight = 0.2 },   -- (round 6b: shards were on screen 2 frames: at least 0.2 s now)
 	FlameCannon = { WindUp = 0.18, Speed = 55, Arc = 0.1, Pull = 0.25, Kick = 1.0, TurnSpeed = 60, TurnDamp = 13, Axis3D = true,
 		Rock = 2 },

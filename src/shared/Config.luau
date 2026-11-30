@@ -577,6 +577,27 @@ Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunte
 	Engineer = "hero_engineer" }
 
 Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista" }
+
+-- Tower mastery (Lemp's skins doc, "Play: tower mastery"): kills made by your towers of one type unlock that type's
+-- Veteran look, then its Champion look. Earned by playing only, never sold, no random roll; the tower panel shows the
+-- next goal as "kills / needed". A kill counts for the tower that lands the killing hit (a Flame Cannon's burn too);
+-- a hero's killing blow counts for the hero, not a tower. In a party each player's own towers count for them.
+-- Estimate, to be measured in play: about 50-80 kills per tower type in a Normal Cursed Forest run (233 goblins, towers take most), so Veteran comes
+-- after about 6-10 runs with that tower and Champion after about 30-50.
+-- The look: Model is a painted mark planted on the tower's plinth (the full Ranger art workflow); a tower level may
+-- also have its own whole look "<level look>_<suffix>" (tower_ranger_l2_veteran). A tier whose art is not in the
+-- game yet is counted but not shown: the panel only promises looks a player can really see.
+Config.TowerMastery = {
+	Tiers = {
+		{ Id = "Veteran", Name = "Veteran", Kills = 500, Model = "mastery_veteran", Suffix = "veteran",
+			Color = Color3.fromRGB(205, 190, 160) },
+		{ Id = "Champion", Name = "Champion", Kills = 2500, Model = "mastery_champion", Suffix = "champion",
+			Color = Color3.fromRGB(255, 210, 90) },
+	},
+	MarkHeight = 4.2, -- studs: about half a level 1 Ranger, reads on a phone without hiding the tower
+	MarkSpot = Vector3.new(-2.0, 0.55, 2.0), -- on the plinth's front-left corner (the plinth is 5 x 5, its top at 0.55)
+	MarkYaw = 35, -- degrees: the cloth faces the run camera's usual side
+}
 Config.SellRefund = 0.7 -- you get back 70% of what you paid
 -- Trying a build must never cost you (research report: "get the early investment back"): before the first wave,
 -- and for RefundWindow seconds after placing or upgrading, selling gives back everything that was paid.

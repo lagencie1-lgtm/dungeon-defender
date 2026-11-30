@@ -39,12 +39,13 @@ local GRANTS = {
 	{ Id = "Mana", Text = "+1000 Mana", Color = Ui.MANA },
 	{ Id = "HeroLevel", Text = "Hero +1 level", Color = Color3.fromRGB(255, 170, 110) },
 	{ Id = "SeasonLevel", Text = "Season +1 level", Color = Color3.fromRGB(150, 230, 140) },
+	{ Id = "TowerKills", Text = "+250 tower kills", Color = Color3.fromRGB(205, 190, 160) }, -- tower mastery
 }
 
 local gui = make("ScreenGui", { Name = "DevPanel", ResetOnSpawn = false, DisplayOrder = 6,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = player:WaitForChild("PlayerGui") })
 local root = make("Frame", { Name = "Root", BackgroundTransparency = 1, Parent = gui })
-Ui.fitRoot(gui, root, 520, 330)
+Ui.fitRoot(gui, root, 520, 390) -- (390: the grid grew a fourth row, tower kills)
 
 -- the tab: small, in the top right corner. (It sat on the right edge in the middle, right over the phone's Sword
 -- button, and hid the tutorial's glow on it: reviews/tutorial/iphone_new-5-Sword.jpg, 2026-11-29)

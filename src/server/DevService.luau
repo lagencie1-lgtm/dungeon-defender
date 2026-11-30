@@ -15,6 +15,7 @@ local DataService = require(script.Parent.DataService)
 local HeroService = require(script.Parent.HeroService)
 local SeasonService = require(script.Parent.SeasonService)
 local State = require(script.Parent.State)
+local TowerService = require(script.Parent.TowerService)
 
 local DevService = {}
 
@@ -50,6 +51,7 @@ DevService.Grants = {
 	{ Id = "Mana", Text = "+1000 Mana (in a run)" },
 	{ Id = "HeroLevel", Text = "Hero +1 level" },
 	{ Id = "SeasonLevel", Text = "Season pass +1 level" },
+	{ Id = "TowerKills", Text = "+250 kills, every tower" }, -- tower mastery: 2 presses = Veteran
 	{ Id = "ResetSave", Text = "Reset my save (press twice)" }, -- "ResetSaveConfirm" is the second press
 }
 
@@ -86,6 +88,10 @@ local function grant(player, id)
 		HeroService.AddXp(player, Config.XpForLevel(level))
 	elseif id == "SeasonLevel" then
 		SeasonService.AddXp(player, Store.Season.XpPerLevel)
+	elseif id == "TowerKills" then
+		for _, towerType in Config.TowerOrder do
+			TowerService.AddKills(player, towerType, 250)
+		end
 	else
 		return false, "Unknown"
 	end

@@ -18,6 +18,7 @@ local Ui = require(script.Parent.Ui)
 local ShopLooks = require(script.Parent.ShopLooks)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
+local Mastery = require(ReplicatedStorage.Shared.Mastery)
 local MarketplaceService = game:GetService("MarketplaceService")
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
@@ -504,9 +505,11 @@ end
 -------------------------------------------------------------------------------
 -- (phones: 60-tall buttons, so upgrade and sell are at least 44 pixels on a small phone)
 local INFO_BUTTON = isTouch and 66 or 38 -- 66 x the phone scale (0.69 on an iPhone 13) = 45 px
+-- tower mastery: the next look's goal under the stats ("Veteran look  340 / 500 kills" and a bar), Config.TowerMastery
+local MASTERY_ROW = 30
 local infoPanel = make("Frame", {
 	Name = "TowerInfo",
-	Size = UDim2.fromOffset(240, 100 + INFO_BUTTON * 2),
+	Size = UDim2.fromOffset(240, 100 + MASTERY_ROW + INFO_BUTTON * 2),
 	-- (touch: under the wave buttons and 170 from the right edge, clear of Roblox's jump button on every phone)
 	Position = isTouch and UDim2.new(1, -170, 0, 8 + HUD_TAP * 2 + 6 + 8) or UDim2.new(1, -44, 0.5, 0), -- (room for the B badge on its corner: "Circle" on a PlayStation is 72 wide)
 	AnchorPoint = isTouch and Vector2.new(1, 0) or Vector2.new(1, 0.5),
@@ -518,9 +521,17 @@ local infoPanel = make("Frame", {
 local infoTitle = label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, 8), Text = "", Parent = infoPanel })
 local infoStats = label({ Size = UDim2.new(1, -20, 0, 40), Position = UDim2.fromOffset(10, 36), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextWrapped = true, Parent = infoPanel })
-local upgradeButton = button({ Name = "Upgrade", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 82),
+local masteryRow = make("Frame", { Name = "Mastery", Size = UDim2.new(1, -20, 0, MASTERY_ROW - 4), Position = UDim2.fromOffset(10, 78),
+	BackgroundTransparency = 1, Parent = infoPanel })
+local masteryText = label({ Name = "Text", Size = UDim2.new(1, 0, 0, 16), Text = "", Font = Enum.Font.GothamBold,
+	TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Parent = masteryRow })
+local masteryBar = make("Frame", { Name = "Bar", Size = UDim2.new(1, 0, 0, 6), Position = UDim2.fromOffset(0, 19),
+	BackgroundColor3 = Color3.fromRGB(20, 14, 10), BorderSizePixel = 0, Parent = masteryRow }, { corner(3) })
+local masteryFill = make("Frame", { Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.GOLD,
+	BorderSizePixel = 0, Parent = masteryBar }, { corner(3) })
+local upgradeButton = button({ Name = "Upgrade", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 82 + MASTERY_ROW),
 	BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "Upgrade", Parent = infoPanel })
-local sellButton = button({ Name = "Sell", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
+local sellButton = button({ Name = "Sell", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + MASTERY_ROW + INFO_BUTTON),
 	BackgroundColor3 = Color3.fromRGB(140, 50, 50), Text = "Sell", Parent = infoPanel })
 
 -- phones: confirm where to build
@@ -1742,6 +1753,34 @@ local function refreshInfo()
 	local stats = info.Levels[level]
 	infoTitle.Text = info.DisplayName .. "  Lv " .. level
 	infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+	-- tower mastery: your own towers show the next look's goal; at the top, the tier's name in its colour. The row
+	-- stays empty while no tier of this tower has its art in the game (shared/Mastery: nothing unseen is promised)
+	local mine = selected:GetAttribute("Owner") == player.UserId
+	local kills = player:GetAttribute("TowerKills" .. towerType) or 0
+	local tier, nextTier = Mastery.Tier(towerType, kills)
+	local tiers = Config.TowerMastery.Tiers
+	if not mine or (tier == 0 and not nextTier) then
+		masteryRow.Visible = false
+	elseif nextTier then
+		local goal = tiers[nextTier]
+		local from = tier > 0 and tiers[tier].Kills or 0
+		masteryRow.Visible = true
+		masteryText.Text = goal.Name .. " look   " .. kills .. " / " .. goal.Kills .. " kills"
+		masteryText.TextColor3 = Ui.TEXT_DIM
+		masteryFill.BackgroundColor3 = goal.Color
+		masteryFill.Size = UDim2.fromScale(math.clamp((kills - from) / (goal.Kills - from), 0, 1), 1)
+	else
+		masteryRow.Visible = true
+		masteryText.Text = tiers[tier].Name .. " " .. info.DisplayName .. "   " .. kills .. " kills"
+		masteryText.TextColor3 = tiers[tier].Color
+		masteryFill.BackgroundColor3 = tiers[tier].Color
+		masteryFill.Size = UDim2.fromScale(1, 1)
+	end
+	-- (no row, no gap: the buttons move up and the panel shrinks)
+	local extra = masteryRow.Visible and MASTERY_ROW or 0
+	infoPanel.Size = UDim2.fromOffset(240, 100 + extra + INFO_BUTTON * 2)
+	upgradeButton.Position = UDim2.fromOffset(10, 82 + extra)
+	sellButton.Position = UDim2.fromOffset(10, 90 + extra + INFO_BUTTON)
 	local nextLevel = info.Levels[level + 1]
 	-- the next level's painted picture beside the panel (docs/tower-pipeline.md), when that tower has one
 	local preview = infoPanel:FindFirstChild("NextLook")
@@ -1970,6 +2009,14 @@ GameState:GetAttributeChangedSignal("Gold"):Connect(function()
 		refreshInfo()
 	end
 end)
+-- and when your towers' kills go up (tower mastery), for the selected tower's type only
+for _, towerType in Config.TowerOrder do
+	player:GetAttributeChangedSignal("TowerKills" .. towerType):Connect(function()
+		if selected and selected:GetAttribute("TowerType") == towerType then
+			refreshInfo()
+		end
+	end)
+end
 
 local shortcuts
 if not isTouch then

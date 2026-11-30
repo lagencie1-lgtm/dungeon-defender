@@ -42,6 +42,7 @@ local function defaultProfile()
 		Gear = {}, -- [slot] = id of the equipped item
 		Heroes = {}, -- [heroId] = { Level, Xp, Points = { Power, Vitality, Command, Engineering } }
 		SelectedHero = "Swordmaster",
+		TowerKills = {}, -- [towerType] = kills its towers landed (tower mastery, Config.TowerMastery)
 	}
 end
 
@@ -58,6 +59,9 @@ local function fixUp(data)
 	end
 	if type(data.Heroes) ~= "table" then
 		data.Heroes = {}
+	end
+	if type(data.TowerKills) ~= "table" then
+		data.TowerKills = {}
 	end
 	if type(data.Owned) ~= "table" then
 		data.Owned = fresh.Owned
@@ -111,6 +115,9 @@ local function publish(player)
 	player:SetAttribute("MythicBest", p.MythicBest or 0)
 	player:SetAttribute("FirstWinReady", p.FirstWinDay ~= Config.Today())
 	player:SetAttribute("Cleared", HttpService:JSONEncode(p.Cleared or {}))
+	for _, towerType in Config.TowerOrder do
+		player:SetAttribute("TowerKills" .. towerType, p.TowerKills[towerType] or 0)
+	end
 	player:SetAttribute("TutorialDone", p.TutorialDone == true or (p.GamesPlayed or 0) > 0)
 
 	local stats = player:FindFirstChild("leaderstats")
@@ -251,6 +258,20 @@ function DataService.RecordGame(player, waveReached, won, kills)
 	end
 	publish(player)
 	task.spawn(save, player)
+end
+
+-- a kill landed by one of this player's towers (tower mastery): counts it and shows it on the player's
+-- "TowerKills<type>" attribute; returns the old and the new count. Saved with the next save (a run's end saves).
+function DataService.AddTowerKills(player, towerType, amount)
+	local p = profiles[player]
+	if not p or not Config.Towers[towerType] then
+		return nil
+	end
+	local before = p.TowerKills[towerType] or 0
+	local after = before + (amount or 1)
+	p.TowerKills[towerType] = after
+	player:SetAttribute("TowerKills" .. towerType, after)
+	return before, after
 end
 
 local function findItem(kind, id)

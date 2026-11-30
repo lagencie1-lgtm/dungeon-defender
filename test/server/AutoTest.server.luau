@@ -319,6 +319,49 @@ step("first-wave rescue", function()
 	task.wait(2)
 end)
 
+-- The Target button (Config.TargetModes): First = furthest along the path, Strongest = most health, Flying = flyers
+-- first; the Ballista starts on Strongest (what it always did), the Frost Crystal has no choice, a bad name is refused.
+step("tower target choice", function()
+	local pick = TowerService.PickTarget
+	local front = { health = 10, stats = {} }
+	local tough = { health = 90, stats = {} }
+	local flyer = { health = 20, stats = { Flying = true } }
+	local inRange = { front, tough, flyer } -- (InRange's order: the one furthest along first)
+	local model = Instance.new("Model")
+	model:SetAttribute("Target", "First")
+	assert(pick(model, inRange) == front, "First didn't shoot the front goblin")
+	model:SetAttribute("Target", "Strongest")
+	assert(pick(model, inRange) == tough, "Strongest didn't shoot the toughest goblin")
+	model:SetAttribute("Target", "Flying")
+	assert(pick(model, inRange) == flyer, "Flying didn't shoot the flyer")
+	assert(pick(model, { front, tough }) == front, "Flying with no flyer didn't fall back to First")
+	model:Destroy()
+	log("target choice: First, Strongest, Flying pick right")
+end)
+-- (on the placed defenders, once, right after placeTowers in the first run below)
+local targetsChecked = false
+local function checkTargets()
+	targetsChecked = true
+	local checked = 0
+	for _, m in workspace.Towers:GetChildren() do
+		checked += 1
+		local kind = m:GetAttribute("TowerType")
+		local mode = m:GetAttribute("Target")
+		if Config.TargetModes.None[kind] then
+			assert(mode == nil, kind .. " has a Target but hits everything in range")
+		elseif kind == "Ballista" then
+			assert(mode == "Strongest" or player:GetAttribute("Target_Ballista"), "a new Ballista isn't on Strongest")
+		end
+		if mode then
+			assert(not TowerService.SetTarget(player, m, "Sideways"), "a made-up target was taken")
+			assert(TowerService.SetTarget(player, m, "Flying") and m:GetAttribute("Target") == "Flying", "SetTarget didn't stick")
+			assert(TowerService.SetTarget(player, m, mode), "SetTarget back failed")
+		end
+	end
+	assert(checked >= 5, "only " .. checked .. " defenders to check")
+	log("defender targets:", checked, "defenders checked")
+end
+
 -- Trying a build never costs (research report): gear sets put a saved set back on in one go, auto-salvage turns a
 -- worse plain drop into scrap. (Refunds are checked in the rescue run below, before its first wave.)
 step("gear sets and auto-salvage", function()
@@ -504,6 +547,9 @@ for _, run in RUNS do
 		end)
 		State.Set("Gold", 100000)
 		placeTowers()
+		if not targetsChecked then
+			step("defender targets", checkTargets)
+		end
 		if not fetchTested then
 			fetchTested = true
 			-- pets fetch loot (PetMoves): gems and a gear drop 14 studs from the hero, out of the hero's own reach

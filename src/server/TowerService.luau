@@ -426,6 +426,12 @@ function TowerService.Place(player, towerType, position)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	model:SetAttribute("Owner", player.UserId)
+	-- which goblin it shoots (Config.TargetModes): the builder's last choice for this defender in this session, else
+	-- the defender's default
+	if not Config.TargetModes.None[towerType] then
+		local last = typeof(player) == "Instance" and player:GetAttribute("Target_" .. towerType)
+		model:SetAttribute("Target", last or Config.TargetModes.Default[towerType] or "First")
+	end
 	setLevelLabel(model, 1)
 	model.Parent = workspace.Towers
 
@@ -569,6 +575,48 @@ function TowerService.Sell(_player, model)
 	model:Destroy()
 	return true, refund
 end
+
+-- the Target button on the defender panel: First / Strongest / Flying (Config.TargetModes)
+function TowerService.SetTarget(player, model, mode)
+	local t = towers[model]
+	if not t then
+		return false, "That's not a defender"
+	end
+	if Config.TargetModes.None[t.type] then
+		return false, "It hits everything in range"
+	end
+	if typeof(mode) ~= "string" or not table.find(Config.TargetModes.Order, mode) then
+		return false, "Unknown target"
+	end
+	model:SetAttribute("Target", mode)
+	if typeof(player) == "Instance" then
+		player:SetAttribute("Target_" .. t.type, mode)
+	end
+	return true
+end
+
+-- the goblin a defender shoots from `targets` (InRange: the one furthest along the path first)
+local function pick(model, targets)
+	local mode = model and model:GetAttribute("Target") or "First"
+	if mode == "Flying" then
+		for _, e in targets do
+			if e.stats.Flying then
+				return e
+			end
+		end
+		return targets[1]
+	elseif mode == "Strongest" then
+		local best = targets[1]
+		for _, e in targets do
+			if e.health > best.health then
+				best = e
+			end
+		end
+		return best
+	end
+	return targets[1]
+end
+TowerService.PickTarget = pick
 
 -- a boss slam knocks defenders out for a moment
 function TowerService.Stun(position, radius, seconds)
@@ -732,7 +780,8 @@ local function shoot(t, now, model)
 		return
 	end
 	t.nextShot = now + stats.Cooldown
-	local first = targets[1]
+	-- (the Target button: called `first` from before there was a choice)
+	local first = pick(model, targets)
 	local hitAt = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
 
 	if t.type == "Ranger" then
@@ -833,7 +882,8 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			local current = first
 			if not current.health or current.health <= 0 or current.dead then
-				current = EnemyService.InRange(t.position, stats.Range)[1]
+				local left = EnemyService.InRange(t.position, stats.Range)
+				current = #left > 0 and pick(model, left) or nil
 			end
 			if not current then
 				return
@@ -862,13 +912,8 @@ local function shoot(t, now, model)
 			end
 		end)
 	elseif t.type == "Ballista" then
-		-- aims at the toughest goblin in range
+		-- (it always aimed at the toughest goblin in range; that is now its default Target, Config.TargetModes)
 		local target = first
-		for _, e in targets do
-			if e.health > target.health then
-				target = e
-			end
-		end
 		faceTarget(t, target.position)
 		-- (2026-11-24: level 3's two ballistae each loose a bolt, a quarter second apart, half the damage each)
 		local muzzles = t.muzzles or { t.muzzle }
@@ -899,6 +944,7 @@ function TowerService.Start()
 	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
+	Remotes.SetTowerTarget.OnServerInvoke = TowerService.SetTarget
 
 	RunService.Heartbeat:Connect(function()
 		local now = Clock.now

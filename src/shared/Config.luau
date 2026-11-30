@@ -605,6 +605,21 @@ Config.Towers = {
 		},
 	},
 }
+-- Which goblin a defender shoots (2026-11-30, Lemp's roadmap: a Target button on the defender panel).
+-- The button cycles through Order; Text is the one line under it that says what the choice does.
+-- First = furthest along the path, Strongest = the most health left, Flying = flyers first (maps 4 and 5 bring them;
+-- with none in range it shoots the first one). Frost Crystal hits everything in range, so it has no button.
+Config.TargetModes = {
+	Order = { "First", "Strongest", "Flying" },
+	Text = {
+		First = "Shoots the goblin closest to the portal",
+		Strongest = "Shoots the goblin with the most health",
+		Flying = "Shoots flyers first, then the first goblin",
+	},
+	Default = { Ballista = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
+	None = { FrostCrystal = true },
+}
+
 -- How a defender's shot moves (Lemp 2026-11-27: the shooting animations need polish; src/client/TowerLife.client.luau).
 -- Three beats, all on the client with springs: a wind-up (seconds), the release in one frame, a recoil that settles
 -- by spring. Projectiles fly at Speed (studs a second) on a slight arc (Arc of the distance); the server lands the

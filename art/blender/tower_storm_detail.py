@@ -170,7 +170,7 @@ def carved_rune(name, stone, center, normal, size, depth=0.30, recess=0.10):
         # (2026-11-30) a glowing carving, as painted: a pale lavender core along the bolt (light is whitest where it is
         # strongest), and the rune's light spilling onto the stone round the cut (baked into the stone's paint)
         S.glow(prism(name + "Core", [(cx + (x - cx) * 0.5, cy + (y - cy) * 0.82) for x, y in zig], -depth + 0.02, -recess + 0.012, 1.0), CORE)
-        K.glow_spill(stone, Vector(center), side, up, 0.95 * size, 1.15 * size, SPILL, strength=0.75, power=1.2)
+        K.glow_spill(stone, Vector(center), side, up, 0.95 * size, 1.15 * size, SPILL, strength=0.75, power=1.2, rz=0.3 * size)
 
 
 def niche(name, a, fz, ph, ra, rb, w=0.95):

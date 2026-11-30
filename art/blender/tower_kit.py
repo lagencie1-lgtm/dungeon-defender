@@ -898,13 +898,16 @@ def declutter(drop=("Grass", "Pebble", "Rivet", "BandStud", "Knob"), thin=(("Tuf
     return len(gone)
 
 
-def glow_spill(obj, center, side, up, rx, ry, color, strength=0.6, power=1.6):
+def glow_spill(obj, center, side, up, rx, ry, color, strength=0.6, power=1.6, rz=None):
     """(2026-11-30, Storm Obelisk level 1: the rune read as "a floating purple sign rather than a glowing carving")
     the light a glowing carving throws on the stone round it, baked into the part's paint: the stone's colour runs
     toward `color` near `center`, by (1 - r) ** power * strength, r the elliptical distance in the face's plane
-    (rx across, ry up). The part gets its own copies of its materials (they are shared through paint.material)."""
+    (rx across, ry up). The part gets its own copies of its materials (they are shared through paint.material).
+    rz: (2026-11-30, PC round) the falloff through the part, along the face's normal; without it the spill went
+    straight through the slab and lit its back face as a second glowing disc."""
     from mathutils import Vector as _V
     c, sd, u = _V(center), _V(side).normalized(), _V(up).normalized()
+    axes = [(sd, rx), (u, ry)] + ([(sd.cross(u).normalized(), rz)] if rz else [])
     for i, m in enumerate(list(obj.data.materials)):
         m = m.copy()
         obj.data.materials[i] = m
@@ -920,7 +923,7 @@ def glow_spill(obj, center, side, up, rx, ry, color, strength=0.6, power=1.6):
         rel.inputs[1].default_value = c
         nt.links.new(geo.outputs["Position"], rel.inputs[0])
         parts = []
-        for axis, rr in ((sd, rx), (u, ry)):
+        for axis, rr in axes:
             d = n("ShaderNodeVectorMath")
             d.operation = "DOT_PRODUCT"
             d.inputs[1].default_value = axis
@@ -933,6 +936,8 @@ def glow_spill(obj, center, side, up, rx, ry, color, strength=0.6, power=1.6):
         comb = n("ShaderNodeCombineXYZ")
         nt.links.new(parts[0].outputs[0], comb.inputs[0])
         nt.links.new(parts[1].outputs[0], comb.inputs[1])
+        if len(parts) > 2:
+            nt.links.new(parts[2].outputs[0], comb.inputs[2])
         ln = n("ShaderNodeVectorMath")
         ln.operation = "LENGTH"
         nt.links.new(comb.outputs[0], ln.inputs[0])

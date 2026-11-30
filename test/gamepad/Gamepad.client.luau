@@ -144,6 +144,17 @@ local function check(name)
 		-- the d-pad can reach Sell below Upgrade
 		local sell = info.Sell
 		assert(sell.Selectable and sell.AbsolutePosition.Y > picked.AbsolutePosition.Y, "Sell is not below Upgrade")
+		-- the Target button sits between them (Frost Crystal: none), and A on it steps to the next choice
+		local target = info.Target
+		if target.Visible then
+			assert(target.Selectable and Gamepad.Reach(target), "Target can't be highlighted")
+			assert(target.AbsolutePosition.Y > picked.AbsolutePosition.Y and target.AbsolutePosition.Y < sell.AbsolutePosition.Y,
+				"Target is not between Upgrade and Sell")
+			local mode = tower:GetAttribute("Target")
+			target.Press:Fire()
+			waitFor(function() return tower:GetAttribute("Target") ~= mode end, "the Target press")
+			print("[GAMEPAD] Target", mode, "->", tower:GetAttribute("Target"))
+		end
 		assert(Gamepad.Press(Key.ButtonB), "B did nothing on the info panel")
 		assert(not info.Visible and GuiService.SelectedObject == nil, "B did not close the info panel")
 	elseif name == "Dock" then

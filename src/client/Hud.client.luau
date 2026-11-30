@@ -522,6 +522,17 @@ local upgradeButton = button({ Name = "Upgrade", Size = UDim2.new(1, -20, 0, INF
 	BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "Upgrade", Parent = infoPanel })
 local sellButton = button({ Name = "Sell", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
 	BackgroundColor3 = Color3.fromRGB(140, 50, 50), Text = "Sell", Parent = infoPanel })
+-- (2026-11-30, Lemp's roadmap) which goblin it shoots: each press steps First -> Strongest -> Flying (Config.TargetModes);
+-- between Upgrade and Sell, so the d-pad goes Upgrade, Target, Sell and Sell stays the farthest from the thumb's first
+-- press. Frost Crystal hits everything in range: no button, and the panel is one row shorter.
+local targetButton = button({ Name = "Target", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
+	BackgroundColor3 = Color3.fromRGB(70, 90, 140), Text = "Target: First", Visible = false, Parent = infoPanel })
+local function layoutInfo(hasTarget)
+	targetButton.Visible = hasTarget
+	local rows = hasTarget and 3 or 2
+	infoPanel.Size = UDim2.fromOffset(240, 100 + INFO_BUTTON * rows + (rows - 2) * 8)
+	sellButton.Position = UDim2.fromOffset(10, 82 + (INFO_BUTTON + 8) * (rows - 1))
+end
 
 -- phones: confirm where to build
 local confirmBar = make("Frame", {
@@ -1731,6 +1742,7 @@ cancelButton.Activated:Connect(stopPlacing)
 -------------------------------------------------------------------------------
 -- clicking your defenders: upgrade and sell
 -------------------------------------------------------------------------------
+local targetHelpUntil = 0
 local function refreshInfo()
 	if not selected or not selected.Parent then
 		closeInfo()
@@ -1741,7 +1753,17 @@ local function refreshInfo()
 	local level = selected:GetAttribute("Level")
 	local stats = info.Levels[level]
 	infoTitle.Text = info.DisplayName .. "  Lv " .. level
-	infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
+	if os.clock() < targetHelpUntil then
+		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
+	else
+		infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+	end
+	local mode = selected:GetAttribute("Target")
+	layoutInfo(mode ~= nil)
+	if mode then
+		targetButton.Text = "Target: " .. mode
+	end
 	local nextLevel = info.Levels[level + 1]
 	-- the next level's painted picture beside the panel (docs/tower-pipeline.md), when that tower has one
 	local preview = infoPanel:FindFirstChild("NextLook")
@@ -1805,6 +1827,37 @@ sellButton.Activated:Connect(function()
 	Remotes.SellTower:InvokeServer(selected)
 	closeInfo()
 end)
+
+-- the Target button: the next choice in Config.TargetModes.Order; shown at once, the server confirms
+local function cycleTarget()
+	local tower = selected
+	if not tower or not tower:GetAttribute("Target") then
+		return
+	end
+	local order = Config.TargetModes.Order
+	local at = table.find(order, tower:GetAttribute("Target")) or 0
+	local mode = order[at % #order + 1]
+	Ui.playSound("Click")
+	targetButton.Text = "Target: " .. mode
+	targetHelpUntil = os.clock() + 2.5
+	local ok, reason = Remotes.SetTowerTarget:InvokeServer(tower, mode)
+	if not ok then
+		targetHelpUntil = 0
+		showMessage(reason or "Can't change the target", Ui.BAD)
+	end
+	if selected == tower then
+		refreshInfo()
+		-- (the numbers come back once the help has been read)
+		task.delay(2.6, function()
+			if selected == tower and os.clock() >= targetHelpUntil then
+				refreshInfo()
+			end
+		end)
+	end
+end
+targetButton.Activated:Connect(cycleTarget)
+-- (the test build presses it through here, like Upgrade)
+make("BindableEvent", { Name = "Press", Parent = targetButton }).Event:Connect(cycleTarget)
 
 -- a click or tap in the world: place, or pick a defender
 local function worldClick(screenPos)

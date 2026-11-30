@@ -628,6 +628,27 @@ function TowerService.Stun(position, radius, seconds)
 	end
 end
 
+-- one defender, by its model (a boss's job, BossService): jammed for `seconds`, until Unjam frees it
+function TowerService.Jam(model, seconds)
+	local t = towers[model]
+	if t then
+		t.nextShot = math.max(t.nextShot, Clock.now + seconds)
+		t.jammedUntil = Clock.now + seconds
+		model:SetAttribute("Jammed", true)
+	end
+end
+
+function TowerService.Unjam(model)
+	local t = towers[model]
+	if t and t.jammedUntil then
+		if Clock.now < t.jammedUntil then
+			t.nextShot = math.min(t.nextShot, Clock.now + 0.2)
+		end
+		t.jammedUntil = nil
+		model:SetAttribute("Jammed", nil)
+	end
+end
+
 function TowerService.Clear()
 	for model in towers do
 		model:Destroy()
@@ -756,7 +777,7 @@ local function runTurrets(now)
 			tur.model:Destroy()
 			table.remove(turrets, i)
 		elseif now >= tur.nextShot then
-			local target = EnemyService.InRange(tur.position, tur.info.Range)[1]
+			local target = EnemyService.TowerTargets(tur.position, tur.info.Range)[1]
 			if target then
 				tur.nextShot = now + tur.info.Cooldown
 				local from = tur.position + Vector3.new(0, 3.4, 0)
@@ -775,7 +796,7 @@ local function shoot(t, now, model)
 		return
 	end
 	local stats = boosted(t)
-	local targets = EnemyService.InRange(t.position, stats.Range)
+	local targets = EnemyService.TowerTargets(t.position, stats.Range)
 	if #targets == 0 then
 		return
 	end
@@ -850,7 +871,7 @@ local function shoot(t, now, model)
 					Effects.Particles(aim, { Texture = "Fire", Color = Color3.fromRGB(255, 190, 80), Color2 = Color3.fromRGB(255, 70, 20),
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
-					for _, e in EnemyService.InRange(aim, stats.Radius) do
+					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
 						EnemyService.Damage(e, share, nil, nil, nil, aim)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime)
 					end
@@ -865,7 +886,7 @@ local function shoot(t, now, model)
 		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
-			for _, e in EnemyService.InRange(t.position, stats.Range) do
+			for _, e in EnemyService.TowerTargets(t.position, stats.Range) do
 				EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position)
 				EnemyService.Slow(e, stats.Slow, stats.SlowTime)
 				if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
@@ -882,7 +903,7 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			local current = first
 			if not current.health or current.health <= 0 or current.dead then
-				local left = EnemyService.InRange(t.position, stats.Range)
+				local left = EnemyService.TowerTargets(t.position, stats.Range)
 				current = #left > 0 and pick(model, left) or nil
 			end
 			if not current then
@@ -899,7 +920,7 @@ local function shoot(t, now, model)
 				EnemyService.Damage(current, stats.Damage, nil, true, nil, from)
 				from = to
 				local nextOne = nil
-				for _, e in EnemyService.InRange(current.position, 14) do
+				for _, e in EnemyService.TowerTargets(current.position, 14) do
 					if not hit[e] then
 						nextOne = e
 						break

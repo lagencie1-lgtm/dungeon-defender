@@ -542,7 +542,7 @@ local CaveWaves = {
 -------------------------------------------------------------------------------
 Config.Maps = {
 	CursedForest = {
-		Name = "Cursed Forest", Description = "Goblins. Lots of goblins. The starter map",
+		Name = "Cursed Forest", Description = "Goblins. Lots of goblins. Roll logs on them from the keep hill",
 		Theme = "Forest", Path = ForestPath, Waves = ForestWaves, SpawnPoint = Vector3.new(-6, 0, -12),
 		Health = 1, Gems = 1, ItemLevel = 0, Color = Color3.fromRGB(90, 160, 60),
 	},
@@ -570,6 +570,36 @@ Config.Maps.CrystalCaves = {
 	Health = 1.35, Gems = 1.6, ItemLevel = 10, Color = Color3.fromRGB(130, 210, 255),
 }
 Config.MapOrder = { "CursedForest", "MagmaFortress", "CrystalCaves" }
+
+-------------------------------------------------------------------------------
+-- Map twists (research report build order step 4: "one map modifier per map that changes how it plays").
+-- Each map gets one thing of its own that the hero uses with the normal attack (server/MapTwistService).
+--
+-- Cursed Forest: the keep's log traps (Lemp's pick, 2026-11-30). Two logs lie on the rims of the keep hill, each
+-- held by a rope to a stake. Hit the rope (your normal attack, standing by the stake, facing it) while goblins are
+-- on the field and the log drops off the wall and rolls across the road below: every monster it rolls over is
+-- hurt, knocked back down the road and stunned for a moment. The log sinks into the verge on the far side and a
+-- new one is on the rack ReloadTime seconds (game time: faster at 2x) later.
+--   Rest     the log's middle, on the hill (y is the hill's top, 4)   Out    the way it rolls (off the hill)
+--   Length   how long the log is (the stretch of road it sweeps)       Stop   studs from Rest to where it stops
+-- Numbers: Damage is a share of each monster's full health (at least MinDamage), bosses take BossShare and only
+-- 15% of the knockback (EnemyService.Knockback). Reach: how close the hero must stand to the stake. FaceDot: how
+-- much the hero must face it (1 = straight at it; 0.3 is a wide cone, so a phone player who taps Attack beside
+-- the stake hits it).
+-------------------------------------------------------------------------------
+Config.MapTwists = {
+	CursedForest = {
+		Id = "LogTraps", Name = "Log traps", Text = "Hit a rope on the keep hill and a log rolls over the goblins",
+		ReloadTime = 40, Share = 0.35, MinDamage = 30, BossShare = 0.03, Knock = 9, Stun = 0.9,
+		Reach = 7.5, FaceDot = 0.3, LogRadius = 1.3, Speed = 26, Drag = 0.45, Gravity = 110,
+		Logs = {
+			-- over the road west of the hill (path corners 2 to 3: about a quarter of the way to the portal)
+			{ Name = "West log", Rest = Vector3.new(-12.6, 4, -17), Out = Vector3.new(-1, 0, 0), Length = 10, Stop = 21 },
+			-- over the road east of the hill (corners 4 to 5), in the middle of the view the heroes arrive with
+			{ Name = "East log", Rest = Vector3.new(0.6, 4, -17), Out = Vector3.new(1, 0, 0), Length = 10, Stop = 22 },
+		},
+	},
+}
 
 -- switch every map-related setting to another map (server and screens both call this)
 function Config.SetMap(mapId)

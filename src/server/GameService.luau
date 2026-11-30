@@ -19,6 +19,7 @@ local QuestService = require(script.Parent.QuestService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
 local RescueService = require(script.Parent.RescueService)
+local MapTwistService = require(script.Parent.MapTwistService)
 local Telemetry = require(script.Parent.Telemetry)
 local BossService = require(script.Parent.BossService)
 local Store = require(ReplicatedStorage.Shared.Store)
@@ -384,6 +385,7 @@ end
 -- clears everything from the last run
 local function cleanUp()
 	runId += 1
+	MapTwistService.Clear()
 	EnemyService.Clear()
 	RescueService.Clear()
 	BossService.Clear()
@@ -492,6 +494,7 @@ function GameService.StartRun()
 	end
 	EnemyService.SetPath()
 	EnemyService.SampleGround() -- the map's terrain is built and in physics (BuildBattlefield waits for it)
+	MapTwistService.Setup(mapId) -- this map's own twist (Config.MapTwists): the Forest's log traps
 	State.Set("Gold", Config.StartGold)
 	local modeInfo = Config.FindById(Config.Modes, State.Get("Mode") or "Campaign")
 	local portalHealth = modeInfo and modeInfo.PortalHealth or Config.WeeklyEvent().PortalHealth or Config.PortalHealth

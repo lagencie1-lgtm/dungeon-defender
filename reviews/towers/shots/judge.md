@@ -348,3 +348,31 @@ codex gpt-6.1-terra; A = before, B = after
 **B is marginally better overall:** its expanding effect is easier to notice, but neither strip clearly shows a projectile travelling to a target.
 
 **Most important fix:** Fire a large, high-contrast ice shard with a short cyan trail that visibly connects the crystal to the target.
+
+## frost level 3 shot, round 6c vs live (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot readability at phone size | 3/10 | 2/10 |
+| Projectile suits a Frost Crystal | 4/10 | 3/10 |
+| Anticipation and recoil | 1/10 | 1/10 |
+| Impact feedback | 2/10 | 1/10 |
+
+**A is better overall:** its expanding frost effect is more visible, though it still reads as a ground pulse rather than a shot aimed at a target. Neither strip shows a clear impact or convincing weapon motion.
+
+**Most important fix:** Fire a distinct, high-contrast ice shard along a visible path to the target, ending in a sharp frost burst.
+
+## frost level 3 shot, round 6c vs round 6b (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 3/10 | 3/10 |
+| Projectile feels like Frost Crystal | 4/10 | 4/10 |
+| Anticipation and recoil | 2/10 | 2/10 |
+| Impact feedback | 2/10 | 2/10 |
+
+**A is marginally better overall:** the shot is slightly less obscured, but the animation looks nearly identical. The expanding pale circle reads as a range indicator; I can’t clearly see a projectile travel to a target or land.
+
+**Most important fix:** fire a large, high-contrast ice shard along a visible path to the target, ending in a crisp icy burst.

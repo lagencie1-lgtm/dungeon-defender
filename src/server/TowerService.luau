@@ -16,6 +16,7 @@ local SeasonService = require(script.Parent.SeasonService)
 local Telemetry = require(script.Parent.Telemetry)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
+local Mastery = require(ReplicatedStorage.Shared.Mastery)
 
 local TowerService = {}
 
@@ -168,6 +169,8 @@ local LEVEL_LOOKS = {
 }
 TowerService.LevelLooks = LEVEL_LOOKS
 
+local setMasteryMark -- (below, after the look helpers)
+
 local function lookFor(towerType, level)
 	local set = LEVEL_LOOKS[towerType]
 	local entry = set and set[level or 1]
@@ -211,8 +214,25 @@ local function placeArchers(look, entry, at, scale)
 	end
 end
 
+-- tower mastery (Config.TowerMastery): the tier a tower shows is on its "Mastery" attribute (0 = none). A tier may
+-- have its own whole look per level, "<level look>_<suffix>", the same size and muzzles as the level look (a repaint)
+local MASTERY = Config.TowerMastery
+
+local function masteryLookName(towerType, level, tier)
+	for i = math.min(tier or 0, #MASTERY.Tiers), 1, -1 do
+		local name = Mastery.LookName(towerType, level, i)
+		if name and ArtService.Model(name) then
+			return name
+		end
+	end
+	return nil
+end
+
 local function useModel(model, towerType, at, drop, level, noArchers)
 	local name, height = lookFor(towerType, level)
+	if name == (levelEntry(towerType, level) or {}).Name then
+		name = masteryLookName(towerType, level, model:GetAttribute("Mastery")) or name
+	end
 	local template = name and ArtService.Model(name)
 	if not template or not height then
 		return false
@@ -320,6 +340,105 @@ local function flat(v)
 	return Vector3.new(v.X, 0, v.Z)
 end
 
+-- the highest mastery tier this player earned with this tower type that the game can show (shared/Mastery)
+function TowerService.MasteryTier(player, towerType)
+	local profile = typeof(player) == "Instance" and DataService.Get(player)
+	local kills = profile and profile.TowerKills and profile.TowerKills[towerType] or 0
+	return (Mastery.Tier(towerType, kills))
+end
+
+-- the tier's painted mark on the plinth's corner (a banner: torn for Veteran, gold-trimmed for Champion), unless the
+-- tower wears that tier's whole look already
+setMasteryMark = function(model, t)
+	local old = model:FindFirstChild("MasteryMark")
+	if old then
+		old:Destroy()
+	end
+	local tier = model:GetAttribute("Mastery") or 0
+	local info = MASTERY.Tiers[tier]
+	if not info or masteryLookName(t.type, t.level, tier) then
+		return
+	end
+	local template = ArtService.Model(info.Model)
+	if not template then
+		return
+	end
+	local mark = template:Clone()
+	mark.Name = "MasteryMark"
+	local _, size = mark:GetBoundingBox()
+	mark:ScaleTo(mark:GetScale() * MASTERY.MarkHeight / size.Y)
+	local box, newSize = mark:GetBoundingBox()
+	local feet = CFrame.new(box.Position - Vector3.new(0, newSize.Y / 2, 0))
+	local spot = CFrame.new(t.position + MASTERY.MarkSpot) * CFrame.Angles(0, math.rad(MASTERY.MarkYaw), 0)
+	mark:PivotTo(spot * feet:Inverse() * mark:GetPivot())
+	for _, part in mark:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CanTouch = false
+		end
+	end
+	mark.Parent = model
+end
+
+-- a tier was just earned: every tower of that type the player has standing takes it on, with the upgrade's small
+-- settle (a dust ring, no ceremony); the look swaps only when the tier has a whole look for that level
+local function applyMastery(model, t, tier)
+	if (model:GetAttribute("Mastery") or 0) == tier then
+		return
+	end
+	local oldLook = masteryLookName(t.type, t.level, model:GetAttribute("Mastery"))
+	model:SetAttribute("Mastery", tier)
+	local newLook = masteryLookName(t.type, t.level, tier)
+	if (oldLook or newLook) and oldLook ~= newLook and model:FindFirstChild("Look") then
+		model.Look:Destroy()
+		local at = CFrame.new(t.position)
+		useModel(model, t.type, at, 0, t.level)
+		setStandIn(model, t.type, at, select(2, lookFor(t.type, t.level)))
+		local look = model:FindFirstChild("Look")
+		t.kicker = look and look:FindFirstChild("Skin_barrel") or t.kicker
+		if typeof(t.owner) == "Instance" then
+			StoreService.ApplyModelSkin(model, StoreService.SkinFor(t.owner, t.type))
+		end
+	end
+	setMasteryMark(model, t)
+	Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, MASTERY.Tiers[tier].Color, 0.35)
+end
+
+-- kills landed by a player's towers of one type: counted, and a tier crossed unlocks on every tower of that type
+-- they have standing
+local function countKills(owner, towerType, amount)
+	if typeof(owner) ~= "Instance" or not owner.Parent then
+		return
+	end
+	local before, after = DataService.AddTowerKills(owner, towerType, amount)
+	if not before then
+		return
+	end
+	for i, info in MASTERY.Tiers do
+		if before < info.Kills and after >= info.Kills and Mastery.Shown(towerType, i) then
+			local name = Config.Towers[towerType].DisplayName
+			Remotes.Notify:FireClient(owner, info.Name .. " " .. name .. " unlocked! " .. info.Kills .. " kills", info.Color)
+			for model, other in towers do
+				if other.owner == owner and other.type == towerType then
+					applyMastery(model, other, (Mastery.Tier(towerType, after)))
+				end
+			end
+			Telemetry.First(owner, "Mastery" .. info.Id)
+		end
+	end
+end
+
+local function onTowerKill(_enemy, t)
+	countKills(t.owner, t.type, 1)
+end
+
+-- the dev panel: adds kills at once; crossing a tier unlocks it as real kills would
+function TowerService.AddKills(player, towerType, amount)
+	countKills(player, towerType, amount)
+end
+
 -- can a defender stand here? returns ok, reason
 function TowerService.CanPlace(position)
 	local half = Config.MapSize / 2
@@ -395,6 +514,7 @@ function TowerService.Place(player, towerType, position)
 
 	local model = Instance.new("Model")
 	model.Name = info.DisplayName
+	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
 	local at = CFrame.new(position)
 	local muzzle, kicker, turners
 	if useModel(model, towerType, at, height - low + 0.02, 1) then
@@ -445,6 +565,7 @@ function TowerService.Place(player, towerType, position)
 		kicker = kicker,
 		turners = turnInfo,
 	}
+	setMasteryMark(model, towers[model])
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
 	Effects.Burst(position + Vector3.new(0, 1, 0), 4, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
 	Sound.Play("Build", position)
@@ -533,6 +654,7 @@ function TowerService.Upgrade(_player, model)
 		if typeof(t.owner) == "Instance" then
 			StoreService.ApplyModelSkin(model, StoreService.SkinFor(t.owner, t.type))
 		end
+		setMasteryMark(model, t)
 	else
 		-- towers with one look grow their plinth a little, and glow at the top level
 		base.Size += Vector3.new(0.6, 0.2, 0.6)
@@ -771,7 +893,7 @@ local function shoot(t, now, model)
 					local flat = Vector3.new(first.position.X - t.position.X, 0, first.position.Z - t.position.Z)
 					if first.health and first.health > 0 and flat.Magnitude <= stats.Range then
 						-- (the hit's source for the anim work's rock-back, MonsterAnim; our own knockback dropped: theirs reacts)
-						EnemyService.Damage(first, share, nil, nil, nil, t.position)
+						EnemyService.Damage(first, share, nil, nil, nil, t.position, t)
 					end
 				end)
 			end)
@@ -799,8 +921,8 @@ local function shoot(t, now, model)
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
 					for _, e in EnemyService.InRange(aim, stats.Radius) do
-						EnemyService.Damage(e, share, nil, nil, nil, aim)
-						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime)
+						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
+						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
 				end)
 			end)
@@ -814,7 +936,7 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
 			for _, e in EnemyService.InRange(t.position, stats.Range) do
-				EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position)
+				EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position, t)
 				EnemyService.Slow(e, stats.Slow, stats.SlowTime)
 				if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
 					EnemyService.Freeze(e, 1)
@@ -843,7 +965,7 @@ local function shoot(t, now, model)
 				hit[current] = true
 				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
-				EnemyService.Damage(current, stats.Damage, nil, true, nil, from)
+				EnemyService.Damage(current, stats.Damage, nil, true, nil, from, t)
 				from = to
 				local nextOne = nil
 				for _, e in EnemyService.InRange(current.position, 14) do
@@ -882,7 +1004,7 @@ local function shoot(t, now, model)
 				task.delay(shot.WindUp + travel, function()
 					local flat = Vector3.new(target.position.X - t.position.X, 0, target.position.Z - t.position.Z)
 					if target.health and target.health > 0 and flat.Magnitude <= stats.Range then
-						EnemyService.Damage(target, damage, nil, true, nil, t.position)
+						EnemyService.Damage(target, damage, nil, true, nil, t.position, t)
 						-- (a heavy hit: a 60 ms hit-stop, Ballista only; the anim work's rock-back is the knock)
 						EnemyService.HitStop(target, 0.06)
 					end
@@ -896,6 +1018,7 @@ function TowerService.Start()
 	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
+	EnemyService.OnTowerKill = onTowerKill
 
 	RunService.Heartbeat:Connect(function()
 		local now = Clock.now

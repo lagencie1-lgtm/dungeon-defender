@@ -16,6 +16,7 @@ local HeroService = require(script.Parent.HeroService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
 local State = require(script.Parent.State)
+local TowerService = require(script.Parent.TowerService)
 
 local DevService = {}
 
@@ -51,6 +52,7 @@ DevService.Grants = {
 	{ Id = "Mana", Text = "+1000 Mana (in a run)" },
 	{ Id = "HeroLevel", Text = "Hero +1 level" },
 	{ Id = "SeasonLevel", Text = "Season pass +1 level" },
+	{ Id = "TowerKills", Text = "+250 kills, every tower" }, -- tower mastery: 2 presses = Veteran
 	{ Id = "ResetSave", Text = "Reset my save (press twice)" }, -- "ResetSaveConfirm" is the second press
 	{ Id = "PetDust", Text = "+500 Pet Dust" },
 	{ Id = "FivePets", Text = "+5 Slimey (to test fusing)" },
@@ -95,6 +97,10 @@ local function grant(player, id)
 		local ok, why = PetService.Give(player, "Slimey", Config.PetFuseCount)
 		if not ok then
 			return false, why
+		end
+	elseif id == "TowerKills" then
+		for _, towerType in Config.TowerOrder do
+			TowerService.AddKills(player, towerType, 250)
 		end
 	else
 		return false, "Unknown"

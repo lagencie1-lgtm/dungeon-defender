@@ -41,12 +41,13 @@ local GRANTS = {
 	{ Id = "SeasonLevel", Text = "Season +1 level", Color = Color3.fromRGB(150, 230, 140) },
 	{ Id = "PetDust", Text = "+500 Pet Dust", Color = Color3.fromRGB(200, 170, 255) },
 	{ Id = "FivePets", Text = "+5 Slimey", Color = Color3.fromRGB(255, 196, 60) },
+	{ Id = "TowerKills", Text = "+250 tower kills", Color = Color3.fromRGB(205, 190, 160) }, -- tower mastery
 }
 
 local gui = make("ScreenGui", { Name = "DevPanel", ResetOnSpawn = false, DisplayOrder = 6,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = player:WaitForChild("PlayerGui") })
 local root = make("Frame", { Name = "Root", BackgroundTransparency = 1, Parent = gui })
-Ui.fitRoot(gui, root, 520, 330)
+Ui.fitRoot(gui, root, 520, 450) -- (450: the panel is 440 tall with five rows of grants, tower kills the ninth)
 
 -- the tab: small, in the top right corner. (It sat on the right edge in the middle, right over the phone's Sword
 -- button, and hid the tutorial's glow on it: reviews/tutorial/iphone_new-5-Sword.jpg, 2026-11-29)

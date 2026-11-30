@@ -98,6 +98,18 @@ DRAW.Season = function(box, c) -- a trophy cup
 	ring(box, UDim2.fromScale(0.76, 0.3), UDim2.fromScale(0.18, 0.2), c, 3)
 end
 
+DRAW.Looks = function(box, c) -- a tunic: body, two sleeves, a darker collar and belt
+	local dark = c:Lerp(Color3.new(0, 0, 0), 0.4)
+	for _, side in { -1, 1 } do
+		frame(box, { Position = UDim2.fromScale(0.5 + side * 0.27, 0.34), Size = UDim2.fromScale(0.2, 0.36),
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = c, Rotation = side * 32 }, SOFT)
+	end
+	frame(box, { Position = UDim2.fromScale(0.29, 0.18), Size = UDim2.fromScale(0.42, 0.7), BackgroundColor3 = c }, SOFT)
+	frame(box, { Position = UDim2.fromScale(0.5, 0.17), Size = UDim2.fromScale(0.18, 0.12), AnchorPoint = Vector2.new(0.5, 0),
+		BackgroundColor3 = dark }, ROUND)
+	frame(box, { Position = UDim2.fromScale(0.29, 0.56), Size = UDim2.fromScale(0.42, 0.08), BackgroundColor3 = dark })
+end
+
 DRAW.Gem = function(box, c) -- a diamond
 	frame(box, { Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.56, 0.56), AnchorPoint = Vector2.new(0.5, 0.5),
 		BackgroundColor3 = c, Rotation = 45 }, UDim.new(0.12, 0))

@@ -45,11 +45,16 @@ local function catalog(kind, category)
 		local owned = attributeTable("Owned")[kind] or {}
 		local equipped = player:GetAttribute("Equipped" .. slot.Field)
 		for _, item in GearLooks.Items[kind] do
+			if item.Found and owned[item.Id] ~= true then
+				continue -- the wardrobe shows only the drop looks you have found (the codex lists the rest)
+			end
 			local detail = item.Finish
-			if item.RebirthOnly then
+			if item.Found then
+				detail = "Found in a drop · looks only, your stats stay"
+			elseif item.RebirthOnly then
 				detail = "Unlocked by your first Rebirth"
 			elseif item.Id == slot.Default then
-				detail = "Use your regular gear appearance"
+				detail = "Shows the gear you have on"
 			elseif item.Baguette then
 				detail = "A baguette for the Swordmaster"
 			end
@@ -71,9 +76,12 @@ local function actionText(entry)
 	return entry.Price == 0 and "Claim free" or "Buy " .. entry.Price .. " gems"
 end
 
-function ShopLooks.new(shop, list, notify)
-	local panel = make("Frame", { Name = "LookDisplay", Size = UDim2.new(0.42, -8, 1, -168),
-		Position = UDim2.new(1, -16, 0, 156), AnchorPoint = Vector2.new(1, 0), ZIndex = 22, Parent = shop,
+-- `top` = where the row of category buttons starts, `tap` = their height (the list and preview go under them)
+function ShopLooks.new(shop, list, notify, top, tap)
+	top, tap = top or 104, tap or 44
+	local contentTop = top + tap + 8
+	local panel = make("Frame", { Name = "LookDisplay", Size = UDim2.new(0.42, -8, 1, -contentTop - 12),
+		Position = UDim2.new(1, -16, 0, contentTop), AnchorPoint = Vector2.new(1, 0), ZIndex = 22, Parent = shop,
 		BackgroundColor3 = Color3.fromRGB(47, 33, 27), Visible = false },
 		{ Ui.corner(12), Ui.stroke(Color3.fromRGB(144, 105, 56), 2) })
 	local viewport = make("ViewportFrame", { Name = "SkinPreview", Size = UDim2.new(1, -20, 1, -110),
@@ -92,8 +100,8 @@ function ShopLooks.new(shop, list, notify)
 		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
 	local action = button({ Size = UDim2.new(1, -20, 0, 44), Position = UDim2.new(0, 10, 1, -50),
 		Text = "", ZIndex = 24, Parent = panel })
-	local filters = make("Frame", { Name = "SkinCategories", Size = UDim2.new(1, -32, 0, 44),
-		Position = UDim2.fromOffset(16, 104), BackgroundTransparency = 1, Visible = false, ZIndex = 21, Parent = shop },
+	local filters = make("Frame", { Name = "SkinCategories", Size = UDim2.new(1, -32, 0, tap),
+		Position = UDim2.fromOffset(16, top), BackgroundTransparency = 1, Visible = false, ZIndex = 21, Parent = shop },
 		{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
 			SortOrder = Enum.SortOrder.LayoutOrder }) })
 
@@ -242,11 +250,12 @@ function ShopLooks.new(shop, list, notify)
 		local pick
 		local group = kind == "Skins" and category or kind
 		for i, entry in entries do
-			local row = make("TextButton", { Name = entry.Id, Size = UDim2.new(1, -10, 0, 54), LayoutOrder = i,
+			-- (touch: 64 x 0.58 = 37 px on the smallest phone, a panel button's least)
+			local row = make("TextButton", { Name = entry.Id, Size = UDim2.new(1, -10, 0, Ui.isTouch and 64 or 54), LayoutOrder = i,
 				Text = "", BackgroundColor3 = Ui.PANEL, ZIndex = 22, Parent = list }, { Ui.corner(8) })
-			make("Frame", { Size = UDim2.fromOffset(7, 34), Position = UDim2.fromOffset(9, 10), BackgroundColor3 = entry.Color,
+			make("Frame", { Size = UDim2.new(0, 7, 1, -20), Position = UDim2.fromOffset(9, 10), BackgroundColor3 = entry.Color,
 				ZIndex = 23, Parent = row }, { Ui.corner(3) })
-			label({ Size = UDim2.new(1, -135, 0, 30), Position = UDim2.fromOffset(26, 12), Text = entry.Name,
+			label({ Size = UDim2.new(1, -135, 0, 30), Position = UDim2.new(0, 26, 0.5, -15), Text = entry.Name,
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 			label({ Size = UDim2.fromOffset(96, 24), Position = UDim2.new(1, -8, 0.5, 0),
 				AnchorPoint = Vector2.new(1, 0.5), Text = entry.Wearing and "Equipped" or
@@ -286,13 +295,27 @@ function ShopLooks.new(shop, list, notify)
 	filterButtons.Outfit.BackgroundColor3 = selectedColor
 
 	return {
-		Show = function(nextKind)
+		-- `pick` = an item id to select (the codex opens the wardrobe on a look)
+		Show = function(nextKind, pick)
 			kind = nextKind
+			if pick then
+				selectedByGroup[kind] = pick
+			end
 			panel.Visible = true
 			filters.Visible = kind == "Skins"
-			list.Size = UDim2.new(0.58, -32, 1, -168)
-			list.Position = UDim2.fromOffset(16, 156)
+			list.Size = UDim2.new(0.58, -32, 1, -contentTop - 12)
+			list.Position = UDim2.fromOffset(16, contentTop)
+			list.CanvasPosition = Vector2.zero
 			rebuild()
+			local row = pick and rows[pick]
+			if row then
+				task.defer(function()
+					if row.Parent then
+						list.CanvasPosition = Vector2.new(0, math.max(0,
+							row.AbsolutePosition.Y - list.AbsolutePosition.Y + list.CanvasPosition.Y - 8))
+					end
+				end)
+			end
 		end,
 		Hide = function()
 			request += 1

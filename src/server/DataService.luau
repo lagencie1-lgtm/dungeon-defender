@@ -75,6 +75,17 @@ local function fixUp(data)
 		if type(data.Owned[slot.Id]) ~= "table" then
 			data.Owned[slot.Id] = {}
 		end
+	end
+	-- the wardrobe keeps the look of everything already in the backpack (saves from before the wardrobe)
+	if type(data.Items) == "table" then
+		for _, item in data.Items do
+			local kind, id = GearLooks.FoundId(item)
+			if kind then
+				data.Owned[kind][id] = true
+			end
+		end
+	end
+	for _, slot in GearLooks.Slots do
 		local owned = data.Owned[slot.Id]
 		owned[slot.Default] = true
 		for _, look in GearLooks.Items[slot.Id] do
@@ -233,6 +244,17 @@ function DataService.AddGems(player, amount)
 	publish(player)
 end
 
+-- the wardrobe: keeps the look of a gear item the player picked up (GearLooks Found looks). Returns true when it is new.
+function DataService.NoteFoundLook(player, item)
+	local p = profiles[player]
+	local kind, id = GearLooks.FoundId(item)
+	if not p or not kind or p.Owned[kind][id] then
+		return false
+	end
+	p.Owned[kind][id] = true
+	return true
+end
+
 function DataService.Owns(player, kind, id)
 	local p = profiles[player]
 	return p ~= nil and p.Owned[kind] ~= nil and p.Owned[kind][id] == true
@@ -274,6 +296,9 @@ local function buy(player, kind, id)
 	end
 	local p = profiles[player]
 	local item, price = findItem(kind, id)
+	if item and item.Found then
+		return false, "This look comes from gear drops"
+	end
 	if not p or not item or not price then
 		return false, "Unknown item"
 	end

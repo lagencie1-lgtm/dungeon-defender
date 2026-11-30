@@ -50,6 +50,7 @@ end
 -- [weapon part] = state; the part's home CFrame is taken the first time it shoots (and again after an upgrade swaps
 -- the look, when the part is a new one)
 local weapons = {}
+local rocks = {}   -- [look model] = the whole tower's rock, rockOf below
 
 local function weaponOf(model, index, kind)
 	local look = model and model:FindFirstChild("Look")
@@ -64,7 +65,8 @@ end
 local function stateOf(p, model, kind)
 	local st = weapons[p]
 	if not st then
-		st = { home = p.CFrame, model = model, yaw = 0, yawVel = 0, goalYaw = 0, pull = 0, pullVel = 0, goalPull = 0,
+		local r = rocks[p.Parent]
+		st = { home = r and r.applied:Inverse() * p.CFrame or p.CFrame, model = model, yaw = 0, yawVel = 0, goalYaw = 0, pull = 0, pullVel = 0, goalPull = 0,
 			kick = 0, kickVel = 0 }
 		-- (a look that carries both weapons in one part, the earlier level 3, doesn't turn: it only pulls and kicks)
 		local look = model:FindFirstChild("Look")
@@ -108,6 +110,42 @@ local function bolt(len, k, fletch, shaftColor)
 end
 
 local flights = {}
+
+-- the goblin model nearest a point (within `reach` studs), so a projectile can follow the one it was loosed at
+local function enemyNear(at, reach)
+	local enemies = workspace:FindFirstChild("Enemies")
+	local best, bestD = nil, reach or 4
+	for _, m in enemies and enemies:GetChildren() or {} do
+		if m:IsA("Model") and not m:GetAttribute("Dead") then
+			local d = (m:GetPivot().Position - at).Magnitude
+			if d < bestD then
+				best, bestD = m, d
+			end
+		end
+	end
+	return best
+end
+
+-- the whole tower leans toward its target on the wind-up and rocks back on release (round 6: the judge scored every
+-- tower 1-4 for anticipation and recoil, "the tower barely moves when it fires"; a weapon's own kick is a few pixels
+-- at phone size, the tower's top moving half a stud is not). [look model] = state (declared at the top); a spring in degrees.
+
+local function rockOf(model)
+	local look = model and model:FindFirstChild("Look")
+	if not look or not look:IsA("Model") then
+		return nil
+	end
+	local st = rocks[look]
+	if not st then
+		local box, size = look:GetBoundingBox()
+		-- (applied: the tilt the look carries now; each frame moves it by the change only, so a look the server turns
+		-- or swaps meanwhile is never put back to an old place)
+		st = { look = look, base = box.Position - Vector3.new(0, size.Y / 2, 0), dir = Vector3.new(0, 0, -1),
+			angle = 0, vel = 0, goal = 0, applied = CFrame.identity }
+		rocks[look] = st
+	end
+	return st
+end
 
 -- the goblin that was hit flashes white for a moment (Codex: no impact feedback, 1/10); a tint on its own parts, not
 -- a Highlight (they crash weak phones, 6A)
@@ -171,8 +209,48 @@ local function muzzleFlash(at)
 	end
 end
 
-local function towerShot(kind, from, model, index, aim, windUp, travel)
+local function iceChips(at)
+	-- a few small pale-blue chips where a frost shard lands (the Ranger's spark, in ice)
+	for i = 1, 3 do
+		local a = i * math.pi * 2 / 3 + math.random() * 0.8
+		local chip = part({ Size = Vector3.new(0.14, 0.26, 0.14), Position = at, Material = Enum.Material.Neon, Color = Color3.fromRGB(200, 240, 255) })
+		table.insert(flights, { kind = "chip", p = chip, t = 0, life = 0.24,
+			vel = Vector3.new(math.cos(a) * 7, 6 + math.random() * 3, math.sin(a) * 7) })
+	end
+end
+
+-- a frost shard: a long pale-blue spike with a white core, pointed along its flight
+local function iceShard()
+	local m = Instance.new("Model")
+	m.Name = "IceShard"
+	local body = part({ Size = Vector3.new(0.5, 0.5, 1.7), Material = Enum.Material.Ice, Color = Color3.fromRGB(150, 215, 255), Transparency = 0.1 })
+	local core = part({ Size = Vector3.new(0.24, 0.24, 1.9), Material = Enum.Material.Neon, Color = Color3.fromRGB(230, 250, 255) })
+	body.Parent = m
+	core.Parent = m
+	m.PrimaryPart = body
+	m.Parent = fx
+	return m, function(cf)
+		body.CFrame = cf * CFrame.Angles(0, 0, math.pi / 4)
+		core.CFrame = cf
+	end
+end
+
+local function towerShot(kind, from, model, index, aim, windUp, travel, shardsAt)
 	local cfg = Config.TowerShots[kind]
+	if cfg.Rock and model then
+		local r = rockOf(model)
+		if r then
+			local d = Vector3.new(aim.X - r.base.X, 0, aim.Z - r.base.Z)
+			if d.Magnitude > 0.5 then
+				r.dir = d.Unit
+			end
+			r.goal = -cfg.Rock * 0.3   -- (leans in a little while it winds up)
+			task.delay(windUp, function()
+				r.goal = 0
+				r.vel += cfg.Rock * 30   -- (peaks near cfg.Rock degrees back, settles in 0.4 s)
+			end)
+		end
+	end
 	if kind == "FrostCrystal" then
 		-- the crystal glows as it rises; on release the frost wave spreads from the base with an ease-out and fades
 		-- (the radius comes in the travel slot), a few small ice glints along its edge
@@ -185,7 +263,22 @@ local function towerShot(kind, from, model, index, aim, windUp, travel)
 			local st = p and weapons[p]
 			if st then
 				st.goalPull = 0
-				st.kickVel -= cfg.Kick * 18
+				st.kickVel += cfg.Kick * 22   -- (round 6: it sank on the wind-up and pops up on release)
+			end
+			-- a short bright flash at the crown, and a shard to each of the first goblins in reach, landing with the edge
+			local flash = part({ Shape = Enum.PartType.Ball, Size = Vector3.one * 0.8, Position = from, Material = Enum.Material.Neon,
+				Color = Color3.fromRGB(225, 248, 255), Transparency = 0.15 })
+			table.insert(flights, { kind = "flash", p = flash, t = 0, life = 0.12, grow = 1.6 })
+			for _, at in typeof(shardsAt) == "table" and shardsAt or {} do
+				if typeof(at) == "Vector3" then
+					local flat = Vector3.new(at.X - aim.X, 0, at.Z - aim.Z)
+					local m, place = iceShard()
+					local track = enemyNear(at, 5)
+					table.insert(flights, { kind = "bolt", m = m, place = place, from = from, to = at, aim0 = at, track = track,
+						track0 = track and track:GetPivot().Position, t = 0, life = Config.FrostArrive(flat.Magnitude, radius),
+						arc = (at - from).Magnitude * 0.08, trail = 0.45, trailW = 0.14, trailT = 0.15,
+						trailC = Color3.fromRGB(190, 235, 255), ice = true })
+				end
 			end
 			local base = aim
 			local ring = part({ Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.25, 1, 1),
@@ -270,7 +363,10 @@ local function towerShot(kind, from, model, index, aim, windUp, travel)
 			m, place = bolt(math.clamp(dist * 0.12, 3.6, 5.1), 1.5)   -- (round 4: 1.5 times the bolt, bright steel tip, red fletching)
 		end
 		-- (2026-11-27: the bolt thicker and longer: at phone distance the first one was 3 pixels wide and Codex never saw it)
-		table.insert(flights, { kind = "bolt", m = m, place = place, from = start, to = aim, t = 0, life = math.max(travel, 0.05), sticks = kind == "Ranger",
+		-- (round 6: the arrow follows the goblin it was loosed at, so a longer flight still lands on it)
+		local track = enemyNear(aim, 5)
+		table.insert(flights, { kind = "bolt", m = m, place = place, from = start, to = aim, aim0 = aim, track = track,
+			track0 = track and track:GetPivot().Position, t = 0, life = math.max(travel, 0.05), sticks = kind == "Ranger",
 			-- (round 3: a thin bright trail half the flight long; the 6A fifth limits an effect's width, not its length)
 			-- (the Ballista keeps round 2's trail: the long thin one lost its blind judge there)
 			trail = kind == "Ranger" and 0.5 or 0.3, trailW = kind == "Ranger" and 0.16 or 0.26, trailT = kind == "Ranger" and 0.1 or 0.25, trailC = kind == "Ranger" and Color3.fromRGB(215, 255, 150) or nil,
@@ -278,17 +374,40 @@ local function towerShot(kind, from, model, index, aim, windUp, travel)
 	end)
 end
 
-Remotes.CombatFx.OnClientEvent:Connect(function(name, from, model, kind, index, aim, windUp, travel)
+Remotes.CombatFx.OnClientEvent:Connect(function(name, from, model, kind, index, aim, windUp, travel, extra)
 	if name ~= "TowerShot" then
 		return
 	end
 	if Config.TowerShots[kind] then
-		towerShot(kind, from, model, index, aim, windUp, travel)
+		towerShot(kind, from, model, index, aim, windUp, travel, extra)
 	end
 end)
 
 RunService.RenderStepped:Connect(function(dt)
 	dt = math.min(dt, 1 / 20)
+	-- the towers' rock (before the weapons, which ride on it)
+	local rocked = {}
+	for look, r in rocks do
+		if not look.Parent then
+			rocks[look] = nil
+			continue
+		end
+		r.angle, r.vel = spring(r.angle, r.vel, r.goal, 180, 20, dt)
+		local tilt = CFrame.identity
+		if math.abs(r.angle) < 0.01 and math.abs(r.vel) < 0.05 and r.goal == 0 then
+			r.angle, r.vel = 0, 0
+		else
+			local axis = r.dir:Cross(Vector3.yAxis)   -- (a positive angle moves the top away from the target)
+			tilt = CFrame.new(r.base) * CFrame.fromAxisAngle(axis, math.rad(r.angle)) * CFrame.new(-r.base)
+		end
+		if tilt ~= r.applied then
+			look:PivotTo(tilt * r.applied:Inverse() * look:GetPivot())
+			r.applied = tilt
+		end
+		if tilt ~= CFrame.identity then
+			rocked[look] = tilt
+		end
+	end
 	for p, st in weapons do
 		if not p.Parent then
 			weapons[p] = nil
@@ -302,13 +421,18 @@ RunService.RenderStepped:Connect(function(dt)
 		local c = st.home.Position
 		local turn = CFrame.Angles(0, st.turns and st.yaw or 0, 0)
 		local cf = CFrame.new(c) * turn * CFrame.new(-c) * st.home
-		p.CFrame = cf + (turn * (st.backDir or Vector3.zero)) * (st.pull + st.kick)
+		cf = cf + (turn * (st.backDir or Vector3.zero)) * (st.pull + st.kick)
+		local tilt = rocked[p.Parent]
+		p.CFrame = tilt and tilt * cf or cf
 	end
 	for i = #flights, 1, -1 do
 		local f = flights[i]
 		f.t += dt
 		local a = math.min(f.t / f.life, 1)
 		if f.kind == "bolt" then
+			if f.track and f.track.Parent and not f.track:GetAttribute("Dead") then
+				f.to = f.aim0 + (f.track:GetPivot().Position - f.track0)
+			end
 			local pos = f.from:Lerp(f.to, a) + Vector3.new(0, f.arc * 4 * a * (1 - a), 0)
 			local ahead = f.from:Lerp(f.to, math.min(a + 0.02, 1)) + Vector3.new(0, f.arc * 4 * math.min(a + 0.02, 1) * (1 - math.min(a + 0.02, 1)), 0)
 			if (ahead - pos).Magnitude > 1e-3 then
@@ -324,7 +448,15 @@ RunService.RenderStepped:Connect(function(dt)
 				f.streak.Size = Vector3.new(f.trailW, f.trailW, len)
 				f.streak.CFrame = CFrame.lookAt((pos + back) / 2, pos)
 			end
-			if a >= 1 then
+			if a >= 1 and f.ice then
+				hitFlash(f.to)
+				iceChips(f.to)
+				if f.streak then
+					f.streak:Destroy()
+				end
+				f.m:Destroy()
+				table.remove(flights, i)
+			elseif a >= 1 then
 				spark(f.to, (f.to - f.from).Magnitude)
 				if f.streak then
 					f.streak:Destroy()

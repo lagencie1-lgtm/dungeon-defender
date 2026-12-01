@@ -607,7 +607,6 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from)
 	end
 end
 
--- pushes an enemy back along the path, eased over about 0.28 s (bosses barely move)
 -- the enemy is hitting something (a hero in its way; the barricade branch: the barricade it bashes): MonsterAnim
 -- plays the attack while this is on. Written only when it changes.
 function EnemyService.SetBashing(enemy, on)
@@ -627,19 +626,48 @@ function EnemyService.SetPileRow(enemy, row)
 	end
 end
 
+-- pushes an enemy back along the path, eased (Config.Knockback). Tower defense rule (Lemp 2026-12-01: a hero at the
+-- entrance spamming the sword kept monsters out for good): every push makes the next one weaker (Resist), the monster
+-- shrugs that off again over a few seconds, bosses are never pushed by heroes or pets, and a monster walks again
+-- while the last bit of a push is still settling. Hero hits slow the path, the defenders hold it.
 function EnemyService.Knockback(enemy, studs)
-	if enemy.dead or not studs or studs <= 0 then
+	if enemy.dead or not studs or studs <= 0 or enemy.stats.Boss then
 		return
 	end
-	if enemy.stats.Boss then
-		studs *= 0.15
-	end
-	enemy.knockLeft = (enemy.knockLeft or 0) + studs
+	local rules = Config.Knockback
+	local now = Clock.now
+	local resist = math.max(0, (enemy.knockResist or 0) - (now - (enemy.knockAt or now)) * rules.RecoverPerSecond)
+	studs *= 1 - resist
+	enemy.knockResist = math.min(1, resist + rules.ResistPerPush)
+	enemy.knockAt = now
+	enemy.knockLeft = math.min(rules.MaxStuds, (enemy.knockLeft or 0) + studs)
 end
 
--- a tiny freeze on heavy hits so they feel solid
+-- a tiny freeze on heavy hits so they feel solid; never back to back (fast weapons can't chain it into a wall)
 function EnemyService.HitStop(enemy, seconds)
-	enemy.hitStopUntil = math.max(enemy.hitStopUntil or 0, Clock.now + (seconds or 0.07))
+	local now = Clock.now
+	if now < (enemy.hitStopUntil or 0) + Config.Knockback.HitStopGap then
+		return
+	end
+	enemy.hitStopUntil = now + (seconds or 0.07)
+end
+
+-- one frame of push and hit-stop: moves the enemy back and returns the walk speed it may still use (the AutoTest
+-- runs this same step for KnockbackHold)
+function EnemyService.KnockStep(e, dt, speed, now)
+	if e.knockLeft and e.knockLeft > 0.01 then
+		-- knockback: ease backwards (1 - exp(-k*dt), about 0.28 s to settle)
+		local move = e.knockLeft * (1 - math.exp(-12 * dt))
+		e.knockLeft -= move
+		e.distance = math.max(0, e.distance - move)
+		if e.knockLeft > Config.Knockback.WalkBelow then
+			speed = 0
+		end
+	end
+	if now < (e.hitStopUntil or 0) then
+		speed = 0
+	end
+	return speed
 end
 
 -- set by GameService: a boss slam hits heroes and stuns defenders near it
@@ -872,16 +900,7 @@ function EnemyService.Start()
 
 			local before = e.distance
 			local speed = e.stats.Speed * (e.speedMult or 1) * (e.enraged and 1.4 or 1)
-			if e.knockLeft and e.knockLeft > 0.01 then
-				-- knockback: ease backwards (1 - exp(-k*dt), about 0.28 s to settle)
-				local move = e.knockLeft * (1 - math.exp(-12 * dt))
-				e.knockLeft -= move
-				e.distance = math.max(0, e.distance - move)
-				speed = 0
-			end
-			if now < (e.hitStopUntil or 0) then
-				speed = 0
-			end
+			speed = EnemyService.KnockStep(e, dt, speed, now)
 			-- bosses: get angry at half health, and slam the ground every few seconds
 			if e.stats.Boss then
 				if not e.enraged and e.health < e.maxHealth * 0.5 then

@@ -88,3 +88,21 @@ So splitting is possible: two crossbow parts plus the tower, each keeping its UV
 turntables, phone stand-ins for one model), `compare.py` (the two sheets), `measure.py` (triangles, size,
 textures), `split_check.py` (loose pieces). The working copies of both models (fbx + paint) are in the
 git-ignored `work/`.
+
+## In the game (2026-12-01, Lemp: "publish it")
+
+- `game_build.py` builds `game/tower_ballista_l3.fbx` to the kit's contract: `Body` (bastion and mounts, 15,575
+  triangles), `Skin_barrel` and `Skin_barrel2` (one crossbow each, 1,646 and 1,555 triangles), all on one paint shrunk
+  to 1024 (`game/tower_ballista_l3_paint.png`). Built at 6.55 studs, front toward -Y like the kit.
+- New Roblox ids (the kit build's ids are left alone): model `136447625610856` (was 109141017214895), paint
+  `85703245799252` for `paint_tower_ballista_l3`, `_barrel` and `_barrel2`. The old `_props`, `_gold`, `_barrel` and
+  `_barrel2` paints left Art.luau. ArtService paints a `Skin_` part only when it has its own entry, so both crossbow
+  entries point at the same paint; the first film without them showed white crossbows.
+- TowerService LEVEL_LOOKS level 3: the same height (6.55); muzzles at the two bolt tips, `(1.20, 5.67, -2.56)` and
+  `(-1.17, 5.67, -2.56)`. TowerLife turns, pulls and kicks each crossbow about its own centre, and the game's own
+  flying bolt leaves from the muzzle.
+- Autotest: every main step passed. The gamepad test failed only "Readable", the same as live v77. Two earlier
+  gamepad runs also failed Dock and Upgrade, which was flaky: a third run and an unchanged v77 control both passed.
+- Phone film (`scripts/film.ps1 -Mode phonehq`): `ingame/ballista_l3_phone_*.png` are the phone screen while level
+  3 shoots, `ingame/ballista_l3_shots_zoom.png` is the tower enlarged across five frames, and `ingame/film_marks.txt`
+  is the film's marks.

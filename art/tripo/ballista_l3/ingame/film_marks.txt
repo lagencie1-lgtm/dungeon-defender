@@ -1,0 +1,413 @@
+-17.4	server ready
+-0.3	film start
+-0.3	hub spawn
+3.7	hub campfire
+6.8	hub portal
+13.4	beacon close
+15.4	beacon close
+17.4	beacon close
+19.4	station Forge
+21.1	station Heroes
+22.7	station Shop
+24.3	station Pets
+25.9	station Quests
+27.5	station Rewards
+29.1	ring Forge
+30.5	ring Heroes
+31.9	ring Shop
+33.4	ring Pets
+34.8	ring Quests
+36.2	ring Rewards
+37.6	run start
+37.6	StartRun
+44.2	run map
+44.2	Mana
+44.7	place ranger
+48.9	OpenArcher
+50.0	archer open light
+51.5	dragon open light
+53.0	ranger level 1
+54.6	archer level 1
+56.0	archer face
+57.3	upgrade ranger
+58.9	ranger level 2
+60.2	archer level 2
+63.3	ranger level 3
+64.9	archer level 3
+66.3	archer front
+67.5	archer left
+68.7	archer back
+69.9	archer right
+71.1	archer heads found 2
+71.1	archer visible 4 of 8 (0:100% 45:100% 90:56% 135:0% 180:0% 225:0% 270:22% 315:100%) FAIL
+71.9	probe 15 0 Occluded
+73.2	probe 15 0 AlwaysOnTop
+74.6	probe 15 45 Occluded
+75.9	probe 15 45 AlwaysOnTop
+77.2	probe 15 90 Occluded
+78.5	probe 15 90 AlwaysOnTop
+79.8	probe 15 135 Occluded
+81.2	probe 15 135 AlwaysOnTop
+82.5	probe 15 180 Occluded
+83.8	probe 15 180 AlwaysOnTop
+85.1	probe 15 225 Occluded
+86.0	shot Ranger 0.200 0.775
+86.1	shot Ranger 0.200 0.732
+86.5	probe 15 225 AlwaysOnTop
+86.5	shot Ranger 0.200 0.684
+86.6	shot Ranger 0.200 0.644
+87.1	shot Ranger 0.200 0.604
+87.2	shot Ranger 0.200 0.569
+87.6	shot Ranger 0.200 0.408
+87.8	shot Ranger 0.200 0.410
+87.8	probe 15 270 Occluded
+88.2	shot Ranger 0.200 0.397
+88.3	shot Ranger 0.200 0.418
+88.8	shot Ranger 0.200 0.454
+88.9	shot Ranger 0.200 0.489
+89.1	probe 15 270 AlwaysOnTop
+89.3	shot Ranger 0.200 0.557
+89.5	shot Ranger 0.200 0.600
+89.9	shot Ranger 0.200 0.405
+90.0	shot Ranger 0.200 0.368
+90.4	shot Ranger 0.200 0.321
+90.5	probe 15 315 Occluded
+90.5	shot Ranger 0.200 0.320
+91.0	shot Ranger 0.200 0.497
+91.1	shot Ranger 0.200 0.465
+91.6	shot Ranger 0.200 0.393
+91.7	shot Ranger 0.200 0.356
+91.8	probe 15 315 AlwaysOnTop
+92.1	shot Ranger 0.200 0.320
+92.2	shot Ranger 0.200 0.320
+92.7	shot Ranger 0.200 0.484
+92.8	shot Ranger 0.200 0.451
+93.1	probe 25 0 Occluded
+93.2	shot Ranger 0.200 0.382
+93.3	shot Ranger 0.200 0.344
+93.8	shot Ranger 0.200 0.320
+93.9	shot Ranger 0.200 0.320
+94.4	shot Ranger 0.200 0.468
+94.4	probe 25 0 AlwaysOnTop
+94.5	shot Ranger 0.200 0.435
+94.9	shot Ranger 0.200 0.369
+95.0	shot Ranger 0.200 0.330
+95.5	shot Ranger 0.200 0.320
+95.6	shot Ranger 0.200 0.320
+95.7	probe 25 45 Occluded
+97.0	probe 25 45 AlwaysOnTop
+98.3	probe 25 90 Occluded
+99.7	probe 25 90 AlwaysOnTop
+101.0	probe 25 135 Occluded
+101.0	shot Ranger 0.200 0.775
+101.2	shot Ranger 0.200 0.732
+101.6	shot Ranger 0.200 0.681
+101.7	shot Ranger 0.200 0.642
+102.2	shot Ranger 0.200 0.604
+102.3	shot Ranger 0.200 0.569
+102.3	probe 25 135 AlwaysOnTop
+102.7	shot Ranger 0.200 0.761
+102.8	shot Ranger 0.200 0.718
+103.3	shot Ranger 0.200 0.669
+103.4	shot Ranger 0.200 0.630
+103.6	probe 25 180 Occluded
+103.8	shot Ranger 0.200 0.594
+104.0	shot Ranger 0.200 0.560
+104.4	shot Ranger 0.200 0.751
+104.5	shot Ranger 0.200 0.709
+105.0	shot Ranger 0.200 0.661
+105.0	probe 25 180 AlwaysOnTop
+105.1	shot Ranger 0.200 0.623
+105.5	shot Ranger 0.200 0.588
+105.6	shot Ranger 0.200 0.555
+106.3	probe 25 225 Occluded
+107.6	probe 25 225 AlwaysOnTop
+108.9	probe 25 270 Occluded
+110.2	probe 25 270 AlwaysOnTop
+111.6	probe 25 315 Occluded
+112.9	probe 25 315 AlwaysOnTop
+114.2	probe 40 0 Occluded
+115.5	probe 40 0 AlwaysOnTop
+116.9	probe 40 45 Occluded
+118.2	probe 40 45 AlwaysOnTop
+119.5	probe 40 90 Occluded
+120.8	probe 40 90 AlwaysOnTop
+122.1	probe 40 135 Occluded
+123.4	probe 40 135 AlwaysOnTop
+124.8	probe 40 180 Occluded
+126.1	probe 40 180 AlwaysOnTop
+127.4	probe 40 225 Occluded
+128.7	probe 40 225 AlwaysOnTop
+130.0	probe 40 270 Occluded
+131.3	probe 40 270 AlwaysOnTop
+132.7	probe 40 315 Occluded
+134.0	probe 40 315 AlwaysOnTop
+134.5	ranger shooting
+138.8	shot Ranger 0.200 0.775
+138.9	shot Ranger 0.200 0.732
+139.3	shot Ranger 0.200 0.684
+139.4	shot Ranger 0.200 0.644
+139.9	shot Ranger 0.200 0.606
+140.0	shot Ranger 0.200 0.571
+140.4	shot Ranger 0.200 0.654
+140.5	shot Ranger 0.200 0.615
+141.0	shot Ranger 0.200 0.580
+141.1	shot Ranger 0.200 0.548
+141.5	shot Ranger 0.200 0.484
+141.7	shot Ranger 0.200 0.451
+142.1	shot Ranger 0.200 0.550
+142.2	shot Ranger 0.200 0.519
+142.7	shot Ranger 0.200 0.443
+142.8	shot Ranger 0.200 0.409
+143.2	shot Ranger 0.200 0.348
+143.3	shot Ranger 0.200 0.320
+143.8	shot Ranger 0.200 0.403
+143.9	shot Ranger 0.200 0.366
+144.3	shot Ranger 0.200 0.320
+144.4	shot Ranger 0.200 0.320
+144.9	shot Ranger 0.200 0.369
+145.0	shot Ranger 0.200 0.331
+145.4	shot Ranger 0.200 0.320
+145.6	shot Ranger 0.200 0.320
+146.0	shot Ranger 0.200 0.338
+146.1	shot Ranger 0.200 0.320
+146.6	shot Ranger 0.200 0.320
+146.7	shot Ranger 0.200 0.320
+147.1	shot Ranger 0.200 0.320
+147.2	shot Ranger 0.200 0.320
+147.7	shot Ranger 0.200 0.320
+147.8	shot Ranger 0.200 0.320
+148.2	shot Ranger 0.200 0.320
+148.4	shot Ranger 0.200 0.320
+148.8	shot Ranger 0.200 0.320
+148.9	shot Ranger 0.200 0.320
+149.4	shot Ranger 0.200 0.320
+149.5	shot Ranger 0.200 0.320
+149.9	shot Ranger 0.200 0.320
+150.1	shot Ranger 0.200 0.320
+150.5	shot Ranger 0.200 0.320
+150.6	shot Ranger 0.200 0.320
+151.1	shot Ranger 0.200 0.320
+151.2	shot Ranger 0.200 0.320
+151.6	shot Ranger 0.200 0.320
+151.7	shot Ranger 0.200 0.320
+152.1	shot Ranger 0.200 0.320
+152.3	shot Ranger 0.200 0.320
+152.7	shot Ranger 0.200 0.320
+152.8	shot Ranger 0.200 0.320
+153.3	shot Ranger 0.200 0.325
+153.4	shot Ranger 0.200 0.320
+153.8	shot Ranger 0.200 0.320
+154.0	shot Ranger 0.200 0.320
+154.4	shot Ranger 0.200 0.356
+154.5	shot Ranger 0.200 0.335
+154.9	shot Ranger 0.200 0.450
+155.1	shot Ranger 0.200 0.437
+155.5	archer arm moved 1.73 studs PASS
+155.5	sell ranger
+155.5	shot Ranger 0.200 0.388
+155.6	shot Ranger 0.200 0.371
+157.5	Own
+157.5	Mana
+160.2	load FlameCannon: model 0.07 s, first part drawn 0.07 s, every mesh and texture 0.40 s, stand-in drawn 0.13 s, swapped 0.07 s after the tap
+160.2	FlameCannon level 1
+163.0	view FlameCannon 1
+164.1	mask FlameCannon 1
+164.7	Targets
+164.7	shot FlameCannon 0.180 0.386
+165.0	shots FlameCannon 1 start
+166.3	shot FlameCannon 0.180 0.386
+167.9	shot FlameCannon 0.180 0.386
+169.5	shot FlameCannon 0.180 0.386
+170.0	shots FlameCannon 1 end
+170.0	ClearTargets
+171.1	FlameCannon level 2
+173.8	view FlameCannon 2
+174.9	mask FlameCannon 2
+175.5	Targets
+175.5	shot FlameCannon 0.180 0.426
+175.8	shots FlameCannon 2 start
+176.9	shot FlameCannon 0.180 0.426
+178.3	shot FlameCannon 0.180 0.426
+179.8	shot FlameCannon 0.180 0.426
+180.8	shots FlameCannon 2 end
+180.8	ClearTargets
+181.9	FlameCannon level 3
+184.6	view FlameCannon 3
+185.7	mask FlameCannon 3
+187.5	low FlameCannon approximated (shadows and post effects off)
+188.0	Targets
+188.1	shot FlameCannon 0.180 0.428
+188.3	shots FlameCannon 3 start
+188.7	shot FlameCannon 0.180 0.406
+189.3	shot FlameCannon 0.180 0.428
+189.9	shot FlameCannon 0.180 0.406
+190.5	shot FlameCannon 0.180 0.428
+191.1	shot FlameCannon 0.180 0.406
+191.7	shot FlameCannon 0.180 0.428
+192.3	shot FlameCannon 0.180 0.406
+192.9	shot FlameCannon 0.180 0.428
+193.3	shots FlameCannon 3 end
+193.3	ClearTargets
+193.5	shot FlameCannon 0.180 0.406
+194.6	Mana
+197.3	load FrostCrystal: model 0.06 s, first part drawn 0.06 s, every mesh and texture 0.45 s, stand-in drawn 0.12 s, swapped 0.06 s after the tap
+197.3	FrostCrystal level 1
+200.0	view FrostCrystal 1
+201.2	mask FrostCrystal 1
+201.7	Targets
+202.0	shots FrostCrystal 1 start
+205.8	shot FrostCrystal 0.180 16.000
+206.8	shot FrostCrystal 0.180 16.000
+207.0	shots FrostCrystal 1 end
+207.0	ClearTargets
+207.8	shot FrostCrystal 0.180 18.000
+208.0	FrostCrystal level 2
+208.7	shot FrostCrystal 0.180 18.000
+209.6	shot FrostCrystal 0.180 18.000
+210.5	shot FrostCrystal 0.180 18.000
+210.8	view FrostCrystal 2
+211.4	shot FrostCrystal 0.180 18.000
+211.9	mask FrostCrystal 2
+212.3	shot FrostCrystal 0.180 18.000
+212.4	Targets
+212.7	shots FrostCrystal 2 start
+213.3	shot FrostCrystal 0.180 18.000
+214.2	shot FrostCrystal 0.180 18.000
+215.1	shot FrostCrystal 0.180 18.000
+216.0	shot FrostCrystal 0.180 18.000
+216.9	shot FrostCrystal 0.180 18.000
+217.7	shots FrostCrystal 2 end
+217.7	ClearTargets
+217.8	shot FrostCrystal 0.180 21.000
+218.8	FrostCrystal level 3
+221.5	view FrostCrystal 3
+222.7	mask FrostCrystal 3
+224.4	low FrostCrystal approximated (shadows and post effects off)
+224.9	Targets
+225.0	shot FrostCrystal 0.180 21.000
+225.2	shots FrostCrystal 3 start
+225.8	shot FrostCrystal 0.180 21.000
+226.5	shot FrostCrystal 0.180 21.000
+227.3	shot FrostCrystal 0.180 21.000
+228.2	shot FrostCrystal 0.180 21.000
+229.0	shot FrostCrystal 0.180 21.000
+229.8	shot FrostCrystal 0.180 21.000
+230.2	shots FrostCrystal 3 end
+230.2	ClearTargets
+231.5	Mana
+234.2	load StormObelisk: model 0.09 s, first part drawn 0.09 s, every mesh and texture 0.49 s, stand-in drawn 0.16 s, swapped 0.09 s after the tap
+234.2	StormObelisk level 1
+236.9	view StormObelisk 1
+238.1	mask StormObelisk 1
+238.6	Targets
+238.7	shot StormObelisk 0.200 0.000
+238.9	shots StormObelisk 1 start
+239.9	shot StormObelisk 0.200 0.000
+241.3	shot StormObelisk 0.200 0.000
+242.6	shot StormObelisk 0.200 0.000
+243.9	shot StormObelisk 0.200 0.000
+243.9	shots StormObelisk 1 end
+243.9	ClearTargets
+245.0	StormObelisk level 2
+247.8	view StormObelisk 2
+248.9	mask StormObelisk 2
+249.4	Targets
+249.5	shot StormObelisk 0.200 0.000
+249.7	shots StormObelisk 2 start
+250.6	shot StormObelisk 0.200 0.000
+251.8	shot StormObelisk 0.200 0.000
+252.9	shot StormObelisk 0.200 0.000
+254.1	shot StormObelisk 0.200 0.000
+254.7	shots StormObelisk 2 end
+254.7	ClearTargets
+255.8	StormObelisk level 3
+258.6	view StormObelisk 3
+259.7	mask StormObelisk 3
+261.4	low StormObelisk approximated (shadows and post effects off)
+262.0	Targets
+262.0	shot StormObelisk 0.200 0.000
+262.2	shots StormObelisk 3 start
+263.0	shot StormObelisk 0.200 0.000
+264.0	shot StormObelisk 0.200 0.000
+265.0	shot StormObelisk 0.200 0.000
+266.0	shot StormObelisk 0.200 0.000
+267.0	shot StormObelisk 0.200 0.000
+267.2	shots StormObelisk 3 end
+267.3	ClearTargets
+268.5	Mana
+268.9	shot Ballista 0.200 0.307
+271.2	load Ballista: model 0.10 s, first part drawn 0.10 s, every mesh and texture 0.44 s, stand-in drawn 0.17 s, swapped 0.10 s after the tap
+271.2	Ballista level 1
+271.9	shot Ballista 0.200 0.223
+273.9	view Ballista 1
+275.0	shot Ballista 0.200 0.417
+275.0	mask Ballista 1
+275.6	Targets
+275.9	shots Ballista 1 start
+278.0	shot Ballista 0.200 0.322
+280.9	shots Ballista 1 end
+280.9	ClearTargets
+281.0	shot Ballista 0.200 0.459
+281.9	Ballista level 2
+283.7	shot Ballista 0.200 0.551
+284.7	view Ballista 2
+285.8	mask Ballista 2
+286.4	Targets
+286.4	shot Ballista 0.200 0.327
+286.6	shots Ballista 2 start
+289.1	shot Ballista 0.200 0.271
+291.7	shots Ballista 2 end
+291.7	ClearTargets
+291.8	shot Ballista 0.200 0.220
+292.1	shot Ballista 0.200 0.220
+292.7	Ballista level 3
+294.2	shot Ballista 0.200 0.220
+294.5	shot Ballista 0.200 0.220
+295.5	view Ballista 3
+296.6	mask Ballista 3
+296.6	shot Ballista 0.200 0.314
+296.9	shot Ballista 0.200 0.338
+298.3	low Ballista approximated (shadows and post effects off)
+298.8	Targets
+299.0	shot Ballista 0.200 0.303
+299.1	shots Ballista 3 start
+299.3	shot Ballista 0.200 0.337
+301.4	shot Ballista 0.200 0.375
+301.7	shot Ballista 0.200 0.377
+303.8	shot Ballista 0.200 0.303
+304.1	shot Ballista 0.200 0.337
+304.1	shots Ballista 3 end
+304.1	ClearTargets
+305.4	Mana
+308.1	load Ranger: model 0.05 s, first part drawn 0.05 s, every mesh and texture 0.05 s, stand-in drawn never, swapped 0.05 s after the tap
+308.1	Ranger level 1
+310.8	view Ranger 1
+312.0	mask Ranger 1
+312.5	Targets
+312.6	shot Ranger 0.200 0.431
+312.8	shots Ranger 1 start
+313.4	shot Ranger 0.200 0.431
+314.2	shot Ranger 0.200 0.431
+315.0	shot Ranger 0.200 0.431
+315.8	shot Ranger 0.200 0.431
+316.6	shot Ranger 0.200 0.431
+317.4	shot Ranger 0.200 0.431
+317.8	shots Ranger 1 end
+317.8	ClearTargets
+318.9	Ranger level 2
+321.7	view Ranger 2
+322.8	mask Ranger 2
+323.3	Targets
+323.4	shot Ranger 0.200 0.429
+323.6	shots Ranger 2 start
+324.1	shot Ranger 0.200 0.429
+324.8	shot Ranger 0.200 0.429
+325.5	shot Ranger 0.200 0.429
+326.2	shot Ranger 0.200 0.429
+326.9	shot Ranger 0.200 0.429
+327.6	shot Ranger 0.200 0.429
+328.3	shot Ranger 0.200 0.429
+328.6	shots Ranger 2 end
+328.6	ClearTargets
+329.7	Ranger level 3

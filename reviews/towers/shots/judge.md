@@ -264,3 +264,115 @@ codex gpt-6.1-terra; A = before, B = after
 **B is slightly better overall:** the debug label in A adds clutter. Neither shot has a clear firing gesture or a readable arrow path; the flashes look more like white blobs than convincing impacts.
 
 **Most important fix:** Make the arrow visible across multiple frames, with a clear path from the archer to the target.
+
+## ranger level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 5/10 | 3/10 |
+| Projectile looks like an arrow | 4/10 | 3/10 |
+| Weapon anticipation and recoil | 2/10 | 2/10 |
+| Impact feedback | 5/10 | 4/10 |
+
+**A is better overall.** Its yellow shot and impact are easier to pick out, but the tower still looks largely static.
+
+**Most important fix:** Make the arrow’s flight unmistakable: give it a clear silhouette and a short, high-contrast trail from the weapon to the target.
+
+## frost level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 2/10 | 2/10 |
+| Projectile suits the Frost Crystal | 2/10 | 2/10 |
+| Anticipation and recoil | 2/10 | 2/10 |
+| Impact feedback | 3/10 | 2/10 |
+
+**A is slightly better overall:** the enemies give the shot more context, but neither strip clearly shows a projectile traveling from tower to target.
+
+**Most important fix:** fire a large, high-contrast ice bolt with a clear trail from the crystal to the enemy.
+
+## ballista level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 5/10 | 3/10 |
+| Projectile looks like a ballista bolt | 5/10 | 3/10 |
+| Anticipation and recoil | 3/10 | 3/10 |
+| Impact feedback | 4/10 | 4/10 |
+
+**A is better overall.** Its projectile is easier to spot, though its path is still hard to follow. In both, the damage number does most of the impact work and the weapon barely sells the force of the shot.
+
+**Most important fix:** Give the bolt a larger, unmistakable silhouette and a brief high-contrast trail from bow to target.
+
+## flame level 3 shot, round 6 (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 5/10 | 4/10 |
+| Projectile suits a Flame Cannon | 4/10 | 4/10 |
+| Anticipation and recoil | 3/10 | 3/10 |
+| Impact feedback | 2/10 | 2/10 |
+
+**A is better overall:** its cleaner cannon silhouette makes the shot easier to follow. Both feel weak: the small orange ball could come from almost any weapon, and the hit barely registers.
+
+**Most important fix:** give the projectile a bright, directional flame trail that connects the muzzle to a clear burst on impact.
+
+## frost level 3 shot, round 6b vs live (2026-11-30)
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 2/10 | 3/10 |
+| Projectile fits the Frost Crystal | 3/10 | 4/10 |
+| Anticipation and recoil | 1/10 | 1/10 |
+| Impact feedback | 2/10 | 3/10 |
+
+**B is better overall:** its bright particles make the attack slightly more noticeable, but both read mainly as a white ground flash. The tower barely appears to fire.
+
+**Most important fix:** Fire a large, high-contrast ice shard along a clear path to the target, with a sharp icy burst on impact.
+
+## frost level 3 shot, round 6b vs round 6 (2026-11-30)
+codex gpt-6.1-terra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 2/10 | 3/10 |
+| Projectile suits a Frost Crystal | 2/10 | 3/10 |
+| Anticipation and recoil | 1/10 | 1/10 |
+| Impact feedback | 2/10 | 2/10 |
+
+**B is marginally better overall:** its expanding effect is easier to notice, but neither strip clearly shows a projectile travelling to a target.
+
+**Most important fix:** Fire a large, high-contrast ice shard with a short cyan trail that visibly connects the crystal to the target.
+
+## frost level 3 shot, round 6c vs live (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot readability at phone size | 3/10 | 2/10 |
+| Projectile suits a Frost Crystal | 4/10 | 3/10 |
+| Anticipation and recoil | 1/10 | 1/10 |
+| Impact feedback | 2/10 | 1/10 |
+
+**A is better overall:** its expanding frost effect is more visible, though it still reads as a ground pulse rather than a shot aimed at a target. Neither strip shows a clear impact or convincing weapon motion.
+
+**Most important fix:** Fire a distinct, high-contrast ice shard along a visible path to the target, ending in a sharp frost burst.
+
+## frost level 3 shot, round 6c vs round 6b (2026-11-30)
+codex gpt-6.1-terra; A = after, B = before
+
+| Criterion | A | B |
+|---|---:|---:|
+| Shot reads at phone size | 3/10 | 3/10 |
+| Projectile feels like Frost Crystal | 4/10 | 4/10 |
+| Anticipation and recoil | 2/10 | 2/10 |
+| Impact feedback | 2/10 | 2/10 |
+
+**A is marginally better overall:** the shot is slightly less obscured, but the animation looks nearly identical. The expanding pale circle reads as a range indicator; I can’t clearly see a projectile travel to a target or land.
+
+**Most important fix:** fire a large, high-contrast ice shard along a visible path to the target, ending in a crisp icy burst.

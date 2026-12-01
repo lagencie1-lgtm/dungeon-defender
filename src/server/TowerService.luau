@@ -882,16 +882,33 @@ local function shoot(t, now, model)
 		-- (2026-11-27, shot polish: on the client the crystal rises and glows, then the frost wave spreads from the base
 		-- with an ease-out and fades, TowerLife (the "travel" slot carries the wave's radius); the chill lands at the
 		-- end of the wind-up on the goblins in range then)
-		local windUp = Config.TowerShots.FrostCrystal.WindUp
-		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range)
+		-- (2026-11-30, round 6: the first goblins in reach get an ice shard each from the crown, sent with the shot so
+		-- the client can fly them on release; every goblin is chilled when the wave's edge reaches it, Config.FrostArrive,
+		-- the moment its shard and the edge land: the hit reads where it happens)
+		local shot = Config.TowerShots.FrostCrystal
+		local windUp = shot.WindUp
+		local shardsAt = {}
+		for _, e in targets do
+			if #shardsAt >= (shot.Shards or 0) then
+				break
+			end
+			table.insert(shardsAt, e.position + Vector3.new(0, e.stats.Size * 0.6, 0))
+		end
+		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range, shardsAt)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
 			for _, e in EnemyService.TowerTargets(t.position, stats.Range) do
-				EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position)
-				EnemyService.Slow(e, stats.Slow, stats.SlowTime)
-				if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
-					EnemyService.Freeze(e, 1)
-				end
+				local flat = Vector3.new(e.position.X - t.position.X, 0, e.position.Z - t.position.Z)
+				task.delay(Config.FrostArrive(flat.Magnitude, stats.Range), function()
+					if e.dead or not e.health or e.health <= 0 then
+						return
+					end
+					EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position)
+					EnemyService.Slow(e, stats.Slow, stats.SlowTime)
+					if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
+						EnemyService.Freeze(e, 1)
+					end
+				end)
 			end
 		end)
 	elseif t.type == "StormObelisk" then

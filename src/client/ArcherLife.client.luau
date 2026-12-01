@@ -134,7 +134,9 @@ RunService.RenderStepped:Connect(function(dt)
 
 		-- lean into the shot while drawn, and a small kick back at the release (readable at phone size)
 		local frame = st.pivot * CFrame.new(st.feet) * CFrame.Angles(0, st.yaw, 0)
-			* CFrame.Angles(math.rad(-7) * math.clamp(st.draw, 0, 1) + math.rad(5) * st.kick, 0, 0) * CFrame.new(-st.feet)
+			* CFrame.Angles(math.rad(-10) * math.clamp(st.draw, 0, 1) + math.rad(9) * st.kick, 0, 0) * CFrame.new(-st.feet)
+		-- (round 6: the lean 7 -> 10 degrees and the kick back 5 -> 9: the judge scored the archers' anticipation and
+		-- recoil 2/10 in every round; still a body movement, no effect added)
 		local d = math.clamp(st.draw, -0.2, 1.2)
 		for name, info in st.parts do
 			local cf

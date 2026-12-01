@@ -243,6 +243,48 @@ if items and #items > 0 then
 	local last = items[#items]
 	log("salvage", last.name, Remotes.SalvageGear:InvokeServer(last.id))
 end
+-- the backpack grid holds only loot: worn items show in their slots, never as cards (Lemp 2026-12-01)
+local gridOk, gridError = pcall(function()
+	local Items = require(ReplicatedStorage.Shared.Items)
+	local grid = waitFor(function()
+		return player.PlayerGui:FindFirstChild("LootGrid", true)
+	end)
+	assert(grid, "no LootGrid")
+	local function check(label)
+		local now, worn = Remotes.GetInventory:InvokeServer()
+		local loot = Items.Loot(now, worn)
+		local settled = waitFor(function()
+			local cards = 0
+			for _, child in grid:GetChildren() do
+				if child:IsA("TextButton") then
+					cards += 1
+				end
+			end
+			return cards == #loot
+		end)
+		assert(settled, label .. ": grid cards do not match the " .. #loot .. " loot items")
+		for _, id in worn do
+			assert(not grid:FindFirstChild(id), label .. ": a worn item is in the grid")
+		end
+		return now, worn, loot
+	end
+	local _, worn, loot = check("start")
+	-- wear a carried item: it leaves the grid and the one it replaced comes back
+	local swap = loot[1]
+	if swap then
+		local old = worn[swap.slot]
+		assert(Remotes.EquipGear:InvokeServer(swap.id), "equip failed")
+		assert(waitFor(function()
+			return not grid:FindFirstChild(swap.id) and (old == nil or grid:FindFirstChild(old) ~= nil)
+		end), "the worn and carried items did not swap places")
+		check("after swap")
+		if old then
+			assert(Remotes.EquipGear:InvokeServer(old), "equip back failed")
+			check("after swap back")
+		end
+	end
+end)
+log("backpack grid only loot", gridOk and "OK" or ("FAILED: " .. tostring(gridError)))
 log("buy", Remotes.BuyItem:InvokeServer("Swords", "Baguette"))
 log("buy skin", Remotes.BuySkin:InvokeServer("RangerRoyal"))
 log("skin off for the look check", Remotes.EquipSkin:InvokeServer("None:Ranger"))

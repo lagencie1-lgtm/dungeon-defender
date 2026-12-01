@@ -215,17 +215,18 @@ function testBarricade()
 	-- (Lemp 2026-12-01: "one barricade holded everything all game long") the pile takes it down at the rate
 	-- Config.WallHit gives, and a hero standing beside it doesn't heal it
 	Clock.scale = 1 -- (real speed from here: at 4x the pile would break the level 1 wall before the upgrades below)
-	local fromHealth, fromTime = wall:GetAttribute("Health"), Clock.now
-	if root then
-		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
-	end
-	task.wait(1.5)
+	-- (counted before the hero walks up: goblins next to the hero may turn on him)
 	local expected = 0
 	for _, e in goblins do
 		if not e.dead and e.bashing then
 			expected += Config.WallHit(e.name, e.healthMultiplier) * ((e.pileRow or 0) == 0 and 1 or Config.Barricade.PileShare)
 		end
 	end
+	local fromHealth, fromTime = wall:GetAttribute("Health"), Clock.now
+	if root then
+		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
+	end
+	task.wait(1.5)
 	local rate = (fromHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - fromTime)
 	log("barricade: smashed at", math.floor(rate), "health/s (expected about", math.floor(expected), "), hero beside it,",
 		"repairing", wall:GetAttribute("Repairing"))

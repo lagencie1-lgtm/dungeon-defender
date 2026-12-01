@@ -691,7 +691,7 @@ end
 -- Levels hold what every branch shares; Branches add to level 3 (Config.TowerStats merges them).
 Config.Towers.Barricade = {
 	DisplayName = "Oak Barricade",
-	Description = "A wall on the path. Enemies stop to hit it. Stand near it to repair it",
+	Description = "A wall on the path. Enemies stop to smash it. Stand near it after a fight to repair it",
 	Cost = 70,
 	Color = Color3.fromRGB(150, 105, 60),
 	OnPath = true, -- built across the path, not beside it
@@ -711,7 +711,15 @@ Config.Towers.Barricade = {
 Config.Barricade = {
 	RepairRange = 9, -- a hero this close (studs, flat) repairs it
 	RepairRate = 0.07, -- share of its health repaired per second while a hero is near
-	HitScale = 0.5, -- enemies hit it with this share of the damage they deal to heroes (Config.ContactDamage)
+	-- (Lemp 2026-12-01, v78: "one barricade holded everything all game long". The hero's repair outran a whole pile
+	-- and the hits never grew with the waves. Now: no repair while it is being smashed, and every hit grows with the
+	-- wave like the enemy's health does, so later waves overwhelm a single wall)
+	RepairQuiet = 2, -- seconds of game time with no hit before a hero near it starts repairing
+	HitScale = 1.5, -- enemies hit it with this share of the damage they deal to heroes (Config.ContactDamage) ...
+	-- ... times the wave's health growth (Config.WallHit). Checked by the autotest (Config.Barricade.BreakBy): a front
+	-- row of goblins on Normal breaks a fresh level 1 wall at wave 1, and a fresh level 3 wall at the last wave, in
+	-- under this many seconds
+	BreakBy = 15,
 	BossSlam = 0.25, -- a boss slam takes this share of its full health
 	-- the pile (Lemp 2026-11-26: "they should all attack the wall ... pile up before the barricade and smash onto it"):
 	-- every enemy queued at it smashes it; they pack tight, rows overlapping, and run on as one blob when it breaks
@@ -731,6 +739,12 @@ Config.Barricade = {
 	FromPortal = 18, -- studs from the portal
 	FromBend = 4, -- studs from a bend in the path
 }
+
+-- what one enemy takes off a barricade per second of game time while it smashes it (healthMultiplier = the wave's
+-- health growth it was spawned with: the wall feels each wave grow just like the towers do)
+function Config.WallHit(enemyName, healthMultiplier)
+	return (Config.ContactDamage[enemyName] or 5) * Config.Barricade.HitScale * (healthMultiplier or 1)
+end
 
 -- the numbers of a defender at a level, with the level 3 branch merged in (nil branch = the shared numbers)
 function Config.TowerStats(towerType, level, branchId)

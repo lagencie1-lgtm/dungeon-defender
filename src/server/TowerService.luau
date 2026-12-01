@@ -1284,8 +1284,9 @@ function TowerService.AddWall(model, t, spot)
 	model:SetAttribute("PathDistance", spot.Distance) -- (the build preview keeps barricades apart with it)
 	t.wall = wall
 	wall.OnHit = function(enemy, dt)
-		TowerService.HurtWall(t, (Config.ContactDamage[enemy.name] or 5) * WALL.HitScale * dt)
+		TowerService.HurtWall(t, Config.WallHit(enemy.name, enemy.healthMultiplier) * dt)
 		local now = Clock.now
+		wall.lastHit = now -- (no repairs while it is being smashed: WALL.RepairQuiet)
 		-- a dull knock now and then, not on every hit (6A: rare and small)
 		if now >= (wall.nextKnock or 0) then
 			wall.nextKnock = now + 0.9 + math.random() * 0.5
@@ -1329,10 +1330,12 @@ runWall = function(t, dt)
 		end
 		return
 	end
-	-- a hero standing near repairs it (no button to hold: phone and controller friendly)
+	-- a hero standing near repairs it (no button to hold: phone and controller friendly), but only once nothing has
+	-- hit it for WALL.RepairQuiet seconds: a hero fighting the pile beside it can't keep it standing forever
 	if wall.Health < wall.MaxHealth then
 		local near = false
-		for _, player in Players:GetPlayers() do
+		local quiet = Clock.now - (wall.lastHit or -math.huge) >= WALL.RepairQuiet
+		for _, player in (quiet and Players:GetPlayers() or {}) do
 			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 			if root and (flat(root.Position) - flat(t.position)).Magnitude <= WALL.RepairRange then
 				near = true

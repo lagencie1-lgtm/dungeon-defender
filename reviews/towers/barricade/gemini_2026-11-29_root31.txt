@@ -1,0 +1,21 @@
+== root r31
+GEMINI gemini-3.8-flash: score 6 (A was the model)
+  - model is a low-poly 3D video game model with retro pixelated textures, while painting is a high-resolution, smooth 2D stylized digital illustration.
+  - The tree on top in model has faceted, low-polygon leaf clusters, whereas painting features detailed individual leaves on curved branches.
+  - The root structure in painting is more elaborate with braided bark textures and numerous claw-like root tendrils at the base compared to the blockier roots in model.
+  - The central round shield and metal bands in painting have clean, polished brass finishes and distinct rivets, which are blurry and low-resolution in model.
+  - The horizontal logs and greenery atop the barricade are far more clearly defined and detailed in painting than in the segmented geometry of model.
+== root r31
+GEMINI gemini-3.8-flash: score 6 (A was the model)
+  - model is a low-poly 3D game model with faceted geometry and pixelated textures, whereas painting is a high-resolution, smooth 2D digital illustration.
+  - In model, thick roots wrap completely over and obscure most of the two main vertical posts, whereas in painting the banded wooden posts are clearly exposed and distinct.
+  - The tree on top in model features a chunky, polygonal cluster of foliage, while painting has individual, cleanly illustrated leaves on a curved bonsai-like trunk.
+  - The roots at the base in painting form numerous detailed, claw-like sprawling tentacles, whereas model has fewer, more angular polygonal root ends.
+  - The central shield in painting features crisp golden metal rivets, a raised boss, and vertical wooden planks, while model has a flatter, lower-resolution texture appearance.
+== root r31
+GEMINI gemini-3.8-flash: score 6 (A was the model)
+  - Rendering and asset style: model is a low-poly, pixelated retro 3D model, while painting is a smooth, high-resolution stylized digital illustration.
+  - Tree canopy and foliage: model features a blocky, faceted cluster of leaves, whereas painting has distinct, smooth individual leaves and a defined winding trunk.
+  - Root texture and structure: In model, roots are angular and low-polygon with blocky moss patches, while painting features detailed braided bark and delicate leaf sprouts.
+  - Vertical log posts: In painting, the vertical palisade posts and their riveted metal bands are clearly defined and visible, whereas in model they are heavily obscured by geometry and low-resolution textures.
+  - Shield fidelity: The central round shield in painting has crisp golden metal studs and clear wooden planks, compared to the low-resolution, blurred texture in model.

@@ -1829,7 +1829,7 @@ local function refreshInfo()
 	elseif info.OnPath then
 		local health = selected:GetAttribute("Health") or stats.Health
 		infoStats.Text = "Health " .. health .. "/" .. (selected:GetAttribute("MaxHealth") or stats.Health)
-			.. (branch and (" · " .. branch.Text) or " · Stand near it after a fight to repair it")
+			.. (branch and (" · " .. branch.Text) or " · Rebuild it for mana when it breaks")
 	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
 	elseif os.clock() < targetHelpUntil then
 		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""

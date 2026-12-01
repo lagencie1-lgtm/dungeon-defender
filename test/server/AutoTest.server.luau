@@ -213,7 +213,7 @@ function testBarricade()
 	assert(stopped >= 3, "goblins did not stop at the barricade")
 	assert(hurt < wall:GetAttribute("MaxHealth"), "the goblins did not hurt the barricade")
 	-- (Lemp 2026-12-01: "one barricade holded everything all game long") the pile takes it down at the rate
-	-- Config.WallHit gives, and a hero standing beside it can't repair it while it is being smashed
+	-- Config.WallHit gives, and a hero standing beside it doesn't heal it
 	Clock.scale = 1 -- (real speed from here: at 4x the pile would break the level 1 wall before the upgrades below)
 	local fromHealth, fromTime = wall:GetAttribute("Health"), Clock.now
 	if root then
@@ -229,7 +229,7 @@ function testBarricade()
 	local rate = (fromHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - fromTime)
 	log("barricade: smashed at", math.floor(rate), "health/s (expected about", math.floor(expected), "), hero beside it,",
 		"repairing", wall:GetAttribute("Repairing"))
-	assert(wall:GetAttribute("Repairing") ~= true, "the hero repairs the barricade while the pile smashes it")
+	assert(wall:GetAttribute("Repairing") ~= true and rate > 0, "the barricade healed while the pile smashed it")
 	assert(rate > expected * 0.5, "the pile hurts the barricade too slowly")
 	-- the balance rule (Config.Barricade.BreakBy): a front row of goblins on Normal breaks a fresh level 1 wall at wave 1
 	-- and a fresh level 3 wall at the last wave in under BreakBy seconds (no towers, no repairs)
@@ -249,25 +249,6 @@ function testBarricade()
 	log("barricade balance: a goblin front row breaks level 1 at wave 1 in", math.floor(first * 10) / 10,
 		"s, the strongest level 3 at wave", lastWave, "in", math.floor(last * 10) / 10, "s (rule: under", Config.Barricade.BreakBy, ")")
 	assert(first <= Config.Barricade.BreakBy and last <= Config.Barricade.BreakBy, "the barricade holds a pile too long")
-	-- and the towers can't save it by killing everything on arrival (Lemp 2026-12-01): the slams alone, one per monster
-	-- of a Normal wave (Config.Barricade.ArriveHit), break a fresh level 1 wall by wave ArriveBreakL1 and the strongest
-	-- level 3 wall by wave ArriveBreakTop on every map
-	for mapId, m in Config.Maps do
-		local breakL1, breakTop
-		for i, wave in m.Waves or {} do
-			local slams = 0
-			for _, group in wave do
-				if (Config.ContactDamage[group.Enemy] or 5) > 0 then
-					slams += Config.WallHit(group.Enemy, 1 + (i - 1) * Config.WaveHealthGrowth) * Config.Barricade.ArriveHit * group.Count
-				end
-			end
-			breakL1 = breakL1 or (slams >= tower.Levels[1].Health and i or nil)
-			breakTop = breakTop or (slams >= strongest and i or nil)
-		end
-		log("barricade slams on", mapId, ": level 1 breaks in wave", breakL1, ", strongest level 3 in wave", breakTop)
-		assert(breakL1 and breakL1 <= Config.Barricade.ArriveBreakL1, mapId .. ": a level 1 wall outlives the slams too long")
-		assert(breakTop and breakTop <= Config.Barricade.ArriveBreakTop, mapId .. ": a level 3 wall outlives the slams too long")
-	end
 	-- level 2, then level 3 needs a branch
 	assert(TowerService.Upgrade(player, wall), "upgrade to level 2 failed")
 	local plain, why = TowerService.Upgrade(player, wall)
@@ -337,15 +318,16 @@ function testBarricade()
 	end
 	TowerService.Upgrade(player, wall)
 	assert(TowerService.Upgrade(player, wall, "Rootwall"), "Rootwall upgrade failed")
-	-- with nothing hitting it, a hero standing near repairs it
+	-- a dented wall never heals while it stands, not even with the hero beside it (Lemp 2026-12-01: "only let
+	-- barricade repair when its actually broken")
 	TowerService.Stun(wall.PrimaryPart.Position, 6, 0.1)
 	local dented = wall:GetAttribute("Health")
 	if root then
 		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
 	end
 	task.wait(1.5)
-	log("barricade repaired from", dented, "to", wall:GetAttribute("Health"), "repairing", wall:GetAttribute("Repairing"))
-	assert(wall:GetAttribute("Repairing") == true and wall:GetAttribute("Health") > dented, "the hero near a quiet wall does not repair it")
+	log("barricade dented to", dented, "with the hero beside it:", wall:GetAttribute("Health"))
+	assert(wall:GetAttribute("Health") <= dented, "a standing barricade healed itself")
 	if root then
 		root.CFrame = CFrame.new(pts[1] + Vector3.new(0, 6, 0))
 	end

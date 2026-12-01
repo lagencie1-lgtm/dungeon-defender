@@ -985,11 +985,6 @@ function EnemyService.Start()
 						local row = rowOf(e.blockSlot)
 						e.pileRow = row
 						e.bashing = true
-						-- the slam on arrival: one big hit as it reaches the wall, even if it dies right after
-						if e.slammed ~= wall then
-							e.slammed = wall
-							wall.OnHit(e, BARRICADE.ArriveHit)
-						end
 						wall.OnHit(e, dt * (row == 0 and 1 or BARRICADE.PileShare))
 					end
 				end

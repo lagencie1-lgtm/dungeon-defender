@@ -691,7 +691,7 @@ end
 -- Levels hold what every branch shares; Branches add to level 3 (Config.TowerStats merges them).
 Config.Towers.Barricade = {
 	DisplayName = "Oak Barricade",
-	Description = "A wall on the path. Enemies stop to smash it. Stand near it after a fight to repair it",
+	Description = "A wall on the path. Enemies stop to smash it. When it breaks, rebuild it for a little mana",
 	Cost = 70,
 	Color = Color3.fromRGB(150, 105, 60),
 	OnPath = true, -- built across the path, not beside it
@@ -709,25 +709,14 @@ Config.Towers.Barricade = {
 	},
 }
 Config.Barricade = {
-	RepairRange = 9, -- a hero this close (studs, flat) repairs it
-	RepairRate = 0.07, -- share of its health repaired per second while a hero is near
-	-- (Lemp 2026-12-01, v78: "one barricade holded everything all game long". The hero's repair outran a whole pile
-	-- and the hits never grew with the waves. Now: no repair while it is being smashed, and every hit grows with the
-	-- wave like the enemy's health does, so later waves overwhelm a single wall)
-	RepairQuiet = 2, -- seconds of game time with no hit before a hero near it starts repairing
+	-- (Lemp 2026-12-01, v78: "one barricade holded everything all game long ... the wave was over so the barricade was
+	-- at full health again ... only let barricade repair when its actually broken". A hero standing near it used to heal
+	-- it 7% a second; now it never heals while it stands, and every hit grows with the wave like the enemy's health)
 	HitScale = 1.5, -- enemies hit it with this share of the damage they deal to heroes (Config.ContactDamage) ...
 	-- ... times the wave's health growth (Config.WallHit). Checked by the autotest (Config.Barricade.BreakBy): a front
 	-- row of goblins on Normal breaks a fresh level 1 wall at wave 1, and a fresh level 3 wall at the last wave, in
 	-- under this many seconds
 	BreakBy = 15,
-	-- (Lemp 2026-12-01: a single level 1 wall held Forest and Magma almost to the end, because the towers in front
-	-- killed every monster before it got many hits in) every monster lands one big slam the moment it reaches the
-	-- wall: this many seconds of its hits at once, even if it dies right after. Checked by the autotest: with every
-	-- monster killed the moment it arrives, a fresh level 1 wall still breaks by wave ArriveBreakL1 and the strongest
-	-- level 3 wall by wave ArriveBreakTop of every map on Normal
-	ArriveHit = 3,
-	ArriveBreakL1 = 3,
-	ArriveBreakTop = 6,
 	BossSlam = 0.25, -- a boss slam takes this share of its full health
 	-- the pile (Lemp 2026-11-26: "they should all attack the wall ... pile up before the barricade and smash onto it"):
 	-- every enemy queued at it smashes it; they pack tight, rows overlapping, and run on as one blob when it breaks

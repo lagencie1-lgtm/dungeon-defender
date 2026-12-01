@@ -213,8 +213,8 @@ Art.Models = {
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
 -- sky boxes, terrain looks and the baked paint of the Blender models (paint_<model name>)
 Art.Textures = {
-	paint_tower_barricade_root = "83374740898674",
-	paint_tower_barricade_thorn = "123688527416074",
+	paint_tower_barricade_root = "121140069838638",
+	paint_tower_barricade_thorn = "81054760134048",
 	paint_tower_barricade_l2 = "83570228110719",
 	paint_tower_barricade_l1 = "134624693231847",
 	paint_mapkit_stairs_magma = "96540177451650",

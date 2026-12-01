@@ -80,6 +80,8 @@ Art.Icons = {
 
 -- 3D models built in Blender (art/blender), uploaded by scripts/upload_models.py
 Art.Models = {
+	mastery_veteran = "70455776065669",
+	mastery_champion = "106674959266852",
 	tree_oak_c = "78710002294429",
 	tree_oak_b = "110426066018853",
 	mapkit_hoist_crystal = "86843337642285",
@@ -323,6 +325,9 @@ Art.Textures = {
 	paint_ranger_archer_armr = "100548583914561",
 	paint_ranger_archer_quiver = "71322691770855",
 	paint_ranger_archer_bow = "120730836561796",
+	paint_mastery_veteran = "137067435898660",
+	paint_mastery_champion = "131769890098601",
+	paint_mastery_champion_gold = "135809846060938",
 	paint_tower_ranger_l1 = "84212870024473",
 	paint_tower_ranger_l2 = "136788754051176",
 	paint_tower_ranger_l3 = "107311622120556",

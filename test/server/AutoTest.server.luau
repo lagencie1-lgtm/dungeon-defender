@@ -297,6 +297,40 @@ function testBarricade()
 	EnemyService.Damage(slowed, 1e9)
 	Clock.scale = 1
 end
+-- Knockback is a slow, never a wall (Lemp 2026-12-01: a hero spamming the sword at the entrance kept every monster
+-- out). A goblin hit by a Longsword every 0.5 s (a crit-length hit-stop each time) for 10 s, with the same step the
+-- game uses, still gains at least Config.Knockback.MinWalkShare of its normal walk; a crowd weapon too; and a boss
+-- is never pushed.
+step("knockback can't hold a monster", function()
+	local EnemyService = require(Server.EnemyService)
+	local rules = Config.Knockback
+	local saved = Clock.now
+	local function hold(knock, every)
+		local e = { stats = { Speed = 9 }, distance = 0 }
+		local t, nextHit, dt = 0, 0, 1 / 60
+		while t < 10 do
+			Clock.now = saved + t
+			if t >= nextHit then
+				EnemyService.HitStop(e, 0.11)
+				EnemyService.Knockback(e, knock)
+				nextHit += every
+			end
+			e.distance += EnemyService.KnockStep(e, dt, 9, Clock.now) * dt
+			t += dt
+		end
+		return e.distance / (9 * 10)
+	end
+	local sword, crowd, twin = hold(rules.Hit, 0.5), hold(rules.CrowdHit, 0.85), hold(rules.Hit, 0.25)
+	local boss = { stats = { Speed = 4, Boss = true }, distance = 0 }
+	EnemyService.Knockback(boss, 6)
+	Clock.now = saved
+	log(("walk share under hits: Longsword %.2f, Greatsword %.2f, Twin Blades %.2f"):format(sword, crowd, twin))
+	for name, share in { Longsword = sword, Greatsword = crowd, TwinBlades = twin } do
+		assert(share >= rules.MinWalkShare, name .. " holds a goblin back: it walks only " .. share .. " of its path")
+	end
+	assert((boss.knockLeft or 0) == 0, "a boss got pushed by a hero")
+end)
+
 -- the Baby Dragon follows the test player, for the pet look check
 step("equip baby dragon", function()
 	local ArtService = require(Server.ArtService)

@@ -124,6 +124,21 @@ Config.Modes = {
 			{ Title = "FINAL: everybody, all at once", { Enemy = "GoblinKing", Count = 2, Gap = 3 }, { Enemy = "MoltenGolem", Count = 2, Gap = 3 } },
 		} },
 }
+-- hero and pet knockback (Lemp 2026-12-01: "just standing at the entrance and hitting sword ... they can not get past
+-- at all"). Heroes help, the defenders are the main defense: a hero spamming hits slows a monster, never stops it.
+-- Each push makes the next one ResistPerPush weaker (3 quick pushes: immune), it wears off at RecoverPerSecond; bosses
+-- are never pushed (their own staggers are scripted). Checked by test/server (KnockbackHold): a goblin under a
+-- Longsword hit every 0.5 s still gains at least 60% of its normal walk.
+Config.Knockback = {
+	Hit = 1.0, -- a plain weapon hit (was 2.5)
+	CrowdHit = 1.6, -- a crowd weapon (5+ targets) hit (was 4)
+	ResistPerPush = 0.4,
+	RecoverPerSecond = 0.3,
+	MaxStuds = 6, -- pushes never stack beyond this
+	WalkBelow = 0.4, -- the monster walks again while less than this much push is still settling
+	HitStopGap = 0.4, -- seconds after a hit-stop ends before another can start
+	MinWalkShare = 0.6, -- the test's bar (see above)
+}
 Config.ChallengeReward = { Gems = 60, MinRarity = 4 } -- first clear of each challenge on each map: gems + an Epic or better item
 Config.EndlessBossEvery = 10
 

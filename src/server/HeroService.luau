@@ -255,7 +255,7 @@ local function hit(player, enemy, base, knock)
 	local root = rootOf(player)
 	EnemyService.Damage(enemy, damage, player, true, crit, root and root.Position)
 	EnemyService.HitStop(enemy, crit and 0.11 or 0.06)
-	EnemyService.Knockback(enemy, knock or 1.5)
+	EnemyService.Knockback(enemy, knock or Config.Knockback.Hit)
 end
 
 -- the boss slam: hurts heroes standing in the circle
@@ -730,7 +730,7 @@ local function melee(player, root, damage, range, targets, color, knock)
 	for _, e in EnemyService.InRange(front, range * 0.6, true) do
 		Effects.Particles(e.position + Vector3.new(0, e.stats.Size * 0.6, 0), { Texture = "Sparks", Color = color, Count = 8,
 			Size = 0.8, Speed = 14, Life = 0.35 })
-		hit(player, e, damage, knock or (targets >= 5 and 4 or 2.5))
+		hit(player, e, damage, knock or (targets >= 5 and Config.Knockback.CrowdHit or Config.Knockback.Hit))
 		hits += 1
 		if hits >= targets then
 			break

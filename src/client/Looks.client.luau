@@ -246,14 +246,8 @@ local function foundIds()
 end
 local knownFound = nil -- (the first read is the save: nothing in it is new)
 
--- on touch, Roblox's thumbstick and jump button hide while this full-screen panel is open: its rows reach into
--- both bottom corners, and a tap there must pick a look, not walk or jump the hero (device pass "Thumbs")
-local GuiService = game:GetService("GuiService")
-panel:GetPropertyChangedSignal("Visible"):Connect(function()
-	if isTouch then
-		GuiService.TouchControlsEnabled = not panel.Visible
-	end
-end)
+-- on touch, Roblox's thumbstick and jump button hide while this panel is open (Ui.hideTouchControlsWhileOpen)
+Ui.hideTouchControlsWhileOpen(panel)
 
 local function open(nextMode)
 	panel.Visible = true

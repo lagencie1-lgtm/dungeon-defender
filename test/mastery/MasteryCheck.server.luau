@@ -63,6 +63,18 @@ local folder = ServerStorage:FindFirstChild("ArtModels") or Instance.new("Folder
 folder.Name = "ArtModels"
 folder.Parent = ServerStorage
 for _, tier in { { "veteran", Color3.fromRGB(70, 90, 170) }, { "champion", Color3.fromRGB(230, 180, 60) } } do
+	-- (once uploaded, the real model and its paint are used: the local mesh is only for before the upload)
+	local uploaded = (Art.Models["mastery_" .. tier[1]] or "") ~= "" and ArtService.WaitModel("mastery_" .. tier[1], 30)
+	if uploaded then
+		local painted = 0
+		for _, part in uploaded:GetDescendants() do
+			if part:IsA("MeshPart") and part.TextureID ~= "" then
+				painted += 1
+			end
+		end
+		log("uploaded banner", tier[1], "loaded, painted parts", painted)
+		continue
+	end
 	local ok, model = pcall(buildBanner, tier[1], tier[2])
 	log("built banner", tier[1], ok, ok and "" or tostring(model))
 	if ok then
@@ -123,8 +135,14 @@ local function report(model, towerType, level)
 	end
 	local ground = base and (base.Position.Y + base.Size.Y / 2 - 0.55) or at.Y
 	local origin = Vector3.new(at.X, ground, at.Z)
-	log(string.format("%s level %d tier %d: mark box %s .. %s (from the spot), touches [%s]", towerType, level,
-		model:GetAttribute("Mastery") or 0, tostring(lo - origin), tostring(hi - origin), table.concat(names, ",")))
+	local textured = 0
+	for _, part in mark:GetDescendants() do
+		if part:IsA("MeshPart") and part.TextureID ~= "" then
+			textured += 1
+		end
+	end
+	log(string.format("%s level %d tier %d, painted parts %d: mark box %s .. %s (from the spot), touches [%s]", towerType, level,
+		model:GetAttribute("Mastery") or 0, textured, tostring(lo - origin), tostring(hi - origin), table.concat(names, ",")))
 end
 
 for _, towerType in Config.TowerOrder do

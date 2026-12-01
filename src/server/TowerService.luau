@@ -430,6 +430,119 @@ function TowerService.CanPlace(position)
 	return true
 end
 
+-- nobody stays inside a defender (Lemp 2026-12-01: "when you place a tower on yourself you get locked").
+-- Building on your own feet stays allowed (a phone tap or the controller ghost often lands there, and a refused
+-- tap feels broken); whoever stands in its solid parts slides out to the nearest free ground instead.
+-- The player's own screen glides them (TowerNudge.client.luau, about 0.3 s); the server snaps them if it didn't.
+local BODY = Vector3.new(2.6, 4.4, 2.6) -- a hero's box, lifted 0.5 studs off the ground (plinths and road don't count)
+local solidParams = OverlapParams.new()
+solidParams.FilterType = Enum.RaycastFilterType.Include
+solidParams.RespectCanCollide = true
+local probe = nil
+
+-- does a solid part of `within` (one defender, else every defender and every rock) fill a hero standing here?
+local function solidAt(feet, within)
+	local list = { within }
+	if not within then
+		list = { workspace.Towers }
+		local decor = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Decor")
+		if decor then
+			table.insert(list, decor)
+		end
+	end
+	solidParams.FilterDescendantsInstances = list
+	-- (a probe the hero's size, so the real collision shapes count, not their boxes: a barricade across a bend
+	-- has a wide box but a thin wall)
+	if not probe or not probe.Parent then
+		probe = Instance.new("Part")
+		probe.Name = "HeroProbe"
+		probe.Size = BODY
+		probe.Anchored, probe.CanCollide, probe.CanTouch, probe.CanQuery = true, false, false, false
+		probe.Transparency, probe.CastShadow, probe.Archivable = 1, false, false
+		probe.Parent = workspace
+	end
+	probe.CFrame = CFrame.new(feet + Vector3.new(0, 0.5 + BODY.Y / 2, 0))
+	for _, part in workspace:GetPartsInPart(probe, solidParams) do
+		if part.CanCollide then
+			return true
+		end
+	end
+	return false
+end
+
+-- the hero's feet: (rootPosition, studs from the root down to the ground) or nil
+local function heroFeet(character)
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return nil
+	end
+	local lift = humanoid.RigType == Enum.HumanoidRigType.R15 and humanoid.HipHeight + root.Size.Y / 2 or 3
+	return root.Position - Vector3.new(0, lift, 0), lift, root
+end
+
+-- (tests) is this character standing inside that defender?
+function TowerService.Inside(model, character)
+	local feet = heroFeet(character)
+	return feet ~= nil and solidAt(feet, model)
+end
+
+-- the nearest free ground, tried outward from `away` first: no defender, no rock, no water, inside the map
+local TURNS = { 0, math.pi / 4, -math.pi / 4, math.pi / 2, -math.pi / 2, 3 * math.pi / 4, -3 * math.pi / 4, math.pi }
+local function freeSpot(feet, away)
+	local half = Config.MapSize / 2
+	local map = Config.Maps[Config.CurrentMap]
+	for d = 1, 16, 0.75 do
+		for _, turn in TURNS do
+			local dir = CFrame.Angles(0, turn, 0):VectorToWorldSpace(away)
+			local x, z = feet.X + dir.X * d, feet.Z + dir.Z * d
+			local y, material = Ground.At(x, z)
+			local inside = math.abs(x) < half.X - 2 and math.abs(z) < half.Y - 2
+				and not (map and MapOutline.OutsideOf(map.Theme, x, z) > -1)
+			if inside and material ~= Enum.Material.Water and math.abs(y - feet.Y) < 4
+				and not solidAt(Vector3.new(x, y, z)) then
+				return Vector3.new(x, y, z)
+			end
+		end
+	end
+	return nil
+end
+
+local function freePlayers(model)
+	local t = towers[model]
+	if not t or not model.Parent then
+		return
+	end
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local feet, lift, root = heroFeet(character)
+		if feet and solidAt(feet, model) then
+			-- out the way they are from its middle; a barricade sends them to the side of the road they stood on
+			local off = Vector3.new(feet.X - t.position.X, 0, feet.Z - t.position.Z)
+			if off.Magnitude < 0.2 then
+				off = -Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z) -- (dead centre: step back)
+			end
+			if t.wall then
+				off = t.wall.Dir * (off:Dot(t.wall.Dir) < 0 and -1 or 1)
+			end
+			local spot = off.Magnitude > 0.01 and freeSpot(feet, off.Unit)
+			if spot then
+				local goal = CFrame.new(spot + Vector3.new(0, lift + 0.1, 0)) * root.CFrame.Rotation
+				if typeof(player) == "Instance" then
+					Remotes.FreeFromTower:FireClient(player, goal)
+				end
+				task.delay(0.6, function()
+					local now = heroFeet(character)
+					if now and model.Parent and solidAt(now, model) then
+						character:PivotTo(goal)
+					end
+				end)
+			end
+		end
+	end
+end
+TowerService.FreePlayers = freePlayers
+
 function TowerService.Place(player, towerType, position)
 	local info = Config.Towers[towerType]
 	if not info or typeof(position) ~= "Vector3" then
@@ -546,6 +659,7 @@ function TowerService.Place(player, towerType, position)
 	if info.OnPath then
 		TowerService.AddWall(model, towers[model], spot)
 	end
+	freePlayers(model)
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
 	Effects.Burst(position + Vector3.new(0, 1, 0), 4, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
 	Sound.Play("Build", position)
@@ -643,6 +757,7 @@ function TowerService.Upgrade(_player, model, branchId)
 				look:PivotTo(look:GetPivot() + (t.position - (box.Position - Vector3.new(0, size.Y / 2, 0))))
 				if done and look.Parent then
 					placeArchers(look, levelEntry(t.type, t.level, t.branch), at, 1)
+					freePlayers(model) -- (a bigger level can reach over the hero)
 				end
 			end)
 		end
@@ -665,6 +780,7 @@ function TowerService.Upgrade(_player, model, branchId)
 				CFrame = at * CFrame.new(0, 0.6 + i * 1.05, 0), Color = wood:Lerp(branch and branch.Color or info.Color, 0.3),
 				Material = Enum.Material.Wood })
 		end
+		freePlayers(model)
 		Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, Color3.fromRGB(205, 190, 160), 0.35)
 	else
 		-- towers with one look grow their plinth a little, and glow at the top level
@@ -1248,6 +1364,7 @@ local function finishRebuild(t)
 	t.model:SetAttribute("Rebuilding", false)
 	t.model:SetAttribute("RebuildProgress", 1)
 	sinkLook(t, 1)
+	freePlayers(t.model)
 	wall.lookPivot, wall.shownRebuild = nil, nil -- (an upgrade later swaps the look: measure it again next time)
 	Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, Color3.fromRGB(205, 190, 160), 0.35)
 	Sound.Play("Build", t.position)
@@ -1325,6 +1442,7 @@ runWall = function(t, dt)
 				t.model:SetAttribute("RebuildProgress", wall.rebuild)
 				sinkLook(t, wall.rebuild)
 				wallBar(t)
+				freePlayers(t.model) -- (the wall rises out of the road: whoever stands in it steps aside)
 			end
 		end
 		return

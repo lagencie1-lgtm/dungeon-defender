@@ -427,8 +427,34 @@ step("first-wave rescue", function()
 	task.wait(2)
 	State.Set("Gold", 1000)
 	local spot = MapOutline.Start.Forest.FirstSpot
+	-- built on the hero's own feet: the hero slides out to free ground, never stays locked inside (Lemp 2026-12-01)
+	local Ground = require(game:GetService("ReplicatedStorage").Shared.Ground)
+	local hero = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local heroWas = hero and hero.CFrame
+	if hero then
+		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+		local lift = humanoid and humanoid.RigType == Enum.HumanoidRigType.R15 and humanoid.HipHeight + hero.Size.Y / 2 or 3
+		hero.CFrame = CFrame.new(Vector3.new(spot.X, Ground.At(spot.X, spot.Z) + lift + 0.1, spot.Z))
+		hero.AssemblyLinearVelocity = Vector3.zero
+		task.wait(0.3)
+	end
 	local placed, why = TowerService.Place(player, "Ranger", spot)
 	log("rescue: Ranger on the first spot", placed, why or "")
+	if hero and placed then
+		task.wait(1)
+		local model = nil
+		for _, m in workspace.Towers:GetChildren() do
+			model = m
+		end
+		local moved = (Vector3.new(hero.Position.X, 0, hero.Position.Z) - Vector3.new(spot.X, 0, spot.Z)).Magnitude
+		log(string.format("built on the hero: inside %s, moved %.1f studs", tostring(TowerService.Inside(model, player.Character)), moved))
+		assert(not TowerService.Inside(model, player.Character), "the hero is locked inside the defender built on them")
+		assert(moved < 10, "the hero was thrown too far from the defender built on them")
+	end
+	if hero and heroWas then
+		hero.CFrame = heroWas -- (back where the rescue check expects the hero)
+		task.wait(0.2)
+	end
 	-- before the first wave a defender sells for everything it cost (Config.RefundWindow)
 	do
 		local manaBefore = State.Get("Gold")

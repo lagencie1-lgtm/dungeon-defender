@@ -249,6 +249,25 @@ function testBarricade()
 	log("barricade balance: a goblin front row breaks level 1 at wave 1 in", math.floor(first * 10) / 10,
 		"s, the strongest level 3 at wave", lastWave, "in", math.floor(last * 10) / 10, "s (rule: under", Config.Barricade.BreakBy, ")")
 	assert(first <= Config.Barricade.BreakBy and last <= Config.Barricade.BreakBy, "the barricade holds a pile too long")
+	-- and the towers can't save it by killing everything on arrival (Lemp 2026-12-01): the slams alone, one per monster
+	-- of a Normal wave (Config.Barricade.ArriveHit), break a fresh level 1 wall by wave ArriveBreakL1 and the strongest
+	-- level 3 wall by wave ArriveBreakTop on every map
+	for mapId, m in Config.Maps do
+		local breakL1, breakTop
+		for i, wave in m.Waves or {} do
+			local slams = 0
+			for _, group in wave do
+				if (Config.ContactDamage[group.Enemy] or 5) > 0 then
+					slams += Config.WallHit(group.Enemy, 1 + (i - 1) * Config.WaveHealthGrowth) * Config.Barricade.ArriveHit * group.Count
+				end
+			end
+			breakL1 = breakL1 or (slams >= tower.Levels[1].Health and i or nil)
+			breakTop = breakTop or (slams >= strongest and i or nil)
+		end
+		log("barricade slams on", mapId, ": level 1 breaks in wave", breakL1, ", strongest level 3 in wave", breakTop)
+		assert(breakL1 and breakL1 <= Config.Barricade.ArriveBreakL1, mapId .. ": a level 1 wall outlives the slams too long")
+		assert(breakTop and breakTop <= Config.Barricade.ArriveBreakTop, mapId .. ": a level 3 wall outlives the slams too long")
+	end
 	-- level 2, then level 3 needs a branch
 	assert(TowerService.Upgrade(player, wall), "upgrade to level 2 failed")
 	local plain, why = TowerService.Upgrade(player, wall)

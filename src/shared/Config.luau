@@ -720,6 +720,14 @@ Config.Barricade = {
 	-- row of goblins on Normal breaks a fresh level 1 wall at wave 1, and a fresh level 3 wall at the last wave, in
 	-- under this many seconds
 	BreakBy = 15,
+	-- (Lemp 2026-12-01: a single level 1 wall held Forest and Magma almost to the end, because the towers in front
+	-- killed every monster before it got many hits in) every monster lands one big slam the moment it reaches the
+	-- wall: this many seconds of its hits at once, even if it dies right after. Checked by the autotest: with every
+	-- monster killed the moment it arrives, a fresh level 1 wall still breaks by wave ArriveBreakL1 and the strongest
+	-- level 3 wall by wave ArriveBreakTop of every map on Normal
+	ArriveHit = 3,
+	ArriveBreakL1 = 3,
+	ArriveBreakTop = 6,
 	BossSlam = 0.25, -- a boss slam takes this share of its full health
 	-- the pile (Lemp 2026-11-26: "they should all attack the wall ... pile up before the barricade and smash onto it"):
 	-- every enemy queued at it smashes it; they pack tight, rows overlapping, and run on as one blob when it breaks

@@ -1,0 +1,22 @@
+## the storm tower, level 1, as in the painting
+codex gpt-6-astra; A = before, B = after
+
+**A wins narrowly.** The difference is small at phone size; A’s purple lightning reads slightly more clearly.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 7/10 | 7/10 |
+| Whole tower visible and well framed | 9/10 | 9/10 |
+| Shape and proportions match the painting | 6/10 | 6/10 |
+| Colours and materials | 7/10 | 6/10 |
+
+Both capture “pale stone storm shrine with purple magic,” but lose much of the painting’s chunky construction and distinctive lightning symbol.
+
+**A’s three biggest remaining flaws:**
+
+1. **The stone looks like a rounded slab.** The painting has an uneven, angular summit, broad shoulders and substantial depth. Break up the smooth outline with larger asymmetric facets and strengthen the shadow on one side.
+
+2. **The lightning becomes a purple squiggle.** Its silhouette is the tower’s identity, and it needs to survive the phone view. Widen the carved bolt, simplify it into three decisive angular strokes, and give it a dark purple border around a bright centre. Keep the small diamond accents visually separate.
+
+3. **The timber supports and gold bands are too small to explain the construction.** They read as little attachments rather than heavy braces. Enlarge and splay the wooden feet, extend the gold straps across their faces, and deepen the brown shadows. Reduce the stone base’s brightness so those materials stand out.
+

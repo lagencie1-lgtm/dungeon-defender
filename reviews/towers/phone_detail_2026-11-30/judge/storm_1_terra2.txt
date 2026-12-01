@@ -1,0 +1,20 @@
+## the storm tower, level 1, as in the painting
+codex gpt-6.1-terra; A = after, B = before
+
+**A is marginally better overall**, though the difference is very small at this resolution.
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 6/10 | 6/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions | 5/10 | 5/10 |
+| Colours and materials | 6/10 | 6/10 |
+
+A’s lightning rune appears slightly clearer, which gives it the edge.
+
+The three biggest flaws in A:
+
+1. **The stone looks like a smooth arch.** The painting has a chunky, irregular monolith with a faceted crown. Break up the silhouette and add large angled stone planes.
+2. **The wooden braces are too small and indistinct.** Enlarge the dark timber supports on both sides and give each a broad, clearly visible gold band.
+3. **The rune is too faint and narrow.** Make the lightning bolt thicker and brighter, with stronger purple contrast and the small diamond marks above and below it.
+

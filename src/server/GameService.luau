@@ -84,7 +84,11 @@ local function onKilled(enemy, player)
 		QuestService.AddAll("LootGoblin", 1)
 	end
 	if stats.Boss then
-		notify("The " .. stats.DisplayName .. " has been absolutely bonked!", Color3.fromRGB(255, 220, 90))
+		-- the run is only won when the whole last wave is gone: say so, or the boss chest reads as the win
+		-- (the boss is often not the last one out: the Golem's knights come after him)
+		local more = EnemyService.Count(true) > 0
+		notify("The " .. stats.DisplayName .. " has been absolutely bonked!" .. (more and " Beat the rest of the wave to win" or ""),
+			Color3.fromRGB(255, 220, 90))
 		ItemService.VictoryChest(State.Get("Difficulty"))
 		if Config.BossRewards[enemy.name] then
 			for _, p in Players:GetPlayers() do
@@ -119,6 +123,52 @@ local function onLeaked(enemy)
 	end
 end
 
+-- a won run on a map: opens the next difficulty there, raises the Mythic tier (Campaign only) and unlocks the
+-- towers that wait for this map (Config.TowerUnlocked). Saved right away.
+function GameService.RecordMapWin(player, mapId, diff, campaign)
+	local profile = DataService.Get(player)
+	if not profile then
+		return
+	end
+	local mapInfo = Config.Maps[mapId] or Config.Maps.CursedForest
+	if type(profile.Cleared) ~= "table" then
+		profile.Cleared = {}
+	end
+	if type(profile.Cleared[mapId]) ~= "table" then
+		profile.Cleared[mapId] = {}
+	end
+	local cleared = profile.Cleared[mapId]
+	if campaign and diff.Tier and diff.Tier > (profile.MythicBest or 0) then
+		profile.MythicBest = diff.Tier
+		player:SetAttribute("MythicBest", profile.MythicBest)
+		Remotes.Notify:FireClient(player, "Mythic " .. (diff.Tier + 1) .. " unlocked!", diff.Color)
+	end
+	-- the first win on this map (any difficulty) unlocks the towers that wait for it
+	if next(cleared) == nil then
+		for _, towerType in Config.TowerOrder do
+			local tower = Config.Towers[towerType]
+			if tower.UnlockMap == mapId and not (profile.Owned.Towers or {})[towerType] then
+				-- (after the difficulty line has faded: a phone shows one message at a time)
+				task.delay(3.6, function()
+					if player.Parent then
+						Remotes.Notify:FireClient(player, tower.DisplayName .. " unlocked! Build it in your next run", Color3.fromRGB(255, 215, 120))
+					end
+				end)
+			end
+		end
+	end
+	if not cleared[diff.Id] then
+		cleared[diff.Id] = true
+		for _, d in Config.Difficulties do
+			if d.Unlock == diff.Id then
+				Remotes.Notify:FireClient(player, d.Name .. " unlocked on " .. mapInfo.Name .. "!", d.Color)
+			end
+		end
+	end
+	DataService.Publish(player)
+	task.spawn(DataService.Save, player)
+end
+
 -- hand out gems for the game that just ended and save stats
 function GameService.EndGame(won)
 	if isOver() then
@@ -135,6 +185,20 @@ function GameService.EndGame(won)
 	local cleared = won and wave or math.max(0, wave - 1)
 	local diff = difficulty()
 	local mapInfo = Config.Maps[State.Get("Map") or ""] or Config.Maps.CursedForest
+	local mode = State.Get("Mode") or "Campaign"
+	local modeInfo = Config.FindById(Config.Modes, mode)
+	-- the map win is counted first, on its own, before any reward: a fault further down (a chest, a quest, a
+	-- leaderboard) must never cost a player their unlock (Lemp 2026-12-01: two Magma Fortress wins and the Storm
+	-- Obelisk stayed locked). A challenge is the map's own waves too, so its win counts as a win of the map.
+	if won and (mode == "Campaign" or (modeInfo and modeInfo.Challenge)) then
+		local mapId = Config.Maps[State.Get("Map") or ""] and State.Get("Map") or "CursedForest"
+		for _, player in Players:GetPlayers() do
+			local ok, err = pcall(GameService.RecordMapWin, player, mapId, diff, mode == "Campaign")
+			if not ok then
+				warn("Map win not recorded for " .. player.Name .. ": " .. tostring(err))
+			end
+		end
+	end
 	local reward = math.floor((cleared * Config.GemsPerWave + (won and Config.GemsForWin or 0)) * diff.Gems * mapInfo.Gems
 		* (Config.WeeklyEvent().Gems or 1) + 0.5)
 	for _, player in Players:GetPlayers() do
@@ -164,8 +228,6 @@ function GameService.EndGame(won)
 			won and "won" or ("lost at wave " .. wave))
 		player:SetAttribute("LastReward", reward)
 	end
-	local mode = State.Get("Mode") or "Campaign"
-	local modeInfo = Config.FindById(Config.Modes, mode)
 	for _, player in Players:GetPlayers() do
 		local profile = DataService.Get(player)
 		SeasonService.LogRunEnded(player, State.Get("Map") or "", mode, cleared, won)
@@ -176,39 +238,6 @@ function GameService.EndGame(won)
 			if diff.Id == "Hard" or diff.Id == "Insane" or diff.Id == "Mythic" then
 				QuestService.Add(player, "WinHard", 1)
 			end
-		end
-		if profile and won and mode == "Campaign" then
-			profile.Cleared = profile.Cleared or {}
-			local mapId = State.Get("Map") or "CursedForest"
-			profile.Cleared[mapId] = profile.Cleared[mapId] or {}
-			if diff.Tier and diff.Tier > (profile.MythicBest or 0) then
-				profile.MythicBest = diff.Tier
-				player:SetAttribute("MythicBest", profile.MythicBest)
-				Remotes.Notify:FireClient(player, "Mythic " .. (diff.Tier + 1) .. " unlocked!", diff.Color)
-			end
-			-- the first win on this map (any difficulty) unlocks the towers that wait for it (Config.TowerUnlocked)
-			if next(profile.Cleared[mapId]) == nil then
-				for _, towerType in Config.TowerOrder do
-					local tower = Config.Towers[towerType]
-					if tower.UnlockMap == mapId and not (profile.Owned.Towers or {})[towerType] then
-						-- (after the difficulty line has faded: a phone shows one message at a time)
-						task.delay(3.6, function()
-							if player.Parent then
-								Remotes.Notify:FireClient(player, tower.DisplayName .. " unlocked! Build it in your next run", Color3.fromRGB(255, 215, 120))
-							end
-						end)
-					end
-				end
-			end
-			if not profile.Cleared[mapId][diff.Id] then
-				profile.Cleared[mapId][diff.Id] = true
-				for _, d in Config.Difficulties do
-					if d.Unlock == diff.Id then
-						Remotes.Notify:FireClient(player, d.Name .. " unlocked on " .. mapInfo.Name .. "!", d.Color)
-					end
-				end
-			end
-			DataService.Publish(player)
 		end
 		if profile and mode == "Endless" then
 			if cleared > (profile.BestEndless or 0) then

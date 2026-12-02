@@ -745,10 +745,10 @@ function EnemyService.Clear()
 end
 
 -- enemies of the run (the Outpost's training knight and the Queen's anchors don't count)
-function EnemyService.Count()
+function EnemyService.Count(aliveOnly)
 	local n = 0
 	for _, e in active do
-		if not e.stats.Dummy and not e.stats.Ward then
+		if not e.stats.Dummy and not e.stats.Ward and not (aliveOnly and e.dead) then
 			n += 1
 		end
 	end

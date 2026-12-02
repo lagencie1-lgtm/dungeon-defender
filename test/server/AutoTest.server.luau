@@ -52,6 +52,51 @@ step("towers unlock by play", function()
 	assert(ok == false and tostring(why):find("Win Cursed Forest"), "a locked Ballista could be built")
 end)
 
+-- a won Magma Fortress run unlocks the Storm Obelisk and is saved on the player (Lemp 2026-12-01: two wins on live v78
+-- and it stayed locked); a challenge win counts as a map win; an old save that beat a map's boss gets the map counted
+step("magma win unlocks the storm obelisk", function()
+	local HttpService = game:GetService("HttpService")
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" and not State.Get("LoadingRun") then
+			break
+		end
+		task.wait(0.5)
+	end
+	local p = DataService.Get(player)
+	local savedCleared, savedOwned = p.Cleared, p.Owned.Towers.StormObelisk
+	p.Cleared, p.Owned.Towers.StormObelisk = {}, nil
+	local ok, err = pcall(function()
+		for _, mode in { "Campaign", "Pacifist" } do
+			p.Cleared = {}
+			State.Set("Map", "MagmaFortress")
+			State.Set("Mode", mode)
+			State.Set("Difficulty", "Normal")
+			GameService.StartRun()
+			task.wait(1)
+			assert(State.Get("Map") == "MagmaFortress", mode .. ": the Magma run is on " .. tostring(State.Get("Map")))
+			GameService.EndGame(true)
+			assert(State.Get("State") == "Won", mode .. ": the run didn't end as won")
+			local shown = HttpService:JSONDecode(player:GetAttribute("Cleared") or "{}")
+			log(mode, "magma win: profile", HttpService:JSONEncode(p.Cleared), "screen", player:GetAttribute("Cleared"))
+			assert(type(p.Cleared.MagmaFortress) == "table" and p.Cleared.MagmaFortress.Normal, mode .. ": Magma win not saved")
+			assert(Config.TowerUnlocked("StormObelisk", shown, {}), mode .. ": the screen still shows the Storm Obelisk locked")
+			GameService.ToOutpost()
+			task.wait(0.5)
+		end
+		-- an old save: the Golem beaten, no Magma win counted
+		local old = DataService.FixUp({ BossFirst = { MoltenGolem = true }, Cleared = { CursedForest = { Normal = true } } })
+		assert(old.Cleared.MagmaFortress and old.Cleared.MagmaFortress.Easy, "old save with the Golem beaten not repaired")
+		assert(not old.Cleared.MagmaFortress.Normal, "the repair opened Hard")
+		assert(old.Cleared.CursedForest.Normal, "the repair lost a real win")
+		local fresh = DataService.FixUp({})
+		assert(next(fresh.Cleared) == nil, "a new save got a map win")
+	end)
+	p.Cleared, p.Owned.Towers.StormObelisk = savedCleared, savedOwned
+	State.Set("Mode", "Campaign")
+	DataService.Publish(player)
+	assert(ok, err)
+end)
+
 step("give gold and unlocks", function()
 	local p = DataService.Get(player)
 	p.Gold = 100000

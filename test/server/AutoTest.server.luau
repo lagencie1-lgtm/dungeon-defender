@@ -176,7 +176,9 @@ function testBarricade()
 	end
 	local goblins = {}
 	for i = 1, 6 do
-		table.insert(goblins, EnemyService.Spawn("Goblin", 60, math.max(0, d - 20 - i * 2)))
+		local g = EnemyService.Spawn("Goblin", 60, math.max(0, d - 20 - i * 2))
+		g.healthMultiplier = 1 -- (tough so the towers can't kill them, but they hit the wall like wave 1 goblins)
+		table.insert(goblins, g)
 	end
 	Clock.scale = 4
 	local waited = 0
@@ -210,13 +212,44 @@ function testBarricade()
 	assert(passed == 0, "goblins walked through the barricade")
 	assert(stopped >= 3, "goblins did not stop at the barricade")
 	assert(hurt < wall:GetAttribute("MaxHealth"), "the goblins did not hurt the barricade")
-	-- a hero standing next to it repairs it faster than the goblins hurt it
+	-- (Lemp 2026-12-01: "one barricade holded everything all game long") the pile takes it down at the rate
+	-- Config.WallHit gives, and a hero standing beside it doesn't heal it
+	Clock.scale = 1 -- (real speed from here: at 4x the pile would break the level 1 wall before the upgrades below)
+	-- (counted before the hero walks up: goblins next to the hero may turn on him)
+	local expected = 0
+	for _, e in goblins do
+		if not e.dead and e.bashing then
+			expected += Config.WallHit(e.name, e.healthMultiplier) * ((e.pileRow or 0) == 0 and 1 or Config.Barricade.PileShare)
+		end
+	end
+	local fromHealth, fromTime = wall:GetAttribute("Health"), Clock.now
 	if root then
 		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
 	end
-	task.wait(2)
-	log("barricade repaired to", wall:GetAttribute("Health"), "repairing", wall:GetAttribute("Repairing"))
-	assert(wall:GetAttribute("Repairing") == true, "the hero near it does not repair it")
+	task.wait(1.5)
+	local rate = (fromHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - fromTime)
+	log("barricade: smashed at", math.floor(rate), "health/s (expected about", math.floor(expected), "), hero beside it,",
+		"repairing", wall:GetAttribute("Repairing"))
+	assert(wall:GetAttribute("Repairing") ~= true and rate > 0, "the barricade healed while the pile smashed it")
+	assert(rate > expected * 0.5, "the pile hurts the barricade too slowly")
+	-- the balance rule (Config.Barricade.BreakBy): a front row of goblins on Normal breaks a fresh level 1 wall at wave 1
+	-- and a fresh level 3 wall at the last wave in under BreakBy seconds (no towers, no repairs)
+	local lastWave = 0
+	for _, m in Config.Maps do
+		lastWave = math.max(lastWave, #(m.Waves or {}))
+	end
+	local row = Config.Barricade.Abreast
+	local tower = Config.Towers.Barricade
+	local first = tower.Levels[1].Health / (row * Config.WallHit("Goblin", 1))
+	local lateGrowth = 1 + (lastWave - 1) * Config.WaveHealthGrowth
+	local strongest = tower.Levels[3].Health
+	for _, b in tower.Branches do
+		strongest = math.max(strongest, b.Health or 0)
+	end
+	local last = strongest / (row * Config.WallHit("Goblin", lateGrowth))
+	log("barricade balance: a goblin front row breaks level 1 at wave 1 in", math.floor(first * 10) / 10,
+		"s, the strongest level 3 at wave", lastWave, "in", math.floor(last * 10) / 10, "s (rule: under", Config.Barricade.BreakBy, ")")
+	assert(first <= Config.Barricade.BreakBy and last <= Config.Barricade.BreakBy, "the barricade holds a pile too long")
 	-- level 2, then level 3 needs a branch
 	assert(TowerService.Upgrade(player, wall), "upgrade to level 2 failed")
 	local plain, why = TowerService.Upgrade(player, wall)
@@ -286,6 +319,19 @@ function testBarricade()
 	end
 	TowerService.Upgrade(player, wall)
 	assert(TowerService.Upgrade(player, wall, "Rootwall"), "Rootwall upgrade failed")
+	-- a dented wall never heals while it stands, not even with the hero beside it (Lemp 2026-12-01: "only let
+	-- barricade repair when its actually broken")
+	TowerService.Stun(wall.PrimaryPart.Position, 6, 0.1)
+	local dented = wall:GetAttribute("Health")
+	if root then
+		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
+	end
+	task.wait(1.5)
+	log("barricade dented to", dented, "with the hero beside it:", wall:GetAttribute("Health"))
+	assert(wall:GetAttribute("Health") <= dented, "a standing barricade healed itself")
+	if root then
+		root.CFrame = CFrame.new(pts[1] + Vector3.new(0, 6, 0))
+	end
 	local slowed = EnemyService.Spawn("Goblin", 60, wall:GetAttribute("PathDistance") - 8)
 	task.wait(0.5)
 	log("rootwall: slow", slowed.slowFactor)

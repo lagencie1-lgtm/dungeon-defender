@@ -1401,7 +1401,7 @@ function TowerService.AddWall(model, t, spot)
 	model:SetAttribute("PathDistance", spot.Distance) -- (the build preview keeps barricades apart with it)
 	t.wall = wall
 	wall.OnHit = function(enemy, dt)
-		TowerService.HurtWall(t, (Config.ContactDamage[enemy.name] or 5) * WALL.HitScale * dt)
+		TowerService.HurtWall(t, Config.WallHit(enemy.name, enemy.healthMultiplier) * dt)
 		local now = Clock.now
 		-- a dull knock now and then, not on every hit (6A: rare and small)
 		if now >= (wall.nextKnock or 0) then
@@ -1447,27 +1447,8 @@ runWall = function(t, dt)
 		end
 		return
 	end
-	-- a hero standing near repairs it (no button to hold: phone and controller friendly)
-	if wall.Health < wall.MaxHealth then
-		local near = false
-		for _, player in Players:GetPlayers() do
-			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-			if root and (flat(root.Position) - flat(t.position)).Magnitude <= WALL.RepairRange then
-				near = true
-				break
-			end
-		end
-		if near then
-			wall.Health = math.min(wall.MaxHealth, wall.Health + wall.MaxHealth * WALL.RepairRate * dt)
-			if wall.Health >= wall.MaxHealth * 0.3 then
-				wall.warned = false
-			end
-		end
-		if near ~= wall.repairing then
-			wall.repairing = near
-			t.model:SetAttribute("Repairing", near)
-		end
-	end
+	-- (no repairs while it stands, Lemp 2026-12-01: "only let barricade repair when its actually broken". Damage
+	-- adds up over the waves; a broken wall comes back only through the paid Rebuild)
 	-- Rootwall: the lane in front of it walks at half speed
 	local stats = wallStats(t)
 	if stats.Slow and stats.Range and stats.Range > 0 then

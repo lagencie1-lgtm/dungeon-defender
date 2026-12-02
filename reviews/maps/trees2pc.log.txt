@@ -1,0 +1,27 @@
+[MAPTOUR] 1795649313004 ok CursedForest first spot at -6, -8: free, 4 studs from the spawn, 6 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1795649313005 ok CursedForest Keep Hill: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1795649313010 ok CursedForest North Bank: top 5.00..5.00 (wanted 5)
+[MAPTOUR] 1795649313013 ok CursedForest South Bank: top 5.00..5.00 (wanted 5)
+[MAPTOUR] 1795649313016 ok CursedForest Portal Rise: top 4.02..4.07 (wanted 4)
+[MAPTOUR] 1795649313019 ok CursedForest Witchwater: 26 of 26 spots are liquid, surface -1.29..-1.09 (Water 26)
+[MAPTOUR] 1795649313019 ok CursedForest placement: 44 things in 11 sets, 0 stand alone 
+[MAPTOUR] 1795649313099 ok CursedForest outline: the lane keeps 18 studs from it, 1334 spots of rise checked, least room under the camera's line 1.8 at 10, -80 (19 out, ground 16.0)
+[MAPTOUR] 1795649313104 ok CursedForest lane: ground 0.00..4.00, biggest step 0.80 per 2 studs, furthest from the plan 1.38
+[MAPTOUR] 1795649313562 ok CursedForest beside the lane (8.5 to 18 studs): 46% of the ground takes a defender, room for about 102
+[MAPTOUR] 1795649313562 CursedForest field: A bush is in the way 0%, A column is in the way 0%, A tree is in the way 3%, A wall is in the way 6%, Can't build on the path 14%, Can't build on water 1%, Mushrooms are in the way 0%, The bridge is in the way 1%, The standing stones are in the way 1%, The tower is in the way 0%, The well is in the way 0%, Too bumpy here 6%, Too close to another defender 1%, Too close to the edge 49%, Too close to the portal 1%, Too close to the water 1%, Too rocky here 1%, ok 17%
+[MAPTOUR] 1795649326018 shot CursedForest hero
+[MAPTOUR] 1795649326018 start CursedForest camera looks to bearing 40 hero faces bearing 39 at -2.977400541305542, 7.982515335083008, -14.797160148620605
+[MAPTOUR] 1795649328850 shot CursedForest plan
+[MAPTOUR] 1795649331467 shot CursedForest overview
+[MAPTOUR] 1795649334132 shot CursedForest lane1
+[MAPTOUR] 1795649336799 shot CursedForest lane2
+[MAPTOUR] 1795649339466 shot CursedForest lane3
+[MAPTOUR] 1795649342131 shot CursedForest lane4
+[MAPTOUR] 1795649344683 shot CursedForest lane5
+[MAPTOUR] 1795649347283 shot CursedForest lane6
+[MAPTOUR] 1795649349948 shot CursedForest lane7
+[MAPTOUR] 1795649352551 shot CursedForest yard
+[MAPTOUR] 1795649355217 shot CursedForest bridge
+[MAPTOUR] 1795649357796 DONE PASS 0 failures
+
+errors:

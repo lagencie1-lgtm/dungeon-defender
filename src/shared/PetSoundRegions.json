@@ -1,0 +1,17 @@
+{
+  "slot": 0.5,
+  "starts": {
+    "Slimey": 0.0,
+    "Leafling": 2.0,
+    "Stonepup": 4.0,
+    "MossKitten": 6.0,
+    "Glowbug": 8.0,
+    "EmberFox": 10.0,
+    "CrystalOwl": 12.0,
+    "MiniGolem": 14.0,
+    "BabyDragon": 16.0,
+    "StarUnicorn": 18.0,
+    "Phoenix": 20.0,
+    "VoidDrake": 22.0
+  }
+}

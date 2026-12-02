@@ -55,19 +55,21 @@ function LootService.DropGems(position, amount)
 	gems[p] = { amount = amount, dropped = os.clock(), base = base }
 end
 
-local function give(player, amount, from)
+local function give(player, amount, from, petPickup)
 	DataService.AddGems(player, amount)
-	Sound.Play("Coin", from)
+	if not petPickup then -- the fetching pet voices its whole load once
+		Sound.Play("Coin", from)
+	end
 end
 
-local function collect(part, player)
+local function collect(part, player, petPickup)
 	local g = gems[part]
 	gems[part] = nil
 	if not g then
 		return
 	end
 	if player then
-		give(player, g.amount, part.Position)
+		give(player, g.amount, part.Position, petPickup)
 	else
 		for _, p in Players:GetPlayers() do
 			give(p, g.amount, part.Position)
@@ -91,11 +93,11 @@ function LootService.GemsNear(position, radius)
 	return found
 end
 
-function LootService.TakeGem(part, player)
+function LootService.TakeGem(part, player, carrier)
 	if not gems[part] then
 		return false
 	end
-	collect(part, player)
+	collect(part, player, carrier ~= nil)
 	return true
 end
 

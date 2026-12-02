@@ -245,16 +245,17 @@ local function fetchStep(player, pet, root)
 		-- grab: whatever is still lying there (someone may have walked over it) goes into the backpack now
 		local best = nil
 		local carriesGear = false
+		local carrier = modelOf(player, pet.id)
 		for _, piece in load do
 			claimed[piece.gem or piece.dropId] = nil
 			if not player.Parent then
 				continue
 			end
 			if piece.gem then
-				if LootService.TakeGem(piece.gem, player) then
+				if LootService.TakeGem(piece.gem, player, carrier) then
 					best = best or GEM_COLOR
 				end
-			elseif ItemService.TakeDrop(player, piece.dropId, modelOf(player, pet.id)) then
+			elseif ItemService.TakeDrop(player, piece.dropId, carrier) then
 				carriesGear = true -- (the item itself rides on the pet: Loot.client.luau)
 			end
 		end

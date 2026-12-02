@@ -5,7 +5,7 @@
 param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300)
 $ErrorActionPreference = "Stop"
 # one Studio run at a time on this PC (shared with the pets thread): tools\studio.lock, stale after 25 minutes
-$lockFile = Join-Path (Split-Path $PSScriptRoot -Parent) "tools\studio.lock"
+$lockFile = "C:\Projects\RealmGuardians\tools\studio.lock"   # (the shared lock; this is a publish worktree)
 while ((Test-Path $lockFile) -and ((Get-Date) - (Get-Item $lockFile).LastWriteTime).TotalMinutes -lt 25) {
     Write-Output "waiting for the Studio lock: $(Get-Content $lockFile -Raw)"
     Start-Sleep 60

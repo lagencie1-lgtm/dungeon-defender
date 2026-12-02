@@ -780,7 +780,9 @@ Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept)
 	local r = rarityOf(item)
 	-- a boss's own reward says whose it is (Config.BossRewards)
 	local boss = item.boss and Config.Enemies[item.boss]
-	chestTitle.Text = boss and string.upper(boss.DisplayName .. "'s reward") or "VICTORY CHEST"
+	-- (a chest from a boss kill is not the end of the run: the rest of the wave still has to be beaten. "VICTORY CHEST"
+	-- made Lemp take it and leave, 2026-12-02, and the Magma win never counted)
+	chestTitle.Text = boss and string.upper(boss.DisplayName .. "'s reward") or "BOSS CHEST"
 	chestPanel.Visible = true
 	chestRarity.Text = "..."
 	chestName.Text = ""

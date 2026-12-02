@@ -84,7 +84,11 @@ local function onKilled(enemy, player)
 		QuestService.AddAll("LootGoblin", 1)
 	end
 	if stats.Boss then
-		notify("The " .. stats.DisplayName .. " has been absolutely bonked!", Color3.fromRGB(255, 220, 90))
+		-- the run is only won when the whole last wave is gone: say so, or the boss chest reads as the win
+		-- (the boss is often not the last one out: the Golem's knights come after him)
+		local more = EnemyService.Count(true) > 0
+		notify("The " .. stats.DisplayName .. " has been absolutely bonked!" .. (more and " Beat the rest of the wave to win" or ""),
+			Color3.fromRGB(255, 220, 90))
 		ItemService.VictoryChest(State.Get("Difficulty"))
 		if Config.BossRewards[enemy.name] then
 			for _, p in Players:GetPlayers() do

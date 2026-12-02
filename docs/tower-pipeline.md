@@ -15,9 +15,47 @@ kid sees the level from across the lane on a phone. Glow only at the top level.
 | Frost Crystal | one ice shard on a frosted stone | a crystal cluster with a silver ring | a tall crown of crystals around a floating core that glows | pale stone, ice blue, silver |
 | Storm Obelisk | a short rune stone | a carved obelisk with a copper rod | a tall obelisk with a floating storm orb and copper coils | slate, copper, storm violet |
 | Ballista | a light wooden bow on a stand | a heavier ballista with iron arms | a double ballista on a stone bastion with a crank and banners | oak, iron, crimson |
+| Oak Barricade (on the path, 2026-11-24) | three oak logs between sharpened posts, rope lashing | four logs, iron-banded posts, a round shield crest | branch: Thornwall (stakes pointing out at the enemies, braces behind) or Rootwall (roots over the wall and the road, moss, a sapling) | oak, rope, iron, red-brown tips / moss green |
+
+The Oak Barricade stands across the path instead of on a plinth: `art/blender/tower_barricade_detail.py -- out.fbx
+<l1|l2|thorn|root>`, sheet `python art/make_tower_sheets.py barricade` (four looks, cut into
+`art/ref3d/tower_barricade_<l1|l2|thorn|root>.png`). Its plan view stays centred on the wall line (the game centres
+the model's box on the path).
 
 Rules: same footprint at every level (it stands on the same plinth and keeps its spot), height grows about 15% per
 level, the turning head and the muzzle stay separate nodes on the game's pivots, feet on the ground (test/ground).
+
+### What the player sees change in the shot (2026-11-24, research brief: "each level looks different and fights visibly differently")
+
+Where a level adds a visible weapon, the shot comes from it. Damage per second stays exactly as it was: the damage of
+one shot is split across the visible weapons (src/server/TowerService.luau `shoot`). Nothing is rebalanced.
+
+| Tower | Level 1 | Level 2 | Level 3 |
+|---|---|---|---|
+| Ranger | one archer draws and looses an arrow | one archer, the same | both archers draw and loose, an arrow each, 0.12 s apart, half the damage each |
+| Flame Cannon | the mortar kicks and lobs a fire shell | the bronze cannon, the same shot | the two barrels fire in turn, half a cooldown apart, half the damage each; each blast still sets goblins burning |
+| Frost Crystal | a frost ring spreads from the tower and slows | the same ring, more slow | the same ring; the orb glows (no separate shot) |
+| Storm Obelisk | lightning leaps from the rune | from the rod's tip | from the orb between the horns, then goblin to goblin |
+| Ballista | one bolt | one heavier bolt | the two ballistae loose a bolt each, a quarter second apart, half the damage each |
+
+Each level's muzzles come from the builders' MUZZLE lines (`LEVEL_LOOKS[...].Muzzles` for the two-weapon levels).
+
+### Visible while art loads, and on low effects (2026-11-24)
+
+- **Preload:** as the models load on the server, ArtService writes each tower look's mesh and texture ids to
+  `ReplicatedStorage.TowerAssets`; `src/client/TowerStandIn.client.luau` fetches them all (ContentProvider:PreloadAsync)
+  as a run starts loading.
+- **Stand-in:** every placed tower carries a `StandIn` model (TowerService `setStandIn`): a body, a top and a weapon
+  block in the tower's own colours, its footprint and its look's height. Each client shows it until that look's meshes
+  and textures are fetched, then hides it (no pop: same footprint and height). Upgrades set a new one for the new look.
+  It gives way 0.8 s after the meshes are in even if a texture is still on its way, and 1.5 s after the look appears
+  at the latest (the film caught it standing beside a freshly uploaded ballista whose paint was still processing).
+- **Measured in the film** (Studio on Lemp's PC; its asset cache is warm, a phone's first run will be slower):
+  stand-in drawn 0.05-0.10 s after the tap, swapped for the real look 0.37-0.65 s after it (gates 0.3 s and 1 s).
+- **Low effects:** a LocalScript may not set Roblox's graphics level ("lacking capability RobloxScript"), so the
+  film's low-effects pictures are an approximation: shadows and every post effect (bloom, sun rays, colour grading,
+  depth of field) turned off on that client. Materials and draw distance, which graphics level 1 also lowers, cannot be
+  changed from a script.
 
 ## The pipeline, per tower (Blender from code, no Tripo; Lemp 2026-11-23)
 
@@ -56,6 +94,49 @@ stay the Tripo models they are; every tower is built in Blender from code.
 8. **Judged** on the phone view in a real run (film rig, Gemini) and by Lemp.
 
 Pilot: the Ranger, all three levels, end to end, before the other four.
+
+### Pose against the object's layout (coordinator 2026-11-24, Ballista round 4)
+
+A pose fitted to one painting angle must also satisfy the object's physical layout, named per weapon type and checked
+by a gate in the builder; the outline search may change only what the layout leaves free (yaw, size, pitch within
+the weapon's range), never the layout itself. Round 3 rolled the Ballista's bow upright to match the painting's C
+shape: from that one angle it fitted, from every other side it read as a hoop.
+
+| Weapon | Layout the gate checks |
+|---|---|
+| Ballista | bow arms within 15 degrees of the stock's top plane, left and right mirror images (tips' offset < 0.02), span 0.8-1.0 of the stock, string from both tips to the notch, bolt on the stock (`LAYOUT` in `tower_ballista_detail.py`, the build stops on a fail) |
+| Flame Cannon | barrel bore along the barrel's axis, twin barrels mirror images |
+| Storm Obelisk | obelisk upright (axis within 5 degrees of vertical), rings level |
+| Frost Crystal | crystals grow upward from the base, none below the plinth's top |
+
+The weapon's own colours come from the painting's weapon region (gate: `scripts/weapon_colour.py`, median dE <= 10);
+the painter repaints only what the painting doesn't show, so the weapon atlas keeps its painting-measured colours.
+
+### Fits the phone screen; no towering level 3 (coordinator 2026-11-26)
+
+Two rules in `scripts/tower_rules.py`, from the film's phone view at the run camera (`Config.RunCamera`, 32 degrees,
+20.5 studs, aim 3 up), with the tower placed at the film's spot:
+- **Fits the screen:** the top of the tower's outline (roof tip, finial, flag) is at least 5 % of the screen's height
+  below the top edge. Measured before the fix: the other towers 16.8-43.4 %; the Ranger's levels 2 and 3 touched the
+  edge (0.4 %, roof cut off).
+- **No towering level 3:** no tower's level 3 is more than 1.3 times as tall as the tallest other tower's level 3
+  (heights from `LEVEL_LOOKS` in TowerService). Before: Ranger 19.64 studs, 1.64 times the Storm Obelisk's 11.96.
+At this camera about 4.25 % of the screen's height per stud of tower height near the top (from the Frost and Storm
+levels), so a tower near the film's spot needs to stay under about 14.8 studs. The Ranger's level 2 went from 15.63
+to about 14.4 studs and level 3 from 19.64 to about 14.6 (walls lower, roofs flatter, the level 3 tower narrower by
+0.78 so its proportions still match the painting: outline 71.7 -> 86.8 %), the archers moved down with the balcony.
+
+### No face read (coordinator 2026-11-26)
+
+Kit-built towers don't turn in the game (no turners), so the pose built in Blender is what players see. A barrel's
+mouth seen from the run camera is an ellipse whose short-to-long ratio is |cos| of the angle between the barrel and
+the view. Two or more bore openings of one level above 0.8 (nearly face-on circles side by side) read as a face with
+goggles, and `scripts/tower_rules.py` fails them. The Flame Cannon builder writes each bore's axis and mouth to
+`art/models/tower_flame_l<n>_bores.json`; the rule reads those with the film's camera (horizontal 0.6, 0, 0.8 and
+`Config.RunCamera`'s pitch). Before: the Flame Cannon's level 3 at 0.91 and 0.91; after (barrels turned to the right
+and raised 32 degrees): 0.61 and 0.61. `scripts/tower_rules.py` also reports each level's gold share (vivid gold-hued
+pixels of its outline in the phone view), measured, not a gate. `scripts/level_overlap.py` estimates the film's
+level overlaps offline from fast builds (it reads a few points higher than the film).
 
 ## Tools
 
@@ -96,3 +177,21 @@ temporary mesh with one atlas (`art/blender/archer_project.py pack`), runs the p
 humanoid wording of the no-face prompt), `align` and `project` on it unchanged, then cuts the atlas back into the
 parts' own pictures. The bow and quiver are not sent to the painter and keep their paint. The face keeps the front
 painting only: eyes, brows and mouth are the `_keep.png` marks.
+
+**Towers: tried and stopped (coordinator 2026-11-24, round C).** The pets' pass lost to the towers' current paint on
+every level tried, on colour dE against the level's painting and on the detail measure:
+
+| Level | colour dE before -> after | detail ratio before -> after |
+|---|---|---|
+| Ranger 1 | 9.6 -> 15.9 | 1.07 -> 0.78 |
+| Ranger 2 | 10.5 -> 13.1 | 1.05 -> 0.94 |
+| Ranger 3 | 9.1 -> 12.8 | 0.98 -> 0.80 |
+| Flame Cannon 1 | 14.7 -> 17.3 | 1.27 -> 0.88 |
+| Flame Cannon 2 | 15.6 -> 16.9 | 1.23 -> 0.88 |
+
+Why: four views see too little of a tower straight on. Only 20 to 37 % of the surface got direct paint; the rest got
+the painter's tone (a colour grade of the old paint), which flattens it. Twelve views (8 round, 4 from above,
+`art/blender/project12.py`, `scripts/tower_painterly12.py`, checked with the renders themselves as the painting) still
+see only 13 % of Flame Cannon level 2's atlas within the facing needed: much of a tower's surface is under roofs,
+between parts and inside. Towers keep their paint; the pass stays a pet and archer tool. Results:
+`reviews/towers/painterly/`.

@@ -38,12 +38,19 @@ local function defaultProfile()
 		DailyStreak = 0,
 		Gold = 0, -- earned only by playing, never bought
 		Scrap = 0, -- from salvaging gear
+		PetDust = 0, -- from recycling spare pets; buys a pet of your choice (never sold)
 		Items = {}, -- the backpack: a list of items (see shared/Items)
 		Gear = {}, -- [slot] = id of the equipped item
 		Heroes = {}, -- [heroId] = { Level, Xp, Points = { Power, Vitality, Command, Engineering } }
 		SelectedHero = "Swordmaster",
 	}
 end
+
+-- what the Storm Obelisk and Ballista cost in gems before they unlocked by play (refunded once, see fixUp)
+local TOWER_GEM_PRICES = { StormObelisk = 60, Ballista = 100 }
+
+-- each map's final boss (Config.Maps waves): beating it shows the player has fought through that map
+local BOSS_MAPS = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves" }
 
 -- fill in anything an older save is missing
 local function fixUp(data)
@@ -70,10 +77,56 @@ local function fixUp(data)
 	if type(data.Equipped) ~= "table" then
 		data.Equipped = fresh.Equipped
 	end
+	-- 2026-11-30: towers unlock by play now, not with gems. Whoever bought one keeps it and gets its gems back, once.
+	if not data.TowerGemsRefunded then
+		data.TowerGemsRefunded = true
+		local back = 0
+		for towerType, price in TOWER_GEM_PRICES do
+			if data.Owned.Towers[towerType] == true then
+				back += price
+			end
+		end
+		if back > 0 then
+			data.Gems = (tonumber(data.Gems) or 0) + back
+			data.TowerGemsBack = back -- told once on join (load), then cleared
+		end
+	end
 	for _, slot in GearLooks.Slots do
 		if type(data.Owned[slot.Id]) ~= "table" then
 			data.Owned[slot.Id] = {}
 		end
+	end
+	-- 2026-12-01: wins on Magma Fortress were not counted, so the Storm Obelisk stayed locked (Lemp won it twice).
+	-- A player who already beat a map's final boss gets that map counted as won, which unlocks its tower. It is
+	-- marked as an Easy win: Easy is always open, so this opens nothing else (Hard still needs a Normal win).
+	if type(data.Cleared) ~= "table" then
+		data.Cleared = {}
+	end
+	if type(data.BossFirst) == "table" then
+		for bossName, mapId in BOSS_MAPS do
+			if data.BossFirst[bossName] == true then
+				if type(data.Cleared[mapId]) ~= "table" then
+					data.Cleared[mapId] = {}
+				end
+				if next(data.Cleared[mapId]) == nil then
+					data.Cleared[mapId].Easy = true
+					data.MapWinsRepaired = data.MapWinsRepaired or {}
+					table.insert(data.MapWinsRepaired, mapId)
+				end
+			end
+		end
+	end
+
+	-- the wardrobe keeps the look of everything already in the backpack (saves from before the wardrobe)
+	if type(data.Items) == "table" then
+		for _, item in data.Items do
+			local kind, id = GearLooks.FoundId(item)
+			if kind then
+				data.Owned[kind][id] = true
+			end
+		end
+	end
+	for _, slot in GearLooks.Slots do
 		local owned = data.Owned[slot.Id]
 		owned[slot.Default] = true
 		for _, look in GearLooks.Items[slot.Id] do
@@ -152,12 +205,42 @@ local function load(player)
 	for _, callback in DataService.OnLoaded do
 		task.spawn(callback, player, profiles[player])
 	end
+	local repaired = profiles[player].MapWinsRepaired
+	if repaired then
+		profiles[player].MapWinsRepaired = nil
+		local names = {}
+		for _, towerType in Config.TowerOrder do
+			local tower = Config.Towers[towerType]
+			if tower.UnlockMap and table.find(repaired, tower.UnlockMap) and not profiles[player].Owned.Towers[towerType] then
+				table.insert(names, tower.DisplayName)
+			end
+		end
+		if #names > 0 then
+			task.delay(8, function()
+				if player.Parent then
+					Remotes.Notify:FireClient(player, table.concat(names, " and ") .. " unlocked! You already beat that map's boss",
+						Color3.fromRGB(255, 215, 120))
+				end
+			end)
+		end
+	end
+	local back = profiles[player].TowerGemsBack
+	if back then
+		profiles[player].TowerGemsBack = nil
+		task.delay(6, function()
+			Remotes.Notify:FireClient(player, "Defenders now unlock by winning maps. Your " .. back .. " gems are back!", Color3.fromRGB(120, 220, 255))
+		end)
+	end
 	if player:GetAttribute("SavesOff") then
 		task.delay(4, function()
 			Remotes.Notify:FireClient(player, "Saving is off in Studio (turn on API access to save gems)", Color3.fromRGB(200, 200, 200))
 		end)
 	end
 end
+
+-- saves still on their way to the store, per player: a reset waits for them, so an old save can't land
+-- after the delete and bring the progress (tutorial done, heroes, everything) back
+local saving = setmetatable({}, { __mode = "k" })
 
 local function save(player)
 	local p = profiles[player]
@@ -170,9 +253,11 @@ local function save(player)
 	if player:GetAttribute("SavesOff") or not store then
 		return
 	end
+	saving[player] = (saving[player] or 0) + 1
 	pcall(function()
 		store:SetAsync("player_" .. player.UserId, p)
 	end)
+	saving[player] -= 1
 end
 
 DataService.OnLoaded = {} -- functions called with (player, profile) once a profile is loaded
@@ -181,6 +266,9 @@ DataService.BeforeSave = {} -- functions called with (player, profile) just befo
 table.insert(DataService.BeforeSave, function(_player, profile)
 	profile.LastSeen = os.time()
 end)
+
+-- (for the autotest: what an old save looks like after loading)
+DataService.FixUp = fixUp
 
 function DataService.Publish(player)
 	publish(player)
@@ -196,9 +284,11 @@ function DataService.SaveNow(player)
 	if not p or player:GetAttribute("SavesOff") or player:GetAttribute("SaveLocked") or not store then
 		return false
 	end
+	saving[player] = (saving[player] or 0) + 1
 	local ok = pcall(function()
 		store:SetAsync("player_" .. player.UserId, p)
 	end)
+	saving[player] -= 1
 	return ok
 end
 
@@ -222,6 +312,17 @@ function DataService.AddGems(player, amount)
 	end
 	p.Gems += amount
 	publish(player)
+end
+
+-- the wardrobe: keeps the look of a gear item the player picked up (GearLooks Found looks). Returns true when it is new.
+function DataService.NoteFoundLook(player, item)
+	local p = profiles[player]
+	local kind, id = GearLooks.FoundId(item)
+	if not p or not kind or p.Owned[kind][id] then
+		return false
+	end
+	p.Owned[kind][id] = true
+	return true
 end
 
 function DataService.Owns(player, kind, id)
@@ -252,10 +353,8 @@ local function findItem(kind, id)
 	elseif kind == "Titles" then
 		local item = Config.FindById(Config.Titles, id)
 		return item, item and item.Price
-	elseif kind == "Towers" then
-		local item = Config.Towers[id]
-		return item, item and item.UnlockGems
 	end
+	-- (towers are not sold: they unlock by winning a map, Config.TowerUnlocked)
 	return nil, nil
 end
 
@@ -265,6 +364,9 @@ local function buy(player, kind, id)
 	end
 	local p = profiles[player]
 	local item, price = findItem(kind, id)
+	if item and item.Found then
+		return false, "This look comes from gear drops"
+	end
 	if not p or not item or not price then
 		return false, "Unknown item"
 	end
@@ -313,21 +415,21 @@ end
 -- Codes box: RESETMYSAVE, then once more within a minute to confirm. Deletes the whole save (and the Endless
 -- leaderboard entry) and sends the owner out, so the next join starts like a brand-new player. For every other
 -- player the code simply doesn't exist. Robux game passes come back by themselves; bought gems do not.
-local resetAsked = {} -- [player] = when they typed it the first time
-local function ownerReset(player)
-	local isOwner = game.CreatorType == Enum.CreatorType.User and game.CreatorId == player.UserId
-	if not isOwner and not game:GetService("RunService"):IsStudio() then
-		return false, "That code doesn't exist (yet)"
+local resetAsked = setmetatable({}, { __mode = "k" }) -- [player] = when they typed it the first time
+
+-- deletes the whole save (and the Endless leaderboard entry) and sends the player out a moment later
+local function wipeSave(player)
+	if player:GetAttribute("SavesOff") or not (storeOk and store) then
+		-- Studio without API access: nothing is ever saved, so every join already starts as a new player
+		return false, "Saving is off here (Studio), so every join already starts fresh"
 	end
-	local asked = resetAsked[player]
-	if not asked or os.clock() - asked > 60 then
-		resetAsked[player] = os.clock()
-		return false, "This DELETES all your progress. Type the code again within 1 minute to confirm"
-	end
-	resetAsked[player] = nil
 	player:SetAttribute("SaveLocked", true)
+	local waited = 0
+	while (saving[player] or 0) > 0 and waited < 15 do
+		waited += task.wait(0.2)
+	end
 	local ok = true
-	if storeOk and store and not player:GetAttribute("SavesOff") then
+	do
 		ok = pcall(function()
 			store:RemoveAsync("player_" .. player.UserId)
 		end)
@@ -339,12 +441,48 @@ local function ownerReset(player)
 		player:SetAttribute("SaveLocked", nil)
 		return false, "Couldn't reach the save right now. Try again in a moment"
 	end
+	print(("[DEV] %s reset their save"):format(player.Name))
 	task.delay(2, function()
 		if player.Parent then
 			player:Kick("Your save was reset. Join again to start fresh.")
 		end
 	end)
 	return true, "Save reset. Join again to start fresh"
+end
+
+local function ownerReset(player)
+	local isOwner = game.CreatorType == Enum.CreatorType.User and game.CreatorId == player.UserId
+	if not isOwner and not game:GetService("RunService"):IsStudio() then
+		return false, "That code doesn't exist (yet)"
+	end
+	local asked = resetAsked[player]
+	if not asked or os.clock() - asked > 60 then
+		resetAsked[player] = os.clock()
+		return false, "This DELETES all your progress. Type the code again within 1 minute to confirm"
+	end
+	resetAsked[player] = nil
+	return wipeSave(player)
+end
+
+-- The same reset from the developer panel (Lemp 2026-11-26: "add the reset to the dev panel"). DevService
+-- checks the developer first. Two presses: the first (confirm = false) only arms it, the second must come
+-- between 0.6 s (so a double tap can't do it by accident) and 10 s later.
+DataService.ResetConfirmSeconds = 10
+local panelResetAsked = setmetatable({}, { __mode = "k" })
+function DataService.ResetSave(player, confirm)
+	if not confirm then
+		panelResetAsked[player] = os.clock()
+		return true
+	end
+	local asked = panelResetAsked[player]
+	panelResetAsked[player] = nil
+	if not asked or os.clock() - asked > DataService.ResetConfirmSeconds then
+		return false, "Took too long. Press Reset again"
+	end
+	if os.clock() - asked < 0.6 then
+		return false, "Too fast. Press Reset again, then once more"
+	end
+	return wipeSave(player)
 end
 
 local function redeemCode(player, text)

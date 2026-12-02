@@ -1,12 +1,15 @@
 {
- "foot_r": 2.739,
- "foot_h": 0.752,
+ "foot_r": 3.694,
+ "foot_h": 0.949,
  "foot_n": 10,
- "ped_r0": 1.656,
- "ped_r1": 2.135,
- "ped_h": 3.258,
- "shard_h": 3.388,
- "shard_r": 0.596,
- "crown_r": 2.584,
- "orb_r": 1.135
+ "ped_r0": 2.8,
+ "ped_r1": 1.8,
+ "ped_h": 4.0,
+ "shard_h": 2.029,
+ "shard_r": 0.798,
+ "crown_r": 1.944,
+ "orb_r": 1.418,
+ "crown_r2": 2.6,
+ "shard_h2": 3.3,
+ "ring_r": 1.55
 }

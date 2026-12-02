@@ -1,0 +1,176 @@
+--- repo/tower_ballista_detail.py
++++ astra/tower_ballista_detail.py
+@@ -16,7 +16,11 @@
+ from mathutils import Matrix, Vector
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-sys.path.append(HERE)
++sys.path.insert(0, HERE)
++# This review copy shares the production paint/export modules, not the kit.
++SHARED = os.path.abspath(os.path.join(HERE, "..", "..", "..", "art", "blender"))
++if os.path.isdir(SHARED):
++    sys.path.append(SHARED)
+ args = sys.argv[sys.argv.index("--") + 1:]
+ out, level = args[0], int(args[1])
+ import sculpt as S  # noqa: E402
+@@ -26,14 +30,16 @@
+ rad = math.radians
+ IRON = (0.47, 0.42, 0.45)
+ ROPE = (0.93, 0.86, 0.68)
+-RED = (0.78, 0.16, 0.16)
+-CRIMSON = (0.7, 0.14, 0.17)
++RED = (0.42, 0.19, 0.16)
++CRIMSON = RED
+ # round 4: the weapon's own colours, measured off the paintings' weapons (the stock's dark warm wood about 120, 62, 30;
+ # its darker rail and bolt; the iron arms of levels 2 and 3 a warm grey): the repaint leaves the weapon alone
+ # (weapon gate, round 4: the rendered weapon came out 7-12 L* darker and a little more saturated (b* 32 against 25)
+ # than the painting's weapon: lighter and a touch greyer)
+-WEAPON_WOOD = (0.58, 0.38, 0.27)
+-WEAPON_DARK = (0.42, 0.27, 0.19)
++WEAPON_WOOD = (0.34, 0.22, 0.15)
++WEAPON_DARK = (0.24, 0.16, 0.12)
++BOLT_WOOD = (0.64, 0.48, 0.32)
++FITTING = (0.32, 0.27, 0.23)
+ # (round 5 weapon gate: level 1's wooden bow is a warm mid brown in the painting, the weapon came out greyer and
+ # darker (Lab 34.5 15 21 against 38.8 24 28) with dark-wood arms)
+ BOW_WOOD = (0.66, 0.34, 0.16)
+@@ -47,8 +53,12 @@
+ LAYOUT = []
+ BOWLINES = []
+ # round 2 (2026-11-24): the paintings' wood is a warm mid-dark brown (about 130, 72, 38), not the kit's pale pine
+-K.WOOD = (0.55, 0.32, 0.17)
+-K.WOOD_DARK = (0.38, 0.21, 0.11)
++K.WOOD = (0.34, 0.23, 0.16)
++K.WOOD_DARK = (0.29, 0.20, 0.14)
++# Astra point 2: pale neutral foundation / dark body / golden bow.
++# Keep red subordinate and fittings quiet; never reduce structural dimensions.
++K.STONE = (0.88, 0.82, 0.71)
++K.MORTAR = (0.65, 0.59, 0.49)
+ 
+ DEFAULTS = {
+     1: dict(foot_r=2.9, foot_h=0.8, foot_n=10, leg_h=2.2, leg_spread=1.2, bow_w=4.4, stock=4.6, aim=40, pitch=14, bend=1.0, thick=1.3, roll=65),
+@@ -138,10 +148,10 @@
+         K.block(name + "Stock", (0, 0, 0), (sw, st, sh), WEAPON_WOOD, key=None, tile=1.2, bevel=0.04 * st)
+         for e in (-1, 1):   # the groove: two rails along the top
+             K.block(name + f"Rail{e}", (e * sw * 0.36, st * 0.02, sh / 2 + 0.02 * st), (sw * 0.28, st * 0.92, 0.05 * st), WEAPON_DARK, key=None, tile=1.0, bevel=0.01 * st)
+-        for k in (-0.3, 0.12, 0.42):   # gold bands round the stock
+-            K.block(name + f"Band{k}", (0, st * k, 0.01 * st), (sw * 1.18, 0.05 * st, sh * 1.22), K.BRASS, key=None, tile=0.6, bevel=0.01 * st)
++        for k in (-0.3, 0.12, 0.42):   # full-size dark collars; no gold stripes
++            K.block(name + f"Band{k}", (0, st * k, 0.01 * st), (sw * 1.18, 0.05 * st, sh * 1.22), FITTING, key=None, tile=0.6, bevel=0.01 * st)
+         K.block(name + "Trigger", (0, -st * 0.45, -0.02 * st), (sw * 1.3, 0.12 * st, sh * 1.45), WEAPON_DARK, key=None, tile=0.8, bevel=0.02 * st)
+-        K.block(name + "TriggerPlate", (0, -st * 0.45, sh * 0.55), (sw * 1.34, 0.06 * st, 0.03 * st), K.BRASS, key=None, tile=0.6, bevel=0.005 * st)
++        K.block(name + "TriggerPlate", (0, -st * 0.45, sh * 0.55), (sw * 1.34, 0.06 * st, 0.03 * st), FITTING, key=None, tile=0.6, bevel=0.005 * st)
+         # round 5: the bow lies FLAT (the layout gate stays) but deeply curved, as painted: each arm leaves the stock's
+         # nose sideways and sweeps back in a strong arc, the whole bow close to a half circle seen from above (arc
+         # depth from the nose to the tips at least 0.4 of the span); arms thick at the centre (about 0.12 of the
+@@ -164,8 +174,8 @@
+             w_ = 0.18 * span * taper   # (round 5b: 1.5 times thicker, so the arc reads at phone size)
+             if LAMINATED:
+                 continue   # level 3 uses one joined strip below
+-            elif iron:   # flat, tapered iron
+-                K.block(name + f"Arm{i}", tuple(mid), (d.length * 1.1, w_, w_ * 0.6), IRON, (0, 0, yaw), key=None, tile=0.8, bevel=0.02 * span)
++            elif iron:   # L2 golden laminate over its existing iron-arm silhouette
++                K.block(name + f"Arm{i}", tuple(mid), (d.length * 1.1, w_, w_ * 0.6), BOW_WOOD_LIGHT, (0, 0, yaw), key=None, tile=0.8, bevel=0.02 * span)
+             else:      # squared timber
+                 K.block(name + f"Arm{i}", tuple(mid), (d.length * 1.1, w_, w_ * 0.9), BOW_WOOD_LIGHT, (0, 0, yaw), key=None, tile=0.8, bevel=0.02 * span)
+         if LAMINATED:
+@@ -173,7 +183,7 @@
+             assert 0.38 * math.cos(rad(45)) * 26 >= 4, "L3 limb below 4px target"   # (1 stud ~ 26 px at 720p)
+             l3_bow_strip(name + "Bow", pts, span)
+             l3_bow_strip(name + "Lamination", pts[2:-2], span, laminate=True)
+-        K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), K.BRASS if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
++        K.block(name + "BowBlock", (0, nose, ztop), (0.2 * span, 0.12 * span, 0.13 * span), (K.BRASS if LAMINATED else FITTING) if iron else WEAPON_DARK, key=None, bevel=0.02 * span)
+         notch = (0, -st * 0.38, ztop + 0.01 * st)
+         tips = (pts[0], pts[-1])
+         if LAMINATED:   # recurve: each tip flicks forward again in three short dark segments; the string hooks on the flick
+@@ -194,13 +204,13 @@
+                 K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, 0.036 * st, 0.036 * st, STRING_CREAM, verts=8, end=False)
+                 continue
+             if iron:
+-                K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.1 * span, 0.1 * span, 0.08 * span), TIP_DARK if level < 3 else K.BRASS, key=None, tile=0.6, bevel=0.015 * span)
++                K.block(name + f"Cap{tip.x:.1f}", tuple(tip), (0.1 * span, 0.1 * span, 0.08 * span), TIP_DARK if level < 3 else FITTING, key=None, tile=0.6, bevel=0.015 * span)
+             else:
+                 K.block(name + f"Lash{tip.x:.1f}", tuple(tip), (0.1 * span, 0.1 * span, 0.1 * span), TIP_DARK, key=None, bevel=0.015 * span)
+             K.limb(name + f"String{tip.x:.1f}", tuple(tip), notch, (0.02 if level < 3 else 0.012) * st, (0.02 if level < 3 else 0.012) * st, STRING_CREAM if level < 3 else ROPE, verts=8 if level < 3 else 6, end=False)
+         # the bolt in the groove, iron head out front, small red fletching at its tail
+         zb = sh / 2 + 0.03 * st
+-        K.limb(name + "Bolt", (0, -st * 0.38, zb), (0, st * 0.6, zb), 0.025 * st, 0.025 * st, WEAPON_DARK, verts=6, end=False)
++        K.limb(name + "Bolt", (0, -st * 0.38, zb), (0, st * 0.6, zb), 0.025 * st, 0.025 * st, BOLT_WOOD, verts=6, end=False)
+         K.cone(name + "Head", (0, st * (0.68 if level < 3 else 0.69), zb), 0.085 * st, 0.2 * st, STEEL, rot=(rad(-90), 0, 0), verts=4)
+         for s_ in (-1, 1):
+             K.block(name + f"Fletch{s_}", (s_ * 0.03 * st, -st * 0.3, zb + 0.035 * st), (0.012 * st, 0.13 * st, 0.07 * st), RED, (0, s_ * rad(32), 0), key=None, bevel=0.0)
+@@ -241,8 +251,8 @@
+         K.block(f"Cross{s}{base_z:.1f}", tuple(mid), ((q[1] - q[0]).length + 0.5 * scale, 0.34 * scale, 0.3 * scale), K.WOOD_DARK,
+                 (0, 0, A), key="wood_dark", tile=1.0, bevel=0.06)
+         for qq in q:
+-            K.ball(f"Bolt{s}{qq.x:.1f}{base_z:.1f}", tuple(qq + SIDE * (s * 0.24 * scale)), 0.13 * scale, K.BRASS, seg=8)
+-        K.ball(f"TopBolt{s}{base_z:.1f}", tuple(c + SIDE * (s * 0.24 * scale) + Vector((0, 0, base_z + h * 0.88))), 0.14 * scale, K.BRASS, seg=8)
++            K.ball(f"Bolt{s}{qq.x:.1f}{base_z:.1f}", tuple(qq + SIDE * (s * 0.24 * scale)), 0.13 * scale, FITTING, seg=12)
++        K.ball(f"TopBolt{s}{base_z:.1f}", tuple(c + SIDE * (s * 0.24 * scale) + Vector((0, 0, base_z + h * 0.88))), 0.14 * scale, FITTING, seg=12)
+     # top beam and low tie between the two A-frames
+     K.block(f"TopBeam{base_z:.1f}", (0, 0, base_z + h - 0.15 * scale), (0.4 * scale, side * 2 + 0.5 * scale, 0.32 * scale), K.WOOD_DARK,
+             (0, 0, A), key="wood_dark", tile=1.0, bevel=0.06)
+@@ -264,10 +274,10 @@
+     if level == 2:   # (coordinator 2026-11-24: level 2 stands on a raised timber platform, so it reads apart from level 1)
+         # (round 4: 1.2 tall, not 0.6: at 0.6 levels 1 and 2 were the same height and overlapped 84 % on the phone)
+         pw = P.get("plat_w", 3.6)   # (2026-11-26: wider, so level 2 reads apart from level 1 at phone size)
+-        K.block("Platform", (0, 0, fz + 0.6), (pw, pw, 1.2), K.WOOD, (0, 0, A), key="wood_dark", tile=1.2, bevel=0.1)
++        K.block("Platform", (0, 0, fz + 0.6), (pw, pw, 1.2), K.STONE, (0, 0, A), key=None, tile=1.2, bevel=0.1)
+         for k in range(4):
+             q = FWD * ((pw / 2 - 0.25) * (1 if k % 2 else -1)) + SIDE * ((pw / 2 - 0.25) * (1 if k < 2 else -1))
+-            K.block(f"PlatformCap{k}", (q.x, q.y, fz + 1.22), (0.5, 0.5, 0.14), K.BRASS, (0, 0, A), key=None, bevel=0.03)
++            K.block(f"PlatformCap{k}", (q.x, q.y, fz + 1.22), (0.5, 0.5, 0.14), K.STONE, (0, 0, A), key=None, bevel=0.03)
+         fz += 1.2
+     top = trestle(fz, P["leg_h"], P["leg_spread"], iron=(level == 2))
+     # (2026-11-26: level 2's weapon larger than level 1's, so at phone size the weapon is the biggest readable thing)
+@@ -278,20 +288,19 @@
+         r = (P["leg_h"] + 0.75) / 4.3   # (2026-11-26: larger, the painting's level 2 mark that level 1 doesn't have)
+         c = -SIDE * (P["leg_spread"] * 0.75 + 0.45) - FWD * 0.15 + Vector((0, 0, top - 0.45))   # (outside the A-frame on that side)
+         ax = Matrix.Translation(c) @ Matrix.Rotation(rad(90), 4, Vector((FWD.x, FWD.y, 0)))
+-        g = K.lathe("Gear", [(0.0, -0.12), (r, -0.12), (r, 0.12), (0.0, 0.12)], K.BRASS, key="brass", verts=24)
++        # Fuse the teeth into a calm solid wheel, enclosing their former outline.
++        # 0.20 exceeds the old 0.07 offset + tooth half-diagonal (0.1132).
++        rim = r + 0.20
++        g = K.lathe("Gear", [(0.0, -0.15), (rim, -0.15), (rim, 0.15), (0.0, 0.15)], FITTING, key=None, verts=24)
+         g.matrix_world = ax
+-        for k in range(12):   # the teeth
+-            a_ = k * math.pi / 6
+-            d = FWD * math.cos(a_) + Vector((0, 0, math.sin(a_)))
+-            K.block(f"Tooth{k}", tuple(c + d * (r + 0.07)), (0.16, 0.22, 0.16), K.BRASS, (0, 0, 0), key="brass", tile=0.5, bevel=0.03)
+-        K.ball("GearHub", tuple(c - SIDE * 0.14), r * 0.35, K.BRASS, seg=10)
++        K.ball("GearHub", tuple(c - SIDE * 0.14), r * 0.35, FITTING, seg=12)
+         K.limb("Axle", tuple(c + SIDE * 0.5), tuple(c - SIDE * 0.55), 0.08, 0.08, IRON, verts=8)
+         e = c - SIDE * 0.55
+         bar0, bar1 = e + Vector((0, 0, r * 1.1)), e - Vector((0, 0, r * 1.1))
+         K.limb("CrankBar", tuple(bar0), tuple(bar1), 0.07, 0.07, IRON, verts=6)
+         for q in (bar0, bar1):   # the two handles
+             K.limb(f"Handle{q.z:.1f}", tuple(q), tuple(q - SIDE * 0.3), 0.06, 0.06, IRON, verts=6)
+-            K.ball(f"Knob{q.z:.1f}", tuple(q - SIDE * 0.36), 0.13, K.BRASS, seg=8)
++            K.ball(f"Knob{q.z:.1f}", tuple(q - SIDE * 0.36), 0.13, FITTING, seg=12)
+ else:
+     # the bastion: cut stone wall, crenellations, a wooden deck, three red banners
+     K.stone_wall("Wall", fz, fz + P["wall_h"], P["wall_r"] * 1.18, P["wall_r"], 4, 13, depth=0.5)   # (wide at the foot, as painted)
+@@ -300,8 +309,13 @@
+     for i in range(8):
+         a = rad(FRONT + 22.5 + i * 45)
+         K.block(f"Merlon{i}", K.at(a, P["wall_r"] - 0.1, top + 0.45), (1.2, 0.7, 0.95), K.STONE, (0, 0, a + rad(90)), key=None, tile=1.2, bevel=0.14)
++    banner_before = set(bpy.context.scene.objects)
+     for k, da in enumerate((-40, 0, 40)):
+-        K.banner(FRONT + da, P["wall_r"] + 0.05, top - 0.05, 1.1 if da else 1.4, 1.8 if da else 2.4, field=CRIMSON, trim=K.BRASS, mark=K.BRASS)
++        K.banner(FRONT + da, P["wall_r"] + 0.05, top - 0.05, 1.1 if da else 1.4, 1.8 if da else 2.4, field=CRIMSON, trim=CRIMSON, mark=K.BRASS)
++    # Recolour after construction to preserve the kit's original gold tessellation.
++    for obj in set(bpy.context.scene.objects) - banner_before:
++        if obj.name.startswith(("BannerRod", "RodBall", "Emblem")):
++            K.paint.paint(obj, None, K.STONE if obj.name.startswith("Emblem") else FITTING, 0.6)
+     for s in (-1, 1):
+         base = SIDE * (s * P["gap"]) + Vector((0, 0, top + 0.15))
+         before = set(bpy.context.scene.objects)
+@@ -309,7 +323,7 @@
+         place_all([o for o in set(bpy.context.scene.objects) - before], Matrix.Translation((base.x, base.y, 0)))
+         for e in (-1, 1):   # the gold arched cradle each weapon sits in
+             q = Vector((base.x, base.y, t2 - 0.35)) + SIDE * (e * 0.42)
+-            K.block(f"Cradle{s}{e}", tuple(q), (0.22, 0.9, 1.1), K.BRASS, (0, 0, A), key="brass", tile=0.6, bevel=0.1)
++            K.block(f"Cradle{s}{e}", tuple(q), (0.22, 0.9, 1.1), FITTING, (0, 0, A), key=None, tile=0.6, bevel=0.1)
+         muzzles.append(weapon(f"W{s}", Vector((base.x, base.y, t2)), iron=True, scale=P.get("wscale", 1.4), atlas="barrel" if s < 0 else "barrel2",
+                               # (2026-11-27: at the run camera the two parallel deep bows read as one halo ring:
+                               # the weapons splay apart and the bows are shallower, so each reads as a crossbow)

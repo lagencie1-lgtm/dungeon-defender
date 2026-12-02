@@ -81,6 +81,21 @@ local function verifyGearLooks()
 	end), "accessories stayed visible after restoring Default")
 end
 
+-- every sound loaded on this device (client/SoundBank: batches, retries; the iPad-silence check)
+local soundOk, soundError = pcall(function()
+	local SoundBank = require(player:WaitForChild("PlayerScripts"):WaitForChild("Client"):WaitForChild("SoundBank"))
+	local report = SoundBank.CheckAll()
+	log("sounds:", SoundBank.Summary(report))
+	assert(#report.failed == 0, #report.failed .. " sound files did not load")
+	local names = 0
+	for _ in require(ReplicatedStorage.Shared.Config).Sounds do
+		names += 1
+	end
+	assert(report.files >= 1 and report.files <= names, "the sound check missed the sound list")
+	assert(waitFor(function() return player:GetAttribute("SoundCheck") end) == "ok", "SoundCheck.client did not report")
+end)
+log("sound check", soundOk and "OK" or ("FAILED: " .. tostring(soundError)))
+
 local looksOk, looksError = pcall(verifyGearLooks)
 log("gear looks", looksOk and "OK" or ("FAILED: " .. tostring(looksError)))
 
@@ -109,13 +124,24 @@ local previewOk, previewError = pcall(function()
 	assert(shop.AbsoluteSize.X <= screen.X and shop.AbsoluteSize.Y <= screen.Y, "shop preview layout exceeds the screen")
 	assert(figure:FindFirstChild("HeroBoot") and figure:FindFirstChild("HeroAmulet")
 		and figure:FindFirstChild("HeroWeapon"), "outfit preview is missing gear")
-	shop:FindFirstChild("GearLooks", true).Press:Fire()
-	assert(waitFor(function()
-		local model = viewport:FindFirstChildOfClass("Model")
-		return model and model ~= figure and model:FindFirstChild("HeroWeapon")
-	end), "Gear Looks did not replace the outfit preview")
 	shop.Visible = false
 	assert(waitFor(function() return not viewport:FindFirstChildOfClass("Model") end), "closed shop kept the preview")
+	-- the gear looks live in the Wardrobe on the Looks button now
+	gui.SideMenu.Root.Dock.Looks.Press:Fire()
+	local looks = gui.LooksHud.Root.Looks
+	local wardrobeView = looks.LookDisplay.SkinPreview
+	assert(waitFor(function()
+		local model = wardrobeView:FindFirstChildOfClass("Model")
+		return looks.Visible and model and model:FindFirstChild("HeroWeapon")
+	end), "the Wardrobe did not show a weapon preview")
+	local screen2 = workspace.CurrentCamera.ViewportSize
+	assert(looks.AbsoluteSize.X <= screen2.X and looks.AbsoluteSize.Y <= screen2.Y, "Looks screen exceeds the screen")
+	looks.Codex.Press:Fire()
+	assert(waitFor(function()
+		return #looks.CodexList:GetChildren() > 5 and not wardrobeView:FindFirstChildOfClass("Model")
+	end), "the Codex did not list looks (or the wardrobe preview stayed)")
+	assert(looks.Codex.Text:match("^Codex %d+/%d+$"), "Codex tab has no count: " .. looks.Codex.Text)
+	looks.Visible = false
 
 	for _, preview in {
 		{ "Swords", "Hearthwatch" }, { "ArmorSkins", "Moonstone" }, { "Skins", "RangerRoyal" },
@@ -168,6 +194,46 @@ end)
 task.wait(10)
 local items, gear = Remotes.GetInventory:InvokeServer()
 log("inventory", items and #items or "nil")
+
+-- the codex and the wardrobe: every look says where it comes from, every picked-up gear look is kept, and wearing
+-- one changes the look only (the stats and the worn item stay)
+local codexOk, codexError = pcall(function()
+	local HttpService = game:GetService("HttpService")
+	local Codex = require(ReplicatedStorage.Shared.Codex)
+	local entries, looks = 0, 0
+	for _, group in Codex.Groups do
+		for _, entry in Codex.Entries(group.Id, {}, {}) do
+			entries += 1
+			looks += entry.Total
+			assert(type(entry.Source) == "string" and #entry.Source > 3, entry.Name .. " has no place it is earned")
+		end
+	end
+	local owned = HttpService:JSONDecode(player:GetAttribute("Owned"))
+	local found
+	for _, item in items or {} do
+		local kind, id = GearLooks.FoundId(item)
+		if kind then
+			assert(owned[kind] and owned[kind][id], "the wardrobe did not keep the look of " .. item.name)
+			found = found or { kind, id }
+		end
+	end
+	assert(not Remotes.BuyItem:InvokeServer("HelmSkins", "Found:Crown:6"), "a drop look was sold")
+	if found then
+		local slot = GearLooks.BySlot[found[1]]
+		local before = {}
+		for _, attr in { "GearPower", "GearCommand", "WornHelmet", "WornArmor", "WeaponType", "WeaponRarity" } do
+			before[attr] = player:GetAttribute(attr)
+		end
+		assert(Remotes.EquipItem:InvokeServer(found[1], found[2]), "could not wear a found look")
+		assert(waitFor(function() return player:GetAttribute("Equipped" .. slot.Field) == found[2] end), "found look not worn")
+		for attr, value in before do
+			assert(player:GetAttribute(attr) == value, "wearing a look changed " .. attr)
+		end
+		assert(Remotes.EquipItem:InvokeServer(found[1], slot.Default))
+	end
+	log("codex", entries, "rows,", looks, "looks; found look", found and found[2] or "none in the backpack")
+end)
+log("codex and wardrobe", codexOk and "OK" or ("FAILED: " .. tostring(codexError)))
 if items and #items > 0 then
 	for n = 1, math.min(5, #items) do
 		local item = items[n]
@@ -177,6 +243,48 @@ if items and #items > 0 then
 	local last = items[#items]
 	log("salvage", last.name, Remotes.SalvageGear:InvokeServer(last.id))
 end
+-- the backpack grid holds only loot: worn items show in their slots, never as cards (Lemp 2026-12-01)
+local gridOk, gridError = pcall(function()
+	local Items = require(ReplicatedStorage.Shared.Items)
+	local grid = waitFor(function()
+		return player.PlayerGui:FindFirstChild("LootGrid", true)
+	end)
+	assert(grid, "no LootGrid")
+	local function check(label)
+		local now, worn = Remotes.GetInventory:InvokeServer()
+		local loot = Items.Loot(now, worn)
+		local settled = waitFor(function()
+			local cards = 0
+			for _, child in grid:GetChildren() do
+				if child:IsA("TextButton") then
+					cards += 1
+				end
+			end
+			return cards == #loot
+		end)
+		assert(settled, label .. ": grid cards do not match the " .. #loot .. " loot items")
+		for _, id in worn do
+			assert(not grid:FindFirstChild(id), label .. ": a worn item is in the grid")
+		end
+		return now, worn, loot
+	end
+	local _, worn, loot = check("start")
+	-- wear a carried item: it leaves the grid and the one it replaced comes back
+	local swap = loot[1]
+	if swap then
+		local old = worn[swap.slot]
+		assert(Remotes.EquipGear:InvokeServer(swap.id), "equip failed")
+		assert(waitFor(function()
+			return not grid:FindFirstChild(swap.id) and (old == nil or grid:FindFirstChild(old) ~= nil)
+		end), "the worn and carried items did not swap places")
+		check("after swap")
+		if old then
+			assert(Remotes.EquipGear:InvokeServer(old), "equip back failed")
+			check("after swap back")
+		end
+	end
+end)
+log("backpack grid only loot", gridOk and "OK" or ("FAILED: " .. tostring(gridError)))
 log("buy", Remotes.BuyItem:InvokeServer("Swords", "Baguette"))
 log("buy skin", Remotes.BuySkin:InvokeServer("RangerRoyal"))
 log("skin off for the look check", Remotes.EquipSkin:InvokeServer("None:Ranger"))
@@ -192,6 +300,24 @@ for _ = 1, 3 do
 		log("equip pet", Remotes.EquipPet:InvokeServer(pet.id))
 	end
 end
+-- Golden and Rainbow fusing, Pet Dust (PetService)
+log("fuse a bad kind (should fail)", Remotes.FusePet:InvokeServer("Nope", 0))
+log("fuse past Rainbow (should fail)", Remotes.FusePet:InvokeServer("Slimey", 2))
+local devGrant = game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("DevGrant", 10)
+if devGrant then
+	log("dev +5 Slimey", devGrant:InvokeServer("FivePets"))
+	local fusedOk, fused = Remotes.FuseAllPets:InvokeServer()
+	log("fuse all", fusedOk, fusedOk and fused[1] and (fused[1].kind .. " tier " .. tostring(fused[1].tier)) or fused)
+	log("dev +500 Pet Dust", devGrant:InvokeServer("PetDust"))
+	local boughtOk, bought = Remotes.BuyPetWithDust:InvokeServer("MossKitten")
+	log("buy with Dust", boughtOk, boughtOk and bought.kind or bought)
+	if boughtOk then
+		log("recycle it", Remotes.ReleasePet:InvokeServer(bought.id))
+	end
+	local _, _, _, _, _, dustLeft = Remotes.GetPets:InvokeServer()
+	log("Pet Dust left", dustLeft)
+end
+log("buy a Mythic with no Dust (should fail)", Remotes.BuyPetWithDust:InvokeServer("VoidDrake"))
 log("quests", #Remotes.GetQuests:InvokeServer())
 log("claim quest 1", Remotes.ClaimQuest:InvokeServer(1))
 task.delay(150, function()

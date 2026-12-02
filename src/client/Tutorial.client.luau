@@ -1,5 +1,10 @@
--- A short first-minute guide for new players: one hint at a time and a
--- bouncing arrow showing where to go. Ends after the first wave.
+-- A short first-minute guide for new players. It never covers the game (Lemp 2026-11-28: "doesn't block the
+-- view and is still perfectly visible next to the actual play"):
+--   * the words go in the "Next:" line at the top of the screen, one short line at a time (Hud reads the
+--     player's TutorialHint attribute); no box in the middle, nothing dimmed, nothing to close
+--   * the real button to press gets a slow gold glow around it (Roblox's own advice: point at the real thing)
+--   * in the world, a gold arrow over the place to go
+-- It only reacts to what the player does, never forces anything, and ends after the first wave.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -7,7 +12,7 @@ local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Ui)
-local make, corner, stroke, label = Ui.make, Ui.corner, Ui.stroke, Ui.label
+local make, corner = Ui.make, Ui.corner
 
 local player = Players.LocalPlayer
 local GameState = ReplicatedStorage:WaitForChild("GameState")
@@ -23,8 +28,6 @@ if player:GetAttribute("TutorialDone") ~= false then
 	return
 end
 
-local gui = make("ScreenGui", { Name = "TutorialHud", ResetOnSpawn = false, DisplayOrder = 5,
-	ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets, Parent = player:WaitForChild("PlayerGui") })
 local Gamepad = Ui.Gamepad
 -- the hint in the words of the device in use: a controller, a phone, or a keyboard and mouse
 local function pick(pad, touch, pc)
@@ -36,44 +39,94 @@ end
 local function key(keyCode)
 	return Gamepad.Name(keyCode)
 end
-local box = make("Frame", { Size = UDim2.new(isTouch and 0.2 or 0.6, 0, 0, isTouch and 50 or 56),
-	Position = isTouch and UDim2.new(0, 8, 0.42, 0) or UDim2.new(0.5, 0, 1, -150),
-	AnchorPoint = isTouch and Vector2.zero or Vector2.new(0.5, 1),
-	BackgroundColor3 = Ui.DARK, BackgroundTransparency = 0.1, Parent = gui }, { corner(14), stroke(Ui.GOLD, 3) })
-local hint = label({ Size = UDim2.new(1, -24, 1, -12), Position = UDim2.fromOffset(12, 6), Text = "", TextWrapped = true, Parent = box })
 
--- the arrow floating over the place to go
--- (a calm painted-gold marker: the old spinning neon-yellow block read as a placeholder on the phone)
-local arrow = make("Part", { Name = "TutorialArrow", Size = Vector3.new(2.2, 2.8, 0.7), Anchored = true, CanCollide = false, CanQuery = false,
-	CanTouch = false, CastShadow = false, Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(240, 190, 80),
-	Transparency = 1, Parent = workspace })
-make("SpecialMesh", { MeshType = Enum.MeshType.Wedge, Scale = Vector3.new(1, 1, 1), Parent = arrow })
+-- the gold glow around a real button: a frame just outside the button with a gold outline that breathes slowly
+-- (one at a time; it follows the button wherever the HUD moves it)
+local glow = make("Frame", { Name = "TutorialGlow", BackgroundTransparency = 1, Size = UDim2.new(1, 10, 1, 10),
+	Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 50, Active = false },
+	{ corner(12) })
+local glowStroke = make("UIStroke", { Color = Color3.fromRGB(255, 214, 110), Thickness = 5, -- (3 read as the buttons' own gold border on the phone)
+	ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = glow })
+local hud = player:WaitForChild("PlayerGui"):WaitForChild("RealmGuardiansHud", 30)
+local function findButton(name)
+	local b = hud and hud:FindFirstChild(name, true)
+	return b and b:IsA("GuiObject") and b or nil
+end
+-- shown on screen: the button and every frame around it are visible
+local function shown(object)
+	while object and object:IsA("GuiObject") do
+		if not object.Visible then
+			return false
+		end
+		object = object.Parent
+	end
+	return object ~= nil
+end
+local function glowOn(button)
+	local target = button and shown(button) and button or nil
+	if glow.Parent ~= target then
+		glow.Parent = target
+	end
+end
+-- the arrow floating over the place to go: a painted-gold arrow pointing down (a shaft and a triangle tip,
+-- built from two mirrored wedges), always turned flat to the camera. The old single wedge was turned with
+-- its flat side to the camera, so on the phone it read as a floating gold square (Lemp, 2026-11-28).
+local ARROW_W, ARROW_TIP_H, ARROW_SHAFT_H, ARROW_DEPTH = 6.4, 4.8, 4.4, 1
+local ARROW_GOLD = Color3.fromRGB(232, 160, 40) -- (deeper: 240,190,80 washed out to pale butter in daylight on the phone)
+local arrow = make("Model", { Name = "TutorialArrow", Parent = workspace })
+local function arrowPart(class, size)
+	return make(class, { Size = size, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false,
+		CastShadow = false, Material = Enum.Material.SmoothPlastic, Color = ARROW_GOLD, Transparency = 1, Parent = arrow })
+end
+-- a wedge's triangle faces are its left and right sides; its tall edge is at the back (+Z)
+local tipRight = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H, ARROW_W / 2))
+local tipLeft = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H, ARROW_W / 2))
+local shaft = arrowPart("Part", Vector3.new(ARROW_DEPTH, ARROW_SHAFT_H, ARROW_W * 0.38))
+-- flipped upside down, a wedge's tall edge sits at the front and its point at the bottom front: two of them,
+-- each with that edge on the middle line, make one triangle pointing down
+local TIP_RIGHT = CFrame.new(0, 0, ARROW_W / 4) * CFrame.Angles(math.pi, 0, 0)
+local TIP_LEFT = CFrame.new(0, 0, -ARROW_W / 4) * CFrame.Angles(0, math.pi, 0) * CFrame.Angles(math.pi, 0, 0)
+local SHAFT = CFrame.new(0, (ARROW_TIP_H + ARROW_SHAFT_H) / 2 - 0.05, 0)
 local arrowTarget = nil
 
-local function show(text, target)
-	box.Visible = text ~= ""
-	if hint.Text ~= text then
-		hint.Text = text
-		Ui.pop(box, 1.1)
+local function show(text, target, button)
+	if player:GetAttribute("TutorialHint") ~= text then
+		player:SetAttribute("TutorialHint", text) -- (shown by Hud in the "Next:" line)
 	end
+	glowOn(button)
 	arrowTarget = target
-	arrow.Transparency = target and 0 or 1
+	for _, piece in arrow:GetChildren() do
+		piece.Transparency = target and 0 or 1
+	end
 end
 
 local animateArrow = RunService.RenderStepped:Connect(function()
+	if glow.Parent then
+		glowStroke.Transparency = 0.05 + 0.3 * (0.5 + 0.5 * math.sin(os.clock() * 3))
+	end
 	if arrowTarget then
 		local t = os.clock()
-		-- a slow bob, pointing down, turned to face the camera (no spin)
+		-- a slow bob, pointing down, its flat side turned to the camera (no spin); the tip floats 1.5 studs over the spot, below the map signs
 		local camera = workspace.CurrentCamera
 		local toCam = camera and (camera.CFrame.Position - arrowTarget) * Vector3.new(1, 0, 1) or Vector3.zAxis
 		local yaw = math.atan2(toCam.X, toCam.Z)
-		arrow.CFrame = CFrame.new(arrowTarget + Vector3.new(0, 7 + math.sin(t * 2.4) * 0.6, 0)) * CFrame.Angles(0, yaw, 0)
-			* CFrame.Angles(math.pi, 0, 0)
+		local base = CFrame.new(arrowTarget + Vector3.new(0, 1.5 + ARROW_TIP_H / 2 + math.sin(t * 2.4) * 0.6, 0))
+			* CFrame.Angles(0, yaw - math.pi / 2, 0) -- (local X towards the camera: the triangle faces show)
+		tipRight.CFrame = base * TIP_RIGHT
+		tipLeft.CFrame = base * TIP_LEFT
+		shaft.CFrame = base * SHAFT
 	end
 end)
 
--- a good first spot for a Ranger: next to the first bend of the path
+-- a good first spot for a Ranger: the map's designed one (MapOutline.Start: on clearly free ground beside the
+-- landmark, in the first view), else next to the first bend of the path
+local MapOutline = require(game:GetService("ReplicatedStorage").Shared.MapOutline)
 local function goodSpot()
+	local map = Config.Maps[Config.CurrentMap]
+	local start = map and MapOutline.Start[map.Theme]
+	if start and start.FirstSpot then
+		return start.FirstSpot
+	end
 	local a, b = Config.Path[2], Config.Path[3]
 	local dir = (b - a).Unit
 	return a:Lerp(b, 0.3) + Vector3.new(-dir.Z, 0, dir.X) * 11
@@ -97,29 +150,35 @@ while not finished do
 	local s = GameState:GetAttribute("State")
 	local wave = GameState:GetAttribute("Wave") or 0
 	if s == "Lobby" then
+		-- (phones had no words here and only the arrow, which a new player missed: Lemp, 2026-11-28)
 		local pad = workspace:FindFirstChild("Outpost") and workspace.Outpost:FindFirstChild("StartPad")
-		show(pick("Welcome, hero! Walk to the glowing circle to start a run", "", -- (phones: the big Start run button already says it; the arrow over the pad is enough)
-			"Welcome, hero! Walk to the glowing circle and press E to start a run"), pad and pad.Position)
+		show(pick("walk onto the glowing circle", "walk onto the glowing circle, or tap Start run",
+			"walk onto the glowing circle"), pad and pad.Position, isTouch and findButton("StartRun") or nil)
 	elseif s == "Break" and wave == 0 and myTowers() == 0 then
-		show(pick("Press " .. key(Enum.KeyCode.ButtonX) .. " for a Ranger, walk to the arrow, then press " .. key(Enum.KeyCode.ButtonA),
-			"Tap Ranger, tap by the arrow, then tap Build here",
-			"Press 1 (or click Ranger), then click near the arrow to build"), goodSpot())
+		local confirm = findButton("ConfirmBuild")
+		if confirm and shown(confirm) then
+			show(pick("press " .. key(Enum.KeyCode.ButtonA) .. " to build it here", "tap Build here", "click to build it here"),
+				goodSpot(), confirm)
+		else
+			show(pick("press " .. key(Enum.KeyCode.ButtonX) .. " for a Ranger, build it by the arrow",
+				"tap Ranger, then tap by the arrow", "press 1 for a Ranger, click by the arrow"),
+				goodSpot(), findButton("Tower_Ranger"))
+		end
 	elseif s == "Break" and wave == 0 then
-		show(pick("Nice! Build a few more if you like, then press " .. key(Enum.KeyCode.ButtonL2) .. " to start the wave",
-			"Tap Start wave when ready", "Nice! Build a few more if you like, then press Start wave now"), nil)
+		show(pick("press " .. key(Enum.KeyCode.ButtonL2) .. " to start the wave", "tap Start wave", "start the wave"),
+			nil, findButton("StartWave"))
 	elseif s == "Wave" and wave == 1 then
-		show(pick("Goblins! Run to them and press " .. key(Enum.KeyCode.ButtonR2) .. " to hit them ("
-			.. key(Enum.KeyCode.ButtonR1) .. " and " .. key(Enum.KeyCode.ButtonL1) .. " are big attacks)",
-			"Goblins! Run to them and tap Sword to hit them",
-			"Goblins! Run to them and press F to hit them (E and R are big attacks)"), nil)
+		show(pick("hit goblins: " .. key(Enum.KeyCode.ButtonR2), "run to goblins, tap Sword", "hit goblins: press F"),
+			nil, isTouch and findButton("PrimaryAttack") or nil)
 	elseif (s == "Break" and wave >= 1) or s == "Won" or s == "Lost" then
-		show("You've got it! Kill goblins, grab loot, upgrade gear at the Blacksmith. Have fun!", nil)
-		task.wait(6)
+		show("keep the goblins away from the portal", nil, nil)
+		task.wait(5)
 		finished = true
 	end
 	task.wait(0.3)
 end
 Remotes.FinishTutorial:FireServer()
+player:SetAttribute("TutorialHint", nil)
 animateArrow:Disconnect()
 arrow:Destroy()
-gui:Destroy()
+glow:Destroy()

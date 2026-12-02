@@ -1,0 +1,20 @@
+## the ballista tower, level 3, as in the painting
+codex gpt-6-astra; A = before, B = after
+
+| Criterion | A | B |
+|---|---:|---:|
+| Reads as the painted tower at phone size | 5/10 | 6/10 |
+| Whole tower visible and well framed | 8/10 | 8/10 |
+| Shape and proportions true to the painting | 4/10 | 5/10 |
+| Colours and materials | 5/10 | 5/10 |
+
+**B is better overall, narrowly.** Its two launchers are easier to distinguish, which better communicates the painting’s defining feature: a pair of heavy ballistas on a stout stone tower. A’s overlapping bows read more like one tangled mechanism. Neither captures the painting’s weight or craftsmanship.
+
+The three biggest remaining flaws in B:
+
+1. **The launchers look like thin wooden frames.** The painting has deep, solid timber stocks, thick curved bow arms and substantial gold fittings. Thicken the stocks and bow arms, enlarge the mounting brackets, and make each loaded bolt a clear silhouette.
+
+2. **The pair is staggered visually instead of reading as matching twins.** One launcher dominates the foreground while the other appears small and detached behind it. Adjust their spacing and orientation so both stocks, bows and mounts remain distinguishable at this camera angle, with comparable visual weight.
+
+3. **The base reads as pale stacked rings with tiny red markings.** The painting has chunky sandstone battlements, broad timber bands and a prominent hanging banner. Enlarge the stone blocks, simplify the horizontal divisions, and widen the central red banner with a bold gold edge. Use warmer stone shading so the masonry retains volume at phone size.
+

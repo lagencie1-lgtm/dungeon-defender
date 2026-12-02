@@ -5,6 +5,11 @@
 -- the other arm, lets go (a small kick back), and lowers the bow again a while after the last shot; between shots he
 -- breathes. Springs, no linear tweens (6A). Nothing here changes the game; it is how it looks.
 local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage.Shared.Config)
+-- (2026-11-27, shot polish round 3: he lets go at the shot's wind-up, Config.TowerShots.Ranger.WindUp, when TowerLife's
+-- arrow leaves: the bow is drawn within about 0.1 s and the drawn pose is held until then)
+local RELEASE = Config.TowerShots.Ranger.WindUp
 
 local archers = {} -- [model] = state
 
@@ -121,7 +126,7 @@ RunService.RenderStepped:Connect(function(dt)
 		local goalDraw = since < 1.4 and 1 or 0
 		st.draw, st.drawVel = spring(st.draw, st.drawVel, goalDraw, 160, 22, dt)
 		-- the release: the string hand flies back a little 0.15 s after each shot, then settles (overshoot)
-		if since > 0.15 and since < 0.17 and st.kick < 0.5 then
+		if since > RELEASE and since < RELEASE + 0.02 and st.kick < 0.5 then
 			st.kickVel = 9
 		end
 		st.kick, st.kickVel = spring(st.kick, st.kickVel, 0, 220, 14, dt)
@@ -129,7 +134,9 @@ RunService.RenderStepped:Connect(function(dt)
 
 		-- lean into the shot while drawn, and a small kick back at the release (readable at phone size)
 		local frame = st.pivot * CFrame.new(st.feet) * CFrame.Angles(0, st.yaw, 0)
-			* CFrame.Angles(math.rad(-7) * math.clamp(st.draw, 0, 1) + math.rad(5) * st.kick, 0, 0) * CFrame.new(-st.feet)
+			* CFrame.Angles(math.rad(-10) * math.clamp(st.draw, 0, 1) + math.rad(9) * st.kick, 0, 0) * CFrame.new(-st.feet)
+		-- (round 6: the lean 7 -> 10 degrees and the kick back 5 -> 9: the judge scored the archers' anticipation and
+		-- recoil 2/10 in every round; still a body movement, no effect added)
 		local d = math.clamp(st.draw, -0.2, 1.2)
 		for name, info in st.parts do
 			local cf

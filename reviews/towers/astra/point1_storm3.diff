@@ -1,0 +1,77 @@
+--- repo/tower_storm_detail.py
++++ astra/tower_storm_detail.py
+@@ -20,6 +20,9 @@
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.append(HERE)
++# The isolated level-3 review folder uses the project's existing paint/export modules.
++if "--" in sys.argv and sys.argv[sys.argv.index("--") + 2] == "3":
++    sys.path.append(os.path.abspath(os.path.join(HERE, "../../..", "art", "blender")))
+ import sculpt as S  # noqa: E402
+ import tower_kit as K  # noqa: E402
+ 
+@@ -54,7 +57,7 @@
+ SIDE = Vector((-math.sin(a0), math.cos(a0), 0))
+ 
+ 
+-def rune(name, center, normal, size, inset=False):
++def rune(name, center, normal, size, inset=False, bold=False):
+     """the glowing lightning rune: a zigzag plate standing just off a face (Neon), with two small diamonds; inset: set
+     into a flat cut face, barely proud of it, the dark cut flush round it (level 1, 2026-11-26)"""
+     n = Vector(normal).normalized()
+@@ -62,6 +65,10 @@
+     side = up.cross(n).normalized()
+     up = n.cross(side).normalized()
+     zig = [(-0.15, 0.5), (0.25, 0.5), (0.02, 0.08), (0.28, 0.08), (-0.2, -0.5), (0.0, -0.08), (-0.26, -0.08)]
++    if bold:
++        zig = [(-0.04, 0.5), (0.28, 0.5), (0.08, 0.13),
++               (0.30, 0.13), (-0.24, -0.5), (-0.08, -0.12), (-0.30, -0.12)]
++        zig = [(x * 0.85, y) for x, y in zig]
+     bm = bmesh.new()
+     vs = [bm.verts.new(tuple(Vector(center) + n * (0.015 if inset else 0.06) + side * (x * size) + up * (y * size))) for x, y in zig]
+     bm.faces.new(vs)
+@@ -77,17 +84,19 @@
+     cx = sum(x for x, _ in zig) / len(zig)
+     cy = sum(y for _, y in zig) / len(zig)
+     bm = bmesh.new()
+-    vs = [bm.verts.new(tuple(Vector(center) + n * (0.006 if inset else 0.035) + side * ((cx + (x - cx) * 1.22) * size) + up * ((cy + (y - cy) * 1.14) * size)))
++    vs = [bm.verts.new(tuple(Vector(center) + n * (0.006 if inset else 0.035) + side * ((cx + (x - cx) * (1.12 if bold else 1.22)) * size) + up * ((cy + (y - cy) * (1.06 if bold else 1.14)) * size)))
+           for x, y in zig]
+     bm.faces.new(vs)
+     bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.03)
+     mesh = bpy.data.meshes.new(name + "Cut")
+     bm.to_mesh(mesh)
+     bm.free()
+-    cut = bpy.data.objects.new(name + "Cut", mesh)
++    cut = bpy.data.objects.new("RuneCut" + name[4:] if bold else name + "Cut", mesh)
+     bpy.context.scene.collection.objects.link(cut)
+     cut["htd_atlas"] = "body"
+     K.paint.paint(cut, None, (0.16, 0.12, 0.2))
++    if bold:
++        return  # level 3: one strong symbol per face, no satellite diamonds
+     from mathutils import Quaternion
+     for k, dy in enumerate((0.78, -0.78)):
+         p = Vector(center) + n * (0.0 if inset else 0.05) + up * (dy * size)
+@@ -220,9 +229,20 @@
+     o["htd_atlas"] = "body"
+     K.paint.paint(o, None, SLATE)
+     face_c = FWD * ((w + top_w) / 4 + 0.04) + Vector((0, 0, z0 + h * 0.48))
+-    rune("Rune", face_c, FWD + Vector((0, 0, (w - top_w) / (2 * h))), 0.75 * (w + top_w) / 2)
++    if level == 3:
++        # Share the exact sloping plane with the stone, so the bolt cannot sink inside it.
++        t = P.get("rune_center", 0.59)
++        for face in range(4):
++            a = a0 + rad(face * 90)
++            n = Vector((math.cos(a), math.sin(a), 0))
++            center = n * ((w + (top_w - w) * t) / 2) + Vector((0, 0, z0 + h * t))
++            rune(f"RuneFace{face}", center,
++                 n + Vector((0, 0, (w - top_w) / (2 * h))),
++                 P.get("rune_size", 3.2), bold=True)
++    else:
++        rune("Rune", face_c, FWD + Vector((0, 0, (w - top_w) / (2 * h))), 0.75 * (w + top_w) / 2)
+     if coils:   # round 2: two thick copper rings round the obelisk with gold clamps (as painted), not a thin helix
+-        for j, t in enumerate((0.3, 0.62)):
++        for j, t in enumerate(P.get("coil_heights", (0.03, 0.15)) if level == 3 else (0.3, 0.62)):
+             rr = (w + (top_w - w) * t) * 0.74 + 0.3
+             pts = [(math.cos(a0 + 2 * math.pi * k / 24) * rr, math.sin(a0 + 2 * math.pi * k / 24) * rr, z0 + h * t) for k in range(25)]
+             K.chain(f"Coil{j}", pts, [0.22] * len(pts), COPPER, seg=8)

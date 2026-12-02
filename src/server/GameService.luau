@@ -18,7 +18,13 @@ local MapBuilder = require(script.Parent.MapBuilder)
 local QuestService = require(script.Parent.QuestService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
+local RescueService = require(script.Parent.RescueService)
+local Telemetry = require(script.Parent.Telemetry)
+local BossService = require(script.Parent.BossService)
 local Store = require(ReplicatedStorage.Shared.Store)
+local Items = require(ReplicatedStorage.Shared.Items)
+local HubLayout = require(ReplicatedStorage.Shared.HubLayout)
+local Ground = require(ReplicatedStorage.Shared.Ground)
 local DataStoreService = game:GetService("DataStoreService")
 
 -- the global Endless leaderboard (only works in the real game or with API access on)
@@ -32,6 +38,7 @@ local Sound = require(script.Parent.Sound)
 local GameService = {}
 
 local runId = 0 -- goes up on every new game, so an old game's loop knows to stop
+local runStartedAt, lastRunEndedAt = nil, nil -- (os.clock, for Telemetry)
 local skipBreak = false
 
 local function notify(text, color)
@@ -48,6 +55,7 @@ local function difficulty()
 end
 
 local function onKilled(enemy, player)
+	RescueService.Killed(enemy, player)
 	local stats = enemy.stats
 	local event = Config.WeeklyEvent()
 	State.AddGold(math.floor(stats.Gold * (event.Mana or 1) + 0.5))
@@ -76,8 +84,17 @@ local function onKilled(enemy, player)
 		QuestService.AddAll("LootGoblin", 1)
 	end
 	if stats.Boss then
-		notify("The " .. stats.DisplayName .. " has been absolutely bonked!", Color3.fromRGB(255, 220, 90))
+		-- the run is only won when the whole last wave is gone: say so, or the boss chest reads as the win
+		-- (the boss is often not the last one out: the Golem's knights come after him)
+		local more = EnemyService.Count(true) > 0
+		notify("The " .. stats.DisplayName .. " has been absolutely bonked!" .. (more and " Beat the rest of the wave to win" or ""),
+			Color3.fromRGB(255, 220, 90))
 		ItemService.VictoryChest(State.Get("Difficulty"))
+		if Config.BossRewards[enemy.name] then
+			for _, p in Players:GetPlayers() do
+				ItemService.BossReward(p, enemy.name, State.Get("Difficulty"))
+			end
+		end
 	elseif stats.Loot then
 		notify("Loot Goblin caught! Grab the gems!", Color3.fromRGB(120, 230, 255))
 	end
@@ -87,6 +104,7 @@ local function onLeaked(enemy)
 	if isOver() then
 		return
 	end
+	RescueService.Leaked(enemy)
 	if enemy.stats.Loot then
 		notify("The Loot Goblin escaped with the gems...", Color3.fromRGB(255, 200, 80))
 		return
@@ -105,19 +123,82 @@ local function onLeaked(enemy)
 	end
 end
 
+-- a won run on a map: opens the next difficulty there, raises the Mythic tier (Campaign only) and unlocks the
+-- towers that wait for this map (Config.TowerUnlocked). Saved right away.
+function GameService.RecordMapWin(player, mapId, diff, campaign)
+	local profile = DataService.Get(player)
+	if not profile then
+		return
+	end
+	local mapInfo = Config.Maps[mapId] or Config.Maps.CursedForest
+	if type(profile.Cleared) ~= "table" then
+		profile.Cleared = {}
+	end
+	if type(profile.Cleared[mapId]) ~= "table" then
+		profile.Cleared[mapId] = {}
+	end
+	local cleared = profile.Cleared[mapId]
+	if campaign and diff.Tier and diff.Tier > (profile.MythicBest or 0) then
+		profile.MythicBest = diff.Tier
+		player:SetAttribute("MythicBest", profile.MythicBest)
+		Remotes.Notify:FireClient(player, "Mythic " .. (diff.Tier + 1) .. " unlocked!", diff.Color)
+	end
+	-- the first win on this map (any difficulty) unlocks the towers that wait for it
+	if next(cleared) == nil then
+		for _, towerType in Config.TowerOrder do
+			local tower = Config.Towers[towerType]
+			if tower.UnlockMap == mapId and not (profile.Owned.Towers or {})[towerType] then
+				-- (after the difficulty line has faded: a phone shows one message at a time)
+				task.delay(3.6, function()
+					if player.Parent then
+						Remotes.Notify:FireClient(player, tower.DisplayName .. " unlocked! Build it in your next run", Color3.fromRGB(255, 215, 120))
+					end
+				end)
+			end
+		end
+	end
+	if not cleared[diff.Id] then
+		cleared[diff.Id] = true
+		for _, d in Config.Difficulties do
+			if d.Unlock == diff.Id then
+				Remotes.Notify:FireClient(player, d.Name .. " unlocked on " .. mapInfo.Name .. "!", d.Color)
+			end
+		end
+	end
+	DataService.Publish(player)
+	task.spawn(DataService.Save, player)
+end
+
 -- hand out gems for the game that just ended and save stats
 function GameService.EndGame(won)
 	if isOver() then
 		return
 	end
 	State.Set("State", won and "Won" or "Lost")
+	lastRunEndedAt = os.clock()
 	State.Set("Speed", 1)
 	Clock.scale = 1
 	EnemyService.Clear()
+	RescueService.Clear()
+	BossService.Clear()
 	local wave = State.Get("Wave") or 0
 	local cleared = won and wave or math.max(0, wave - 1)
 	local diff = difficulty()
 	local mapInfo = Config.Maps[State.Get("Map") or ""] or Config.Maps.CursedForest
+	local mode = State.Get("Mode") or "Campaign"
+	local modeInfo = Config.FindById(Config.Modes, mode)
+	-- the map win is counted first, on its own, before any reward: a fault further down (a chest, a quest, a
+	-- leaderboard) must never cost a player their unlock (Lemp 2026-12-01: two Magma Fortress wins and the Storm
+	-- Obelisk stayed locked). A challenge is the map's own waves too, so its win counts as a win of the map.
+	if won and (mode == "Campaign" or (modeInfo and modeInfo.Challenge)) then
+		local mapId = Config.Maps[State.Get("Map") or ""] and State.Get("Map") or "CursedForest"
+		for _, player in Players:GetPlayers() do
+			local ok, err = pcall(GameService.RecordMapWin, player, mapId, diff, mode == "Campaign")
+			if not ok then
+				warn("Map win not recorded for " .. player.Name .. ": " .. tostring(err))
+			end
+		end
+	end
 	local reward = math.floor((cleared * Config.GemsPerWave + (won and Config.GemsForWin or 0)) * diff.Gems * mapInfo.Gems
 		* (Config.WeeklyEvent().Gems or 1) + 0.5)
 	for _, player in Players:GetPlayers() do
@@ -139,10 +220,14 @@ function GameService.EndGame(won)
 		DataService.AddGold(player, gold)
 		player:SetAttribute("LastGold", gold)
 		DataService.RecordGame(player, cleared, won, State.Get("Kills") or 0)
+		-- reward per minute of this run (research report: a win, an honest loss and leaving early compared)
+		local minutes = math.max((os.clock() - (runStartedAt or os.clock())) / 60, 0.25)
+		Telemetry.Value(player, "GoldPerMinute", math.floor(gold / minutes + 0.5), State.Get("Map"), State.Get("Mode"),
+			won and "won" or ("lost at wave " .. wave))
+		Telemetry.Value(player, "GemsPerMinute", math.floor(reward / minutes * 10 + 0.5) / 10, State.Get("Map"), State.Get("Mode"),
+			won and "won" or ("lost at wave " .. wave))
 		player:SetAttribute("LastReward", reward)
 	end
-	local mode = State.Get("Mode") or "Campaign"
-	local modeInfo = Config.FindById(Config.Modes, mode)
 	for _, player in Players:GetPlayers() do
 		local profile = DataService.Get(player)
 		SeasonService.LogRunEnded(player, State.Get("Map") or "", mode, cleared, won)
@@ -153,25 +238,6 @@ function GameService.EndGame(won)
 			if diff.Id == "Hard" or diff.Id == "Insane" or diff.Id == "Mythic" then
 				QuestService.Add(player, "WinHard", 1)
 			end
-		end
-		if profile and won and mode == "Campaign" then
-			profile.Cleared = profile.Cleared or {}
-			local mapId = State.Get("Map") or "CursedForest"
-			profile.Cleared[mapId] = profile.Cleared[mapId] or {}
-			if diff.Tier and diff.Tier > (profile.MythicBest or 0) then
-				profile.MythicBest = diff.Tier
-				player:SetAttribute("MythicBest", profile.MythicBest)
-				Remotes.Notify:FireClient(player, "Mythic " .. (diff.Tier + 1) .. " unlocked!", diff.Color)
-			end
-			if not profile.Cleared[mapId][diff.Id] then
-				profile.Cleared[mapId][diff.Id] = true
-				for _, d in Config.Difficulties do
-					if d.Unlock == diff.Id then
-						Remotes.Notify:FireClient(player, d.Name .. " unlocked on " .. mapInfo.Name .. "!", d.Color)
-					end
-				end
-			end
-			DataService.Publish(player)
 		end
 		if profile and mode == "Endless" then
 			if cleared > (profile.BestEndless or 0) then
@@ -264,15 +330,32 @@ local function runGame(myRun)
 			if enemyStats.Boss then
 				State.Set("BossAlert", (State.Get("BossAlert") or 0) + 1)
 				notify("The " .. enemyStats.DisplayName .. " is coming! Protect the portal!", Color3.fromRGB(220, 120, 255))
+				-- what it carries, and how close each player is to it (Config.BossRewards)
+				local reward = Config.BossRewards[group.Enemy]
+				if reward then
+					local weapon = Items.WeaponTypes[reward.Item]
+					for _, p in Players:GetPlayers() do
+						local first = not p:GetAttribute("BossFirst_" .. group.Enemy)
+						local they, them = reward.They or "He", reward.Them or "him"
+						Remotes.Notify:FireClient(p, first and (they .. " carries the " .. weapon.Name .. ". Beat " .. them .. " to take it")
+							or string.format("%s carries the %s · your meter %d/%d", they, weapon.Name,
+								p:GetAttribute("BossMeter_" .. group.Enemy) or 0, reward.Meter), Color3.fromRGB(255, 200, 90))
+					end
+				end
 			elseif enemyStats.Loot then
 				notify("A Loot Goblin appeared! Catch it for gems!", Color3.fromRGB(255, 210, 60))
+			end
+			if group.Delay then
+				Clock.Wait(group.Delay)
 			end
 			for _ = 1, group.Count do
 				if myRun ~= runId or isOver() then
 					return
 				end
-				local spawned = EnemyService.Spawn(group.Enemy, healthMultiplier)
+				local spawned = EnemyService.Spawn(group.Enemy, healthMultiplier,
+					group.StartCorner and EnemyService.CornerDistance(group.StartCorner) or nil)
 				spawned.speedMult = Config.WeeklyEvent().Speed or 1
+				RescueService.Spawned(spawned)
 				Clock.Wait(group.Gap)
 			end
 		end
@@ -302,6 +385,8 @@ end
 local function cleanUp()
 	runId += 1
 	EnemyService.Clear()
+	RescueService.Clear()
+	BossService.Clear()
 	TowerService.Clear()
 	LootService.Clear()
 	ItemService.LeaveBehindAll() -- loot you didn't pick up stays on the battlefield
@@ -367,6 +452,18 @@ function GameService.ToOutpost()
 		MapBuilder.Teleport(player, "Outpost")
 	end
 	GameService.UpdateTrophies()
+	GameService.PlaceTrainingKnight()
+end
+
+-- the training knight by the forge (HubLayout.Dummy): try new gear on it in the Outpost
+function GameService.PlaceTrainingKnight()
+	if not HubLayout.Dummy then
+		return
+	end
+	local at = Config.OutpostCenter + HubLayout.Dummy
+	at = Vector3.new(at.X, (Ground.At(at.X, at.Z)), at.Z)
+	-- it faces the plaza, where the heroes come from
+	EnemyService.SpawnDummy(at, (Config.OutpostCenter - at) * Vector3.new(1, 0, 1))
 end
 
 -- a new run on the chosen map
@@ -375,6 +472,14 @@ function GameService.StartRun()
 		return
 	end
 	State.Set("LoadingRun", true)
+	-- time from the end of the last run to this one (research report: "time to next run")
+	if lastRunEndedAt then
+		for _, player in Players:GetPlayers() do
+			Telemetry.Value(player, "TimeToNextRun", math.floor(os.clock() - lastRunEndedAt))
+		end
+		lastRunEndedAt = nil
+	end
+	runStartedAt = os.clock()
 	cleanUp()
 	local mapId = State.Get("Map") or "CursedForest"
 	local ok, err = pcall(MapBuilder.BuildBattlefield, mapId)

@@ -17,6 +17,7 @@ local ItemService = require(script.Parent.ItemService)
 local State = require(script.Parent.State)
 local Clock = require(script.Parent.Clock)
 local Effects = require(script.Parent.Effects)
+local Telemetry = require(script.Parent.Telemetry)
 local Sound = require(script.Parent.Sound)
 local QuestService = require(script.Parent.QuestService)
 local PetService = require(script.Parent.PetService)
@@ -208,11 +209,53 @@ local function damageFor(player, base)
 	return damage, false
 end
 
+local nextQuake = {} -- [player] = when the Cinder Maul can shake the ground again
+Players.PlayerRemoving:Connect(function(player)
+	nextQuake[player] = nil
+end)
+
 local function hit(player, enemy, base, knock)
+	-- the bosses' weapons (any hero holding one). The King's Cleaver: an armored enemy it hits is cracked for a moment
+	local weapon = Items.WeaponTypes[player:GetAttribute("WeaponType") or ""]
+	if weapon and weapon.ArmorBreak and enemy.stats.Armor then
+		if not (enemy.crackedUntil and Clock.now < enemy.crackedUntil) then
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Armor cracked", Color3.fromRGB(255, 205, 90), 0.9)
+		end
+		enemy.crackedUntil = Clock.now + weapon.ArmorBreak
+	end
+	-- the Cinder Maul (the Molten Golem's): now and then a hit shakes the ground and slows the enemies around it
+	local quake = weapon and weapon.Quake
+	if quake and Clock.now >= (nextQuake[player] or 0) then
+		nextQuake[player] = Clock.now + quake.Every
+		Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), quake.Radius, Color3.fromRGB(255, 150, 70), 0.3)
+		if enemy.stats.Dummy then
+			-- (the training knight stands still anyway: a word shows what the quake does)
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Slowed", Color3.fromRGB(255, 190, 120), 0.8)
+		else
+			for _, e in EnemyService.InRange(enemy.position, quake.Radius) do
+				if not e.stats.Ward then
+					EnemyService.Slow(e, quake.Slow, quake.Time)
+				end
+			end
+		end
+	end
+	-- the Nightglass Blades (the Shadow Queen's): the enemy you hit takes more damage from your defenders for a moment
+	local mark = weapon and weapon.Mark
+	if mark then
+		if not (enemy.markedUntil and Clock.now < enemy.markedUntil) then
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Marked", Color3.fromRGB(200, 150, 255), 0.8)
+		end
+		enemy.markedUntil = Clock.now + mark.Time
+		enemy.markBonus = mark.Bonus
+	end
 	local damage, crit = damageFor(player, base)
-	EnemyService.Damage(enemy, damage, player, true, crit)
+	if not enemy.stats.Dummy then
+		Telemetry.First(player, "FirstHeroHit")
+	end
+	local root = rootOf(player)
+	EnemyService.Damage(enemy, damage, player, true, crit, root and root.Position)
 	EnemyService.HitStop(enemy, crit and 0.11 or 0.06)
-	EnemyService.Knockback(enemy, knock or 1.5)
+	EnemyService.Knockback(enemy, knock or Config.Knockback.Hit)
 end
 
 -- the boss slam: hurts heroes standing in the circle
@@ -331,6 +374,11 @@ end
 
 local function wornGear(player, slot, skin)
 	local base, rarity = string.match(player:GetAttribute("Worn" .. slot) or "", "^(.-):(%d+)$")
+	-- the wardrobe: a Found look worn over this slot shows its own shape and rarity colour, whatever is equipped
+	local found = GearLooks.FoundWorn(player, slot)
+	if found then
+		base, rarity = found.Base, found.Rarity
+	end
 	return skin and skin[slot] or base, Items.Rarities[tonumber(rarity)] or Items.Rarities[1]
 end
 
@@ -469,16 +517,16 @@ local function giveWeapon(player, character)
 		end
 		return
 	elseif heroId == "Swordmaster" and not skin.Baguette then
-		local weaponType = player:GetAttribute("WeaponType") or "Longsword"
+		local weaponLook = Items.WeaponLooks[player:GetAttribute("WeaponType") or "Longsword"] or "Long"
 		local model, length = "gear_sword_long", 4.6
-		if weaponType == "Greatsword" then
+		if weaponLook == "Great" then
 			model, length = "gear_sword_great", 6.6
-		elseif weaponType == "TwinBlades" then
+		elseif weaponLook == "Twin" then
 			model, length = "gear_sword_twin", 3.4
 		end
 		if attachGear(character, hand, model, up * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, skin) then
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
-			if weaponType == "TwinBlades" and left then
+			if weaponLook == "Twin" and left then
 				local leftUp = left.CFrame * CFrame.new(0, -left.Size.Y / 2, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
 				attachGear(character, left, model, leftUp * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, skin)
 			end
@@ -546,10 +594,10 @@ local function giveWeapon(player, character)
 			weld(character, torso, pack)
 		end
 	else
-		local weaponType = player:GetAttribute("WeaponType") or "Longsword"
-		if weaponType == "Greatsword" then
+		local weaponLook = Items.WeaponLooks[player:GetAttribute("WeaponType") or "Longsword"] or "Long"
+		if weaponLook == "Great" then
 			makeBlade(character, hand, skin, color, 6.5, 1.8)
-		elseif weaponType == "TwinBlades" then
+		elseif weaponLook == "Twin" then
 			makeBlade(character, hand, skin, color, 3.2, 0.9)
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
 			if left then
@@ -631,7 +679,21 @@ local function onCharacter(player, character)
 		local maxHealth = player:GetAttribute("HeroMaxHealth") or Config.HeroBaseHealth
 		humanoid.MaxHealth = maxHealth
 		humanoid.Health = maxHealth
+		-- the body stays in one piece and in place when knocked out: HeroAnim plays the fall (knees buckle, over backwards)
+		humanoid.BreakJointsOnDeath = false
 		humanoid.Died:Connect(function()
+			local r = character:FindFirstChild("HumanoidRootPart")
+			if r then
+				r.Anchored = true
+			end
+			-- bodies with Roblox's upgraded joints go limp on death (a ragdoll that sank into the ground,
+			-- 2026-11-25): keep every joint driven so HeroAnim's fall is what players see
+			for _, joint in character:GetDescendants() do
+				if joint:IsA("AnimationConstraint") then
+					joint.IsKinematic = true
+					joint.Enabled = true
+				end
+			end
 			Remotes.Notify:FireAllClients(player.DisplayName .. " got bonked by goblins! Back in a few seconds",
 				Color3.fromRGB(255, 140, 140))
 		end)
@@ -665,10 +727,10 @@ local function melee(player, root, damage, range, targets, color, knock)
 	Effects.Arc(root.CFrame * CFrame.new(0, -0.5, 0), range * 0.55, color, targets >= 5)
 	Sound.Play("Swing", root.Position)
 	local hits = 0
-	for _, e in EnemyService.InRange(front, range * 0.6) do
+	for _, e in EnemyService.InRange(front, range * 0.6, true) do
 		Effects.Particles(e.position + Vector3.new(0, e.stats.Size * 0.6, 0), { Texture = "Sparks", Color = color, Count = 8,
 			Size = 0.8, Speed = 14, Life = 0.35 })
-		hit(player, e, damage, knock or (targets >= 5 and 4 or 2.5))
+		hit(player, e, damage, knock or (targets >= 5 and Config.Knockback.CrowdHit or Config.Knockback.Hit))
 		hits += 1
 		if hits >= targets then
 			break
@@ -843,7 +905,7 @@ local ABILITIES = {
 				Sound.Play("Explosion", spot)
 				for _, e in EnemyService.InRange(spot, info.Radius) do
 					hit(player, e, info.Damage, 5)
-					EnemyService.Burn(e, 6, 3)
+					EnemyService.Burn(e, 6, 3, player)
 				end
 			end)
 		end,
@@ -1138,7 +1200,7 @@ local function resetPoints(player)
 	if pointsUsed(data) == 0 then
 		return false, "Nothing to reset"
 	end
-	local cost = data.Level * Config.StatResetGoldPerLevel
+	local cost = data.Level < Config.FreeStatResetBelow and 0 or data.Level * Config.StatResetGoldPerLevel
 	if profile.Gold < cost then
 		return false, "Reset costs " .. cost .. " gold"
 	end
@@ -1245,8 +1307,9 @@ function HeroService.Start()
 				rainbowParts[part] = nil
 			end
 		end
-		-- goblins hurt heroes that stand in their way
+		-- goblins hurt heroes that stand in their way (and swing at them: Bashing, for MonsterAnim)
 		local gameDt = dt * Clock.scale
+		local bashing = {}
 		for _, player in Players:GetPlayers() do
 			local root = rootOf(player)
 			if root then
@@ -1254,13 +1317,25 @@ function HeroService.Start()
 				local flat = Vector3.new(root.Position.X, 0, root.Position.Z)
 				local hurt = 0
 				for _, e in EnemyService.GetActive() do
-					if not e.dead and (Vector3.new(e.position.X, 0, e.position.Z) - flat).Magnitude < 2.5 + e.stats.Size * 0.6 then
+					-- (a boss winding up its charge or staggering from a broken one is the opening: it doesn't hurt by touch;
+					-- the training knight never does)
+					local opening = e.charging or (e.weakUntil and Clock.now < e.weakUntil) or e.stats.Dummy
+					if not e.dead and not opening
+						and (Vector3.new(e.position.X, 0, e.position.Z) - flat).Magnitude < 2.5 + e.stats.Size * 0.6 then
 						hurt += (Config.ContactDamage[e.name] or 5) * gameDt
+						bashing[e] = true
 					end
 				end
 				if hurt > 0 then
 					humanoid:TakeDamage(hurt)
 				end
+			end
+		end
+		for _, e in EnemyService.GetActive() do
+			if e.rigged then
+				-- (a hero in its way, or the wall it is stopped at: the barricade branch sets e.bashing)
+				EnemyService.SetBashing(e, bashing[e] or e.bashing == true)
+				EnemyService.SetPileRow(e, e.pileRow)
 			end
 		end
 	end)

@@ -2,13 +2,20 @@
 #   powershell -ExecutionPolicy Bypass -File scripts/film.ps1 -Name before -Mode phone
 # Mode: phone (iPhone 13, graphics 1), phonehq (iPhone 13, graphics 8), pc. Output: tools/film/<Name>-<Mode>.mp4
 # and .marks.txt (each line: seconds into the clip, mark name). Closes that Studio afterwards.
-param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300)
+param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300, [int]$Fps = 20)   # (Fps: 60 for the shot clips, 2026-11-27)
 $ErrorActionPreference = "Stop"
 # one Studio run at a time on this PC (shared with the pets thread): tools\studio.lock, stale after 25 minutes
 $lockFile = Join-Path (Split-Path $PSScriptRoot -Parent) "tools\studio.lock"
 while ((Test-Path $lockFile) -and ((Get-Date) - (Get-Item $lockFile).LastWriteTime).TotalMinutes -lt 25) {
     Write-Output "waiting for the Studio lock: $(Get-Content $lockFile -Raw)"
     Start-Sleep 60
+}
+# (2026-11-24: films 7 and 8 recorded another thread's Studio playtest, which sat over this window: gdigrab
+# records the screen area of the window by title. Refuse to film while any other Studio window is open.)
+# (only Studios with a window on screen: a windowless leftover process cannot cover this one)
+$others = @(Get-Process RobloxStudioBeta -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle })
+if ($others.Count -gt 0) {
+    throw "another Roblox Studio is open (process $($others.Id -join ', ')): a film would record it; wait until it closes"
 }
 Set-Content $lockFile "hub thread (film/test) $(Get-Date -Format s)"
 try {
@@ -23,15 +30,17 @@ if ($LASTEXITCODE -ne 0) { throw "rojo build failed" }
 
 $studio = (Get-ChildItem "$env:LOCALAPPDATA\Roblox\Versions\*\RobloxStudioBeta.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
 $logDir = "$env:LOCALAPPDATA\Roblox\logs"
-$before = Get-ChildItem "$logDir\*Studio*.log" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+# (2026-11-25: the newest-written log was another open Studio's, which writes all the time; the film's own log is a
+# file that did not exist before this Studio started)
+$before = @(Get-ChildItem "$logDir\*Studio*.log" | ForEach-Object { $_.FullName })
 $proc = Start-Process $studio -ArgumentList "`"$place`"" -PassThru
 
 # the new Studio log
 $log = $null
 for ($i = 0; $i -lt 90 -and -not $log; $i++) {
     Start-Sleep 1
-    $new = Get-ChildItem "$logDir\*Studio*.log" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if ($new -and (-not $before -or $new.FullName -ne $before.FullName)) { $log = $new.FullName }
+    $new = Get-ChildItem "$logDir\*Studio*.log" | Where-Object { $before -notcontains $_.FullName } | Sort-Object CreationTime | Select-Object -First 1
+    if ($new) { $log = $new.FullName }
 }
 if (-not $log) { throw "no Studio log" }
 
@@ -46,7 +55,7 @@ $ffmpeg = (Get-ChildItem "$root\tools\ffmpeg\*\bin\ffmpeg.exe" | Select-Object -
 $startMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
 $ff = New-Object System.Diagnostics.Process
 $ff.StartInfo.FileName = $ffmpeg
-$ff.StartInfo.Arguments = "-y -loglevel error -f gdigrab -framerate 20 -i `"title=$title`" -t $Limit -vf crop=trunc(iw/2)*2:trunc(ih/2)*2 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p `"$clip`""
+$ff.StartInfo.Arguments = "-y -loglevel error -f gdigrab -framerate $Fps -i `"title=$title`" -t $Limit -vf crop=trunc(iw/2)*2:trunc(ih/2)*2 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p `"$clip`""
 $ff.StartInfo.UseShellExecute = $false
 $ff.StartInfo.RedirectStandardInput = $true
 $ff.Start() | Out-Null

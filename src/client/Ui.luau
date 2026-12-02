@@ -23,17 +23,24 @@ function Ui.fitRoot(gui, root, mobileWidth, mobileHeight)
 		if size.X <= 0 or size.Y <= 0 then
 			return
 		end
+		-- a TV can cut off its edges (overscan): with a controller everything stays inside the middle 90% of the
+		-- screen, 5% off each side (scripts/device_pass.py "TV safe", 2026-11-25)
+		-- (the scale is worked out on the whole screen, so text stays as big as before: the layout area just gets
+		-- 10% smaller, and the screens were made for a 930x480 phone, so they fit)
+		local safe = Gamepad.active and 0.9 or 1
 		local width, height = 1280, 720
-		-- a TV is far away: with a controller the screens may grow up to 1.5x (1080p shows the full
-		-- 1280x720 layout at 1.5x, so the smallest HUD text is about 18 pixels or more)
-		local biggest = Gamepad.active and 1.5 or 1.3
+		-- a TV is far away: with a controller the screens grow to fill the TV (1080p shows the full 1280x720
+		-- layout at 1.5x, so the smallest HUD text is about 18 pixels or more). A bigger TV screen (4K reports
+		-- up to 3840x2160) grows the same way, up to 3x, so text is as big as at 1080p, not half (2026-11-24).
+		local biggest = Gamepad.active and math.clamp(size.Y / 720, 1.5, 3) or 1.3
 		if Ui.isTouch then
 			width, height = mobileWidth, mobileHeight
 			biggest = 1.3
 		end
 		local factor = math.min(size.X / width, size.Y / height, biggest)
 		scale.Scale = factor
-		root.Size = UDim2.fromScale(1 / factor, 1 / factor)
+		root.Position = UDim2.fromScale((1 - safe) / 2, (1 - safe) / 2)
+		root.Size = UDim2.fromScale(safe / factor, safe / factor)
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	Gamepad.OnChanged(fit)
@@ -90,19 +97,9 @@ function Ui.label(props)
 	return Ui.make("TextLabel", defaults)
 end
 
--- local sounds for clicks
-local sounds = {}
-local function sound(name)
-	if not sounds[name] then
-		local info = Config.Sounds[name]
-		local s = Instance.new("Sound")
-		s.SoundId = info.Id
-		s.Volume = info.Volume or 0.5
-		s.Parent = SoundService
-		sounds[name] = s
-	end
-	return sounds[name]
-end
+-- local sounds for clicks (loaded and checked at the start by SoundBank, see SoundCheck.client.luau)
+local SoundBank = require(script.Parent.SoundBank)
+local sound = SoundBank.Get
 
 function Ui.playSound(name)
 	local info = Config.Sounds[name]
@@ -206,6 +203,32 @@ function Ui.button(props)
 		scale.Scale = 0.92
 		TweenService:Create(scale, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	end)
+	return b
+end
+
+-- Full-screen panels on touch (Looks, Pets): Roblox's thumbstick and jump button hide while one is open, because
+-- the panel's rows reach into both bottom corners and a tap there must press the row, not walk or jump the hero
+-- (device pass "Thumbs"). They come back when the last such panel closes.
+local touchHolders = {}
+function Ui.hideTouchControlsWhileOpen(panel)
+	if not Ui.isTouch then
+		return
+	end
+	local GuiService = game:GetService("GuiService")
+	local function update()
+		touchHolders[panel] = panel.Visible and panel.Parent ~= nil or nil
+		GuiService.TouchControlsEnabled = next(touchHolders) == nil
+	end
+	panel:GetPropertyChangedSignal("Visible"):Connect(update)
+	panel.AncestryChanged:Connect(update)
+	update()
+end
+
+-- A row of tab buttons with words of different lengths: one text size for all (scaled text made "Armor" big and
+-- "Weapons" small, and a long word touched its edges on a phone). 20 = the size of the longest tab word that fits.
+function Ui.evenText(b, size)
+	Ui.make("UITextSizeConstraint", { MaxTextSize = size or 20, Parent = b })
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), Parent = b })
 	return b
 end
 

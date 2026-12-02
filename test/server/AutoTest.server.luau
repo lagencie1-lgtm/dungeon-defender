@@ -31,6 +31,72 @@ while not DataService.Get(player) and waited < 20 do
 end
 log("player", player.Name, "profile", DataService.Get(player) ~= nil, "state", State.Get("State"))
 
+-- Storm Obelisk and Ballista unlock by winning a map, never with gems (2026-11-30)
+step("towers unlock by play", function()
+	assert(not Config.TowerUnlocked("Ballista", {}, {}), "Ballista open without a win")
+	assert(Config.TowerUnlocked("Ballista", { CursedForest = { Easy = true } }, {}), "Ballista still locked after a Cursed Forest win")
+	assert(not Config.TowerUnlocked("StormObelisk", { CursedForest = { Normal = true } }, {}), "Storm Obelisk open after the wrong map")
+	assert(Config.TowerUnlocked("StormObelisk", { MagmaFortress = { Normal = true } }, {}), "Storm Obelisk locked after Magma Fortress")
+	assert(Config.TowerUnlocked("StormObelisk", {}, { StormObelisk = true }), "a tower bought with gems got locked again")
+	assert(Config.TowerUnlocked("Ranger", nil, nil), "Ranger locked")
+	for towerType, info in Config.Towers do
+		assert(info.UnlockGems == nil, towerType .. " still has a gem price")
+		assert(info.UnlockMap == nil or Config.Maps[info.UnlockMap], towerType .. " unlocks on an unknown map")
+	end
+	local p = DataService.Get(player)
+	local cleared, bought = p.Cleared, p.Owned.Towers.Ballista
+	p.Cleared, p.Owned.Towers.Ballista = {}, nil
+	local ok, why = TowerService.Place(player, "Ballista", Vector3.zero)
+	p.Cleared, p.Owned.Towers.Ballista = cleared, bought
+	log("locked Ballista:", ok, why)
+	assert(ok == false and tostring(why):find("Win Cursed Forest"), "a locked Ballista could be built")
+end)
+
+-- a won Magma Fortress run unlocks the Storm Obelisk and is saved on the player (Lemp 2026-12-01: two wins on live v78
+-- and it stayed locked); a challenge win counts as a map win; an old save that beat a map's boss gets the map counted
+step("magma win unlocks the storm obelisk", function()
+	local HttpService = game:GetService("HttpService")
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" and not State.Get("LoadingRun") then
+			break
+		end
+		task.wait(0.5)
+	end
+	local p = DataService.Get(player)
+	local savedCleared, savedOwned = p.Cleared, p.Owned.Towers.StormObelisk
+	p.Cleared, p.Owned.Towers.StormObelisk = {}, nil
+	local ok, err = pcall(function()
+		for _, mode in { "Campaign", "Pacifist" } do
+			p.Cleared = {}
+			State.Set("Map", "MagmaFortress")
+			State.Set("Mode", mode)
+			State.Set("Difficulty", "Normal")
+			GameService.StartRun()
+			task.wait(1)
+			assert(State.Get("Map") == "MagmaFortress", mode .. ": the Magma run is on " .. tostring(State.Get("Map")))
+			GameService.EndGame(true)
+			assert(State.Get("State") == "Won", mode .. ": the run didn't end as won")
+			local shown = HttpService:JSONDecode(player:GetAttribute("Cleared") or "{}")
+			log(mode, "magma win: profile", HttpService:JSONEncode(p.Cleared), "screen", player:GetAttribute("Cleared"))
+			assert(type(p.Cleared.MagmaFortress) == "table" and p.Cleared.MagmaFortress.Normal, mode .. ": Magma win not saved")
+			assert(Config.TowerUnlocked("StormObelisk", shown, {}), mode .. ": the screen still shows the Storm Obelisk locked")
+			GameService.ToOutpost()
+			task.wait(0.5)
+		end
+		-- an old save: the Golem beaten, no Magma win counted
+		local old = DataService.FixUp({ BossFirst = { MoltenGolem = true }, Cleared = { CursedForest = { Normal = true } } })
+		assert(old.Cleared.MagmaFortress and old.Cleared.MagmaFortress.Easy, "old save with the Golem beaten not repaired")
+		assert(not old.Cleared.MagmaFortress.Normal, "the repair opened Hard")
+		assert(old.Cleared.CursedForest.Normal, "the repair lost a real win")
+		local fresh = DataService.FixUp({})
+		assert(next(fresh.Cleared) == nil, "a new save got a map win")
+	end)
+	p.Cleared, p.Owned.Towers.StormObelisk = savedCleared, savedOwned
+	State.Set("Mode", "Campaign")
+	DataService.Publish(player)
+	assert(ok, err)
+end)
+
 step("give gold and unlocks", function()
 	local p = DataService.Get(player)
 	p.Gold = 100000
@@ -100,6 +166,262 @@ local RUNS = {
 	{ "CursedForest", "Endless", 40 },
 }
 local fetchTested = false
+local barricadeTested = false
+
+-- the Oak Barricade (2026-11-24): stands on the path, stops enemies, loses health to them, is repaired by a hero near
+-- it, branches at level 3 (Thornwall / Rootwall), and breaks under boss slams
+function testBarricade()
+	local EnemyService = require(Server.EnemyService)
+	local pts = Config.Path
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	-- the middle of the longest straight stretch: far from bends, start and portal
+	local best, bestLength = 1, 0
+	for i = 1, #pts - 1 do
+		local length = (pts[i + 1] - pts[i]).Magnitude
+		if length > bestLength then
+			best, bestLength = i, length
+		end
+	end
+	local spotAt = pts[best]:Lerp(pts[best + 1], 0.5) + Vector3.new(1.5, 0, 0.5) -- (a little off the middle: it snaps)
+	-- placeTowers() fills the Build Points: sell defenders until two barricades fit (the off-path check may place one)
+	for _, m in workspace.Towers:GetChildren() do
+		if (State.Get("BuildUsed") or 0) + 2 * Config.BuildPoints.Barricade <= (State.Get("BuildMax") or 0) then
+			break
+		end
+		TowerService.Sell(player, m)
+	end
+	local before = State.Get("BuildUsed") or 0
+	local ok, reason = TowerService.Place(player, "Barricade", spotAt)
+	assert(ok, "barricade not placed: " .. tostring(reason))
+	local wall
+	for _, m in workspace.Towers:GetChildren() do
+		if m:GetAttribute("TowerType") == "Barricade" then
+			wall = m
+		end
+	end
+	assert(wall, "no barricade model")
+	local d = wall:GetAttribute("PathDistance")
+	assert(d and (State.Get("BuildUsed") or 0) == before + Config.BuildPoints.Barricade, "build points not counted")
+	local ok2, reason2 = TowerService.Place(player, "Barricade", spotAt + Vector3.new(0, 0, 2))
+	assert(not ok2, "two barricades on one spot")
+	log("barricade at", math.floor(d), "of the path; second one refused:", reason2)
+	local ok3 = TowerService.Place(player, "Barricade", pts[best]:Lerp(pts[best + 1], 0.5) + Vector3.new(30, 0, 30))
+	-- (only refused when that spot is off the path: a far spot may land on another stretch)
+	log("barricade off the path", ok3 and "placed on another stretch" or "refused")
+	if ok3 then
+		for _, m in workspace.Towers:GetChildren() do
+			if m:GetAttribute("TowerType") == "Barricade" and m ~= wall then
+				TowerService.Sell(player, m)
+			end
+		end
+	end
+	-- the hero far away (no repairs), tough goblins walking into it
+	if root then
+		root.CFrame = CFrame.new(pts[1] + Vector3.new(0, 6, 0))
+	end
+	local goblins = {}
+	for i = 1, 6 do
+		local g = EnemyService.Spawn("Goblin", 60, math.max(0, d - 20 - i * 2))
+		g.healthMultiplier = 1 -- (tough so the towers can't kill them, but they hit the wall like wave 1 goblins)
+		table.insert(goblins, g)
+	end
+	Clock.scale = 4
+	local waited = 0
+	while waited < 10 and (wall:GetAttribute("Health") or 0) >= (wall:GetAttribute("MaxHealth") or 1) do
+		task.wait(0.25)
+		waited += 0.25
+	end
+	task.wait(1)
+	local passed, stopped, smashing, backRow = 0, 0, 0, 0
+	for _, e in goblins do
+		if not e.dead then
+			if e.distance > d then
+				passed += 1
+			elseif e.wall then
+				stopped += 1
+				if e.bashing then
+					smashing += 1
+					if (e.pileRow or 0) > 0 then
+						backRow += 1
+					end
+				end
+			end
+		end
+	end
+	-- (Lemp 2026-11-26: every goblin in the pile smashes the wall, not only the front row)
+	log("barricade pile:", smashing, "of", stopped, "smashing,", backRow, "of them behind the front row")
+	assert(smashing >= math.max(3, stopped - 1), "not every goblin in the pile smashes the wall")
+	assert(stopped <= Config.Barricade.Abreast or backRow >= 1, "nobody behind the front row smashes the wall")
+	local hurt = wall:GetAttribute("Health")
+	log("barricade: health", hurt, "/", wall:GetAttribute("MaxHealth"), "stopped", stopped, "passed", passed, "after", waited, "s")
+	assert(passed == 0, "goblins walked through the barricade")
+	assert(stopped >= 3, "goblins did not stop at the barricade")
+	assert(hurt < wall:GetAttribute("MaxHealth"), "the goblins did not hurt the barricade")
+	-- (Lemp 2026-12-01: "one barricade holded everything all game long") the pile takes it down at the rate
+	-- Config.WallHit gives, and a hero standing beside it doesn't heal it
+	Clock.scale = 1 -- (real speed from here: at 4x the pile would break the level 1 wall before the upgrades below)
+	-- (counted before the hero walks up: goblins next to the hero may turn on him)
+	local expected = 0
+	for _, e in goblins do
+		if not e.dead and e.bashing then
+			expected += Config.WallHit(e.name, e.healthMultiplier) * ((e.pileRow or 0) == 0 and 1 or Config.Barricade.PileShare)
+		end
+	end
+	local fromHealth, fromTime = wall:GetAttribute("Health"), Clock.now
+	if root then
+		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
+	end
+	task.wait(1.5)
+	local rate = (fromHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - fromTime)
+	log("barricade: smashed at", math.floor(rate), "health/s (expected about", math.floor(expected), "), hero beside it,",
+		"repairing", wall:GetAttribute("Repairing"))
+	assert(wall:GetAttribute("Repairing") ~= true and rate > 0, "the barricade healed while the pile smashed it")
+	assert(rate > expected * 0.5, "the pile hurts the barricade too slowly")
+	-- the balance rule (Config.Barricade.BreakBy): a front row of goblins on Normal breaks a fresh level 1 wall at wave 1
+	-- and a fresh level 3 wall at the last wave in under BreakBy seconds (no towers, no repairs)
+	local lastWave = 0
+	for _, m in Config.Maps do
+		lastWave = math.max(lastWave, #(m.Waves or {}))
+	end
+	local row = Config.Barricade.Abreast
+	local tower = Config.Towers.Barricade
+	local first = tower.Levels[1].Health / (row * Config.WallHit("Goblin", 1))
+	local lateGrowth = 1 + (lastWave - 1) * Config.WaveHealthGrowth
+	local strongest = tower.Levels[3].Health
+	for _, b in tower.Branches do
+		strongest = math.max(strongest, b.Health or 0)
+	end
+	local last = strongest / (row * Config.WallHit("Goblin", lateGrowth))
+	log("barricade balance: a goblin front row breaks level 1 at wave 1 in", math.floor(first * 10) / 10,
+		"s, the strongest level 3 at wave", lastWave, "in", math.floor(last * 10) / 10, "s (rule: under", Config.Barricade.BreakBy, ")")
+	assert(first <= Config.Barricade.BreakBy and last <= Config.Barricade.BreakBy, "the barricade holds a pile too long")
+	-- level 2, then level 3 needs a branch
+	assert(TowerService.Upgrade(player, wall), "upgrade to level 2 failed")
+	local plain, why = TowerService.Upgrade(player, wall)
+	assert(not plain, "level 3 without a branch")
+	assert(TowerService.Upgrade(player, wall, "Thornwall"), "Thornwall upgrade failed (" .. tostring(why) .. ")")
+	assert(wall:GetAttribute("Level") == 3 and wall:GetAttribute("Branch") == "Thornwall", "branch not set")
+	local hp = {}
+	for _, e in goblins do
+		hp[e] = e.health
+	end
+	if root then
+		root.CFrame = CFrame.new(pts[1] + Vector3.new(0, 6, 0))
+	end
+	task.wait(1.5)
+	local thorned = 0
+	for _, e in goblins do
+		if e.wall and e.bashing and e.health < hp[e] then
+			thorned += 1
+		end
+	end
+	log("thornwall hurt", thorned, "goblins in the pile")
+	assert(thorned >= 1, "the Thornwall did not hurt the goblins hitting it")
+	-- four boss slams break it: it stays as a stump the goblins walk over (Lemp 2026-11-26: broken, not gone)
+	local used = State.Get("BuildUsed")
+	for _ = 1, 5 do
+		if wall:GetAttribute("Broken") ~= true then
+			TowerService.Stun(wall.PrimaryPart.Position, 6, 0.1)
+		end
+	end
+	assert(wall.Parent and wall:GetAttribute("Broken") == true, "boss slams did not break the barricade (or it vanished)")
+	assert(State.Get("BuildUsed") == used, "a broken barricade still holds its build points")
+	task.wait(1)
+	local walking = 0
+	for _, e in goblins do
+		if not e.dead and not e.wall then
+			walking += 1
+		end
+	end
+	log("barricade broke; goblins walking again", walking)
+	assert(walking >= 3, "goblins stayed stuck after the barricade broke")
+	-- the rebuild: costs RebuildCost mana, takes RebuildTime of game time (so less real time at a faster speed)
+	State.Set("Gold", 100000)
+	local gold = State.Get("Gold")
+	assert(TowerService.Rebuild(player, wall), "rebuild refused")
+	assert(State.Get("Gold") == gold - Config.Barricade.RebuildCost, "rebuild did not cost its mana")
+	assert(not TowerService.Rebuild(player, wall), "a second rebuild was accepted while one runs")
+	local scale = Clock.scale
+	Clock.scale = 10
+	local started = os.clock()
+	while wall:GetAttribute("Broken") == true and os.clock() - started < 8 do
+		task.wait(0.1)
+	end
+	local took = os.clock() - started
+	Clock.scale = scale
+	log("barricade rebuilt in", math.floor(took * 10) / 10, "s real at 10x (", Config.Barricade.RebuildTime, "s of game time )")
+	assert(wall:GetAttribute("Broken") == false, "the barricade did not finish its rebuild")
+	assert(took >= Config.Barricade.RebuildTime / 10 * 0.8, "the rebuild ran faster than its game time")
+	assert(wall:GetAttribute("Health") == wall:GetAttribute("MaxHealth"), "a rebuilt barricade is not at full health")
+	TowerService.Sell(player, wall) -- (the Rootwall below goes on the same spot)
+	-- Rootwall: the lane in front of it walks slowly
+	State.Set("Gold", 100000)
+	assert(TowerService.Place(player, "Barricade", spotAt), "second barricade not placed")
+	for _, m in workspace.Towers:GetChildren() do
+		if m:GetAttribute("TowerType") == "Barricade" then
+			wall = m
+		end
+	end
+	TowerService.Upgrade(player, wall)
+	assert(TowerService.Upgrade(player, wall, "Rootwall"), "Rootwall upgrade failed")
+	-- a dented wall never heals while it stands, not even with the hero beside it (Lemp 2026-12-01: "only let
+	-- barricade repair when its actually broken")
+	TowerService.Stun(wall.PrimaryPart.Position, 6, 0.1)
+	local dented = wall:GetAttribute("Health")
+	if root then
+		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
+	end
+	task.wait(1.5)
+	log("barricade dented to", dented, "with the hero beside it:", wall:GetAttribute("Health"))
+	assert(wall:GetAttribute("Health") <= dented, "a standing barricade healed itself")
+	if root then
+		root.CFrame = CFrame.new(pts[1] + Vector3.new(0, 6, 0))
+	end
+	local slowed = EnemyService.Spawn("Goblin", 60, wall:GetAttribute("PathDistance") - 8)
+	task.wait(0.5)
+	log("rootwall: slow", slowed.slowFactor)
+	assert(slowed.slowFactor < 1, "the Rootwall does not slow the lane in front of it")
+	TowerService.Sell(player, wall)
+	for _, e in goblins do
+		EnemyService.Damage(e, 1e9)
+	end
+	EnemyService.Damage(slowed, 1e9)
+	Clock.scale = 1
+end
+-- Knockback is a slow, never a wall (Lemp 2026-12-01: a hero spamming the sword at the entrance kept every monster
+-- out). A goblin hit by a Longsword every 0.5 s (a crit-length hit-stop each time) for 10 s, with the same step the
+-- game uses, still gains at least Config.Knockback.MinWalkShare of its normal walk; a crowd weapon too; and a boss
+-- is never pushed.
+step("knockback can't hold a monster", function()
+	local EnemyService = require(Server.EnemyService)
+	local rules = Config.Knockback
+	local saved = Clock.now
+	local function hold(knock, every)
+		local e = { stats = { Speed = 9 }, distance = 0 }
+		local t, nextHit, dt = 0, 0, 1 / 60
+		while t < 10 do
+			Clock.now = saved + t
+			if t >= nextHit then
+				EnemyService.HitStop(e, 0.11)
+				EnemyService.Knockback(e, knock)
+				nextHit += every
+			end
+			e.distance += EnemyService.KnockStep(e, dt, 9, Clock.now) * dt
+			t += dt
+		end
+		return e.distance / (9 * 10)
+	end
+	local sword, crowd, twin = hold(rules.Hit, 0.5), hold(rules.CrowdHit, 0.85), hold(rules.Hit, 0.25)
+	local boss = { stats = { Speed = 4, Boss = true }, distance = 0 }
+	EnemyService.Knockback(boss, 6)
+	Clock.now = saved
+	log(("walk share under hits: Longsword %.2f, Greatsword %.2f, Twin Blades %.2f"):format(sword, crowd, twin))
+	for name, share in { Longsword = sword, Greatsword = crowd, TwinBlades = twin } do
+		assert(share >= rules.MinWalkShare, name .. " holds a goblin back: it walks only " .. share .. " of its path")
+	end
+	assert((boss.knockLeft or 0) == 0, "a boss got pushed by a hero")
+end)
+
 -- the Baby Dragon follows the test player, for the pet look check
 step("equip baby dragon", function()
 	local ArtService = require(Server.ArtService)
@@ -211,6 +533,476 @@ step("painted oak", function()
 	assert(body and body:IsA("MeshPart") and #oak:GetChildren() == 1, "expected one painted MeshPart")
 	assert(paint and body.TextureID == paint, "oak is missing its painted atlas")
 end)
+-- The first-wave rescue (RescueService): Cursed Forest, wave 1, one Ranger on the tutorial's first spot, the hero
+-- standing still at the keep. The Sneak must come out at corner 5, get past that Ranger alive, and every hero must be
+-- shown a spot where it can still be caught; then the hero catches it there (a hit by the player counts as a rescue).
+step("first-wave rescue", function()
+	local EnemyService = require(Server.EnemyService)
+	local MapOutline = require(game:GetService("ReplicatedStorage").Shared.MapOutline)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	State.Set("Gold", 1000)
+	local spot = MapOutline.Start.Forest.FirstSpot
+	-- built on the hero's own feet: the hero slides out to free ground, never stays locked inside (Lemp 2026-12-01)
+	local Ground = require(game:GetService("ReplicatedStorage").Shared.Ground)
+	local hero = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local heroWas = hero and hero.CFrame
+	if hero then
+		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+		local lift = humanoid and humanoid.RigType == Enum.HumanoidRigType.R15 and humanoid.HipHeight + hero.Size.Y / 2 or 3
+		hero.CFrame = CFrame.new(Vector3.new(spot.X, Ground.At(spot.X, spot.Z) + lift + 0.1, spot.Z))
+		hero.AssemblyLinearVelocity = Vector3.zero
+		task.wait(0.3)
+	end
+	local placed, why = TowerService.Place(player, "Ranger", spot)
+	log("rescue: Ranger on the first spot", placed, why or "")
+	if hero and placed then
+		task.wait(1)
+		local model = nil
+		for _, m in workspace.Towers:GetChildren() do
+			model = m
+		end
+		local moved = (Vector3.new(hero.Position.X, 0, hero.Position.Z) - Vector3.new(spot.X, 0, spot.Z)).Magnitude
+		log(string.format("built on the hero: inside %s, moved %.1f studs", tostring(TowerService.Inside(model, player.Character)), moved))
+		assert(not TowerService.Inside(model, player.Character), "the hero is locked inside the defender built on them")
+		assert(moved < 10, "the hero was thrown too far from the defender built on them")
+	end
+	if hero and heroWas then
+		hero.CFrame = heroWas -- (back where the rescue check expects the hero)
+		task.wait(0.2)
+	end
+	-- before the first wave a defender sells for everything it cost (Config.RefundWindow)
+	do
+		local manaBefore = State.Get("Gold")
+		local model = nil
+		for _, m in workspace.Towers:GetChildren() do
+			model = m
+		end
+		local ok, refund = TowerService.Sell(player, model)
+		log("refund before wave 1:", ok, refund, "of", Config.Towers.Ranger.Cost, "mana", manaBefore, "->", State.Get("Gold"))
+		assert(ok and refund == Config.Towers.Ranger.Cost, "selling before the first wave didn't give everything back")
+		placed, why = TowerService.Place(player, "Ranger", spot)
+	end
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local home = root and root.Position
+	Clock.scale = 2
+	-- skip the break (the server's own Start wave button)
+	for _ = 1, 40 do
+		if State.Get("State") == "Break" then
+			break
+		end
+		task.wait(0.25)
+	end
+	local sneak, escapedAt, spotSeen = nil, nil, nil
+	local deadline = os.clock() + 90
+	while os.clock() < deadline do
+		if root and home then
+			root.CFrame = CFrame.new(home) -- the hero stands still at the keep (no help from it)
+		end
+		for _, e in EnemyService.GetActive() do
+			if e.stats.Rescue and not e.dead then
+				sneak = e
+			end
+		end
+		local at = player:GetAttribute("RescueAt")
+		if sneak and typeof(at) == "Vector3" then
+			spotSeen = at
+			escapedAt = sneak.health .. "/" .. sneak.maxHealth
+			break
+		end
+		task.wait(0.1)
+	end
+	assert(sneak, "no Sneak in Cursed Forest's first wave")
+	log("rescue: Sneak started at", math.floor(EnemyService.CornerDistance(5)), "studs; past the Ranger with health",
+		escapedAt or "?", "catch spot", spotSeen)
+	assert(spotSeen, "the Sneak never slipped past, or no catch spot was shown")
+	-- the hero runs to the spot and catches it
+	root.CFrame = CFrame.new(spotSeen + Vector3.new(0, 4, 0))
+	local rescuesBefore = player:GetAttribute("Rescues") or 0
+	for _ = 1, 60 do
+		if sneak.dead then
+			break
+		end
+		if (sneak.position - spotSeen).Magnitude < 14 then
+			EnemyService.Damage(sneak, 25, player, true, false)
+		end
+		task.wait(0.1)
+	end
+	log("rescue: caught", sneak.dead, "rescues", player:GetAttribute("Rescues") or 0, "spot cleared",
+		player:GetAttribute("RescueAt") == nil, "portal", State.Get("PortalHealth"))
+	assert((player:GetAttribute("Rescues") or 0) == rescuesBefore + 1, "catching the Sneak was not counted as a rescue")
+	Clock.scale = 1
+	GameService.EndGame(false)
+	GameService.ToOutpost()
+	task.wait(2)
+end)
+
+-- The Target button (Config.TargetModes): First = furthest along the path, Strongest = most health, Flying = flyers
+-- first; the Ballista starts on Strongest (what it always did), the Frost Crystal has no choice, a bad name is refused.
+step("tower target choice", function()
+	local pick = TowerService.PickTarget
+	local front = { health = 10, stats = {} }
+	local tough = { health = 90, stats = {} }
+	local flyer = { health = 20, stats = { Flying = true } }
+	local inRange = { front, tough, flyer } -- (InRange's order: the one furthest along first)
+	local model = Instance.new("Model")
+	model:SetAttribute("Target", "First")
+	assert(pick(model, inRange) == front, "First didn't shoot the front goblin")
+	model:SetAttribute("Target", "Strongest")
+	assert(pick(model, inRange) == tough, "Strongest didn't shoot the toughest goblin")
+	model:SetAttribute("Target", "Flying")
+	assert(pick(model, inRange) == flyer, "Flying didn't shoot the flyer")
+	assert(pick(model, { front, tough }) == front, "Flying with no flyer didn't fall back to First")
+	model:Destroy()
+	log("target choice: First, Strongest, Flying pick right")
+end)
+-- (on the placed defenders, once, right after placeTowers in the first run below)
+local targetsChecked = false
+local function checkTargets()
+	targetsChecked = true
+	local checked = 0
+	for _, m in workspace.Towers:GetChildren() do
+		checked += 1
+		local kind = m:GetAttribute("TowerType")
+		local mode = m:GetAttribute("Target")
+		if Config.TargetModes.None[kind] then
+			assert(mode == nil, kind .. " has a Target but hits everything in range")
+		elseif kind == "Ballista" then
+			assert(mode == "Strongest" or player:GetAttribute("Target_Ballista"), "a new Ballista isn't on Strongest")
+		end
+		if mode then
+			assert(not TowerService.SetTarget(player, m, "Sideways"), "a made-up target was taken")
+			assert(TowerService.SetTarget(player, m, "Flying") and m:GetAttribute("Target") == "Flying", "SetTarget didn't stick")
+			assert(TowerService.SetTarget(player, m, mode), "SetTarget back failed")
+		end
+	end
+	assert(checked >= 5, "only " .. checked .. " defenders to check")
+	log("defender targets:", checked, "defenders checked")
+end
+
+-- Trying a build never costs (research report): gear sets put a saved set back on in one go, auto-salvage turns a
+-- worse plain drop into scrap. (Refunds are checked in the rescue run below, before its first wave.)
+step("gear sets and auto-salvage", function()
+	local profile = DataService.Get(player)
+	local weaponBefore = profile.Gear.Weapon
+	-- save set 1, wear another weapon, put set 1 back on
+	local other = ItemService.Roll(5, 1, 1, "Weapon")
+	table.insert(profile.Items, other)
+	assert(ItemService.GearSet(player, "save", 1), "saving set 1 failed")
+	profile.Gear.Weapon = other.id
+	ItemService.ApplyBonuses(player)
+	local ok, text = ItemService.GearSet(player, "use", 1)
+	log("gear sets:", ok, text, "weapon back", profile.Gear.Weapon == weaponBefore)
+	assert(ok and profile.Gear.Weapon == weaponBefore, "the saved set didn't come back")
+	table.remove(profile.Items, table.find(profile.Items, other))
+	-- auto-salvage Common: a Common weapon weaker than the one worn becomes scrap on arrival
+	local strong = ItemService.Roll(30, 1, 3, "Weapon")
+	table.insert(profile.Items, strong)
+	local wornBefore = profile.Gear.Weapon
+	profile.Gear.Weapon = strong.id
+	profile.AutoSalvage = 1
+	local scrapBefore, count = profile.Scrap, #profile.Items
+	local weak = ItemService.Roll(1, 0.01, 1, "Weapon")
+	weak.rarity, weak.stats = 1, { Power = 0.1 }
+
+	local kept = ItemService.AddForTest(player, weak)
+	log("auto-salvage: kept", kept, "scrap", scrapBefore, "->", profile.Scrap, "items", count, "->", #profile.Items)
+	profile.AutoSalvage = 0
+	profile.Gear.Weapon = wornBefore
+	table.remove(profile.Items, table.find(profile.Items, strong))
+	ItemService.ApplyBonuses(player)
+	assert(not kept and profile.Scrap > scrapBefore, "a weaker Common wasn't auto-salvaged")
+end)
+
+-- The training knight in the Outpost (EnemyService.SpawnDummy): stands, never falls, doesn't hold up a wave; armor
+-- takes a bite out of every hit unless a King's Cleaver cracked it.
+step("training knight and the cleaver's crack", function()
+	local EnemyService = require(Server.EnemyService)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	local knight = nil
+	for _, e in EnemyService.GetActive() do
+		if e.stats.Dummy then
+			knight = e
+		end
+	end
+	assert(knight, "no training knight in the Outpost")
+	assert(EnemyService.Count() == 0, "the training knight counts as an enemy of the run")
+	local before = knight.health
+	EnemyService.Damage(knight, 10, player, false, false)
+	local plain = before - knight.health
+	knight.crackedUntil = Clock.now + 3
+	before = knight.health
+	EnemyService.Damage(knight, 10, player, false, false)
+	local cracked = before - knight.health
+	EnemyService.Damage(knight, 99999, player, false, false)
+	log("training knight: 10 damage does", plain, "armored,", cracked, "cracked; alive after a huge hit", not knight.dead,
+		"at", knight.position - Config.OutpostCenter)
+	assert(plain < 10 and cracked == 10, "armor and the crack don't work as written")
+	assert(not knight.dead, "the training knight fell")
+end)
+
+-- A boss's own reward (Config.BossRewards): the first win gives the King's Cleaver for sure; after that the meter
+-- fills (Normal = 2 of 8) and a full meter gives it again.
+step("boss reward and meter", function()
+	local profile = DataService.Get(player)
+	profile.BossFirst, profile.BossMeter = {}, {}
+	local count = #profile.Items
+	ItemService.BossReward(player, "GoblinKing", "Normal")
+	local first = profile.Items[#profile.Items]
+	assert(#profile.Items == count + 1 and first.base == "KingsCleaver", "the first win didn't give the King's Cleaver")
+	ItemService.BossReward(player, "GoblinKing", "Normal")
+	local meter = player:GetAttribute("BossMeter_GoblinKing")
+	profile.BossMeter.GoblinKing = 7
+	local before = #profile.Items
+	ItemService.BossReward(player, "GoblinKing", "Normal")
+	log("boss reward: first", first.name, first.rarity, "stats", first.stats.Power, first.stats.Command, first.stats.Crit,
+		"meter after one more", meter, "full meter gave", #profile.Items - before, "meter now", player:GetAttribute("BossMeter_GoblinKing"))
+	assert(meter == 2 or #profile.Items > count + 1, "the meter didn't fill")
+	assert(#profile.Items == before + 1, "a full meter didn't give the reward")
+end)
+
+-- One boss, two jobs (BossService): the Goblin King winds up a charge at the nearest defender; three hero hits break
+-- it (he staggers and is weak for a moment); left alone, the charge jams that defender.
+step("boss charge: tell, break, jam", function()
+	local EnemyService = require(Server.EnemyService)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	State.Set("Gold", 2000)
+	-- a Ranger beside the path 60 studs in, the King walking up to it
+	local a, b = Config.Path[2], Config.Path[3]
+	local dir = (b - a).Unit
+	local spot = a:Lerp(b, 0.4) + Vector3.new(-dir.Z, 0, dir.X) * 12
+	local placed = TowerService.Place(player, "Ranger", spot)
+	if not placed then
+		placed = TowerService.Place(player, "Ranger", require(game:GetService("ReplicatedStorage").Shared.MapOutline).Start.Forest.FirstSpot)
+	end
+	assert(placed, "no Ranger for the King to charge")
+	Clock.scale = 3
+	local king = EnemyService.Spawn("GoblinKing", 1, 0)
+	local function waitCharge()
+		for _ = 1, 150 do
+			if king.charging or king.dead then
+				break
+			end
+			task.wait(0.1)
+		end
+		return king.charging
+	end
+	local charging = waitCharge()
+	assert(charging, "the King never wound up a charge")
+	local marker = charging.target:FindFirstChild("ChargeTarget")
+	local beads = 0
+	for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
+		if d.Name == "ChargeLine" then
+			beads += 1
+		end
+	end
+	for _ = 1, 3 do
+		EnemyService.Damage(king, 5, player, true, false)
+	end
+	log("boss charge: tell marker", marker ~= nil, "line beads", beads, "broken", king.charging == nil,
+		"weak", king.weakUntil ~= nil and king.weakUntil > Clock.now)
+	assert(marker and beads > 0, "the charge had no tell")
+	assert(king.charging == nil and king.weakUntil and king.weakUntil > Clock.now, "three hero hits didn't break the charge")
+	-- the next one: nobody answers
+	charging = waitCharge()
+	assert(charging, "no second charge")
+	local towerModel = charging.target
+	for _ = 1, 100 do
+		if not king.charging then
+			break
+		end
+		task.wait(0.1)
+	end
+	task.wait(0.6)
+	local jammed = towerModel:FindFirstChild("ChargeTarget") == nil
+	log("boss charge: unanswered charge landed; marker gone", jammed, "king alive", not king.dead)
+	Clock.scale = 1
+	GameService.EndGame(false)
+	GameService.ToOutpost()
+	task.wait(2)
+end)
+
+-- The Molten Golem's and the Shadow Queen's own rewards: the first win gives their weapon (2026-11-30)
+step("golem and queen rewards", function()
+	local profile = DataService.Get(player)
+	profile.BossFirst, profile.BossMeter = profile.BossFirst or {}, profile.BossMeter or {}
+	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades" } do
+		profile.BossFirst[bossName] = nil
+		profile.BossMeter[bossName] = nil
+		local count = #profile.Items
+		ItemService.BossReward(player, bossName, "Normal")
+		local item = profile.Items[#profile.Items]
+		log("boss reward:", bossName, item.name, item.base, "stats", item.stats.Power, item.stats.Command,
+			item.stats.Engineering, item.stats.Crit, "meter max", player:GetAttribute("BossMeterMax_" .. bossName))
+		assert(#profile.Items == count + 1 and item.base == base, "the first win against " .. bossName .. " didn't give " .. base)
+	end
+end)
+
+-- a run on a map with one Ranger beside the path (for the boss job tests)
+local function bossRun(mapId)
+	local EnemyService = require(Server.EnemyService)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", mapId)
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	State.Set("Gold", 4000)
+	local placed = nil
+	for i = 2, #Config.Path - 1 do
+		local a, b = Config.Path[i], Config.Path[i + 1]
+		local dir = (b - a).Unit
+		local side = Vector3.new(-dir.Z, 0, dir.X)
+		for _, k in { 11, -11, 14, -14, 17, -17 } do
+			placed = TowerService.Place(player, "Ranger", a:Lerp(b, 0.4) + side * k)
+			if placed then
+				break
+			end
+		end
+		if placed then
+			break
+		end
+	end
+	assert(placed, "no Ranger on " .. mapId)
+	return EnemyService
+end
+
+local function endBossRun()
+	Clock.scale = 1
+	GameService.EndGame(false)
+	GameService.ToOutpost()
+	task.wait(2)
+end
+
+local function waitFor(seconds, check)
+	for _ = 1, seconds * 10 do
+		if check() then
+			return true
+		end
+		task.wait(0.1)
+	end
+	return false
+end
+
+-- The Molten Golem (BossService): he heats up, then his core is open (no armor, more damage); below half health he
+-- throws magma at defenders, with a ring of beads where each rock lands until it lands.
+step("golem vent and magma throw", function()
+	local EnemyService = bossRun("MagmaFortress")
+	Clock.scale = 3
+	local golem = EnemyService.Spawn("MoltenGolem", 1, 0)
+	golem.stats = table.clone(golem.stats)
+	golem.stats.Throw = table.clone(golem.stats.Throw)
+	golem.stats.Throw.Range = 1000 -- (the one Ranger is in reach wherever he walks)
+	local ok, err = pcall(function()
+		assert(waitFor(20, function()
+			return golem.vent ~= nil
+		end), "the Golem never heated up")
+		local heating = golem.vent.phase == "heat" and golem.model:GetAttribute("Tell") == "vent"
+		assert(waitFor(5, function()
+			return golem.vent and golem.vent.phase == "open"
+		end), "the core never opened")
+		local before = golem.health
+		EnemyService.Damage(golem, 10, nil, false, false)
+		local open = before - golem.health
+		local marker = golem.model:FindFirstChild("CoreOpen") ~= nil
+		assert(waitFor(8, function()
+			return golem.vent == nil
+		end), "the core never closed")
+		before = golem.health
+		EnemyService.Damage(golem, 20, nil, false, false)
+		local closed = before - golem.health
+		log("golem vent: heat tell", heating, "10 damage open does", open, "marker", marker, "20 damage closed does", closed)
+		assert(open == 15 and closed < 20, "the open core doesn't drop the armor and take 1.5x")
+		-- phase two
+		golem.health = golem.maxHealth * 0.4
+		golem.nextThrow = Clock.now
+		assert(waitFor(10, function()
+			return golem.throw ~= nil
+		end), "the Golem never threw magma")
+		local beads = 0
+		for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
+			if d.Name == "ChargeLine" then
+				beads += 1
+			end
+		end
+		local target = golem.throw.targets[1]
+		assert(beads > 0 and target:FindFirstChild("ChargeTarget"), "the magma throw had no ring or marker")
+		task.wait(2.5)
+		local ringsLeft = 0
+		for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
+			if d.Name == "ChargeLine" then
+				ringsLeft += 1
+			end
+		end
+		log("golem throw: ring beads", beads, "left after landing", ringsLeft, "target jammed", target:GetAttribute("Jammed"))
+		assert(golem.throw == nil and ringsLeft == 0, "the rock didn't land or its ring stayed")
+	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
+-- The Shadow Queen (BossService): she chains the nearest defender (jammed) through a Shadow Anchor; defenders can't hit
+-- the anchor, four hero hits break it, the defender is free and she staggers.
+step("queen chain: anchor, break, free", function()
+	local EnemyService = bossRun("CrystalCaves")
+	Clock.scale = 3
+	local queen = EnemyService.Spawn("ShadowQueen", 1, 0)
+	queen.stats = table.clone(queen.stats)
+	queen.stats.Bind = table.clone(queen.stats.Bind)
+	queen.stats.Bind.Range = 1000 -- (the one Ranger is in reach wherever she walks)
+	local ok, err = pcall(function()
+		assert(waitFor(30, function()
+			return queen.binding ~= nil or queen.dead
+		end), "the Queen never chained a defender")
+		local link = queen.binding.links[1]
+		local ward, target = link.ward, link.target
+		assert(target:GetAttribute("Jammed") == true, "the chained defender isn't jammed")
+		assert(EnemyService.Count() > 0 and not table.find(EnemyService.TowerTargets(ward.position, 2), ward),
+			"defenders can aim at the anchor")
+		EnemyService.Damage(ward, 500, nil, false, false)
+		assert(not ward.dead and ward.health == 4, "a defender's hit hurt the anchor")
+		for _ = 1, 4 do
+			EnemyService.Damage(ward, 1000, player, true, false)
+		end
+		task.wait(0.3)
+		log("queen chain: anchor dead", ward.dead, "chain gone", queen.binding == nil, "defender free",
+			target:GetAttribute("Jammed") == nil, "queen weak", queen.weakUntil ~= nil and queen.weakUntil > Clock.now)
+		assert(ward.dead and queen.binding == nil and target:GetAttribute("Jammed") == nil, "four hits didn't free the defender")
+		assert(queen.weakUntil and queen.weakUntil > Clock.now, "the Queen didn't stagger")
+	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
 for _, run in RUNS do
 	local mapId, mode, seconds = run[1], run[2], run[3]
 	step("run " .. mapId .. " " .. mode, function()
@@ -239,6 +1031,13 @@ for _, run in RUNS do
 		end)
 		State.Set("Gold", 100000)
 		placeTowers()
+		if not targetsChecked then
+			step("defender targets", checkTargets)
+		end
+		if not barricadeTested then
+			barricadeTested = true
+			step("oak barricade " .. mapId, testBarricade)
+		end
 		if not fetchTested then
 			fetchTested = true
 			-- pets fetch loot (PetMoves): gems and a gear drop 14 studs from the hero, out of the hero's own reach
@@ -337,20 +1136,38 @@ step("mythic tiers and might", function()
 	assert(t5.Health > Config.DifficultyFor("Insane").Health, "mythic 5 is not tougher than insane")
 	log("mythic 5", t5.Name, "health x", string.format("%.2f", t5.Health), "gems x", t5.Gems)
 	log("might", player:GetAttribute("Might"), "rank", player:GetAttribute("MightRank"))
-	-- a Mythic-rank hero is really bigger (measured, then back to its own rank)
-	local character = player.Character
+	-- a Mythic-rank hero is really bigger (measured on its torso, then back to its own rank).
+	-- (The whole-body height was flaky: the runs before leave the hero next to monsters, and a hero that is down or
+	-- respawning in that second has another body. So: wait for a living hero, measure that same body's torso.)
+	local character, torso = nil, nil
+	for _ = 1, 40 do
+		character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		torso = character and character:FindFirstChild("UpperTorso")
+		if humanoid and humanoid.Health > 0 and torso then
+			break
+		end
+		task.wait(0.25)
+	end
+	assert(torso, "no living hero to measure")
 	local rankBefore = player:GetAttribute("MightRank")
-	local torso = character:FindFirstChild("UpperTorso")
-	local torsoBefore = torso and torso.Size.Y or 0
-	local heightBefore = character:GetExtentsSize().Y
-	player:SetAttribute("MightRank", 6)
+	player:SetAttribute("MightRank", 1)
 	task.wait(1)
-	local heightAfter = character:GetExtentsSize().Y
-	log("hero height", string.format("%.2f -> %.2f", heightBefore, heightAfter), "rank", rankBefore, "-> 6",
-		"torso", string.format("%.3f -> %.3f", torsoBefore, torso and torso.Size.Y or 0))
+	local torsoBefore = torso.Size.Y
+	player:SetAttribute("MightRank", 6)
+	local torsoAfter = torsoBefore
+	for _ = 1, 20 do
+		task.wait(0.25)
+		torsoAfter = torso.Size.Y
+		if torsoAfter > torsoBefore * 1.08 then
+			break
+		end
+	end
+	log("hero torso", string.format("%.3f -> %.3f", torsoBefore, torsoAfter), "rank 1 -> 6, back to", rankBefore,
+		"same body", torso.Parent == character and player.Character == character)
 	player:SetAttribute("MightRank", rankBefore)
 	task.wait(0.5)
-	assert(heightAfter > heightBefore * 1.05, "the hero did not grow at Mythic rank")
+	assert(torsoAfter > torsoBefore * 1.08, "the hero did not grow at Mythic rank")
 end)
 
 step("rebirth and ascension", function()

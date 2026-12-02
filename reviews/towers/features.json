@@ -1,0 +1,184 @@
+{
+ "ballista 1": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "bowW": {
+    "across": 28.0,
+    "covered": 0.106
+   }
+  }
+ },
+ "ballista 2": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "bowW": {
+    "across": 30.0,
+    "covered": 0.089
+   }
+  }
+ },
+ "ballista 3": {
+  "fails": [
+   "bowW-1/bowW1 gap 1.0 px (needs 4)"
+  ],
+  "gaps": {
+   "bowW-1/bowW1": 1.0
+  },
+  "groups": {
+   "bowW-1": {
+    "across": 32.0,
+    "covered": 0.057
+   },
+   "bowW1": {
+    "across": 32.0,
+    "covered": 0.057
+   }
+  }
+ },
+ "flame 1": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "barrel": {
+    "across": 68.0,
+    "covered": 0.032
+   }
+  }
+ },
+ "flame 2": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "barrel": {
+    "across": 63.5,
+    "covered": 0.222
+   }
+  }
+ },
+ "flame 3": {
+  "fails": [],
+  "gaps": {
+   "barrel-1/barrel1": 7.0
+  },
+  "groups": {
+   "barrel-1": {
+    "across": 61.1,
+    "covered": 0.051
+   },
+   "barrel1": {
+    "across": 60.7,
+    "covered": 0.076
+   }
+  }
+ },
+ "frost 1": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "crystals": {
+    "across": 46.4,
+    "covered": 0.074
+   }
+  }
+ },
+ "frost 2": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "crystals": {
+    "across": 84.7,
+    "covered": 0.081
+   }
+  }
+ },
+ "frost 3": {
+  "fails": [
+   "crystals/diamond gap 1.0 px (needs 4)"
+  ],
+  "gaps": {
+   "crystals/diamond": 1.0
+  },
+  "groups": {
+   "crystals": {
+    "across": 74.4,
+    "covered": 0.023
+   },
+   "diamond": {
+    "across": 15.2,
+    "covered": 0.084
+   }
+  }
+ },
+ "ranger 1": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "roof": {
+    "across": 110.4,
+    "covered": 0.022
+   }
+  }
+ },
+ "ranger 2": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "roof": {
+    "across": 141.5,
+    "covered": 0.007
+   }
+  }
+ },
+ "ranger 3": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "roof": {
+    "across": 128.0,
+    "covered": 0.015
+   }
+  }
+ },
+ "storm 1": {
+  "fails": [
+   "rune 5.6 px across (needs 12)"
+  ],
+  "gaps": {},
+  "groups": {
+   "rune": {
+    "across": 5.6,
+    "covered": 0.596
+   }
+  }
+ },
+ "storm 2": {
+  "fails": [],
+  "gaps": {},
+  "groups": {
+   "rune": {
+    "across": 17.2,
+    "covered": 0.705
+   }
+  }
+ },
+ "storm 3": {
+  "fails": [
+   "rune 6.4 px across (needs 12)"
+  ],
+  "gaps": {
+   "orb/rune": 68.9
+  },
+  "groups": {
+   "orb": {
+    "across": 59.9,
+    "covered": 0.014
+   },
+   "rune": {
+    "across": 6.4,
+    "covered": 0.753
+   }
+  }
+ }
+}

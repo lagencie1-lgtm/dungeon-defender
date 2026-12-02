@@ -17,6 +17,7 @@ like the picture before any paint goes on.
 Everything is placed around the tower axis; FRONT is the angle (degrees) the door looks to (-90 = -Y, the game's
 front). Units are studs. Colours are the pictures' palette; textures come from art/textures via sculpt/paint."""
 import math
+import os
 import random
 
 import bmesh
@@ -37,6 +38,8 @@ GREEN = (0.34, 0.6, 0.25)
 LEAF = (0.36, 0.66, 0.26)
 CREAM = (0.97, 0.92, 0.8)
 BRASS = (1.0, 0.76, 0.3)
+GOLD_FLAT = (0.9, 0.6, 0.2)
+GOLD_SMOOTH = False   # (a tower sets it True to build its gold by the gold-trim rule; see _link)
 GRASS = (0.45, 0.72, 0.26)
 rnd = random.Random(7)
 
@@ -67,6 +70,15 @@ def _link(name, mesh, color, key=None, tile=1.4):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.scene.collection.objects.link(obj)
     obj["htd_atlas"] = ATLAS[-1]
+    if GOLD_SMOOTH and tuple(color) == tuple(BRASS):
+        # the gold-trim rule (coordinator 2026-11-25): gold is a smooth flat colour (the bake's light and occlusion
+        # still shade it), never the hammered-plate texture, which tiled over thin bands and studs read as popcorn;
+        # off the weapon it bakes into its own "gold" sheet, which the repaint leaves alone (KEEP_GOLD in
+        # tools/tower_round.sh)
+        key = None
+        color = GOLD_FLAT   # (the paintings' gold is a deeper orange gold; flat BRASS read as lemon plastic)
+        if ATLAS[-1] == "body":
+            obj["htd_atlas"] = "gold"
     return paint.paint(obj, key, color, tile)
 
 
@@ -92,6 +104,8 @@ def block(name, pos, size, color, rot=(0, 0, 0), key=None, tile=1.4, bevel=0.04)
 
 
 def ball(name, pos, radius, color, scale=(1, 1, 1), rot=(0, 0, 0), seg=10, key=None, tile=1.2):
+    if GOLD_SMOOTH and tuple(color) == tuple(BRASS):
+        seg = max(seg, 12)   # (rivets round, not six-sided crumbs)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(4, seg // 2), radius=radius)
     bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
@@ -485,6 +499,12 @@ def finish_check():
         print("MUZZLE Vector3.new(%.2f, %.2f, %.2f)" % (-x, z, y))
     count = sum(len(p.vertices) - 2 for o in bpy.context.scene.objects if o.type == "MESH" for p in o.data.polygons)
     print("RAW TRIANGLES", count)
+    if os.environ.get("HTD_FEATURES"):   # (2026-11-29: the defining feature's size at the run camera, art/blender/feature_px.py)
+        import re as _re
+        import sys as _sys
+        import feature_px
+        kind = next(m.group(1) for a in _sys.argv for m in [_re.search(r"tower_(\w+?)_detail\.py", a)] if m)
+        feature_px.measure(kind, os.environ["HTD_FEATURES"])
     return count
 
 
@@ -649,6 +669,10 @@ def cull_hidden(reach=0.9, rays=16):
     model is joined and unwrapped: the texture's room then goes to what is seen (about twice the paint detail).
     A face is hidden when every ray from it into its open side hits another part within `reach` studs."""
     from mathutils.bvhtree import BVHTree
+    # parts moved or turned after they were made (obj.location / rotation) keep an identity matrix_world until the
+    # next update: without this they were tested where they were made (often inside another part) and lost their
+    # faces (the barricade's shield, stake tips and iron bands, 2026-11-24)
+    bpy.context.view_layer.update()
     objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     whole = bmesh.new()
     for o in objs:
@@ -665,6 +689,11 @@ def cull_hidden(reach=0.9, rays=16):
         dirs.append(Vector((math.cos(golden * i) * r, math.sin(golden * i) * r, y)))
     removed = total = 0
     for o in objs:
+        if o.get("htd_atlas") == "barrel" or o.get("htd_keep"):
+            # (2026-11-24: the turning weapon is slim and crowded with bands, rail and bolt round it: every ray from
+            # the ballista's stock met one of them within reach and the whole stock was cut away; weapons are kept)
+            # (htd_keep: a part marked to keep; one big face judged by its centre would go: a shield face)
+            continue
         bm = bmesh.new()
         bm.from_mesh(o.data)
         mw = o.matrix_world
@@ -696,7 +725,7 @@ def cull_hidden(reach=0.9, rays=16):
     print("CULLED %d of %d faces" % (removed, total))
 
 
-SIZES = {"body": 1024, "roof": 1024, "props": 512, "archer": 512}
+SIZES = {"body": 1024, "roof": 1024, "props": 512, "archer": 512, "gold": 256}
 
 
 def bake_atlases(name, out, budget=16000):
@@ -719,6 +748,16 @@ def bake_atlases(name, out, budget=16000):
     scene.cycles.samples = 24
     scene.render.bake.margin = 6
     parts = []
+    # (2026-11-30) each face remembers the part it came from (face attribute htd_part, names in the scene's
+    # "htd_parts"), saved to <out>.blend when HTD_BLEND is set, for scripts/proxy_parts.py; never in the fbx
+    part_names = {}
+    if os.environ.get("HTD_BLEND"):
+        import re as _re
+        for i, o in enumerate(objs):
+            part_names[i + 1] = _re.sub(r"[\d.\-_]+$", "", o.name)
+            at_ = o.data.attributes.new("htd_part", "INT", "FACE")
+            at_.data.foreach_set("value", [i + 1] * len(o.data.polygons))
+        scene["htd_parts"] = __import__("json").dumps(part_names)
     for key, members in groups.items():
         for i, o in enumerate(members):
             o.name = f"{key}_piece_{i}"
@@ -780,6 +819,8 @@ def bake_atlases(name, out, budget=16000):
     print("HEIGHT %.2f" % max((o.matrix_world @ v.co).z for o in parts for v in o.data.vertices))
     lib.export_fbx(out)
     print("EXPORTED", out)
+    if os.environ.get("HTD_BLEND"):
+        bpy.ops.wm.save_as_mainfile(filepath=out[:-4] + ".blend")
 
 
 def _in(name, fn):
@@ -833,3 +874,95 @@ def anchors_report():
         bpy.data.objects.remove(e, do_unlink=True)
     for ln in lines:
         print(ln)
+
+
+def declutter(drop=("Grass", "Pebble", "Rivet", "BandStud", "Knob"), thin=(("Tuft", 2),)):
+    """(2026-11-27, busy-detail round) the phone shows 1.26 times the paintings' fine contrast: parts far under 2 %
+    of the phone silhouette that the painting doesn't clearly show are removed (grass blades, pebbles, rivets, band
+    studs, knobs; their gold dots stay painted in the texture), and the grass clumps thinned to every other one.
+    Called by a builder before cull/bake when HTD_DECLUTTER is not "0"."""
+    import re as _re
+    if os.environ.get("HTD_DECLUTTER", "1") == "0":
+        return 0
+    gone = []
+    for o in list(bpy.context.scene.objects):
+        if o.type != "MESH":
+            continue
+        base = _re.sub(r"[\d.\-]+$", "", o.name)
+        if any(base.startswith(p) or base.endswith(p) for p in drop):
+            gone.append(o)
+            continue
+        for p, k in thin:
+            if base == p:
+                m = _re.search(r"(\d+)", o.name)
+                if m and int(m.group(1)) % k:
+                    gone.append(o)
+    for o in gone:
+        bpy.data.objects.remove(o, do_unlink=True)
+    print("DECLUTTER removed %d parts" % len(gone), flush=True)
+    return len(gone)
+
+
+def glow_spill(obj, center, side, up, rx, ry, color, strength=0.6, power=1.6, rz=None):
+    """(2026-11-30, Storm Obelisk level 1: the rune read as "a floating purple sign rather than a glowing carving")
+    the light a glowing carving throws on the stone round it, baked into the part's paint: the stone's colour runs
+    toward `color` near `center`, by (1 - r) ** power * strength, r the elliptical distance in the face's plane
+    (rx across, ry up). The part gets its own copies of its materials (they are shared through paint.material).
+    rz: (2026-11-30, PC round) the falloff through the part, along the face's normal; without it the spill went
+    straight through the slab and lit its back face as a second glowing disc."""
+    from mathutils import Vector as _V
+    c, sd, u = _V(center), _V(side).normalized(), _V(up).normalized()
+    axes = [(sd, rx), (u, ry)] + ([(sd.cross(u).normalized(), rz)] if rz else [])
+    for i, m in enumerate(list(obj.data.materials)):
+        m = m.copy()
+        obj.data.materials[i] = m
+        nt = m.node_tree
+        emit = next((n for n in nt.nodes if n.type == "EMISSION"), None)
+        if emit is None or not emit.inputs["Color"].links:
+            continue
+        src = emit.inputs["Color"].links[0].from_socket
+        n = nt.nodes.new
+        geo = n("ShaderNodeNewGeometry")
+        rel = n("ShaderNodeVectorMath")
+        rel.operation = "SUBTRACT"
+        rel.inputs[1].default_value = c
+        nt.links.new(geo.outputs["Position"], rel.inputs[0])
+        parts = []
+        for axis, rr in axes:
+            d = n("ShaderNodeVectorMath")
+            d.operation = "DOT_PRODUCT"
+            d.inputs[1].default_value = axis
+            nt.links.new(rel.outputs["Vector"], d.inputs[0])
+            k = n("ShaderNodeMath")
+            k.operation = "DIVIDE"
+            k.inputs[1].default_value = rr
+            nt.links.new(d.outputs["Value"], k.inputs[0])
+            parts.append(k)
+        comb = n("ShaderNodeCombineXYZ")
+        nt.links.new(parts[0].outputs[0], comb.inputs[0])
+        nt.links.new(parts[1].outputs[0], comb.inputs[1])
+        if len(parts) > 2:
+            nt.links.new(parts[2].outputs[0], comb.inputs[2])
+        ln = n("ShaderNodeVectorMath")
+        ln.operation = "LENGTH"
+        nt.links.new(comb.outputs[0], ln.inputs[0])
+        inv = n("ShaderNodeMapRange")   # 1 at the centre, 0 at r = 1 and beyond (clamped)
+        inv.inputs["From Min"].default_value = 1.0
+        inv.inputs["From Max"].default_value = 0.0
+        nt.links.new(ln.outputs["Value"], inv.inputs["Value"])
+        pw = n("ShaderNodeMath")
+        pw.operation = "POWER"
+        pw.inputs[1].default_value = power
+        nt.links.new(inv.outputs["Result"], pw.inputs[0])
+        f = n("ShaderNodeMath")
+        f.operation = "MULTIPLY"
+        f.inputs[1].default_value = strength
+        nt.links.new(pw.outputs[0], f.inputs[0])
+        mix = n("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MIX"
+        nt.links.new(f.outputs[0], mix.inputs["Factor"])
+        nt.links.new(src, mix.inputs[6])
+        mix.inputs[7].default_value = (*(v ** 2.2 for v in color), 1)
+        nt.links.new(mix.outputs[2], emit.inputs["Color"])
+    return obj

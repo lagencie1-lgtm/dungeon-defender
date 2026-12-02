@@ -75,6 +75,17 @@ Items.MemeNames = {
 Items.MaxPlus = 10
 Items.BackpackSize = 60
 
+-- the backpack holds only loot: what is worn sits in its slot and takes no backpack space (Lemp 2026-12-01)
+function Items.Loot(items, gear)
+	local loot = {}
+	for _, item in items do
+		if gear[item.slot] ~= item.id then
+			table.insert(loot, item)
+		end
+	end
+	return loot
+end
+
 -- a stat's value on an item, with its +level included
 function Items.StatValue(item, stat)
 	local v = item.stats[stat]

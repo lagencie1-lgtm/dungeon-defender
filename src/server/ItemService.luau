@@ -197,7 +197,7 @@ local function addItem(player, item)
 	end
 	local capacity = player:GetAttribute("PassBigBackpack") and Items.BackpackSize * 2 or Items.BackpackSize
 	player:SetAttribute("BackpackSize", capacity)
-	if #profile.Items >= capacity then
+	if #Items.Loot(profile.Items, profile.Gear) >= capacity then
 		profile.Scrap += Items.SalvageValue(item)
 		DataService.Publish(player)
 		Remotes.Notify:FireClient(player, "Backpack full! " .. item.name .. " was turned into scrap", Color3.fromRGB(255, 160, 80))

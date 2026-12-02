@@ -36,8 +36,8 @@
       ""
      ],
      "Fits": [
-      0,
-      ""
+      1,
+      "RealmGuardiansHud.NextGoal 'Next: walk onto th'"
      ],
      "Overlap": [
       0,
@@ -55,7 +55,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Shop viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 22 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Shop viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 34 texts",
     "checks": {
      "Cut": [
       0,
@@ -78,8 +78,8 @@
       ""
      ],
      "Fits": [
-      0,
-      ""
+      1,
+      "RealmGuardiansHud.NextGoal 'Next: walk onto th'"
      ],
      "Overlap": [
       0,
@@ -97,7 +97,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Pets viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 10 buttons, 68 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Pets viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 23 buttons, 73 texts",
     "checks": {
      "Cut": [
       0,
@@ -108,20 +108,20 @@
       ""
      ],
      "Thumbs": [
-      1,
-      "PetHud.Frame.ScrollingFrame.Frame.TextButton on the Thumbstick"
-     ],
-     "Tap": [
       0,
       ""
+     ],
+     "Tap": [
+      12,
+      "PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.F"
      ],
      "Text": [
       0,
       ""
      ],
      "Fits": [
-      0,
-      ""
+      1,
+      "RealmGuardiansHud.NextGoal 'Next: walk onto th'"
      ],
      "Overlap": [
       0,
@@ -139,7 +139,49 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Backpack viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 14 buttons, 30 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Backpack viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 21 buttons, 32 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      4,
+      "LootHud.Frame.LootGrid.c0908e81-35a on the Thumbstick; LootHud.Frame.LootGrid.55cf5fa6-20e on the Thumbstick; LootHud.Frame.LootGrid.308c0734-dba on the Thumbstick; LootHud.Frame.LootGrid.4ac077f9-ed6 on the Thumbstick"
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      1,
+      "RealmGuardiansHud.NextGoal 'Next: walk onto th'"
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "connector"
+   },
+   "Looks": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se Looks viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 29 buttons, 52 texts",
     "checks": {
      "Cut": [
       0,
@@ -162,8 +204,8 @@
       ""
      ],
      "Fits": [
-      0,
-      ""
+      1,
+      "RealmGuardiansHud.NextGoal 'Next: walk onto th'"
      ],
      "Overlap": [
       0,
@@ -181,7 +223,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Run viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 11 buttons, 26 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Run viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 28 texts",
     "checks": {
      "Cut": [
       0,
@@ -192,8 +234,8 @@
       ""
      ],
      "Thumbs": [
-      0,
-      ""
+      1,
+      "RealmGuardiansHud.TowerBar.Tower_Ballista on the Thumbstick"
      ],
      "Tap": [
       0,
@@ -212,8 +254,8 @@
       ""
      ],
      "Road": [
-      0,
-      ""
+      1,
+      "13% of the road ahead covered by RealmGuardiansHud.NextGoal"
      ]
     },
     "shot": "connector"
@@ -223,7 +265,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 13 buttons, 30 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 34 texts",
     "checks": {
      "Cut": [
       0,
@@ -234,8 +276,8 @@
       ""
      ],
      "Thumbs": [
-      0,
-      ""
+      1,
+      "RealmGuardiansHud.TowerBar.Tower_Ballista on the Thumbstick"
      ],
      "Tap": [
       0,
@@ -254,8 +296,8 @@
       ""
      ],
      "Road": [
-      0,
-      ""
+      1,
+      "16% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal"
      ]
     },
     "shot": "connector"
@@ -271,61 +313,71 @@
    "[DEVICES] CHECK iphone_se Outpost Thumbs 0",
    "[DEVICES] CHECK iphone_se Outpost Tap 0",
    "[DEVICES] CHECK iphone_se Outpost Text 0",
-   "[DEVICES] CHECK iphone_se Outpost Fits 0",
+   "[DEVICES] CHECK iphone_se Outpost Fits 1: RealmGuardiansHud.NextGoal 'Next: walk onto th'",
    "[DEVICES] CHECK iphone_se Outpost Overlap 0",
    "[DEVICES] CHECK iphone_se Outpost Road 0",
    "[DEVICES] SHOT iphone_se Outpost",
-   "[DEVICES] SIZE iphone_se Shop viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 22 texts",
+   "[DEVICES] SIZE iphone_se Shop viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 34 texts",
    "[DEVICES] CHECK iphone_se Shop Cut 0",
    "[DEVICES] CHECK iphone_se Shop TV safe 0",
    "[DEVICES] CHECK iphone_se Shop Thumbs 0",
    "[DEVICES] CHECK iphone_se Shop Tap 0",
    "[DEVICES] CHECK iphone_se Shop Text 0",
-   "[DEVICES] CHECK iphone_se Shop Fits 0",
+   "[DEVICES] CHECK iphone_se Shop Fits 1: RealmGuardiansHud.NextGoal 'Next: walk onto th'",
    "[DEVICES] CHECK iphone_se Shop Overlap 0",
    "[DEVICES] CHECK iphone_se Shop Road 0",
    "[DEVICES] SHOT iphone_se Shop",
-   "[DEVICES] SIZE iphone_se Pets viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 10 buttons, 68 texts",
+   "[DEVICES] SIZE iphone_se Pets viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 23 buttons, 73 texts",
    "[DEVICES] CHECK iphone_se Pets Cut 0",
    "[DEVICES] CHECK iphone_se Pets TV safe 0",
-   "[DEVICES] CHECK iphone_se Pets Thumbs 1: PetHud.Frame.ScrollingFrame.Frame.TextButton on the Thumbstick",
-   "[DEVICES] CHECK iphone_se Pets Tap 0",
+   "[DEVICES] CHECK iphone_se Pets Thumbs 0",
+   "[DEVICES] CHECK iphone_se Pets Tap 12: PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.Frame.TextButton 34x34 (needs 36); PetHud.Frame.ScrollingFrame.IndexCard.Frame.F",
    "[DEVICES] CHECK iphone_se Pets Text 0",
-   "[DEVICES] CHECK iphone_se Pets Fits 0",
+   "[DEVICES] CHECK iphone_se Pets Fits 1: RealmGuardiansHud.NextGoal 'Next: walk onto th'",
    "[DEVICES] CHECK iphone_se Pets Overlap 0",
    "[DEVICES] CHECK iphone_se Pets Road 0",
    "[DEVICES] SHOT iphone_se Pets",
-   "[DEVICES] SIZE iphone_se Backpack viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 14 buttons, 30 texts",
+   "[DEVICES] SIZE iphone_se Backpack viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 21 buttons, 32 texts",
    "[DEVICES] CHECK iphone_se Backpack Cut 0",
    "[DEVICES] CHECK iphone_se Backpack TV safe 0",
-   "[DEVICES] CHECK iphone_se Backpack Thumbs 0",
+   "[DEVICES] CHECK iphone_se Backpack Thumbs 4: LootHud.Frame.LootGrid.c0908e81-35a on the Thumbstick; LootHud.Frame.LootGrid.55cf5fa6-20e on the Thumbstick; LootHud.Frame.LootGrid.308c0734-dba on the Thumbstick; LootHud.Frame.LootGrid.4ac077f9-ed6 on the Thumbstick",
    "[DEVICES] CHECK iphone_se Backpack Tap 0",
    "[DEVICES] CHECK iphone_se Backpack Text 0",
-   "[DEVICES] CHECK iphone_se Backpack Fits 0",
+   "[DEVICES] CHECK iphone_se Backpack Fits 1: RealmGuardiansHud.NextGoal 'Next: walk onto th'",
    "[DEVICES] CHECK iphone_se Backpack Overlap 0",
    "[DEVICES] CHECK iphone_se Backpack Road 0",
    "[DEVICES] SHOT iphone_se Backpack",
-   "[DEVICES] SIZE iphone_se Run viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 11 buttons, 26 texts",
+   "[DEVICES] SIZE iphone_se Looks viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 29 buttons, 52 texts",
+   "[DEVICES] CHECK iphone_se Looks Cut 0",
+   "[DEVICES] CHECK iphone_se Looks TV safe 0",
+   "[DEVICES] CHECK iphone_se Looks Thumbs 0",
+   "[DEVICES] CHECK iphone_se Looks Tap 0",
+   "[DEVICES] CHECK iphone_se Looks Text 0",
+   "[DEVICES] CHECK iphone_se Looks Fits 1: RealmGuardiansHud.NextGoal 'Next: walk onto th'",
+   "[DEVICES] CHECK iphone_se Looks Overlap 0",
+   "[DEVICES] CHECK iphone_se Looks Road 0",
+   "[DEVICES] SHOT iphone_se Looks",
+   "[DEVICES] SIZE iphone_se Run viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 28 texts",
    "[DEVICES] CHECK iphone_se Run Cut 0",
    "[DEVICES] CHECK iphone_se Run TV safe 0",
-   "[DEVICES] CHECK iphone_se Run Thumbs 0",
+   "[DEVICES] CHECK iphone_se Run Thumbs 1: RealmGuardiansHud.TowerBar.Tower_Ballista on the Thumbstick",
    "[DEVICES] CHECK iphone_se Run Tap 0",
    "[DEVICES] CHECK iphone_se Run Text 0",
    "[DEVICES] CHECK iphone_se Run Fits 0",
    "[DEVICES] CHECK iphone_se Run Overlap 0",
-   "[DEVICES] CHECK iphone_se Run Road 0",
+   "[DEVICES] CHECK iphone_se Run Road 1: 13% of the road ahead covered by RealmGuardiansHud.NextGoal",
    "[DEVICES] SHOT iphone_se Run",
-   "[DEVICES] SIZE iphone_se Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 13 buttons, 30 texts",
+   "[DEVICES] SIZE iphone_se Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 34 texts",
    "[DEVICES] CHECK iphone_se Defender Cut 0",
    "[DEVICES] CHECK iphone_se Defender TV safe 0",
-   "[DEVICES] CHECK iphone_se Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se Defender Thumbs 1: RealmGuardiansHud.TowerBar.Tower_Ballista on the Thumbstick",
    "[DEVICES] CHECK iphone_se Defender Tap 0",
    "[DEVICES] CHECK iphone_se Defender Text 0",
    "[DEVICES] CHECK iphone_se Defender Fits 0",
    "[DEVICES] CHECK iphone_se Defender Overlap 0",
-   "[DEVICES] CHECK iphone_se Defender Road 0",
+   "[DEVICES] CHECK iphone_se Defender Road 1: 16% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal",
    "[DEVICES] SHOT iphone_se Defender",
-   "[DEVICES] DONE iphone_se 9 steps, 1 problems"
+   "[DEVICES] DONE iphone_se 11 steps, 25 problems"
   ]
  },
  "iphone_new": {

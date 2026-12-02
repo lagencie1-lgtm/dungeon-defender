@@ -47,6 +47,12 @@ local ok, err = pcall(function()
 	waitFor(function() return State.Get("State") == "Lobby" and player.Character ~= nil end, 90, "the Outpost")
 	task.wait(6) -- screens built, pictures loaded
 	step("Outpost")
+	-- (local only, backpack screenshot: some loot, the first of each slot is worn straight away)
+	local ItemService = require(Server.ItemService)
+	for _ = 1, 12 do
+		ItemService.AddForTest(player, ItemService.Roll(20, 2))
+	end
+	task.wait(1)
 	for _, panel in { "Shop", "Pets", "Backpack", "Looks" } do
 		step("Clear-" .. panel) -- the screen before closes first (one panel at a time, as a player sees it)
 		Remotes.OpenPanel:FireClient(player, panel)

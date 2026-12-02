@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 OUT = os.path.join(ROOT, "reviews", "devices")
 TOOLS = os.path.join(ROOT, "tools")
-LOCK = os.path.join(TOOLS, "studio.lock")
+LOCK = "C:/Projects/RealmGuardians/tools/studio.lock"
 STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender"]
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 

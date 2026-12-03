@@ -96,6 +96,15 @@ local soundOk, soundError = pcall(function()
 end)
 log("sound check", soundOk and "OK" or ("FAILED: " .. tostring(soundError)))
 
+-- Roblox's tool hotbar repeats our Backpack screen (client/CoreUi): it stays off. Roblox's health bar stays on: it is
+-- the only live display of the hero's health until our HUD has its own
+local coreOk, coreError = pcall(function()
+	local StarterGui = game:GetService("StarterGui")
+	assert(not StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Backpack), "Roblox's tool hotbar is still on")
+	assert(StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health), "Roblox's health bar is off, the hero's health shows nowhere")
+end)
+log("core ui off", coreOk and "OK" or ("FAILED: " .. tostring(coreError)))
+
 local looksOk, looksError = pcall(verifyGearLooks)
 log("gear looks", looksOk and "OK" or ("FAILED: " .. tostring(looksError)))
 

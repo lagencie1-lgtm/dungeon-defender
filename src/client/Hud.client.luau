@@ -535,22 +535,29 @@ local masteryFill = make("Frame", { Name = "Fill", Size = UDim2.fromScale(0, 1),
 local upgradeButton = button({ Name = "Upgrade", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 82 + MASTERY_ROW),
 	BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "Upgrade", Parent = infoPanel })
 local sellButton = button({ Name = "Sell", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + MASTERY_ROW + INFO_BUTTON),
-	BackgroundColor3 = Color3.fromRGB(140, 50, 50), Text = "Sell", Parent = infoPanel })
+	BackgroundColor3 = Color3.fromRGB(140, 50, 50), Text = "Sell", TextWrapped = true, Parent = infoPanel })
 -- (2026-11-30, Lemp's roadmap) which goblin it shoots: each press steps First -> Strongest -> Flying (Config.TargetModes);
 -- between Upgrade and Sell, so the d-pad goes Upgrade, Target, Sell and Sell stays the farthest from the thumb's first
 -- press. Frost Crystal hits everything in range: no button, and the panel is one row shorter.
 local targetButton = button({ Name = "Target", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
-	BackgroundColor3 = Color3.fromRGB(70, 90, 140), Text = "Target: First", Visible = false, Parent = infoPanel })
+	BackgroundColor3 = Color3.fromRGB(70, 90, 140), Text = "Target: First", TextWrapped = true, Visible = false, Parent = infoPanel })
 local branchButtons = {} -- (filled below: the branch choice buttons)
 local function layoutInfo(hasTarget, extra)
 	-- (extra: the tower mastery row's height above the buttons, 0 when it is hidden: no row, no gap)
 	extra = extra or 0
 	targetButton.Visible = hasTarget
-	local rows = hasTarget and 3 or 2
+	-- (touch, with the mastery row: Target and Sell share one row, half as wide each. With three full rows Sell fell
+	-- off a small Android's screen, 705 x 338: reviews/devices/android_old/Defender.png, 2026-12-03)
+	local pair = isTouch and hasTarget and extra > 0
+	local rows = (hasTarget and not pair) and 3 or 2
 	infoPanel.Size = UDim2.fromOffset(240, 100 + extra + INFO_BUTTON * rows + (rows - 2) * 8)
 	upgradeButton.Position = UDim2.fromOffset(10, 82 + extra)
+	local half, full = UDim2.new(0.5, -15, 0, INFO_BUTTON), UDim2.new(1, -20, 0, INFO_BUTTON)
+	targetButton.Size = pair and half or full
+	sellButton.Size = pair and half or full
 	targetButton.Position = UDim2.fromOffset(10, 90 + extra + INFO_BUTTON)
-	sellButton.Position = UDim2.fromOffset(10, 82 + extra + (INFO_BUTTON + 8) * (rows - 1))
+	sellButton.Position = pair and UDim2.new(0.5, 5, 0, 90 + extra + INFO_BUTTON)
+		or UDim2.fromOffset(10, 82 + extra + (INFO_BUTTON + 8) * (rows - 1))
 	for i, b in branchButtons do
 		b.Position = i == 1 and UDim2.fromOffset(10, 82 + extra) or UDim2.new(0.5, 5, 0, 82 + extra)
 	end

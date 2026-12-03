@@ -184,7 +184,7 @@ local LEVEL_LOOKS = {
 	Ballista = {
 		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.58, 0.61, 0.31), Muzzle = Vector3.new(-1.19, 6.28, 4.42) },
 		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-4.07, -0.20, 0.49), Muzzle = Vector3.new(-1.30, 7.19, 4.84) },
-		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-5.16, -0.20, 0.63), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
+		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-4.37, -0.20, 0.53), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)

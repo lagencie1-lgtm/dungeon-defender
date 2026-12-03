@@ -234,7 +234,7 @@ local function measure(step)
 	end
 	-- Road: in a run, the road ahead (the middle 40% of the width, 18-45% down the screen: 30+ studs down the lane
 	-- on the run camera) stays at least 92% clear of our UI, counting see-through chips and text too
-	if step == "Run" or step == "Defender" then
+	if step == "Run" or step == "Defender" or step == "Barricade" then
 		local r0, r1 = viewport * Vector2.new(0.3, 0.18), viewport * Vector2.new(0.7, 0.45)
 		outline("RoadAhead", r0, r1, Color3.fromRGB(255, 190, 70))
 		local cols, rows, cells, covered = 40, 27, {}, 0
@@ -243,7 +243,7 @@ local function measure(step)
 			if screen:IsA("ScreenGui") and screen.Enabled and not NOT_OURS[screen.Name] then
 				for _, obj in screen:GetDescendants() do
 					if obj:IsA("GuiObject") and shown(obj) and obj.AbsoluteSize.X > 2 and obj.AbsoluteSize.Y > 2
-						and not (step == "Defender" and Gamepad.TopPanel() and obj:IsDescendantOf(Gamepad.TopPanel())) then
+						and not ((step == "Defender" or step == "Barricade") and Gamepad.TopPanel() and obj:IsDescendantOf(Gamepad.TopPanel())) then
 						local seen = obj.BackgroundTransparency < 0.95
 							or ((obj:IsA("ImageLabel") or obj:IsA("ImageButton")) and obj.Image ~= "" and obj.ImageTransparency < 0.95)
 							or ((obj:IsA("TextLabel") or obj:IsA("TextButton")) and obj.Text ~= "" and obj.TextTransparency < 0.95)
@@ -315,7 +315,7 @@ local function run()
 	local ok, result = pcall(function()
 		if step == "Outpost" or step == "Run" then
 			closeAll()
-		elseif step == "Defender" then
+		elseif step == "Defender" or step == "Barricade" then
 			closeAll()
 			-- the nearest defender's info panel, the way a controller opens it (works with any input)
 			assert(Gamepad.Press(Enum.KeyCode.ButtonY), "Y did nothing")

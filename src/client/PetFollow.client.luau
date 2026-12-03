@@ -76,7 +76,7 @@ local function fallback(s, name)
 	end
 	local sound = Instance.new("Sound")
 	sound.SoundId = info.Id
-	sound.Volume = info.Volume
+	sound.Volume = info.Volume or 0.3
 	sound.PlaybackSpeed = info.Pitch and (info.Pitch[1] + math.random() * (info.Pitch[2] - info.Pitch[1])) or 1
 	sound.RollOffMinDistance, sound.RollOffMaxDistance = 12, 70
 	sound.Parent = s.body

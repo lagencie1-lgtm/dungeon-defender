@@ -3,7 +3,8 @@
 param([Parameter(Mandatory)][string]$Project, [Parameter(Mandatory)][string]$Tag, [int]$Limit = 600)
 $ErrorActionPreference = "Stop"
 # one Studio run at a time on this PC (shared with the pets thread): tools\studio.lock, stale after 25 minutes
-$lockFile = Join-Path (Split-Path $PSScriptRoot -Parent) "tools\studio.lock"
+# (the MAIN checkout's lock, shared by every git worktree; found from git so it works in any folder, 2026-12-03)
+$lockFile = Join-Path (Split-Path (git -C $PSScriptRoot rev-parse --path-format=absolute --git-common-dir) -Parent) "tools\studio.lock"
 while ((Test-Path $lockFile) -and ((Get-Date) - (Get-Item $lockFile).LastWriteTime).TotalMinutes -lt 25) {
     Write-Output "waiting for the Studio lock: $(Get-Content $lockFile -Raw)"
     Start-Sleep 60

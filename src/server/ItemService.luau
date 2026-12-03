@@ -433,7 +433,9 @@ function ItemService.TakeDrop(player, dropId, carrier)
 	list[dropId] = nil
 	addItem(player, drop.item)
 	Remotes.LootPicked:FireClient(player, dropId, drop.item, carrier)
-	Sound.Play("Coin", drop.position)
+	if not carrier then
+		Sound.Play("Coin", drop.position)
+	end
 	return true
 end
 

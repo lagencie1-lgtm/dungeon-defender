@@ -542,7 +542,7 @@ local CaveWaves = {
 -------------------------------------------------------------------------------
 Config.Maps = {
 	CursedForest = {
-		Name = "Cursed Forest", Description = "Goblins. Lots of goblins. Roll logs on them from the keep hill",
+		Name = "Cursed Forest", Description = "Goblins. Lots of goblins. The starter map",
 		Theme = "Forest", Path = ForestPath, Waves = ForestWaves, SpawnPoint = Vector3.new(-6, 0, -12),
 		Health = 1, Gems = 1, ItemLevel = 0, Color = Color3.fromRGB(90, 160, 60),
 	},
@@ -587,9 +587,12 @@ Config.MapOrder = { "CursedForest", "MagmaFortress", "CrystalCaves" }
 -- much the hero must face it (1 = straight at it; 0.3 is a wide cone, so a phone player who taps Attack beside
 -- the stake hits it).
 -------------------------------------------------------------------------------
+Config.TwistStandIns = false -- true: play map twists with plain stand-ins before their painted models exist (tests)
 Config.MapTwists = {
 	CursedForest = {
 		Id = "LogTraps", Name = "Log traps", Text = "Hit a rope on the keep hill and a log rolls over the goblins",
+		-- off in the real game until these painted models are uploaded (Art.luau); stand-ins only in test builds
+		NeedsArt = { "twist_log", "twist_stake" },
 		ReloadTime = 40, Share = 0.35, MinDamage = 30, BossShare = 0.03, Knock = 9, Stun = 0.9,
 		Reach = 7.5, FaceDot = 0.3, LogRadius = 1.3, Speed = 26, Drag = 0.45, Gravity = 110,
 		Logs = {

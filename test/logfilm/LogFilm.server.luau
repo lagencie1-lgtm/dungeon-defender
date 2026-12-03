@@ -1,4 +1,4 @@
--- Film rig for the Cursed Forest log traps (local, untracked): start view, a log rolling over goblins, the empty rack.
+-- Film rig for the Cursed Forest log traps: start view, a log rolling over goblins, the empty rack.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Server = game:GetService("ServerScriptService").Server
@@ -8,6 +8,7 @@ local EnemyService = require(Server.EnemyService)
 local MapTwistService = require(Server.MapTwistService)
 local State = require(Server.State)
 local cue = ReplicatedStorage.FilmCue
+require(ReplicatedStorage.Shared.Config).TwistStandIns = true -- (plays before the painted logs exist)
 
 local function mark(name)
 	print("[FILM]", DateTime.now().UnixTimestampMillis, name)

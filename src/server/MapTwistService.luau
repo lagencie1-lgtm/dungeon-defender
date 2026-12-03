@@ -417,6 +417,15 @@ function MapTwistService.Setup(mapId)
 	if not info or not map then
 		return
 	end
+	-- 6A, all or nothing: a twist with painted models waiting (NeedsArt) stays off in the real game until they are
+	-- uploaded; test builds turn Config.TwistStandIns on to play it with the stand-ins
+	if info.NeedsArt and not Config.TwistStandIns then
+		for _, name in info.NeedsArt do
+			if not ArtService.Model(name) then
+				return
+			end
+		end
+	end
 	twist = info
 	folder = Instance.new("Folder")
 	folder.Name = "Twist"

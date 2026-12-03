@@ -698,6 +698,7 @@ step("forest log traps", function()
 	local EnemyService = require(Server.EnemyService)
 	local MapTwistService = require(Server.MapTwistService)
 	local twist = Config.MapTwists.CursedForest
+	Config.TwistStandIns = true -- (the painted logs may not be uploaded yet)
 	for _ = 1, 60 do
 		if State.Get("State") == "Lobby" then
 			break

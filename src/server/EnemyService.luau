@@ -496,6 +496,12 @@ local function kill(enemy, player, tower)
 	end
 	local center = enemy.position + Vector3.new(0, enemy.stats.Size / 2, 0)
 	Effects.Burst(center, enemy.stats.Size * 1.2, enemy.stats.Color, 0.3)
+	if enemy.stats.Ward then
+		-- the Queen's anchor: no payout, BossService frees the defender it held
+		Sound.Play("GoblinDie", center)
+		EnemyService.OnWardBroken(enemy, player)
+		return
+	end
 	if enemy.stats.Boss then
 		Effects.Burst(center, 30, Color3.fromRGB(255, 220, 90), 1.2, 0.2)
 		Sound.Play("BossDie", center)
@@ -522,17 +528,31 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 	if enemy.dead then
 		return
 	end
+	-- the Shadow Queen's anchor (BossService) counts hero hits, not damage; the defenders can't hit it
+	if enemy.stats.Ward then
+		if not player or amount < 1 then
+			return
+		end
+		amount = 1
+	end
 	-- armor takes a flat bite out of every hit (but never more than 75%)
 	local armor = enemy.stats.Armor
 	if enemy.crackedUntil and Clock.now < enemy.crackedUntil then
 		armor = nil -- cracked by the King's Cleaver: full damage from everyone for a moment
+	end
+	if enemy.openUntil and Clock.now < enemy.openUntil then
+		armor = nil -- the Molten Golem's core is open (BossService)
+	end
+	-- marked by the Nightglass Blades: more damage from the defenders (no player) for a moment
+	if not player and enemy.markedUntil and Clock.now < enemy.markedUntil then
+		amount *= 1 + (enemy.markBonus or 0)
 	end
 	if armor and amount >= 1 then
 		amount = math.max(amount - armor, amount * 0.25)
 	end
 	-- a boss that staggered out of a broken charge takes more damage for a moment (BossService)
 	if enemy.weakUntil and Clock.now < enemy.weakUntil then
-		amount *= enemy.stats.Charge.Weak
+		amount *= enemy.weakMult or 1.5
 	end
 	-- heroes hitting a boss during its charge wind-up: enough hits break the charge
 	local charging = enemy.charging
@@ -541,6 +561,7 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		if charging.hits >= enemy.stats.Charge.BreakHits then
 			enemy.charging = nil
 			enemy.weakUntil = Clock.now + enemy.stats.Charge.WeakTime
+			enemy.weakMult = enemy.stats.Charge.Weak
 			enemy.knockLeft = (enemy.knockLeft or 0) + enemy.stats.Charge.Knock
 			enemy.hitStopUntil = math.max(enemy.hitStopUntil or 0, Clock.now + 0.6)
 			enemy.nextCharge = Clock.now + enemy.stats.Charge.Every
@@ -596,7 +617,6 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 	end
 end
 
--- pushes an enemy back along the path, eased over about 0.28 s (bosses barely move)
 -- the enemy is hitting something (a hero in its way; the barricade branch: the barricade it bashes): MonsterAnim
 -- plays the attack while this is on. Written only when it changes.
 function EnemyService.SetBashing(enemy, on)
@@ -616,19 +636,48 @@ function EnemyService.SetPileRow(enemy, row)
 	end
 end
 
+-- pushes an enemy back along the path, eased (Config.Knockback). Tower defense rule (Lemp 2026-12-01: a hero at the
+-- entrance spamming the sword kept monsters out for good): every push makes the next one weaker (Resist), the monster
+-- shrugs that off again over a few seconds, bosses are never pushed by heroes or pets, and a monster walks again
+-- while the last bit of a push is still settling. Hero hits slow the path, the defenders hold it.
 function EnemyService.Knockback(enemy, studs)
-	if enemy.dead or not studs or studs <= 0 then
+	if enemy.dead or not studs or studs <= 0 or enemy.stats.Boss then
 		return
 	end
-	if enemy.stats.Boss then
-		studs *= 0.15
-	end
-	enemy.knockLeft = (enemy.knockLeft or 0) + studs
+	local rules = Config.Knockback
+	local now = Clock.now
+	local resist = math.max(0, (enemy.knockResist or 0) - (now - (enemy.knockAt or now)) * rules.RecoverPerSecond)
+	studs *= 1 - resist
+	enemy.knockResist = math.min(1, resist + rules.ResistPerPush)
+	enemy.knockAt = now
+	enemy.knockLeft = math.min(rules.MaxStuds, (enemy.knockLeft or 0) + studs)
 end
 
--- a tiny freeze on heavy hits so they feel solid
+-- a tiny freeze on heavy hits so they feel solid; never back to back (fast weapons can't chain it into a wall)
 function EnemyService.HitStop(enemy, seconds)
-	enemy.hitStopUntil = math.max(enemy.hitStopUntil or 0, Clock.now + (seconds or 0.07))
+	local now = Clock.now
+	if now < (enemy.hitStopUntil or 0) + Config.Knockback.HitStopGap then
+		return
+	end
+	enemy.hitStopUntil = now + (seconds or 0.07)
+end
+
+-- one frame of push and hit-stop: moves the enemy back and returns the walk speed it may still use (the AutoTest
+-- runs this same step for KnockbackHold)
+function EnemyService.KnockStep(e, dt, speed, now)
+	if e.knockLeft and e.knockLeft > 0.01 then
+		-- knockback: ease backwards (1 - exp(-k*dt), about 0.28 s to settle)
+		local move = e.knockLeft * (1 - math.exp(-12 * dt))
+		e.knockLeft -= move
+		e.distance = math.max(0, e.distance - move)
+		if e.knockLeft > Config.Knockback.WalkBelow then
+			speed = 0
+		end
+	end
+	if now < (e.hitStopUntil or 0) then
+		speed = 0
+	end
+	return speed
 end
 
 -- set by GameService: a boss slam hits heroes and stuns defenders near it
@@ -637,6 +686,10 @@ EnemyService.OnBossSlam = function(_position, _radius) end
 EnemyService.PickChargeTarget = function(_enemy, _range) return nil end
 EnemyService.OnChargeTell = function(_enemy, _target, _seconds) end
 EnemyService.OnChargeEnd = function(_enemy, _target, _broken, _by) end
+-- set by BossService: the Molten Golem's and the Shadow Queen's jobs, run every frame for every boss. Returns how
+-- fast the boss walks now (1 = normal, 0 = stands still).
+EnemyService.BossJobs = function(_enemy, _now) return 1 end
+EnemyService.OnWardBroken = function(_ward, _by) end
 
 function EnemyService.Slow(enemy, factor, seconds)
 	local now = Clock.now
@@ -684,6 +737,17 @@ function EnemyService.InRange(position, radius, bodies)
 	return found
 end
 
+-- the same for defenders: the Shadow Queen's anchors are left out (only heroes can break them)
+function EnemyService.TowerTargets(position, radius)
+	local found = EnemyService.InRange(position, radius)
+	for i = #found, 1, -1 do
+		if found[i].stats.Ward then
+			table.remove(found, i)
+		end
+	end
+	return found
+end
+
 -- removes every enemy (they leave the list on the next frame)
 function EnemyService.Clear()
 	for _, e in active do
@@ -692,11 +756,11 @@ function EnemyService.Clear()
 	end
 end
 
--- enemies of the run (the Outpost's training knight doesn't count)
-function EnemyService.Count()
+-- enemies of the run (the Outpost's training knight and the Queen's anchors don't count)
+function EnemyService.Count(aliveOnly)
 	local n = 0
 	for _, e in active do
-		if not e.stats.Dummy then
+		if not e.stats.Dummy and not e.stats.Ward and not (aliveOnly and e.dead) then
 			n += 1
 		end
 	end
@@ -713,12 +777,91 @@ function EnemyService.SpawnDummy(position, look)
 	return e
 end
 
+-- a monster that stands at a spot off the path (the Shadow Queen's anchor), facing `look`
+function EnemyService.SpawnAt(name, position, look)
+	local e = EnemyService.Spawn(name, 1, 0)
+	local stats = e.stats
+	e.position = position
+	e.model:PivotTo(CFrame.lookAt(position + Vector3.new(0, stats.Size * 0.74 + Ground.Feet, 0),
+		position + Vector3.new(look.X, stats.Size * 0.74 + Ground.Feet, look.Z)))
+	local bar = e.model:FindFirstChild("HealthBar")
+	if bar then
+		bar.Enabled = true -- (its bar counts the hits still needed: show it from the start)
+	end
+	return e
+end
+
 local WHITE = Color3.new(1, 1, 1)
+
+-- path defenders (the Oak Barricade, TowerService): enemies that walk into one pile up in tight rows in front of it,
+-- and every one of them smashes it (the front row at full strength, the rows behind at Config.Barricade.PileShare).
+-- Per enemy: e.wall, e.blockSlot (1 = first in the pile), e.pileRow (0 = front row), e.bashing (true while smashing).
+-- [key] = { Key = key, Distance = studs along the path, Depth = half its thickness,
+-- OnHit = function(enemy, dt) }. Flying enemies (maps 4 and 5) pass over.
+EnemyService.Blockers = {}
+local BARRICADE = Config.Barricade
+
+local function wallOf(e)
+	local wall = e.wall
+	if wall and EnemyService.Blockers[wall.Key] == wall then
+		return wall
+	end
+	e.wall = nil
+	return nil
+end
+
+-- the row of an enemy in `slot` of a wall's pile (0 = the front row, against the wall)
+local function rowOf(slot)
+	return (slot - 1) // BARRICADE.Abreast
+end
+
+-- where an enemy in `slot` waits in front of a wall: the front row against it, the next rows packed tight behind
+local function stopFor(wall, e, slot)
+	return wall.Distance - wall.Depth - e.stats.Size * 0.45 - rowOf(slot) * BARRICADE.RowDepth
+end
+
+-- its side offset in the pile: Abreast per row, every second row shifted by half a gap, plus its own small jitter
+local function pileSide(e, slot)
+	local row = rowOf(slot)
+	local col = (slot - 1) % BARRICADE.Abreast - (BARRICADE.Abreast - 1) / 2 + (row % 2 == 1 and 0.5 or 0)
+	if not e.pileJitter then
+		e.pileJitter = (math.random() * 2 - 1) * BARRICADE.Jitter
+	end
+	return col * BARRICADE.SideGap + e.pileJitter
+end
+
+-- the first wall ahead of an enemy that is at `distance` (nil when none)
+local function wallAhead(distance)
+	local best = nil
+	for _, wall in EnemyService.Blockers do
+		if wall.Distance >= distance - 0.05 and (not best or wall.Distance < best.Distance) then
+			best = wall
+		end
+	end
+	return best
+end
 
 function EnemyService.Start()
 	RunService.Heartbeat:Connect(function(realDt)
 		local dt = realDt * Clock.scale
 		local now = Clock.now
+		-- the queues at the walls: whoever already waits keeps their place (front first), newcomers join the back
+		local waiting = {}
+		for _, wall in EnemyService.Blockers do
+			wall.count = 0
+		end
+		for _, e in active do
+			if not e.dead and wallOf(e) then
+				table.insert(waiting, e)
+			end
+		end
+		table.sort(waiting, function(a, b)
+			return a.distance > b.distance
+		end)
+		for _, e in waiting do
+			e.wall.count += 1
+			e.blockSlot = e.wall.count
+		end
 		for i = #active, 1, -1 do
 			local e = active[i]
 			if not e.dead and now < e.burnUntil then
@@ -763,22 +906,14 @@ function EnemyService.Start()
 				end)
 				continue
 			end
-			if e.stats.Dummy then
-				e.knockLeft = 0 -- the training knight stands where it was put (SpawnDummy)
+			if e.stats.Dummy or e.stats.Ward then
+				e.knockLeft = 0 -- the training knight and the Queen's anchors stand where they were put (SpawnAt)
 				continue
 			end
 
+			local before = e.distance
 			local speed = e.stats.Speed * (e.speedMult or 1) * (e.enraged and 1.4 or 1)
-			if e.knockLeft and e.knockLeft > 0.01 then
-				-- knockback: ease backwards (1 - exp(-k*dt), about 0.28 s to settle)
-				local move = e.knockLeft * (1 - math.exp(-12 * dt))
-				e.knockLeft -= move
-				e.distance = math.max(0, e.distance - move)
-				speed = 0
-			end
-			if now < (e.hitStopUntil or 0) then
-				speed = 0
-			end
+			speed = EnemyService.KnockStep(e, dt, speed, now)
 			-- bosses: get angry at half health, and slam the ground every few seconds
 			if e.stats.Boss then
 				if not e.enraged and e.health < e.maxHealth * 0.5 then
@@ -799,7 +934,7 @@ function EnemyService.Start()
 							e.nextCharge = now + charge.Every
 							EnemyService.OnChargeEnd(e, done.target, false, nil)
 						end
-					elseif now >= e.nextCharge and not e.slamming then
+					elseif now >= e.nextCharge and not e.slamming and not e.busy then
 						local target = EnemyService.PickChargeTarget(e, charge.Range)
 						if target then
 							e.charging = { target = target, endsAt = now + charge.Windup, hits = 0 }
@@ -810,8 +945,10 @@ function EnemyService.Start()
 						end
 					end
 				end
+				-- the Molten Golem's vent and magma throw, the Shadow Queen's chain (BossService); e.busy while one runs
+				speed *= EnemyService.BossJobs(e, now)
 				e.nextSlam = e.nextSlam or (now + 5)
-				if now >= e.nextSlam and not e.slamming and not e.charging then
+				if now >= e.nextSlam and not e.slamming and not e.charging and not e.busy then
 					e.slamming = true
 					local spot = e.position
 					local radius = 14
@@ -833,7 +970,7 @@ function EnemyService.Start()
 					speed = 0 -- it stops to wind up the slam, and to rise from it
 				end
 				-- what the boss is winding up, for MonsterAnim's tells (written only when it changes)
-				local tell = e.slamming and "slam" or e.charging and "charge" or ""
+				local tell = e.slamming and "slam" or e.charging and "charge" or e.tellJob or ""
 				if e.rigged and e.tellShown ~= tell then
 					e.tellShown = tell
 					e.model:SetAttribute("Tell", tell)
@@ -857,6 +994,39 @@ function EnemyService.Start()
 					e.distance += blink.Distance
 				end
 			end
+			-- a wall on the path: stop at your place in the pile and smash it (a Shade can't blink past it)
+			e.bashing = false
+			e.pileRow = nil
+			if not e.stats.Flying then
+				local wall = wallOf(e)
+				if not wall then
+					wall = wallAhead(before)
+					if wall then
+						local stop = stopFor(wall, e, wall.count + 1)
+						if e.distance >= stop then
+							wall.count += 1
+							e.wall, e.blockSlot = wall, wall.count
+						end
+					end
+				end
+				wall = wallOf(e)
+				if wall then
+					local stop = stopFor(wall, e, e.blockSlot)
+					if e.distance >= stop then
+						e.distance = stop
+						local row = rowOf(e.blockSlot)
+						e.pileRow = row
+						e.bashing = true
+						wall.OnHit(e, dt * (row == 0 and 1 or BARRICADE.PileShare))
+					end
+				end
+			end
+			-- spread across the path in the pile; when the wall breaks, drift back to the middle slowly so the pile runs
+			-- on down the trail as one blob (1 - exp(-k*dt))
+			local slot = e.wall and e.blockSlot or nil
+			local sideTarget = slot and pileSide(e, slot) or 0
+			local ease = slot and 8 or BARRICADE.BlobEase
+			e.sideNow = (e.sideNow or 0) + (sideTarget - (e.sideNow or 0)) * (1 - math.exp(-ease * dt))
 			-- the Shadow Queen calls helpers
 			local summon = e.stats.Summon
 			if summon then
@@ -892,6 +1062,11 @@ function EnemyService.Start()
 				local side = Vector3.zero
 				if e.stats.Loot then
 					side = Vector3.new(-dir.Z, 0, dir.X) * math.sin(e.distance * 0.35) * 2.5
+				end
+				if math.abs(e.sideNow or 0) > 0.05 then
+					side += Vector3.new(-dir.Z, 0, dir.X) * e.sideNow
+				end
+				if side.Magnitude > 0.05 then
 					-- off the middle of the path: stand on the ground where it really is (the kerb is higher)
 					local x, z = pos.X + side.X, pos.Z + side.Z
 					pos = Vector3.new(pos.X, (Ground.At(x, z)), pos.Z)
@@ -907,6 +1082,11 @@ function EnemyService.Start()
 				local moving = speed > 0 and 1 or 0
 				local waddle = (e.stats.Look == "Slime" or e.rigged) and 0 or math.sin(step) * 0.13 * moving
 				local lean = e.rigged and 0 or e.stats.Look == "Shade" and -0.18 or -0.07 * moving
+				if e.bashing and not e.rigged then
+					-- (rigged monsters swing with their own bones: no whole-body lean on top)
+					-- hitting the wall: a forward chop about once a second, each enemy on its own beat
+					lean = -0.07 - 0.24 * math.max(0, math.sin(now * 6.5 + (e.blockSlot or 0) * 1.3))
+				end
 				-- tilting swings the model's lower edge down: lift by exactly that, so feet stay Ground.Feet over the ground
 				local tilt = (e.model:GetAttribute("FootHalfWidth") or s * 0.4) * math.abs(math.sin(waddle))
 					+ (e.model:GetAttribute("FootHalfDepth") or s * 0.4) * math.abs(math.sin(lean))

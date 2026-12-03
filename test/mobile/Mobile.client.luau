@@ -255,7 +255,7 @@ local function check(name)
 			bigEnough(item)
 		end
 		-- the placing and defender buttons (hidden now, their size is what counts)
-		for _, id in { "ConfirmBuild", "CancelBuild", "Upgrade", "Sell" } do
+		for _, id in { "ConfirmBuild", "CancelBuild", "Upgrade", "Target", "Sell" } do
 			local item = root:FindFirstChild(id, true)
 			assert(item, id .. " missing")
 			bigEnough(item)

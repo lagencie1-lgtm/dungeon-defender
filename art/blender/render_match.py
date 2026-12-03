@@ -65,7 +65,7 @@ cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 scene.collection.objects.link(cam)
 scene.camera = cam
 cam.data.lens = 50
-d = radius * float(os.environ.get("HTD_DIST", "3.0"))   # (HTD_DIST: a closer camera, the painting's stronger perspective; scripts/mastery_round.py)
+d = radius * float(os.environ.get("HTD_CAM_DIST", os.environ.get("HTD_DIST", "3.0")))   # closer = stronger perspective (a painting's wide angle); HTD_DIST is the older name (scripts/mastery_round.py)
 cam.location = center + Vector((math.cos(az) * math.cos(el) * d, math.sin(az) * math.cos(el) * d, math.sin(el) * d))
 cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
 # (HTD_ONLY_PART=Skin_barrel: the same camera, only that part drawn: its outline inside the whole model's picture)

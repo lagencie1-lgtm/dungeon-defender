@@ -68,8 +68,10 @@ Store.Skins = {
 	CapeNight = { Target = "Cape", Name = "Night Cape", Tier = "Rare", Price = 90, Primary = Color3.fromRGB(30, 30, 70),
 		Accent = Color3.fromRGB(200, 200, 255) },
 	CapeHero = { Target = "Cape", Name = "Hero Cape", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = "In the Starter Pack (Shop > Robux)",
 		Primary = Color3.fromRGB(40, 110, 220), Accent = Color3.fromRGB(255, 220, 80) },
 	CapeVIP = { Target = "Cape", Name = "VIP Cape", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = "Comes with the VIP pass (Shop > Robux)",
 		Primary = Color3.fromRGB(255, 200, 40), Accent = Color3.fromRGB(255, 255, 255) },
 	-- season 1 rewards
 	CapeGoblin = { Target = "Cape", Name = "Goblin Hunter Cape", Tier = "Rare", Price = 0, NotForSale = true,

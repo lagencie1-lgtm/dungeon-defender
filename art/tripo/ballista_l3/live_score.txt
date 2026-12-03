@@ -1,0 +1,2 @@
+IoU 83.1%  width profile off 16.1%  region colour dE 10.9  (pixel dE 59.8)  detail 14.7% vs picture 18.0% (ratio 0.82)  not yet  [pass: IoU >= 90%, region dE <= 10.0, detail ratio 0.85-1.3]
+bands (dE, lightness picture/model): roof 8 (L 47/54)  lookout 2 (L 53/53)  wall 3 (L 62/60)  footing 2 (L 64/63)

@@ -1,0 +1,40 @@
+== ranger1
+part                      grad%    px%  busy
+Foot                       21.5   14.4  1.49
+FootCore                   15.6   10.1  1.54
+RoofSh                     10.0   24.0  0.41
+TopRail                     9.0   12.8  0.70
+Leg                         7.8    7.6  1.03
+RoofPost                    5.4    5.6  0.96
+== ballista3
+part                      grad%    px%  busy
+Wall                       27.6   25.7  1.07
+Foot                       10.1   13.2  0.76
+Deck                        9.3    9.2  1.00
+Merlon                      9.2    8.0  1.14
+W-1Bow                      7.2    7.1  1.00
+BannerCloth                 6.0    7.9  0.76
+== storm3
+part                      grad%    px%  busy
+Skirt                      18.3   20.0  0.91
+Collar                     16.7   15.2  1.10
+Foot                       15.5   12.5  1.24
+Obelisk                    10.1   14.2  0.71
+Coil                        9.3    6.7  1.39
+Plank                       6.1    8.7  0.71
+== flame2
+part                      grad%    px%  busy
+Foot                       19.5   22.6  0.86
+DrumBand                   11.4    8.9  1.28
+Stave                      11.2   14.1  0.79
+DrumLid                     9.8    7.7  1.28
+BarrelBand                  7.4    5.2  1.42
+Barrel                      7.3    8.2  0.89
+== frost1
+part                      grad%    px%  busy
+Pedestal                   23.3   22.6  1.03
+Foot                       17.0   21.2  0.80
+Stave                      13.1   12.8  1.02
+Snow                       10.6   13.0  0.82
+Bracket                     6.9    5.0  1.39
+Band                        5.8    3.2  1.80

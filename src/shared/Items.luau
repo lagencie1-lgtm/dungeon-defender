@@ -32,12 +32,26 @@ Items.WeaponTypes = {
 	Longsword = { Name = "Longsword", Damage = 1, Cooldown = 0.5, Range = 10, Targets = 3, Text = "Balanced" },
 	Greatsword = { Name = "Greatsword", Damage = 1.7, Cooldown = 0.85, Range = 13, Targets = 6, Text = "Slow, hits a crowd" },
 	TwinBlades = { Name = "Twin Blades", Damage = 0.55, Cooldown = 0.25, Range = 9, Targets = 1, Text = "Very fast, one goblin" },
-	-- the Goblin King's own weapon (Config.BossRewards): never rolled at random, only from the King.
+	-- the bosses' own weapons (Config.BossRewards): never rolled at random, only from their boss.
+	-- the Goblin King's:
 	-- ArmorBreak = seconds an armored enemy you hit takes full damage, from you AND from every defender
-	KingsCleaver = { Name = "King's Cleaver", Damage = 1.3, Cooldown = 0.65, Range = 12, Targets = 4, ArmorBreak = 3,
+	KingsCleaver = { Name = "King's Cleaver", Short = "cracks armor", Damage = 1.3, Cooldown = 0.65, Range = 12, Targets = 4, ArmorBreak = 3,
 		Text = "Cracks armor: armored enemies you hit take full damage from you and your defenders for 3 s" },
+	-- the Molten Golem's (Config.BossRewards): Quake = your hits shake the ground every Every seconds: enemies within
+	-- Radius of the one you hit walk at Slow x speed for Time seconds (crowd control for the lane)
+	CinderMaul = { Name = "Cinder Maul", Short = "slows crowds", Damage = 1.5, Cooldown = 0.8, Range = 12, Targets = 5,
+		Quake = { Every = 2.5, Radius = 10, Slow = 0.65, Time = 2 },
+		Text = "Quakes: every 2.5 s a hit slows the enemies around it to 65% speed for 2 s" },
+	-- the Shadow Queen's (Config.BossRewards): Mark = enemies you hit take Bonus more damage from your defenders for
+	-- Time seconds (the hero picks the target, the defenders finish it)
+	NightglassBlades = { Name = "Nightglass Blades", Short = "marks for defenders", Damage = 0.6, Cooldown = 0.25, Range = 9, Targets = 1,
+		Mark = { Time = 3, Bonus = 0.25 },
+		Text = "Shadow mark: enemies you hit take 25% more damage from your defenders for 3 s" },
 }
 Items.WeaponTypeOrder = { "Longsword", "Greatsword", "TwinBlades" }
+-- how each weapon is drawn in the Swordmaster's hand: Long, Great or Twin (both hands)
+Items.WeaponLooks = { Longsword = "Long", Greatsword = "Great", TwinBlades = "Twin", KingsCleaver = "Great",
+	CinderMaul = "Great", NightglassBlades = "Twin" }
 Items.ArmorNames = { Helmet = { "Helm", "Hood", "Crown" }, Armor = { "Chestplate", "Tunic", "Mail" },
 	Boots = { "Boots", "Sandals", "Greaves" }, Trinket = { "Amulet", "Ring", "Charm" } }
 
@@ -60,6 +74,17 @@ Items.MemeNames = {
 
 Items.MaxPlus = 10
 Items.BackpackSize = 60
+
+-- the backpack holds only loot: what is worn sits in its slot and takes no backpack space (Lemp 2026-12-01)
+function Items.Loot(items, gear)
+	local loot = {}
+	for _, item in items do
+		if gear[item.slot] ~= item.id then
+			table.insert(loot, item)
+		end
+	end
+	return loot
+end
 
 -- a stat's value on an item, with its +level included
 function Items.StatValue(item, stat)

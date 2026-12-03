@@ -191,9 +191,13 @@ local function addItem(player, item)
 	if not profile then
 		return false
 	end
+	-- the wardrobe keeps this item's look, even when the item itself is salvaged right away
+	if DataService.NoteFoundLook(player, item) then
+		DataService.Publish(player)
+	end
 	local capacity = player:GetAttribute("PassBigBackpack") and Items.BackpackSize * 2 or Items.BackpackSize
 	player:SetAttribute("BackpackSize", capacity)
-	if #profile.Items >= capacity then
+	if #Items.Loot(profile.Items, profile.Gear) >= capacity then
 		profile.Scrap += Items.SalvageValue(item)
 		DataService.Publish(player)
 		Remotes.Notify:FireClient(player, "Backpack full! " .. item.name .. " was turned into scrap", Color3.fromRGB(255, 160, 80))

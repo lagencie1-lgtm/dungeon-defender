@@ -31,6 +31,9 @@ SLATE = (0.42, 0.36, 0.44)
 SLATE_DARK = (0.3, 0.26, 0.33)
 COPPER = (0.78, 0.45, 0.28)
 VIOLET = (0.72, 0.45, 1.0)
+CORE = (0.92, 0.84, 1.0)     # (2026-11-30, glowing carving: the rune's bright inner line)
+SPILL = (0.84, 0.66, 0.98)   # (the rune's light on the stone, the painting's lilac halo)
+GLOW_CARVING = os.environ.get("HTD_GLOW_CARVING", "1") != "0"
 rnd = random.Random(level)
 
 DEFAULTS = {
@@ -143,7 +146,9 @@ def carved_rune(name, stone, center, normal, size, depth=0.30, recess=0.10):
     cutters = [prism(name + "Cutter", zig, -depth, 0.8, 1.22)]
     for k, dy in enumerate((0.78, -0.78)):
         cutters.append(shift(prism(name + f"DiaCutter{k}", [(x * 0.34, y * 0.34) for x, y in dia], -depth * 0.7, 0.8, 1.0), up * (dy * size)))
-    stone.data.materials.append(K.paint.flat((0.22, 0.12, 0.29)))
+    # (2026-11-30, glowing carving: the painting's channel walls are lit violet by the rune, not black; a near-black
+    # cut round a flat violet shape is what read as a sign hung on the stone)
+    stone.data.materials.append(K.paint.flat((0.46, 0.29, 0.6) if GLOW_CARVING else (0.22, 0.12, 0.29)))
     for c in cutters:
         for mat in stone.data.materials:   # (the cut's walls take the stone's own material, no empty slot)
             c.data.materials.append(mat)
@@ -161,6 +166,11 @@ def carved_rune(name, stone, center, normal, size, depth=0.30, recess=0.10):
     S.glow(g, VIOLET)
     for k, dy in enumerate((0.78, -0.78)):
         S.glow(shift(prism(name + f"Diamond{k}", [(x * 0.3, y * 0.3) for x, y in dia], -depth * 0.7 + 0.01, -recess, 1.0), up * (dy * size)), VIOLET)
+    if GLOW_CARVING:
+        # (2026-11-30) a glowing carving, as painted: a pale lavender core along the bolt (light is whitest where it is
+        # strongest), and the rune's light spilling onto the stone round the cut (baked into the stone's paint)
+        S.glow(prism(name + "Core", [(cx + (x - cx) * 0.5, cy + (y - cy) * 0.82) for x, y in zig], -depth + 0.02, -recess + 0.012, 1.0), CORE)
+        K.glow_spill(stone, Vector(center), side, up, 0.95 * size, 1.15 * size, SPILL, strength=0.75, power=1.2, rz=0.3 * size)
 
 
 def niche(name, a, fz, ph, ra, rb, w=0.95):
@@ -271,7 +281,7 @@ if level == 1:
     bm.free()
     o = K._link("RuneStone", mesh, (0.82, 0.68, 0.51))
     if P.get("carved", 1):
-        carved_rune("Rune", o, face_c, face_n, P.get("rune_size", 1.65))
+        carved_rune("Rune", o, face_c, face_n, P.get("rune_size", 1.65), recess=0.05 if GLOW_CARVING else 0.10)
     else:
         rune("Rune", face_c, face_n, P.get("rune_size", 1.65))
     # (2026-11-24 review, from the painting: two thick short posts at each front corner of the stone, about 0.4 of its

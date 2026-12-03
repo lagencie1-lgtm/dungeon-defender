@@ -2,6 +2,7 @@
 -- them up by walking over them, the backpack (equip, compare, upgrade,
 -- salvage) and the Victory Chest reveal.
 local Players = game:GetService("Players")
+local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -417,8 +418,9 @@ autoButton.Activated:Connect(function()
 	Remotes.AutoSalvage:InvokeServer()
 end)
 
--- the grid of items
+-- the grid of loot: only what you carry, never what you wear (that shows in the slots above, Lemp 2026-12-01)
 local grid = make("ScrollingFrame", {
+	Name = "LootGrid",
 	Size = UDim2.fromOffset(440, isTouch and 254 or 306),
 	Position = UDim2.fromOffset(16, isTouch and 236 or 180),
 	BackgroundColor3 = Color3.fromRGB(35, 28, 48),
@@ -487,7 +489,7 @@ local function showDetail()
 		dName.Text = "Pick an item"
 		dName.TextColor3 = Color3.new(1, 1, 1)
 		dRarity.Text = ""
-		dStats.Text = "Click an item to see it.\nWeapons drop from goblins, and the Goblin King always drops a Victory Chest."
+		dStats.Text = "Click an item to see it.\nWeapons drop from monsters, and every boss drops a Victory Chest and shows its own weapon."
 		return
 	end
 	local r = rarityOf(item)
@@ -546,8 +548,7 @@ end
 
 local function card(item, order)
 	local r = rarityOf(item)
-	local isOn = gear[item.slot] == item.id
-	local b = make("TextButton", { Text = "", BackgroundColor3 = Color3.fromRGB(45, 38, 60), AutoButtonColor = true,
+	local b = make("TextButton", { Name = item.id, Text = "", BackgroundColor3 = Color3.fromRGB(45, 38, 60), AutoButtonColor = true,
 		LayoutOrder = order, ZIndex = 32, Parent = grid }, { corner(8), stroke(r.Color, item.id == selectedId and 4 or 2) })
 	make("Frame", { Size = UDim2.new(1, 0, 0, 6), BackgroundColor3 = r.Color, ZIndex = 33, Parent = b }, { corner(3) })
 	b.BackgroundColor3 = r.Color:Lerp(Color3.fromRGB(30, 24, 36), 0.78) -- a hint of its rarity behind the picture
@@ -561,8 +562,8 @@ local function card(item, order)
 			TextColor3 = r.Color, TextWrapped = true, ZIndex = 33, Parent = b })
 	end
 	label({ Size = UDim2.new(1, -6, 0, 16), Position = UDim2.new(0, 3, 1, -18),
-		Text = (isOn and "ON  " or "") .. ((item.plus or 0) > 0 and ("+" .. item.plus) or ("lv " .. item.ilvl)),
-		TextColor3 = isOn and Color3.fromRGB(120, 255, 120) or Color3.new(1, 1, 1), ZIndex = 33, Parent = b })
+		Text = (item.plus or 0) > 0 and ("+" .. item.plus) or ("lv " .. item.ilvl),
+		TextColor3 = Color3.new(1, 1, 1), ZIndex = 33, Parent = b })
 	if item.new then
 		make("Frame", { Size = UDim2.fromOffset(12, 12), Position = UDim2.new(1, -14, 0, 10), BackgroundColor3 = Color3.fromRGB(255, 60, 60),
 			ZIndex = 34, Parent = b }, { corner(6) })
@@ -572,35 +573,51 @@ local function card(item, order)
 		selectedId = item.id
 		refresh()
 	end)
+	return b
 end
 
 function refresh()
+	-- (a controller highlight on a card follows that item, or its place in the grid when it was just worn)
+	local focus = GuiService.SelectedObject
+	local focusId, focusOrder = nil, nil
+	if focus and focus:IsA("TextButton") and focus.Parent == grid then
+		focusId, focusOrder = focus.Name, focus.LayoutOrder
+	end
 	for _, child in grid:GetChildren() do
 		if child:IsA("TextButton") then
 			child:Destroy()
 		end
 	end
-	local sorted = table.clone(inventory)
+	local sorted = Items.Loot(inventory, gear)
 	table.sort(sorted, function(a, b)
-		local aOn, bOn = gear[a.slot] == a.id, gear[b.slot] == b.id
-		if aOn ~= bOn then
-			return aOn
-		end
 		if a.rarity ~= b.rarity then
 			return a.rarity > b.rarity
 		end
 		return a.ilvl > b.ilvl
 	end)
 	local anyNew = false
+	local cards = {}
 	for i, item in sorted do
-		card(item, i)
+		cards[i] = card(item, i)
+	end
+	for _, item in inventory do
 		anyNew = anyNew or item.new == true
 	end
+	if focusOrder and panel.Visible then
+		local again = grid:FindFirstChild(focusId)
+		if not again then
+			-- the item went into its slot: stay on the card that took its place, or the slot itself when the grid is empty
+			local item = findItem(focusId)
+			again = cards[math.min(focusOrder, #cards)] or (item and slotBoxes[item.slot] and slotBoxes[item.slot].button)
+		end
+		GuiService.SelectedObject = again
+	end
 	newDot.Visible = anyNew and not panel.Visible
-	countLabel.Text = #inventory .. "/" .. (player:GetAttribute("BackpackSize") or Items.BackpackSize)
+	countLabel.Text = #sorted .. "/" .. (player:GetAttribute("BackpackSize") or Items.BackpackSize)
 
 	for slot, box in slotBoxes do
 		local item = equippedIn(slot)
+		box.button:FindFirstChildOfClass("UIStroke").Thickness = item and item.id == selectedId and 4 or 2
 		if item then
 			local r = rarityOf(item)
 			local image = itemImage(item)
@@ -780,7 +797,9 @@ Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept)
 	local r = rarityOf(item)
 	-- a boss's own reward says whose it is (Config.BossRewards)
 	local boss = item.boss and Config.Enemies[item.boss]
-	chestTitle.Text = boss and string.upper(boss.DisplayName .. "'s reward") or "VICTORY CHEST"
+	-- (a chest from a boss kill is not the end of the run: the rest of the wave still has to be beaten. "VICTORY CHEST"
+	-- made Lemp take it and leave, 2026-12-02, and the Magma win never counted)
+	chestTitle.Text = boss and string.upper(boss.DisplayName .. "'s reward") or "BOSS CHEST"
 	chestPanel.Visible = true
 	chestRarity.Text = "..."
 	chestName.Text = ""

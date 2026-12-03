@@ -47,6 +47,12 @@ local function defaultProfile()
 	}
 end
 
+-- what the Storm Obelisk and Ballista cost in gems before they unlocked by play (refunded once, see fixUp)
+local TOWER_GEM_PRICES = { StormObelisk = 60, Ballista = 100 }
+
+-- each map's final boss (Config.Maps waves): beating it shows the player has fought through that map
+local BOSS_MAPS = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves" }
+
 -- fill in anything an older save is missing
 local function fixUp(data)
 	local fresh = defaultProfile()
@@ -75,10 +81,56 @@ local function fixUp(data)
 	if type(data.Equipped) ~= "table" then
 		data.Equipped = fresh.Equipped
 	end
+	-- 2026-11-30: towers unlock by play now, not with gems. Whoever bought one keeps it and gets its gems back, once.
+	if not data.TowerGemsRefunded then
+		data.TowerGemsRefunded = true
+		local back = 0
+		for towerType, price in TOWER_GEM_PRICES do
+			if data.Owned.Towers[towerType] == true then
+				back += price
+			end
+		end
+		if back > 0 then
+			data.Gems = (tonumber(data.Gems) or 0) + back
+			data.TowerGemsBack = back -- told once on join (load), then cleared
+		end
+	end
 	for _, slot in GearLooks.Slots do
 		if type(data.Owned[slot.Id]) ~= "table" then
 			data.Owned[slot.Id] = {}
 		end
+	end
+	-- 2026-12-01: wins on Magma Fortress were not counted, so the Storm Obelisk stayed locked (Lemp won it twice).
+	-- A player who already beat a map's final boss gets that map counted as won, which unlocks its tower. It is
+	-- marked as an Easy win: Easy is always open, so this opens nothing else (Hard still needs a Normal win).
+	if type(data.Cleared) ~= "table" then
+		data.Cleared = {}
+	end
+	if type(data.BossFirst) == "table" then
+		for bossName, mapId in BOSS_MAPS do
+			if data.BossFirst[bossName] == true then
+				if type(data.Cleared[mapId]) ~= "table" then
+					data.Cleared[mapId] = {}
+				end
+				if next(data.Cleared[mapId]) == nil then
+					data.Cleared[mapId].Easy = true
+					data.MapWinsRepaired = data.MapWinsRepaired or {}
+					table.insert(data.MapWinsRepaired, mapId)
+				end
+			end
+		end
+	end
+
+	-- the wardrobe keeps the look of everything already in the backpack (saves from before the wardrobe)
+	if type(data.Items) == "table" then
+		for _, item in data.Items do
+			local kind, id = GearLooks.FoundId(item)
+			if kind then
+				data.Owned[kind][id] = true
+			end
+		end
+	end
+	for _, slot in GearLooks.Slots do
 		local owned = data.Owned[slot.Id]
 		owned[slot.Default] = true
 		for _, look in GearLooks.Items[slot.Id] do
@@ -160,6 +212,32 @@ local function load(player)
 	for _, callback in DataService.OnLoaded do
 		task.spawn(callback, player, profiles[player])
 	end
+	local repaired = profiles[player].MapWinsRepaired
+	if repaired then
+		profiles[player].MapWinsRepaired = nil
+		local names = {}
+		for _, towerType in Config.TowerOrder do
+			local tower = Config.Towers[towerType]
+			if tower.UnlockMap and table.find(repaired, tower.UnlockMap) and not profiles[player].Owned.Towers[towerType] then
+				table.insert(names, tower.DisplayName)
+			end
+		end
+		if #names > 0 then
+			task.delay(8, function()
+				if player.Parent then
+					Remotes.Notify:FireClient(player, table.concat(names, " and ") .. " unlocked! You already beat that map's boss",
+						Color3.fromRGB(255, 215, 120))
+				end
+			end)
+		end
+	end
+	local back = profiles[player].TowerGemsBack
+	if back then
+		profiles[player].TowerGemsBack = nil
+		task.delay(6, function()
+			Remotes.Notify:FireClient(player, "Defenders now unlock by winning maps. Your " .. back .. " gems are back!", Color3.fromRGB(120, 220, 255))
+		end)
+	end
 	if player:GetAttribute("SavesOff") then
 		task.delay(4, function()
 			Remotes.Notify:FireClient(player, "Saving is off in Studio (turn on API access to save gems)", Color3.fromRGB(200, 200, 200))
@@ -195,6 +273,9 @@ DataService.BeforeSave = {} -- functions called with (player, profile) just befo
 table.insert(DataService.BeforeSave, function(_player, profile)
 	profile.LastSeen = os.time()
 end)
+
+-- (for the autotest: what an old save looks like after loading)
+DataService.FixUp = fixUp
 
 function DataService.Publish(player)
 	publish(player)
@@ -240,6 +321,17 @@ function DataService.AddGems(player, amount)
 	publish(player)
 end
 
+-- the wardrobe: keeps the look of a gear item the player picked up (GearLooks Found looks). Returns true when it is new.
+function DataService.NoteFoundLook(player, item)
+	local p = profiles[player]
+	local kind, id = GearLooks.FoundId(item)
+	if not p or not kind or p.Owned[kind][id] then
+		return false
+	end
+	p.Owned[kind][id] = true
+	return true
+end
+
 function DataService.Owns(player, kind, id)
 	local p = profiles[player]
 	return p ~= nil and p.Owned[kind] ~= nil and p.Owned[kind][id] == true
@@ -282,10 +374,8 @@ local function findItem(kind, id)
 	elseif kind == "Titles" then
 		local item = Config.FindById(Config.Titles, id)
 		return item, item and item.Price
-	elseif kind == "Towers" then
-		local item = Config.Towers[id]
-		return item, item and item.UnlockGems
 	end
+	-- (towers are not sold: they unlock by winning a map, Config.TowerUnlocked)
 	return nil, nil
 end
 
@@ -295,6 +385,9 @@ local function buy(player, kind, id)
 	end
 	local p = profiles[player]
 	local item, price = findItem(kind, id)
+	if item and item.Found then
+		return false, "This look comes from gear drops"
+	end
 	if not p or not item or not price then
 		return false, "Unknown item"
 	end

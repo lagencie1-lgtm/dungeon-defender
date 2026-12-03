@@ -21,7 +21,8 @@ end
 function Mastery.Shown(towerType, tier)
 	local info = Config.TowerMastery.Tiers[tier]
 	local tower = Config.Towers[towerType]
-	if not info or not tower then
+	-- (a defender across the path, the Oak Barricade, has no banner spot yet: its kills are counted, its tiers hidden)
+	if not info or not tower or tower.OnPath then
 		return false
 	end
 	if uploaded(info.Model) then

@@ -1,6 +1,7 @@
 -- Defenders: placing, upgrading, selling, and shooting at goblins.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local State = require(script.Parent.State)
@@ -23,6 +24,7 @@ local TowerService = {}
 -- [model] = { type, level, spent, nextShot, position, muzzle, kicker, turners }
 local towers = {}
 local turrets = {} -- the Engineer's mini turrets
+local runWall -- (the path defenders' heartbeat, below)
 
 local function newPart(model, props)
 	local p = Instance.new("Part")
@@ -115,14 +117,29 @@ local BUILDERS = {
 			Color = Color3.fromRGB(180, 180, 190), Material = Enum.Material.Metal })
 		return Vector3.new(0, 5, -3), rail, { rail, arms, bolt }
 	end,
+	-- only until its painted model is uploaded (art/blender/tower_barricade_detail.py): logs across the path
+	Barricade = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3, 2), CFrame = at * CFrame.new(0, 0.15, 0),
+			Transparency = 1, CanCollide = false })
+		local wood = Color3.fromRGB(120, 82, 50)
+		for i = 0, 2 do
+			newPart(model, { Name = "Log", Shape = Enum.PartType.Cylinder, Size = Vector3.new(Config.PathWidth + 1, 1.15, 1.15),
+				CFrame = at * CFrame.new(0, 0.6 + i * 1.05, 0), Color = wood:Lerp(color, i * 0.15), Material = Enum.Material.Wood })
+		end
+		for _, x in { -Config.PathWidth / 2 - 0.2, Config.PathWidth / 2 + 0.2 } do
+			newPart(model, { Name = "Post", Shape = Enum.PartType.Cylinder, Size = Vector3.new(4.4, 0.9, 0.9),
+				CFrame = at * CFrame.new(x, 2.2, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = wood, Material = Enum.Material.Wood })
+		end
+		return Vector3.new(0, 3, 0), nil, nil
+	end,
 }
 
 -- the Blender-built look of a defender, scaled to its height, standing on `at`.
 -- Returns true when the model was used (otherwise the part-built look is used).
 -- heights and shot origins of the hand-built models (art/blender/towers_hand.py prints each HEIGHT)
-local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93 }
+local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65 }
 local MODEL_NAME = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
-	StormObelisk = "tower_storm", Ballista = "tower_ballista" }
+	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade_l1" }
 local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector3.new(0, 4.6, -3.2), FrostCrystal = Vector3.new(0, 6.6, 0),
 	StormObelisk = Vector3.new(0, 11.75, 0), Ballista = Vector3.new(0, 5.6, -4.6) }
 -- a look per level (docs/tower-pipeline.md): the tower grows and changes as it is upgraded. Heights and muzzles
@@ -167,25 +184,43 @@ local LEVEL_LOOKS = {
 	Ballista = {
 		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.58, 0.61, 0.31), Muzzle = Vector3.new(-1.19, 6.28, 4.42) },
 		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-4.07, -0.20, 0.49), Muzzle = Vector3.new(-1.30, 7.19, 4.84) },
-		{ Name = "tower_ballista_l3", Height = 6.22, Mark = Vector3.new(-5.16, -0.20, 0.63), Muzzle = Vector3.new(-3.53, 5.84, -5.28), Muzzles = { Vector3.new(-3.53, 5.84, -5.28), Vector3.new(-3.53, 5.84, 5.28) } },
+		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-5.16, -0.20, 0.63), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
+	},
+	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
+	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
+	Barricade = {
+		{ Name = "tower_barricade_l1", Height = 4.65, Muzzle = Vector3.new(0, 3, 0) },
+		{ Name = "tower_barricade_l2", Height = 6.23, Muzzle = Vector3.new(0, 4, 0) },
+		{ Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
 	},
 }
 TowerService.LevelLooks = LEVEL_LOOKS
+-- level 3 looks of a branching defender, by branch
+local BRANCH_LOOKS = {
+	Barricade = {
+		Thornwall = { Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
+		Rootwall = { Name = "tower_barricade_root", Height = 9.50, Muzzle = Vector3.new(0, 4, 0) },
+	},
+}
+TowerService.BranchLooks = BRANCH_LOOKS
 
 local setMasteryMark -- (below, after the look helpers)
 
-local function lookFor(towerType, level)
+local function levelEntry(towerType, level, branch)
+	local byBranch = branch and BRANCH_LOOKS[towerType]
+	if byBranch and byBranch[branch] then
+		return byBranch[branch]
+	end
 	local set = LEVEL_LOOKS[towerType]
-	local entry = set and set[level or 1]
+	return set and set[math.clamp(level or 1, 1, #set)]
+end
+
+local function lookFor(towerType, level, branch)
+	local entry = levelEntry(towerType, level or 1, branch)
 	if entry and ArtService.Model(entry.Name) then
 		return entry.Name, entry.Height, entry.Muzzle
 	end
 	return MODEL_NAME[towerType], MODEL_HEIGHT[towerType], MODEL_MUZZLE[towerType]
-end
-
-local function levelEntry(towerType, level)
-	local set = LEVEL_LOOKS[towerType]
-	return set and set[math.clamp(level or 1, 1, #set)]
 end
 
 -- the archers of a look (the Ranger): their own painted model, standing on the look's floor, each with its own
@@ -231,9 +266,9 @@ local function masteryLookName(towerType, level, tier)
 	return nil
 end
 
-local function useModel(model, towerType, at, drop, level, noArchers)
-	local name, height = lookFor(towerType, level)
-	if name == (levelEntry(towerType, level) or {}).Name then
+local function useModel(model, towerType, at, drop, level, noArchers, branch)
+	local name, height = lookFor(towerType, level, branch)
+	if name == (levelEntry(towerType, level, branch) or {}).Name then
 		name = masteryLookName(towerType, level, model:GetAttribute("Mastery")) or name
 	end
 	local template = name and ArtService.Model(name)
@@ -244,6 +279,13 @@ local function useModel(model, towerType, at, drop, level, noArchers)
 	look.Name = "Look"
 	local _, size = look:GetBoundingBox()
 	look:ScaleTo(look:GetScale() * height / size.Y)
+	-- a path defender turns to span the path (`at` carries its turn; the others stand as built)
+	local entry = levelEntry(towerType, level, branch)
+	local turn = at.Rotation * CFrame.Angles(0, math.rad(entry and entry.Yaw or 0), 0)
+	if Config.Towers[towerType].OnPath then
+		local pivot = look:GetPivot()
+		look:PivotTo(CFrame.new(pivot.Position) * turn * pivot.Rotation)
+	end
 	-- stand it on the spot: move the bottom centre of its box to `at`
 	local box, newSize = look:GetBoundingBox()
 	local bottom = box.Position - Vector3.new(0, newSize.Y / 2, 0)
@@ -261,6 +303,12 @@ local function useModel(model, towerType, at, drop, level, noArchers)
 	drop = drop or 0
 	if model:FindFirstChild("Base") then
 		return true -- an upgrade swaps only the look; the plinth stays
+	end
+	if Config.Towers[towerType].OnPath then
+		-- on the path it stands on the road itself: an invisible base keeps labels and selection working
+		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3, 2), CFrame = at * CFrame.new(0, 0.15, 0),
+			Transparency = 1, CanCollide = false })
+		return true
 	end
 	newPart(model, { Name = "Base", Size = Vector3.new(5, 0.55 + drop, 5), CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0), Material = Enum.Material.Slate, Color = Color3.fromRGB(81, 74, 66),
 		CanCollide = false })
@@ -316,7 +364,7 @@ local function setLevelLabel(model, level)
 		gui = Instance.new("BillboardGui")
 		gui.Name = "LevelLabel"
 		gui.Size = UDim2.fromOffset(112, 20)
-		local _, lookHeight = lookFor(model:GetAttribute("TowerType"), level)
+		local _, lookHeight = lookFor(model:GetAttribute("TowerType"), level, model:GetAttribute("Branch"))
 		-- clear of the top (the level 3 gem sat under the text): 2.4 studs above the look's own height
 		gui.StudsOffsetWorldSpace = Vector3.new(0, (lookHeight or MODEL_HEIGHT[model:GetAttribute("TowerType")] or 9) + 2.4, 0)
 		gui.MaxDistance = 26 -- only up close: from the run camera the names piled up under the wave bar
@@ -332,7 +380,8 @@ local function setLevelLabel(model, level)
 		label.TextScaled = true
 		label.Parent = gui
 	end
-	gui:FindFirstChild("Text").Text = model.Name .. "  Lv " .. level
+	local branch = Config.TowerBranch(model:GetAttribute("TowerType"), model:GetAttribute("Branch"))
+	gui:FindFirstChild("Text").Text = (branch and branch.Name or model.Name) .. "  Lv " .. level
 end
 
 -- how wide each defender stands (radius of the ground it needs)
@@ -359,7 +408,8 @@ setMasteryMark = function(model, t)
 	end
 	local tier = model:GetAttribute("Mastery") or 0
 	local info = MASTERY.Tiers[tier]
-	if not info or masteryLookName(t.type, t.level, tier) then
+	-- (a wall across the path has no banner spot yet: shared/Mastery hides its tiers too)
+	if not info or t.wall or masteryLookName(t.type, t.level, tier) then
 		return
 	end
 	local template = ArtService.Model(info.Model)
@@ -375,7 +425,7 @@ setMasteryMark = function(model, t)
 	-- where it stands: each level look has its own spot, measured clear of that look (art/blender/mastery_clip.py:
 	-- the corner of the 5 x 5 plinth is inside every look's footing). A spot at or below 0 is on the ground beside
 	-- the footing (its height then comes from the ground there, the spike sunk in); above 0, on the look's footing
-	local entry = levelEntry(t.type, t.level)
+	local entry = levelEntry(t.type, t.level, t.branch)
 	local mark0 = entry and entry.Mark or MASTERY.MarkSpot
 	local at = t.position + Vector3.new(mark0.X, 0, mark0.Z)
 	local y = mark0.Y > 0 and t.position.Y + mark0.Y or Ground.At(at.X, at.Z) + mark0.Y
@@ -404,8 +454,8 @@ local function applyMastery(model, t, tier)
 	if (oldLook or newLook) and oldLook ~= newLook and model:FindFirstChild("Look") then
 		model.Look:Destroy()
 		local at = CFrame.new(t.position)
-		useModel(model, t.type, at, 0, t.level)
-		setStandIn(model, t.type, at, select(2, lookFor(t.type, t.level)))
+		useModel(model, t.type, at, 0, t.level, false, t.branch)
+		setStandIn(model, t.type, at, select(2, lookFor(t.type, t.level, t.branch)))
 		local look = model:FindFirstChild("Look")
 		t.kicker = look and look:FindFirstChild("Skin_barrel") or t.kicker
 		if typeof(t.owner) == "Instance" then
@@ -449,6 +499,32 @@ function TowerService.AddKills(player, towerType, amount)
 	countKills(player, towerType, amount)
 end
 
+-- where the path defenders stand, as studs along the path (Config.CanPlaceOnPath)
+local function pathDistances()
+	local list = {}
+	for _, t in towers do
+		if t.wall then
+			table.insert(list, t.wall.Distance)
+		end
+	end
+	return list
+end
+
+-- can a path defender (the Oak Barricade) stand here? returns ok, reason, spot (the snapped PathSpot)
+function TowerService.CanPlaceOnPath(position)
+	local ok, reason, spot = Config.CanPlaceOnPath(position, pathDistances())
+	if not ok then
+		return false, reason, spot
+	end
+	-- a defender beside the path whose footprint reaches over the road (near a bend)
+	for _, t in towers do
+		if not t.wall and (flat(t.position) - spot.Point).Magnitude < Config.PathWidth / 2 + (FOOT[t.type] or 2.5) then
+			return false, "Too close to another defender", spot
+		end
+	end
+	return true, nil, spot
+end
+
 -- can a defender stand here? returns ok, reason
 function TowerService.CanPlace(position)
 	local half = Config.MapSize / 2
@@ -467,7 +543,7 @@ function TowerService.CanPlace(position)
 		return false, "Too close to the portal"
 	end
 	for _, t in towers do
-		if (flat(t.position) - flat(position)).Magnitude < Config.TowerSpacing then
+		if not t.wall and (flat(t.position) - flat(position)).Magnitude < Config.TowerSpacing then
 			return false, "Too close to another defender"
 		end
 	end
@@ -484,6 +560,119 @@ function TowerService.CanPlace(position)
 	return true
 end
 
+-- nobody stays inside a defender (Lemp 2026-12-01: "when you place a tower on yourself you get locked").
+-- Building on your own feet stays allowed (a phone tap or the controller ghost often lands there, and a refused
+-- tap feels broken); whoever stands in its solid parts slides out to the nearest free ground instead.
+-- The player's own screen glides them (TowerNudge.client.luau, about 0.3 s); the server snaps them if it didn't.
+local BODY = Vector3.new(2.6, 4.4, 2.6) -- a hero's box, lifted 0.5 studs off the ground (plinths and road don't count)
+local solidParams = OverlapParams.new()
+solidParams.FilterType = Enum.RaycastFilterType.Include
+solidParams.RespectCanCollide = true
+local probe = nil
+
+-- does a solid part of `within` (one defender, else every defender and every rock) fill a hero standing here?
+local function solidAt(feet, within)
+	local list = { within }
+	if not within then
+		list = { workspace.Towers }
+		local decor = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Decor")
+		if decor then
+			table.insert(list, decor)
+		end
+	end
+	solidParams.FilterDescendantsInstances = list
+	-- (a probe the hero's size, so the real collision shapes count, not their boxes: a barricade across a bend
+	-- has a wide box but a thin wall)
+	if not probe or not probe.Parent then
+		probe = Instance.new("Part")
+		probe.Name = "HeroProbe"
+		probe.Size = BODY
+		probe.Anchored, probe.CanCollide, probe.CanTouch, probe.CanQuery = true, false, false, false
+		probe.Transparency, probe.CastShadow, probe.Archivable = 1, false, false
+		probe.Parent = workspace
+	end
+	probe.CFrame = CFrame.new(feet + Vector3.new(0, 0.5 + BODY.Y / 2, 0))
+	for _, part in workspace:GetPartsInPart(probe, solidParams) do
+		if part.CanCollide then
+			return true
+		end
+	end
+	return false
+end
+
+-- the hero's feet: (rootPosition, studs from the root down to the ground) or nil
+local function heroFeet(character)
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return nil
+	end
+	local lift = humanoid.RigType == Enum.HumanoidRigType.R15 and humanoid.HipHeight + root.Size.Y / 2 or 3
+	return root.Position - Vector3.new(0, lift, 0), lift, root
+end
+
+-- (tests) is this character standing inside that defender?
+function TowerService.Inside(model, character)
+	local feet = heroFeet(character)
+	return feet ~= nil and solidAt(feet, model)
+end
+
+-- the nearest free ground, tried outward from `away` first: no defender, no rock, no water, inside the map
+local TURNS = { 0, math.pi / 4, -math.pi / 4, math.pi / 2, -math.pi / 2, 3 * math.pi / 4, -3 * math.pi / 4, math.pi }
+local function freeSpot(feet, away)
+	local half = Config.MapSize / 2
+	local map = Config.Maps[Config.CurrentMap]
+	for d = 1, 16, 0.75 do
+		for _, turn in TURNS do
+			local dir = CFrame.Angles(0, turn, 0):VectorToWorldSpace(away)
+			local x, z = feet.X + dir.X * d, feet.Z + dir.Z * d
+			local y, material = Ground.At(x, z)
+			local inside = math.abs(x) < half.X - 2 and math.abs(z) < half.Y - 2
+				and not (map and MapOutline.OutsideOf(map.Theme, x, z) > -1)
+			if inside and material ~= Enum.Material.Water and math.abs(y - feet.Y) < 4
+				and not solidAt(Vector3.new(x, y, z)) then
+				return Vector3.new(x, y, z)
+			end
+		end
+	end
+	return nil
+end
+
+local function freePlayers(model)
+	local t = towers[model]
+	if not t or not model.Parent then
+		return
+	end
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local feet, lift, root = heroFeet(character)
+		if feet and solidAt(feet, model) then
+			-- out the way they are from its middle; a barricade sends them to the side of the road they stood on
+			local off = Vector3.new(feet.X - t.position.X, 0, feet.Z - t.position.Z)
+			if off.Magnitude < 0.2 then
+				off = -Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z) -- (dead centre: step back)
+			end
+			if t.wall then
+				off = t.wall.Dir * (off:Dot(t.wall.Dir) < 0 and -1 or 1)
+			end
+			local spot = off.Magnitude > 0.01 and freeSpot(feet, off.Unit)
+			if spot then
+				local goal = CFrame.new(spot + Vector3.new(0, lift + 0.1, 0)) * root.CFrame.Rotation
+				if typeof(player) == "Instance" then
+					Remotes.FreeFromTower:FireClient(player, goal)
+				end
+				task.delay(0.6, function()
+					local now = heroFeet(character)
+					if now and model.Parent and solidAt(now, model) then
+						character:PivotTo(goal)
+					end
+				end)
+			end
+		end
+	end
+end
+TowerService.FreePlayers = freePlayers
+
 function TowerService.Place(player, towerType, position)
 	local info = Config.Towers[towerType]
 	if not info or typeof(position) ~= "Vector3" then
@@ -496,21 +685,37 @@ function TowerService.Place(player, towerType, position)
 	if State.Get("Mode") == "RangersOnly" and towerType ~= "Ranger" then
 		return false, "Challenge: Rangers only!"
 	end
-	if info.UnlockGems and not DataService.Owns(player, "Towers", towerType) then
-		return false, "Unlock the " .. info.DisplayName .. " in the Shop first"
+	if info.UnlockMap then
+		local profile = DataService.Get(player)
+		if not Config.TowerUnlocked(towerType, profile and profile.Cleared, profile and profile.Owned.Towers) then
+			return false, Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName
+		end
 	end
 	position = Vector3.new(position.X, 0, position.Z)
-	local ok, reason = TowerService.CanPlace(position)
-	if not ok then
-		return false, reason
+	local ok, reason, spot, height, low
+	if info.OnPath then
+		-- on the path: snapped to its middle line, turned to span it, standing on the road there
+		ok, reason, spot = TowerService.CanPlaceOnPath(position)
+		if not ok then
+			return false, reason
+		end
+		-- the highest road under its footprint, like every defender (test/ground checks it stands, never floats)
+		height, low = Ground.Footprint(spot.Point, FOOT[towerType] or 2.5)
+		position = Vector3.new(spot.Point.X, height, spot.Point.Z)
+	else
+		ok, reason = TowerService.CanPlace(position)
+		if not ok then
+			return false, reason
+		end
+		-- stand on the real ground (highest point under the footprint), never on y = 0
+		local why
+		height, why = Ground.Pad(position, FOOT[towerType] or 2.5)
+		if not height then
+			return false, why
+		end
+		position = Vector3.new(position.X, height, position.Z)
+		low = select(2, Ground.Footprint(position, FOOT[towerType] or 2.5))
 	end
-	-- stand on the real ground (highest point under the footprint), never on y = 0
-	local height, why = Ground.Pad(position, FOOT[towerType] or 2.5)
-	if not height then
-		return false, why
-	end
-	position = Vector3.new(position.X, height, position.Z)
-	local _, low = Ground.Footprint(position, FOOT[towerType] or 2.5)
 	local points = Config.BuildPoints[towerType] or 0
 	local used = State.Get("BuildUsed") or 0
 	local limit = State.Get("BuildMax") or Config.BuildLimit
@@ -525,7 +730,7 @@ function TowerService.Place(player, towerType, position)
 	local model = Instance.new("Model")
 	model.Name = info.DisplayName
 	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
-	local at = CFrame.new(position)
+	local at = spot and CFrame.lookAt(position, position + spot.Dir) or CFrame.new(position)
 	local muzzle, kicker, turners
 	if useModel(model, towerType, at, height - low + 0.02, 1) then
 		muzzle = select(3, lookFor(towerType, 1))
@@ -542,7 +747,8 @@ function TowerService.Place(player, towerType, position)
 		StoreService.ApplyModelSkin(model, StoreService.SkinFor(player, towerType))
 	end
 	local pickHeight = MODEL_HEIGHT[towerType] or 8
-	newPart(model, { Name = "SelectionVolume", Size = Vector3.new(6, pickHeight, 6),
+	newPart(model, { Name = "SelectionVolume", Size = info.OnPath and Vector3.new(Config.PathWidth + 1, pickHeight + 1, 3)
+		or Vector3.new(6, pickHeight, 6),
 		CFrame = at * CFrame.new(0, pickHeight / 2, 0), Transparency = 1,
 		CanCollide = false, CanTouch = false, CanQuery = true, CastShadow = false })
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
@@ -553,6 +759,12 @@ function TowerService.Place(player, towerType, position)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	model:SetAttribute("Owner", player.UserId)
+	-- which goblin it shoots (Config.TargetModes): the builder's last choice for this defender in this session, else
+	-- the defender's default
+	if not Config.TargetModes.None[towerType] then
+		local last = typeof(player) == "Instance" and player:GetAttribute("Target_" .. towerType)
+		model:SetAttribute("Target", last or Config.TargetModes.Default[towerType] or "First")
+	end
 	setLevelLabel(model, 1)
 	model.Parent = workspace.Towers
 
@@ -575,6 +787,10 @@ function TowerService.Place(player, towerType, position)
 		kicker = kicker,
 		turners = turnInfo,
 	}
+	if info.OnPath then
+		TowerService.AddWall(model, towers[model], spot)
+	end
+	freePlayers(model)
 	setMasteryMark(model, towers[model])
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
 	Effects.Burst(position + Vector3.new(0, 1, 0), 4, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
@@ -587,35 +803,51 @@ function TowerService.Place(player, towerType, position)
 	return true
 end
 
-function TowerService.Upgrade(_player, model)
+function TowerService.Upgrade(_player, model, branchId)
 	local t = towers[model]
 	if not t then
 		return false, "That's not a defender"
+	end
+	if t.wall and t.wall.Broken then
+		-- (the info panel's main button rebuilds a broken barricade)
+		return TowerService.Rebuild(_player, model)
 	end
 	local info = Config.Towers[t.type]
 	local nextLevel = info.Levels[t.level + 1]
 	if not nextLevel then
 		return false, "Already at max level"
 	end
+	-- the last level of a branching defender: the player picks the branch
+	local branching = info.Branches and t.level + 1 == #info.Levels
+	if branching and not Config.TowerBranch(t.type, branchId) then
+		return false, "Pick a branch first"
+	end
 	if not State.TrySpend(nextLevel.Cost) then
 		return false, "Not enough mana"
+	end
+	if branching then
+		t.branch = branchId
+		model:SetAttribute("Branch", branchId)
 	end
 	t.level += 1
 	t.spent += nextLevel.Cost
 	model:SetAttribute("Level", t.level)
-	model:SetAttribute("Range", nextLevel.Range)
+	model:SetAttribute("Range", Config.TowerStats(t.type, t.level, t.branch).Range)
 	model:SetAttribute("Spent", t.spent)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	setLevelLabel(model, t.level)
 	local base = model.PrimaryPart
-	local name, height, muzzle = lookFor(t.type, t.level)
+	local name, height, muzzle = lookFor(t.type, t.level, t.branch)
 	local oldLook = model:FindFirstChild("Look")
+	if t.wall then
+		TowerService.UpgradeWall(t)
+	end
 	if LEVEL_LOOKS[t.type] and oldLook and name and ArtService.Model(name) then
 		-- the new level's own look: swap the model and let it settle on a spring (90% -> 100% size in about 0.35 s,
 		-- a little overshoot), with a small dust ring; no ceremony
 		oldLook:Destroy()
-		local at = CFrame.new(t.position)
-		useModel(model, t.type, at, 0, t.level, true) -- (the archers step up after the settle, so they never stretch)
+		local at = t.wall and CFrame.lookAt(t.position, t.position + t.wall.Dir) or CFrame.new(t.position)
+		useModel(model, t.type, at, 0, t.level, true, t.branch) -- (the archers step up after the settle, so they never stretch)
 		setStandIn(model, t.type, at, height)   -- (the new look may still be loading on a phone)
 		local look = model:FindFirstChild("Look")
 		if muzzle then
@@ -637,7 +869,7 @@ function TowerService.Upgrade(_player, model)
 		end
 		local volume = model:FindFirstChild("SelectionVolume")
 		if volume then
-			volume.Size = Vector3.new(6, height, 6)
+			volume.Size = t.wall and Vector3.new(Config.PathWidth + 1, height + 1, 3) or Vector3.new(6, height, 6)
 			volume.CFrame = at * CFrame.new(0, height / 2, 0)
 		end
 		if look then
@@ -656,7 +888,8 @@ function TowerService.Upgrade(_player, model)
 				local box, size = look:GetBoundingBox()
 				look:PivotTo(look:GetPivot() + (t.position - (box.Position - Vector3.new(0, size.Y / 2, 0))))
 				if done and look.Parent then
-					placeArchers(look, levelEntry(t.type, t.level), at, 1)
+					placeArchers(look, levelEntry(t.type, t.level, t.branch), at, 1)
+					freePlayers(model) -- (a bigger level can reach over the hero)
 				end
 			end)
 		end
@@ -665,6 +898,23 @@ function TowerService.Upgrade(_player, model)
 			StoreService.ApplyModelSkin(model, StoreService.SkinFor(t.owner, t.type))
 		end
 		setMasteryMark(model, t)
+	elseif t.wall then
+		-- no painted look yet (the part-built logs): rebuild it a little taller, tinted by its branch
+		for _, part in model:GetChildren() do
+			if part:IsA("BasePart") and (part.Name == "Log" or part.Name == "Post") then
+				part:Destroy()
+			end
+		end
+		local branch = Config.TowerBranch(t.type, t.branch)
+		local at = CFrame.lookAt(t.position, t.position + t.wall.Dir)
+		local wood = Color3.fromRGB(120, 82, 50)
+		for i = 0, t.level + 1 do
+			newPart(model, { Name = "Log", Shape = Enum.PartType.Cylinder, Size = Vector3.new(Config.PathWidth + 1, 1.15, 1.15),
+				CFrame = at * CFrame.new(0, 0.6 + i * 1.05, 0), Color = wood:Lerp(branch and branch.Color or info.Color, 0.3),
+				Material = Enum.Material.Wood })
+		end
+		freePlayers(model)
+		Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, Color3.fromRGB(205, 190, 160), 0.35)
 	else
 		-- towers with one look grow their plinth a little, and glow at the top level
 		base.Size += Vector3.new(0.6, 0.2, 0.6)
@@ -694,18 +944,86 @@ function TowerService.Sell(_player, model)
 	Effects.Burst(t.position + Vector3.new(0, 2, 0), 5, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
 	Sound.Play("Coin", t.position)
 	State.Set("BuildUsed", math.max(0, (State.Get("BuildUsed") or 0) - (Config.BuildPoints[t.type] or 0)))
+	if t.wall then
+		EnemyService.Blockers[t.wall.Key] = nil
+	end
 	towers[model] = nil
 	model:Destroy()
 	return true, refund
 end
 
+-- the Target button on the defender panel: First / Strongest / Flying (Config.TargetModes)
+function TowerService.SetTarget(player, model, mode)
+	local t = towers[model]
+	if not t then
+		return false, "That's not a defender"
+	end
+	if Config.TargetModes.None[t.type] then
+		return false, "It hits everything in range"
+	end
+	if typeof(mode) ~= "string" or not table.find(Config.TargetModes.Order, mode) then
+		return false, "Unknown target"
+	end
+	model:SetAttribute("Target", mode)
+	if typeof(player) == "Instance" then
+		player:SetAttribute("Target_" .. t.type, mode)
+	end
+	return true
+end
+
+-- the goblin a defender shoots from `targets` (InRange: the one furthest along the path first)
+local function pick(model, targets)
+	local mode = model and model:GetAttribute("Target") or "First"
+	if mode == "Flying" then
+		for _, e in targets do
+			if e.stats.Flying then
+				return e
+			end
+		end
+		return targets[1]
+	elseif mode == "Strongest" then
+		local best = targets[1]
+		for _, e in targets do
+			if e.health > best.health then
+				best = e
+			end
+		end
+		return best
+	end
+	return targets[1]
+end
+TowerService.PickTarget = pick
+
 -- a boss slam knocks defenders out for a moment
 function TowerService.Stun(position, radius, seconds)
 	for _, t in towers do
-		if (flat(t.position) - flat(position)).Magnitude <= radius then
+		if t.wall and (flat(t.position) - flat(position)).Magnitude <= radius then
+			TowerService.HurtWall(t, t.wall.MaxHealth * Config.Barricade.BossSlam)
+		elseif (flat(t.position) - flat(position)).Magnitude <= radius then
 			t.nextShot = math.max(t.nextShot, Clock.now + seconds)
 			Effects.Text(t.position + Vector3.new(0, 9, 0), "Stunned", Color3.fromRGB(255, 200, 120), 0.9)
 		end
+	end
+end
+
+-- one defender, by its model (a boss's job, BossService): jammed for `seconds`, until Unjam frees it
+function TowerService.Jam(model, seconds)
+	local t = towers[model]
+	if t then
+		t.nextShot = math.max(t.nextShot, Clock.now + seconds)
+		t.jammedUntil = Clock.now + seconds
+		model:SetAttribute("Jammed", true)
+	end
+end
+
+function TowerService.Unjam(model)
+	local t = towers[model]
+	if t and t.jammedUntil then
+		if Clock.now < t.jammedUntil then
+			t.nextShot = math.min(t.nextShot, Clock.now + 0.2)
+		end
+		t.jammedUntil = nil
+		model:SetAttribute("Jammed", nil)
 	end
 end
 
@@ -714,6 +1032,7 @@ function TowerService.Clear()
 		model:Destroy()
 	end
 	table.clear(towers)
+	table.clear(EnemyService.Blockers)
 	for _, tur in turrets do
 		tur.model:Destroy()
 	end
@@ -770,7 +1089,7 @@ end
 function TowerService.Overclock(position, radius, speed, seconds)
 	local count = 0
 	for model, t in towers do
-		if (flat(t.position) - flat(position)).Magnitude <= radius then
+		if not t.wall and (flat(t.position) - flat(position)).Magnitude <= radius then
 			t.overclockUntil = Clock.now + seconds
 			t.overclockSpeed = speed
 			count += 1
@@ -796,7 +1115,7 @@ function TowerService.PetBoost(position, radius, kind, amount, seconds)
 	local best, bestScore = nil, math.huge
 	for _, t in towers do
 		local d = (flat(t.position) - flat(position)).Magnitude
-		if d <= radius then
+		if d <= radius and not t.wall then
 			local busy = t["pet" .. kind .. "Until"] and Clock.now < t["pet" .. kind .. "Until"]
 			local score = d + (busy and 1000 or 0)
 			if score < bestScore then
@@ -837,7 +1156,7 @@ local function runTurrets(now)
 			tur.model:Destroy()
 			table.remove(turrets, i)
 		elseif now >= tur.nextShot then
-			local target = EnemyService.InRange(tur.position, tur.info.Range)[1]
+			local target = EnemyService.TowerTargets(tur.position, tur.info.Range)[1]
 			if target then
 				tur.nextShot = now + tur.info.Cooldown
 				local from = tur.position + Vector3.new(0, 3.4, 0)
@@ -856,12 +1175,13 @@ local function shoot(t, now, model)
 		return
 	end
 	local stats = boosted(t)
-	local targets = EnemyService.InRange(t.position, stats.Range)
+	local targets = EnemyService.TowerTargets(t.position, stats.Range)
 	if #targets == 0 then
 		return
 	end
 	t.nextShot = now + stats.Cooldown
-	local first = targets[1]
+	-- (the Target button: called `first` from before there was a choice)
+	local first = pick(model, targets)
 	local hitAt = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
 
 	if t.type == "Ranger" then
@@ -930,7 +1250,7 @@ local function shoot(t, now, model)
 					Effects.Particles(aim, { Texture = "Fire", Color = Color3.fromRGB(255, 190, 80), Color2 = Color3.fromRGB(255, 70, 20),
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
-					for _, e in EnemyService.InRange(aim, stats.Radius) do
+					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
 						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
@@ -941,16 +1261,33 @@ local function shoot(t, now, model)
 		-- (2026-11-27, shot polish: on the client the crystal rises and glows, then the frost wave spreads from the base
 		-- with an ease-out and fades, TowerLife (the "travel" slot carries the wave's radius); the chill lands at the
 		-- end of the wind-up on the goblins in range then)
-		local windUp = Config.TowerShots.FrostCrystal.WindUp
-		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range)
+		-- (2026-11-30, round 6: the first goblins in reach get an ice shard each from the crown, sent with the shot so
+		-- the client can fly them on release; every goblin is chilled when the wave's edge reaches it, Config.FrostArrive,
+		-- the moment its shard and the edge land: the hit reads where it happens)
+		local shot = Config.TowerShots.FrostCrystal
+		local windUp = shot.WindUp
+		local shardsAt = {}
+		for _, e in targets do
+			if #shardsAt >= (shot.Shards or 0) then
+				break
+			end
+			table.insert(shardsAt, e.position + Vector3.new(0, e.stats.Size * 0.6, 0))
+		end
+		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range, shardsAt)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
-			for _, e in EnemyService.InRange(t.position, stats.Range) do
-				EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position, t)
-				EnemyService.Slow(e, stats.Slow, stats.SlowTime)
-				if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
-					EnemyService.Freeze(e, 1)
-				end
+			for _, e in EnemyService.TowerTargets(t.position, stats.Range) do
+				local flat = Vector3.new(e.position.X - t.position.X, 0, e.position.Z - t.position.Z)
+				task.delay(Config.FrostArrive(flat.Magnitude, stats.Range), function()
+					if e.dead or not e.health or e.health <= 0 then
+						return
+					end
+					EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position, t)
+					EnemyService.Slow(e, stats.Slow, stats.SlowTime)
+					if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
+						EnemyService.Freeze(e, 1)
+					end
+				end)
 			end
 		end)
 	elseif t.type == "StormObelisk" then
@@ -962,7 +1299,8 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			local current = first
 			if not current.health or current.health <= 0 or current.dead then
-				current = EnemyService.InRange(t.position, stats.Range)[1]
+				local left = EnemyService.TowerTargets(t.position, stats.Range)
+				current = #left > 0 and pick(model, left) or nil
 			end
 			if not current then
 				return
@@ -978,7 +1316,7 @@ local function shoot(t, now, model)
 				EnemyService.Damage(current, stats.Damage, nil, true, nil, from, t)
 				from = to
 				local nextOne = nil
-				for _, e in EnemyService.InRange(current.position, 14) do
+				for _, e in EnemyService.TowerTargets(current.position, 14) do
 					if not hit[e] then
 						nextOne = e
 						break
@@ -991,13 +1329,8 @@ local function shoot(t, now, model)
 			end
 		end)
 	elseif t.type == "Ballista" then
-		-- aims at the toughest goblin in range
+		-- (it always aimed at the toughest goblin in range; that is now its default Target, Config.TargetModes)
 		local target = first
-		for _, e in targets do
-			if e.health > target.health then
-				target = e
-			end
-		end
 		faceTarget(t, target.position)
 		-- (2026-11-24: level 3's two ballistae each loose a bolt, a quarter second apart, half the damage each)
 		local muzzles = t.muzzles or { t.muzzle }
@@ -1024,20 +1357,268 @@ local function shoot(t, now, model)
 	end
 end
 
+-------------------------------------------------------------------------------
+-- Path defenders (the Oak Barricade): a wall with health on the path. EnemyService stops enemies in rows in front of
+-- it and calls OnHit for every enemy in the pile; heroes standing near repair it; Thornwall hurts whoever hits it, Rootwall
+-- slows the lane in front of it. When its health runs out it breaks (its Build Points come back, its mana does not).
+-------------------------------------------------------------------------------
+local WALL = Config.Barricade
+local wallKeys = 0
+
+local function wallBar(t)
+	local model = t.model
+	local gui = model:FindFirstChild("WallHealth")
+	if not gui then
+		gui = Instance.new("BillboardGui")
+		gui.Name = "WallHealth"
+		gui.Size = UDim2.fromOffset(96, 12)
+		gui.MaxDistance = 140
+		gui.AlwaysOnTop = true -- (the wall's own posts and the units at it must not hide it)
+		gui.Adornee = model.PrimaryPart
+		gui.Parent = model
+		local back = Instance.new("Frame")
+		back.Name = "Back"
+		back.Size = UDim2.fromScale(1, 1)
+		back.BackgroundColor3 = Color3.fromRGB(40, 28, 20)
+		back.BorderSizePixel = 0
+		back.Parent = gui
+		Instance.new("UICorner", back).CornerRadius = UDim.new(0.5, 0)
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(214, 170, 80)
+		stroke.Thickness = 1.5
+		stroke.Parent = back
+		local fill = Instance.new("Frame")
+		fill.Name = "Fill"
+		fill.BorderSizePixel = 0
+		fill.Parent = back
+		Instance.new("UICorner", fill).CornerRadius = UDim.new(0.5, 0)
+	end
+	-- the bar sits on the road on the player's side of the wall (above the wall it ended up under the wave panel at the
+	-- top of a phone screen whenever the wall was far up the road)
+	local _, height = lookFor(t.type, t.level, t.branch)
+	local adornee = gui.Adornee
+	if adornee then
+		local dir = t.wall.Dir and Vector3.new(t.wall.Dir.X, 0, t.wall.Dir.Z) or Vector3.zero
+		dir = dir.Magnitude > 0 and dir.Unit or dir
+		-- low and out in front: at 55% of its height the bar still sat under the objective banner (NextGoal) from the
+		-- run camera at 15 studs (test/shots BarCheck); at its foot, 3.5 studs out on the road, it is clear
+		local spot = t.position + Vector3.new(0, (height or 3.4) * 0.2, 0) + dir * (t.wall.Depth + 3.5)
+		-- (StudsOffsetWorldSpace is taken in the adornee's own axes, not the world's: a wall turned to span the path
+		-- threw a world offset sideways, and the bar showed in the top right corner of a phone screen)
+		gui.StudsOffsetWorldSpace = adornee.CFrame:VectorToObjectSpace(spot - adornee.Position)
+	end
+	local share = math.clamp(t.wall.Health / t.wall.MaxHealth, 0, 1)
+	local fill = gui.Back.Fill
+	if t.wall.Broken then
+		-- broken: the bar shows the rebuild (empty until the player pays for it)
+		fill.Size = UDim2.fromScale(math.clamp(t.wall.rebuild or 0, 0, 1), 1)
+		fill.BackgroundColor3 = Color3.fromRGB(120, 180, 255)
+		gui.Enabled = true
+	else
+		fill.Size = UDim2.fromScale(share, 1)
+		fill.BackgroundColor3 = share > 0.5 and Color3.fromRGB(120, 200, 90) or share > 0.25 and Color3.fromRGB(240, 190, 70)
+			or Color3.fromRGB(230, 80, 60)
+		-- only while it is hurt: a full wall shows nothing over the road
+		gui.Enabled = share < 0.999
+	end
+	model:SetAttribute("Health", math.floor(t.wall.Health + 0.5))
+	model:SetAttribute("MaxHealth", t.wall.MaxHealth)
+end
+
+-- a broken wall sinks into a stump (StumpShare of it above the ground); while it is rebuilt it rises back with the
+-- progress, so the model itself shows how far the rebuild is
+local function sinkLook(t, raised)
+	local look = t.model:FindFirstChild("Look")
+	if not look then
+		return
+	end
+	if not t.wall.lookPivot then
+		t.wall.lookPivot = look:GetPivot()
+	end
+	local _, height = lookFor(t.type, t.level, t.branch)
+	local down = (height or 4) * (1 - WALL.StumpShare) * (1 - raised)
+	look:PivotTo(t.wall.lookPivot - Vector3.new(0, down, 0))
+end
+
+-- broken, not gone (Lemp 2026-11-26): enemies walk over the stump until the player pays to rebuild it. Model
+-- attributes: Broken (true until rebuilt), Rebuilding (true while the rebuild runs), RebuildProgress (0..1).
+local function breakWall(t)
+	if not t.wall or t.wall.Broken then
+		return
+	end
+	local wall = t.wall
+	wall.Broken = true
+	wall.Health = 0
+	wall.rebuild = nil
+	EnemyService.Blockers[wall.Key] = nil
+	local model = t.model
+	model:SetAttribute("Broken", true)
+	model:SetAttribute("Rebuilding", false)
+	model:SetAttribute("RebuildProgress", 0)
+	model:SetAttribute("Repairing", false)
+	Effects.Burst(t.position + Vector3.new(0, 2, 0), 7, Color3.fromRGB(150, 110, 70), 0.4, 0.5)
+	Effects.Ring(t.position + Vector3.new(0, 0.3, 0), 7, Color3.fromRGB(190, 170, 140), 0.4)
+	Effects.Text(t.position + Vector3.new(0, 6, 0), "Barricade broke!", Color3.fromRGB(255, 160, 120), 1.4)
+	Sound.Play("Land", t.position)
+	sinkLook(t, 0)
+	wallBar(t)
+end
+
+-- the player pays RebuildCost; the rebuild then runs for RebuildTime seconds of game time (runWall)
+function TowerService.Rebuild(_player, model)
+	local t = towers[model]
+	if not t or not t.wall then
+		return false, "That's not a barricade"
+	end
+	if not t.wall.Broken then
+		return false, "It isn't broken"
+	end
+	if t.wall.rebuild then
+		return false, "Already rebuilding"
+	end
+	if not State.TrySpend(WALL.RebuildCost) then
+		return false, "Not enough mana"
+	end
+	t.wall.rebuild = 0
+	model:SetAttribute("Rebuilding", true)
+	Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, Color3.fromRGB(205, 190, 160), 0.35)
+	Sound.Play("Build", t.position)
+	return true
+end
+
+local function finishRebuild(t)
+	local wall = t.wall
+	wall.Broken = false
+	wall.rebuild = nil
+	wall.Health = wall.MaxHealth
+	wall.warned = false
+	EnemyService.Blockers[wall.Key] = wall
+	t.model:SetAttribute("Broken", false)
+	t.model:SetAttribute("Rebuilding", false)
+	t.model:SetAttribute("RebuildProgress", 1)
+	sinkLook(t, 1)
+	freePlayers(t.model)
+	wall.lookPivot, wall.shownRebuild = nil, nil -- (an upgrade later swaps the look: measure it again next time)
+	Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, Color3.fromRGB(205, 190, 160), 0.35)
+	Sound.Play("Build", t.position)
+	wallBar(t)
+end
+
+function TowerService.HurtWall(t, amount)
+	if not t.wall or t.wall.Broken then
+		return
+	end
+	t.wall.Health -= amount
+	t.wall.hurtAt = Clock.now
+	if t.wall.Health <= 0 then
+		breakWall(t)
+		return
+	end
+	if not t.wall.warned and t.wall.Health < t.wall.MaxHealth * 0.3 then
+		-- once per wall: the call to come and repair it
+		t.wall.warned = true
+		Effects.Text(t.position + Vector3.new(0, 7, 0), "Repair me!", Color3.fromRGB(255, 200, 120), 1.4)
+	end
+end
+
+local function wallStats(t)
+	return Config.TowerStats(t.type, t.level, t.branch)
+end
+
+function TowerService.AddWall(model, t, spot)
+	wallKeys += 1
+	local stats = wallStats(t)
+	local wall = { Key = wallKeys, Distance = spot.Distance, Depth = 1.2, Dir = spot.Dir, Health = stats.Health,
+		MaxHealth = stats.Health, count = 0 }
+	t.model = model
+	model:SetAttribute("PathDistance", spot.Distance) -- (the build preview keeps barricades apart with it)
+	t.wall = wall
+	wall.OnHit = function(enemy, dt)
+		TowerService.HurtWall(t, Config.WallHit(enemy.name, enemy.healthMultiplier) * dt)
+		local now = Clock.now
+		-- a dull knock now and then, not on every hit (6A: rare and small)
+		if now >= (wall.nextKnock or 0) then
+			wall.nextKnock = now + 0.9 + math.random() * 0.5
+			Sound.Play("Land", t.position)
+		end
+		local thorns = wallStats(t).Thorns
+		if thorns then
+			EnemyService.Damage(enemy, thorns * dt, nil, nil, nil, nil, t) -- (a thorn kill counts for its mastery)
+		end
+	end
+	EnemyService.Blockers[wall.Key] = wall
+	wallBar(t)
+end
+
+-- after an upgrade: more health, the hurt share kept (a half-broken wall stays half-broken, only taller)
+function TowerService.UpgradeWall(t)
+	local stats = wallStats(t)
+	local share = t.wall.Health / t.wall.MaxHealth
+	t.wall.MaxHealth = stats.Health
+	t.wall.Health = stats.Health * share
+	t.wall.warned = false
+	wallBar(t)
+end
+
+runWall = function(t, dt)
+	local wall = t.wall
+	if wall.Broken then
+		-- dt is game time (Clock.scale), so a faster run rebuilds faster in real seconds
+		if wall.rebuild then
+			wall.rebuild = math.min(1, wall.rebuild + dt / WALL.RebuildTime)
+			if wall.rebuild >= 1 then
+				finishRebuild(t)
+				return
+			end
+			if wall.rebuild - (wall.shownRebuild or 0) >= 0.02 then
+				wall.shownRebuild = wall.rebuild
+				t.model:SetAttribute("RebuildProgress", wall.rebuild)
+				sinkLook(t, wall.rebuild)
+				wallBar(t)
+				freePlayers(t.model) -- (the wall rises out of the road: whoever stands in it steps aside)
+			end
+		end
+		return
+	end
+	-- (no repairs while it stands, Lemp 2026-12-01: "only let barricade repair when its actually broken". Damage
+	-- adds up over the waves; a broken wall comes back only through the paid Rebuild)
+	-- Rootwall: the lane in front of it walks at half speed
+	local stats = wallStats(t)
+	if stats.Slow and stats.Range and stats.Range > 0 then
+		for _, e in EnemyService.GetActive() do
+			if not e.dead and not e.stats.Flying and e.distance <= wall.Distance and e.distance >= wall.Distance - stats.Range then
+				EnemyService.Slow(e, stats.Slow, 0.3)
+			end
+		end
+	end
+	-- the bar: about ten updates a second is plenty
+	wall.barIn = (wall.barIn or 0) - dt
+	if wall.barIn <= 0 then
+		wall.barIn = 0.1
+		wallBar(t)
+	end
+end
+
 function TowerService.Start()
 	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
 	EnemyService.OnTowerKill = onTowerKill
+	Remotes.SetTowerTarget.OnServerInvoke = TowerService.SetTarget
 
-	RunService.Heartbeat:Connect(function()
+	RunService.Heartbeat:Connect(function(realDt)
 		local now = Clock.now
 		runTurrets(now)
 		for model, t in towers do
-			if model.Parent then
-				shoot(t, now, model)
-			else
+			if not model.Parent then
 				towers[model] = nil
+				if t.wall then
+					EnemyService.Blockers[t.wall.Key] = nil
+				end
+			elseif t.wall then
+				runWall(t, realDt * Clock.scale)
+			else
+				shoot(t, now, model)
 			end
 		end
 	end)

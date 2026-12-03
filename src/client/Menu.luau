@@ -61,6 +61,57 @@ if isTouch then
 	end)
 end
 
+-- PC and controller: one column while it fits, else two (or more) columns of equal height. With a controller the
+-- layout is 10% smaller (TV-safe) and the 8th button (Looks) reached down onto the Sword button in a run (device
+-- pass v78/v79, Xbox "Overlap"). The column ends DOCK_ROOM above the bottom: room for the hero panel (132 up) and a gap.
+local DOCK_ROOM = 132 + 10
+if not isTouch then
+	local list = dock:FindFirstChildOfClass("UIListLayout")
+	local grid = make("UIGridLayout", { CellSize = UDim2.fromOffset(SIZE, SIZE), CellPadding = UDim2.fromOffset(8, 8),
+		FillDirection = Enum.FillDirection.Vertical, SortOrder = Enum.SortOrder.LayoutOrder })
+	local function fitDock()
+		local count = 0
+		for _, b in dock:GetChildren() do
+			if b:IsA("GuiButton") and b.Visible then
+				count += 1
+			end
+		end
+		local height = gui.AbsoluteSize.Y * root.Size.Y.Scale
+		if height <= 0 or count == 0 then
+			return
+		end
+		-- how many buttons fit one above the other between the dock's top and the hero panel
+		local room = height - dock.Position.Y.Offset - DOCK_ROOM - 16
+		local fit = math.max(1, math.floor((room + 8) / (SIZE + 8)))
+		local columns = math.ceil(count / fit)
+		local rows = math.ceil(count / columns)
+		if columns == 1 then
+			grid.Parent = nil
+			list.Parent = dock
+			dock.AutomaticSize = Enum.AutomaticSize.Y
+			dock.Size = UDim2.fromOffset(SIZE + 16, 0)
+		else
+			list.Parent = nil
+			grid.FillDirectionMaxCells = rows
+			grid.Parent = dock
+			dock.AutomaticSize = Enum.AutomaticSize.None
+			dock.Size = UDim2.fromOffset(columns * (SIZE + 8) + 8, rows * (SIZE + 8) + 8)
+		end
+	end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitDock)
+	rootScale:GetPropertyChangedSignal("Scale"):Connect(fitDock)
+	dock.ChildAdded:Connect(function(child)
+		if child:IsA("GuiButton") then
+			child:GetPropertyChangedSignal("Visible"):Connect(fitDock)
+			task.defer(fitDock)
+		end
+	end)
+	Ui.Gamepad.OnChanged(function()
+		task.defer(fitDock)
+	end)
+	fitDock()
+end
+
 -- controllers: d-pad up puts the highlight on the first menu button (and opens the dock on a phone with a
 -- controller), B leaves the menu
 local GuiService = game:GetService("GuiService")

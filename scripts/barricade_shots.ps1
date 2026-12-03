@@ -1,11 +1,11 @@
 # Screenshots of the Oak Barricade in a real run (test/shots.project.json): opens the place in Roblox Studio (the
 # film plugin runs it in the iPhone 13 simulator), grabs the Studio window at every "[SHOT] <unix ms> <name>" line
 # into reviews/towers/barricade/ingame/<name>.png, then closes that Studio.
-#   powershell -ExecutionPolicy Bypass -File scripts/barricade_shots.ps1 [-Lock C:\Projects\RealmGuardians\tools\studio.lock] [-FFmpeg path]
+#   powershell -ExecutionPolicy Bypass -File scripts/barricade_shots.ps1 [-Lock path] [-FFmpeg path]
 param([string]$Lock = "", [string]$FFmpeg = "", [int]$Limit = 240)
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
-if (-not $Lock) { $Lock = Join-Path $root "tools\studio.lock" }
+if (-not $Lock) { $Lock = Join-Path (Split-Path (git -C $PSScriptRoot rev-parse --path-format=absolute --git-common-dir) -Parent) "tools\studio.lock" }   # (the main checkout's lock, shared by every worktree)
 if (-not $FFmpeg) { $FFmpeg = (Get-ChildItem "$root\tools\ffmpeg\*\bin\ffmpeg.exe" | Select-Object -First 1).FullName }
 # one Studio run at a time on this PC: the lock, stale after 25 minutes
 while ((Test-Path $Lock) -and ((Get-Date) - (Get-Item $Lock).LastWriteTime).TotalMinutes -lt 25) {

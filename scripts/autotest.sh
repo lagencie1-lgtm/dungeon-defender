@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 # controller parity first (no Studio needed): every keyboard key has a controller route
 python scripts/pad_parity.py | grep -E "MISSING|PADPARITY\] (OK|FAILED)" || exit 1
 # one Studio run at a time on this PC: tools/studio.lock, stale after 25 minutes (same rule as studio_test.ps1)
-LOCK=tools/studio.lock
+# (the MAIN checkout's lock, shared by every git worktree; found from git so it works in any folder, 2026-12-03)
+LOCK="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/tools/studio.lock"
 while [ -f "$LOCK" ] && [ $(( $(date +%s) - $(date -r "$LOCK" +%s) )) -lt 1500 ]; do
 	echo "waiting for the Studio lock: $(cat "$LOCK")"
 	sleep 60

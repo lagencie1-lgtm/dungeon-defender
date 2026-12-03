@@ -19,7 +19,8 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from studio_mcp import Studio  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = os.path.join(ROOT, "tools", "studio.lock")
+import studio_lock  # noqa: E402  (the main checkout's lock, shared by every worktree)
+LOCK = studio_lock.path()
 PLACE = os.path.join(ROOT, "tools", "pets-stage.rbxlx")
 OUT = os.path.join(ROOT, "reviews", "pets", "img")
 KINDS = ["slimey", "leafling", "stonepup", "mosskitten", "glowbug", "emberfox", "crystalowl", "minigolem", "babydragon",

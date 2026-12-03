@@ -20,7 +20,8 @@ import time
 from ctypes import wintypes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = os.path.join(ROOT, "tools", "studio.lock")
+import studio_lock  # noqa: E402  (the main checkout's lock, shared by every worktree)
+LOCK = studio_lock.path()
 OUT = os.path.join(ROOT, "reviews", "maps")
 NAME = "htd-film-pc-maptour" if "--pc" in sys.argv else "htd-film-phonehq-maptour"
 

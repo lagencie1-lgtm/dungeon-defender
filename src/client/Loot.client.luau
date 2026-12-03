@@ -225,11 +225,13 @@ local function compareText(item)
 	return " · not better", Ui.TEXT_DIM
 end
 
-local function picked(item)
+local function picked(item, petPickup)
 	local r = rarityOf(item)
 	local extra = compareText(item)
 	toast(r.Name .. " " .. Items.DisplayName(item) .. extra, r.Color, item)
-	Ui.playSound("Coin")
+	if not petPickup then
+		Ui.playSound("Coin")
+	end
 end
 
 Remotes.LootPicked.OnClientEvent:Connect(function(dropId, item, carrier)
@@ -253,7 +255,7 @@ Remotes.LootPicked.OnClientEvent:Connect(function(dropId, item, carrier)
 		drops[dropId] = nil
 	end
 	if item then
-		picked(item)
+		picked(item, carrier and carrier.Parent)
 	end
 end)
 
@@ -269,7 +271,7 @@ RunService.Heartbeat:Connect(function()
 				d.model:Destroy()
 				drops[dropId] = nil
 				if d.item then
-					picked(d.item)
+					picked(d.item, true)
 				end
 				continue
 			end

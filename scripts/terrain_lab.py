@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from studio_mcp import Studio  # noqa: E402
 
-LOCK = os.path.join(ROOT, "tools", "studio.lock")
+import studio_lock  # noqa: E402  (the main checkout's lock, shared by every worktree)
+LOCK = studio_lock.path()
 PLACE = os.path.join(ROOT, "tools", "terrain-lab.rbxlx")
 MINE = "maps thread (terrain lab)"
 

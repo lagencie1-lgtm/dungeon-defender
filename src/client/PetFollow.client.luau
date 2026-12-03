@@ -14,6 +14,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
+local regions = require(ReplicatedStorage.Shared.PetSoundRegions)
 local CombatLooks = require(script.Parent.CombatLooks)
 
 local FLYERS = { Glowbug = true, CrystalOwl = true, Phoenix = true }
@@ -48,6 +49,40 @@ local HIT_TIME = 0.22 -- the same as the server's HIT_DELAY
 local MANA_COLOR = Color3.fromRGB(170, 150, 255) -- Ui.MANA
 
 local pets = {} -- [model] = state
+local nextFootfall = 0 -- local lead only; leave space around grabs and combat cues
+local BANK_ID = "rbxassetid://99481203381670"
+
+-- One reusable 3D voice per follower. The four regions are step A, step B,
+-- ability and pickup (art/sounds/companion_bank.py). All pets share one download.
+local function bankCue(s, index, volume)
+	local voice = s.voice
+	if not voice or not voice.IsLoaded then
+		return false
+	end
+	local start = s.bankStart + index * regions.slot
+	voice:Stop()
+	voice.PlaybackRegion = NumberRange.new(start, start + regions.slot)
+	voice.TimePosition = start
+	voice.PlaybackSpeed = 0.97 + math.random() * 0.06
+	voice.Volume = volume
+	voice:Play()
+	return true
+end
+
+local function fallback(s, name)
+	local info = Config.Sounds[name]
+	if not info then
+		return
+	end
+	local sound = Instance.new("Sound")
+	sound.SoundId = info.Id
+	sound.Volume = info.Volume or 0.3
+	sound.PlaybackSpeed = info.Pitch and (info.Pitch[1] + math.random() * (info.Pitch[2] - info.Pitch[1])) or 1
+	sound.RollOffMinDistance, sound.RollOffMaxDistance = 12, 70
+	sound.Parent = s.body
+	sound:Play()
+	game:GetService("Debris"):AddItem(sound, 2)
+end
 
 -- critically damped spring, exact for any frame time
 local function spring(x, v, target, hz, dt)
@@ -85,30 +120,36 @@ local function add(model)
 		clock = math.random() * 10,
 		lunge = Vector3.zero, lungeVel = Vector3.zero,
 		goal = nil, away = false, orb = nil,
+		bankStart = regions.starts[model:GetAttribute("PetKind") or ""],
+		nextStep = 0,
 	}
+	local s = pets[model]
+	if s.bankStart then
+		local voice = Instance.new("Sound")
+		voice.Name = "PetFoley"
+		voice.SoundId = BANK_ID
+		voice.PlaybackRegionsEnabled = true
+		voice.RollOffMinDistance, voice.RollOffMaxDistance = 14, 75
+		voice.Parent = body
+		s.voice = voice
+	end
+	-- The server increments once per successful load, including mixed gear/gems.
+	-- An empty-handed return and the initial replication of an old fetch stay quiet.
+	model:GetAttributeChangedSignal("PetFetched"):Connect(function()
+		if pets[model] ~= s or model:GetAttribute("PetOwner") ~= Players.LocalPlayer.UserId then
+			return
+		end
+		nextFootfall = os.clock() + 0.55
+		s.pickupUntil = os.clock() + 0.42
+		if not bankCue(s, 3, 0.44) then
+			fallback(s, "Coin")
+		end
+	end)
 	model:GetAttributeChangedSignal("PetAct"):Connect(function()
 		local s = pets[model]
 		if s then
 			s.act = true -- played on the next frame, from where the pet is drawn then
 		end
-	end)
-end
-
--- the move's own short sound, from the pet (3D: only players nearby hear it, louder the closer they are)
-local function moveSound(s, name)
-	local info = Config.Sounds["Pet" .. name]
-	if not info then
-		return
-	end
-	local sound = Instance.new("Sound")
-	sound.SoundId = info.Id
-	sound.Volume = info.Volume or 0.3
-	sound.PlaybackSpeed = info.Pitch and (info.Pitch[1] + math.random() * (info.Pitch[2] - info.Pitch[1])) or 1
-	sound.RollOffMinDistance, sound.RollOffMaxDistance = 12, 70
-	sound.Parent = s.body
-	sound:Play()
-	sound.Ended:Once(function()
-		sound:Destroy()
 	end)
 end
 
@@ -125,8 +166,13 @@ local function playMove(model, s)
 	local offset = Vector3.new(at.X - from.X, 0, at.Z - from.Z)
 	local dir = offset.Magnitude > 0.1 and offset.Unit or Vector3.zero
 	local reach = math.min(offset.Magnitude * 0.35, LUNGE_MAX)
-	if typeof(move) == "string" then
-		moveSound(s, move)
+	if typeof(move) == "string" and os.clock() >= (s.pickupUntil or 0) then
+		if model:GetAttribute("PetOwner") == Players.LocalPlayer.UserId then
+			nextFootfall = os.clock() + 0.55
+		end
+		if not bankCue(s, 2, 0.42) then
+			fallback(s, "Pet" .. move)
+		end
 	end
 	if move == "Dig" then
 		-- a little dig in place: a nod down and a puff of mana
@@ -162,6 +208,9 @@ CollectionService:GetInstanceRemovedSignal("PetFollower"):Connect(function(model
 	local s = pets[model]
 	if s and s.orb then
 		s.orb:Destroy()
+	end
+	if s and s.voice then
+		s.voice:Destroy()
 	end
 	pets[model] = nil
 end)
@@ -241,6 +290,7 @@ RunService.RenderStepped:Connect(function(dt)
 			s.body.CFrame = CFrame.new(target)
 			continue
 		end
+		local previousClock = s.clock
 		s.clock += dt
 		-- across the ground
 		local x, vx = spring(s.pos.X, s.vel.X, target.X, FOLLOW_HZ, dt)
@@ -256,9 +306,11 @@ RunService.RenderStepped:Connect(function(dt)
 		local lift, tilt, roll
 		local g = s.gait
 		local side = Vector3.zero
+		local contact = false
 		if s.flyer then
 			-- hovering: a double bob like wing beats, leaning into the flight and banking into turns
 			local w = 2 * math.pi * g.bobHz
+			contact = math.floor(previousClock * g.bobHz) ~= math.floor(s.clock * g.bobHz)
 			lift = g.lift + math.sin(s.clock * w) * g.bob + math.sin(s.clock * w * 2) * g.bob * 0.25
 			tilt = -math.clamp(speed / 16, 0, 1) * math.rad(14)
 			roll = math.clamp(-s.yawVel * 0.12, -1, 1) * math.rad(g.bank)
@@ -277,6 +329,7 @@ RunService.RenderStepped:Connect(function(dt)
 					s.hopping = speed > 1.6
 					s.hop = 0
 					s.nodVel -= g.land -- landing: a quick nod that springs back
+					contact = true
 					s.step = -(s.step or 1) -- the sway swings to the other side with every hop
 				else
 					local pace = math.clamp(speed / 8, 0.45, 1)
@@ -291,6 +344,13 @@ RunService.RenderStepped:Connect(function(dt)
 		if s.act then
 			s.act = false
 			playMove(model, s)
+		end
+		if contact and speed > 1.6 and owner == Players.LocalPlayer and (model:GetAttribute("PetSlot") or 1) == 1
+			and os.clock() >= nextFootfall and camera and (camera.CFrame.Position - s.pos).Magnitude < 55 then
+			if bankCue(s, s.nextStep, 0.22) then
+				s.nextStep = 1 - s.nextStep
+				nextFootfall = os.clock() + 1
+			end
 		end
 		local lx, lvx = spring(s.lunge.X, s.lungeVel.X, 0, LUNGE_HZ, dt)
 		local lz, lvz = spring(s.lunge.Z, s.lungeVel.Z, 0, LUNGE_HZ, dt)

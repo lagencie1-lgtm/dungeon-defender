@@ -54,6 +54,7 @@ local flash = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = C
 -------------------------------------------------------------------------------
 -- top bar: wave, gold, portal health
 -------------------------------------------------------------------------------
+local runBarRoot = nil -- (touch: the run bar's own screen in Roblox's top-bar band, below)
 local top = make("Frame", {
 	Name = "RunStatus",
 	Size = UDim2.fromOffset(600, 64),
@@ -83,6 +84,7 @@ if isTouch then
 	follow()
 	top.Parent = barRoot
 	top.Position = UDim2.new(0.5, 0, 0, 4)
+	runBarRoot = barRoot
 else
 	-- PC and controller: the run bar in the top-right corner, the Start wave and Speed buttons under it, so the
 	-- road ahead in the middle stays clear (scripts/device_pass.py "Road": 21-38% was covered, 2026-11-25)
@@ -311,6 +313,7 @@ local towerBar = make("Frame", {
 }, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
 	HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Bottom }) })
 
+local towerScale = make("UIScale", { Parent = towerBar }) -- (touch: fitTaps narrows the row to fit between the thumbs)
 local owned = { Swords = {}, Titles = {}, Towers = {} }
 local clearedMaps = {} -- [mapId][difficultyId] = true, from the "Cleared" attribute (refreshPlayer)
 local towerButtons = {}
@@ -321,7 +324,8 @@ for i, towerType in Config.TowerOrder do
 	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
 	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
-		Text = info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp",
+		-- (touch: just the mana, so the number reads at phone size on a card that may be narrowed to fit, below)
+		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
 	if not isTouch then
 		label({ Name = "KeyHint", Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -18, 0, -8), Text = tostring(i),
@@ -703,6 +707,28 @@ make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10
 local goalScale = make("UIScale", { Scale = 1, Parent = goalLabel })
 make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	Parent = goalLabel })
+-- never wider than the screen: a long goal wraps onto a second line (on an iPhone SE / old iPad the one-line chip
+-- ran past both edges, device pass on v78/v79, "Cut"). fitGoal sets the width from the screen.
+goalLabel.TextWrapped = true
+goalLabel.AutomaticSize = Enum.AutomaticSize.XY
+local goalWidth = make("UISizeConstraint", { Parent = goalLabel })
+local GOAL_MARGIN = 24 -- layout units kept free at each side
+local RUN_GOAL_WIDTH = 480 -- touch, in a run: no wider than the run bar it sits under (600 x 0.8)
+local function fitGoal(inRunOnTouch)
+	local gui = root:FindFirstAncestorWhichIsA("ScreenGui")
+	local width = gui and gui.AbsoluteSize.X * root.Size.X.Scale or 0
+	if width <= 0 then
+		return
+	end
+	local most = width - 2 * GOAL_MARGIN
+	if inRunOnTouch then
+		most = math.min(most, RUN_GOAL_WIDTH)
+	end
+	goalWidth.MaxSize = Vector2.new(math.max(120, math.floor(most / goalScale.Scale)), math.huge)
+end
+root:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+	fitGoal(goalLabel.Parent ~= root)
+end)
 
 local function nextGoal()
 	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
@@ -1249,9 +1275,14 @@ local function refreshTop()
 	goalScale.Scale = player:GetAttribute("TutorialHint") and 1.35 or 1
 	-- (in a run on PC and controller: at the top, just left of the run bar in the corner; under it the chip lay on the
 	-- road ahead)
+	-- (in a run on touch: right under the run bar, up in Roblox's top-bar band with it. One band lower, in the HUD's
+	-- own screen, the chip covered 12-17% of the road ahead on phones: device pass v78/v79, "Road")
+	local runOnTouch = isTouch and not inLobby and runBarRoot ~= nil
+	goalLabel.Parent = runOnTouch and runBarRoot or root
 	goalLabel.AnchorPoint = (inLobby or isTouch) and Vector2.new(0.5, 0) or Vector2.new(1, 0)
 	goalLabel.Position = inLobby and UDim2.new(0.5, 0, 0, 8)
-		or (isTouch and UDim2.new(0.5, 0, 0, 60) or UDim2.new(1, -10 - 600 - 10, 0, 8))
+		or (isTouch and UDim2.new(0.5, 0, 0, 4 + math.ceil(64 * 0.8) + 4) or UDim2.new(1, -10 - 600 - 10, 0, 8))
+	fitGoal(runOnTouch)
 	towerBar.Visible = not inLobby
 	top.Visible = not inLobby
 	portalBack.Visible = not inLobby
@@ -2414,12 +2445,31 @@ if isTouch then
 		end
 		goalLabel.TextSize = math.max(15, math.ceil(11 / scale))
 		goalLabel.Size = UDim2.fromOffset(0, goalLabel.TextSize + 7)
+		-- the defender cards stay between the thumbstick's resting place and the jump button: with six defenders the
+		-- row was wider than that gap on phones (the left card lay on the thumbstick, the right one on the jump button:
+		-- device pass v78/v79 "Thumbs"). The same zones as test/devices: thumb up to 25% of the width (220 px),
+		-- jump 70 px (short side 500 or less) or 120, its left edge 1.5x its size - 10 from the right.
+		local thumbRight = math.min(viewport.X * 0.25, 220)
+		local jump = small and 70 or 120
+		local jumpLeft = viewport.X - (jump * 1.5 - 10)
+		local x0 = root.AbsolutePosition.X
+		local left = (thumbRight + 6 - x0) / scale
+		local right = (jumpLeft - 6 - x0) / scale
+		local need = towerBar.Size.X.Offset - 8
+		local fit = math.clamp((right - left) / need, 0.5, 1)
+		towerScale.Scale = fit
+		local half = need * fit / 2
+		local layoutWidth = root.AbsoluteSize.X / scale
+		local center = math.clamp(layoutWidth / 2 + 24, left + half, math.max(left + half, right - half))
+		towerBar.AnchorPoint = Vector2.new(0.5, 1)
+		towerBar.Position = UDim2.new(0, center + 4, 1, -14) -- (+4: the row's trailing gap)
 	end
 	if hudScale then
 		hudScale:GetPropertyChangedSignal("Scale"):Connect(fitTaps)
 	end
 	-- (a turn or resize can leave the scale at its 1.3 cap and still change phone/tablet)
 	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitTaps)
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitTaps)
 	fitTaps()
 end
 

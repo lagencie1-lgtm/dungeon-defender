@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 OUT = os.path.join(ROOT, "reviews", "devices")
 TOOLS = os.path.join(ROOT, "tools")
 LOCK = os.path.join(TOOLS, "studio.lock")
-STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender"]
+STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender", "Barricade"]
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)

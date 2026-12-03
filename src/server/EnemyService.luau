@@ -80,6 +80,8 @@ local active = {}
 
 -- set by GameService
 EnemyService.OnKilled = function(_enemy, _player) end
+-- set by TowerService: a tower landed the killing hit (tower = its record: owner, type), for tower mastery
+EnemyService.OnTowerKill = function(_enemy, _tower) end
 EnemyService.OnLeaked = function(_enemy) end
 
 -- total length of the path, and how far along it each corner is
@@ -480,11 +482,18 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance)
 	return enemy
 end
 
-local function kill(enemy, player)
+local function kill(enemy, player, tower)
 	if enemy.dead then
 		return
 	end
 	enemy.dead = true
+	if tower and not player then
+		-- (a mastery problem must never stop a goblin from dying)
+		local ok, err = pcall(EnemyService.OnTowerKill, enemy, tower)
+		if not ok then
+			warn("tower mastery:", err)
+		end
+	end
 	local center = enemy.position + Vector3.new(0, enemy.stats.Size / 2, 0)
 	Effects.Burst(center, enemy.stats.Size * 1.2, enemy.stats.Color, 0.3)
 	if enemy.stats.Ward then
@@ -514,7 +523,8 @@ end
 -- player is optional: who hit it (the hero), for xp.
 -- showNumber shows a floating damage number.
 -- from is optional: where the blow came from (the hero, the tower, the blast), so a rigged monster rocks away from it
-function EnemyService.Damage(enemy, amount, player, showNumber, crit, from)
+-- tower is optional: the tower record that hit it (TowerService), so a killing hit counts for its mastery.
+function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, tower)
 	if enemy.dead then
 		return
 	end
@@ -598,7 +608,7 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from)
 		enemy.fill.Size = UDim2.fromScale(1, 1)
 	end
 	if enemy.health <= 0 then
-		kill(enemy, player)
+		kill(enemy, player, tower)
 	elseif not enemy.saidHurt and enemy.health < enemy.maxHealth * 0.35 then
 		enemy.saidHurt = true
 		if math.random() < 0.25 and not enemy.stats.Boss then
@@ -694,10 +704,12 @@ function EnemyService.Freeze(enemy, seconds)
 end
 
 -- player: whose pet or hero lit it (nil for a tower: it keeps an earlier owner, so a pet's or hero's burn still counts)
-function EnemyService.Burn(enemy, dps, seconds, player)
+-- tower: the tower record that lit it (TowerService), so a burn kill no player owns counts for that tower's mastery
+function EnemyService.Burn(enemy, dps, seconds, player, tower)
 	if enemy.stats.FireImmune then
 		return
 	end
+	enemy.burnBy = tower or enemy.burnBy
 	enemy.burnDps = math.max(enemy.burnDps, dps)
 	enemy.burnUntil = math.max(enemy.burnUntil, Clock.now + seconds)
 	enemy.burnPlayer = player or enemy.burnPlayer
@@ -853,9 +865,10 @@ function EnemyService.Start()
 		for i = #active, 1, -1 do
 			local e = active[i]
 			if not e.dead and now < e.burnUntil then
-				-- (a player who has left gets no credit: the burn then counts as the defenders')
+				-- (a player who has left gets no credit: the burn then counts as the defenders', and for the tower's
+				-- mastery when a tower lit it)
 				local owner = e.burnPlayer
-				EnemyService.Damage(e, e.burnDps * dt, owner and owner.Parent and owner or nil)
+				EnemyService.Damage(e, e.burnDps * dt, owner and owner.Parent and owner or nil, nil, nil, nil, e.burnBy)
 			end
 			if e.dead then
 				table.remove(active, i)

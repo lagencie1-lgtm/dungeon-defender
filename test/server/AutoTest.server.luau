@@ -1131,6 +1131,23 @@ for _, run in RUNS do
 	end)
 end
 
+-- tower mastery (Config.TowerMastery): the runs above counted the kills the test player's towers landed, per type
+step("tower mastery kills", function()
+	local Mastery = require(game:GetService("ReplicatedStorage").Shared.Mastery)
+	local kills = DataService.Get(player).TowerKills
+	local total, line = 0, {}
+	for _, towerType in Config.TowerOrder do
+		local n = kills[towerType] or 0
+		total += n
+		assert(player:GetAttribute("TowerKills" .. towerType) == n, "the screen's count is off for " .. towerType)
+		local tier, nextTier = Mastery.Tier(towerType, n)
+		table.insert(line, towerType .. " " .. n .. " (tier " .. tier .. ", next " .. tostring(nextTier) .. ")")
+	end
+	log("tower mastery:", table.concat(line, ", "))
+	assert(total > 0, "no tower kill was counted in five runs")
+	assert(kills.FlameCannon and kills.FlameCannon > 0, "the Flame Cannon (and its burn) counted no kill")
+end)
+
 step("mythic tiers and might", function()
 	local t5 = Config.DifficultyFor("Mythic", 5)
 	assert(t5.Health > Config.DifficultyFor("Insane").Health, "mythic 5 is not tougher than insane")

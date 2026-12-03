@@ -59,6 +59,8 @@ local ok, err = pcall(function()
 	State.Set("Gold", 5000)
 	-- a Ranger on the first building spot, the hero 11 studs from it on its own side (Y picks the nearest defender)
 	-- the map's own first building spot (the one the tutorial points at), else rings round the hero
+	-- (tower mastery: 340 Ranger kills, so the panel shows its "Veteran look 340 / 500 kills" row and the Target button)
+	require(Server.DataService).AddTowerKills(player, "Ranger", 340)
 	local spot = require(ReplicatedStorage.Shared.MapOutline).Start.Forest.FirstSpot
 	local rootPart = player.Character:WaitForChild("HumanoidRootPart")
 	local y = rootPart.Position.Y
@@ -88,6 +90,40 @@ local ok, err = pcall(function()
 	task.wait(6) -- (on phones the next-goal chip shows for 5 s when a run starts, then leaves the road clear)
 	step("Run")
 	step("Defender")
+	-- the Oak Barricade on the path, at the level before the last: its two branch buttons where Upgrade stands, no
+	-- Target button, no mastery row (shared/Mastery hides tiers on path towers)
+	for _, m in workspace.Towers:GetChildren() do
+		TowerService.Sell(player, m)
+	end
+	State.Set("Gold", 5000)
+	local wall
+	for i = 2, #Config.Path - 1 do
+		for _, f in { 0.3, 0.5, 0.7 } do
+			local at = Config.Path[i]:Lerp(Config.Path[i + 1], f)
+			if TowerService.Place(player, "Barricade", at) then
+				wall = at
+				break
+			end
+		end
+		if wall then
+			break
+		end
+	end
+	assert(wall, "could not build an Oak Barricade on the path")
+	local model
+	for _, m in workspace.Towers:GetChildren() do
+		model = m
+	end
+	for _ = 2, #Config.Towers.Barricade.Levels - 1 do
+		State.Set("Gold", 5000)
+		TowerService.Upgrade(player, model)
+	end
+	local flat2 = Vector3.new(rootPart.Position.X - wall.X, 0, rootPart.Position.Z - wall.Z)
+	local away2 = flat2.Magnitude > 0.5 and flat2.Unit or Vector3.xAxis
+	rootPart.CFrame = CFrame.lookAt(Vector3.new(wall.X, y, wall.Z) + away2 * 11, Vector3.new(wall.X, y, wall.Z))
+	rootPart.AssemblyLinearVelocity = Vector3.zero
+	task.wait(2)
+	step("Barricade")
 end)
 if not ok then
 	total += 1

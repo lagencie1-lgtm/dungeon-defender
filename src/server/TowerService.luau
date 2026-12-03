@@ -17,6 +17,7 @@ local SeasonService = require(script.Parent.SeasonService)
 local Telemetry = require(script.Parent.Telemetry)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
+local Mastery = require(ReplicatedStorage.Shared.Mastery)
 
 local TowerService = {}
 
@@ -143,18 +144,21 @@ local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector
 	StormObelisk = Vector3.new(0, 11.75, 0), Ballista = Vector3.new(0, 5.6, -4.6) }
 -- a look per level (docs/tower-pipeline.md): the tower grows and changes as it is upgraded. Heights and muzzles
 -- from the Blender builds (art/blender/tower_ranger_detail.py prints HEIGHT and MUZZLE, the archer's arrow tip). Towers without a level set keep one look.
+-- Mark: where the tower mastery banner stands on this look (Config.TowerMastery), its feet relative to the tower's spot:
+-- measured clear of the look for both banners (art/blender/mastery_clip.py, reviews/mastery/clip_*.json: nothing above
+-- the spike crosses the look). Y above 0 is on the look's footing; -0.2 is on the ground beside it, the spike sunk in.
 local LEVEL_LOOKS = {
 	Ranger = {
 		-- Archers: where the archer (its own model, ranger_archer) stands: feet relative to the look's bottom centre,
 		-- the yaw his front looks to, his height (the paintings make him about a third of the tower on level 1: oversized so he reads on a phone, and as
 		-- tall as the lookout allows under the roof; standing on a hidden step so chest and bow show above the rail,
 		-- as in the paintings)
-		{ Name = "tower_ranger_l1", Height = 11.36, Muzzle = Vector3.new(-1.75, 6.0, -0.75),
+		{ Name = "tower_ranger_l1", Height = 11.36, Mark = Vector3.new(-3.47, 0.79, 0.42), Muzzle = Vector3.new(-1.75, 6.0, -0.75),
 			Archers = { { Vector3.new(-1.6, 4.0, -0.55), 30, 3.4 } } },   -- (2026-11-27: the box wall 1.0 high and the roof 0.4 higher; the archer beside the front post, not behind it: hood, face and bow show from the run camera)
 		-- (2026-11-26, the screen-fit rule: levels 2 and 3 lowered, the archers with the balcony; level 3 also narrower)
-		{ Name = "tower_ranger_l2", Height = 14.11, Muzzle = Vector3.new(-0.76, 7.0, -2.46),
+		{ Name = "tower_ranger_l2", Height = 14.11, Mark = Vector3.new(-5.76, -0.20, 0.70), Muzzle = Vector3.new(-0.76, 7.0, -2.46),
 			Archers = { { Vector3.new(-1.03, 4.3, -2.5), 30, 3.9 } } },   -- (balcony 1.12 wider; walls 0.82 lower so the hood shows under the roof edge and the roof keeps its painted rise, 2026-11-26)
-		{ Name = "tower_ranger_l3", Height = 14.12, Muzzle = Vector3.new(0.38, 8.2, -2.74),
+		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-5.06, 0.94, 0.61), Muzzle = Vector3.new(0.38, 8.2, -2.74),
 			-- two archers, not mirror copies: different turns, and the game gives them different breathing
 			-- (2026-11-26, Codex: the archers barely read: larger, at the front rail, the rail lower, the roof's start clear of
 			-- their hooded heads so chest, hood and bow show at phone size)
@@ -163,24 +167,24 @@ local LEVEL_LOOKS = {
 	-- the other four, built with the tower kit (art/blender/tower_<kind>_detail.py prints HEIGHT and MUZZLE; levels
 	-- scaled so each one is a step taller than the last)
 	FlameCannon = {
-		{ Name = "tower_flame_l1", Height = 5.54, Muzzle = Vector3.new(-1.63, 4.16, 1.94) },
-		{ Name = "tower_flame_l2", Height = 7.20, Muzzle = Vector3.new(-3.52, 5.91, 0.94) },   -- (2026-11-27: 1.125 times bigger; it read small next to the other level 2s on the phone)
-		{ Name = "tower_flame_l3", Height = 8.47, Muzzle = Vector3.new(-3.11, 6.42, -1.36), Muzzles = { Vector3.new(-3.11, 6.42, -1.36), Vector3.new(-2.46, 6.42, 2.34) } },
+		{ Name = "tower_flame_l1", Height = 5.54, Mark = Vector3.new(-4.27, -0.20, 0.52), Muzzle = Vector3.new(-1.63, 4.16, 1.94) },
+		{ Name = "tower_flame_l2", Height = 7.20, Mark = Vector3.new(-4.07, -0.20, 0.49), Muzzle = Vector3.new(-3.52, 5.91, 0.94) },   -- (2026-11-27: 1.125 times bigger; it read small next to the other level 2s on the phone)
+		{ Name = "tower_flame_l3", Height = 8.47, Mark = Vector3.new(-4.77, -0.20, 0.58), Muzzle = Vector3.new(-3.11, 6.42, -1.36), Muzzles = { Vector3.new(-3.11, 6.42, -1.36), Vector3.new(-2.46, 6.42, 2.34) } },
 	},
 	FrostCrystal = {
-		{ Name = "tower_frost_l1", Height = 9.82, Muzzle = Vector3.new(0.00, 8.05, 0.00) },
-		{ Name = "tower_frost_l2", Height = 9.16, Muzzle = Vector3.new(0.00, 6.87, 0.00) },
-		{ Name = "tower_frost_l3", Height = 10.83, Muzzle = Vector3.new(0.00, 7.65, 0.00) },
+		{ Name = "tower_frost_l1", Height = 9.82, Mark = Vector3.new(-3.97, 0.77, 0.48), Muzzle = Vector3.new(0.00, 8.05, 0.00) },
+		{ Name = "tower_frost_l2", Height = 9.16, Mark = Vector3.new(-4.86, -0.20, 0.59), Muzzle = Vector3.new(0.00, 6.87, 0.00) },
+		{ Name = "tower_frost_l3", Height = 10.83, Mark = Vector3.new(-5.06, -0.20, 0.61), Muzzle = Vector3.new(0.00, 7.65, 0.00) },
 	},
 	StormObelisk = {
-		{ Name = "tower_storm_l1", Height = 5.20, Muzzle = Vector3.new(0.00, 4.32, 0.00) },
-		{ Name = "tower_storm_l2", Height = 10.37, Muzzle = Vector3.new(0.00, 10.11, 0.00) },
-		{ Name = "tower_storm_l3", Height = 11.94, Muzzle = Vector3.new(0.00, 10.84, 0.00) },
+		{ Name = "tower_storm_l1", Height = 5.20, Mark = Vector3.new(-4.57, -0.20, 0.55), Muzzle = Vector3.new(0.00, 4.32, 0.00) },
+		{ Name = "tower_storm_l2", Height = 10.37, Mark = Vector3.new(-3.47, 0.60, 0.42), Muzzle = Vector3.new(0.00, 10.11, 0.00) },
+		{ Name = "tower_storm_l3", Height = 11.94, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.00, 10.84, 0.00) },
 	},
 	Ballista = {
-		{ Name = "tower_ballista_l1", Height = 6.80, Muzzle = Vector3.new(-1.19, 6.28, 4.42) },
-		{ Name = "tower_ballista_l2", Height = 7.75, Muzzle = Vector3.new(-1.30, 7.19, 4.84) },
-		{ Name = "tower_ballista_l3", Height = 6.55, Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these)
+		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.58, 0.61, 0.31), Muzzle = Vector3.new(-1.19, 6.28, 4.42) },
+		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-4.07, -0.20, 0.49), Muzzle = Vector3.new(-1.30, 7.19, 4.84) },
+		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-4.37, -0.20, 0.53), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
@@ -199,6 +203,8 @@ local BRANCH_LOOKS = {
 	},
 }
 TowerService.BranchLooks = BRANCH_LOOKS
+
+local setMasteryMark -- (below, after the look helpers)
 
 local function levelEntry(towerType, level, branch)
 	local byBranch = branch and BRANCH_LOOKS[towerType]
@@ -246,8 +252,25 @@ local function placeArchers(look, entry, at, scale)
 	end
 end
 
+-- tower mastery (Config.TowerMastery): the tier a tower shows is on its "Mastery" attribute (0 = none). A tier may
+-- have its own whole look per level, "<level look>_<suffix>", the same size and muzzles as the level look (a repaint)
+local MASTERY = Config.TowerMastery
+
+local function masteryLookName(towerType, level, tier)
+	for i = math.min(tier or 0, #MASTERY.Tiers), 1, -1 do
+		local name = Mastery.LookName(towerType, level, i)
+		if name and ArtService.Model(name) then
+			return name
+		end
+	end
+	return nil
+end
+
 local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	local name, height = lookFor(towerType, level, branch)
+	if name == (levelEntry(towerType, level, branch) or {}).Name then
+		name = masteryLookName(towerType, level, model:GetAttribute("Mastery")) or name
+	end
 	local template = name and ArtService.Model(name)
 	if not template or not height then
 		return false
@@ -367,6 +390,113 @@ TowerService.Foot = FOOT
 
 local function flat(v)
 	return Vector3.new(v.X, 0, v.Z)
+end
+
+-- the highest mastery tier this player earned with this tower type that the game can show (shared/Mastery)
+function TowerService.MasteryTier(player, towerType)
+	local profile = typeof(player) == "Instance" and DataService.Get(player)
+	local kills = profile and profile.TowerKills and profile.TowerKills[towerType] or 0
+	return (Mastery.Tier(towerType, kills))
+end
+
+-- the tier's painted mark on the plinth's corner (a banner: torn for Veteran, gold-trimmed for Champion), unless the
+-- tower wears that tier's whole look already
+setMasteryMark = function(model, t)
+	local old = model:FindFirstChild("MasteryMark")
+	if old then
+		old:Destroy()
+	end
+	local tier = model:GetAttribute("Mastery") or 0
+	local info = MASTERY.Tiers[tier]
+	-- (a wall across the path has no banner spot yet: shared/Mastery hides its tiers too)
+	if not info or t.wall or masteryLookName(t.type, t.level, tier) then
+		return
+	end
+	local template = ArtService.Model(info.Model)
+	if not template then
+		return
+	end
+	local mark = template:Clone()
+	mark.Name = "MasteryMark"
+	local _, size = mark:GetBoundingBox()
+	mark:ScaleTo(mark:GetScale() * MASTERY.MarkHeight / size.Y)
+	local box, newSize = mark:GetBoundingBox()
+	local feet = CFrame.new(box.Position - Vector3.new(0, newSize.Y / 2, 0))
+	-- where it stands: each level look has its own spot, measured clear of that look (art/blender/mastery_clip.py:
+	-- the corner of the 5 x 5 plinth is inside every look's footing). A spot at or below 0 is on the ground beside
+	-- the footing (its height then comes from the ground there, the spike sunk in); above 0, on the look's footing
+	local entry = levelEntry(t.type, t.level, t.branch)
+	local mark0 = entry and entry.Mark or MASTERY.MarkSpot
+	local at = t.position + Vector3.new(mark0.X, 0, mark0.Z)
+	local y = mark0.Y > 0 and t.position.Y + mark0.Y or Ground.At(at.X, at.Z) + mark0.Y
+	local spot = CFrame.new(at.X, y, at.Z) * CFrame.Angles(0, math.rad(MASTERY.MarkYaw), 0)
+	mark:PivotTo(spot * feet:Inverse() * mark:GetPivot())
+	for _, part in mark:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CanTouch = false
+		end
+	end
+	mark.Parent = model
+end
+
+-- a tier was just earned: every tower of that type the player has standing takes it on, with the upgrade's small
+-- settle (a dust ring, no ceremony); the look swaps only when the tier has a whole look for that level
+local function applyMastery(model, t, tier)
+	if (model:GetAttribute("Mastery") or 0) == tier then
+		return
+	end
+	local oldLook = masteryLookName(t.type, t.level, model:GetAttribute("Mastery"))
+	model:SetAttribute("Mastery", tier)
+	local newLook = masteryLookName(t.type, t.level, tier)
+	if (oldLook or newLook) and oldLook ~= newLook and model:FindFirstChild("Look") then
+		model.Look:Destroy()
+		local at = CFrame.new(t.position)
+		useModel(model, t.type, at, 0, t.level, false, t.branch)
+		setStandIn(model, t.type, at, select(2, lookFor(t.type, t.level, t.branch)))
+		local look = model:FindFirstChild("Look")
+		t.kicker = look and look:FindFirstChild("Skin_barrel") or t.kicker
+		if typeof(t.owner) == "Instance" then
+			StoreService.ApplyModelSkin(model, StoreService.SkinFor(t.owner, t.type))
+		end
+	end
+	setMasteryMark(model, t)
+	Effects.Ring(t.position + Vector3.new(0, 0.25, 0), 5, MASTERY.Tiers[tier].Color, 0.35)
+end
+
+-- kills landed by a player's towers of one type: counted, and a tier crossed unlocks on every tower of that type
+-- they have standing
+local function countKills(owner, towerType, amount)
+	if typeof(owner) ~= "Instance" or not owner.Parent then
+		return
+	end
+	local before, after = DataService.AddTowerKills(owner, towerType, amount)
+	if not before then
+		return
+	end
+	for i, info in MASTERY.Tiers do
+		if before < info.Kills and after >= info.Kills and Mastery.Shown(towerType, i) then
+			local name = Config.Towers[towerType].DisplayName
+			Remotes.Notify:FireClient(owner, info.Name .. " " .. name .. " unlocked! " .. info.Kills .. " kills", info.Color)
+			for model, other in towers do
+				if other.owner == owner and other.type == towerType then
+					applyMastery(model, other, (Mastery.Tier(towerType, after)))
+				end
+			end
+			Telemetry.First(owner, "Mastery" .. info.Id)
+		end
+	end
+end
+
+local function onTowerKill(_enemy, t)
+	countKills(t.owner, t.type, 1)
+end
+
+-- the dev panel: adds kills at once; crossing a tier unlocks it as real kills would
+function TowerService.AddKills(player, towerType, amount)
+	countKills(player, towerType, amount)
 end
 
 -- where the path defenders stand, as studs along the path (Config.CanPlaceOnPath)
@@ -599,6 +729,7 @@ function TowerService.Place(player, towerType, position)
 
 	local model = Instance.new("Model")
 	model.Name = info.DisplayName
+	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
 	local at = spot and CFrame.lookAt(position, position + spot.Dir) or CFrame.new(position)
 	local muzzle, kicker, turners
 	if useModel(model, towerType, at, height - low + 0.02, 1) then
@@ -660,6 +791,7 @@ function TowerService.Place(player, towerType, position)
 		TowerService.AddWall(model, towers[model], spot)
 	end
 	freePlayers(model)
+	setMasteryMark(model, towers[model])
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
 	Effects.Burst(position + Vector3.new(0, 1, 0), 4, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
 	Sound.Play("Build", position)
@@ -765,6 +897,7 @@ function TowerService.Upgrade(_player, model, branchId)
 		if typeof(t.owner) == "Instance" then
 			StoreService.ApplyModelSkin(model, StoreService.SkinFor(t.owner, t.type))
 		end
+		setMasteryMark(model, t)
 	elseif t.wall then
 		-- no painted look yet (the part-built logs): rebuild it a little taller, tinted by its branch
 		for _, part in model:GetChildren() do
@@ -1090,7 +1223,7 @@ local function shoot(t, now, model)
 					local flat = Vector3.new(first.position.X - t.position.X, 0, first.position.Z - t.position.Z)
 					if first.health and first.health > 0 and flat.Magnitude <= stats.Range then
 						-- (the hit's source for the anim work's rock-back, MonsterAnim; our own knockback dropped: theirs reacts)
-						EnemyService.Damage(first, share, nil, nil, nil, t.position)
+						EnemyService.Damage(first, share, nil, nil, nil, t.position, t)
 					end
 				end)
 			end)
@@ -1118,8 +1251,8 @@ local function shoot(t, now, model)
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
 					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
-						EnemyService.Damage(e, share, nil, nil, nil, aim)
-						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime)
+						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
+						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
 				end)
 			end)
@@ -1149,7 +1282,7 @@ local function shoot(t, now, model)
 					if e.dead or not e.health or e.health <= 0 then
 						return
 					end
-					EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position)
+					EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position, t)
 					EnemyService.Slow(e, stats.Slow, stats.SlowTime)
 					if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
 						EnemyService.Freeze(e, 1)
@@ -1180,7 +1313,7 @@ local function shoot(t, now, model)
 				hit[current] = true
 				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
-				EnemyService.Damage(current, stats.Damage, nil, true, nil, from)
+				EnemyService.Damage(current, stats.Damage, nil, true, nil, from, t)
 				from = to
 				local nextOne = nil
 				for _, e in EnemyService.TowerTargets(current.position, 14) do
@@ -1214,7 +1347,7 @@ local function shoot(t, now, model)
 				task.delay(shot.WindUp + travel, function()
 					local flat = Vector3.new(target.position.X - t.position.X, 0, target.position.Z - t.position.Z)
 					if target.health and target.health > 0 and flat.Magnitude <= stats.Range then
-						EnemyService.Damage(target, damage, nil, true, nil, t.position)
+						EnemyService.Damage(target, damage, nil, true, nil, t.position, t)
 						-- (a heavy hit: a 60 ms hit-stop, Ballista only; the anim work's rock-back is the knock)
 						EnemyService.HitStop(target, 0.06)
 					end
@@ -1410,7 +1543,7 @@ function TowerService.AddWall(model, t, spot)
 		end
 		local thorns = wallStats(t).Thorns
 		if thorns then
-			EnemyService.Damage(enemy, thorns * dt)
+			EnemyService.Damage(enemy, thorns * dt, nil, nil, nil, nil, t) -- (a thorn kill counts for its mastery)
 		end
 	end
 	EnemyService.Blockers[wall.Key] = wall
@@ -1470,6 +1603,7 @@ function TowerService.Start()
 	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
+	EnemyService.OnTowerKill = onTowerKill
 	Remotes.SetTowerTarget.OnServerInvoke = TowerService.SetTarget
 
 	RunService.Heartbeat:Connect(function(realDt)

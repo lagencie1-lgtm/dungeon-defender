@@ -823,6 +823,34 @@ function Config.TowerUnlockText(towerType)
 	local map = info and info.UnlockMap and Config.Maps[info.UnlockMap]
 	return map and ("Win " .. map.Name) or ""
 end
+
+-- Tower mastery (Lemp's skins doc, "Play: tower mastery"): kills made by your towers of one type unlock that type's
+-- Veteran look, then its Champion look. Earned by playing only, never sold, no random roll; the tower panel shows the
+-- next goal as "kills / needed". A kill counts for the tower that lands the killing hit (a Flame Cannon's burn too);
+-- a hero's killing blow counts for the hero, not a tower. In a party each player's own towers count for them.
+-- Estimate, to be measured in play: about 50-80 kills per tower type in a Normal Cursed Forest run (233 goblins, towers take most), so Veteran comes
+-- after about 6-10 runs with that tower and Champion after about 30-50.
+-- The look: Model is a painted mark planted on the tower's plinth (the full Ranger art workflow); a tower level may
+-- also have its own whole look "<level look>_<suffix>" (tower_ranger_l2_veteran). A tier whose art is not in the
+-- game yet is counted but not shown: the panel only promises looks a player can really see.
+Config.TowerMastery = {
+	Tiers = {
+		{ Id = "Veteran", Name = "Veteran", Kills = 500, Model = "mastery_veteran", Suffix = "veteran",
+			Color = Color3.fromRGB(205, 190, 160) },
+		{ Id = "Champion", Name = "Champion", Kills = 2500, Model = "mastery_champion", Suffix = "champion",
+			Color = Color3.fromRGB(255, 210, 90) },
+	},
+	-- studs (2026-11-30, measured: art/blender/mastery_clip.py): 3.4 is 30 % of a level 1 Ranger; at 4.2 most looks'
+	-- roofs, balconies and crystals reach over the spot, so it had to stand 4-6 studs out on the ground
+	MarkHeight = 3.4,
+	-- where it stands when a look has no spot of its own (TowerService LEVEL_LOOKS "Mark": each look's spot, measured
+	-- clear of it; the corner of the 5 x 5 plinth is inside every look's footing). Y above 0: on the footing, that
+	-- high over the tower's foot; 0 or below: on the ground beside it, the spike that deep in the ground
+	MarkSpot = Vector3.new(-2.0, 0.55, 2.0),
+	-- degrees: the cloth faces the run camera's usual side (the film's camera looks along 0.6, 0, 0.8); the looks' spots
+	-- are on the right of the tower as that camera sees it, a little toward the camera, so the pole's foot shows
+	MarkYaw = 35,
+}
 Config.SellRefund = 0.7 -- you get back 70% of what you paid
 -- Trying a build must never cost you (research report: "get the early investment back"): before the first wave,
 -- and for RefundWindow seconds after placing or upgrading, selling gives back everything that was paid.

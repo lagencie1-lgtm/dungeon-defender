@@ -195,3 +195,27 @@ the painter's tone (a colour grade of the old paint), which flattens it. Twelve 
 see only 13 % of Flame Cannon level 2's atlas within the facing needed: much of a tower's surface is under roofs,
 between parts and inside. Towers keep their paint; the pass stays a pet and archer tool. Results:
 `reviews/towers/painterly/`.
+
+## Tower mastery banners (2026-11-30)
+
+The Veteran and Champion marks (Config.TowerMastery, PR #10) are one small prop each, made with this pipeline:
+- **Target pictures:** `python scripts/mastery_art.py target veteran|champion` (Codex; the champion is painted from the
+  veteran's picture so both are one banner). `art/ref3d/mastery_<tier>.png`.
+- **Builder:** `art/blender/mastery_banner.py` (tower kit: hand-cut timber, folded cloth on a grid, the veteran's torn
+  foot measured off its picture, holes, tear and patch; the champion's swallowtail, gold trim, finial and tassels).
+- **Shape loop:** `python scripts/mastery_fit.py <tier>` (sizes and the painting's camera, with a layout gate).
+- **Paint:** `PROP_AZ0=-58 python scripts/prop_paint.py mastery_<tier> all` (the four views turned so they look at the
+  thin cloth 45 degrees off its faces), then `python scripts/mastery_grade.py <tier>` (grade by material: cloth, wood,
+  gold, cream, iron; a banner's pole and cloth share every height band, so the towers' height-band grade does not fit).
+- **Rounds:** `python scripts/mastery_round.py <tier> <n> art/models/mastery_<tier>.fbx "what changed"` ->
+  `reviews/mastery/<tier>/`. Ratings: `python scripts/mastery_rate.py` (Astra, per part).
+- **Where it stands:** the corner of the 5 x 5 plinth is inside every look's footing (measured: 277-977 crossing
+  triangles per look at 4.2 studs). Each level look has its own spot (`Mark` in LEVEL_LOOKS), found by
+  `art/blender/mastery_clip.py` (slides the banner out along its direction, plants it on the footing or the ground, the
+  first spot where nothing above the spike crosses the look wins, for both banners). Rule: 0 crossing triangles above
+  the foot for every look and both banners (`reviews/mastery/clip_<tier>.json`). Height 3.4 studs (at 4.2 most looks'
+  roofs and crystals reach over the spot).
+- **Studio check without upload:** `test/mastery.project.json` builds each banner locally as an EditableMesh from
+  `test/mastery/BannerMesh_<tier>.luau` (`art/blender/mastery_dump.py`) and runs the real placement code on every
+  tower, level and tier (`scripts/studio_test.ps1 -Project test/mastery.project.json -Tag MASTERY`).
+- **Phone view:** `art/blender/mastery_phone.py` (the run camera, a phone-shaped frame, a level 1 Ranger).

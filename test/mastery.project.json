@@ -1,0 +1,19 @@
+{
+  "name": "htd-autotest-mastery",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "../src/shared" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "../src/server" },
+      "MasteryCheck": { "$path": "mastery" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "../src/client" }
+      }
+    },
+    "MaterialService": { "$path": "../src/materials" }
+  }
+}

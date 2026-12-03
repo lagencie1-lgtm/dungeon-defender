@@ -44,6 +44,16 @@ WHAT = {
                             "painted edges and darker gaps, moss on the tops, brown roots with painted ridges climbing down "
                             "the walls, a crown of soft green leaf clusters, warm light from the top left"),
 }
+# the tower mastery banners (scripts/mastery_art.py): each is painted in the look of its own target picture
+_BANNER = ("a small standing war banner: a squared wooden pole with a crossbar, a blue cloth banner hanging from it "
+           "by rope loops, a star over a chevron on the cloth", "warm brown wood with painted grain and scratches, "
+           "rich royal blue cloth with soft folds and lighter tops of the folds, twisted tan rope, ")
+WHAT["mastery_veteran"] = (_BANNER[0], _BANNER[1] + "a cream star and chevron, the blue faded and dusty toward the "
+                           "ragged torn foot with scorched brown edges, a grey-blue patch with tan stitches, dull "
+                           "dented brass on the cap and the plate, dark iron at the foot")
+WHAT["mastery_champion"] = (_BANNER[0], _BANNER[1] + "a polished gold star and chevron, a bright gold trim round the "
+                            "cloth, polished gold cap, ball, plate, end caps, tassels and foot, clean and new")
+STYLES = {n: os.path.join(ROOT, "art", "ref3d", n + ".png") for n in ("mastery_veteran", "mastery_champion")}
 for k in ("tree_oak_b", "tree_oak_c"):
     WHAT[k] = WHAT["tree_oak"]
 
@@ -145,7 +155,7 @@ def main():
             shutil.copy(tex, base)
         blender("views", fbx, base, views)
     if step in ("front", "all"):
-        codex_paint(FRONT.format(what=what, materials=materials, name="{name}"), front_painted, [views[:-4] + "_front.png", STYLE])
+        codex_paint(FRONT.format(what=what, materials=materials, name="{name}"), front_painted, [views[:-4] + "_front.png", STYLES.get(name, STYLE)])
     if step in ("sheet", "all"):
         codex_paint(SHEET.format(what=what, materials=materials, name="{name}"), painted, [views, front_painted])
     if step in ("project", "all"):

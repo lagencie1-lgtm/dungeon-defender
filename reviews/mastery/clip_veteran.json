@@ -1,0 +1,289 @@
+{
+ "banner_box_game": {
+  "min": [
+   -2.948798656463623,
+   0.0,
+   -0.5222375988960266
+  ],
+  "max": [
+   -0.9754058718681335,
+   3.4000000953674316,
+   0.7930911183357239
+  ]
+ },
+ "looks": {
+  "tower_ranger_l1": {
+   "crossing_triangles": 0,
+   "points_inside": 3,
+   "of_points": 1835,
+   "clearance": 0.055,
+   "tower_box_game": {
+    "min": [
+     -4.3314619064331055,
+     0.0,
+     -4.338984489440918
+    ],
+    "max": [
+     4.331461429595947,
+     11.360000610351562,
+     4.338984489440918
+    ]
+   }
+  },
+  "tower_ranger_l2": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.057,
+   "tower_box_game": {
+    "min": [
+     -4.856192111968994,
+     0.0,
+     -4.811827182769775
+    ],
+    "max": [
+     4.856192588806152,
+     14.109999656677246,
+     4.811827182769775
+    ]
+   }
+  },
+  "tower_ranger_l3": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.014,
+   "tower_box_game": {
+    "min": [
+     -5.580912113189697,
+     0.0,
+     -5.383521556854248
+    ],
+    "max": [
+     5.580912113189697,
+     14.120000839233398,
+     5.383521556854248
+    ]
+   }
+  },
+  "tower_flame_l1": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.029,
+   "tower_box_game": {
+    "min": [
+     -3.435382604598999,
+     0.0,
+     -3.30454158782959
+    ],
+    "max": [
+     3.435382843017578,
+     5.539999961853027,
+     3.304541826248169
+    ]
+   }
+  },
+  "tower_flame_l2": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.059,
+   "tower_box_game": {
+    "min": [
+     -4.080618858337402,
+     0.0,
+     -3.498032569885254
+    ],
+    "max": [
+     4.080618858337402,
+     7.199999809265137,
+     3.498032808303833
+    ]
+   }
+  },
+  "tower_flame_l3": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.058,
+   "tower_box_game": {
+    "min": [
+     -3.9347832202911377,
+     0.0,
+     -3.8429765701293945
+    ],
+    "max": [
+     3.9347832202911377,
+     8.470000267028809,
+     3.8429763317108154
+    ]
+   }
+  },
+  "tower_frost_l1": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.097,
+   "tower_box_game": {
+    "min": [
+     -4.7417378425598145,
+     0.0,
+     -4.60645866394043
+    ],
+    "max": [
+     4.741737365722656,
+     9.819999694824219,
+     4.606459140777588
+    ]
+   }
+  },
+  "tower_frost_l2": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.024,
+   "tower_box_game": {
+    "min": [
+     -4.001912593841553,
+     0.0,
+     -3.8732411861419678
+    ],
+    "max": [
+     4.0019121170043945,
+     9.15999984741211,
+     3.8732409477233887
+    ]
+   }
+  },
+  "tower_frost_l3": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.067,
+   "tower_box_game": {
+    "min": [
+     -4.513336658477783,
+     0.0,
+     -4.13642692565918
+    ],
+    "max": [
+     4.513336658477783,
+     10.829999923706055,
+     4.13642692565918
+    ]
+   }
+  },
+  "tower_storm_l1": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.058,
+   "tower_box_game": {
+    "min": [
+     -3.7507145404815674,
+     0.0,
+     -3.661022663116455
+    ],
+    "max": [
+     3.7507147789001465,
+     5.200000286102295,
+     3.661022663116455
+    ]
+   }
+  },
+  "tower_storm_l2": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.096,
+   "tower_box_game": {
+    "min": [
+     -3.938436508178711,
+     0.0,
+     -3.846590995788574
+    ],
+    "max": [
+     3.938436508178711,
+     10.369999885559082,
+     3.846590995788574
+    ]
+   }
+  },
+  "tower_storm_l3": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.031,
+   "tower_box_game": {
+    "min": [
+     -4.093328475952148,
+     0.0,
+     -3.969362735748291
+    ],
+    "max": [
+     4.093328952789307,
+     11.9399995803833,
+     3.969362258911133
+    ]
+   }
+  },
+  "tower_ballista_l1": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.085,
+   "tower_box_game": {
+    "min": [
+     -3.3910717964172363,
+     0.0,
+     -4.016057014465332
+    ],
+    "max": [
+     3.3910720348358154,
+     6.799999713897705,
+     4.016056537628174
+    ]
+   }
+  },
+  "tower_ballista_l2": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.062,
+   "tower_box_game": {
+    "min": [
+     -3.5918807983398438,
+     0.0,
+     -4.332857131958008
+    ],
+    "max": [
+     3.591881036758423,
+     7.75,
+     4.332857131958008
+    ]
+   }
+  },
+  "tower_ballista_l3": {
+   "crossing_triangles": 0,
+   "points_inside": 0,
+   "of_points": 1835,
+   "clearance": 0.056,
+   "tower_box_game": {
+    "min": [
+     -3.425536870956421,
+     0.0,
+     -3.396475076675415
+    ],
+    "max": [
+     3.425536870956421,
+     6.550000190734863,
+     3.396475076675415
+    ]
+   },
+   "note": "2026-12-03: the Tripo model (art/tripo/ballista_l3/game), spot -4.37, -0.20, 0.53"
+  }
+ },
+ "plinth_points_inside": 0,
+ "foot_below_plinth_top": 0.55
+}

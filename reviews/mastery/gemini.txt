@@ -1,0 +1,3 @@
+Blind Gemini check (scripts/gemini_match.py, picture vs model at the picture's angle): not done.
+2026-11-30: every Gemini model answered 429 (free key's quota used up) or 503 on six tries over about 90 minutes.
+Re-run: HTD_SUBJECT="a small standing war banner on a wooden pole" python scripts/gemini_match.py art/ref3d/mastery_<tier>.png reviews/mastery/<tier>/model_at_picture_angle.png

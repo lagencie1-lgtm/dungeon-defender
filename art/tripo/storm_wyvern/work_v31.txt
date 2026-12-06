@@ -1,0 +1,27 @@
+post v31: 19302 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 7.0, 'framing': 6.7, 'shape': 7.0, 'colour': 6.0}}, keep=True
+{
+ "id": "storm_wyvern",
+ "label": "v31",
+ "tris": 19302,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.7,
+   "shape": 7.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The long horns and heavy brow dominate the head. At phone size the amber eye is a sliver, and the face loses the painting\u2019s expression. Shorten the horns, lift the outer brow and enlarge the visible iris.",
+  "From the game camera, the near wing hides the tail bend and the crystal tip looks detached beside the foot. Swing the tail outward at the hip so its curve shows against open space before it reaches the tip.",
+  "The wing membranes read dusty pink and the crest reads pale lavender. Paint a stronger transition from plum at the wing ribs to warm amber at the scalloped edges, and give the crystals deep violet shadow faces with a few bright lilac facets.",
+  "The game view leaves wide margins around the wyvern, shrinking its face until the amber eye nearly disappears. Tighten the framing so the wings span about 75% of the view, with both tips and the claws visible.",
+  "The tail curls directly behind the legs. From the game camera its crystal tip looks detached, and from the front it hangs between the feet. Bend the tail sideways at the base so its outer curve and crystal clear the near leg.",
+  "The membranes read dusty pink and the crest reads pale lilac, weakening the painting\u2019s orange\u2013violet contrast. Paint peach-orange into the lower membrane panels and deepen the crystal midtones to saturated violet, reserving lavender for the lit facets."
+ ],
+ "kit": "KIT v31 tris 19302 texture (4096, 4096) scale 7.4659 size (5.219, 7.466, 6.0)",
+ "keep": true
+}

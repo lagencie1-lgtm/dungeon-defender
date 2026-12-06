@@ -18,3 +18,9 @@ reviews/maps/img/*
 test/maptour-only.project.json
 test/maptour-pc.project.json
 reviews/devices/*/*.png
+
+# Tripo batch: the 4K paint and plain GLB come back from <label>_tripo.glb with art/tripo/pipeline.py post
+art/tripo/*/work/
+art/tripo/*/game/*_paint.png
+art/tripo/*/game/*_plain.glb
+art/tripo/*/*_flat.png

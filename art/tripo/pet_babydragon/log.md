@@ -1,0 +1,3 @@
+- 2026-12-06 19:28 Tripo hd v3.5 single image (painting) task 01a24c9a-e20d-7bff-806b-f6a46186cdba model 01a24c9c-6953-760c-ad5e-286b484f120a
+- 2026-12-06 19:49 Tripo hd v3.5 multiview, views by Tripo, task 01a24caa-83e8-7aa0-b2cd-3df1a5d45420 model 01a24cac-ad21-7700-8e9e-ea8ec7d12e4b
+- 2026-12-06 19:55 renders tripo: 19994 tris

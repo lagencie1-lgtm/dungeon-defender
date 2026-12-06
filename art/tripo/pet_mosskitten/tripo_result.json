@@ -1,0 +1,26 @@
+{
+ "id": "pet_mosskitten",
+ "label": "tripo",
+ "tris": 19950,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.3,
+   "shape": 7.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "From the game camera, the cream tail tip rises between the ears like a pompom and the head hides most of the moss coat. Turn the body farther side-on while keeping the face toward camera, then curl the tail outward until its tip clears the ear silhouette.",
+  "All four sides have room to spare in the phone frame, especially above the ears. Tighten the framing and shift the kitten upward so the eyes and flower read larger while the paws and whiskers stay inside the frame.",
+  "Across the back, the moss breaks into rows of pointed yellow-green scales. Group the leaves into broader overlapping clumps, darken their bases to olive and reserve the yellow-green for a few upper edges.",
+  "At the game angle, the cream tail tip rises between the ears and reads as a tuft on the head. Bend the tail outward at the base so its curl clears the cheek silhouette.",
+  "The cheek and chest fur forms long, sharp spikes that make the kitten look gaunt in profile. Shorten the outer cheek tufts and group the chest fur into fuller, rounded locks.",
+  "The moss reads as yellow-green scales, especially from behind. Shift the leaf midtones toward olive, deepen the green at their roots, and reserve yellow highlights for a few upper edges."
+ ],
+ "kit": "KIT tripo tris 19950 texture (4096, 4096) scale 2.5 size (2.1, 2.083, 2.5)",
+ "keep": true
+}

@@ -1,2 +1,3 @@
 - 2026-12-06 19:41 Tripo hd v3.5 multiview, views by Tripo, task 01a24ca5-ef37-762c-bc52-d6465c10c00d model 01a24ca7-9caa-7ece-ad9a-6dd817c5c59e
 - 2026-12-06 19:45 renders tripo: 19302 tris
+- 2026-12-06 23:27 post tripo: 19302 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 5.3, 'framing': 5.0, 'shape': 5.0, 'colour': 6.0}}, keep=True

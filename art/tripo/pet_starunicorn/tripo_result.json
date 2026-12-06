@@ -1,0 +1,26 @@
+{
+ "id": "pet_starunicorn",
+ "label": "tripo",
+ "tris": 19302,
+ "scores": {
+  "tripo": {
+   "phone": 5.3,
+   "framing": 5.0,
+   "shape": 5.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "Two eyes crowd the camera-facing cheek, making the face read as three-eyed during rotation. Repaint the eye and lash textures so each side has one eye, then check all 16 views.",
+  "The phone view leaves a large gap above the head and hides the rainbow tail behind the body. Turn the pet toward the 315\u00b0 view, center it vertically and tighten the crop while keeping the horn and hooves visible.",
+  "The mane and tail lose their rainbow bands in broad cream highlights, and the horn reads as dull ochre. Deepen the pink, mint, blue and violet bands, narrow the hair highlights and give the gold spiral a bright painted edge.",
+  "An extra amber eye appears beside the near eye, giving the face three eyes from several angles. Repaint the face with one eye per side and check the lash lines through the full turntable.",
+  "The phone view leaves a large gap above the mane and hides the rainbow tail behind the body. Use the three-quarter angle from frame 14, then tighten and center the crop with clearance around the horn, hooves and tail.",
+  "Cream highlights wash out the rainbow bands, especially across the back of the mane and tail. Carry distinct pink, gold, mint, blue and violet bands around each curl and narrow the highlights so the colours survive at phone size."
+ ],
+ "kit": "KIT tripo tris 19302 texture (4096, 4096) scale 2.5 size (1.955, 1.42, 2.5)",
+ "keep": true
+}

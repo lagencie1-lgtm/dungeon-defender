@@ -1,0 +1,2 @@
+- 2026-12-06 19:41 Tripo hd v3.5 multiview, views by Tripo, task 01a24ca5-ef37-762c-bc52-d6465c10c00d model 01a24ca7-9caa-7ece-ad9a-6dd817c5c59e
+- 2026-12-06 19:45 renders tripo: 19302 tris

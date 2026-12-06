@@ -1,13 +1,21 @@
 #!/bin/sh
-# queue.sh: reviews every folder that has tripo.glb but no tripo_result.json, one at a time, then commits it
+# queue.sh: for every folder with tripo.glb: renders (pipeline.py post) where missing, then the blind judge where the
+# result is missing (Codex usage limit: renders stay, the judge is retried on the next run). Commits each model.
 cd "$(dirname "$0")/../.." || exit 1
-while :; do
-  next=""
-  for g in art/tripo/*/tripo.glb; do d=$(dirname $g); [ -f $d/tripo_result.json ] || [ -f $d/.busy ] || { next=$(basename $d); break; }; done
-  [ -z "$next" ] && break
-  touch art/tripo/$next/.busy
-  python art/tripo/pipeline.py post $next art/tripo/$next/tripo.glb tripo 2>&1 | grep -E "^post|LIMIT|rror" | tail -2
-  rm -f art/tripo/$next/.busy
-  [ -f art/tripo/$next/tripo_result.json ] && sh art/tripo/commit.sh $next || { echo "FAILED $next"; touch art/tripo/$next/tripo_result.failed; mv art/tripo/$next/tripo.glb art/tripo/$next/tripo_failed.glb; }
+for g in art/tripo/*/tripo.glb; do
+  d=$(dirname $g); id=$(basename $d)
+  [ -f $d/.busy ] && continue
+  touch $d/.busy
+  if [ ! -f $d/tripo_renders.json ]; then
+    python art/tripo/pipeline.py post $id $g tripo 2>&1 | grep -E "^post|^renders|LIMIT|rror" | tail -2 | sed "s/^/$id: /"
+  elif [ ! -f $d/tripo_result.json ]; then
+    python art/tripo/pipeline.py judge $id tripo 2>&1 | grep -E "^post|LIMIT|rror" | tail -2 | sed "s/^/$id: /"
+  fi
+  rm -f $d/.busy
+  git add $d >/dev/null 2>&1
+  if [ -f $d/tripo_result.json ]; then sh art/tripo/commit.sh $id; else git commit -q -m "Tripo $id: model and renders (judge pending)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" 2>/dev/null; fi
 done
-echo "queue empty"
+git push -q origin claude/project-thread-wv4vt2 2>/dev/null
+echo "queue pass done"

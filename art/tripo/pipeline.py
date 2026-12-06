@@ -312,10 +312,23 @@ def cmd_post(id, glb, label):
             live = render(live_fbx, d, "live")
     sheet = os.path.join(d, f"{label}_compare.png")
     compare_sheet(d, label, it["painting"], [("live", live and live[360]), (label, t[360])], sheet)
-    mean, flaws, who = judge(it, it["painting"], t[360], live and live[360],
-                             os.path.join(d, f"{label}_turntable16_paint.png"))
     tri = int(re.search(r"tris (\d+)", kit[0]).group(1))
-    res = dict(id=id, label=label, tris=tri, scores=mean, judge=who, flaws=flaws[:6], kit=kit[0],
+    json.dump(dict(id=id, label=label, tris=tri, kit=kit[0], live=bool(live)),
+              open(os.path.join(d, f"{label}_renders.json"), "w"), indent=1)
+    log(id, f"renders {label}: {tri} tris")
+    cmd_judge(id, label)
+
+
+def cmd_judge(id, label):
+    """the blind judge on the renders post made (run again on its own after a Codex usage limit)"""
+    it = ITEMS[id]
+    d = folder(id)
+    r = json.load(open(os.path.join(d, f"{label}_renders.json")))
+    live = os.path.join(d, "live_phone360.png") if r["live"] else None
+    mean, flaws, who = judge(it, it["painting"], os.path.join(d, f"{label}_phone360.png"), live,
+                             os.path.join(d, f"{label}_turntable16_paint.png"))
+    tri = r["tris"]
+    res = dict(id=id, label=label, tris=tri, scores=mean, judge=who, flaws=flaws[:6], kit=r["kit"],
                keep=(not live) or sum(mean["tripo"].values()) > sum(mean["live"].values()))
     json.dump(res, open(os.path.join(d, f"{label}_result.json"), "w"), indent=1)
     line = (f"| {id} | {label} | {tri} | " + " / ".join(str(mean["tripo"][k]) for k in KEYS) + " | " +
@@ -338,3 +351,5 @@ if __name__ == "__main__":
         print(cmd_live(sys.argv[2]))
     elif cmd == "post":
         cmd_post(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "judge":
+        cmd_judge(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "tripo")

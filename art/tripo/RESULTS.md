@@ -10,3 +10,4 @@
 | pet_emberfox | tripo | 19974 | 8.0 / 7.0 / 7.0 / 7.0 | - | yes |
 | pet_glowbug | tripo | 19448 | 7.3 / 7.0 / 6.7 / 6.0 | - | yes |
 | pet_leafling | tripo | 19830 | 8.0 / 7.0 / 7.0 / 6.0 | - | yes |
+| pet_minigolem | tripo | 19152 | 8.0 / 7.3 / 7.7 / 7.0 | - | yes |

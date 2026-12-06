@@ -1,0 +1,26 @@
+{
+ "id": "pet_stonepup",
+ "label": "tripo",
+ "tris": 19752,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 6.0,
+   "shape": 7.7,
+   "colour": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The phone view leaves nearly four times as much space above the pup as below its paws. Raise the camera target and zoom until the pup fills about 75% of the frame height, with both ears and paws clear.",
+  "The turntable reveals a second paw medallion centered on the back of the collar. Keep the hanging tag on the chest and replace the rear disc with a small leather keeper.",
+  "The broad stone faces look like smooth beige clay, and the yellow-green moss forms thick pads. Paint warm edge highlights and deeper gray-brown cracks into the stone, then break the moss into thinner olive clumps with dark roots.",
+  "The phone view leaves a large gap above the pup, and the near ear crowds the face. Center the body in the frame, tighten the crop, and rotate toward the front until both eyes read clearly.",
+  "The stone looks like smooth beige clay. Deepen the warm grey shadows between plates, pick out chipped edges, and add sparse grain on the largest facets.",
+  "The bright yellow-green moss forms thick caps that hide the ear facets. Thin the moss into broken olive patches and reserve the brightest green for the raised tips."
+ ],
+ "kit": "KIT tripo tris 19752 texture (4096, 4096) scale 2.5 size (2.175, 2.02, 2.5)",
+ "keep": true
+}

@@ -4,3 +4,4 @@
 - 2026-12-06 Tripo v3.5 task 01a24c5c-0a08-7599-97c7-e1a9684a4d98 model 01a24c5d-822b-7b4a-8cda-faeec01a84cd (96 s); both hd, 4 views, 20k faces, texture detailed, pbr off
 - 2026-12-06 18:23 post v35: 19854 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 6.7, 'framing': 6.7, 'shape': 7.0, 'colour': 6.3}}, keep=True
 - 2026-12-06 18:23 post v31: 19302 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 7.0, 'framing': 6.7, 'shape': 7.0, 'colour': 6.0}}, keep=True
+- 2026-12-06 rig avian (tripo spec) task 01a24c72-c0a6-7d77-8b09-a3cd3d09b57e model 01a24c73-5cb9-7ef7-81f5-12c363c8723c (40 s) -> v35_rigged.glb

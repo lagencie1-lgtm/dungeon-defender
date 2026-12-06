@@ -1,0 +1,26 @@
+{
+ "id": "pet_leafling",
+ "label": "tripo",
+ "tris": 19830,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The back turns mustard yellow, and a broad pale patch makes it look like a second belly. Repaint the back in leaf green, confine the gold to narrow highlights, and reserve cream for the belly.",
+  "At the game angle, the top leaf overlaps the crown and hides the hooked stem. Lift the blade and tilt it outward until a clear gap shows beneath it at phone size.",
+  "The belly hides one foot at the game angle, making the pet look unbalanced. Spread the feet slightly and bring them forward until both tips break the belly silhouette.",
+  "From the game camera, the top leaf overlaps the crown and hides the gap inside the curved stem. Raise the blade and open the stem curve until a sliver of background shows through at phone size.",
+  "The rear three-quarter views have a broad yellow patch that washes out the crown, and the belly reads grey in the game view. Repaint the back in leaf green, confine gold to narrow edge highlights, and warm the belly to cream.",
+  "The game view leaves excess space above the leaf while one foot disappears behind the belly. Lower the camera pitch slightly to expose both foot tips, then tighten and recenter the crop."
+ ],
+ "kit": "KIT tripo tris 19830 texture (4096, 4096) scale 2.5 size (1.593, 1.865, 2.5)",
+ "keep": true
+}

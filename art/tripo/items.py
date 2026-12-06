@@ -126,6 +126,50 @@ for id, what, brief, rig, h in [
     add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
         style_refs=MONSTER_STYLE)
 
+# --- hero gear (remakes of the primitive Blender gear, art/blender/gear.py; Codex paints the reference first) ---
+GEAR_STYLE = [os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")]
+GLOWNOTE = (" The marked glowing part is painted a bright clean near-white with a soft glow (the game tints it with the "
+            "item's rarity colour). Shown on its own, not worn, ")
+for kind, what, brief, h in [
+    ("sword_long", "a hero's longsword", "A sturdy longsword: dark leather-wrapped wooden grip, a round brass pommel, "
+     "a chunky brass crossguard, a broad polished steel blade with a GLOWING fuller groove down its middle.", 4.5),
+    ("sword_great", "a hero's two-handed greatsword", "A huge broad two-handed greatsword: long leather grip, big brass "
+     "pommel, a wide winged brass crossguard, a very wide thick steel blade with a GLOWING fuller groove.", 6.2),
+    ("sword_twin", "one of a hero's twin short swords", "A short light sword: wrapped grip, small brass guard, a slim "
+     "slightly curved steel blade with a GLOWING fuller groove.", 3.4),
+    ("staff", "a hero's magic staff", "A tall gnarled wooden staff with brass bands, three curling brass claws at the "
+     "top holding a big round GLOWING orb.", 6.2),
+    ("bow", "a hero's recurve bow", "A sturdy wooden recurve bow with a dark leather grip in the middle, brass tips on "
+     "both limbs and a GLOWING bowstring.", 5.0),
+    ("wrench", "a tinkerer hero's giant wrench", "A big chunky iron wrench with a wooden grip wrap, a round iron head "
+     "and a GLOWING jaw piece.", 3.5),
+    ("hat_wizard", "a hero's wizard hat", "A tall floppy purple wizard hat with a wide brim, a brass band and a small "
+     "GLOWING star gem on the front of the band.", 1.75),
+    ("helm", "a hero's knight helmet", "A round steel knight helmet with a dark visor slit, a brass ridge over the top, "
+     "a brass rim and a short GLOWING plume at the back.", 1.8),
+    ("hood", "a hero's ranger hood", "A soft green cloth ranger hood (open face, worn on the back and top of the "
+     "head), a pointed peak at the back and a small GLOWING round clasp on top.", 1.5),
+    ("crown", "a hero's crown", "A small golden crown band with six triangular points and three GLOWING round gems "
+     "around the band.", 0.75),
+    ("goggles", "a tinkerer hero's goggles", "A leather head strap with two round brass goggle rings and GLOWING "
+     "round lenses.", 0.55),
+    ("chestplate", "a hero's steel chestplate", "A steel chest armour with round steel shoulder pauldrons trimmed in "
+     "brass, a dark leather belt with a brass buckle and a GLOWING round emblem on the chest.", 2.1),
+    ("tunic", "a hero's ranger tunic", "A green cloth tunic body with a dark leather belt and brass buckle and a "
+     "GLOWING round emblem on the chest.", 2.1),
+    ("mail", "a hero's chain mail shirt", "A grey chain mail shirt with a brass collar ring, a dark leather belt with "
+     "a brass buckle and a GLOWING round emblem on the chest.", 2.3),
+    ("quiver", "a hero's arrow quiver", "A dark leather and wood quiver with a brass rim, three arrows sticking out "
+     "of the top with GLOWING fletchings.", 3.2),
+    ("pack", "a tinkerer hero's backpack", "A chunky wooden backpack with a brass lid, two iron tanks on its sides, "
+     "a short iron pipe on top and a GLOWING round gauge on the back.", 2.4),
+]:
+    pose = ("upright as if worn by an invisible hero, in a front three-quarter view." if kind not in ("sword_long", "sword_great", "sword_twin",
+            "staff", "bow", "wrench", "quiver") else "standing upright with the handle at the bottom.")
+    add(f"gear_{kind}", group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + pose, height=h, new=True,
+        style_refs=GEAR_STYLE, live=[os.path.join(BL, "gear.py"), "{fbx}", kind])
+
 ORDER = [k for k in ITEMS if k.startswith("tower_") and "lantern" not in k] + ["ranger_archer"] + \
     [k for k in ITEMS if "lantern" in k] + [k for k in ITEMS if k.startswith("pet_")] + \
+    [k for k in ITEMS if k.startswith("gear_")] + \
     [k for k in ITEMS if ITEMS[k]["group"] == "monster"]

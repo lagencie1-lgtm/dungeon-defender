@@ -1,3 +1,4 @@
 - 2026-12-06 19:30 Tripo hd v3.5 single image (painting) task 01a24c9c-d6da-78a0-8f25-81099b44c405 model 01a24c9e-7c59-786d-94ad-fd1ef79bda41
 - 2026-12-06 19:52 Tripo hd v3.5 multiview, views by Tripo, task 01a24cad-e613-7098-ae86-656fabb05abc model 01a24caf-b59f-788f-b601-4a0d958c5e2c
 - 2026-12-06 20:00 renders tripo: 19448 tris
+- 2026-12-06 23:24 post tripo: 19448 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 7.3, 'framing': 7.0, 'shape': 6.7, 'colour': 6.0}}, keep=True

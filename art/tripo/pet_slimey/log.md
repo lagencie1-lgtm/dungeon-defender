@@ -2,3 +2,4 @@
 - 2026-12-06 19:53 Tripo hd v3.5 multiview, views by Tripo, task 01a24cb1-e27f-7a7e-9aea-a5f7c6f26e21 model 01a24cb3-804e-7a04-9735-396113c5f91f
 - right view dropped (off-colour), model from front/left/back
 - 2026-12-06 20:17 renders tripo: 19980 tris
+- 2026-12-06 23:21 post tripo: 19980 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 6.7, 'shape': 7.3, 'colour': 6.3}}, keep=True

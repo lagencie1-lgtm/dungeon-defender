@@ -4,3 +4,4 @@
 | storm_wyvern | v31 | 19302 | 7.0 / 6.7 / 7.0 / 6.0 | - | yes |
 | tower_ranger_l1 | tripo | 19018 | 7.7 / 9.0 / 8.0 / 7.3 | 4.7 / 7.3 / 5.3 / 5.0 | yes |
 | tower_ranger_l2 | tripo | 19574 | 7.3 / 8.0 / 7.3 / 8.0 | 4.3 / 7.3 / 5.3 / 4.3 | yes |
+| pet_slimey | tripo | 19980 | 8.0 / 6.7 / 7.3 / 6.3 | - | yes |

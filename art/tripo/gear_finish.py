@@ -172,8 +172,17 @@ if white:
     glows.append(white)
 elif kind in GEM:
     rel, side = GEM[kind]
-    z = lo.z + H * rel
-    p = hit(Vector((0, side * 10, z)), Vector((0, -side, 0)))
+    p = None
+    # (a jaw or crown can be open at the centre line: try nearby heights, then the other side)
+    for s2 in (side, -side):
+        for dz in (0, -0.06, 0.06, -0.12, 0.12, -0.2, -0.3):
+            z = lo.z + H * min(0.97, max(0.03, rel + dz))
+            p = hit(Vector((0, s2 * 10, z)), Vector((0, -s2, 0)))
+            if p:
+                side = s2
+                break
+        if p:
+            break
     r = 0.075 if kind in WEAPON else max(0.06, min(0.16, max(H, hi.x - lo.x) * 0.06))
     if p:
         glows.append(lib.sphere("Gem", r, (p.x, p.y + side * r * 0.35, p.z), (1, 1, 1), segments=10))

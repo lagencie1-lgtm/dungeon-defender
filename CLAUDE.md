@@ -33,6 +33,6 @@ The rules that matter most for this game:
 - Publish: `powershell -ExecutionPolicy Bypass -File scripts/publish.ps1` (Open Cloud). Never publish from Studio.
 - Art: painted images with Codex (owner's ChatGPT Pro login), 3D models as Blender Python scripts in `art/blender/`
   (see `art/README.md`). Upload with `scripts/upload_art.py`.
-- Tripo: second account first. Before every Tripo job run `python art/tripo/tripo_api.py can model` (or `can rig`); if it
-  says tripo2, run the job with `art/tripo/tripo_api.py` (key in git-ignored `secrets/tripo2/api_key.txt`), else use the
-  Tripo MCP (first account). Each model's log.md names the account.
+- Tripo: second account first, on its web credits: the MCP server `tripo2` (same Tripo MCP URL, logged in as
+  account 2 via /mcp). Use `tripo2` for every job until it runs out of credits, then the MCP server `tripo` (account 1).
+  The REST API key in secrets/tripo2/ spends a separate API wallet (0 credits): don't use it. log.md names the account.

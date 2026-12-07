@@ -1,0 +1,1 @@
+- 2026-12-07 11:09 Tripo hd v3.5 single image (cut from the Codex set sheet), account: tripo1 (Studio/MCP), task 01a24ff7-70d9-7d68-abf0-76d2076111e5 model 01a24ff8-51f5-7801-8af7-8e44e3eb105d

@@ -26,3 +26,4 @@
 | pet_voiddrake | tripo | 19988 | 7.0 / 6.3 / 5.3 / 7.0 | - | yes |
 | ranger_archer | tripo | 19838 | 6.7 / 8.3 / 7.0 / 7.3 | 2.0 / 5.3 / 2.0 / 3.0 | yes |
 | tower_ballista_l1 | tripo | 18988 | 7.7 / 8.7 / 7.0 / 9.0 | 7.0 / 8.0 / 5.7 / 3.7 | yes |
+| tower_ballista_l2 | tripo | 19644 | 8.0 / 9.0 / 8.3 / 8.0 | 5.7 / 7.7 / 4.7 / 4.3 | yes |

@@ -66,7 +66,10 @@ for level, (size, base, glow, more, h) in enumerate([
 for pet in ("babydragon", "crystalowl", "emberfox", "glowbug", "leafling", "minigolem", "mosskitten", "phoenix",
             "slimey", "starunicorn", "stonepup", "voiddrake"):
     add(f"pet_{pet}", group="pet", kind="pet", what=f"a cute companion pet: the {pet}",
-        painting=os.path.join(REF, "batch2", f"pet_{pet}.png"), height=2.5)
+        painting=os.path.join(REF, "batch2", f"pet_{pet}.png"), height=2.5,
+        # the live pets: hand-built with the sculpt kit (Art.Models pet_*), the Baby Dragon has its own script
+        live=[os.path.join(BL, "pet_dragon.py"), "{fbx}"] if pet == "babydragon" else
+        [os.path.join(BL, "pets_hand.py"), "{fbx}", pet])
 
 # --- new monsters for maps 4 and 5 (Lemp 2026-12-06: flying ones, invisible ones) ---
 MONSTER_STYLE = [os.path.join(REF, "goblin.png"), os.path.join(REF, "imp.png"), os.path.join(REF, "boss_goblin_king.png")]
@@ -132,17 +135,17 @@ GLOWNOTE = (" The marked glowing part is painted a bright clean near-white with 
             "item's rarity colour). Shown on its own, not worn, ")
 for kind, what, brief, h in [
     ("sword_long", "a hero's longsword", "A sturdy longsword: dark leather-wrapped wooden grip, a round brass pommel, "
-     "a chunky brass crossguard, a broad polished steel blade with a GLOWING fuller groove down its middle.", 4.5),
+     "a chunky brass crossguard, a broad polished steel blade with a GLOWING fuller groove down its middle.", 4.6),
     ("sword_great", "a hero's two-handed greatsword", "A huge broad two-handed greatsword: long leather grip, big brass "
-     "pommel, a wide winged brass crossguard, a very wide thick steel blade with a GLOWING fuller groove.", 6.2),
+     "pommel, a wide winged brass crossguard, a very wide thick steel blade with a GLOWING fuller groove.", 6.6),
     ("sword_twin", "one of a hero's twin short swords", "A short light sword: wrapped grip, small brass guard, a slim "
      "slightly curved steel blade with a GLOWING fuller groove.", 3.4),
     ("staff", "a hero's magic staff", "A tall gnarled wooden staff with brass bands, three curling brass claws at the "
      "top holding a big round GLOWING orb.", 6.2),
     ("bow", "a hero's recurve bow", "A sturdy wooden recurve bow with a dark leather grip in the middle, brass tips on "
-     "both limbs and a GLOWING bowstring.", 5.0),
+     "both limbs and a GLOWING bowstring.", 4.6),
     ("wrench", "a tinkerer hero's giant wrench", "A big chunky iron wrench with a wooden grip wrap, a round iron head "
-     "and a GLOWING jaw piece.", 3.5),
+     "and a GLOWING jaw piece.", 3.4),
     ("hat_wizard", "a hero's wizard hat", "A tall floppy purple wizard hat with a wide brim, a brass band and a small "
      "GLOWING star gem on the front of the band.", 1.75),
     ("helm", "a hero's knight helmet", "A round steel knight helmet with a dark visor slit, a brass ridge over the top, "

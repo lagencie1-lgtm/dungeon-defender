@@ -3,5 +3,5 @@
  "label": "tripo",
  "tris": 19302,
  "kit": "KIT tripo tris 19302 texture (4096, 4096) scale 2.5 size (1.955, 1.42, 2.5)",
- "live": false
+ "live": true
 }

@@ -2,20 +2,20 @@
  "id": "veil_goblin",
  "label": "mv35",
  "scores": {
-  "phone": 6.3,
-  "framing": 8.0,
-  "shape": 5.3,
-  "style": 7.7
+  "phone": 5.7,
+  "framing": 8.3,
+  "shape": 4.3,
+  "style": 8.0
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The oversized hood and flared, calf-length cape give him a caster silhouette from the side and back. Lengthen the torso, narrow the shoulders and sleeves, and cut the cape to a tapered, split hem that leaves the legs visible.",
-  "The steep camera buries the eyes under the hood, and the exposed skin reads mustard yellow. Pull the brow edge back, sharpen the eye openings, shift the skin to muted grey-green, and repaint the magenta cloak dark violet with a thin, cool silver edge.",
-  "The round gold pommels and bulbous sheaths read as belt pouches at phone size. Angle both sheathed daggers outward at the hips and give each a hooked sheath profile and a flattened pommel.",
-  "The oversized hood, broad cape flare, and chunky cuffs make him read as a little mage from the side and rear. Lengthen the torso, taper the sleeves and cuffs, and pull the cape closer to the hips while keeping the relaxed A-pose.",
-  "The raspberry cloak, cream trim, and yellow-green skin miss the Veil Goblin palette. Paint the cloth deep violet, cool the skin to green-grey, and use a thin silver edge with a few bright catches that survive the overhead phone view.",
-  "The matching gold knobs at the hips look like potion stoppers at phone size. Give both sheathed daggers short angled grips, distinct guards, and visibly curved scabbards that clear the tunic silhouette in three-quarter views."
+  "Magenta dominates every angle, and the cream trim and yellow-green skin make the palette feel warm. Repaint the hood, cloak and scarf in dark slate grey, give the cloak a thin icy teal edge that stays visible at phone size, shift the skin to muted green-grey, and reserve purple for a small accent.",
+  "The oversized drooping hood, short torso and flared cape give him a caster silhouette in profile and from behind. Lengthen and slim the torso, taper the sleeves, bring the cape closer to the body, and lift the hood rim enough to expose both narrow eyes from the game camera. Keep the arms relaxed and slightly clear of the hips.",
+  "The belt weapons read as round gold knobs over leather pouches at phone size. Give each dagger a short wrapped grip, a compact guard and a clearly hooked sheath, then angle both outward slightly so the pair reads from the front and three-quarter views.",
+  "The magenta cloak and yellow-green skin miss the Sunken Crypt palette from every angle. Repaint the cloak dark slate grey and the skin muted green-grey. Add a narrow, high-contrast cold teal rim along the hood and cape hem, and reserve dark purple for the scarf.",
+  "The oversized hood, bulky cuffs, and broad cape make the silhouette read as a stocky caster, especially from behind. Lengthen and narrow the torso, taper the sleeves, and cut the cape closer to the body while keeping the arms low with a visible gap at each side.",
+  "The belt weapons read as orange pouches with gold knobs at phone size. Angle both small curved sheaths outward against the thighs and give each dagger a distinct dark grip and short metal guard so the pair reads clearly from the game camera."
  ]
 }

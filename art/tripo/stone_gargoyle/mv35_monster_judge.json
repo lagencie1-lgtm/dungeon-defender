@@ -1,0 +1,21 @@
+{
+ "id": "stone_gargoyle",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.0,
+  "framing": 8.0,
+  "shape": 6.0,
+  "style": 6.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The pink-beige body reads as terracotta, and the mustard patches look like dripped paint. Repaint the stone slate-blue grey with cool highlights and dark fracture lines. Use irregular olive-green moss with brighter green edges.",
+  "The bent, staggered legs give it a standing stance, and the nearer claw crowds the torso. Hang both legs straight beneath the hips, level the feet, and move the forearms outward so the foot gap and belly stay clear from the game camera.",
+  "The long curved horns and fleshy wing surfaces make the silhouette too close to the fire imp. Shorten and thicken the horns, spread the wings flatter to either side, and paint broad chips and angular value blocks along the wing ribs.",
+  "The rosy beige body reads as clay, and the mustard patches look like drips. Repaint the stone in cool slate grey with blue-grey shadows. Use fewer, irregular olive-green moss patches on upward-facing ledges and keep the amber eyes as the strongest warm accent.",
+  "The bent, splayed legs make the gargoyle look planted. Hang both legs straight beneath the hips and space the clawed feet so a clear gap survives the elevated gameplay camera.",
+  "The wings curl down and crowd the shoulders in the gameplay view. Spread them farther to either side in a flatter plane behind the torso and simplify each trailing edge into two broad scallops that read at phone size."
+ ]
+}

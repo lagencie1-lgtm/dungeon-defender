@@ -1,0 +1,21 @@
+{
+ "id": "thunder_roc",
+ "label": "img3",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.3,
+  "shape": 6.0,
+  "style": 7.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The chest looks shallow in profile, and the tall crest makes the head compete with the torso. Deepen the breastbone, broaden the upper chest beneath the pauldrons, and shorten the crest while keeping its jagged silhouette.",
+  "The wings spread level in the front view, but at the game angle they read as a steep diagonal with scalloped, fan-like edges. Bring the wings closer to a single plane in the hover pose and use fewer, longer outer primaries to preserve the broad span at phone size.",
+  "The downward head tilt hides most of the glowing eyes and makes the golden beak read as a narrow point. Raise the face slightly, thicken the nearly closed upper beak into a clear hook, and keep a thin electric-blue eye slit visible under the frowning brow.",
+  "The torso lacks boss mass. From the side, the chest is shallow, and from the front the talons compete with it for visual weight. Deepen the ribcage, broaden the armored shoulders, and carry the chest plate farther down the breast.",
+  "The pale ruff and tall crest make the head read too large, while the beak looks like a pointed wedge at phone size. Tighten the ruff, shorten the crest while keeping its jagged outline, and sculpt a thick, closed beak with a pronounced downward hook.",
+  "The wings are level head-on, but the game camera turns them into a steep diagonal, and the short, evenly stepped primaries make each wing look like a fan. Lengthen the outer wing, taper the primaries toward the tips, and tune the hover pose so the span reads closer to horizontal from the game camera."
+ ]
+}

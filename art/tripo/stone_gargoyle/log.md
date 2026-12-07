@@ -13,3 +13,7 @@
 - 2026-12-07 17:23 retexture from Codex Sol grey recolour, account: tripo1 (Studio/MCP), task 01a2514e-593c-7f33-ba90-71269b854fde model 01a2514f-2349-7203-a741-d1d231f0a56a -> col_tripo.glb
 - 2026-12-07 17:25 renders col: 19978 tris
 - 2026-12-07 17:28 Tripo rig avian (tripo spec) of col, account: tripo1 (Studio/MCP), task 01a25151-436c-7821-859d-7d8ffa1cfd60 model 01a25155-44f4-7e81-85e1-1b1595e762ed -> col_rigged.glb
+- monster judge col ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.7, 'shape': 7.0, 'style': 6.0}
+- monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.0, 'framing': 8.0, 'shape': 6.0, 'style': 6.3}
+- 2026-12-07 17:19 map palette recolour painting by gpt-6.2-sol -> hero_colour.png
+- 2026-12-07 21:11 WINNER col (grey) 28.4 vs mv35 27.3, new palette brief

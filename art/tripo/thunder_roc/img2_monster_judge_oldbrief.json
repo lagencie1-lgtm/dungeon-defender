@@ -1,0 +1,21 @@
+{
+ "id": "thunder_roc",
+ "label": "img2",
+ "scores": {
+  "phone": 7.3,
+  "framing": 7.3,
+  "shape": 5.3,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The wings look short and droop at the ends. Lengthen the outer wings, keep their leading edges nearly level from shoulder to tip, and fit the longer silhouette in the gameplay camera with less empty space around it.",
+  "The oversized feet and tall crest overpower the torso, giving the Roc juvenile proportions. Broaden the shoulders, deepen the rib cage in profile, and shrink the head and crest relative to the chest. Keep the talons thick but bring them closer beneath the body.",
+  "At phone size, it reads as a blue eagle before it reads as a storm boss. Deepen the hook on the closed beak, sharpen the painted cyan under the frown, and give the small wingtip crystals and crown feathers crisp violet-blue highlights that stand out against the navy plumage.",
+  "The oversized feet and compact torso make it read like a mascot. Broaden the shoulders, deepen the ribcage through the side and rear views, and shrink the head and crest relative to the chest. Give the nearly closed beak a heavier downward hook.",
+  "The wings read as short, scalloped fans in the turntable, and their diagonal in the phone view weakens the level hover pose. Extend the outer wings, keep the leading edges level in the gameplay view, and use longer primaries to carry the silhouette outward.",
+  "The pale violet crest and wing stones read as ice, and the blue eyes get lost under the brow at phone size. Paint electric-blue cores into the eyes and crest, add violet lightning-shaped accents along the crest, and move the small crystals to the actual wing tips."
+ ]
+}

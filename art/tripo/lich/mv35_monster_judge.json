@@ -2,20 +2,20 @@
  "id": "lich",
  "label": "mv35",
  "scores": {
-  "phone": 8.0,
-  "framing": 7.7,
-  "shape": 6.0,
-  "style": 7.0
+  "phone": 7.7,
+  "framing": 7.3,
+  "shape": 5.0,
+  "style": 7.3
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The floating spellbook is missing. Add a chunky open book hovering beside the free hand, with green-lit pages and a clear gap between the book and sleeve so it reads on a phone.",
-  "The boss loses width in profile, and the staff skull overlaps the Lich's face at several angles. Broaden the mantle front to back, flare the hem around a wider planted stance, and shift the upright staff farther outboard and slightly back.",
-  "Bright magenta robes and a reddish-brown crown weaken the crypt-king look. Repaint the robes in deep violet and near-black with broad hand-painted highlights, make the crown charcoal iron with cool edge wear, and give the eye sockets bright teal cores.",
-  "The floating spellbook is missing, and the staff topper reads as a solid lime skull. Add an open book beside the free hand and give the skull crystal a pale luminous core with bright green facets. Keep both props clear of the face at the gameplay angle.",
-  "The bright magenta robes and reddish-brown crown miss the Sunken Crypt palette. Repaint the robe in deep violet with near-black layers and broad gold edging, shade the crown in charcoal iron, and shift the eye glow to teal so it stands apart from the green gems.",
-  "The drooping free arm and mostly hidden feet weaken the boss stance, and the staff skull masks the face in the staff-side profile. Broaden the mantle, lift the free arm into a neutral A-pose, expose both widely planted feet beneath the flared hem, and move the upright staff slightly outward and rearward."
+  "Bright magenta robes and orange-gold trim dominate every angle, and the reddish crown reads as leather. Repaint the robes charcoal and dark slate, confine purple to the lining, mute the trim to aged gold and bone, and give the crown a dark iron finish.",
+  "The wide hem gives the model bulk, but the short torso and narrow stance make it look squat. Lengthen the ribcage and robe, broaden the mantle, and plant the feet farther apart with the free arm angled slightly outward.",
+  "The floating spellbook is missing, and the staff skull crowds the face at the gameplay angle. Add a chunky open book beside the free hand, move the upright staff farther outboard, and give the eyes, book, and translucent skull crystal a cold teal-green glow.",
+  "Hot magenta cloth, bright gold edging, and a reddish crown make him read as a carnival skeleton king. Repaint the robe charcoal and dark slate with restrained plum accents, use muted bone and dull gold for the trim, and give the crown a dark iron finish.",
+  "The wide hem does most of the work, while the narrow rib cage and short visible legs make him feel squat. Broaden the shoulder mantle, lengthen the torso, and plant the feet farther apart with both clearly visible below the hem.",
+  "The missing spellbook and solid lime staff skull weaken the sorcerer read. Float a compact green spellbook beside the free hand, give the staff skull faceted crystal planes with a bright green core, and shift the eye glow toward cold teal."
  ]
 }

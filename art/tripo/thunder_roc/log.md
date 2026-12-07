@@ -16,3 +16,11 @@
 - monster judge img2 ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 7.3, 'shape': 5.3, 'style': 7.0}
 - 2026-12-07 17:13 Tripo rig avian (tripo spec), account: tripo1 (Studio/MCP), task 01a25144-02d5-75cc-8b64-f7e5cd34a697 model 01a25144-8b0e-71b7-8c09-cfce51e28393 -> img2_rigged.glb
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 7.0, 'shape': 4.0, 'style': 8.0}
+- 2026-12-07 20:54 hero painting by gpt-6.2-sol
+- 2026-12-07 20:55 boss hero painting by gpt-6.2-sol (armour plates, storm crest, heavy talons, wingtip lightning) -> hero.png / hero_v3.png
+- 2026-12-07 20:57 Tripo hd v3.5 single image from Codex Sol boss painting, account: tripo2 (Studio/MCP, owner 13257193), task 01a25213-962b-7333-a5b1-8c50895ae549 model 01a25214-91a2-7f3c-9ab0-0d768d8ae7bd -> img3_tripo.glb
+- 2026-12-07 20:59 Tripo rig avian (tripo spec), account: tripo2 (Studio/MCP, owner 13257193), task 01a25214-e932-72cc-a689-14877e42cae9 model 01a25216-9fbc-7271-93f2-1329f2b3b11c -> img3_rigged.glb
+- 2026-12-07 21:07 renders img3: 19324 tris
+- monster judge img3 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.3, 'shape': 6.0, 'style': 7.7}
+- monster judge img2 ['gpt-6.2-sol']: {'phone': 6.7, 'framing': 7.0, 'shape': 5.0, 'style': 7.3}
+- 2026-12-07 21:11 WINNER img3 (boss) 28.7 vs img2 26.0, boss brief

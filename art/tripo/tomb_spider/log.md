@@ -13,3 +13,7 @@
 - 2026-12-07 17:23 retexture from Codex Sol slate recolour, account: tripo1 (Studio/MCP), task 01a2514e-5d09-7bc2-9ef3-4d582f9a833b model 01a2514f-3be7-7921-8f25-212a244520a2 -> col_tripo.glb
 - 2026-12-07 17:28 renders col: 19276 tris
 - 2026-12-07 17:28 Tripo rig octopod (tripo spec) of col, account: tripo1 (Studio/MCP), task 01a25151-455f-7b62-8fc3-915efc5423f3 model 01a25155-400d-7e60-a4b9-5ce190c41cfd -> col_rigged.glb
+- monster judge col ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.3, 'shape': 6.0, 'style': 6.0}
+- monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 7.7, 'shape': 5.0, 'style': 7.7}
+- 2026-12-07 17:19 map palette recolour painting by gpt-6.2-sol -> hero_colour.png
+- 2026-12-07 21:11 col lost to mv35 on style (dark and flat on phone); brighter repaint hero_colour2.png next

@@ -10,3 +10,11 @@
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 8.0, 'framing': 7.7, 'shape': 6.0, 'style': 7.0}
 - monster judge t2m ['gpt-6.2-sol']: {'phone': 7.0, 'framing': 7.0, 'shape': 5.0, 'style': 6.0}
 - 2026-12-07 18:38 import mv35_tripo.glb into account 2 for the recolour retexture, account: tripo2 (Studio/MCP, owner 13257193), task 01a25194-f9e6-7c80-8876-93f8b650255c model 01a25195-28d8-7305-b14b-0e896e9e147b
+- 2026-12-07 20:54 colour repaint (map palette) by gpt-6.2-sol
+- 2026-12-07 20:55 Map 5 recolour painting by gpt-6.2-sol -> hero_colour.png
+- 2026-12-07 20:57 retexture from Codex Sol Map 5 recolour, account: tripo2 (Studio/MCP, owner 13257193), task 01a25213-8906-779a-9c5c-7326630bb417 model 01a25214-5893-7d8c-8e08-8b582a7f6a78 -> col_tripo.glb
+- 2026-12-07 20:58 Tripo rig biped (tripo spec), account: tripo2 (Studio/MCP, owner 13257193), task 01a25214-e131-7d70-b5cf-9f0d6904c256 model 01a25215-1209-7e0d-9a4e-56b689ff3025 -> col_rigged.glb
+- 2026-12-07 21:02 renders col: 19986 tris
+- monster judge col ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 8.0, 'shape': 6.0, 'style': 5.3}
+- monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.3, 'shape': 5.0, 'style': 7.3}
+- 2026-12-07 21:11 col lost to mv35 on style (dark and flat on phone); brighter repaint hero_colour2.png next

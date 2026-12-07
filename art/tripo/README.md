@@ -35,3 +35,25 @@ pbr (Roblox SurfaceAppearance would need more texture memory on phones).
 ## Results
 
 `RESULTS.md`: id | label | triangles | Tripo scores | live scores | kept.
+
+## Monster variants (Lemp 2026-12-07: "keep all 3 versions and use them in different maps")
+
+Rigged, game-ready GLBs in `variants/`. Each variant is its own enemy. Not uploaded yet (wait for Lemp's "upload").
+
+| file | source | colours | map |
+|---|---|---|---|
+| tomb_spider_crypt.glb | tomb_spider/rb_rigged.glb | slate, bone bands, teal eyes (full rebuild) | Map 5 Sunken Crypt |
+| lich_crypt.glb | lich/rb_rigged.glb | black/slate robes, bone, teal light, holds the spellbook | Map 5 Sunken Crypt |
+| veil_goblin_crypt.glb | veil_goblin/rb_rigged.glb | slate hood, teal edge, grey-green skin | Map 5 Sunken Crypt |
+| tomb_spider_ember.glb | tomb_spider/mv35_rigged.glb | magenta/red, orange cuffs | a later warm map (Lemp: "the redish version perhaps in another map later") |
+| lich_ember.glb | lich/mv35_rigged.glb | magenta robes, gold trim | a later warm map |
+| veil_goblin_ember.glb | veil_goblin/mv35_rigged.glb | magenta hood, orange leather | a later warm map |
+| tomb_spider_ash.glb | tomb_spider/col_rigged.glb | dark slate (retexture, flatter) | spare variant for a later map |
+| lich_ash.glb | lich/col_rigged.glb | dark slate (retexture, no book) | spare variant for a later map |
+| veil_goblin_ash.glb | veil_goblin/col_rigged.glb | dark slate (retexture) | spare variant for a later map |
+| stone_gargoyle_storm.glb | stone_gargoyle/col_rigged.glb | grey stone, moss | Map 4 Stormspire Cliffs |
+| thunder_roc_boss.glb | thunder_roc/img3_rigged.glb | armoured storm boss | Map 4 Stormspire Cliffs boss |
+
+Blind judge totals (of 40) in each `log.md` and on `colour_round_sheet.png`: crypt 27.7 / 26.0 / 26.3, ember 27.7 / 27.3 / 26.3,
+ash 27.0 / 26.6 / 23.7, gargoyle 28.4, Roc boss 28.7. The pink gargoyle (`stone_gargoyle/mv35_rigged.glb`) and the
+older Roc (`thunder_roc/img2_rigged.glb`) are still in their folders if a map wants them.

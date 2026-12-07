@@ -15,3 +15,4 @@
 | pet_phoenix | tripo | 19626 | 8.0 / 7.3 / 6.3 / 7.0 | - | yes |
 | pet_starunicorn | tripo | 19302 | 5.3 / 5.0 / 5.0 / 6.0 | - | yes |
 | pet_stonepup | tripo | 19752 | 8.0 / 6.0 / 7.7 / 6.3 | - | yes |
+| gear_bow | tripo | 18528 | 8.3 / 8.0 / 7.0 / 6.0 | 2.7 / 5.0 / 2.0 / 5.0 | yes |

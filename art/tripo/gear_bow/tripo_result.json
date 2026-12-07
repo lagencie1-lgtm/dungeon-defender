@@ -1,0 +1,32 @@
+{
+ "id": "gear_bow",
+ "label": "tripo",
+ "tris": 18528,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.0,
+   "shape": 7.0,
+   "colour": 6.0
+  },
+  "live": {
+   "phone": 2.7,
+   "framing": 5.0,
+   "shape": 2.0,
+   "colour": 5.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The limbs look broad and scooped, especially below the grip. Slim the limb faces and taper them smoothly into the tips to recover the painting\u2019s slender S-curves.",
+  "The wood reads as pale tan and the caps as dull ochre. Paint long honey-orange grain strokes along the limbs and give each cap a crisp yellow-gold rim highlight.",
+  "The string reads as a thick grey rope. Narrow it to a clean line that stays visible at phone size, remove the spiral shading and tint it warm ivory.",
+  "The limbs flare into broad paddles near the grip, making the bow look squat. Narrow both shoulders and carry the taper smoothly into the recurved tips.",
+  "The upper gold cap reads as a rounded knob. Sculpt a pointed hook with a concave inner edge and echo that profile on the lower cap.",
+  "The wood looks peach and the gold looks tan at phone size. Paint amber grain strokes along the limbs and give the caps crisp yellow-gold edge highlights."
+ ],
+ "kit": "KIT tripo tris 18528 texture (4096, 4096) scale 5.0 size (1.074, 1.874, 5.0)",
+ "keep": true
+}

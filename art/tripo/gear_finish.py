@@ -70,6 +70,52 @@ def slice_width(z):
     return (max(xs) - min(xs)) if xs else 0.2
 
 
+def painted_white():
+    """the faces the painting colours near-white (the paintings mark the glowing gem, lens, emblem, plume or
+    fletching that way): copied a hair outwards as the glow part, so it sits exactly on the painted gem"""
+    import bmesh
+    import numpy as np
+    paint = os.path.join(os.path.dirname(os.path.abspath(src)), os.path.basename(src)[:-4] + "_paint.png")
+    img = bpy.data.images.load(paint)
+    w, h = img.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    top = float(px[..., :3].max())   # (the kit paint is darker than the painting: white is relative)
+    uv = body.data.uv_layers.active.data
+    keep = []
+    for poly in body.data.polygons:
+        u = sum(uv[i].uv.x for i in poly.loop_indices) / poly.loop_total
+        v = sum(uv[i].uv.y for i in poly.loop_indices) / poly.loop_total
+        r, g, b = px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]
+        if min(r, g, b) > top * 0.86 and max(r, g, b) - min(r, g, b) < top * 0.12:
+            keep.append(poly.index)
+    print("WHITE candidates", len(keep), "of", len(body.data.polygons), "img", w, h)
+    if len(keep) < 6:
+        return None
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.faces.ensure_lookup_table()
+    keep_set = set(keep)
+    # drop specks: a kept face needs at least two kept neighbours
+    def nb(f):
+        return sum(1 for e in f.edges for o in e.link_faces if o is not f and o.index in keep_set)
+    keep_set = {i for i in keep_set if nb(bm.faces[i]) >= 1}
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep_set], context="FACES")
+    for vert in bm.verts:
+        vert.co += vert.normal * 0.012
+    me = bpy.data.meshes.new("glow")
+    bm.to_mesh(me)
+    bm.free()
+    for i in range(len(me.uv_layers) - 1, -1, -1):
+        me.uv_layers.remove(me.uv_layers[i])
+    me.materials.clear()
+    obj = bpy.data.objects.new("glow", me)
+    bpy.context.scene.collection.objects.link(obj)
+    print("WHITE faces", len(keep_set))
+    return obj
+
+
 glows = []
 if kind in ("sword_long", "sword_great"):  # (the curved twin blade gets a gem on its guard instead)
     # the fuller: short glowing segments down the middle of the blade on both flat faces, over its upper part (one per
@@ -104,7 +150,8 @@ if kind in ("sword_long", "sword_great"):  # (the curved twin blade gets a gem o
                 p = hit(Vector((cx, side * 10, z)), Vector((0, -side, 0)))
                 if p:
                     glows.append(lib.box("Fuller", (wide * 0.16, 0.03, step * 1.02), (cx, p.y + side * 0.012, z), (1, 1, 1)))
-elif kind == "staff":
+elif kind == "staff" and not (glows.append(painted_white()) or glows[-1]):
+    glows.pop()
     # the orb: a glowing ball over the painted one at the top
     top = [v.co for v in body.data.vertices if v.co.z > hi.z - H * 0.12]
     ctr = sum(top, Vector()) / len(top)
@@ -120,7 +167,10 @@ elif kind == "bow":
     string = lib.cylinder("String", 0.025, d.length, (mid.x, mid.y, mid.z), (1, 1, 1), vertices=6)
     string.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     glows.append(string)
-if kind in GEM:
+white = painted_white() if kind in GEM and kind not in WEAPON else None
+if white:
+    glows.append(white)
+elif kind in GEM:
     rel, side = GEM[kind]
     z = lo.z + H * rel
     p = hit(Vector((0, side * 10, z)), Vector((0, -side, 0)))

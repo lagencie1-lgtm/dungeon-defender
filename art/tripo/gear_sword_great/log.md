@@ -1,3 +1,4 @@
 - 2026-12-06 23:24 hero painting by gpt-6.2-astra
 - 2026-12-06 23:35 Tripo hd v3.5 single image (Codex painting) task 01a24d7c-2da6-787f-8cee-58ead722391f model 01a24d7c-d1d9-772c-89d7-1d46b6ab9877
 - 2026-12-07 00:01 renders tripo: 17788 tris
+- 2026-12-07 04:25 post tripo: 17788 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 8.7, 'shape': 8.0, 'colour': 7.0}, 'live': {'phone': 3.3, 'framing': 7.0, 'shape': 2.0, 'colour': 3.0}}, keep=True

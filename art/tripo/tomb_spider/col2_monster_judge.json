@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "col2",
+ "scores": {
+  "phone": 7.3,
+  "framing": 7.7,
+  "shape": 5.7,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The rear feet ride high and several legs overlap at the gameplay angle, making eight legs hard to count. Plant all eight feet on one ground plane and stagger the knees and feet so each pair has its own gap in the silhouette.",
+  "The abdomen sits high and reads as a round shell in profile. Lower and flatten it, then carry the bone-white skull farther over the crown so it stays recognizable from more angles.",
+  "The uniform powder blue and smooth shading make it look like a molded toy beside the hand-painted roster. Repaint the body in cold dark slate-grey with broad painted highlights on the tufts, keep purple to small markings, and make the teal-green eyes the brightest color accent.",
+  "The rear feet look suspended in the turntable, giving the spider a tipped-forward pose. Plant all eight feet on one ground plane and lower and flatten the abdomen to give it a heavier stance.",
+  "The thick legs bunch together in the front and side views, making it hard to count four per side at phone size. Fan the legs farther apart and stagger the knee heights and foot positions so each pair has a distinct silhouette.",
+  "The soft blue shading and broad cream cuffs make it look like a plush toy. Paint the body in cold dark slate-grey with sharper hand-painted highlights on the tufts, darken and narrow the cuffs, and give the bone-white skull and teal-green eyes the strongest contrast."
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "rb",
+ "scores": {
+  "phone": 6.7,
+  "framing": 7.3,
+  "shape": 6.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "At the gameplay angle, the staff skull crowds the Lich\u2019s face and steals the focal point. Move the upright staff farther outboard and slightly back, then brighten the teal eye sockets so the face reads first at phone size.",
+  "The wide collar and flared hem frame a squat torso, and the arms read as mid-cast. Lengthen the ribcage and lower robe, widen the planted stance, and lower both elbows into a relaxed A-pose. Keep the grimoire floating clear of the body.",
+  "The flat slate cloth, chunky gold fittings, and mint-green crystal feel dull beside the painted roster. Paint broad blue-slate highlights into the robe folds, mute the gold, and give the crystal and green book crisp teal highlights with a little reflected light on nearby bone.",
+  "The staff reads beside the body head-on, but the game camera projects its oversized skull over the near shoulder and crowds the crowned face. Move the grip and staff base outward together, keep the shaft upright, and shrink the skull slightly until there is a clear gap at phone size.",
+  "The oversized head, short torso and bunched sleeves make the Lich look squat. Lengthen the ribcage and robe, lower the raised book-side elbow into a relaxed A-pose, and widen the planted stance so the feet support the flared hem from front and rear.",
+  "The robe collapses into near-black from behind, while the crystal reads as flat mint-green stone. Paint broad slate highlights along the mantle and robe folds, brighten the eyes and crystal sockets with concentrated teal, and shift the book cover from blue-gray to deep green."
+ ]
+}

@@ -18,3 +18,15 @@
 - monster judge col ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 8.0, 'shape': 6.0, 'style': 5.3}
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.3, 'shape': 5.0, 'style': 7.3}
 - 2026-12-07 21:11 col lost to mv35 on style (dark and flat on phone); brighter repaint hero_colour2.png next
+- 2026-12-07 21:13 colour repaint (map palette, bright) by gpt-6.2-sol -> hero_colour2.png
+- 2026-12-07 21:14 bright map-palette recolour by gpt-6.2-sol -> hero_colour2.png
+- 2026-12-07 21:16 retexture from Codex Sol bright recolour, account: tripo2 (Studio/MCP, owner 13257193), task 01a25224-ed3d-7659-94af-0993f7983503 model 01a25225-c329-73a9-81cb-4a5aee5d6843 -> col2_tripo.glb
+- 2026-12-07 21:17 Tripo rig biped (tripo spec), account: tripo2 (Studio/MCP, owner 13257193), task 01a25226-2abe-793e-8d6f-785bd9dcb94f model 01a25226-5d99-759b-b2a5-96887d3f5a2b -> col2_rigged.glb
+- 2026-12-07 21:23 renders col2: 19986 tris
+- monster judge col2 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.7, 'shape': 5.7, 'style': 5.0}
+- 2026-12-07 21:27 col2 (bright retexture) lost too: retexture gives flat fills; rebuild from hero_colour.png next (label rb)
+- 2026-12-07 21:32 Tripo hd v3.5 single image from the Codex Sol map-palette recolour (acct 2 out of credits), account: tripo1 (Studio/MCP), task 01a25232-5f81-798a-b0ec-d6fadce7b70e model 01a25233-a450-7d82-848d-31dd1b067c45 -> rb_tripo.glb
+- 2026-12-07 21:32 Tripo rig biped (tripo spec), account: tripo1 (Studio/MCP), task 01a25234-74ae-7d2f-98b8-451d1871be15 model 01a25234-b142-7b23-ab5e-2d7726acfce7 -> rb_rigged.glb
+- 2026-12-07 21:34 renders rb: 19854 tris
+- monster judge rb ['gpt-6.2-sol']: {'phone': 6.7, 'framing': 7.3, 'shape': 6.0, 'style': 6.0}
+- 2026-12-07 21:38 rb judged 26.0, col 26.6, mv35 (magenta) 27.3; rb has the spellbook; owner decides

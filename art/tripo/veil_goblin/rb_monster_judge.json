@@ -1,0 +1,21 @@
+{
+ "id": "veil_goblin",
+ "label": "rb",
+ "scores": {
+  "phone": 6.0,
+  "framing": 8.3,
+  "shape": 6.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The tall pointed hood, flared cape and squat legs give him a caster silhouette, especially from the side and rear. Lower the hood peak, taper the cape closer to the hips, lengthen the torso and slim the sleeves.",
+  "At the phone camera angle, the paired daggers read as pale belt fittings. Angle both sheaths outward at the hips and give each a curved profile, a dark grip and a compact guard that project past the tunic.",
+  "The dusty palette and soft shading flatten the face and cloth compared with the painted roster. Paint clearer slate highlights across the hood folds, add a few cool teal glints along the trim and brighten the green-grey brow around narrower eyes so the glare survives at phone size.",
+  "From the phone camera, the hood brim swallows the eyes and leaves the teal trim as the strongest feature. Raise the front brim slightly and paint a brighter green-grey plane around the narrow eyes so the glare reads at gameplay size.",
+  "The oversized hood, broad cape, and short torso make the side and rear views read as a squat caster. Lengthen the torso, taper the sleeves and cape, and angle the two curved sheaths outward just enough to break the hip silhouette.",
+  "The grey-green skin, muddy leather, and subdued shading look drab beside the reference monsters. Push the skin toward a richer olive, warm the leather highlights, and paint broader light and shadow shapes into the slate cloth."
+ ]
+}

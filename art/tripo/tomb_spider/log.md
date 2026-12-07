@@ -17,3 +17,16 @@
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 7.7, 'shape': 5.0, 'style': 7.7}
 - 2026-12-07 17:19 map palette recolour painting by gpt-6.2-sol -> hero_colour.png
 - 2026-12-07 21:11 col lost to mv35 on style (dark and flat on phone); brighter repaint hero_colour2.png next
+- 2026-12-07 21:12 colour repaint (map palette, bright) by gpt-6.2-sol -> hero_colour2.png
+- 2026-12-07 21:13 import mv35_tripo.glb into account 2 for the bright recolour, account: tripo2 (Studio/MCP, owner 13257193), task 01a25222-d74d-71b5-8676-d2c47b13a44c model 01a25222-f660-7cb9-8d80-d3eeae28ed4a
+- 2026-12-07 21:14 bright map-palette recolour by gpt-6.2-sol -> hero_colour2.png
+- 2026-12-07 21:16 retexture from Codex Sol bright recolour, account: tripo2 (Studio/MCP, owner 13257193), task 01a25224-e683-72ac-a44b-4da8bf928c91 model 01a25225-8b25-7af2-8181-6bc478855e44 -> col2_tripo.glb
+- 2026-12-07 21:17 Tripo rig octopod (tripo spec), account: tripo2 (Studio/MCP, owner 13257193), task 01a25226-2670-7a1d-89ce-64dfef05876b model 01a25226-842b-7314-ab64-0de864afd44a -> col2_rigged.glb
+- 2026-12-07 21:20 renders col2: 19276 tris
+- monster judge col2 ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 7.7, 'shape': 5.7, 'style': 5.0}
+- 2026-12-07 21:27 col2 (bright retexture) lost too: retexture gives flat fills; rebuild from hero_colour.png next (label rb)
+- 2026-12-07 21:31 Tripo hd v3.5 single image from the Codex Sol map-palette recolour, account: tripo2 (Studio/MCP, owner 13257193), task 01a25231-6a4a-7d46-98f2-60e8d2f4667d model 01a25232-c11e-7d83-a943-395da427ba78 -> rb_tripo.glb
+- 2026-12-07 21:31 Tripo rig octopod (tripo spec), account: tripo2 (Studio/MCP, owner 13257193), task 01a25233-dc4a-7955-8757-e1da1f16c901 model 01a25234-3ff7-7d26-9f67-74c05e6654d6 -> rb_rigged.glb
+- 2026-12-07 21:34 renders rb: 19534 tris
+- monster judge rb ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.0, 'shape': 6.0, 'style': 7.0}
+- 2026-12-07 21:38 rb (rebuild from slate recolour) judged 27.7 = mv35 27.7; pick rb for the Map 5 palette, owner decides

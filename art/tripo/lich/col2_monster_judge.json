@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "col2",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.7,
+  "shape": 5.7,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The compact torso and oversized sandals make him look like a regular caster. Lengthen the rib cage and lower robe, broaden the shoulder mantle, and plant the skeletal feet farther apart so the boss silhouette holds up in profile and from behind.",
+  "The pale blue cloth and flat color fills miss both the crypt palette and the painted depth of the reference. Repaint the robe in near-black and dark slate with broad, hand-painted fold highlights, weather the crown into dark iron, and give the eyes and staff skull bright teal-green cores.",
+  "The floating spellbook is missing. Add one chunky open book with green-lit pages beside his free hand at waist height. Leave a clear gap between the book and the robe in the gameplay view.",
+  "The Lich reads as a compact skeleton mage. Lengthen the torso and lower robe, broaden the mantle, and plant the feet farther apart beneath a wider hem. Angle the staff arm slightly outward so the skull topper clears the face in the three-quarter game view.",
+  "The blue robe, cream edging, and brown crown flatten the Sunken Crypt palette. Paint the robe near-black with slate highlights, shift the crown to dark iron, and use warm bone and dull gold selectively. Add broad hand-painted highlights and deeper fold shadows to match the reference at phone size.",
+  "The floating spellbook is missing, and the staff skull reads as solid mint. Add a chunky open book floating just beyond the free hand, and paint bright teal cores into the staff skull and eye sockets with a tight green spill on nearby surfaces."
+ ]
+}

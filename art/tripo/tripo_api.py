@@ -22,7 +22,8 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-KEYS = [os.path.join(ROOT, "secrets", "tripo2", "api_key.txt"), os.path.join(ROOT, "tools", "tripo-api-key.txt")]
+KEYS = [os.path.join(ROOT, "secrets", "tripo2", "api_key.txt"), os.path.join(ROOT, "tools", "tripo-api-key.txt"),
+        os.path.join(ROOT, "secrets", "tripo2", "tripo-api-key.txt")]
 API = "https://api.tripo3d.ai/v2/openapi"
 VERSIONS = ["v3.5-20261108", "v3.1-20260211"]   # (the first one the API accepts; logged)
 SETTINGS = dict(texture=True, pbr=False, texture_quality="detailed", face_limit=20000)
@@ -46,7 +47,7 @@ def call(method, path, body=None, files=None):
     k = key()
     if not k:
         raise SystemExit("no key")
-    headers = {"Authorization": "Bearer " + k}
+    headers = {"Authorization": "Bearer " + k, "User-Agent": "tripo-client/1.0", "Accept": "application/json"}
     data = None
     if files:
         b = uuid.uuid4().hex

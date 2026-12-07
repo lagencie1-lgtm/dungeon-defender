@@ -158,11 +158,15 @@ if kind in ("sword_long", "sword_great"):  # (the curved twin blade gets a gem o
                     glows.append(lib.box("Fuller", (wide * 0.16, 0.03, step * 1.02), (cx, p.y + side * 0.012, z), (1, 1, 1)))
 elif kind == "staff" and not (glows.append(painted_white()) or glows[-1]):
     glows.pop()
-    # the orb: a glowing ball over the painted one at the top
+    # the orb: a small glowing gem set into the front of the painted head (at most 5% of the staff long, so the
+    # painted head stays the look; a whole white ball over it read as a plain ball - owner 2026-12-07)
     top = [v.co for v in body.data.vertices if v.co.z > hi.z - H * 0.12]
     ctr = sum(top, Vector()) / len(top)
-    r = max(max(abs(v.x - ctr.x) for v in top), max(abs(v.y - ctr.y) for v in top)) * 0.7
-    glows.append(lib.sphere("Orb", r, (ctr.x, ctr.y, ctr.z), (1, 1, 1), segments=14))
+    r = min(H * 0.025, max(max(abs(v.x - ctr.x) for v in top), max(abs(v.y - ctr.y) for v in top)) * 0.35)
+    p = hit(Vector((ctr.x, -10, ctr.z)), Vector((0, 1, 0)))
+    at = (p.x, p.y - r * 0.35, p.z) if p else (ctr.x, ctr.y, ctr.z)
+    glows.append(lib.sphere("Orb", r, at, (1, 1, 1), segments=12))
+    print("ORB r", round(r, 3), "front" if p else "centre")
 elif kind == "bow":
     # the string: tip to tip, a hair behind the limbs
     vs = [v.co for v in body.data.vertices]

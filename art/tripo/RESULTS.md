@@ -29,3 +29,4 @@
 | tower_ballista_l2 | tripo | 19644 | 8.0 / 9.0 / 8.3 / 8.0 | 5.7 / 7.7 / 4.7 / 4.3 | yes |
 | tower_flame_l1 | tripo | 19876 | 8.0 / 8.7 / 8.0 / 7.7 | 4.7 / 7.7 / 5.7 / 4.7 | yes |
 | bat_swarmling | tripo | 19468 | 8.0 / 7.0 / 7.0 / 8.0 | - | yes |
+| gear_chestplate | tripo | 19426 | 8.3 / 7.3 / 8.0 / 7.3 | 3.3 / 7.3 / 2.3 / 4.0 | yes |

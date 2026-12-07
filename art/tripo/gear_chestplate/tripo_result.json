@@ -1,0 +1,32 @@
+{
+ "id": "gear_chestplate",
+ "label": "tripo",
+ "tris": 19426,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 7.3,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 3.3,
+   "framing": 7.3,
+   "shape": 2.3,
+   "colour": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The tall black neck opening dominates the upper torso. Lower the rear collar and narrow the opening front to back so the chest reads first.",
+  "The chest medallion looks like a dull white inset. Widen it slightly, paint a warm ivory center and add a bright upper bevel to the gold rim.",
+  "The near pauldron reads as smooth lavender plastic. Break its broad dome into cool steel planes with a crisp pale highlight and a darker lower edge.",
+  "The oversized neck opening draws the eye before the chest emblem. Narrow the opening and lower the front collar lip.",
+  "The chest emblem reads as a dull grey disk. Enlarge it slightly, paint the centre warm ivory and add a bright highlight along the gold rim.",
+  "The near pauldron reads as pale lavender. Deepen the blue-grey shadows beneath its crown and add a few broad silver brushstrokes to define the steel."
+ ],
+ "kit": "KIT tripo tris 19426 texture (4096, 4096) scale 2.1848 size (1.224, 2.185, 2.1)",
+ "keep": true
+}

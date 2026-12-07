@@ -4,3 +4,4 @@
 - 2026-12-07 06:01 Tripo hd v3.5 single image (Codex painting), task 01a24edb-ae88-790d-89de-453865e4865b model 01a24edd-0c62-7b12-b1d7-f913a390c7df (variant img)
 - 2026-12-07 06:05 renders img: 19896 tris
 - 2026-12-07 15:52 post tripo: 19988 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.7, 'framing': 6.0, 'shape': 7.0, 'colour': 8.0}, 'live': {'phone': 4.0, 'framing': 7.0, 'shape': 3.0, 'colour': 3.0}}, keep=True
+- 2026-12-07 16:04 post img: 19896 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 8.0, 'framing': 7.0, 'shape': 7.0, 'colour': 7.3}, 'live': {'phone': 3.7, 'framing': 7.0, 'shape': 3.3, 'colour': 2.7}}, keep=True

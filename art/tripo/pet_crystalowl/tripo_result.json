@@ -1,0 +1,32 @@
+{
+ "id": "pet_crystalowl",
+ "label": "tripo",
+ "tris": 19768,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.3,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 5.0,
+   "framing": 7.7,
+   "shape": 3.7,
+   "colour": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The exposed tan dome dominates the head and makes the face look small. Lower the dome and enlarge the eyes and cream facial discs together.",
+  "The crown and wing crystals look chalky, with rounded edges that blur at phone size. Give each major crystal a sharp ridge, a saturated blue shadow face and a narrow white edge highlight.",
+  "The beak reads as nearly closed, losing the painting\u2019s delighted expression. Lower the bottom half and widen the coral mouth opening until it reads clearly between the gold edges.",
+  "The pale crown blends into the white brows at phone size. Paint deeper ice-blue shadow facets and reserve white for the sharpest edges.",
+  "The eyes look smaller than in the painting, and the heavy upper lids give the owl a stern expression. Enlarge the visible amber irises and lift the inner lids to restore the wide-eyed look.",
+  "The wing crystals look like rounded blue feathers. Flatten their faces, sharpen the tapered tips and paint a crisp highlight along one edge of each crystal."
+ ],
+ "kit": "KIT tripo tris 19768 texture (4096, 4096) scale 2.5 size (1.92, 2.239, 2.5)",
+ "keep": true
+}

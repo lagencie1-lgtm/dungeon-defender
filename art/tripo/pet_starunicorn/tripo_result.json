@@ -1,0 +1,32 @@
+{
+ "id": "pet_starunicorn",
+ "label": "tripo",
+ "tris": 19302,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.3,
+   "shape": 7.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 3.0,
+   "framing": 6.3,
+   "shape": 3.7,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The tail disappears behind the rump at the game angle. Sweep its root outward and curl the tip up so the rainbow plume breaks the body silhouette.",
+  "The horn reads as a short stack of gold bands. Lengthen it, narrow the tip and carry one continuous spiral ridge above the forelock.",
+  "The mane washes out into pink and cream. Paint broader mint, sky-blue and lilac bands through the side curl so the rainbow stays legible on a phone.",
+  "The tail disappears behind the body, losing the painting\u2019s big rainbow curl. Sweep it outward from the rump until the hooked tip clears the silhouette.",
+  "The horn looks like a short stack of gold lumps and barely clears the forelock. Lengthen it, taper it to a fine point and give it one continuous spiral ridge.",
+  "The mane washes out into cream and pale pink at phone size. Paint broad, distinct mint, blue and violet bands through the side curl and keep the highlights narrow."
+ ],
+ "kit": "KIT tripo tris 19302 texture (4096, 4096) scale 2.5 size (1.955, 1.42, 2.5)",
+ "keep": true
+}

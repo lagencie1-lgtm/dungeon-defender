@@ -1,0 +1,32 @@
+{
+ "id": "tower_storm_l2",
+ "label": "tripo",
+ "tris": 19900,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 9.0,
+   "shape": 8.7,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 6.0,
+   "framing": 8.0,
+   "shape": 5.0,
+   "colour": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The camera angle squeezes the rune face, weakening the tower\u2019s main identifier. Rotate the model about 15 degrees toward the camera while keeping the right face visible.",
+  "The broad stone ring and bulky lower half make the tower squat. Pull the ring in by about 10% and lengthen the purple shaft slightly.",
+  "The three crystal inlays read as soft lavender marks. Paint a brighter violet center and a crisp dark-purple edge into each inlay so the bolt and both diamonds stay distinct at phone size.",
+  "The lightning rune looks narrow from the game camera. Widen it across the stone face and give it a brighter violet core with a crisp edge.",
+  "The brass bands read as matte beige at phone size. Deepen the warm gold on their faces and paint a thin, bright highlight along the upper bevels.",
+  "The foliage crowds the base and obscures the stone arches. Replace the dense leaf clusters with a few low tufts between the plinth stones."
+ ],
+ "kit": "KIT tripo tris 19900 texture (4096, 4096) scale 10.37 size (6.974, 7.144, 10.37)",
+ "keep": true
+}

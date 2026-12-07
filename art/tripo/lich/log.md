@@ -9,3 +9,4 @@
 - 2026-12-07 17:04 Tripo rig biped (tripo spec), account: tripo1 (Studio/MCP), task 01a2513c-a2ad-71d0-922e-cebd57903482 model 01a2513c-d9df-73c0-96c5-fb065ed7e878 -> mv35_rigged.glb
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 8.0, 'framing': 7.7, 'shape': 6.0, 'style': 7.0}
 - monster judge t2m ['gpt-6.2-sol']: {'phone': 7.0, 'framing': 7.0, 'shape': 5.0, 'style': 6.0}
+- 2026-12-07 18:38 import mv35_tripo.glb into account 2 for the recolour retexture, account: tripo2 (Studio/MCP, owner 13257193), task 01a25194-f9e6-7c80-8876-93f8b650255c model 01a25195-28d8-7305-b14b-0e896e9e147b

@@ -1,0 +1,32 @@
+{
+ "id": "gear_sword_twin",
+ "label": "tripo",
+ "tris": 19484,
+ "scores": {
+  "tripo": {
+   "phone": 8.7,
+   "framing": 9.0,
+   "shape": 8.0,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 9.0,
+   "shape": 2.7,
+   "colour": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The blade ends in a rounded nub. Sharpen the silhouette by tapering both edges into one clean point.",
+  "The steel reads dull grey across most of the blade. Widen the warm ivory bevel highlight and carry it into the tip.",
+  "The guard loses the painting\u2019s central gold diamond at phone size. Give the diamond a distinct raised face and a darker lower facet so it stands out above the grip.",
+  "The blade ends in a rounded nub. Sharpen the silhouette by tapering both edges into one crisp point.",
+  "The broad grey blade face looks dull beside the painting. Widen the warm ivory bevel and carry its highlight up the curve so the edge reads at phone size.",
+  "The gold guard reads as a shallow dish, and its central crest gets lost. Lower the surface around the blade, raise the diamond-shaped crest, and give it a distinct light-facing facet."
+ ],
+ "kit": "KIT tripo tris 19484 texture (4096, 4096) scale 3.4 size (1.222, 0.798, 3.4)",
+ "keep": true
+}

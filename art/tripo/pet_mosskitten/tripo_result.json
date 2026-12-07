@@ -1,0 +1,32 @@
+{
+ "id": "pet_mosskitten",
+ "label": "tripo",
+ "tris": 19950,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 8.0,
+   "colour": 9.0
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 7.0,
+   "shape": 4.0,
+   "colour": 1.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The tail tip appears between the ears like a third ear. Bend the tail outward so its cream tip clears the head silhouette.",
+  "The head hides most of the moss cape, weakening the pet\u2019s defining feature at phone size. Broaden the cape across the visible shoulder so the leaves read as one olive-green patch.",
+  "The chest ruff conceals the hindquarters, making the kitten look upright on two paws. Widen the rear stance and shift the near hind paw outward until it reads separately from the front pair.",
+  "The tail tip reads as a cream tuft growing from the head. Curl the tail outward so its tip clears the ear silhouette.",
+  "The moss mantle is barely visible behind the cheek. Turn the torso farther side-on while keeping the face toward the camera to expose a broad patch of green across the back.",
+  "The chest ruff breaks into sharp spikes. Merge the small points into a few broad, rounded tufts to recover the painting\u2019s soft chest silhouette at phone size."
+ ],
+ "kit": "KIT tripo tris 19950 texture (4096, 4096) scale 2.5 size (2.1, 2.083, 2.5)",
+ "keep": true
+}

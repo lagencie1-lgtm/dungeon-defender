@@ -28,3 +28,4 @@
 | tower_ballista_l1 | tripo | 18988 | 7.7 / 8.7 / 7.0 / 9.0 | 7.0 / 8.0 / 5.7 / 3.7 | yes |
 | tower_ballista_l2 | tripo | 19644 | 8.0 / 9.0 / 8.3 / 8.0 | 5.7 / 7.7 / 4.7 / 4.3 | yes |
 | tower_flame_l1 | tripo | 19876 | 8.0 / 8.7 / 8.0 / 7.7 | 4.7 / 7.7 / 5.7 / 4.7 | yes |
+| bat_swarmling | tripo | 19468 | 8.0 / 7.0 / 7.0 / 8.0 | - | yes |

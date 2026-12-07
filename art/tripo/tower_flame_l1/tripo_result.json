@@ -1,0 +1,32 @@
+{
+ "id": "tower_flame_l1",
+ "label": "tripo",
+ "tris": 19876,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 4.7,
+   "framing": 7.7,
+   "shape": 5.7,
+   "colour": 4.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The muzzle glow reads as a smooth orange plug. Paint two broad yellow flame tongues against a deep ember-red recess so the fire survives at phone size.",
+  "The barrel points too directly at the camera, hiding the painting\u2019s rising diagonal. Turn it to show more of the sidewall and raise the muzzle while keeping the fire visible.",
+  "The rounded timber collar makes the mount look like a wooden tub. Replace it with chunky, straight crossbeams and leave a visible gap beneath the front beam.",
+  "The muzzle glow reads as a smooth yellow disk. Paint two broad yellow flame tongues against a deep ember-red inner wall so the fire survives at phone size.",
+  "The barrel points toward screen-left and faces the camera too directly, hiding its upward tilt. Turn it to a three-quarter view aimed toward the upper right, keeping both the bore and the barrel flank visible.",
+  "The pale pink-brown muzzle rim makes the iron look like clay. Darken it to smoky brown iron and confine the warm highlight to a narrow strip along the upper edge."
+ ],
+ "kit": "KIT tripo tris 19876 texture (4096, 4096) scale 6.0584 size (6.007, 6.058, 5.54)",
+ "keep": true
+}

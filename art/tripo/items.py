@@ -172,6 +172,36 @@ for kind, what, brief, h in [
     add(f"gear_{kind}", group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + pose, height=h, new=True,
         style_refs=GEAR_STYLE, live=[os.path.join(BL, "gear.py"), "{fbx}", kind])
 
+# --- faction gear sets (Lemp 2026-12-07: "build a lot more gear ... for all the skins"): one set per GearLooks.Sets
+# faction, 8 pieces each. Codex paints one set sheet per faction (art/tripo/sets/<Set>/sheet.png), each piece is cut
+# from it as that piece's painting (hero.png), then Tripo models it and gear_finish.py makes it game-ready ---
+SETS = [  # (Id, Finish from GearLooks, motif, helm kind, armour kind)
+    ("Suncrest", "sunlit brass and ivory", "sun discs, sunburst rays and warm golden light; brass with ivory "
+     "enamel", "crown", "chestplate"),
+    ("Cinderforge", "ember orange and hammered copper", "glowing embers, forge sparks and hammered copper plates with "
+     "dark iron rivets", "helm", "chestplate"),
+    ("Brambleguard", "moss green and aged brass", "thorny bramble vines, oak leaves and moss on aged brass", "hood",
+     "tunic"),
+    ("Rimewarden", "ice blue and silver", "frost crystals, icicles and snowflake engravings on bright silver", "crown",
+     "mail"),
+    ("Riftkeeper", "amethyst and pale iron", "amethyst crystals and glowing arcane runes set in pale iron", "helm",
+     "chestplate"),
+    ("Hearthwatch", "brick red and worn bronze", "hearth flames, brick-red cloth and sturdy worn bronze like a town "
+     "guard", "helm", "mail"),
+    ("Lanternwood", "honey amber and dark oak", "small amber lanterns, lantern glass and carved dark oak", "hood",
+     "tunic"),
+    ("Moonstone", "pearl white and slate blue", "crescent moons, pearly moonstones and slate-blue enamel", "crown",
+     "mail"),
+]
+SET_PIECES = ["sword_long", "sword_great", "sword_twin", "staff", "bow", "wrench"]
+GEAR_H = {"sword_long": 4.6, "sword_great": 6.6, "sword_twin": 3.4, "staff": 6.2, "bow": 4.6, "wrench": 3.4,
+          "helm": 1.8, "hood": 1.5, "crown": 0.75, "chestplate": 2.1, "tunic": 2.1, "mail": 2.3}
+for name, finish, motif, helm, armour in SETS:
+    for kind in SET_PIECES + [helm, armour]:
+        add(f"sets/{name}/{kind}", group="set", kind="gear", set=name, piece=kind, finish=finish, motif=motif,
+            what=f"the {kind.replace('_', ' ')} of the {name} gear set ({finish}; {motif})", height=GEAR_H[kind],
+            new=True)
+
 ORDER = [k for k in ITEMS if k.startswith("tower_") and "lantern" not in k] + ["ranger_archer"] + \
     [k for k in ITEMS if "lantern" in k] + [k for k in ITEMS if k.startswith("pet_")] + \
     [k for k in ITEMS if k.startswith("gear_")] + \

@@ -86,7 +86,7 @@ for id, what, brief, rig, h in [
      "crest of glowing purple-blue lightning crystals down its back and tail tip, small horns, fierce but kid-friendly "
      "face. " + WINGS, "avian", 6.0),
     ("stone_gargoyle", "Stone Gargoyle, a flying monster of the Stormspire Cliffs that lands and turns to stone",
-     "A chunky grey-stone gargoyle with mossy patches and cracks, stubby horns, a toothy grin, glowing amber eyes, "
+     "A chunky cold GREY-stone gargoyle (grey with a slate-blue tint, not pink or brown) with green mossy patches and cracks, stubby horns, a toothy grin, glowing amber eyes, "
      "broad stone bat wings, thick clawed hands, both legs hanging straight down under the hips with a clear gap "
      "between the clawed feet. " + WINGS, "avian", 5.0),
     ("kobold_bomber", "Kobold Bomber, a small runner that charges walls and explodes",
@@ -100,10 +100,10 @@ for id, what, brief, rig, h in [
      "no gems), almost as long as its leg, with a thick uneven knobbly end, hanging down outside the right leg. " + POSE,
      "biped", 9.0),
     ("thunder_roc", "Thunder Roc, the giant storm-bird boss of the Stormspire Cliffs",
-     "An enormous majestic adult storm eagle, a fearsome boss: very broad powerful shoulders, a deep proud chest, "
-     "dark blue and white feathers, a big heavy hooked golden beak, huge thick golden talons, a fierce frowning brow, "
-     "a crown of crackling purple-blue lightning feathers on its head, glowing electric-blue eyes, long wings with "
-     "wing tips of small lightning crystals. Not cute, not a chick: a giant imposing raptor with a SMALL head and "
+     "An enormous majestic adult storm eagle, a fearsome BOSS wearing storm-iron armour plates over its shoulders and chest feathers: very broad powerful shoulders, a deep proud chest, "
+     "dark blue and white feathers, a big heavy hooked golden beak, huge thick heavy golden talons, a fierce frowning brow, "
+     "a tall jagged storm crest of crackling storm-violet lightning feathers on its head, glowing electric-blue eyes, long wings with "
+     "small crackling lightning bolts at the wing tips. Not cute, not a chick: a giant imposing raptor with a SMALL head and "
      "modest crest compared to a big deep chest, long broad wings spread LEVEL and wide (not upturned fans), the "
      "beak nearly closed with a heavy hook, a stern frowning brow. " + WINGS, "avian", 14.0),
     ("phantom", "Phantom, an invisible ghost of the Sunken Crypt (only special towers reveal it)",
@@ -112,7 +112,7 @@ for id, what, brief, rig, h in [
      "cyan eyes in a dark hood, small ghostly hands with long fingers held out to the sides. Spooky but not scary. "
      "Full body facing the viewer, hovering, arms slightly out to the sides.", "biped", 6.0),
     ("veil_goblin", "Veil Goblin, a cloaked goblin assassin of the Sunken Crypt that turns invisible",
-     "A lean sneaky goblin with green-grey skin, a dark violet hooded cloak with a shimmering silver edge, a scarf over "
+     "A lean sneaky goblin with green-grey skin, a dark slate-grey hooded cloak with a shimmering cold teal edge (dark purple only as a small accent), a scarf over "
      "the mouth, sharp narrow eyes, two small curved daggers sheathed on the belt (not in hands). Lean, long torso, "
      "slim tapered sleeves, arms relaxed low at the sides: a sneaky assassin, not a caster. " + POSE,
      "biped", 4.5),
@@ -128,11 +128,11 @@ for id, what, brief, rig, h in [
      "shin. " + POSE, "biped", 5.0),
     ("tomb_spider", "Tomb Spider, a big spider that webs towers",
      "A big low wide tomb spider, eight THICK legs, four on each side clearly spread out wide with staggered knees "
-     "and feet, a low flat dark purple body (not tall) with a bone-white skull-like pattern on its abdomen, a cluster of glowing green eyes, small fangs, fuzzy tufts on its legs. Standing on all eight legs "
+     "and feet, a low flat body (not tall) in cold dark slate-grey with dark purple only as small accents, a bone-white skull-like pattern on its abdomen, a cluster of glowing cold teal-green eyes, small fangs, fuzzy tufts on its legs. Standing on all eight legs "
      "facing the viewer.", "octopod", 4.5),
     ("lich", "the Lich, boss of the Sunken Crypt",
      "A tall skeletal sorcerer king, a skull with glowing teal eyes, a jagged dark-iron crown with green gems, long "
-     "tattered deep-purple and black robes with gold trim, a bony hand holding a tall staff topped with a glowing "
+     "tattered black and dark slate robes with bone and dull gold trim (dark purple only as a small accent), cold teal-green ghost light, a bony hand holding a tall staff topped with a glowing "
      "green skull crystal (staff held upright at its side, not in front), a floating green spell book beside it. "
      "Imposing boss: a broad shoulder mantle, a wide flared tattered robe hem, feet planted apart. " + POSE, "biped", 13.0),
 ]:

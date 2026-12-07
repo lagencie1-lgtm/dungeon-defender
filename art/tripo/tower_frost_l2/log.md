@@ -2,3 +2,6 @@
 - 2026-12-06 18:40 Tripo hd v3.5 task 01a24c6b-ad6d-76f7-9e81-6758353bab2b model 01a24c6d-94ab-7485-b11c-a4517ce53ab1
 - 2026-12-06 18:59 renders tripo: 19610 tris
 - 2026-12-07 15:55 post tripo: 19610 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.0, 'framing': 7.7, 'shape': 6.0, 'colour': 6.3}, 'live': {'phone': 8.0, 'framing': 8.0, 'shape': 7.0, 'colour': 6.7}}, keep=False
+- 2026-12-07 17:11 Tripo hd v3.5 single image from the tower painting (rebuild after losing to live), account: tripo1 (Studio/MCP), task 01a25142-cb19-79ff-8fe9-cc49e3df9898 model 01a25144-4b05-72e2-95b7-28fd01a2ff0e -> img_tripo.glb
+- 2026-12-07 17:16 renders img: 19876 tris
+- 2026-12-07 17:17 post img: 19876 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.7, 'framing': 8.3, 'shape': 8.0, 'colour': 6.0}, 'live': {'phone': 7.3, 'framing': 8.0, 'shape': 5.0, 'colour': 7.0}}, keep=True

@@ -83,15 +83,21 @@ def painted_white():
     px = px.reshape(h, w, 4)
     top = float(px[..., :3].max())   # (the kit paint is darker than the painting: white is relative)
     uv = body.data.uv_layers.active.data
-    keep = []
+    cols = []
     for poly in body.data.polygons:
         u = sum(uv[i].uv.x for i in poly.loop_indices) / poly.loop_total
         v = sum(uv[i].uv.y for i in poly.loop_indices) / poly.loop_total
-        r, g, b = px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]
-        if min(r, g, b) > top * 0.86 and max(r, g, b) - min(r, g, b) < top * 0.12:
-            keep.append(poly.index)
-    print("WHITE candidates", len(keep), "of", len(body.data.polygons), "img", w, h)
-    if len(keep) < 6:
+        cols.append((poly.index, px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]))
+    # (white or silver sets - ice, marble, moon - paint whole parts near-white: then only the brightest, most neutral
+    # faces count, and when even those are more than MAX_WHITE faces the gem is used instead, so a whole crown never
+    # takes the rarity colour)
+    MAX_WHITE = 300
+    for lo_v, sat in ((0.86, 0.12), (0.93, 0.07), (0.97, 0.04)):
+        keep = [i for i, (r, g, b) in cols if min(r, g, b) > top * lo_v and max(r, g, b) - min(r, g, b) < top * sat]
+        print("WHITE candidates", len(keep), "of", len(cols), "at", lo_v)
+        if len(keep) <= MAX_WHITE:
+            break
+    if len(keep) < 6 or len(keep) > MAX_WHITE:
         return None
     bm = bmesh.new()
     bm.from_mesh(body.data)

@@ -1,0 +1,32 @@
+{
+ "id": "pet_starunicorn",
+ "label": "img",
+ "tris": 19940,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 8.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 4.0,
+   "framing": 5.3,
+   "shape": 3.0,
+   "colour": 2.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The high camera angle compresses the horn and crowds the eyes beneath the forelock. Lift the forelock slightly and angle the horn more upright so its gold silhouette reads at phone size.",
+  "Gray shadows muddy the cream coat and wash out the rainbow. Warm the painted shadows and strengthen the pink, mint, and blue bands so they stay distinct at phone size.",
+  "The near foreleg has a lumpy shoulder and pinched ankle. Smooth the leg into the rounded, gently flared shape in the concept so the gold hoof feels attached to it.",
+  "The horn gets swallowed by the forelock at the game angle. Lengthen it and stand it more upright so the gold tip breaks the mane silhouette.",
+  "The head reads nose-down and nearly front-on, hiding the oversized cheek and rounded muzzle that give the painting its expression. Lift the chin and turn the head slightly to show a clearer three-quarter profile.",
+  "The coat reads gray in shadow, and the mane and tail wash toward cream. Warm the coat shadows toward ivory and strengthen the pink, mint, blue, and lavender bands so the rainbow stays legible at phone size."
+ ],
+ "kit": "KIT img tris 19940 texture (4096, 4096) scale 2.5 size (1.204, 2.323, 2.5)",
+ "keep": true
+}

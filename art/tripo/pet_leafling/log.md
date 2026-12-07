@@ -3,3 +3,4 @@
 - right view dropped (off-colour), model from front/left/back
 - 2026-12-06 20:02 renders tripo: 19830 tris
 - 2026-12-06 23:24 post tripo: 19830 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 7.0, 'shape': 7.0, 'colour': 6.0}}, keep=True
+- 2026-12-07 10:55 post tripo: 19830 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.7, 'framing': 7.7, 'shape': 7.7, 'colour': 6.7}, 'live': {'phone': 2.0, 'framing': 7.3, 'shape': 3.0, 'colour': 1.7}}, keep=True

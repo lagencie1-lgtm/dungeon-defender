@@ -1,0 +1,32 @@
+{
+ "id": "gear_staff",
+ "label": "tripo",
+ "tris": 19916,
+ "scores": {
+  "tripo": {
+   "phone": 8.7,
+   "framing": 9.0,
+   "shape": 8.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 7.3,
+   "shape": 3.0,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The broad front-right claw crowds the orb. Narrow it and taper its tip inward to expose more of the pearl from the game camera.",
+  "The orb reads as a cool white bead. Paint a warm ivory gradient with a luminous pale-yellow centre and one crisp white glint.",
+  "The gold reads as dull ochre. Deepen the amber shadows beneath the claws and bands, then paint narrow yellow-gold highlights along their upper rims.",
+  "The gold claws have blunt, wide ends that crowd the orb. Taper each tip to a point and expose more of the orb\u2019s face.",
+  "The orb reads as a grey-white pearl. Paint a warm ivory-to-honey gradient with a luminous centre and one crisp white glint.",
+  "The gold reads as dull ochre. Deepen the amber under the curls and add narrow yellow-gold highlights along the rims and studs."
+ ],
+ "kit": "KIT tripo tris 19916 texture (4096, 4096) scale 6.2 size (1.361, 2.025, 6.2)",
+ "keep": true
+}

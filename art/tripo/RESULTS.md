@@ -23,3 +23,4 @@
 | gear_sword_long | tripo | 18568 | 8.7 / 9.0 / 8.0 / 7.3 | 4.3 / 8.0 / 3.0 / 3.3 | yes |
 | gear_sword_twin | tripo | 19484 | 8.7 / 9.0 / 8.0 / 8.0 | 4.3 / 9.0 / 2.7 / 4.0 | yes |
 | gear_wrench | tripo | 19986 | 9.0 / 8.0 / 8.0 / 7.3 | 4.7 / 8.0 / 3.0 / 2.0 | yes |
+| pet_voiddrake | tripo | 19988 | 7.0 / 6.3 / 5.3 / 7.0 | - | yes |

@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "mv35",
+ "scores": {
+  "phone": 8.0,
+  "framing": 7.7,
+  "shape": 6.0,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The floating spellbook is missing. Add a chunky open book hovering beside the free hand, with green-lit pages and a clear gap between the book and sleeve so it reads on a phone.",
+  "The boss loses width in profile, and the staff skull overlaps the Lich's face at several angles. Broaden the mantle front to back, flare the hem around a wider planted stance, and shift the upright staff farther outboard and slightly back.",
+  "Bright magenta robes and a reddish-brown crown weaken the crypt-king look. Repaint the robes in deep violet and near-black with broad hand-painted highlights, make the crown charcoal iron with cool edge wear, and give the eye sockets bright teal cores.",
+  "The floating spellbook is missing, and the staff topper reads as a solid lime skull. Add an open book beside the free hand and give the skull crystal a pale luminous core with bright green facets. Keep both props clear of the face at the gameplay angle.",
+  "The bright magenta robes and reddish-brown crown miss the Sunken Crypt palette. Repaint the robe in deep violet with near-black layers and broad gold edging, shade the crown in charcoal iron, and shift the eye glow to teal so it stands apart from the green gems.",
+  "The drooping free arm and mostly hidden feet weaken the boss stance, and the staff skull masks the face in the staff-side profile. Broaden the mantle, lift the free arm into a neutral A-pose, expose both widely planted feet beneath the flared hem, and move the upright staff slightly outward and rearward."
+ ]
+}

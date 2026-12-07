@@ -2,20 +2,20 @@
  "id": "phantom",
  "label": "t2m",
  "scores": {
-  "phone": 7.7,
+  "phone": 8.0,
   "framing": 7.0,
-  "shape": 5.7,
-  "style": 5.0
+  "shape": 5.0,
+  "style": 5.3
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The cloak ends in thick, blunt lobes that make the Phantom look solid. Resculpt the hem into three thin, curling wisps that taper to points and stay distinct in profile and from behind.",
-  "At the game camera angle, the raised arms and oversized cuffs dominate the silhouette, and the fingers read as stubby hooks. Lower the arms, shrink the cuffs, and lengthen the fingers with clear gaps between them.",
-  "The front has busy, chipped-looking texture while the back is a flat wash. Replace the small chips with broad painted folds, ivory highlights, and deeper teal shadows that carry around the hood, sleeves, and back.",
-  "The blunt, nearly level hem makes the ghost look like a chopped-off robe. Sculpt three uneven, tapered wisps that trail backward, with visible gaps between them from the front, sides, and rear.",
-  "The wide sleeves and raised arms dominate the silhouette, while the thick, curled fingers read as mitts. Lower the arms, shorten the cuffs, and give each small hand three long, clearly separated fingers.",
-  "The chalky cloak looks like chipped plaster in front and unfinished clay from behind. Replace the surface noise with broad painted folds, ivory highlights, and richer teal shadows that carry around the hood, sleeves, and back."
+  "The hem reads as a cluster of thick, blunt flaps, especially from behind. Resculpt it into exactly three thin, curling wisps with sharp tips and clear gaps that hold up in front, side, and rear views.",
+  "The cloak looks like chipped plaster on the front and plain fabric on the back. Replace the scattered chips with a few broad folds and carry the hand-painted pale highlights and teal shadows around the whole model.",
+  "The oversized cuffs dominate the phone view, and the hands end in short, rounded fingers. Narrow the cuffs, lower the arms slightly, and lengthen and separate the fingers so the hands read clearly at game scale.",
+  "The hem breaks into several thick, rounded tabs that read like stubby legs from the game camera. Sculpt exactly three thin wisps with distinct curls and sharp tips, then check their separation through the full turntable.",
+  "Oversized bell sleeves dominate the three-quarter view and swallow the hands in profile. Pull the arms closer to the body, narrow the cuffs, and give the small hands longer, slimmer fingers with clear gaps between them.",
+  "The chalky robe has scaly noise on the front and almost no painted definition on the back. Paint broad ivory highlights and richer teal fold shadows around the whole cloak, concentrating crisp accents on the hood rim, cuffs, and wisp tips."
  ]
 }

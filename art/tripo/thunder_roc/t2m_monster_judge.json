@@ -2,20 +2,20 @@
  "id": "thunder_roc",
  "label": "t2m",
  "scores": {
-  "phone": 5.7,
-  "framing": 6.3,
-  "shape": 4.7,
-  "style": 4.7
+  "phone": 7.0,
+  "framing": 7.0,
+  "shape": 4.3,
+  "style": 5.7
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The round belly, narrow shoulders and dangling feet make it look like a juvenile bird. Broaden the shoulders, deepen the chest and give the hooked beak and talons more weight so it reads as a giant eagle.",
-  "The wings droop at the wrists and collapse into narrow shapes in profile. Extend them laterally from the shoulders, flatten the wrist bends and fan out the outer flight feathers. Keep the chest clear at the gameplay angle and shape the cyan tip crystals into two or three bold lightning forks per wing.",
-  "The broad blue gradients and smooth surfaces look like molded plastic beside the painted roster. Paint distinct value blocks across the feather groups, carry pale blue highlights onto the upper wings and back, and reserve the brightest cyan for the eyes, crown and wing tips.",
-  "The round belly, short neck, and drooping wings make it look like a small bird. Build a broader chest and a heavier hooked beak, then extend the wings flat from the shoulders with long, tapered flight feathers. Keep both talons hanging clear beneath the chest.",
-  "At phone size, the lavender crest reads as a tuft and the lightning breaks into tiny flecks. Sculpt three bold, swept-back lightning feathers, brighten the eyes to electric cyan, and move the crystals to the outermost wing tips so the storm details read from the side and rear.",
-  "The smooth blue wings and back look like molded plastic beside the painted roster. Paint broad cobalt-to-navy feather groups with crisp, selective edge highlights, and carry the same warm gold shading across the beak and talons."
+  "The round belly, short beak and small feet make it look like a juvenile. Broaden the shoulder girdle, deepen the chest in profile, and enlarge the hooked gold beak and thick, curved talons.",
+  "The wings arch up and droop at the tips, making the hover look hunched and shortening the apparent wingspan. Extend them farther out from the shoulders on a flatter line, and keep the legs visible beneath the chest.",
+  "The smooth blue wings and back look molded, and the pale crystals read as ice. Paint broad indigo-to-cobalt feather groups with visible brushwork, and give the violet crown, electric-blue eyes and small crystals at the outermost wingtips crisp cyan highlights.",
+  "The oversized crested head, round belly, and short legs make it read as a juvenile mascot. Widen the shoulders, deepen and thrust forward the chest, shrink the head relative to the torso, and give it a heavier hooked beak and thicker, longer talons.",
+  "The wings arch and droop, and one hides much of the torso in profile. Extend both wings nearly level from the shoulders, fan out the long primary feathers, and move the cyan crystal clusters from the wing bends to the outermost tips.",
+  "Large stretches of the back and wings are smooth blue, with most of the definition coming from glossy lighting. Paint broad navy-to-cobalt value blocks across overlapping feather groups and add warm, off-white brush accents to the chest so the forms hold up at phone size."
  ]
 }

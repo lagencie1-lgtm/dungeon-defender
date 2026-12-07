@@ -2,20 +2,20 @@
  "id": "stone_gargoyle",
  "label": "t2m",
  "scores": {
-  "phone": 6.3,
-  "framing": 6.3,
-  "shape": 5.7,
+  "phone": 7.0,
+  "framing": 6.7,
+  "shape": 5.0,
   "style": 6.0
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The legs are frozen mid-stride. The forward boot overlaps the belly and the trailing foot disappears at the game angle. Drop both thighs beneath the hips, bend the knees slightly, and leave a visible gap between the clawed feet.",
-  "The wings rise into a steep V and overlap the horns and shoulders in several views. Spread them outward from the shoulder blades on a flatter plane, with clear gaps beside the head and broad scallops that read at phone size.",
-  "Dozens of similarly sized cracks and moss flecks compete with the tiny eyes and dark mouth. Merge the stone into larger painted forms, group the moss into a few bold patches, and enlarge the amber eyes and two or three teeth so the grin survives at phone size.",
-  "The tucked leg and oversized forward foot make the gargoyle look mid-stride and hide its lower torso. Drop both legs beneath the hips, with relaxed knees and both clawed feet visible from the game camera.",
-  "The wings read as raised and swept back, with the far wing collapsing into a narrow sliver in profile. Spread them outward from the shoulders, lower the tips, and deepen the scalloped trailing edges so the bat-wing shape survives the game camera.",
-  "Small cracks and scattered moss compete with the face at phone size, and the muted stone looks flatter than the painted references. Group the stone into bigger warm-grey highlights and cool shadows, consolidate the moss into a few bold patches, and enlarge the amber eyes and two grin-defining teeth."
+  "The legs read as a running stride. One foot juts in front of the belly and the other tucks behind it. Hang both legs straight down under the hips and leave a visible gap between the clawed feet at the game camera angle.",
+  "The wings read as a raised flap, with one tip much higher in the phone view. Extend both wings sideways on a flatter plane and adjust the pose until both bat-wing silhouettes read clearly from the game camera.",
+  "The busy stone seams and muddy shading dull the face at phone size. Paint fewer, larger stone planes with warm highlights and cool shadows, group the moss into bold patches, and sharpen the contrast around the amber eyes and toothy grin.",
+  "The side views expose a running pose. One foot juts in front of the belly and the other folds back. Drop both legs straight beneath the hips and leave a clear gap between the clawed feet.",
+  "The wings read as a high, uneven V from the phone camera. Spread them laterally from the shoulders, lower the raised tip, and turn the broad wing faces toward the camera so the bat silhouette reads on both sides.",
+  "The busy gray stonework loses the face and moss at phone size. Merge small plates into larger painted forms, group the moss into a few bold patches, and enlarge the amber eyes so the grin and gaze carry the face."
  ]
 }

@@ -1,0 +1,21 @@
+{
+ "id": "kobold_bomber",
+ "label": "mv35",
+ "scores": {
+  "phone": 6.3,
+  "framing": 8.3,
+  "shape": 7.3,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Head-on, the bomb disappears behind the head and reads as an ordinary backpack from the side. Give the sphere a near-black charcoal finish, let it protrude past one shoulder, and angle a short fuse with a bright ember into the front silhouette.",
+  "The oversized goggles grab attention before the eyes and grin. Shrink the rims slightly, seat the goggles higher on the cap, and tone down the lens reflections so the expression reads first at phone size.",
+  "The pale orange skin and evenly scattered spots look softer and busier than the painted roster. Deepen the orange-red shadows and group the markings into a few broad, hand-painted patches that hold up at phone size.",
+  "The bomber cue disappears head-on. At 0\u00b0 the pack reads as two shoulder lumps, and from the side the warm brown shell and unlit fuse read as a canteen. Repaint the shell charcoal, raise the fuse enough to clear one side of the goggles in the front view, and give the tip a chunky orange ember.",
+  "The round eyes, even grin, and plump limbs make him look like a friendly hatchling. Tilt one brow, pull one corner of the grin higher to flash a fang, and angle the torso slightly forward while keeping both feet planted in the neutral A-pose.",
+  "The pale orange skin and evenly scattered spots look softer and flatter than the painted roster. Deepen the warm reds under the jaw and limbs, group the scale markings into fewer broad patches, and paint sharper highlight accents on the goggle rims and leather edges."
+ ]
+}

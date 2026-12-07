@@ -1,0 +1,21 @@
+{
+ "id": "cliff_ogre",
+ "label": "t2m",
+ "scores": {
+  "phone": 6.0,
+  "framing": 7.3,
+  "shape": 5.7,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The blue gem and squat head make the weapon read as a magic hammer. Replace it with a long, knotted timber club with a thicker, uneven end. Hang it outside the right leg so the wood silhouette reads from the game camera.",
+  "The tiny face disappears into the shoulders from above, and the blunt tusks read as cheek bumps. Keep the head small, but push the lower jaw forward and give both tusks longer upward curves that break the profile.",
+  "The dusty skin and fine surface noise make the ogre look washed out beside the painted roster. Paint broad slate-blue shadows and brighter blue-grey highlights, give the iron bands crisp edge highlights, and add a few chunky warm fur tufts to separate them from the leather.",
+  "The bright blue gem makes the weapon read as a magic hammer. Replace it with a long, tapered wooden club with a chunky striking end. Hang it beside the right calf with enough clearance to read from the gameplay camera.",
+  "The hunched pose, uneven stance, and sleepy face make the giant look timid. Plant both feet wide and flat, bring the free arm slightly away from the torso, and sharpen the brow and underbite so the tiny head and both tusks read between the shoulders.",
+  "The dusty skin and mottled surfaces look muddy at phone size. Paint broad cool-blue shadows and warmer grey-blue highlights, simplify the loincloth into a few distinct fur and leather shapes, and give the iron bands crisp edge highlights."
+ ]
+}

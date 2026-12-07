@@ -1,0 +1,21 @@
+{
+ "id": "stone_gargoyle",
+ "label": "t2m",
+ "scores": {
+  "phone": 6.3,
+  "framing": 6.3,
+  "shape": 5.7,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The legs are frozen mid-stride. The forward boot overlaps the belly and the trailing foot disappears at the game angle. Drop both thighs beneath the hips, bend the knees slightly, and leave a visible gap between the clawed feet.",
+  "The wings rise into a steep V and overlap the horns and shoulders in several views. Spread them outward from the shoulder blades on a flatter plane, with clear gaps beside the head and broad scallops that read at phone size.",
+  "Dozens of similarly sized cracks and moss flecks compete with the tiny eyes and dark mouth. Merge the stone into larger painted forms, group the moss into a few bold patches, and enlarge the amber eyes and two or three teeth so the grin survives at phone size.",
+  "The tucked leg and oversized forward foot make the gargoyle look mid-stride and hide its lower torso. Drop both legs beneath the hips, with relaxed knees and both clawed feet visible from the game camera.",
+  "The wings read as raised and swept back, with the far wing collapsing into a narrow sliver in profile. Spread them outward from the shoulders, lower the tips, and deepen the scalloped trailing edges so the bat-wing shape survives the game camera.",
+  "Small cracks and scattered moss compete with the face at phone size, and the muted stone looks flatter than the painted references. Group the stone into bigger warm-grey highlights and cool shadows, consolidate the moss into a few bold patches, and enlarge the amber eyes and two grin-defining teeth."
+ ]
+}

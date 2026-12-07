@@ -155,7 +155,8 @@ def cmd_views(id, note=""):
     pose = ""
     if it["kind"] in ("monster", "figure", "pet"):
         pose = ("- keep the pose of the painting but neutral and symmetrical for rigging: limbs slightly away from the "
-                "body, wings (if any) spread out flat to the sides, nothing held in front of the body\n")
+                "body, wings (if any) spread out flat to the sides, nothing held in front of the body; a weapon or staff the "
+                "painting shows in a hand STAYS in that hand in every panel, hanging at the side\n")
     extra = it.get("extra", "") + (f"- {note}\n" if note else "")
     model = codex_image(VIEWS.format(what=it["what"], noun=noun, bg=BG, pose=pose, extra=extra), [it["painting"]],
                         os.path.join(d, "views_sheet.png"), d)

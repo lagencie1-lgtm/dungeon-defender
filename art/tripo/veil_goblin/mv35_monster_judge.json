@@ -1,0 +1,21 @@
+{
+ "id": "veil_goblin",
+ "label": "mv35",
+ "scores": {
+  "phone": 6.3,
+  "framing": 8.0,
+  "shape": 5.3,
+  "style": 7.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized hood and flared, calf-length cape give him a caster silhouette from the side and back. Lengthen the torso, narrow the shoulders and sleeves, and cut the cape to a tapered, split hem that leaves the legs visible.",
+  "The steep camera buries the eyes under the hood, and the exposed skin reads mustard yellow. Pull the brow edge back, sharpen the eye openings, shift the skin to muted grey-green, and repaint the magenta cloak dark violet with a thin, cool silver edge.",
+  "The round gold pommels and bulbous sheaths read as belt pouches at phone size. Angle both sheathed daggers outward at the hips and give each a hooked sheath profile and a flattened pommel.",
+  "The oversized hood, broad cape flare, and chunky cuffs make him read as a little mage from the side and rear. Lengthen the torso, taper the sleeves and cuffs, and pull the cape closer to the hips while keeping the relaxed A-pose.",
+  "The raspberry cloak, cream trim, and yellow-green skin miss the Veil Goblin palette. Paint the cloth deep violet, cool the skin to green-grey, and use a thin silver edge with a few bright catches that survive the overhead phone view.",
+  "The matching gold knobs at the hips look like potion stoppers at phone size. Give both sheathed daggers short angled grips, distinct guards, and visibly curved scabbards that clear the tunic silhouette in three-quarter views."
+ ]
+}

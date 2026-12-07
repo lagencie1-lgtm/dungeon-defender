@@ -1,0 +1,21 @@
+{
+ "id": "stone_gargoyle",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.0,
+  "framing": 8.0,
+  "shape": 6.0,
+  "style": 6.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The pinkish stone and mustard-yellow patches read as clay with melted cheese at phone size. Repaint the body in cool slate grey with broad, hand-painted highlights on the stone facets, shift the moss to muted olive green, and reserve bright amber for the eyes.",
+  "The wings read as thick hooked slabs from the side. Thin the outer edges and flatten the span laterally so the gameplay camera catches a broad bat-wing silhouette with two clean scallops per side.",
+  "The bent legs and oversized feet make the pose look like a standing idle lifted off the ground. Straighten both legs beneath the hips and adjust their spacing until a clear gap between the clawed feet survives the gameplay camera angle.",
+  "The pink-beige body and mustard patches read as clay with blobs of paint. Repaint the body in cool slate grey, cluster muted olive moss along cracks and ledges, and keep the amber eyes as the strongest warm accent.",
+  "At the game camera angle, the wings sweep back and drop into the shoulder silhouette, leaving the tall horns to dominate. Extend the wings farther sideways, bring the tips forward into the same plane as the roots, and shorten the horns by roughly a third.",
+  "The near hand projects toward the camera and the feet nearly overlap, weakening the hover pose. Move the hands outward and back beside the torso, then hang both legs straight under the hips and space the clawed feet until a clean gap survives at phone size."
+ ]
+}

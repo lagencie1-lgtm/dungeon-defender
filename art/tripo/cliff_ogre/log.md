@@ -2,3 +2,11 @@
 - 2026-12-07 09:43 Tripo rig biped, task 01a24fa9-b318-768b-b74e-a821e4cedda9 model 01a24fa9-d6ce-7a11-b60b-9b1ff81c6288
 - 2026-12-07 09:50 renders t2m: 19782 tris
 - monster judge t2m ['gpt-6.2-sol']: {'phone': 6.0, 'framing': 7.3, 'shape': 5.7, 'style': 5.0}
+- 2026-12-07 16:19 hero painting by gpt-6.2-sol
+- 2026-12-07 16:22 views sheet by gpt-6.2-sol
+- 2026-12-07 16:26 views sheet by gpt-6.2-sol (note: the long knotted wooden club in its right hand must be in all four panels)
+- 2026-12-07 16:32 Tripo hd v3.5 multiview (Codex Sol hero + front/back views), account: tripo1 (Studio/MCP), task 01a2511f-d6bf-7e61-8083-985599861756 model 01a25121-9ceb-7bf1-9ef7-ad81637d56ca -> mv35_tripo.glb
+- 2026-12-07 16:34 renders mv35: 19722 tris
+- 2026-12-07 16:37 Tripo rig biped (tripo spec), account: tripo1 (Studio/MCP), task 01a25121-be8a-71ec-869e-06c6e087a130 model 01a25122-1689-7c7b-9404-8b61e8e00c25 -> mv35_rigged.glb
+- monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 8.7, 'shape': 7.0, 'style': 6.3}
+- monster judge t2m ['gpt-6.2-sol']: {'phone': 6.0, 'framing': 7.3, 'shape': 4.7, 'style': 5.0}

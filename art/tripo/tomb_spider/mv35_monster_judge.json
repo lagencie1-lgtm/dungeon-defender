@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "mv35",
+ "scores": {
+  "phone": 8.0,
+  "framing": 7.0,
+  "shape": 5.7,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The rear feet float and the middle pairs overlap, so the spider rarely reads as eight planted legs. Put all eight soles on one ground plane, push the middle pairs outward, and stagger the feet front to back until the front and three-quarter views show four distinct legs per side.",
+  "The bulbous abdomen dominates the side and rear views, making the boss look like a plush toy. Flatten and lower the abdomen, widen the stance, and wrap the bone-white skull farther over the crown so it stays recognizable from the game camera as the spider turns.",
+  "The hot pink fur and peach cuffs overpower the dark purple body, and the repeated tufts and bands make the legs look like matching boots. Repaint the legs and body in deep plum, group the fur into fewer hand-painted patches, and reserve the strongest contrast for the green eyes and bone-white skull.",
+  "The rear feet look suspended in the side views, and the legs bunch together from several angles. Plant all eight feet on one ground plane and stagger the knees and toes so four thick legs read on each side from the game camera.",
+  "The bulbous abdomen dominates the profile, and the tiny grinning face makes the boss look cute. Flatten and widen the abdomen, lower it between the legs, and give the face more width with a heavier brow and short, visible fangs.",
+  "The pink tufts and repeated peach cuffs make the legs look like matching boots. Shift the main body toward dark plum, paint broader violet highlights into the fur, and mute the cuffs so the bone-white skull and green eyes dominate at phone size."
+ ]
+}

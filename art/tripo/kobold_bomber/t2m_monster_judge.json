@@ -2,20 +2,20 @@
  "id": "kobold_bomber",
  "label": "t2m",
  "scores": {
-  "phone": 8.0,
-  "framing": 7.7,
-  "shape": 6.3,
-  "style": 6.3
+  "phone": 7.7,
+  "framing": 7.3,
+  "shape": 5.7,
+  "style": 6.0
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The goggles cover the eyes and hide much of the expression at phone size. Push them above the brow and expose large eyes and a clear toothy grin.",
-  "The bomb reads as a dull gray ball from the rear, and the unlit fuse gives no sense of urgency. Paint the shell charcoal black with a broad cool highlight and add a compact yellow-orange spark at the fuse tip.",
-  "The skin looks smooth and dusty beside the punchier painted monsters in the lineup. Deepen the warm red shadows, brighten the orange muzzle and limbs, and paint a few broad scale patches that survive at phone size.",
-  "The goggles cover the eyes and hide most of the expression. Push them above the brow and give the kobold visible, mischievous eyes and a broader toothy grin.",
-  "The fuse looks like an unlit rope, and the bomb reads as a pale gray ball from the rear. Darken it to charcoal from every angle and give the fuse a bright orange ember with two chunky sparks that survive phone-scale rendering.",
-  "The salmon skin and soft clay shading look washed out beside the painted roster. Shift the skin toward saturated red-orange and paint a few broad scale clusters and warm highlights across the brow, shoulders, and tail."
+  "The goggles cover the entire eye line, hiding the kobold\u2019s expression. Push them above the brow, sculpt big eyes with a clear brow tilt, and break up the pale strip in the mouth into a few chunky teeth.",
+  "The bomb reads as a dull gray ball from the rear, and the fuse looks unlit. Paint the shell charcoal black with broad cool highlights, make the leather straps visibly wrap around it, and give the fuse a bright amber tip with a small spark silhouette.",
+  "The smooth salmon skin looks like unpainted clay beside the richer reference monsters. Paint saturated brick-red shadows, warm orange highlights, and a few broad scale clusters on the shoulders, cheeks, and tail that will hold up at phone size.",
+  "The goggles swallow the face at gameplay scale. Push them above the brow, enlarge the eyes, and give the grin two chunky, high-contrast fangs.",
+  "The bomb reads from the front and sides, but its pale rear highlight makes it look like a stone ball. Keep the shell charcoal all the way around, tighten the highlight, and give the fuse a bright orange tip with a few chunky sparks.",
+  "The washed-out skin and scuffed metal feel more like molded plastic than the painted references. Use richer orange-red scale patches, broad painted highlights, and warm brown leather on the harness."
  ]
 }

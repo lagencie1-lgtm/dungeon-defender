@@ -2,7 +2,7 @@
  "id": "crypt_skeleton",
  "label": "t2m",
  "scores": {
-  "phone": 7.0,
+  "phone": 6.7,
   "framing": 7.0,
   "shape": 4.0,
   "style": 5.7
@@ -11,11 +11,11 @@
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The sword is missing, and the shield hugs the left shoulder instead of reading as back-mounted. Put a short, broad rusty blade in the right hand, pointed down beside the shin, and strap the round shield across the upper back so its face reads from behind.",
-  "The arms splay almost horizontally, and the oversized helmet crowds the green eyes from the gameplay camera. Lower the arms into a relaxed A-pose, plant both feet evenly, and raise the front brim enough to expose both sockets from above.",
-  "The mottled gray metal and muddy olive cloth look washed out next to the painted roster. Simplify the helmet into broad cool iron planes with a few warm rust patches, deepen the tabard to forest green, and brighten the ivory skull and ribs.",
-  "The empty hands and near-horizontal arms make him look like a shambling skeleton. Lower both arms into a relaxed A-pose and put a chunky, rusted short sword in his right hand, blade down beside his leg.",
-  "The round shield sits around the upper arm and reads as shoulder armor. Move it onto the upper back and add a broad leather strap so it reads as a back-mounted shield in rear and three-quarter views.",
-  "The oversized, mottled helmet dominates the phone view and buries the skull. Shrink the dome and lift the brow to expose a clear skull crack and both green sockets. Paint the iron in broad cool-gray shapes with a few warm rust accents."
+  "The sword is missing, so the model reads as a generic skeleton at phone size. Put a short, broad rusty blade in its right hand, pointing down beside the shin with a clear gap from the leg.",
+  "The shield reads as a shoulder pad in profile. Strap the round wooden shield flat across the upper back, with its rim and planks visible in the rear three-quarter views.",
+  "The raised arms and staggered feet make the pose look like a zombie lunge, and the helmet dominates the phone view. Lower the arms into a relaxed A-pose, plant both feet, and raise the front brim enough to expose more of the cracked skull and green sockets.",
+  "The right hand is empty, leaving the warrior without its signature silhouette. Put a short, broad rusty sword in that hand, pointing down just outside the right shin, with enough separation to read at phone size.",
+  "The round shield sits on the shoulder and reads as a pauldron. Strap it flat across the upper back, with its wooden face clearly visible in rear views.",
+  "The oversized, mottled helmet dominates the phone view, and the nearly horizontal arms make the pose stiff. Raise the helmet brow to reveal more of the cracked skull and green sockets, group the rust into broad painted patches, and lower both arms into a relaxed A-pose with both feet planted."
  ]
 }

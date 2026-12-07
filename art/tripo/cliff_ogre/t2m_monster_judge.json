@@ -4,18 +4,18 @@
  "scores": {
   "phone": 6.0,
   "framing": 7.3,
-  "shape": 5.7,
+  "shape": 4.7,
   "style": 5.0
  },
  "judge": [
   "gpt-6.2-sol"
  ],
  "flaws": [
-  "The blue gem and squat head make the weapon read as a magic hammer. Replace it with a long, knotted timber club with a thicker, uneven end. Hang it outside the right leg so the wood silhouette reads from the game camera.",
-  "The tiny face disappears into the shoulders from above, and the blunt tusks read as cheek bumps. Keep the head small, but push the lower jaw forward and give both tusks longer upward curves that break the profile.",
-  "The dusty skin and fine surface noise make the ogre look washed out beside the painted roster. Paint broad slate-blue shadows and brighter blue-grey highlights, give the iron bands crisp edge highlights, and add a few chunky warm fur tufts to separate them from the leather.",
-  "The bright blue gem makes the weapon read as a magic hammer. Replace it with a long, tapered wooden club with a chunky striking end. Hang it beside the right calf with enough clearance to read from the gameplay camera.",
-  "The hunched pose, uneven stance, and sleepy face make the giant look timid. Plant both feet wide and flat, bring the free arm slightly away from the torso, and sharpen the brow and underbite so the tiny head and both tusks read between the shoulders.",
-  "The dusty skin and mottled surfaces look muddy at phone size. Paint broad cool-blue shadows and warmer grey-blue highlights, simplify the loincloth into a few distinct fur and leather shapes, and give the iron bands crisp edge highlights."
+  "The short blue gem hammer breaks the ogre's defining silhouette. Replace it with a plain brown knotted timber club almost as long as his leg, with a thick, uneven end hanging clear of the right calf.",
+  "At phone size, the tucked head and mild smile make him look like a gentle brute. Keep the head small, but push the lower jaw forward, turn both tusks upward, and sharpen the brow so the underbite reads from the game camera and in profile.",
+  "The dusty blue skin and mottled surfaces look like clay next to the painted roster. Paint broad cool-blue shadows and brighter blue-grey highlights, separate the warm fur from the darker leather, and give the iron bands crisp edge highlights.",
+  "The short handle and blue gem make the weapon read as a crystal mallet. Replace it with a leg-length club made entirely of brown timber, with a thick, uneven, knotted end hanging outside the right leg.",
+  "At the game camera angle, the shoulders swallow the tiny head and the tusks read as cheek bumps. Bring the head slightly forward and sculpt a protruding lower jaw with two upward-curving ivory tusks that read in three-quarter and profile views.",
+  "The dusty blue skin and muddy material transitions make the ogre look like unpainted clay beside the reference monsters. Paint broad cool-blue shadows and brighter blue-grey planes, give the loincloth a distinct warm fur edge, and sharpen the highlights on the iron bands."
  ]
 }

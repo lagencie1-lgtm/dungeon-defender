@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "t2m",
+ "scores": {
+  "phone": 5.0,
+  "framing": 7.0,
+  "shape": 4.0,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The tall egg-shaped abdomen swallows the leg silhouette. Lower and widen the body, then spread four thick legs per side with staggered knees and feet so the eight-legged stance reads from the game camera and the rear.",
+  "The bone flecks and dark pits never resolve into a skull, and two large green discs read like goggles. Paint a single bone-white skull marking across the upper abdomen where the game camera can see it, then group two large and four smaller green eyes above a pair of small fangs.",
+  "The dusty lavender and fine surface scuffs look muddy at phone size. Redo the paint with deep plum shadows, broad violet highlights, and a few bold brush accents. Give the leg tufts distinct silhouettes at the joints so they read as fuzz.",
+  "The oversized egg-shaped abdomen hides the rear legs, and the curled tips make it look like it floats. Lower the abdomen, spread all eight thick legs into four staggered pairs, and plant the tips on a shared ground plane.",
+  "The skull motif reads as two dark dents and scattered ivory spots, while the green eyes read as a single pair. Paint one bold bone-white skull across the upper abdomen so it reads from the raised camera, and add two smaller green eyes beside the main pair.",
+  "Muted lavender and surface pitting make the spider look like rough clay next to the painted roster. Use deep plum shadows, broad violet highlights, and a few chunky, painted fur tufts that break the leg silhouettes."
+ ]
+}

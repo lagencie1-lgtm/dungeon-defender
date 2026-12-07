@@ -1,0 +1,21 @@
+{
+ "id": "phantom",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.0,
+  "framing": 8.3,
+  "shape": 5.7,
+  "style": 5.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Three hands are visible in the gameplay view, and the turntable exposes the duplicate pair. Remove the rear pair and pose one small, long-fingered hand at each cuff, with both hands clear of the cloak at gameplay pitch.",
+  "The main wisp is thick and leg-like, and the smaller wisps overlap it in profile. Narrow all three, taper each continuously to a sharp tip, and stagger their curls in depth so the tips stay distinct from both sides.",
+  "The flat ivory and gray-green shading looks chalky beside the painted roster, and the hood partly swallows the eyes at gameplay pitch. Paint warm ivory highlights and richer teal fold shadows, deepen the hood interior, and raise the cyan eye shapes just enough to read beneath the brim.",
+  "A third hand appears behind the near sleeve in the gameplay view, and the side views make the hands look doubled. Remove the extra hand geometry and check the full turntable for exactly two hands, one per cuff.",
+  "The hem reads as broad curled fabric at phone size, even though its tips are sharp. Narrow all three wisps earlier in the taper and open a visible gap between them from the gameplay angle.",
+  "The chalky cloak and muted eyes lack the painted contrast of the existing monsters. Paint warm ivory across the raised folds, push the recesses toward richer teal, and brighten the cyan eye cores so they hold up at phone size."
+ ]
+}

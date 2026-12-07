@@ -1,0 +1,4 @@
+- 2026-12-07 04:30 hero painting by gpt-6.2-astra
+- 2026-12-07 05:01 Tripo multiview images (views by Tripo) from the Codex painting; right view dropped (faded); single-image model task 01a24ea7-9805-772a-bcac-94a92dcb58b7 model 01a24ea8-b7ed-7503-b77c-79d1dfd1ecb1 kept as fallback
+- 2026-12-07 05:04 Tripo hd v3.5 multiview, views by Tripo, task 01a24eaa-3f31-7b66-a4eb-7c08c39657fd model 01a24eab-b6bb-7d2a-966a-b2e4610afe4e
+- 2026-12-07 05:37 rig avian (tripo spec) task 01a24eac-4c94-7624-8b5b-4b9aff80eb60 model 01a24eaf-9c26-75fd-9a5c-1aa0f0f24d5a (3.5 min, queued) -> rigged.glb

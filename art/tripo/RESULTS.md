@@ -56,3 +56,4 @@
 | tower_frost_l3 | tripo | 19358 | 7.7 / 8.0 / 8.0 / 7.0 | 6.7 / 7.7 / 4.3 / 5.7 | yes |
 | tower_lantern_l1 | tripo | 19780 | 7.0 / 5.7 / 6.7 / 6.0 | - | yes |
 | tower_lantern_l2 | tripo | 19646 | 7.0 / 7.7 / 6.7 / 6.0 | - | yes |
+| tower_lantern_l3 | tripo | 19648 | 6.3 / 6.7 / 7.0 / 6.0 | - | yes |

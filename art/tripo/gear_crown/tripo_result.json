@@ -1,0 +1,32 @@
+{
+ "id": "gear_crown",
+ "label": "tripo",
+ "tris": 19760,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.3,
+   "shape": 7.7,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 4.0,
+   "framing": 7.7,
+   "shape": 3.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The front has no clear focal point. Rotate the crown so a broad point and its jewel face the camera together, then enlarge that jewel to match the painting.",
+  "The gold reads as dull copper across the band. Shift the lit faces toward rich yellow-gold and paint a crisp highlight along the lower rim so it stays visible at phone size.",
+  "The jewels read as cloudy grey beads. Give each stone a few large ivory facets and one bright white highlight that survives downscaling.",
+  "The front point and jewel sit left of centre, leaving a broad blank panel on the right. Rotate the crown until the front point faces the game camera and the two side jewels flank it evenly.",
+  "The opening dominates the silhouette and the front band looks shallow. Tilt the crown slightly toward the camera so the front band hides more of the opening and the back points still clear the rim.",
+  "The gold reads copper-brown and the gems read cool grey. Paint brighter yellow-gold highlights along the rim and point bevels, and give each gem a warm ivory face with one crisp white facet."
+ ],
+ "kit": "KIT tripo tris 19760 texture (4096, 4096) scale 1.346 size (1.346, 1.262, 0.75)",
+ "keep": true
+}

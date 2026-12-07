@@ -1,0 +1,32 @@
+{
+ "id": "gear_pack",
+ "label": "tripo",
+ "tris": 19800,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.3,
+   "shape": 8.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 2.3,
+   "framing": 7.7,
+   "shape": 2.7,
+   "colour": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The gauge loses impact at phone size. Enlarge the dial face and thicken the red needle so its direction reads at a glance.",
+  "The pipe points toward the camera, hiding its elbow and making it read as a dark hole. Turn the outlet toward the side to expose the bend.",
+  "The brass reads as dull yellow beside the leather. Paint amber shadows under the tank bands and sharp gold highlights along their upper rims.",
+  "The broad lid dominates at this angle and crowds the signature gauge. Reduce the pack's front-to-back depth and enlarge the dial on the front panel.",
+  "The pipe reads as a dark hole from the game camera. Lengthen the horizontal section and turn the outlet sideways enough to expose the elbow silhouette.",
+  "The brass looks pale and the gauge markings lose contrast at phone size. Deepen the brass shadows to amber, keep bright gold on the bevels, and strengthen the green-to-red dial markings."
+ ],
+ "kit": "KIT tripo tris 19800 texture (4096, 4096) scale 2.4 size (1.484, 2.284, 2.4)",
+ "keep": true
+}

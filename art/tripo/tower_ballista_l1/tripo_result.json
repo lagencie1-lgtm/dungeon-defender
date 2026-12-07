@@ -1,0 +1,32 @@
+{
+ "id": "tower_ballista_l1",
+ "label": "tripo",
+ "tris": 18988,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.7,
+   "shape": 7.0,
+   "colour": 9.0
+  },
+  "live": {
+   "phone": 7.0,
+   "framing": 8.0,
+   "shape": 5.7,
+   "colour": 3.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The bowstring disappears at phone size. Add two taut ivory spans from the limb tips to the bolt tail, thick enough to stay visible against the stock.",
+  "The bolt looks kinked near the head, and red fins crowd the point. Straighten the shaft along the stock and keep one red fletching cluster at the tail.",
+  "The stone base reads as a hollow ring, with a brown lump visible under the stand. Fill the center with pale fitted stone slabs and seat the feet on them.",
+  "The pale bindings read as cuffs, and the bowstring disappears at phone size. Add two cream cord spans from the limb tips to the bolt tail, thick enough to hold a continuous line in the phone view.",
+  "Red fins near the arrowhead make the bolt look feathered at both ends. Remove the forward fins and keep one bright red fletching cluster at the tail.",
+  "The hollow stone ring leaves the timber feet looking suspended over gaps. Fill the center with fitted tan pavers and seat all four feet on the paved surface."
+ ],
+ "kit": "KIT tripo tris 18988 texture (4096, 4096) scale 8.0187 size (8.019, 6.405, 6.8)",
+ "keep": true
+}

@@ -25,3 +25,4 @@
 | gear_wrench | tripo | 19986 | 9.0 / 8.0 / 8.0 / 7.3 | 4.7 / 8.0 / 3.0 / 2.0 | yes |
 | pet_voiddrake | tripo | 19988 | 7.0 / 6.3 / 5.3 / 7.0 | - | yes |
 | ranger_archer | tripo | 19838 | 6.7 / 8.3 / 7.0 / 7.3 | 2.0 / 5.3 / 2.0 / 3.0 | yes |
+| tower_ballista_l1 | tripo | 18988 | 7.7 / 8.7 / 7.0 / 9.0 | 7.0 / 8.0 / 5.7 / 3.7 | yes |

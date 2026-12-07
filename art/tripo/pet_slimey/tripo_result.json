@@ -1,0 +1,32 @@
+{
+ "id": "pet_slimey",
+ "label": "tripo",
+ "tris": 19980,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.0,
+   "shape": 7.7,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 2.7,
+   "framing": 7.3,
+   "shape": 2.7,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The face crowds the left edge, squeezing the far eye into a sliver. Rotate the model toward the camera until both eyes read as broad ovals.",
+  "The crest curls across the body and loses the painting\u2019s distinctive hook. Raise the crest and lift its tip until a crescent of background shows beneath it.",
+  "The large flank highlight looks like a dent in the jelly. Smooth the flank and paint a warm lime reflection across it with a soft lower edge.",
+  "The far eye reads as a narrow sliver. Turn the model slightly toward the camera so both amber eyes and the smile read together.",
+  "The crest curls down against the body and loses the painting\u2019s distinctive hook. Lift the tip and open a small gap beneath it so the curl reads in silhouette.",
+  "Several highlights look like dents with dark rims. Smooth those areas and paint the gloss as clean, warm highlights, strongest on the upper-left curve."
+ ],
+ "kit": "KIT tripo tris 19980 texture (4096, 4096) scale 2.8103 size (2.239, 2.81, 2.5)",
+ "keep": true
+}

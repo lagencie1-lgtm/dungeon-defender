@@ -25,3 +25,12 @@ art/tripo/*/game/*_paint.png
 art/tripo/*/game/*_plain.glb
 art/tripo/*/*_flat.png
 .busy
+
+# API keys (never committed): secrets/tripo2/api_key.txt is the second Tripo account (art/tripo/tripo_api.py)
+secrets/*
+!secrets/README.md
+# Tripo gear sets: same as above, one folder deeper
+art/tripo/sets/*/*/work/
+art/tripo/sets/*/*/game/*_paint.png
+art/tripo/sets/*/*/game/*_plain.glb
+art/tripo/sets/*/*/*_flat.png

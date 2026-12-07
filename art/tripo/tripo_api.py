@@ -30,6 +30,10 @@ COST = {"model": 80, "rig": 30}                   # credits a job needs at most 
 
 
 def key():
+    # (the key may also be dropped in tools/tripo-api-key.txt: it is moved to the secrets folder)
+    if not os.path.exists(KEYS[0]) and os.path.exists(KEYS[1]):
+        os.makedirs(os.path.dirname(KEYS[0]), exist_ok=True)
+        os.replace(KEYS[1], KEYS[0])
     for p in KEYS:
         if os.path.exists(p):
             k = open(p, encoding="utf-8").read().strip()

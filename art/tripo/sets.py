@@ -72,32 +72,64 @@ def runs(flags, min_gap):
 
 
 def cmd_cut(name):
+    """each piece is one connected blob of ink (on a 4x smaller mask, so a thin bowstring stays with its bow);
+    the 8 biggest blobs: the 6 highest are the weapons (left to right), the other 2 the helm and the armour"""
+    import numpy as np
+    from collections import deque
     d = set_dir(name)
     im = Image.open(os.path.join(d, "sheet.png")).convert("RGB")
-    w, h = im.size
-    px = im.load()
-    ink = [[min(px[x, y]) < 232 or max(px[x, y]) - min(px[x, y]) > 18 for x in range(w)] for y in range(h)]
-    rows = runs([sum(r) > 2 for r in ink], h // 40)
-    rows = [r for r in rows if r[1] - r[0] > h // 12]
-    if len(rows) != 2:
-        raise SystemExit(f"cut {name}: {len(rows)} rows of pieces, wanted 2: {rows}")
-    want = [items.SET_PIECES, pieces(name)[6:]]
-    for (y0, y1), kinds in zip(rows, want):
-        cols = runs([any(ink[y][x] for y in range(y0, y1)) for x in range(w)], w // 80)
-        cols = [c for c in cols if c[1] - c[0] > w // 60]
-        if len(cols) != len(kinds):
-            raise SystemExit(f"cut {name}: {len(cols)} pieces in a row, wanted {len(kinds)}: {cols}")
-        for (x0, x1), kind in zip(cols, kinds):
-            ys = [y for y in range(y0, y1) if any(ink[y][x] for x in range(x0, x1))]
-            box = (x0, ys[0], x1, ys[-1] + 1)
-            crop = im.crop(box)
-            side = int(max(crop.size) * 1.12)
-            sq = Image.new("RGB", (side, side), "white")
-            sq.paste(crop, ((side - crop.size[0]) // 2, (side - crop.size[1]) // 2))
-            pd = os.path.join(d, kind)
-            os.makedirs(pd, exist_ok=True)
-            sq.resize((1024, 1024), Image.LANCZOS).save(os.path.join(pd, "hero.png"))
-            print("cut", name, kind, box)
+    a = np.asarray(im).astype(int)
+    border = np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3), a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)])
+    bg = np.median(border.sum(1))
+    # (the painted "white" is an off-white paper with a little noise: ink is what differs clearly from it)
+    ink = ((bg - a.sum(2)) > 60) | ((a.max(2) - a.min(2)) > 40)
+    S = 4
+    h, w = ink.shape[0] // S, ink.shape[1] // S
+    m = ink[:h * S, :w * S].reshape(h, S, w, S).any(axis=(1, 3))
+    lab = np.zeros((h, w), int)
+    blobs = []
+    for y0 in range(h):
+        for x0 in range(w):
+            if m[y0, x0] and not lab[y0, x0]:
+                n = len(blobs) + 1
+                q = deque([(y0, x0)])
+                lab[y0, x0] = n
+                cells = []
+                while q:
+                    y, x = q.popleft()
+                    cells.append((y, x))
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            yy, xx = y + dy, x + dx
+                            if 0 <= yy < h and 0 <= xx < w and m[yy, xx] and not lab[yy, xx]:
+                                lab[yy, xx] = n
+                                q.append((yy, xx))
+                blobs.append((n, cells))
+    big = sorted(blobs, key=lambda b: -len(b[1]))[:8]
+    if len(big) < 8 or len(big[7][1]) < 0.1 * len(big[0][1]):
+        raise SystemExit(f"cut {name}: found {len([b for b in blobs if len(b[1]) > 50])} pieces, wanted 8")
+    info = []
+    for n, cells in big:
+        ys = [c[0] for c in cells]
+        xs = [c[1] for c in cells]
+        info.append(dict(n=n, cy=sum(ys) / len(ys), cx=sum(xs) / len(xs), box=(min(xs), min(ys), max(xs) + 1, max(ys) + 1)))
+    info.sort(key=lambda i: i["cy"])
+    order = sorted(info[:6], key=lambda i: i["cx"]) + sorted(info[6:], key=lambda i: i["cx"])
+    for i, kind in zip(order, pieces(name)):
+        keep = np.repeat(np.repeat(lab == i["n"], S, 0), S, 1)
+        x0, y0, x1, y1 = (v * S for v in i["box"])
+        crop = np.full((y1 - y0, x1 - x0, 3), 255, "uint8")
+        src = np.asarray(im)[y0:y1, x0:x1]
+        k = keep[y0:y1, x0:x1]
+        crop[k] = src[k]
+        crop = Image.fromarray(crop)
+        side = int(max(crop.size) * 1.12)
+        sq = Image.new("RGB", (side, side), "white")
+        sq.paste(crop, ((side - crop.size[0]) // 2, (side - crop.size[1]) // 2))
+        pd = os.path.join(d, kind)
+        os.makedirs(pd, exist_ok=True)
+        sq.resize((1024, 1024), Image.LANCZOS).save(os.path.join(pd, "hero.png"))
+        print("cut", name, kind, (x0, y0, x1, y1))
 
 
 def cmd_finish(name):

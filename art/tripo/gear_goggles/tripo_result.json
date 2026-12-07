@@ -1,0 +1,32 @@
+{
+ "id": "gear_goggles",
+ "label": "tripo",
+ "tris": 19950,
+ "scores": {
+  "tripo": {
+   "phone": 9.0,
+   "framing": 8.3,
+   "shape": 8.7,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 4.0,
+   "framing": 7.7,
+   "shape": 2.0,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The strap loop dominates the silhouette and makes the eyecups look undersized. Shorten the loop front to back and enlarge both eyecups so the lenses command the front view.",
+  "The brass rims read as orange plastic. Paint a bright yellow-gold bevel along the upper-left arc of each rim and deepen the lower arc to amber.",
+  "The lenses look like flat, cool-grey inserts. Give each a shallow convex face, a warm ivory edge and one broad cream highlight that survives at phone size.",
+  "The lenses read as pale plugs. Paint a broad diagonal reflection across each lens and warm the lower edge to ivory.",
+  "The rims read as ochre. Add a bright yellow-gold highlight on each upper-left bevel and a narrow amber shadow along the lower edge to sell the brass.",
+  "The near rim looks pinched at the bottom, and the strap\u2019s top edge ripples. Smooth both contours while preserving the thickness of the leather."
+ ],
+ "kit": "KIT tripo tris 19950 texture (4096, 4096) scale 1.478 size (1.478, 1.365, 0.55)",
+ "keep": true
+}

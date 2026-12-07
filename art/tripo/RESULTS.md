@@ -31,3 +31,4 @@
 | bat_swarmling | tripo | 19468 | 8.0 / 7.0 / 7.0 / 8.0 | - | yes |
 | gear_chestplate | tripo | 19426 | 8.3 / 7.3 / 8.0 / 7.3 | 3.3 / 7.3 / 2.3 / 4.0 | yes |
 | gear_crown | tripo | 19760 | 8.3 / 8.3 / 7.7 / 7.0 | 4.0 / 7.7 / 3.0 / 3.0 | yes |
+| gear_goggles | tripo | 19950 | 9.0 / 8.3 / 8.7 / 7.7 | 4.0 / 7.7 / 2.0 / 3.3 | yes |

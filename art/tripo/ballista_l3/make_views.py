@@ -13,7 +13,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PAINTING = os.path.join(ROOT, "art", "ref3d", "tower_ballista_l3.png")
-MODELS = ["gpt-6.2-astra", "gpt-6-astra"]
+MODELS = [os.environ.get("CODEX_MODEL", "gpt-6.2-sol")]   # (same as pipeline.py: Sol 6.2, medium effort)
+EFFORT = os.environ.get("CODEX_EFFORT", "medium")
 
 PROMPT = """The attached picture is the concept painting of a tower for a friendly hand-painted fantasy tower defence
 game: a round stone bastion with a dark wooden top ring, three crimson banners with cream borders and a gold leaf
@@ -48,7 +49,7 @@ def main():
     exe = codex_exe()
     for model in MODELS:
         started = time.time()
-        r = subprocess.run([exe, "exec", "-m", model, "--skip-git-repo-check", "--sandbox", "workspace-write", "-i", PAINTING,
+        r = subprocess.run([exe, "exec", "-m", model, "-c", f"model_reasoning_effort={EFFORT}", "--skip-git-repo-check", "--sandbox", "workspace-write", "-i", PAINTING,
                             "-"], input=PROMPT.format(extra=("- " + extra) if extra else ""), cwd=HERE, capture_output=True,
                            text=True, encoding="utf-8", errors="ignore", timeout=1500)
         if not os.path.exists(target) or os.path.getmtime(target) < started:

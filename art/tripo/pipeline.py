@@ -31,7 +31,11 @@ sys.path.insert(0, HERE)
 from items import ITEMS  # noqa: E402
 
 BLENDER = sorted(glob.glob(r"C:\Program Files\Blender Foundation\Blender 5.*\blender.exe"))[-1]
-MODELS = ["gpt-6.2-astra", "gpt-6-astra"]
+# Codex for paintings and judges: Sol 6.2 at medium effort (Lemp 2026-12-07: "more than enough, no need to blast
+# with astra"). Astra only by hand: CODEX_MODEL=gpt-6.2-astra CODEX_EFFORT=high python ...
+MODELS = [os.environ.get("CODEX_MODEL", "gpt-6.2-sol")]
+EFFORT = os.environ.get("CODEX_EFFORT", "medium")
+JUDGE_MODEL = MODELS[0]
 BG = "#D8D8D8"
 
 
@@ -60,7 +64,7 @@ def codex_image(prompt, images, target, cwd):
     tail = ""
     for model in MODELS:
         started = time.time()
-        args = [exe, "exec", "-m", model, "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", cwd]
+        args = [exe, "exec", "-m", model, "-c", f"model_reasoning_effort={EFFORT}", "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", cwd]
         for p in images:
             args += ["-i", os.path.abspath(p)]
         r = subprocess.run(args + ["-"], input=prompt, capture_output=True, text=True, encoding="utf-8",
@@ -82,7 +86,7 @@ def codex_text(prompt, images, model):
     exe = codex_exe()
     out = os.path.join(tempfile.gettempdir(), f"tripo_judge_{os.getpid()}_{random.randrange(10**9)}.txt")
     for m in [model] + [x for x in MODELS if x != model]:
-        args = [exe, "exec", "-m", m, "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral", "-o", out]
+        args = [exe, "exec", "-m", m, "-c", f"model_reasoning_effort={EFFORT}", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral", "-o", out]
         for p in images:
             args += ["-i", os.path.abspath(p)]
         r = subprocess.run(args + ["-"], input=prompt, capture_output=True, text=True, encoding="utf-8", errors="ignore",
@@ -268,7 +272,7 @@ def judge(it, painting, tripo_png, live_png, turntable, runs=3):
         if live_png:
             flip = random.random() < 0.5
             a, b = (tripo_png, live_png) if flip else (live_png, tripo_png)
-            m, text = codex_text(JUDGE_AB.format(what=it["what"]), [painting, a, b], "gpt-6.2-astra")
+            m, text = codex_text(JUDGE_AB.format(what=it["what"]), [painting, a, b], JUDGE_MODEL)
             j = parse_json(text)
             t, l = (j["A"], j["B"]) if flip else (j["B"], j["A"])
             scores["tripo"].append(t)
@@ -276,7 +280,7 @@ def judge(it, painting, tripo_png, live_png, turntable, runs=3):
             if (j.get("better") == "A") == flip:
                 flaws += j.get("flaws", [])
         else:
-            m, text = codex_text(JUDGE_ONE.format(what=it["what"]), [painting, tripo_png, turntable], "gpt-6.2-astra")
+            m, text = codex_text(JUDGE_ONE.format(what=it["what"]), [painting, tripo_png, turntable], JUDGE_MODEL)
             j = parse_json(text)
             scores["tripo"].append(j["M"])
             flaws += j.get("flaws", [])

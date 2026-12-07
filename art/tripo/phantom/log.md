@@ -1,0 +1,2 @@
+- 2026-12-07 09:40 Tripo hd v3.5 text-to-model from the brief (Codex limited until Dec 10), task 01a24fa4-580a-716d-b1c0-21f7077b62cb model 01a24fa5-c6b4-79c1-b202-18348e3882e0
+- 2026-12-07 09:43 Tripo rig biped, task 01a24fa9-b6ff-722e-8f14-323ad499da6c model 01a24fa9-e3af-7385-8813-58f5fbebde71

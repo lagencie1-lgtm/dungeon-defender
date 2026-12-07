@@ -1,0 +1,32 @@
+{
+ "id": "gear_sword_long",
+ "label": "tripo",
+ "tris": 18568,
+ "scores": {
+  "tripo": {
+   "phone": 8.7,
+   "framing": 9.0,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 8.0,
+   "shape": 3.0,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The pommel looks like a gold barrel from the game camera. Reduce its front-to-back depth and round the rim to recover the painting\u2019s coin-shaped silhouette.",
+  "The guard tips look blunt and the central diamond is hard to read. Sharpen the upswept tips and give the diamond four distinct painted facets.",
+  "The blade\u2019s shadow face reads as a broad strip of dull grey. Break it into cool silver facets and paint a narrow warm highlight along the bevel beside the fuller.",
+  "The blade reads as dull grey stone. Paint a warm ivory highlight along the lit bevel and a cooler silver band on the opposite face so the steel reads at phone size.",
+  "The guard has bulbous ends that weaken its swept silhouette. Pinch the arms toward the middle and sharpen each end into the painting\u2019s upturned gold point.",
+  "The pommel looks like a gold drum from this angle. Reduce its depth and give its face a raised concentric rim to recover the round medallion shape."
+ ],
+ "kit": "KIT tripo tris 18568 texture (4096, 4096) scale 4.5 size (0.757, 1.688, 4.5)",
+ "keep": true
+}

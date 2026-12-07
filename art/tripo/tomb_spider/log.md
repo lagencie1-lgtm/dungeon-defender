@@ -9,3 +9,7 @@
 - 2026-12-07 16:42 Tripo rig octopod (tripo spec), account: tripo1 (Studio/MCP), task 01a25129-048e-7508-8903-ad3bb0a3df82 model 01a25129-6c2e-7647-8f43-c973377cd000 -> mv35_rigged.glb
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 8.0, 'framing': 7.0, 'shape': 5.7, 'style': 7.0}
 - monster judge t2m ['gpt-6.2-sol']: {'phone': 4.0, 'framing': 6.7, 'shape': 2.3, 'style': 5.0}
+- 2026-12-07 17:18 colour repaint (map palette) by gpt-6.2-sol
+- 2026-12-07 17:23 retexture from Codex Sol slate recolour, account: tripo1 (Studio/MCP), task 01a2514e-5d09-7bc2-9ef3-4d582f9a833b model 01a2514f-3be7-7921-8f25-212a244520a2 -> col_tripo.glb
+- 2026-12-07 17:28 renders col: 19276 tris
+- 2026-12-07 17:28 Tripo rig octopod (tripo spec) of col, account: tripo1 (Studio/MCP), task 01a25151-455f-7b62-8fc3-915efc5423f3 model 01a25155-400d-7e60-a4b9-5ce190c41cfd -> col_rigged.glb

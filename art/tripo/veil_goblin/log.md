@@ -1,3 +1,4 @@
 - 2026-12-07 09:42 Tripo hd v3.5 text-to-model from the brief (Codex limited until Dec 10), task 01a24fa7-ca1b-7641-89f9-8cae71ec2da5 model 01a24fa9-36b8-7656-9ae9-cd2d2bfaeac9
 - 2026-12-07 09:44 Tripo rig biped, task 01a24fab-29ab-7893-a36d-a45141272438 model 01a24fab-6ec0-79a0-b0c2-8bf79a706022
 - 2026-12-07 09:57 renders t2m: 19930 tris
+- monster judge t2m ['gpt-6.2-sol']: {'phone': 5.7, 'framing': 7.0, 'shape': 4.7, 'style': 6.7}

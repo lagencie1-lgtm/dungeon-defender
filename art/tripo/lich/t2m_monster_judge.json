@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "t2m",
+ "scores": {
+  "phone": 6.7,
+  "framing": 7.0,
+  "shape": 6.0,
+  "style": 5.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The narrow shoulders and column-like robe make him read as a minor caster. Broaden the shoulder mantle, flare the tattered hem, and plant the feet farther apart so he has a commanding silhouette even from behind.",
+  "The book overlaps the staff crystal in the gameplay view and crowds the skull in several turntable angles. Keep the staff upright just outside the shoulder and move the book to the free-hand side at elbow height, leaving visible gaps between the props and the body at the gameplay angle.",
+  "The robe is muddy and the crown is visually fussy at phone size. Paint broad violet highlights on the folds, widen the gold trim at the collar and cuffs, and simplify the crown to fewer, chunkier points with larger green gems.",
+  "The narrow shoulders and straight robe make him read as a rank-and-file caster. Widen the shoulders and upper sleeves, flare the tattered hem, and give both feet broad, visible contact with the ground in a relaxed A-pose.",
+  "The staff crystal and floating book merge into a single green shape at the gameplay angle and obscure the skull from one side. Hold the staff vertically just outside the shoulder and float the book beyond the opposite elbow, with visible gaps in the gameplay view.",
+  "The muted robe and dark crown lose their shape at phone size, and the small angular facets clash with the roster\u2019s broad painted forms. Paint larger violet highlights across the folds, simplify the crown into fewer broad iron points, and brighten the teal eyes and warm gold trim."
+ ]
+}

@@ -4,3 +4,4 @@
 - 2026-12-07 05:37 rig avian (tripo spec) task 01a24eac-4c94-7624-8b5b-4b9aff80eb60 model 01a24eaf-9c26-75fd-9a5c-1aa0f0f24d5a (3.5 min, queued) -> rigged.glb
 - 2026-12-07 09:26 renders tripo: 19468 tris
 - 2026-12-07 09:27 post tripo: 19468 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 7.0, 'shape': 7.0, 'colour': 8.0}}, keep=True
+- monster judge tripo ['gpt-6.2-sol']: {'phone': 7.0, 'framing': 6.7, 'shape': 7.0, 'style': 6.0}

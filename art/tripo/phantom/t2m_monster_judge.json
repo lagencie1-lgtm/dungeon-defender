@@ -1,0 +1,21 @@
+{
+ "id": "phantom",
+ "label": "t2m",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.0,
+  "shape": 5.7,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The cloak ends in thick, blunt lobes that make the Phantom look solid. Resculpt the hem into three thin, curling wisps that taper to points and stay distinct in profile and from behind.",
+  "At the game camera angle, the raised arms and oversized cuffs dominate the silhouette, and the fingers read as stubby hooks. Lower the arms, shrink the cuffs, and lengthen the fingers with clear gaps between them.",
+  "The front has busy, chipped-looking texture while the back is a flat wash. Replace the small chips with broad painted folds, ivory highlights, and deeper teal shadows that carry around the hood, sleeves, and back.",
+  "The blunt, nearly level hem makes the ghost look like a chopped-off robe. Sculpt three uneven, tapered wisps that trail backward, with visible gaps between them from the front, sides, and rear.",
+  "The wide sleeves and raised arms dominate the silhouette, while the thick, curled fingers read as mitts. Lower the arms, shorten the cuffs, and give each small hand three long, clearly separated fingers.",
+  "The chalky cloak looks like chipped plaster in front and unfinished clay from behind. Replace the surface noise with broad painted folds, ivory highlights, and richer teal shadows that carry around the hood, sleeves, and back."
+ ]
+}

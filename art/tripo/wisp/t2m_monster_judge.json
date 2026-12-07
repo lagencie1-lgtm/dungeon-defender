@@ -1,0 +1,21 @@
+{
+ "id": "wisp",
+ "label": "t2m",
+ "scores": {
+  "phone": 6.7,
+  "framing": 7.7,
+  "shape": 5.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The side views flatten into a narrow slab, and the rear ends in two foot-like nubs. Round out the core in depth and replace the nubs with one tapered flame tail that reads in profile and from behind.",
+  "The crowded curls and surface bumps merge at phone size, burying the face low in the silhouette. Enlarge and lift the face, simplify the flame to three broad curls, and leave clear gaps around two floating sparks.",
+  "The icy front and flat blue back make the Wisp look like a molded toy. Paint a pale cyan glow around the face, carry turquoise midtones around the sides and back, and use deep teal shadows to give the broad curls the painted volume of the reference monsters.",
+  "The side views expose a thin, flattened body, and the rear has two foot-like nubs with no clear tail. Round out the core in depth and taper the lower back into one sweeping flame tail that reads in profile and from behind.",
+  "At the game camera angle, the face sits low under a crowded crown of curls. Lift the face toward the camera, keep a clear patch of pale cyan around the dark eyes, and reduce the crown to three broad flame tongues.",
+  "The chalky cyan and soft shading make the Wisp look like solid ice. Paint a brighter near-white core, saturated teal flame tips, and deep blue overlaps, with a few broad highlights in the style of the reference slime."
+ ]
+}

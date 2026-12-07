@@ -1,0 +1,21 @@
+{
+ "id": "veil_goblin",
+ "label": "t2m",
+ "scores": {
+  "phone": 5.7,
+  "framing": 7.0,
+  "shape": 4.7,
+  "style": 6.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The near-horizontal arms and flared sleeves make the side views read like a caster. Lower the arms into a relaxed A-pose, taper the sleeves, and lengthen the torso to give him a lean assassin silhouette.",
+  "The broad hood, oversized eyes, and low-contrast face lose the sly expression at phone size. Cut a narrower eye opening, sharpen the brow angle, and brighten the silver hood edge so it frames the face from the game camera.",
+  "Only one dagger is visible, and its exposed silver hook looks like a blade. Add two fitted curved sheaths at the front hips, cover both blades fully, and make both grips readable from the game camera.",
+  "The arms sit nearly horizontal, the bell sleeves dominate the silhouette, and one foot reads as lifted at the game angle. Lower the arms into a relaxed A-pose, taper the sleeves, and plant both feet on the same ground plane.",
+  "The belt shows one exposed silver blade, and the second dagger is hard to find across the turntable. Add two clearly separate curved sheaths at the hips, with only the hilts exposed and enough contrast to read from either side.",
+  "At phone size, the pale round eyes and muted purple cloth read more like a young wizard than a crypt assassin. Narrow the visible eye openings, deepen the cloak to dark violet, and sharpen the silver hood edge into a clean painted highlight."
+ ]
+}

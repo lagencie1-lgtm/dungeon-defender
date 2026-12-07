@@ -1,0 +1,25 @@
+{
+ "id": "tower_frost_l2",
+ "label": "tripo",
+ "tris": 19610,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "framing": 7.7,
+   "shape": 6.0,
+   "colour": 6.3
+  },
+  "live": {
+   "phone": 8.0,
+   "framing": 8.0,
+   "shape": 7.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [],
+ "kit": "KIT tripo tris 19610 texture (4096, 4096) scale 9.16 size (7.193, 7.314, 9.16)",
+ "keep": false
+}

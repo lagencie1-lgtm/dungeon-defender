@@ -1,0 +1,32 @@
+{
+ "id": "pet_minigolem",
+ "label": "tripo",
+ "tris": 19152,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 7.3,
+   "shape": 3.3,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The raised hand reads as a fist tucked against the cheek. Swing the elbow outward, turn the palm toward the camera and leave gaps between the stone fingers so the wave reads at phone size.",
+  "The forehead plates look rounded and doughy. Flatten their broad faces, sharpen the bevels and deepen the seams to recover the painting\u2019s chipped sandstone silhouette.",
+  "The chest crystal loses its glow against the orange torso. Give its central facets a near-yellow highlight, deepen the amber edges and carry a thin line of light into the surrounding rock cracks.",
+  "The waving hand overlaps the chest and reads as a fist. Swing the elbow outward, turn the palm toward the camera and separate the fingertips in silhouette.",
+  "The crown reads as a rounded dome. Raise the tallest forehead stone into an off-centre peak and sharpen its broad facets to match the painting.",
+  "The chest crystal looks pale and loses its glow at phone size. Give it a near-white yellow centre, saturated orange edges and narrow amber seams against darker surrounding rock."
+ ],
+ "kit": "KIT tripo tris 19152 texture (4096, 4096) scale 2.5 size (1.564, 2.367, 2.5)",
+ "keep": true
+}

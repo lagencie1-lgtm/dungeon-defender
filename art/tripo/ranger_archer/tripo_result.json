@@ -1,0 +1,32 @@
+{
+ "id": "ranger_archer",
+ "label": "tripo",
+ "tris": 19838,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "framing": 8.3,
+   "shape": 7.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 5.3,
+   "shape": 2.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The lowered bow reads as a stick against the boot, and a second hand appears to grip it below the hanging hand. Remove the stray hand, raise the bow clear of the body and pose the other hand drawing a visible arrow.",
+  "The tall hood dominates the camera view and crowds the eyes. Pull the crown back into the painting\u2019s swept point and tilt the chin up until both eyes read clearly.",
+  "The hood and tunic share a smooth yellow-green finish that loses the painted cloth folds. Paint in broad olive shadows and reserve the brighter green for the raised folds.",
+  "The lowered bow overlaps the boot, and the grip appears to have an extra hand. Remove the stray hand, seat the bow in the left palm, and pose both arms drawing a visible arrow across the chest.",
+  "The rounded hood hides most of the quiver. Give the hood the painting\u2019s swept-back point and angle the quiver outward until a cluster of cream fletchings clears the shoulder.",
+  "The lime-green cloth and orange leather flatten the costume into two bright blocks. Paint olive shadows into the hood folds, deepen the leather to chestnut, and reserve warm highlights for the trim and worn edges."
+ ],
+ "kit": "KIT tripo tris 19838 texture (4096, 4096) scale 3.4 size (1.831, 2.117, 3.4)",
+ "keep": true
+}

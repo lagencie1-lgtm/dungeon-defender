@@ -18,8 +18,34 @@ local MATTE = { tree_oak = true, tree_oak_b = true, tree_oak_c = true, tree_dead
 -- three oak shapes (the outside judge, 2026-11-26: "canopies use the exact same stacked shape across the board"):
 -- every oak picks one by where it stands, so the same map always grows the same wood
 local OAKS = { "tree_oak", "tree_oak_b", "tree_oak_c" }
+-- map beauty 2026-12-08: the Tripo map pieces that beat the piece they replace in a blind judge
+-- (art/tripo_maps/RESULTS.md). A battlefield swaps its old piece for them once they are in Art.Models (uploaded and
+-- wired); until then the old piece stays. old kind = { new kinds (picked by where it stands), height factor }
+local SWAPS = {
+	Forest = {
+		keep_field_mushrooms = { { "map_forest_mushrooms" }, 1.9 },
+		keep_lantern = { { "map_forest_lantern" }, 1.05 },
+	},
+	Magma = {
+		tree_dead = { { "map_magma_spires", "map_magma_spires_b" }, 0.75 },
+		keep_lantern = { { "map_magma_brazier" }, 0.9 },
+	},
+	Crystal = {
+		crystal_cluster = { { "map_cave_crystals", "map_cave_crystals_b" }, 1.0 },
+		keep_lantern = { { "map_cave_lantern" }, 1.05 },
+	},
+}
+local swap = {} -- the battlefield being built (empty for the Outpost)
 
 local function placeModel(parent, name, cframe, height)
+	local s = swap[name]
+	if s then
+		local p = cframe.Position
+		local pick = s[1][(math.floor(p.X * 5.13 + p.Z * 2.71) % #s[1]) + 1]
+		if ArtService.Model(pick) then
+			name, height = pick, height * s[2]
+		end
+	end
 	if name == "tree_oak" then
 		local p = cframe.Position
 		local pick = OAKS[(math.floor(p.X * 7.31 + p.Z * 3.17) % 3) + 1]
@@ -304,6 +330,13 @@ function MapBuilder.BuildBattlefield(mapId)
 	local magma = mapInfo.Theme == "Magma"
 	local crystal = mapInfo.Theme == "Crystal"
 	setupLighting(mapInfo.Theme)
+	-- this map's Tripo pieces (SWAPS), loaded before anything is placed so no old piece slips in between them
+	swap = SWAPS[mapInfo.Theme] or {}
+	for _, s in swap do
+		for _, kind in s[1] do
+			ArtService.WaitModel(kind, 8)
+		end
+	end
 
 	local map = folder("Map", workspace)
 	-- (each map clears only its own terrain region: the Outpost keeps its own)
@@ -918,17 +951,31 @@ function MapBuilder.BuildBattlefield(mapId)
 				local spot = a + dir * d + side * s * (Config.PathWidth / 2 + 1.8)
 				spot = Vector3.new(spot.X, (Ground.At(spot.X, spot.Z)), spot.Z)
 				local look = placeModel(decor, "keep_lantern", CFrame.lookAt(spot, spot - side * s), 6.5)
-				if look then
+				if look and (crystal or n % 2 == 0) then
+					local function lamp(parent)
+						local light = Instance.new("PointLight")
+						light.Color = magma and Color3.fromRGB(255, 150, 70) or Color3.fromRGB(255, 200, 120)
+						light.Range = crystal and 16 or 12
+						light.Brightness = crystal and 0.9 or 0.7
+						light.Parent = parent
+					end
+					local lit = false
 					for _, p in look:GetDescendants() do
 						-- (the caves: every lantern lit, a wider warm pool, so amber light traces the road through the cool
 						-- cave; map beauty 2026-12-08, the target painting)
-						if p:IsA("BasePart") and p.Material == Enum.Material.Neon and (crystal or n % 2 == 0) then
-							local light = Instance.new("PointLight")
-							light.Color = Color3.fromRGB(255, 200, 120)
-							light.Range = crystal and 16 or 12
-							light.Brightness = crystal and 0.9 or 0.7
-							light.Parent = p
+						if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
+							lamp(p)
+							lit = true
 						end
+					end
+					-- a Tripo lantern or brazier is one painted mesh: its light hangs where the flame is painted, near the top
+					local body = not lit and look:FindFirstChildWhichIsA("BasePart", true)
+					if body then
+						local box, size = look:GetBoundingBox()
+						local at = Instance.new("Attachment")
+						at.Parent = body
+						at.WorldPosition = box.Position + Vector3.new(0, size.Y * (magma and 0.42 or 0.3), 0)
+						lamp(at)
 					end
 				end
 			end
@@ -954,6 +1001,7 @@ end
 -------------------------------------------------------------------------------
 -- calls onPrompt(player, action) when someone uses a stall
 function MapBuilder.BuildOutpost(onPrompt)
+	swap = {} -- (the Outpost keeps its own pieces)
 	local old = workspace:FindFirstChild("Outpost")
 	if old then
 		old:Destroy()

@@ -1,0 +1,33 @@
+{
+ "id": "magma_spires_b",
+ "label": "mv35",
+ "tris": 5832,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "shape": 6.7,
+   "paint": 6.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 4.3,
+   "shape": 3.3,
+   "paint": 3.7,
+   "fit": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From roughly 70\u00b0 to 135\u00b0, the spire reads as a plain slab. Cut an offset notch into the upper third and extend one basal rock into a low buttress visible from that side.",
+  "The pale blotches on the ledges and broad orange wash on the reverse blur the rock planes at phone size. Repaint the ledges in two warm values and confine the brightest orange to narrow fissures and a few chipped edges.",
+  "Repeated copies would make the crater rim look like a row of identical leaning teeth. Build a squat split-top variant and a straighter, narrower variant, then mix all three in uneven clusters.",
+  "From 67.5\u00b0 to 112.5\u00b0, the spire reads as a plain slab perched on a stump. Merge the base into the main mass with a stepped basalt shoulder that breaks the outline from those angles.",
+  "The pale smears across the upper ledges soften the rock into a waxy surface. Repaint the ledges as broad, crisp planes with a narrow warm edge and cool plum shadows.",
+  "The rear loses the lava fissure, while the brightest side spreads orange across whole faces. Wrap a thin secondary fissure around the back and confine the hottest color to the cracks so grouped spires leave the battlefield visually clear."
+ ],
+ "keep": true,
+ "replaces": "the dead trees"
+}

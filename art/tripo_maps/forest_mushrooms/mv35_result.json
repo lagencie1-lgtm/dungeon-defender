@@ -1,0 +1,33 @@
+{
+ "id": "forest_mushrooms",
+ "label": "mv35",
+ "tris": 5962,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.0,
+   "paint": 6.3,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 5.3,
+   "shape": 4.0,
+   "paint": 3.0,
+   "fit": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The oversized red cap hides most of the stems and one purple cap from the game camera. Move the hidden mushroom outward and slightly forward until its cap has clear space around it in the phone view.",
+  "The mossy base reads as a muddy yellow-brown lump. Paint three or four broad olive moss patches over a warm earth base, with clean edges where the stems meet the ground.",
+  "The broad yellow highlight washes out the cream spots on one side of the red cap. Repaint it as a soft coral gradient and keep a band of saturated red around each spot.",
+  "At the phone camera angle, the red cap swallows the left purple mushroom. Move that mushroom outward and lower the near edge of its cap until a strip of cream stem separates the two silhouettes.",
+  "The moss base turns into a lumpy yellow-brown mass, especially from the back. Merge the tiny lumps into three broad moss pads and leave a clean strip of warm earth between them.",
+  "From 247.5\u00b0 to 315\u00b0, the broad yellow highlight competes with the cream spots. Pull the highlight back to the crown, keep the shoulder orange-red, and sharpen the spot edges so they stay distinct at phone size."
+ ],
+ "keep": true,
+ "replaces": "the small field mushrooms"
+}

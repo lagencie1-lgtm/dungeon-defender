@@ -1,0 +1,27 @@
+{
+ "id": "cave_stalagmites",
+ "label": "mv35",
+ "tris": 5908,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "shape": 5.3,
+   "paint": 6.0,
+   "fit": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the game camera, the rear hump bridges the two tallest spires and turns the crown into one rounded mass. Lower the hump and cut a visible notch between the peaks so each spire reads at phone size.",
+  "The rock faces look soft and blotchy where the concept has crisp planes and deliberate mineral bands. Repaint each major face with a broad, clean value and carry one clearly edged lavender band around each main spire.",
+  "The cyan crystals are tiny and buried in the base, so repeated clusters will read as purple rubble along the cave wall. Enlarge the main shard on each exposed side and seat it on a shallow ledge so its tip stays visible from the game camera.",
+  "From the side and rear, the smaller spires merge into rounded shoulders. Cut deeper V-shaped gaps between the upper thirds of the spires, especially behind the tallest one, and sharpen the transition from each broad face to its slanted tip.",
+  "The warm highlights break into cloudy patches, especially on the rear. Repaint them as a few broad peach and ochre planes and give each major spire one clean diagonal lavender band that follows its facets.",
+  "At phone size, the cyan crystals read as tiny beads tucked into crevices. Enlarge one crystal per visible grouping, give it a flat bright face and a crisp point, and move it onto the outer lip where it stays visible when clusters are packed against the wall."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

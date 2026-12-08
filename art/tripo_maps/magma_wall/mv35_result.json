@@ -1,0 +1,33 @@
+{
+ "id": "magma_wall",
+ "label": "mv35",
+ "tris": 7886,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.3,
+   "paint": 7.3,
+   "fit": 7.0
+  },
+  "live": {
+   "phone": 5.0,
+   "shape": 5.0,
+   "paint": 4.0,
+   "fit": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "Repeating the brazier, twin chains, and hammer banner on every segment will make the crater rim look like a row of identical barricades. Keep this design for gate sections and make plain connecting spans with a continuous battlement line.",
+  "The candy-pink stone and broad gold trim make the wall feel more like a toy castle than a fortress inside a volcano. Shift the main stone toward soot-dark plum, keep warm highlights on the upper bevels, and concentrate the brightest amber around the brazier.",
+  "From the ends, the wall reads as a tall rectangular block with a flame balanced on top. Add a low stepped buttress and one projecting capstone at each end so the side silhouette reads as deliberate masonry at phone size.",
+  "The rosy stone and bright gold make the wall look too pristine for a volcano crater. Shift the main stone toward warm charcoal and burnt plum, keep broad copper-lit bevels, and reserve the hottest orange for a few wide fissures.",
+  "The banner, twin chains, and four gold diamonds compete for attention. Keep the hammer banner as the main detail, remove the lower diamonds, and leave broad areas of exposed masonry around it.",
+  "Repeating the same tall center brazier on every segment will make the crater rim look like a row of identical crests. Make a plain connecting segment with matching end heights and alternate it with the brazier segment so the rim reads as one fortress."
+ ],
+ "keep": true,
+ "replaces": "the code curtain wall"
+}

@@ -11,7 +11,7 @@ GroundLooks.Themes = {
 	Forest = { [M.Grass] = "t_grass", [M.Mud] = "t_forest_dirt", [M.Ground] = "t_ground", [M.Cobblestone] = "t_cobble", [M.Rock] = "t_moss_rock" },
 	Magma = { [M.Sand] = "t_ash_flat", [M.Salt] = "basalt_flat", [M.Basalt] = "t_ash", [M.Cobblestone] = "t_cobble",
 		[M.Rock] = "t_cliff", [M.Slate] = "basalt", [M.CrackedLava] = "lava_rock" },
-	Crystal = { [M.Asphalt] = "t_cave_floor_flat", [M.Concrete] = "t_cave_wall_flat", [M.Slate] = "t_cave_floor",
+	Crystal = { [M.Asphalt] = "t_cave_stone", [M.Concrete] = "t_cave_wall_flat", [M.Slate] = "t_cave_floor",
 		[M.Basalt] = "t_cave_wall", [M.Cobblestone] = "t_cobble" },
 }
 
@@ -28,6 +28,9 @@ GroundLooks.Colors = {
 	t_moss_rock = Color3.fromRGB(102, 103, 78),
 	t_cave_floor = Color3.fromRGB(58, 67, 100),
 	t_cave_wall = Color3.fromRGB(62, 52, 90),
+	-- the caves' open floor: the pale ash painting under a cool lilac tint (map beauty, 2026-12-08: the navy cave
+	-- floor read as a hole on a phone; the blind judge and the target painting both want a pale stone floor)
+	t_cave_stone = Color3.fromRGB(150, 140, 175),
 }
 for _, name in { "t_ash", "basalt", "t_cave_floor", "t_cave_wall" } do
 	GroundLooks.Colors[name .. "_flat"] = GroundLooks.Colors[name]
@@ -35,7 +38,7 @@ end
 
 -- how far each painting's tint goes towards white (white shows the painting as painted). The meadow grass is lifted
 -- more: from the run camera it was a dark green carpet on a phone (cycle 5 film).
-GroundLooks.Lift = { t_grass = 0.55, basalt_flat = 0.38, t_cave_wall_flat = 0.4 }
+GroundLooks.Lift = { t_grass = 0.55, basalt_flat = 0.5, t_cave_wall_flat = 0.4, t_cave_wall = 0.3, t_cave_floor = 0.25, t_cave_stone = 0.3 }
 -- (basalt_flat: Magma's courts, verges and bridge landings, lifted so the floor you build on reads at a glance on a
 -- phone; Lemp's map audit 2026-11-24: "lift the value of the paving and bridge landings"; t_cave_wall_flat: the
 -- caves' terraces and verges, "use paler stone to make the usable floor apparent")

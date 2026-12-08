@@ -198,8 +198,9 @@ local function setupLighting(theme)
 	else
 		-- the Cursed Forest in the hub's bright daylight family (the hub is the target exposure on a phone); the curse
 		-- is carried by colour: a violet haze on the horizon and violet fog, never by darkness (cycle 6 film: muddy)
-		Lighting.ClockTime = 14.6
-		Lighting.ColorShift_Top = Color3.fromRGB(20, 12, 6)
+		-- (map beauty 2026-12-08: a little later and warmer, golden afternoon light with the violet haze kept)
+		Lighting.ClockTime = 15.3
+		Lighting.ColorShift_Top = Color3.fromRGB(34, 20, 6)
 		Lighting.Brightness = 2.7
 		Lighting.ExposureCompensation = 0.45 -- measured: the battle still read 17% darker than the hub (cycle 8)
 		Lighting.Ambient = Color3.fromRGB(152, 146, 150)
@@ -207,7 +208,7 @@ local function setupLighting(theme)
 		Lighting.FogColor = Color3.fromRGB(150, 120, 190)
 		atmosphere.Density = 0.26
 		atmosphere.Offset = 0.08
-		atmosphere.Color = Color3.fromRGB(205, 185, 225)
+		atmosphere.Color = Color3.fromRGB(222, 198, 200)
 		atmosphere.Decay = Color3.fromRGB(130, 100, 170)
 		atmosphere.Haze = 1.6
 		atmosphere.Glare = 0.3
@@ -559,7 +560,11 @@ function MapBuilder.BuildBattlefield(mapId)
 					-- groups with gaps between them (the outside judge, 2026-11-26: the rise read as "a dense green wall"):
 					-- low noise thins whole patches out, so trunks and single crowns show between the groups
 					local grouped = math.noise(x / 26, z / 26, 2.3) > -0.08
-					if rise > 0 and out >= 3 and out <= 46 and grouped and roll < (out < 20 and 0.8 or out < 34 and 0.55 or 0.35)
+					-- (Magma: thinned to groves near the field, map beauty 2026-12-08: the blind judge read the dead trees
+					-- as "a near-continuous ring" of repeats; the crater rim carries the edge now)
+					local chance = magma and (out < 20 and 0.4 or out < 34 and 0.2 or 0.06)
+						or (out < 20 and 0.8 or out < 34 and 0.55 or 0.35)
+					if rise > 0 and out >= 3 and out <= 46 and grouped and roll < chance
 						and planted < 150 then
 						local y = Ground.At(x, z)
 						-- (on the treads, not on a step's rock face; the gorges have no rise)
@@ -588,6 +593,44 @@ function MapBuilder.BuildBattlefield(mapId)
 				end
 			end
 			print("Map: massed on the rise", planted, kind)
+			-- the Forest's wooded hills beyond the rise (TerrainBuilder backdrop): a far wood massed on the hills in
+			-- groups, big crowns, nothing to collide with. Planted on the terrain itself (the hills are not in the
+			-- layout's height data)
+			if forest then
+				local params = RaycastParams.new()
+				params.FilterType = Enum.RaycastFilterType.Include
+				params.FilterDescendantsInstances = { workspace.Terrain }
+				local far = 0
+				local reach = 150
+				for gx = -half.X - reach, half.X + reach, 15 do
+					for gz = -half.Y - reach, half.Y + reach, 15 do
+						local x = gx + rng:NextNumber(-5, 5)
+						local z = gz + rng:NextNumber(-5, 5)
+						local outX, outZ = math.abs(x) - half.X, math.abs(z) - half.Y
+						local beyond = math.max(outX, outZ) -- studs beyond the field's rectangle
+						local size, turn, keep = rng:NextNumber(), rng:NextNumber(0, math.pi * 2), rng:NextNumber()
+						if beyond > 50 and math.noise(x / 40, z / 40, 7.1) > -0.15 and keep < 0.75 and far < 110 then
+							local hit = workspace:Raycast(Vector3.new(x, 300, z), Vector3.new(0, -400, 0), params)
+							if hit and hit.Material ~= Enum.Material.Water and hit.Position.Y > 12 then
+								local look = placeModel(decor, "tree_oak", CFrame.new(hit.Position - Vector3.new(0, 0.6, 0))
+									* CFrame.Angles(0, turn, 0), 26 + size * 14)
+								if look then
+									for _, p in look:GetDescendants() do
+										if p:IsA("BasePart") then
+											p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
+										end
+									end
+								end
+								far += 1
+								if far % 10 == 0 then
+									task.wait()
+								end
+							end
+						end
+					end
+				end
+				print("Map: far wood on the hills", far)
+			end
 			return
 		end
 		local treeModel = magma and "tree_dead" or (not crystal and "tree_oak") or nil
@@ -877,11 +920,13 @@ function MapBuilder.BuildBattlefield(mapId)
 				local look = placeModel(decor, "keep_lantern", CFrame.lookAt(spot, spot - side * s), 6.5)
 				if look then
 					for _, p in look:GetDescendants() do
-						if p:IsA("BasePart") and p.Material == Enum.Material.Neon and n % 2 == 0 then
+						-- (the caves: every lantern lit, a wider warm pool, so amber light traces the road through the cool
+						-- cave; map beauty 2026-12-08, the target painting)
+						if p:IsA("BasePart") and p.Material == Enum.Material.Neon and (crystal or n % 2 == 0) then
 							local light = Instance.new("PointLight")
 							light.Color = Color3.fromRGB(255, 200, 120)
-							light.Range = 12
-							light.Brightness = 0.7
+							light.Range = crystal and 16 or 12
+							light.Brightness = crystal and 0.9 or 0.7
 							light.Parent = p
 						end
 					end

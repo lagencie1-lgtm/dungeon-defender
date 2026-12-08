@@ -30,13 +30,18 @@ local function update()
 	task.spawn(function()
 		local ready = true
 		local ok = pcall(function()
-			ContentProvider:PreloadAsync({ side, up, down }, function(_, status)
+			ContentProvider:PreloadAsync({ side, up, down }, function(id, status)
+				if status ~= Enum.AssetFetchStatus.Success then
+					warn("MapSky: " .. tostring(id) .. " " .. tostring(status))
+				end
 				ready = ready and status == Enum.AssetFetchStatus.Success
 			end)
 		end)
 		if not ok or not ready or requested ~= revision then
+			warn("MapSky: no sky for " .. tostring(theme), ok, ready, requested == revision)
 			return
 		end
+		print("MapSky: sky for " .. tostring(theme))
 		sky = Instance.new("Sky")
 		sky.Name = "MapSky"
 		sky.SkyboxBk, sky.SkyboxFt, sky.SkyboxLf, sky.SkyboxRt = side, side, side, side

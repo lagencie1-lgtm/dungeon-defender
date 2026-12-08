@@ -49,6 +49,8 @@ cue.OnClientEvent:Connect(function(mapId)
 	end
 	mark("start", mapId, "camera looks to bearing", bearing(camera.CFrame.LookVector),
 		"hero faces bearing", root and bearing(root.CFrame.LookVector) or "-", "at", root and tostring(root.Position) or "-")
+	local Lighting0 = game:GetService("Lighting")
+	mark("sky", mapId, Lighting0:FindFirstChild("MapSky") and "MapSky loaded" or "no MapSky (default sky)")
 	task.wait(1.2)
 	-- the plan: straight down
 	-- (from this far up the map's haze would hide it: the two far views are taken without it)

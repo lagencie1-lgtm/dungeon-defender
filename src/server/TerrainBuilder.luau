@@ -271,6 +271,81 @@ local function rise(layout, top, face)
 	end
 end
 
+-- The backdrop (map beauty, 2026-12-08): the world goes on beyond the rise. The blind judge gave every map's edges
+-- 2-3 of 10: past the rise's last step (about 46 studs out, 30-50 high) the ground fell back to the flat plain, a
+-- bare slope against the sky. Two rows of big overlapping hills (balls sunk so only their crowns show) stand on the
+-- rise's far edge, higher in the outer row: wooded hills round the Forest's valley, the crater rim round Magma.
+-- Rivers keep a way out: no hill within reach of a channel's line carried on past its ends.
+local function backdrop(layout, rng, rows)
+	if not layout.Border then
+		return
+	end
+	local t = terrain()
+	local half = Config.MapSize / 2
+	-- each channel's line, carried 200 studs on past both ends (where its gorge leaves the field)
+	local lines = {}
+	for _, c in layout.Channels do
+		local p = c.Points
+		local first = p[1] + (p[1] - p[2]).Unit * 200
+		local last = p[#p] + (p[#p] - p[#p - 1]).Unit * 200
+		table.insert(lines, { first, p[1] })
+		table.insert(lines, { p[#p], last })
+	end
+	local function nearRiver(pos, room)
+		for _, l in lines do
+			local a, b = l[1], l[2]
+			local ab = b - a
+			local f = math.clamp((pos - a):Dot(ab) / ab:Dot(ab), 0, 1)
+			local q = a + ab * f
+			if (Vector3.new(pos.X, 0, pos.Z) - Vector3.new(q.X, 0, q.Z)).Magnitude < room then
+				return true
+			end
+		end
+		return false
+	end
+	for _, row in rows do
+		-- round the rectangle the rise fills, `row.Out` studs beyond its far edge, a hill every `row.Every` studs
+		local hx, hz = half.X + 48 + row.Out, half.Y + 48 + row.Out
+		local perimeter = 4 * (hx + hz)
+		local count = math.floor(perimeter / row.Every)
+		for i = 1, count do
+			local f = (i - 1 + rng:NextNumber(-0.3, 0.3)) / count * perimeter
+			local x, z
+			if f < 2 * hx then
+				x, z = -hx + f, -hz
+			elseif f < 2 * hx + 2 * hz then
+				x, z = hx, -hz + (f - 2 * hx)
+			elseif f < 4 * hx + 2 * hz then
+				x, z = hx - (f - 2 * hx - 2 * hz), hz
+			else
+				x, z = -hx, hz - (f - 4 * hx - 2 * hz)
+			end
+			-- (corners pulled in a little: a rectangle of hills reads as a rectangle)
+			local pull = (math.abs(x) > hx - 30 and math.abs(z) > hz - 30) and 0.9 or 1
+			local pos = Vector3.new(x * pull + rng:NextNumber(-8, 8), 0, z * pull + rng:NextNumber(-8, 8))
+			local r = rng:NextNumber(row.R[1], row.R[2])
+			-- never inside the camera's reach (MapLayouts.CameraLine: the first 30 studs outside the outline stay under
+			-- the run camera's line): pushed outward until the hill's foot is past it, plus a margin
+			local reach = MapLayouts.CameraLine.Reach + 6
+			for _ = 1, 30 do
+				if MapLayouts.Outside(layout, pos.X, pos.Z) - r * 1.12 >= reach then
+					break
+				end
+				pos += Vector3.new(pos.X, 0, pos.Z).Unit * 4
+			end
+			if not nearRiver(pos, r + 10) then
+				local crown = rng:NextNumber(row.H[1], row.H[2]) -- the hill's top, studs over the plain
+				t:FillBall(pos + Vector3.new(0, crown - r, 0), r, row.Material)
+				if row.Face and rng:NextNumber() < 0.55 then
+					-- a rock shoulder showing on the field's side
+					local inward = -Vector3.new(pos.X, 0, pos.Z).Unit
+					t:FillBall(pos + inward * r * 0.55 + Vector3.new(0, crown * 0.45 - r * 0.45, 0), r * 0.55, row.Face)
+				end
+			end
+		end
+	end
+end
+
 -- everything in the layout except the lane (call before the lane and before anything scattered)
 local function shapeLayout(layout, look)
 	local t = terrain()
@@ -341,6 +416,11 @@ function TerrainBuilder.Magma(map, camp)
 	shapeLayout(layout, { Top = M.Salt, Skirt = M.Slate, Bed = M.CrackedLava, BedY = -1.6, Rim = M.Basalt, Mass = M.Rock, Kerb = M.Salt,
 		RiseTop = M.Basalt, RiseFace = M.Rock })
 	lane(layout, M.Salt, M.Cobblestone)
+	-- the crater rim: red cliffs with basalt crowns
+	backdrop(layout, rngFor(113), {
+		{ Out = 6, Every = 30, R = { 26, 36 }, H = { 40, 56 }, Material = M.Rock, Face = M.Basalt },
+		{ Out = 40, Every = 40, R = { 40, 56 }, H = { 64, 90 }, Material = M.Basalt, Face = M.Rock },
+	})
 
 	-- (the lava is the river now, MapLayouts: the old scattered pools were thin fills that came out as rock bumps)
 	local tries
@@ -407,6 +487,11 @@ function TerrainBuilder.Forest(map, camp)
 	shapeLayout(layout, { Top = M.Grass, Skirt = M.Rock, Bed = M.Mud, BedY = -3, Rim = M.Cobblestone, Liquid = M.Water, LiquidY = -1.1, Mass = M.Rock,
 		Kerb = M.Mud, RiseTop = M.Grass, RiseFace = M.Rock })
 	lane(layout, M.Mud, M.Cobblestone)
+	-- wooded hills round the valley (MapBuilder masses trees on them)
+	backdrop(layout, rngFor(71), {
+		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 38, 52 }, Material = M.Grass, Face = M.Rock },
+		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 58, 80 }, Material = M.Grass },
+	})
 
 	local tries
 

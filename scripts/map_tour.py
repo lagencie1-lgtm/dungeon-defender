@@ -172,6 +172,8 @@ def main():
             print("\n".join(l[-240:] for l in read().splitlines() if "rror" in l or "FILM" in l)[-3000:])
             raise SystemExit("the tour never started")
         title = window_title(NAME)
+        # the mouse off the window: in the phone emulator it shows as a white touch dot over the view
+        ctypes.windll.user32.SetCursorPos(0, 0)
         clip = os.path.join(work, take + ".mp4")
         ffmpeg = glob.glob(os.path.join(ROOT, "tools", "ffmpeg", "*", "bin", "ffmpeg.exe"))[0]
         start_ms = int(time.time() * 1000)

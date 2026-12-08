@@ -34,3 +34,9 @@ art/tripo/sets/*/*/work/
 art/tripo/sets/*/*/game/*_paint.png
 art/tripo/sets/*/*/game/*_plain.glb
 art/tripo/sets/*/*/*_flat.png
+# Tower skins (art/tripo/skins/<Theme>/<tower>): same as above
+art/tripo/skins/*/*/work/
+art/tripo/skins/*/*/views/
+art/tripo/skins/*/*/game/*_paint.png
+art/tripo/skins/*/*/game/*_plain.glb
+art/tripo/skins/*/*/*_flat.png

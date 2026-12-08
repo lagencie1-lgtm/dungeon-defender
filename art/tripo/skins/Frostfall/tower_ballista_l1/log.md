@@ -1,0 +1,3 @@
+- skin Frostfall: views sheet by gpt-6.2-sol (medium) from tower_ballista_l1/views_sheet.png
+- 2026-12-08 03:41 skin Frostfall Tripo hd v3.5, account: tripo (Studio/MCP), task 01a25384-8a28-7794-a444-29d015baf656 model 01a25386-9b2e-7016-8d6b-92fca9432a26 -> tripo.glb
+- game-ready: KIT tripo tris 19744 texture (4096, 4096) scale 7.9449 size (7.945, 6.289, 6.8); MUZZLE Vector3.new(-2.94, 4.81, -0.08) TOP [0.03, 6.8, -1.68] HEIGHT 6.80; 19744 tris

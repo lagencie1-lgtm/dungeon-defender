@@ -1,0 +1,3 @@
+- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from C:\Projekte\dungeon-defender\art\models/tower_barricade_l1_views.png
+- 2026-12-08 04:23 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253ab-f06b-7612-8b45-446813b43818 model 01a253ad-60cc-7b38-a2fa-f5d9b50487cc -> tripo.glb
+- game-ready: KIT tripo tris 19556 texture (4096, 4096) scale 10.3894 size (3.389, 10.389, 4.65); MUZZLE Vector3.new(0.00, 4.19, 0.00) TOP [1.94, 4.65, -0.95] HEIGHT 4.65; 19556 tris

@@ -1,0 +1,1 @@
+- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from C:\Projekte\dungeon-defender\art\models/tower_barricade_root_views.png

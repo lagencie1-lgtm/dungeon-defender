@@ -1,0 +1,3 @@
+- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from tower_ranger_l2/views_sheet.png
+- 2026-12-08 04:12 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253a1-8030-7404-a535-4bdc74d00438 model 01a253a3-25fd-710d-8db5-f2a3186f4a5f -> tripo.glb
+- game-ready: KIT tripo tris 19760 texture (4096, 4096) scale 14.11 size (7.635, 7.695, 14.11); MUZZLE Vector3.new(0.00, 12.70, 0.00) TOP [-0.06, 14.11, 0.05] HEIGHT 14.11; 19760 tris

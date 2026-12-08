@@ -1,0 +1,3 @@
+- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from C:\Projekte\dungeon-defender\art\models/tower_barricade_root_views.png (note: keep the big gnarled living tree roots and the small leafy tree on top as in the attached views; only the planks, posts and trim become scrap)
+- 2026-12-08 04:33 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253b3-e83c-7669-880a-661910ce5d38 model 01a253b5-c518-7443-a1bd-3cfb019db4a8 -> tripo.glb
+- game-ready: KIT tripo tris 19904 texture (4096, 4096) scale 11.6599 size (7.81, 11.66, 9.5); MUZZLE Vector3.new(0.00, 8.55, 0.00) TOP [-1.52, 9.5, 0.56] HEIGHT 9.50; 19904 tris

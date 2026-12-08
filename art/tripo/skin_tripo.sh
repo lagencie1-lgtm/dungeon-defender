@@ -11,7 +11,7 @@ for t in "$@"; do
   [ -f "$d/tripo.glb" ] && { echo "$t kept"; continue; }
   out=$(ACC=$acc claude -p "Use ONLY the $acc MCP tools (mcp__${acc}__*). Never print upload URLs, grants or object keys.
 1. For each view in front, left, back, right: get the byte size with: sh put2.sh --size $d/views/<view>.jpg ; call mcp__${acc}__tripo_create_image_upload_grant (image/jpeg, that size); then upload with: sh put2.sh $d/views/<view>.jpg '<upload_url>' $owner image/jpeg  (must print 200).
-2. Call mcp__${acc}__tripo_multiview_to_model with family hd, model_version v3.5-20261108, texture true, texture_quality detailed, pbr false, face_limit 20000, the four object_keys, idempotency_key skin-$theme-$t-v1.
+2. Call mcp__${acc}__tripo_multiview_to_model with family hd, model_version v3.5-20261108, texture true, texture_quality detailed, pbr false, face_limit 20000, the four object_keys, idempotency_key skin-$theme-$t-${SKIN_V:-v1}.
 3. If any call reports insufficient credits / balance, reply exactly NO_CREDITS and stop.
 4. Poll mcp__${acc}__tripo_get_model_task (sleep 20 between polls) until success; then mcp__${acc}__tripo_get_model_asset for the model and download its model_url with: sh get2.sh $d tripo.glb 'skin $theme Tripo hd v3.5' <task_id> <model_id> '<model_url>'
 5. Reply with one line: DONE <task_id> <model_id>, or FAILED <reason>." \

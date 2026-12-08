@@ -1,5 +1,5 @@
-- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from tower_ballista_l2/views_sheet.png
-- 2026-12-08 04:23 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253aa-affd-7b4c-910d-8c2cb9f00863 model 01a253ac-b8a3-7c08-b252-242fd9d6652f -> tripo.glb
-- game-ready: KIT tripo tris 19210 texture (4096, 4096) scale 8.1609 size (8.161, 6.605, 7.75); MUZZLE Vector3.new(-0.00, 6.18, -3.89) TOP [-0.34, 7.75, -0.7] HEIGHT 7.75; 19210 tris
-- game-ready: KIT tripo tris 19210 texture (4096, 4096) scale 8.1609 size (8.161, 6.605, 7.75); MUZZLE Vector3.new(-0.00, 6.18, -3.89) TOP [-0.34, 7.75, -0.7] HEIGHT 7.75; 18812 tris
-- game-ready: KIT tripo tris 19210 texture (4096, 4096) scale 8.1609 size (8.161, 6.605, 7.75); MUZZLE Vector3.new(-0.16, 6.18, -3.03) TOP [-0.49, 7.75, 0.16] HEIGHT 7.75; 18812 tris
+- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from tower_ballista_l2/views_sheet.png (note: the bow on top must be ONE clean solid toy-like crossbow shape: thick bow arms firmly attached to the front of the wooden stock and a rope string, like a classic siege toy; no ring-shaped bow, no separate end caps or blocks; keep the scrap look on the frame, base and stock; level 2 looks bigger and sturdier than level 1. All four panels must agree: the gear crank sits on the machine's right side only (fully visible in the right panel, a small edge in the front panel))
+- 2026-12-08 13:31 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a255a1-3425-76e1-a81f-1f2102fb9592 model 01a255a3-49d2-79f1-bd32-d07cca9f6c85 -> tripo.glb
+- game-ready: KIT tripo tris 19372 texture (4096, 4096) scale 8.5351 size (8.535, 6.971, 7.75); MUZZLE Vector3.new(-0.01, 6.29, -4.12) TOP [0.01, 7.75, -0.89] HEIGHT 7.75; 19372 tris
+- game-ready: KIT tripo tris 19372 texture (4096, 4096) scale 8.5351 size (8.535, 6.971, 7.75); MUZZLE Vector3.new(-0.01, 6.29, -4.12) TOP [0.01, 7.75, -0.89] HEIGHT 7.75; 19372 tris
+- game-ready: KIT tripo tris 19372 texture (4096, 4096) scale 8.5351 size (8.535, 6.971, 7.75); MUZZLE Vector3.new(-0.02, 6.29, -3.36) TOP [0.01, 7.75, -0.13] HEIGHT 7.75; 19372 tris

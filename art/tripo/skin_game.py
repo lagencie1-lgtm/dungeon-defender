@@ -21,7 +21,7 @@ SPEC = {
     "tower_ranger_l1": (11.36, "Ranger", None, None, {}), "tower_ranger_l2": (14.11, "Ranger", None, None, {}),
     "tower_ranger_l3": (14.12, "Ranger", None, None, {}),
     "tower_ballista_l1": (6.80, "Ballista", 0.55, "Skin_barrel", {"MUZZLE_END": "a"}),
-    "tower_ballista_l2": (7.75, "Ballista", 0.55, "Skin_barrel", {}),
+    "tower_ballista_l2": (7.75, "Ballista", 0.35, "Skin_barrel", {"MIN_TOP": "0.60"}),   # (v2 2026-12-08: the whole head on its swivel turns - stock, pot, crank, bow; the frame's cap stays)
     "tower_ballista_l3": (6.55, "Ballista", 0.55, "Skin_barrel", {"SPLIT_X": "1", "MIN_TOP": "0.72"}),   # (two crossbows, each its own part; pieces must reach 0.72 H: deck planks turned with them, Lemp 2026-12-08)
     "tower_flame_l1": (5.54, "FlameCannon", 0.5, "Skin_barrel", {"CUT_MODE": "plane"}),
     "tower_flame_l2": (7.20, "FlameCannon", 0.5, "Skin_barrel", {"CUT_MODE": "plane", "MUZZLE_END": "b"}),

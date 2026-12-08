@@ -115,7 +115,8 @@ if mode in ("centre", "both"):
                 if b.index not in seen:
                     seen.add(b.index)
                     st.append(b)
-        if min(p.co.z for p in isl) >= cut * H:
+        # (env MIN_TOP as in tower_game.py: the piece must also reach this fraction of the height)
+        if min(p.co.z for p in isl) >= cut * H and max(p.co.z for p in isl) >= float(os.environ.get("MIN_TOP", "0")) * H:
             weapon += isl
     frame = [v for v in bm.verts if cut * H - 0.08 * H <= v.co.z < cut * H]
     wc = sum((v.co for v in weapon), Vector()) / len(weapon)

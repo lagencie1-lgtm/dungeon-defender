@@ -54,7 +54,10 @@ def build(theme, t):
     plain = os.path.join(game, "tripo_plain.glb")
     if os.path.exists(plain):
         os.remove(plain)
-    args = [pipeline.BLENDER, "-b", "-P", os.path.join(HERE, "tower_game.py"), "--", os.path.join(game, "tripo.fbx"),
+    # a kit fixed by skin_fix.py (floating pieces dropped, weapon centred) is used instead of the plain kit
+    kitf = os.path.join(game, "tripo_fix.fbx")
+    kitf = kitf if os.path.exists(kitf) else os.path.join(game, "tripo.fbx")
+    args = [pipeline.BLENDER, "-b", "-P", os.path.join(HERE, "tower_game.py"), "--", kitf,
             os.path.join(game, "final.fbx"), kind] + ([str(cut), part] if cut else [])
     r = subprocess.run(args, capture_output=True, text=True, errors="ignore", env={**os.environ, **env})
     mz = [line for line in r.stdout.splitlines() if line.startswith("MUZZLE")]
@@ -62,7 +65,7 @@ def build(theme, t):
         return t, "tower_game failed: " + (r.stdout[-400:] + r.stderr[-300:]).replace("\n", " | ")
     tris = sum(p["tris"] for p in json.load(open(os.path.join(game, "final_parts.json")))["parts"].values())
     # (renders from the kit fbx: final.fbx carries no texture path; the shape is the same)
-    pipeline.render(os.path.join(game, "tripo.fbx"), d, "final")
+    pipeline.render(kitf, d, "final")
     with open(os.path.join(d, "log.md"), "a", encoding="utf-8") as f:
         f.write(f"- game-ready: {kit[0]}; {mz[0]}; {tris} tris\n")
     return t, f"{tris} tris, {mz[0]}"

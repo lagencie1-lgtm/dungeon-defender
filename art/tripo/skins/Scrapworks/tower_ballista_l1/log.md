@@ -1,3 +1,4 @@
 - skin Scrapworks: views sheet by gpt-6.2-sol (medium) from tower_ballista_l1/views_sheet.png
 - 2026-12-08 04:19 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253a7-2a09-7aff-9d2a-29cb83a8f67d model 01a253a9-1ba4-7643-b22d-dd179588bcbc -> tripo.glb
 - game-ready: KIT tripo tris 19158 texture (4096, 4096) scale 8.1056 size (8.106, 6.633, 6.8); MUZZLE Vector3.new(-2.97, 4.74, -0.23) TOP [-0.14, 6.8, -1.54] HEIGHT 6.80; 19158 tris
+- game-ready: KIT tripo tris 19158 texture (4096, 4096) scale 8.1056 size (8.106, 6.633, 6.8); MUZZLE Vector3.new(-2.96, 4.74, 1.37) TOP [-0.13, 6.8, 0.06] HEIGHT 6.80; 19158 tris

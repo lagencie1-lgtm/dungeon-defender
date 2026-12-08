@@ -2,3 +2,5 @@
 - 2026-12-08 04:27 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253ae-0c25-71b4-90d4-e05af71eaa34 model 01a253b0-627f-73c8-8337-d1a534845d25 -> tripo.glb
 - game-ready: KIT tripo tris 19760 texture (4096, 4096) scale 6.8463 size (6.846, 6.845, 6.55); MUZZLE Vector3.new(2.66, 5.20, -0.46) TOP [1.75, 6.55, 0.86] HEIGHT 6.55; 19760 tris
 - game-ready: KIT tripo tris 19760 texture (4096, 4096) scale 6.8463 size (6.846, 6.845, 6.55); MUZZLES Vector3.new(1.26, 5.70, -2.84) Vector3.new(-1.29, 5.68, -2.82); 19760 tris
+- game-ready: KIT tripo tris 19760 texture (4096, 4096) scale 6.8463 size (6.846, 6.845, 6.55); MUZZLES Vector3.new(1.26, 5.70, -2.84) Vector3.new(-1.29, 5.68, -2.82); 19760 tris
+- game-ready: KIT tripo tris 19760 texture (4096, 4096) scale 6.8463 size (6.846, 6.845, 6.55); MUZZLES Vector3.new(1.26, 5.70, -2.84) Vector3.new(-1.29, 5.68, -2.82); 19760 tris

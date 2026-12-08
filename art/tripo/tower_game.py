@@ -105,6 +105,9 @@ elif cut is not None and pname:
         vs = [v.co for i in island for v in bm.faces[i].verts]
         if min(v.z for v in vs) < cut * H:
             continue
+        # (env MIN_TOP: a piece must also reach this fraction of the height - keeps low flat deck planks on the body)
+        if max(v.z for v in vs) < float(os.environ.get("MIN_TOP", "0")) * H:
+            continue
         cx = sum(v.x for v in vs) / len(vs)
         cy = sum(v.y for v in vs) / len(vs)
         if box and not (box[0] <= cx <= box[1] and box[2] <= cy <= box[3]):

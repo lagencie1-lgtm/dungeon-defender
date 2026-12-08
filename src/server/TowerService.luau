@@ -157,12 +157,24 @@ local LEVEL_LOOKS = {
 		-- Archers: where the archer (its own model, ranger_archer) stands: feet relative to the look's bottom centre,
 		-- the yaw his front looks to, his height (kept under each lookout's roof edge)
 		{ Name = "tower_ranger_l1", Height = 11.36, Mark = Vector3.new(-4.47, -0.20, 0.54), Muzzle = Vector3.new(-0.75, 7.6, -1.5),
-			Archers = { { Vector3.new(-0.6, 5.6, -1.3), 30, 3.4 } } },   -- (the lookout floor at 5.3, the roof beams at 8.3)
+			-- (2026-12-08, measured on the Tripo looks: the film's probe saw no archer head from the run camera. The
+			-- feet now stand on the lookout floor and the head sits in the open window band, above the rail and under
+			-- the eave: floor 5.3, window 6.2-8.2. Each themed skin has its own lookout, so its own spot.)
+			Archers = { { Vector3.new(-0.6, 5.3, -1.3), 30, 2.85 } },
+			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 5.16, -1.3), 30, 2.7 } } },   -- (floor 5.16, window 6.5-7.8)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.31, -1.3), 30, 2.9 } } } } },   -- (floor 5.31, window 6.2-8.2)
 		{ Name = "tower_ranger_l2", Height = 14.11, Mark = Vector3.new(-4.47, -0.20, 0.54), Muzzle = Vector3.new(-0.75, 8.8, -2.1),
-			Archers = { { Vector3.new(-0.6, 7.0, -1.9), 30, 3.0 } } },   -- (floor 6.6, rail about 7.7, the roof's underside 10.0)
+			Archers = { { Vector3.new(-0.6, 6.59, -1.9), 30, 2.3 } },   -- (floor 6.59, window 7.5-8.8, the eave from 9.0)
+			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 6.14, -1.9), 30, 2.9 } } },   -- (floor 6.14, window 7.5-9.0)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } } } },   -- (floor 5.9, window 7.2-8.8)
 		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.35, 9.5, -1.95),
 			-- two archers, not mirror copies: different turns, and the game gives them different breathing
-			Archers = { { Vector3.new(0.5, 7.95, -1.75), 11, 2.7 }, { Vector3.new(-1.3, 7.95, -1.45), 39, 2.7 } } },   -- (floor 7.7, the cone roof's underside 10.6: smaller archers so their hoods clear it)
+			Archers = { { Vector3.new(0.5, 7.67, -1.75), 11, 2.2 }, { Vector3.new(-1.3, 7.67, -1.45), 39, 2.2 } },   -- (floor 7.67, window 8.5-9.8, the eave from 10.0)
+			Themes = {
+				-- (Frostfall: the rail is low and the eave close above, floor 8.4-8.55, window 8.8-9.8: smaller archers)
+				frostfall = { Archers = { { Vector3.new(0.5, 8.5, -1.75), 11, 1.65 }, { Vector3.new(-1.3, 8.55, -1.45), 39, 1.65 } } },
+				scrapworks = { Archers = { { Vector3.new(0.5, 7.9, -1.75), 11, 2.0 }, { Vector3.new(-1.3, 7.9, -1.45), 39, 2.0 } } },   -- (floor 7.9, window 8.5-9.8)
+			} },
 	},
 	FlameCannon = {
 		-- (the turret, everything above a plane cut, is Skin_barrel: it turns and recoils as one)
@@ -269,6 +281,7 @@ end
 
 local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	local name, height = lookFor(towerType, level, branch)
+	local skinTheme -- the themed skin worn, when its model is in (its lookout has its own archer spots)
 	if name == (levelEntry(towerType, level, branch) or {}).Name then
 		local plain = name
 		name = masteryLookName(towerType, level, model:GetAttribute("Mastery")) or name
@@ -277,6 +290,7 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 		local theme = model:GetAttribute("SkinTheme")
 		if theme and ArtService.Model(plain .. "_" .. theme) then
 			name = plain .. "_" .. theme
+			skinTheme = theme
 		end
 	end
 	local template = name and ArtService.Model(name)
@@ -304,7 +318,9 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	look.Parent = model
 	if not noArchers then
-		placeArchers(look, levelEntry(towerType, level), at, 1) -- (the looks are built at their game height: anchors are studs)
+		local stand = levelEntry(towerType, level)
+		local themed = skinTheme and stand and stand.Themes and stand.Themes[skinTheme]
+		placeArchers(look, themed or stand, at, 1) -- (the looks are built at their game height: anchors are studs)
 	end
 	-- the stone plinth keeps upgrades, labels and effects working; on a gentle slope it reaches down to the
 	-- lowest ground under the footprint (drop studs below the stand), so no edge ever floats
@@ -318,8 +334,15 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 			Transparency = 1, CanCollide = false })
 		return true
 	end
-	newPart(model, { Name = "Base", Size = Vector3.new(5, 0.55 + drop, 5), CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0), Material = Enum.Material.Slate, Color = Color3.fromRGB(81, 74, 66),
-		CanCollide = false })
+	-- (2026-12-08) the Base stays a 5 x 5 block for the pivot, labels and selection, but invisible: the stone you see
+	-- is a round plinth 4.2 studs across, inside every look's own round foot (the smallest, the Frostfall Storm
+	-- Obelisk 1, is about 4.9 across). The old visible square stuck out as a dark slab past the corners of the small
+	-- round feet of Ballista 1, Flame Cannon 1 and Storm Obelisk 1. (A Cylinder's length runs along X.)
+	newPart(model, { Name = "Base", Size = Vector3.new(5, 0.55 + drop, 5), CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0),
+		Transparency = 1, CanCollide = false })
+	newPart(model, { Name = "Plinth", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.55 + drop, 4.2, 4.2),
+		CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0) * CFrame.Angles(0, 0, math.pi / 2), Material = Enum.Material.Slate,
+		Color = Color3.fromRGB(81, 74, 66), CanCollide = false, CanQuery = false })
 	return true
 end
 

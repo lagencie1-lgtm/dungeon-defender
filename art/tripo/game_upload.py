@@ -60,6 +60,20 @@ def manifest():
                 n = "gear_%s_%s" % (k, s.lower())
                 out.append({"name": n, "fbx": os.path.join(g, "final.fbx"),
                             "paint": os.path.join(g, "final_paint.png"), "keys": ["paint_" + n]})
+    # tower skins (art/tripo/skins/<Theme>/<tower>, skin_game.py): "<tower>_<theme>", the same parts as the tower
+    for theme in ("Frostfall", "Scrapworks"):
+        d = os.path.join(HERE, "skins", theme)
+        if not os.path.isdir(d):
+            continue
+        for t in sorted(os.listdir(d)):
+            g = os.path.join(d, t, "game")
+            pj = os.path.join(g, "final_parts.json")
+            if t.startswith("_") or not os.path.exists(pj):
+                continue
+            n = "%s_%s" % (t, theme.lower())
+            parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
+            out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
+                        "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
     return out
 
 
@@ -166,6 +180,8 @@ def wire():
         line = '\n\t%s = "%s",   -- %s' % (key, value, note)
         if pat.search(text):
             old = pat.search(text).group(1)
+            if old == value:
+                return   # (already wired: keep the line and its "(was ...)" history)
             text = pat.sub(lambda m: '\n\t%s = "%s",   -- %s (was %s)' % (key, value, note, old or "none"), text, count=1)
         else:
             text = text + line

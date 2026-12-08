@@ -47,6 +47,20 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			for _, kind in Config.TowerOrder do
 				p.Owned.Towers[kind] = true
 			end
+			-- (2026-12-08) a themed tower skin on every defender (film.ps1 -Skin frostfall): ReplicatedStorage.FilmSkin
+			local theme = ReplicatedStorage:FindFirstChild("FilmSkin") and ReplicatedStorage.FilmSkin.Value or ""
+			if theme ~= "" then
+				local Store = require(ReplicatedStorage.Shared.Store)
+				p.Owned.Skins = p.Owned.Skins or {}
+				p.Equipped.Skins = p.Equipped.Skins or {}
+				for id, skin in Store.Skins do
+					if skin.Theme == theme then
+						p.Owned.Skins[id] = true
+						p.Equipped.Skins[skin.Target] = id
+					end
+				end
+				mark("skin " .. theme)
+			end
 		end
 	elseif step == "Targets" then
 		-- (2026-11-27, shot clips) standing targets beside the tower so every level's clip has shots: two training

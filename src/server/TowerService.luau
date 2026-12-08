@@ -183,7 +183,7 @@ local LEVEL_LOOKS = {
 	},
 	Ballista = {
 		-- (levels 1 and 2: the crossbow, every piece above the trestle, is Skin_barrel; the muzzle at the bolt's tip)
-		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.78, 0.75, 0.33), Muzzle = Vector3.new(-2.99, 4.81, -0.13) },
+		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.78, 0.75, 0.33), Muzzle = Vector3.new(0.01, 5.45, -4.01) },   -- (2026-12-08: the bolt tip at the front; it was the left bow-arm tip, so the bow aimed sideways)
 		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-2.88, 0.59, 0.35), Muzzle = Vector3.new(-0.01, 6.21, -3.94) },
 		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-4.37, -0.20, 0.53), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
 	},
@@ -270,7 +270,14 @@ end
 local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	local name, height = lookFor(towerType, level, branch)
 	if name == (levelEntry(towerType, level, branch) or {}).Name then
+		local plain = name
 		name = masteryLookName(towerType, level, model:GetAttribute("Mastery")) or name
+		-- a themed tower skin (Store.SkinThemes) wears its own model of this level, "<look>_<theme>", once loaded;
+		-- the player's chosen look wins over a mastery repaint
+		local theme = model:GetAttribute("SkinTheme")
+		if theme and ArtService.Model(plain .. "_" .. theme) then
+			name = plain .. "_" .. theme
+		end
 	end
 	local template = name and ArtService.Model(name)
 	if not template or not height then
@@ -733,6 +740,10 @@ function TowerService.Place(player, towerType, position)
 	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
 	local at = spot and CFrame.lookAt(position, position + spot.Dir) or CFrame.new(position)
 	local muzzle, kicker, turners
+	if typeof(player) == "Instance" then
+		local skin = StoreService.SkinFor(player, towerType)
+		model:SetAttribute("SkinTheme", skin and skin.Theme or nil)
+	end
 	if useModel(model, towerType, at, height - low + 0.02, 1) then
 		muzzle = select(3, lookFor(towerType, 1))
 		-- a look's own barrel part (the Flame Cannon's "Skin_barrel") kicks back on every shot

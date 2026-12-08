@@ -422,5 +422,157 @@
  "gear_sword_long_suncrest": {
   "paint": "126644548494542",
   "model": "126715703520123"
+ },
+ "tower_ballista_l1_scrapworks": {
+  "paint": "74185750990241",
+  "model": "91801613945134"
+ },
+ "tower_ballista_l2_scrapworks": {
+  "paint": "112460408955346",
+  "model": "122309364805090"
+ },
+ "tower_ballista_l1_frostfall": {
+  "paint": "111752191907623",
+  "model": "89601999894076"
+ },
+ "tower_ballista_l2_frostfall": {
+  "paint": "86115375072405",
+  "model": "77304108382364"
+ },
+ "tower_barricade_l1_scrapworks": {
+  "paint": "139014630545670",
+  "model": "100631491908712"
+ },
+ "tower_ballista_l3_scrapworks": {
+  "paint": "71936601876575",
+  "model": "88595514765305"
+ },
+ "tower_barricade_l1_frostfall": {
+  "paint": "105370421332975",
+  "model": "104208444891829"
+ },
+ "tower_ballista_l3_frostfall": {
+  "paint": "93093865085332",
+  "model": "121134964476517"
+ },
+ "tower_barricade_root_frostfall": {
+  "paint": "127680265562512",
+  "model": "77020055580924"
+ },
+ "tower_barricade_root_scrapworks": {
+  "paint": "102335233048131",
+  "model": "140558233695764"
+ },
+ "tower_barricade_l2_scrapworks": {
+  "paint": "79601528596502",
+  "model": "132707698649969"
+ },
+ "tower_barricade_l2_frostfall": {
+  "paint": "91776613926973",
+  "model": "111690071425272"
+ },
+ "tower_flame_l1_frostfall": {
+  "paint": "93397679646203",
+  "model": "97290349451468"
+ },
+ "tower_barricade_thorn_scrapworks": {
+  "paint": "127943336571274",
+  "model": "118792327965840"
+ },
+ "tower_flame_l1_scrapworks": {
+  "paint": "124389302995195",
+  "model": "124998984645359"
+ },
+ "tower_flame_l3_frostfall": {
+  "paint": "123156921469539",
+  "model": "124651213072685"
+ },
+ "tower_barricade_thorn_frostfall": {
+  "paint": "127776438731545",
+  "model": "103953313614472"
+ },
+ "tower_flame_l2_scrapworks": {
+  "paint": "120819270622809",
+  "model": "127069256701020"
+ },
+ "tower_flame_l3_scrapworks": {
+  "paint": "138370990483478",
+  "model": "108073382189584"
+ },
+ "tower_frost_l2_frostfall": {
+  "paint": "131527054950329",
+  "model": "139678598103994"
+ },
+ "tower_flame_l2_frostfall": {
+  "paint": "70682231531148",
+  "model": "96313853983158"
+ },
+ "tower_frost_l1_scrapworks": {
+  "paint": "97605595794167",
+  "model": "107019627636458"
+ },
+ "tower_frost_l2_scrapworks": {
+  "paint": "102865939329140",
+  "model": "89214480704304"
+ },
+ "tower_ranger_l1_frostfall": {
+  "paint": "82757955332596",
+  "model": "89337472891662"
+ },
+ "tower_ranger_l1_scrapworks": {
+  "paint": "82270157812523",
+  "model": "136230014427291"
+ },
+ "tower_frost_l3_scrapworks": {
+  "paint": "95592129504916",
+  "model": "92997604787968"
+ },
+ "tower_frost_l1_frostfall": {
+  "paint": "140047562257549",
+  "model": "89729705338207"
+ },
+ "tower_ranger_l3_frostfall": {
+  "paint": "89914373845908",
+  "model": "127174148476380"
+ },
+ "tower_ranger_l2_scrapworks": {
+  "paint": "92351699991420",
+  "model": "100156390653937"
+ },
+ "tower_ranger_l3_scrapworks": {
+  "paint": "103354026266204",
+  "model": "90243845487296"
+ },
+ "tower_frost_l3_frostfall": {
+  "paint": "117692868067960",
+  "model": "112348639487237"
+ },
+ "tower_storm_l1_scrapworks": {
+  "paint": "138534779090872",
+  "model": "135245487124125"
+ },
+ "tower_storm_l2_frostfall": {
+  "paint": "94958622292237",
+  "model": "135387997750019"
+ },
+ "tower_storm_l2_scrapworks": {
+  "paint": "94361056523256",
+  "model": "128332959753150"
+ },
+ "tower_ranger_l2_frostfall": {
+  "paint": "131527455693805",
+  "model": "97262364303062"
+ },
+ "tower_storm_l3_scrapworks": {
+  "paint": "106689342336915",
+  "model": "87101642963321"
+ },
+ "tower_storm_l1_frostfall": {
+  "paint": "110097353907129",
+  "model": "87879965459155"
+ },
+ "tower_storm_l3_frostfall": {
+  "paint": "90062972560278",
+  "model": "125808258463235"
  }
 }

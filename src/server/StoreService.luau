@@ -50,7 +50,7 @@ end
 
 -- Recolours a painted model while letting the baked shading show through.
 function StoreService.ApplyModelSkin(model, skin)
-	if not skin then
+	if not skin or skin.Theme then   -- (a themed skin is its own painted model: no tint)
 		return
 	end
 	for _, part in model:GetDescendants() do
@@ -128,7 +128,8 @@ local function wearSkin(profile, id, skin)
 	end
 end
 
-local function buySkin(player, id)
+-- withTokens: a themed tower skin paid with theme tokens from map wins (the free path) instead of gems
+local function buySkin(player, id, withTokens)
 	local profile = DataService.Get(player)
 	local skin = Store.Skins[id]
 	if not profile or not skin then
@@ -141,11 +142,25 @@ local function buySkin(player, id)
 	if skin.NotForSale then
 		return false, "This skin comes from a pack or pass"
 	end
-	local price = Store.PriceOf(id)
-	if profile.Gems < price then
-		return false, "Not enough gems (need " .. price .. ")"
+	if withTokens == true then
+		local need = skin.TokenPrice
+		local have = tonumber(profile.ThemeTokens) or 0
+		if not need then
+			return false, "This skin is for gems only"
+		end
+		if have < need then
+			return false, "Not enough theme tokens (need " .. need .. "). Win maps to earn them"
+		end
+		profile.ThemeTokens = have - need
+	elseif skin.Robux then
+		return false, "Pay with Robux, or win maps for theme tokens"
+	else
+		local price = Store.PriceOf(id)
+		if profile.Gems < price then
+			return false, "Not enough gems (need " .. price .. ")"
+		end
+		profile.Gems -= price
 	end
-	profile.Gems -= price
 	owned[id] = true
 	wearSkin(profile, id, skin)
 	DataService.Publish(player)
@@ -262,6 +277,11 @@ local function processReceipt(receipt)
 	end
 	if product.Skin then
 		skinsOf(profile)[product.Skin] = true
+		-- a themed tower skin bought with Robux goes on straight away
+		local skin = Store.Skins[product.Skin]
+		if skin and skin.Theme then
+			wearSkin(profile, product.Skin, skin)
+		end
 	end
 	if product.SeasonPass then
 		SeasonService.UnlockPaid(profile)

@@ -40,6 +40,9 @@ function Codex.SkinSource(id, skin)
 	if skin.Free then
 		return "Free for everyone"
 	end
+	if skin.Robux then
+		return "Shop > Skins, " .. skin.Robux .. " Robux or " .. skin.TokenPrice .. " theme tokens from map wins"
+	end
 	if not skin.NotForSale and (skin.Price or 0) > 0 then
 		return "Shop > Skins, " .. skin.Price .. " gems"
 	end

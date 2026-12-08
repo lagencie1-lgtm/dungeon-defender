@@ -22,7 +22,7 @@ SPEC = {
     "tower_ranger_l3": (14.12, "Ranger", None, None, {}),
     "tower_ballista_l1": (6.80, "Ballista", 0.55, "Skin_barrel", {"MUZZLE_END": "a"}),
     "tower_ballista_l2": (7.75, "Ballista", 0.55, "Skin_barrel", {}),
-    "tower_ballista_l3": (6.55, "Ballista", 0.55, "Skin_barrel", {}),
+    "tower_ballista_l3": (6.55, "Ballista", 0.55, "Skin_barrel", {"SPLIT_X": "1"}),   # (two crossbows, each its own part)
     "tower_flame_l1": (5.54, "FlameCannon", 0.5, "Skin_barrel", {"CUT_MODE": "plane"}),
     "tower_flame_l2": (7.20, "FlameCannon", 0.5, "Skin_barrel", {"CUT_MODE": "plane", "MUZZLE_END": "b"}),
     "tower_flame_l3": (8.47, "FlameCannon", 0.55, "Skin_barrel", {"CUT_MODE": "plane"}),

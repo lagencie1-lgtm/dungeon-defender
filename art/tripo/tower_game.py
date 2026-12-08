@@ -124,6 +124,31 @@ elif cut is not None and pname:
         part = new[0]
         part.name = part.data.name = pname
         parts[pname] = part
+        if os.environ.get("SPLIT_X"):
+            # two weapons side by side (Ballista 3): the part splits at x = 0 into <part> (x < 0, weapon 1) and
+            # <part>2 (x >= 0, weapon 2), each aiming on its own in TowerLife (Lemp 2026-12-08)
+            bpy.ops.object.select_all(action="DESELECT")
+            part.select_set(True)
+            bpy.context.view_layer.objects.active = part
+            bpy.ops.object.mode_set(mode="EDIT")
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.mesh.separate(type="LOOSE")
+            bpy.ops.object.mode_set(mode="OBJECT")
+            bits = [o for o in bpy.context.scene.objects if o.type == "MESH" and o is not body]
+            sides = {1: [], 2: []}
+            for b in bits:
+                ws = [b.matrix_world @ v.co for v in b.data.vertices]
+                sides[1 if sum(p.x for p in ws) / len(ws) < 0 else 2].append(b)
+            parts.clear()
+            for side, name in ((1, pname), (2, pname + "2")):
+                bpy.ops.object.select_all(action="DESELECT")
+                for b in sides[side]:
+                    b.select_set(True)
+                bpy.context.view_layer.objects.active = sides[side][0]
+                bpy.ops.object.join()
+                j = bpy.context.view_layer.objects.active
+                j.name = j.data.name = name
+                parts[name] = j
 body.name = body.data.name = "Body"
 
 info = {"height": round(H, 3), "parts": {}}
@@ -151,7 +176,16 @@ if parts:
     o = list(parts.values())[0]
     ws = [o.matrix_world @ v.co for v in o.data.vertices]
     ctr = sum(ws, Vector()) / len(ws)
-    if kind in ("Ballista", "FlameCannon"):
+    if os.environ.get("SPLIT_X"):
+        # each crossbow's bolt tip: its front-most point (toward -Y), like ballista_l3/game_build.py
+        tips = []
+        for o in parts.values():
+            ws = [o.matrix_world @ v.co for v in o.data.vertices]
+            tips.append(min(ws, key=lambda p: p.y))
+        info["muzzles"] = [game(t) for t in tips]
+        print("MUZZLES", " ".join("Vector3.new(%.2f, %.2f, %.2f)" % tuple(game(t)) for t in tips))
+        tip = tips[0]
+    elif kind in ("Ballista", "FlameCannon"):
         # the weapon's two ends along its long flat axis (principal axis of the XY spread); the mouth is the end
         # given by `end` (env MUZZLE_END: "a" or "b", default the one toward -Y, the kit's front)
         cx, cy = ctr.x, ctr.y

@@ -32,28 +32,26 @@ bsdf.inputs["Roughness"].default_value = 0.85
 for o in meshes:
     o.data.materials.clear()
     o.data.materials.append(mat)
-part = next((o for o in meshes if o.name.startswith("Skin_")), None)
+weapons = sorted((o for o in meshes if o.name.startswith("Skin_")), key=lambda o: o.name)
 allv = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
 H = max(p.z for p in allv) - min(p.z for p in allv)
 zmin = min(p.z for p in allv)
 
-# the weapon: yaw toward a target, then pull back along its aim, kick forward, settle (springy, like TowerLife)
+# each weapon: yaw toward a target, pull back along its aim, kick forward, settle (springy, like TowerLife); a second
+# weapon (Ballista 3's other crossbow) aims at its own targets and fires a beat later
 N = 48
-if part:
+TARGETS = [(-25, 20), (20, -20)]
+for wi, part in enumerate(weapons):
     base_rot = part.rotation_euler.copy()
     base_loc = part.location.copy()
-    keys = []
+    a1, a2 = TARGETS[wi % 2]
     for f in range(N):
-        t = f / (N - 1)
-        yaw = math.radians(-35) if t < 0.5 else math.radians(30)
+        t = (f / (N - 1) - 0.08 * wi) % 1.0
+        yaw = math.radians(a1) if t < 0.5 else math.radians(a2)
+        prev = 0 if (f / (N - 1) < 0.5 and wi == 0 and t < 0.5 and f < N // 2) else (math.radians(a2) if t < 0.5 else math.radians(a1))
         local = (t % 0.5) / 0.5
-        # turn in over the first 30 %, with a little overshoot
         turn = 1 - math.exp(-9 * local) * math.cos(10 * local)
-        prev = math.radians(30) if t < 0.5 else math.radians(-35)
-        if f == 0:
-            prev = 0
         cur = prev + (yaw - prev) * min(1, turn)
-        # shot at 45 % of each half: pull 0.25 back before it, kick 0.18 forward after, settle
         s = local - 0.45
         kick = 0.0
         if -0.12 < s < 0:

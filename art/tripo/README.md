@@ -57,3 +57,27 @@ Rigged, game-ready GLBs in `variants/`. Each variant is its own enemy. Not uploa
 Blind judge totals (of 40) in each `log.md` and on `colour_round_sheet.png`: crypt 27.7 / 26.0 / 26.3, ember 27.7 / 27.3 / 26.3,
 ash 27.0 / 26.6 / 23.7, gargoyle 28.4, Roc boss 28.7. The pink gargoyle (`stone_gargoyle/mv35_rigged.glb`) and the
 older Roc (`thunder_roc/img2_rigged.glb`) are still in their folders if a map wants them.
+
+## In the game (2026-12-08, Lemp: "upload")
+
+Everything that won its blind judge went up as NEW Roblox assets (the live ids were left alone): `game_upload.py`
+(models as Model assets, paints shrunk to 1024 as Decals), ids in `game_ids.json`, written into `src/shared/Art.luau`
+(`game_upload.py wire`, each line notes the id it replaced). Not uploaded yet: the Hex Lantern and the new monsters
+(their maps and mechanics don't exist yet), the Tripo archer (below).
+
+- **Towers** (14 looks; Ballista 3 was already Tripo): `tower_game.py` turns each kit fbx into the game's part
+  contract. Ballista 1-2: the crossbow (every loose piece above the trestle) is `Skin_barrel`. Flame 1-3: the turret,
+  everything above a plane cut through the drum, is `Skin_barrel` (both cut faces capped). Frost 1-3: the crystal above
+  the snow cap is `Skin_roof` (rises on each shot). Storm and Ranger: Body only. All parts wear one paint (the part
+  paints point at the same id; the kit's `_gold/_props/_silver/_roof` paints left Art.luau). Each look keeps its live
+  height. `TowerService` LEVEL_LOOKS: new Muzzle (the weapon's mouth, from `tower_game.py`), Mark (both mastery
+  banners clear, `art/blender/mastery_clip.py`: 0 crossing triangles on all 14), Ranger Archers on the new lookout floors
+  (L3's archers 2.7 tall so their hoods clear the cone roof). Preview of each split: `<tower>/game/final_preview.png`
+  (git-ignored work folder).
+- **Pets** (12): the kept version (img for the Star Unicorn and Void Drake, tripo for the rest). One painted Body;
+  PetService scales every pet to 2.3 studs as before.
+- **Gear** (16) and **faction sets** (64 pieces, `gear_<kind>_<set>`): the finished gear (`gear_finish.py`: live length,
+  white glow part). `HeroService.attachGear` wears a set's own model when it has loaded (untinted, the glow part in the
+  item's rarity colour, Neon), else the base model in the set's tint as before.
+- **Archer**: the live one stays. The Tripo archer is one mesh, and ArcherLife draws the bow with separate Head, Body,
+  ArmL, ArmR, Bow and Quiver parts; it needs a split before it can go in.

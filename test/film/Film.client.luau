@@ -770,6 +770,49 @@ for i = 2, math.min(#pts, 5) do
 	task.wait(4)
 end
 workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+-- 7 (2026-12-08, the Tripo upload) pets following the hero, then the hero in three faction sets, from the front
+do
+	ask("Showcase", "pets")
+	await("ShowcaseReady", 15)
+	task.wait(3)   -- (their models stream in)
+	mark("pets follow")
+	local from = root.Position
+	humanoid:MoveTo(from + root.CFrame.LookVector * 18)
+	task.wait(3)
+	humanoid:MoveTo(from)
+	task.wait(3)
+	local cam = workspace.CurrentCamera
+	cam.CameraType = Enum.CameraType.Scriptable
+	for _, set in { "Cinderforge", "Rimewarden", "Brambleguard" } do
+		ask("Showcase", set)
+		await("ShowcaseReady", 15)
+		task.wait(2)
+		-- (a new set can rebuild the character: take its root again and keep the camera scripted)
+		root = (player.Character or player.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+		cam.CameraType = Enum.CameraType.Scriptable
+		-- (from the open side: the first of 8 directions with nothing in the way for 10 studs, turning the hero to it)
+		local params = RaycastParams.new()
+		params.FilterDescendantsInstances = { player.Character }
+		local dir = root.CFrame.LookVector
+		for i = 0, 7 do
+			local d = (root.CFrame * CFrame.Angles(0, i * math.pi / 4, 0)).LookVector
+			if not workspace:Raycast(root.Position + Vector3.new(0, 2, 0), d * 10, params) then
+				dir = d
+				break
+			end
+		end
+		root.CFrame = CFrame.lookAt(root.Position, root.Position + dir)
+		local shot = CFrame.lookAt(root.Position + dir * 8 + Vector3.new(0, 2, 0), root.Position + Vector3.new(0, 0.6, 0))
+		mark("set " .. set)
+		local untilT = os.clock() + 2.5
+		while os.clock() < untilT do   -- (held every frame: a wave start or respawn can take the camera back)
+			cam.CameraType = Enum.CameraType.Scriptable
+			cam.CFrame = shot
+			game:GetService("RunService").RenderStepped:Wait()
+		end
+	end
+	cam.CameraType = Enum.CameraType.Custom
+end
 mark("film end")
 task.wait(1)
 ask("Done")

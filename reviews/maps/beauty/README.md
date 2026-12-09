@@ -81,3 +81,23 @@ About 16 Tripo models. Nothing is uploaded to Roblox before Lemp's go-ahead; upl
 - Checks: map tour PASS 0 failures; autotest wins (portal 100), no script errors; the gamepad "Readable" check
   fails on 8 px captions and the ground test misses 4 barricade plinths on the portal ramps: both fail the same
   way on the commit before this round (measured), so they are not from it.
+
+## Round 3 (2026-12-09, code only, no uploads)
+
+| Take | What changed | Forest | Magma | Caves |
+|---|---|---|---|---|
+| beauty3 | round 2 (models, skies) | 3 (edges 3) | 3 (readability 3, edges 3) | 3 (readability 3, edges 3.5) |
+| beauty4 / 4b | road lifted per map (`GroundLooks.ThemeLift`), kerb = the floor's own material on Magma and the Caves, a far third ridge round Forest and Magma, a cave-wall backdrop round the Caves, lighter cave walls | 3 (edges 3) | **3.5** (edges 4, readability 3.5) | 3 (edges **4**, readability 3) |
+| beauty4c | Magma road as the pale paving, more and bigger far trees on the Forest hills | 2 (edges 2) | 3 (readability 3) | - |
+
+beauty4c was no better, so it was taken back; the code is the beauty4/4b state (tour beauty4d: PASS, skies on all maps).
+Edges rose to 4 on Magma and the Caves. What holds the grade now: readability on Magma and the Caves (the judge:
+"monsters and defenders blend into the clutter", the lane hard to follow at bends) and the Forest overview's bare
+outer slopes. Next: fewer, quieter props along the lane bends and a darker floor beside the lane; a forest that
+continues over the far ridge (a painted far-wood skirt instead of more tree models).
+
+Barricades: an on-path defender has no plinth, so on the steep ramps up to a portal rise its low end floated up to 2
+studs (test/ground, 4 misses, also on the commit before round 2). Now a spot whose road varies more than 0.35 studs
+under the footprint is refused with "Too steep here", and the invisible base reaches the road. test/ground: PASS,
+0 of 5705. Autotest: all three maps won, portal 100. Still failing, from before: the gamepad "Readable" check (8 px
+captions).

@@ -42,8 +42,15 @@ GroundLooks.Lift = { t_grass = 0.55, basalt_flat = 0.5, t_cave_wall_flat = 0.4, 
 -- (basalt_flat: Magma's courts, verges and bridge landings, lifted so the floor you build on reads at a glance on a
 -- phone; Lemp's map audit 2026-11-24: "lift the value of the paving and bridge landings"; t_cave_wall_flat: the
 -- caves' terraces and verges, "use paler stone to make the usable floor apparent")
-function GroundLooks.Tint(texture)
-	return GroundLooks.Colors[texture]:Lerp(Color3.new(1, 1, 1), GroundLooks.Lift[texture] or 0.15)
+-- per map, where one painting must read differently (map beauty round 3, 2026-12-09: the blind judge, take beauty3,
+-- on Magma and the Caves: "the cobbled lane and the surrounding ground merge into one dark surface" at phone size.
+-- The road is lifted well above the floor there; its kerb is the floor's own material now, see TerrainBuilder)
+-- (the tint multiplies a dark painting, so only a lift near white shows; beauty4 at 0.42 / 0.32 still read dark.
+-- The caves' rise walls are lifted too: from above, the navy cave wall read as "a dark expanse" beyond the floor)
+GroundLooks.ThemeLift = { Magma = { t_cobble = 0.72 }, Crystal = { t_cobble = 0.62, t_cave_wall = 0.55, t_cave_floor = 0.45 } }
+function GroundLooks.Tint(texture, theme)
+	local own = theme and GroundLooks.ThemeLift[theme] and GroundLooks.ThemeLift[theme][texture]
+	return GroundLooks.Colors[texture]:Lerp(Color3.new(1, 1, 1), own or GroundLooks.Lift[texture] or 0.15)
 end
 
 return GroundLooks

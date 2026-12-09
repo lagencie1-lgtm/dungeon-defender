@@ -120,6 +120,21 @@ Store.ThemeTokens = {
 	PerWin = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 },
 }
 Store.ThemeSkinRobux = 99
+-- the developer products of the themed skins (made 2026-12-09 through Open Cloud, 99 Robux each, Lemp's pick)
+Store.ThemeSkinProducts = {
+	RangerFrostfall = 3742150640,
+	FlameCannonFrostfall = 3742150646,
+	FrostCrystalFrostfall = 3742150649,
+	StormObeliskFrostfall = 3742150652,
+	BallistaFrostfall = 3742150654,
+	BarricadeFrostfall = 3742150657,
+	RangerScrapworks = 3742150661,
+	FlameCannonScrapworks = 3742150663,
+	FrostCrystalScrapworks = 3742150665,
+	StormObeliskScrapworks = 3742150669,
+	BallistaScrapworks = 3742150671,
+	BarricadeScrapworks = 3742150674,
+}
 Store.SkinThemes = {
 	frostfall = { Name = "Frostfall", Description = "Snow caps, fairy lights and gifts",
 		Primary = Color3.fromRGB(196, 44, 52), Accent = Color3.fromRGB(240, 248, 255) },
@@ -134,8 +149,9 @@ for _, theme in { "frostfall", "scrapworks" } do
 			Tier = "Epic", Price = 0, Robux = Store.ThemeSkinRobux, Product = "Skin" .. id, TokenPrice = Store.ThemeTokens.Price,
 			Primary = t.Primary, Accent = t.Accent, Description = t.Description }
 		table.insert(Store.SkinOrder, id)
-		-- one developer product per skin (Id = 0 until it is made in Creator Hub: the button shows "Robux: soon")
-		Store.Products["Skin" .. id] = { Id = 0, Name = Store.Skins[id].Name, Price = Store.ThemeSkinRobux, Skin = id }
+		-- one developer product per skin (Store.ThemeSkinProducts; Id 0 would show "Robux: soon")
+		Store.Products["Skin" .. id] = { Id = Store.ThemeSkinProducts[id] or 0, Name = Store.Skins[id].Name,
+			Price = Store.ThemeSkinRobux, Skin = id }
 	end
 end
 

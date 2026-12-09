@@ -88,3 +88,48 @@
 - fix: Place broad pools of amber light at lane turns and build pockets, with softer violet bounce on the cave walls. Check from the fight camera that goblins stay distinct from defenders and the road stays visible between lights.
 - fix: Give the portal a broad, split-rock arch with two oversized crystal supports and a short worn apron where the lane arrives. Keep nearby crystals low so the arch reads from the overview and the approach.
 
+
+## beauty3 (2026-12-09 08:54, blind Codex judge, gpt-6.2-sol medium, mean of 2 runs)
+
+| Map | ground | landmarks | edges | foliage_props | light | colour | readability | overall | grade (weakest) |
+|---|---|---|---|---|---|---|---|---|---|
+| Cursed Forest | 4.5 | 5.5 | 3.0 | 4.5 | 4.0 | 4.0 | 4.0 | 4.0 | **3.0** |
+| Magma Fortress | 4.0 | 4.0 | 3.0 | 4.0 | 4.0 | 4.0 | 3.0 | 4.0 | **3.0** |
+| Crystal Caves | 4.0 | 5.0 | 3.5 | 4.0 | 4.0 | 4.0 | 3.0 | 4.0 | **3.0** |
+
+**Cursed Forest**, weakest: edges
+- flaw: Picture 3, upper right. The green terrain cuts off abruptly against a flat purple background, making the forest look like a model on a tabletop.
+- flaw: Picture 4, center and right. Yellow monsters compete with gold defenders and lime foliage. Their silhouettes merge at phone size.
+- flaw: Pictures 2 and 4, along the lane. The dark cobble has a strong repeating pattern, and the pale stone edging ends in hard seams against the grass.
+- flaw: Pictures 3 and 4, around the lane. Rounded lime canopies repeat at nearly the same size, and the foreground crown in picture 4 takes up much of the view of the bend.
+- flaw: Pictures 1 and 5, at the spawn tower and portal arch. Both use similar pale block masonry under broad, even light. The portal's pink glow barely changes the stone or grass around it.
+- fix: Extend the forest beyond the playable boundary with two layers of tree silhouettes and a low wooded ridge. Fade the distant layer into a muted mauve sky to hide the terrain cutoff in the overview.
+- fix: Give the lane a consistent dark umber value, mute nearby grass and shrubs to olive, and set gold defenders on cool slate bases so they read apart from yellow monsters.
+- fix: Repaint the road with irregular worn patches and quieter cobbles. Feather dirt and moss into the grass at bends and keep pale paving around build pads and crossings.
+- fix: Thin the trees on the inside of bends, especially the foreground in picture 4. Group varied crown sizes around roots and rock outcrops and keep low plants beside the lane.
+- fix: Give the portal arch a distinct split-stone silhouette with roots gripping its base. Use warm directional sunlight across the map and carry the portal's violet light onto the nearest stones and road.
+
+**Magma Fortress**, weakest: Readability. At phone size, the cobbled lane and surrounding volcanic ground merge into one dark surface, while bright props compete with enemies and defenders.
+- flaw: Picture 4, below center. The brown cobbled lane loses its edge against the dark ground, while the brighter gray masonry suggests a different route.
+- flaw: Picture 3, along the top edge and upper corners. The cavern rim ends against a flat orange-red field, making the map look like a playset with a hard boundary.
+- flaw: Picture 3, at center. Two similar square stone enclosures dominate the layout and leave the fortress without a distinctive silhouette.
+- flaw: Picture 1, across the midground. Lava reads as a bright orange cutout with little visible spill onto the nearby stone, and red rock planes blur together in the distance.
+- flaw: Picture 5, along the left edge and upper center. Saturated purple crystals and orange glows pull the eye away from the much smaller goblin silhouettes.
+- fix: Give the lane a continuous band of mid-value ash-gray cobbles with broad hand-painted wear. Carry a low broken curb through turns and keep off-lane stonework darker so the route holds together at phone size.
+- fix: Replace the exposed perimeter with overlapping basalt shelves and distant cavern walls. Let a few lava channels pass behind those layers to imply the cavern continues.
+- fix: Build one signature fortress gate from oversized basalt blocks, iron braces and a carved furnace crest. Use its silhouette to mark the lane entrance in the overview.
+- fix: Paint amber lava bounce onto nearby curbs and lower wall faces. Add a cool fill to the upper rock faces and reserve haze for the far walls so the playable ground stays crisp.
+- fix: Group crystals into a few rock outcrops and keep the brightest purple near the portal. Simplify the ground behind combatants and give enemies warm rim light and defenders cooler highlights.
+
+**Crystal Caves**, weakest: Readability. At phone size, the road loses its visual continuity and enemies blend into the warm props and defenders along it.
+- flaw: Picture 5, portal approach: yellow-green goblins, purple crystals, and warm roadside props crowd the bend. The enemy silhouettes break up before the eye can follow the turn.
+- flaw: Picture 4, mid-fight: the brown cobbles, bright purple paving, and dark rippled ground meet in abrupt strips. The purple strip reads as a competing route.
+- flaw: Picture 3, overview: the playable floor ends abruptly against a dark expanse. Repeated crystal clusters around the perimeter give little sense of a cave continuing beyond it.
+- flaw: Picture 2, first lane: the cyan channel is the brightest shape in view, yet its banks pick up little cyan light. The glow looks detached from the rock around it.
+- flaw: Picture 1, spawn: the entrance sightline is packed with similar-sized crystals and orange props. The central crystal pedestal has little clear space around its silhouette.
+- fix: Give the lane one continuous mid-value stone surface with a visible edge from gate to portal. Keep its inside bends clear and set defender pads back far enough for goblin silhouettes to stay separate at phone size.
+- fix: Repaint the floor around three value bands: a readable road, darker matte cave rock, and the darkest recesses. Blend road shoulders into the cave floor with broken stones and patches of grit.
+- fix: Build a cave perimeter with layered rock walls, broken ledges, and passages that recede into haze. Grow the largest crystal clusters from rock seams and leave stretches of bare wall between them.
+- fix: Dim the cyan channels and paint soft reflected cyan onto nearby rock. Concentrate warm light at the gate and portal so those two points lead the eye along the route.
+- fix: Clear the spawn sightline around the pedestal and give the gate and portal distinct silhouettes. Use a jagged split-rock arch for the gate and a tall carved frame with one luminous core for the portal.
+

@@ -18,3 +18,6 @@
 | forest_graves | i35 | 9748 | 6.0 / 5.0 / 5.3 / 6.0 | new piece | no |
 | cave_stalagmites | i35 | 9828 | 6.7 / 6.0 / 5.3 / 7.0 | new piece | no |
 | cave_timbers | mv35t | 7596 | 7.7 / 6.0 / 6.0 / 6.7 | new piece | no |
+| forest_rocks_a | mv35c | 5984 | 5.0 / 5.3 / 4.7 / 6.0 | new piece | no |
+| cave_stalagmites | mv35c | 5812 | 6.3 / 6.0 / 5.3 / 6.3 | new piece | no |
+| forest_graves | mv35c | 5842 | 7.0 / 6.0 / 5.3 / 6.0 | new piece | no |

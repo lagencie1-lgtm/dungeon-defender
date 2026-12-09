@@ -20,6 +20,12 @@ local SPOTS = {
 		{ name = "yard", hero = v(23, 0, 14), toward = v(34, 0, 36) }, -- the stepping stones down to the chapel yard
 		{ name = "bridge", hero = v(64, 0, -26), toward = v(52, 0, -4) }, -- the shrine bridge's near landing
 	},
+	-- (map beauty 2026-12-09: the Tripo set pieces, both faces of the south gate's curtain)
+	MagmaFortress = {
+		{ name = "forge", hero = v(54, 0, -28), toward = v(60, 0, -46) }, -- the furnace court, the forge at its head
+		{ name = "gatewest", hero = v(-4, 0, 64), toward = v(15, 0, 64) }, -- the south curtain from the west
+		{ name = "gateeast", hero = v(34, 0, 64), toward = v(15, 0, 64) }, -- and from the east
+	},
 }
 local function hold(mapId, name, cframe, fov)
 	camera.CameraType = Enum.CameraType.Scriptable

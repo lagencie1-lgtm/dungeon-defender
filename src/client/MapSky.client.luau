@@ -2,6 +2,7 @@ local ContentProvider = game:GetService("ContentProvider")
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Art = require(ReplicatedStorage.Shared.Art)
 local images = ReplicatedStorage:WaitForChild("ArtImages")
 local theme, sky, loading
 local revision = 0
@@ -22,11 +23,17 @@ local function update()
 	end
 	local prefix = "sky_" .. string.lower(theme) .. "_"
 	local side, up, down = images:GetAttribute(prefix .. "side"), images:GetAttribute(prefix .. "up"), images:GetAttribute(prefix .. "down")
+	-- (Magma has no "down" painting uploaded, so its sky never showed anywhere: the side painting stands in for the
+	-- floor face, which the run camera never sees; map beauty 2026-12-09)
+	if side and up and not down and (Art.Textures[prefix .. "down"] or "") == "" then
+		down = side
+	end
 	if not side or not up or not down then
 		return
 	end
 	loading = true
 	local requested = revision
+	print("MapSky: loading " .. tostring(side) .. " " .. tostring(up) .. " " .. tostring(down))
 	task.spawn(function()
 		local ready = true
 		local ok = pcall(function()
@@ -37,9 +44,15 @@ local function update()
 				ready = ready and status == Enum.AssetFetchStatus.Success
 			end)
 		end)
-		if not ok or not ready or requested ~= revision then
-			warn("MapSky: no sky for " .. tostring(theme), ok, ready, requested == revision)
+		-- (map beauty 2026-12-09: PreloadAsync answers Failure on the client for every image id given as a string, also
+		-- for model paints that show fine on their meshes: measured with a paint probe. Refusing the sky on that left
+		-- every map on the default blue sky. The preload only waits now; the sky goes up either way and its faces
+		-- stream in like any texture)
+		if requested ~= revision then
 			return
+		end
+		if not ok or not ready then
+			print("MapSky: preload not confirmed for " .. tostring(theme) .. ", sky set anyway")
 		end
 		print("MapSky: sky for " .. tostring(theme))
 		sky = Instance.new("Sky")

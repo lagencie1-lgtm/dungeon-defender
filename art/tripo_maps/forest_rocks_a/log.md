@@ -6,3 +6,7 @@
 - 2026-12-08 23:54 re-try (mv35 lost 5.3 vs painting): Tripo account 1 image_to_model from hero.png, HD v3.5, face_limit 10000; task 01a257dd-6102-7977-9044-60a13007fd9d
 - 2026-12-08 23:57 model 01a257de-a9c4-769f-893b-639618235ce9 downloaded (i35_tripo.glb)
 - 2026-12-09 00:29 post i35: 9960 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 7.7, 'shape': 6.3, 'paint': 6.0, 'fit': 7.3}}, keep=False
+- 2026-12-09 08:44 views sheet by gpt-6.2-sol (medium) (note: crisp second try: paint every rock face as a few broad, clean, flat-lit planes with hard edges between light and shadow (no soft airbrushed blotches, no cloudy patches); keep the masses clearly separated by deep notches so each piece keeps its own silhouette from every side, also from behind; moss only as distinct clumps on top edges)
+- 2026-12-09 08:49 Tripo account 1: HD v3.5, face_limit 6000, texture standard (crisp views); task 01a259c6-bf65-7024-b129-7a2eac256dc5
+- 2026-12-09 08:53 model 01a259c8-c505-746e-b2c1-93562ca36334 downloaded (mv35c_tripo.glb)
+- 2026-12-09 08:56 post mv35c: 5984 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 5.0, 'shape': 5.3, 'paint': 4.7, 'fit': 6.0}}, keep=False

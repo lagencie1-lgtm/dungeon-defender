@@ -36,6 +36,15 @@ local SWAPS = {
 	},
 }
 local swap = {} -- the battlefield being built (empty for the Outpost)
+-- map beauty 2026-12-09: Tripo set pieces that take a building-kit piece's place (kit piece_theme -> model), and how
+-- each one fits there: as wide as the kit piece's solid (Width), no taller than Height, Back = studs it sits back from
+-- the kit piece's origin (+ = away from its front), Turn = extra turn when the model's front is not its -Z
+local KIT_SWAPS = {
+	furnace_magma = "map_magma_forge",
+	wall_magma = "map_magma_wall",
+	map_magma_forge = { Width = 12.4, Height = 17 },
+	map_magma_wall = { Width = 14, Height = 9 },
+}
 
 local function placeModel(parent, name, cframe, height)
 	local s = swap[name]
@@ -749,7 +758,25 @@ function MapBuilder.BuildBattlefield(mapId)
 			local y = height or ((Ground.At(at.X, at.Z)) - (sink or 0.05))
 			local flat = Vector3.new(look.X, 0, look.Z).Unit
 			local origin = CFrame.lookAt(Vector3.new(at.X, y, at.Z), Vector3.new(at.X, y, at.Z) + flat)
-			local model = placeKit(decor, name, origin)
+			-- (map beauty 2026-12-09: a Tripo piece that won its blind judge stands in the kit piece's place, as wide as
+			-- the kit piece's solid and on the same spot; the kit's solids and build blockers below stay as they were)
+			local swapTo = KIT_SWAPS[piece .. "_" .. themeKey]
+			local model
+			if swapTo and ArtService.WaitModel(swapTo, 30) then
+				local _, size = ArtService.Model(swapTo):GetBoundingBox()
+				local fit = KIT_SWAPS[swapTo]
+				local h = math.min(fit.Height, fit.Width * size.Y / math.max(size.X, 0.1))
+				model = placeModel(decor, swapTo, origin * CFrame.new(0, 0, fit.Back or 0) * CFrame.Angles(0, fit.Turn or 0, 0), h)
+				if model then
+					for _, p in model:GetDescendants() do
+						if p:IsA("BasePart") then
+							p.CanCollide, p.CanQuery, p.CanTouch = false, false, false
+						end
+					end
+					model:SetAttribute("Tall", h > 5)
+				end
+			end
+			model = model or placeKit(decor, name, origin)
 			if not model then
 				return nil
 			end

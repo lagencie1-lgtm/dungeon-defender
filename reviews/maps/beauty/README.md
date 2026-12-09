@@ -59,3 +59,25 @@ against the old piece; only winners stay.
 | Caves | miner's lantern on a post (replaces lamp posts) | Tripo | |
 
 About 16 Tripo models. Nothing is uploaded to Roblox before Lemp's go-ahead; uploads are always new asset ids.
+
+## Round 2 (2026-12-09, Lemp: "upload go")
+
+- **Uploaded** the 10 judged winners as NEW Roblox assets, model + paint each (20 assets, `art/tripo_maps/upload.py`,
+  ids in `art/tripo_maps/map_ids.json`, wired into `Art.luau`). No live id was patched.
+- **Placed**: spires (Magma rise), braziers, cave and forest lanterns, cave crystals, forest mushrooms through the
+  swap table; the **forge** takes the furnace kit piece's place in the furnace court (the slag run now starts at its
+  mouth, z -41), the **fortress wall** takes the two curtain-wall kit pieces at the south gate (`KIT_SWAPS` in
+  MapBuilder: the kit's solids and build blockers stay). New tour views `forge`, `gatewest`, `gateeast`.
+- **Skies fixed**: `PreloadAsync` answers Failure on the client for every image id string, also for model paints
+  that show fine (measured with a paint probe), and MapSky refused the sky on that. It now sets the sky anyway; the
+  tour reads "MapSky loaded" on all three maps (before: default sky on all three).
+- **Blind judge, take beauty3** (Codex gpt-6.2-sol medium, 2 runs): grade Forest 3 (was 2), Magma 3 (was 2),
+  Caves 3 (was 3). Edges rose on all three (Forest 2 -> 3, Magma 2 -> 3, Caves 3 -> 3.5); weakest is now edges on
+  the Forest and readability (lane vs ground, bright props vs enemies) on Magma and the Caves. See scores.md.
+- **Second Tripo try** (account 1, crisper view paintings: broad clean planes, notched masses) for forest rocks,
+  cave stalagmites, gravestones: all three lose again (5.0-7.0 phone, paint 4.7-5.3); Tripo rounds the spires and
+  softens the planes whatever the painting. Not uploaded. Next for edges: code (rock ridges, far walls) rather than
+  a third Tripo try.
+- Checks: map tour PASS 0 failures; autotest wins (portal 100), no script errors; the gamepad "Readable" check
+  fails on 8 px captions and the ground test misses 4 barricade plinths on the portal ramps: both fail the same
+  way on the commit before this round (measured), so they are not from it.

@@ -1,0 +1,52 @@
+{
+ "map_cave_crystals": {
+  "label": "mv35",
+  "paint": "74450144303640",
+  "model": "90467675251939"
+ },
+ "map_cave_crystals_b": {
+  "label": "mv35",
+  "paint": "112333140282973",
+  "model": "126814424135739"
+ },
+ "map_cave_lantern": {
+  "label": "mv35",
+  "paint": "138015414994291",
+  "model": "88455855526320"
+ },
+ "map_forest_lantern": {
+  "label": "mv35",
+  "paint": "136453356579803",
+  "model": "117986638645794"
+ },
+ "map_forest_mushrooms": {
+  "label": "mv35",
+  "paint": "131553687485944",
+  "model": "76430070776344"
+ },
+ "map_magma_brazier": {
+  "label": "mv35",
+  "paint": "109537268446553",
+  "model": "98138324801985"
+ },
+ "map_magma_forge": {
+  "label": "mv35",
+  "paint": "112430891743937",
+  "model": "82946283006829"
+ },
+ "map_magma_spires": {
+  "label": "mv35",
+  "paint": "84238544609792",
+  "model": "85491639528099"
+ },
+ "map_magma_spires_b": {
+  "label": "mv35",
+  "paint": "128760376619570",
+  "model": "136083210524687"
+ },
+ "map_magma_wall": {
+  "label": "mv35",
+  "paint": "99567926803608",
+  "model": "103358969518868"
+ }
+}

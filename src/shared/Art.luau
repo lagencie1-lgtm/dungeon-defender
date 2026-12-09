@@ -230,6 +230,16 @@ Art.Models = {
 	tower_ballista = "97849324321352",
 	tower_flame = "122997798823358",
 	tower_ranger = "101150947788778",
+	map_cave_crystals = "90467675251939",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_cave_crystals_b = "126814424135739",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_cave_lantern = "88455855526320",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_forest_lantern = "117986638645794",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_forest_mushrooms = "76430070776344",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_magma_brazier = "98138324801985",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_magma_forge = "82946283006829",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_magma_spires = "85491639528099",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_magma_spires_b = "136083210524687",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_magma_wall = "103358969518868",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -449,6 +459,16 @@ Art.Textures = {
 	paint_tower_storm = "137458705431143",
 	paint_tower_ballista = "75055323437389",
 	rough_full = "76185652094317",
+	paint_map_cave_crystals = "74450144303640",   -- (map beauty 2026-12-08: its paint)
+	paint_map_cave_crystals_b = "112333140282973",   -- (map beauty 2026-12-08: its paint)
+	paint_map_cave_lantern = "138015414994291",   -- (map beauty 2026-12-08: its paint)
+	paint_map_forest_lantern = "136453356579803",   -- (map beauty 2026-12-08: its paint)
+	paint_map_forest_mushrooms = "131553687485944",   -- (map beauty 2026-12-08: its paint)
+	paint_map_magma_brazier = "109537268446553",   -- (map beauty 2026-12-08: its paint)
+	paint_map_magma_forge = "112430891743937",   -- (map beauty 2026-12-08: its paint)
+	paint_map_magma_spires = "84238544609792",   -- (map beauty 2026-12-08: its paint)
+	paint_map_magma_spires_b = "128760376619570",   -- (map beauty 2026-12-08: its paint)
+	paint_map_magma_wall = "99567926803608",   -- (map beauty 2026-12-08: its paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

@@ -1,0 +1,550 @@
+[PADPARITY] OK
+Building project 'htd-autotest'
+Built project to htd-autotest.rbxl
+[SOUNDCHECK] 13 of 13 sound files loaded in 1.5 s (0 needed another try)
+[AUTOTEST] player Lagencie1 profile true state Lobby
+[AUTOTEST] locked Ballista: false Win Cursed Forest to unlock the Ballista
+[AUTOTEST] towers unlock by play OK
+[AUTOTEST] Campaign magma win: profile {"MagmaFortress":{"Normal":true}} screen {"MagmaFortress":{"Normal":true}}
+[AUTOTEST] Pacifist magma win: profile {"MagmaFortress":{"Normal":true}} screen {"MagmaFortress":{"Normal":true}}
+[AUTOTEST] magma win unlocks the storm obelisk OK
+[AUTOTEST] give gold and unlocks OK
+[AUTOTEST] roll items OK
+[AUTOTEST] walk share under hits: Longsword 0.87, Greatsword 0.86, Twin Blades 0.83
+[AUTOTEST] knockback can't hold a monster OK
+[AUTOTEST] equip baby dragon OK
+[AUTOTEST] team 3 BabyDragon followers 3 slots 3
+[AUTOTEST] bonuses 3 Power 9 GoldFind 2.5
+[AUTOTEST] pet team OK
+[AUTOTEST] enemy models loaded after 0 s
+[AUTOTEST] line-up Brute 0.196078, 0.392157, 0.156863 Body=0.556863, 0.662745, 0.533333
+[AUTOTEST] line-up CrystalBrute 0.470588, 0.784314, 0.901961 Body=0.705882, 0.878431, 0.945098
+[AUTOTEST] line-up EmberImp 1, 0.470588, 0.156863 Body=1, 1, 1
+[AUTOTEST] line-up Gloomling 0.27451, 0.196078, 0.431373 Body=0.6, 0.556863, 0.686275
+[AUTOTEST] line-up Goblin 0.352941, 0.627451, 0.235294 Body=1, 1, 1
+[AUTOTEST] line-up GoblinKing 0.470588, 0.235294, 0.54902 Body=1, 1, 1
+[AUTOTEST] line-up LootGoblin 1, 0.784314, 0.196078 Body=1, 0.878431, 0.556863
+[AUTOTEST] line-up MagmaSlime 1, 0.352941, 0.117647 Body=1, 1, 1
+[AUTOTEST] line-up MoltenGolem 0.352941, 0.196078, 0.156863 Body=1, 1, 1
+[AUTOTEST] line-up ObsidianKnight 0.27451, 0.243137, 0.333333 Body=1, 1, 1
+[AUTOTEST] line-up Runner 0.745098, 0.784314, 0.27451 Body=0.858824, 0.878431, 0.6
+[AUTOTEST] line-up Shade 0.156863, 0.117647, 0.27451 Body=1, 1, 1
+[AUTOTEST] line-up ShadowAnchor 0.588235, 0.27451, 0.823529 Body=0.772549, 0.6, 0.901961
+[AUTOTEST] line-up ShadowQueen 0.470588, 0.156863, 0.627451 Body=1, 1, 1
+[AUTOTEST] line-up SlimeBit 1, 0.54902, 0.235294 Body=1, 0.74902, 0.576471
+[AUTOTEST] line-up Sneak 0.901961, 0.588235, 0.235294 Body=0.945098, 0.772549, 0.576471
+[AUTOTEST] line-up TrainingKnight 0.745098, 0.627451, 0.431373 Body=0.858824, 0.792157, 0.686275
+[AUTOTEST] line-up 17
+[AUTOTEST] enemy line-up OK
+[AUTOTEST] pet row 12
+[AUTOTEST] pet line-up OK
+[AUTOTEST-CLIENT] client started, state Lobby
+[AUTOTEST-CLIENT] sounds: 13 of 13 sound files loaded in 1.5 s (0 needed another try)
+[AUTOTEST-CLIENT] sound check OK
+[AUTOTEST-CLIENT] gear looks OK
+[AUTOTEST-CLIENT] matching looks OK
+[AUTOTEST-CLIENT] shop preview and outfits OK
+[AUTOTEST-CLIENT] inventory 3
+[AUTOTEST-CLIENT] codex 50 rows, 117 looks; found look Found:Helm:5
+[AUTOTEST-CLIENT] codex and wardrobe OK
+[AUTOTEST-CLIENT] equip Sunfire Helm true
+[AUTOTEST-CLIENT] upgrade Sunfire Helm true 1
+[AUTOTEST-CLIENT] equip Sneaky Amulet true
+[AUTOTEST-CLIENT] upgrade Sneaky Amulet true 1
+[AUTOTEST-CLIENT] equip Runed Ring true
+[AUTOTEST-CLIENT] upgrade Runed Ring true 1
+[AUTOTEST-CLIENT] salvage Runed Ring false Take it off first (equip something else)
+[AUTOTEST-CLIENT] backpack grid only loot OK
+[AUTOTEST-CLIENT] buy true
+[AUTOTEST-CLIENT] buy skin true
+[AUTOTEST-CLIENT] skin off for the look check true
+[AUTOTEST-CLIENT] buy cape true
+[AUTOTEST-CLIENT] buy VIP cape (should fail) false You already own this
+[AUTOTEST-CLIENT] take cape off true
+[AUTOTEST-CLIENT] wear cape true
+[AUTOTEST-CLIENT] buy rebirth sword (should fail) false This one is a Rebirth reward
+[AUTOTEST-CLIENT] hatch true Leafling
+[AUTOTEST-CLIENT] hatch true Slimey
+[AUTOTEST-CLIENT] hatch true Leafling
+[AUTOTEST-CLIENT] fuse a bad kind (should fail) false Pet not found
+[AUTOTEST-CLIENT] fuse past Rainbow (should fail) false Rainbow is the top
+[AUTOTEST-CLIENT] dev +5 Slimey true
+[AUTOTEST-CLIENT] fuse all true Slimey tier 1
+[AUTOTEST-CLIENT] dev +500 Pet Dust true
+[AUTOTEST-CLIENT] buy with Dust true MossKitten
+[AUTOTEST-CLIENT] recycle it true 2
+[AUTOTEST-CLIENT] Pet Dust left 442
+[AUTOTEST-CLIENT] buy a Mythic with no Dust (should fail) false Needs 8000 Pet Dust
+[AUTOTEST-CLIENT] quests 3
+[AUTOTEST-CLIENT] claim quest 1 false Not done yet
+[AUTOTEST-CLIENT] daily true 30 0
+[AUTOTEST-CLIENT] code true +500 gold
+[AUTOTEST-CLIENT] code again false You already used this code
+[AUTOTEST-CLIENT] bad code false That code doesn't exist (yet)
+[AUTOTEST-CLIENT] reset code, first time only (should ask to confirm) false This DELETES all your progress. Type the code again within 1 minute to confirm
+[AUTOTEST-CLIENT] camera-tour outpost_join
+[AUTOTEST-CLIENT] camera-tour lineup1
+[AUTOTEST-CLIENT] camera-tour lineup2
+[AUTOTEST-CLIENT] camera-tour lineup3
+[AUTOTEST-CLIENT] camera-tour lineup4
+[AUTOTEST-CLIENT] camera-tour lineup5
+[AUTOTEST-CLIENT] camera-tour petrow1
+[AUTOTEST-CLIENT] camera-tour petrow2
+[AUTOTEST-CLIENT] camera-tour petrow3
+[AUTOTEST-CLIENT] equip dragon true
+[AUTOTEST-CLIENT] camera-tour pet1
+[AUTOTEST-CLIENT] camera-tour pet2
+[AUTOTEST-CLIENT] camera-tour pet3
+[AUTOTEST-CLIENT] pet-follow side 4.0 height -1.8
+[AUTOTEST-CLIENT] camera-tour hero_swordmaster
+[AUTOTEST-CLIENT] camera-tour hero_runemage
+[AUTOTEST] painted oak OK
+[AUTOTEST-CLIENT] camera-tour hero_engineer
+[AUTOTEST] rescue: Ranger on the first spot true 
+[AUTOTEST] built on the hero: inside false, moved 5.5 studs
+[AUTOTEST] refund before wave 1: true 60 of 60 mana 940 -> 1000
+[AUTOTEST-CLIENT] camera-tour hero_beasthunter
+[AUTOTEST-CLIENT] camera-tour outpost_overview
+[AUTOTEST-CLIENT] camera-tour outpost_low
+[AUTOTEST-CLIENT] tour waiting for MagmaFortress
+[AUTOTEST] rescue: Sneak started at 205 studs; past the Ranger with health 84/84 catch spot 52, 0, -19
+[AUTOTEST] rescue: caught true rescues 1 spot cleared true portal 100
+[AUTOTEST] first-wave rescue OK
+[AUTOTEST] target choice: First, Strongest, Flying pick right
+[AUTOTEST] tower target choice OK
+[AUTOTEST] gear sets: true Set 1 on weapon back true
+[AUTOTEST] auto-salvage: kept false scrap 1000 -> 1001 items 4 -> 4
+[AUTOTEST] gear sets and auto-salvage OK
+[AUTOTEST] training knight: 10 damage does 4 armored, 10 cracked; alive after a huge hit true at -28, 0.0156097412109375, -1
+[AUTOTEST] training knight and the cleaver's crack OK
+[AUTOTEST] boss reward: first King's Cleaver 5 stats 43.6 45.3 15 meter after one more 2 full meter gave 1 meter now 1
+[AUTOTEST] boss reward and meter OK
+[AUTOTEST-CLIENT] tour sees CursedForest Break true
+[AUTOTEST] boss charge: tell marker true line beads 28 broken true weak true
+[AUTOTEST-CLIENT] tour sees CursedForest Break true
+[AUTOTEST] boss charge: unanswered charge landed; marker gone true king alive true
+[AUTOTEST] boss charge: tell, break, jam OK
+[AUTOTEST] boss reward: ShadowQueen Nightglass Blades NightglassBlades stats nil 49.1 26.1 15 meter max 8
+[AUTOTEST] boss reward: MoltenGolem Cinder Maul CinderMaul stats 44.5 nil 26 14.3 meter max 8
+[AUTOTEST] golem and queen rewards OK
+[AUTOTEST-CLIENT] map children Path=1 Portal=1 map_gate=1 Decor=1 GateGlow=1 HeroSpawn=1 map_portal=1 Wall=21 ChannelGlow=8 Ground=1 LavaGlow=10
+[AUTOTEST-CLIENT] camera-tour magma_overview 0, 120, 110
+[AUTOTEST] golem vent: heat tell true 10 damage open does 15 marker true 20 damage closed does 10
+[AUTOTEST-CLIENT] camera-tour magma_gate -78.56841278076172, 18, 53.808963775634766
+[AUTOTEST] golem throw: ring beads 15 left after landing 0 target jammed true
+[AUTOTEST] golem vent and magma throw OK
+[AUTOTEST-CLIENT] camera-tour magma_portal 70.56841278076172, 16, 26.191036224365234
+[AUTOTEST] queen chain: anchor dead true chain gone true defender free true queen weak true
+[AUTOTEST-CLIENT] season level 1 xp 0
+[AUTOTEST-CLIENT] claim season free 1 true
+[AUTOTEST-CLIENT] claim season paid 1 (should fail) false Needs the Season Pass
+[AUTOTEST] queen chain: anchor, break, free OK
+[AUTOTEST-CLIENT] camera-tour magma_low 0, 14, 60
+[AUTOTEST] map layout MagmaFortress OK
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: The furnace is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: The furnace is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: The gate is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] placed 10 build points 29 / 30
+[AUTOTEST] defender targets: 10 defenders checked
+[AUTOTEST] defender targets OK
+[AUTOTEST] barricade at 94 of the path; second one refused: Too close to another barricade
+[AUTOTEST] barricade off the path refused
+[AUTOTEST] barricade pile: 6 of 6 smashing, 2 of them behind the front row
+[AUTOTEST] barricade: health 234 / 450 stopped 6 passed 0 after 0.75 s
+[AUTOTEST] barricade: smashed at 31 health/s (expected about 46 ), hero beside it, repairing nil
+[AUTOTEST] barricade balance: a goblin front row breaks level 1 at wave 1 in 12.5 s, the strongest level 3 at wave 10 in 14.1 s (rule: under 15 )
+[AUTOTEST] thornwall hurt 2 goblins in the pile
+[AUTOTEST-CLIENT] camera-tour magma_ranger -55, 11.501117706298828, 0
+[AUTOTEST] barricade broke; goblins walking again 6
+[AUTOTEST] barricade rebuilt in 3 s real at 10x ( 30 s of game time )
+[AUTOTEST] barricade dented to 1060 with the hero beside it: 795
+[AUTOTEST] rootwall: slow 0.5
+[AUTOTEST] oak barricade MagmaFortress OK
+[AUTOTEST-CLIENT] tour waiting for CrystalCaves
+[AUTOTEST] pet fetch: items 1 gems 3 after 1.25 s, trips 1 lead's phase back
+[AUTOTEST] pet fetch with the pass, 60 studs away: items 1 after 3.05 s
+[AUTOTEST] MagmaFortress wave 1 portal 100 kills 17
+[AUTOTEST] MagmaFortress wave 2 portal 100 kills 21
+[AUTOTEST-CLIENT] tour sees MagmaFortress Break true
+[AUTOTEST] MagmaFortress wave 3 portal 100 kills 38
+[AUTOTEST] MagmaFortress wave 4 portal 100 kills 59
+[AUTOTEST] MagmaFortress wave 5 portal 100 kills 78
+[AUTOTEST-CLIENT] tour sees MagmaFortress Wave true
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] MagmaFortress wave 6 portal 100 kills 102
+[AUTOTEST-CLIENT] tour sees MagmaFortress Break true
+[AUTOTEST] MagmaFortress wave 7 portal 100 kills 144
+[AUTOTEST-CLIENT] spend ascension false No Ascension Points
+[AUTOTEST-CLIENT] rebirth false Reach level 50 first
+[AUTOTEST] MagmaFortress wave 8 portal 100 kills 181
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST-CLIENT] tour sees MagmaFortress Break true
+[AUTOTEST] MagmaFortress wave 9 portal 100 kills 206
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] MagmaFortress wave 10 portal 100 kills 282
+[AUTOTEST-CLIENT] tour sees MagmaFortress Wave true
+[AUTOTEST] MagmaFortress result Won wave 10 kills 295 portal 100 gold 100059 items 14
+[AUTOTEST] MagmaFortress pet moves 12 Pounce fetch trips 1
+[AUTOTEST] run MagmaFortress Campaign OK
+[AUTOTEST] map layout CrystalCaves OK
+[AUTOTEST] place failed: Too rocky here
+[AUTOTEST] place failed: Too rocky here
+[AUTOTEST] place failed: Too rocky here
+[AUTOTEST] place failed: Too rocky here
+[AUTOTEST] place failed: Too bumpy here
+[AUTOTEST] place failed: Too bumpy here
+[AUTOTEST] place failed: Too rocky here
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Too rocky here
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Too bumpy here
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Too bumpy here
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Can't build on water
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A column is in the way
+[AUTOTEST] place failed: A column is in the way
+[AUTOTEST] place failed: Too bumpy here
+[AUTOTEST] place failed: Too bumpy here
+[AUTOTEST] placed 10 build points 29 / 30
+[AUTOTEST-CLIENT] map children Path=1 Portal=1 map_rift=1 Decor=1 GateGlow=1 HeroSpawn=1 map_portal=1 Wall=20 ChannelGlow=10 Ground=1 Trees=1
+[AUTOTEST-CLIENT] camera-tour crystal_overview 0, 120, 110
+[AUTOTEST] CrystalCaves wave 1 portal 100 kills 0
+[AUTOTEST-CLIENT] camera-tour crystal_gate -75.63661193847656, 18, -64.85964965820312
+[AUTOTEST] CrystalCaves wave 2 portal 100 kills 20
+[AUTOTEST-CLIENT] camera-tour crystal_portal 74.63661193847656, 16, 22.859649658203125
+[AUTOTEST] CrystalCaves wave 3 portal 100 kills 43
+[AUTOTEST-CLIENT] camera-tour crystal_low 0, 14, 60
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CrystalCaves wave 4 portal 100 kills 71
+[AUTOTEST-CLIENT] tour waiting for CursedForest
+[AUTOTEST] CrystalCaves wave 5 portal 100 kills 86
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CrystalCaves wave 6 portal 100 kills 136
+[AUTOTEST-CLIENT] tour sees CrystalCaves Wave true
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CrystalCaves wave 7 portal 100 kills 153
+[AUTOTEST-CLIENT] tour sees CrystalCaves Break true
+[AUTOTEST] CrystalCaves wave 8 portal 100 kills 200
+[AUTOTEST] CrystalCaves wave 9 portal 100 kills 211
+[AUTOTEST-CLIENT] tour sees CrystalCaves Wave true
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CrystalCaves wave 10 portal 100 kills 293
+[AUTOTEST-CLIENT] tour sees CrystalCaves Wave true
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST-CLIENT] tour sees CrystalCaves Wave true
+[AUTOTEST] CrystalCaves result Won wave 10 kills 365 portal 100 gold 100971 items 19
+[AUTOTEST] CrystalCaves pet moves 8 Pounce fetch trips 0
+[AUTOTEST] run CrystalCaves Campaign OK
+[AUTOTEST] map layout CursedForest OK
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] placed 10 build points 29 / 30
+[AUTOTEST-CLIENT] map children Path=1 Portal=1 Decor=1 GateGlow=1 HeroSpawn=1 map_portal=1 Wall=26 Trees=1 Ground=1 map_camp=1
+[AUTOTEST-CLIENT] camera-tour forest_overview 0, 120, 110
+[AUTOTEST] CursedForest wave 1 portal 100 kills 0
+[AUTOTEST-CLIENT] camera-tour forest_gate -70.74102783203125, 18, -30.62551498413086
+[AUTOTEST] CursedForest wave 2 portal 100 kills 9
+[AUTOTEST] CursedForest wave 3 portal 100 kills 23
+[AUTOTEST-CLIENT] camera-tour forest_portal 67.74102783203125, 16, 28.62551498413086
+[AUTOTEST] CursedForest wave 4 portal 100 kills 40
+[AUTOTEST-CLIENT] camera-tour forest_low 0, 14, 60
+[AUTOTEST] CursedForest wave 5 portal 100 kills 57
+[AUTOTEST] CursedForest wave 6 portal 100 kills 81
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CursedForest wave 7 portal 100 kills 106
+[AUTOTEST] CursedForest wave 8 portal 100 kills 141
+[AUTOTEST] CursedForest wave 9 portal 100 kills 169
+[AUTOTEST] CursedForest wave 10 portal 100 kills 217
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CursedForest result Won wave 10 kills 233 portal 100 gold 101419 items 28
+[AUTOTEST] CursedForest pet moves 49 Pounce fetch trips 7
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] run CursedForest Campaign OK
+[AUTOTEST] map layout CursedForest OK
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] placed 10 build points 29 / 30
+[AUTOTEST] CursedForest wave 1 portal 100 kills 0
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CursedForest wave 2 portal 100 kills 5
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CursedForest wave 3 portal 100 kills 10
+[AUTOTEST] CursedForest result Wave wave 3 kills 11 portal 100 gold 101419 items 33
+[AUTOTEST] CursedForest pet moves 7 Pounce fetch trips 2
+[AUTOTEST] run CursedForest BossRush OK
+[AUTOTEST] map layout CursedForest OK
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: The bridge is in the way
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: Build Points full (29/30). Sell a defender first
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] place failed: A wall is in the way
+[AUTOTEST] placed 10 build points 29 / 30
+[AUTOTEST] CursedForest wave 1 portal 100 kills 0
+[AUTOTEST] CursedForest wave 2 portal 100 kills 9
+[AUTOTEST] CursedForest wave 3 portal 100 kills 23
+[AUTOTEST-CLIENT] spend point true
+[AUTOTEST] CursedForest wave 4 portal 100 kills 40
+[AUTOTEST] CursedForest wave 5 portal 100 kills 57
+[AUTOTEST] CursedForest wave 6 portal 100 kills 81
+[AUTOTEST] CursedForest wave 7 portal 100 kills 106
+[AUTOTEST] CursedForest result Break wave 7 kills 141 portal 100 gold 101475 items 40
+[AUTOTEST] CursedForest pet moves 33 Pounce fetch trips 6
+[AUTOTEST] run CursedForest Endless OK
+[AUTOTEST] tower mastery: Ranger 5 (tier 0, next 1), FlameCannon 397 (tier 0, next 1), FrostCrystal 13 (tier 0, next 1), StormObelisk 466 (tier 0, next 1), Ballista 2 (tier 0, next 1), Barricade 0 (tier 0, next nil)
+[AUTOTEST] tower mastery kills OK
+[AUTOTEST] mythic 5 Mythic 5 health x 6.47 gems x 4.25
+[AUTOTEST] might 358 rank 3
+[AUTOTEST] hero torso 1.901 -> 2.129 rank 1 -> 6, back to 3 same body true
+[AUTOTEST] mythic tiers and might OK
+[AUTOTEST] ascension points 2 rebirths 0
+[AUTOTEST] rebirth and ascension OK
+[AUTOTEST] quest Boss 1 false
+[AUTOTEST] quest Build 20 false
+[AUTOTEST] quest Kills 250 false
+[AUTOTEST] quests OK
+[AUTOTEST] might style worn and taken off, rank back to 3
+[AUTOTEST] screens and a Might style OK
+[AUTOTEST] DONE
+Building project 'htd-autotest-gamepad'
+Built project to htd-autotest-gamepad.rbxl
+DAPClient: Response was an error: Failed to send message to server.
+DAPClient: Response was an error: Failed to send message to server.
+Custom ribbon layout file does not exist, using default layout. Error: The system cannot find the file specified
+DAPClient: Response was an error: Failed to send message to server.
+DAPClient: Response was an error: Failed to send message to server.
+2026-12-09T23:03:31.578Z,6.578508,1a98,6,Error [DFLog::PresetChatManager] PresetChatManager fetch error: HttpError (status=403)
+2026-12-09T23:03:31.624Z,6.624892,0e20,12 [DFLog::HttpTraceError] HttpResponse(#132 0x256aba615f8) time:1.9ms (net:1.9ms timeInRetryQueue:0.0ms) error:2 message:HttpError: DnsResolve url:{ "https://b.ns1p.net/?x=vveuyq&s=9qi3mx&a=alpts0&v=1536174158&r=g2g5dg:x|200|27!x|200|26" } ip: external:0 numberOfTimesRetried:0
+2026-12-09T23:03:31.766Z,6.766576,5294,6,Error [DFLog::SocialAmpFeatureEvaluationManager] AMP feature evaluation error: HttpError
+2026-12-09T23:03:31.766Z,6.766576,0e20,6,Error [DFLog::SocialCounterpartyManager] User blocking API error: HttpError
+2026-12-09T23:03:31.766Z,6.766576,1a98,6,Error [DFLog::SocialAmpFeatureEvaluationManager] AMP feature evaluation error: HttpError
+2026-12-09T23:03:33.291Z,8.291061,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=76671850443524&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.291Z,8.291061,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=98971260341543&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.292Z,8.292061,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=85856110999952&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.292Z,8.292061,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=137403429941789&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.481Z,8.481344,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=74855439288283&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.482Z,8.482349,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=122987339408557&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.482Z,8.482349,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=120812420040630&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.482Z,8.482349,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=107249065359462&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.482Z,8.482349,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=113828377820836&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.483Z,8.483354,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=122842120961486&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.484Z,8.484359,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=124755937293439&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.484Z,8.484359,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=92110398942832&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.484Z,8.484359,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=77422542624016&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.485Z,8.485363,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=107965254620933&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.485Z,8.485363,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=99606089760909&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.486Z,8.486368,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=133129432667884&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.486Z,8.486368,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=73009758799936&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.486Z,8.486368,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=130517328473282&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.487Z,8.487372,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=85968870422408&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.487Z,8.487372,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=70939516433787&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.488Z,8.488377,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=104749960259370&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.488Z,8.488377,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=107868946211146&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.488Z,8.488377,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=133983117896002&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.489Z,8.489382,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=115958072650689&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.489Z,8.489382,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=82990177282116&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.490Z,8.490386,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=134949893652064&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.490Z,8.490386,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=91566815630332&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.490Z,8.490386,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=96369631131183&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.491Z,8.491391,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=118140492514511&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.491Z,8.491391,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=70890938691982&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.491Z,8.491391,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=112274760271392&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.492Z,8.492395,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=97660131661776&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.492Z,8.492395,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=125274464851396&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.492Z,8.492395,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=133019362806165&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.655Z,8.655857,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=126319684353552&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.656Z,8.656857,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=131435990978517&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.656Z,8.656857,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=106554435641996&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.656Z,8.656857,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=119372797284518&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.657Z,8.657855,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=109183654795393&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.657Z,8.657855,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=122394152063870&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.837Z,8.837201,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=139024206559084&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.837Z,8.837201,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=81941535133002&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.838Z,8.838205,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=83580507839543&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.838Z,8.838205,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=77332174268959&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.838Z,8.838205,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=127595702853468&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.838Z,8.838205,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=133968482513112&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.839Z,8.839211,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=138339508757688&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.839Z,8.839211,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=94425550285321&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.839Z,8.839211,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=138033471739606&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.839Z,8.839211,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=131799937837375&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.840Z,8.840215,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=87549679606888&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.840Z,8.840215,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=129901179990244&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.840Z,8.840215,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=70921001325962&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.841Z,8.841219,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=118491879682775&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.841Z,8.841219,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=108904212160996&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.841Z,8.841219,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=97537287116498&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.842Z,8.842223,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=73867018534509&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.900Z,8.900477,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=77042254690829&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.901Z,8.901482,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=96035134308182&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.901Z,8.901482,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=103202095440896&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.901Z,8.901482,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=79863730291781&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.902Z,8.902486,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=77807158205681&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.902Z,8.902486,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=97717332263988&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.902Z,8.902486,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=101665911134696&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.902Z,8.902486,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=118597006103587&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.902Z,8.902486,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=96743119803640&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.903Z,8.903490,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=105801834933906&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.903Z,8.903490,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=121013228075302&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.903Z,8.903490,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=93976151214960&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:33.903Z,8.903490,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=118536826020483&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.023Z,9.023458,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=98787466989882&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.023Z,9.023458,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=126320992919198&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.024Z,9.024453,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=109595224635869&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.024Z,9.024453,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=94860148723403&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.024Z,9.024453,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=120777934059713&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.024Z,9.024453,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=106598825477037&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.025Z,9.025449,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=103147757651371&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.025Z,9.025449,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=92026818139566&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.025Z,9.025449,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=107822771485827&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.025Z,9.025449,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=87770833250764&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.025Z,9.025449,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=105134895691156&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.025Z,9.025449,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=91144691785450&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.223Z,9.223459,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=112237492619592&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.223Z,9.223459,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=78275236817527&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.223Z,9.223459,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=73635391164070&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.224Z,9.224455,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=103888948659527&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.224Z,9.224455,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=81168212429325&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.225Z,9.225450,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=111044811013391&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.383Z,9.383092,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=128721247019998&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.383Z,9.383092,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=106425738197270&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.383Z,9.383092,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=130514442514255&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.383Z,9.383092,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=132050905135650&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.384Z,9.384101,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=98652182229751&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+2026-12-09T23:03:34.384Z,9.384101,1e34,6,Error [DFLog::AssetProvider] AssetResolutionWorkflow to get assetid: https://assetdelivery.roblox.com/v1/asset?id=92029152063250&contentRepresentationPriorityList=W3siZm9ybWF0Ijoia3R4MiIsIm1ham9yVmVyc2lvbiI6IjgiLCJmaWRlbGl0eSI6Ii8vLy8vQUU9In1d failed!! adIndividualItemFailureReason: AssetDelivery403IncorrectAssetType adBatchHttpStatusCode: 0 adBatchHttpErrorCode: OK adIndividualItemCode: 403 contentRepresentationSpecifier:  wasModerated: true adResolutionErrorMessage: Asset type does not match requested type adBatchJsonParsingError:  cdnHttpStatusCode: 0 cdnHttpErrorCode: OK cdnErrorMessage: 
+[GAMEPAD] Panel Shop opened, highlight on Frame.Towers
+[GAMEPAD] Reach Panel Shop 26 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Shop OK
+[GAMEPAD] Panel Daily opened, highlight on Frame.TextButton
+[GAMEPAD] Reach Panel Daily 16 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Daily OK
+[GAMEPAD] Panel Maps opened, highlight on Frame.TextButton
+[GAMEPAD] Reach Panel Maps 29 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Maps OK
+[GAMEPAD] Panel Backpack opened, highlight on Frame.TextButton
+[GAMEPAD] Reach Panel Backpack 25 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Backpack OK
+[GAMEPAD] Panel Heroes opened, highlight on Frame.TextButton
+[GAMEPAD] Reach Panel Heroes 29 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Heroes OK
+[GAMEPAD] Panel Pets opened, highlight on Frame.TextButton
+[GAMEPAD] Reach Panel Pets 34 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Pets OK
+[GAMEPAD] Panel Quests opened, highlight on Frame.TextButton
+[GAMEPAD] Reach Panel Quests 18 visible buttons, 0 without a controller route
+[GAMEPAD] Panel Quests OK
+[GAMEPAD] Menu d-pad up highlights Shop
+[GAMEPAD] Menu OK
+[GAMEPAD] Reach menu Shop 26 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Shop opens Shop and B closes it
+[GAMEPAD] Reach menu Daily 16 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Daily opens Frame and B closes it
+[GAMEPAD] Reach menu Backpack 25 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Backpack opens Frame and B closes it
+[GAMEPAD] Reach menu Heroes 29 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Heroes opens Frame and B closes it
+[GAMEPAD] Reach menu Quests 18 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Quests opens Frame and B closes it
+[GAMEPAD] Reach menu Pets 34 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Pets opens Frame and B closes it
+[GAMEPAD] Reach menu Season 75 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Season opens Frame and B closes it
+[GAMEPAD] Reach menu Looks 37 visible buttons, 0 without a controller route
+[GAMEPAD] Dock Looks opens Looks and B closes it
+[GAMEPAD] Dock OK
+[GAMEPAD] Reach Outpost 14 visible buttons, 0 without a controller route
+[GAMEPAD] Reach OK
+2026-12-09T23:03:38.595Z,13.595015,5294,12 [DFLog::HttpTraceError] HttpResponse(#205 0x256197a00f8) time:4999.1ms (net:4999.1ms timeInRetryQueue:0.0ms) error:5 message:HttpError: Timedout url:{ "https://iad5-44-197-17-243.roblox.com/_/_/1px.gif" } ip: external:0 numberOfTimesRetried:0
+[GAMEPAD] Build ghost 7 studs in front of the hero
+[GAMEPAD] Build placed Ranger in workspace.Towers
+[GAMEPAD] Build OK
+[GAMEPAD] Upgrade level 1 -> 2
+[GAMEPAD] Target First -> Strongest
+[GAMEPAD] Upgrade OK
+[GAMEPAD] Sell highlighted after d-pad down, count 1
+[GAMEPAD] Sell OK
+[GAMEPAD] Reach run 20 visible buttons, 0 without a controller route
+[GAMEPAD] Reach OK
+[GAMEPAD] Run buttons LT started wave 1
+[GAMEPAD] Run buttons speed 1 -> 2
+[GAMEPAD] Run buttons RT, RB, LB used
+[GAMEPAD] Run buttons OK
+[GAMEPAD] Readable viewport 812, 623 HUD scale 0.63 43 texts, need 10.4 px
+[GAMEPAD] Readable FAILED: Players.Lagencie1.PlayerScripts.GamepadClient:236: 11 texts too small: TextLabel 'Sword' 8, TextLabel 'Whirl' 8, TextLabel 'Leap' 8, Caption 'Heroes' 8, Caption 'Season' 8, Caption 'Looks' 8, Caption 'Pets' 8, Caption 'Quests' 8, Caption 'Backpack' 8, Caption 'Shop' 8, Caption 'Daily' 8
+[GAMEPAD] DONE 1 checks failed
+2026-12-09T23:03:44.234Z,19.234495,1a98,12 [DFLog::HttpTraceError] HttpResponse(#239 0x256231c00f8) time:4998.6ms (net:4998.5ms timeInRetryQueue:0.0ms) error:5 message:HttpError: Timedout url:{ "https://silver.roblox.com/_/_/1px.gif" } ip: external:0 numberOfTimesRetried:0

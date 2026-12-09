@@ -1,0 +1,34 @@
+{
+  "t_road_ash": {
+    "ColorMap": "rbxassetid://122732834680129",
+    "NormalMap": "rbxassetid://97791018658157",
+    "RoughnessMap": "rbxassetid://129052164875891",
+    "ColorMapDecal": "91347468455180",
+    "NormalMapDecal": "92021353093994",
+    "RoughnessMapDecal": "82514051371015"
+  },
+  "t_road_clay": {
+    "ColorMap": "rbxassetid://94303763385461",
+    "NormalMap": "rbxassetid://105431465409453",
+    "RoughnessMap": "rbxassetid://79880889498510",
+    "ColorMapDecal": "83772600239248",
+    "NormalMapDecal": "92851525659320",
+    "RoughnessMapDecal": "70809797279192"
+  },
+  "t_road_forest": {
+    "ColorMap": "rbxassetid://138255088902348",
+    "NormalMap": "rbxassetid://106250796076406",
+    "RoughnessMap": "rbxassetid://124800952477666",
+    "ColorMapDecal": "129608489333867",
+    "NormalMapDecal": "93643318930315",
+    "RoughnessMapDecal": "112720247898827"
+  },
+  "t_far_canopy": {
+    "ColorMap": "rbxassetid://72128962706513",
+    "NormalMap": "rbxassetid://123457101570511",
+    "RoughnessMap": "rbxassetid://140386588750832",
+    "ColorMapDecal": "121489595314346",
+    "NormalMapDecal": "129559697388357",
+    "RoughnessMapDecal": "130961541023393"
+  }
+}

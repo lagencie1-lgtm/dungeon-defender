@@ -197,6 +197,10 @@ function GameService.EndGame(won)
 			if not ok then
 				warn("Map win not recorded for " .. player.Name .. ": " .. tostring(err))
 			end
+			-- theme tokens for the themed tower skins: map wins only, more on harder difficulties (Store.ThemeTokens)
+			local tokens = Store.ThemeTokens.PerWin[diff.Id] or (diff.Tier and Store.ThemeTokens.PerWin.Mythic) or 1
+			DataService.AddThemeTokens(player, tokens)
+			player:SetAttribute("LastTokens", tokens)
 		end
 	end
 	local reward = math.floor((cleared * Config.GemsPerWave + (won and Config.GemsForWin or 0)) * diff.Gems * mapInfo.Gems
@@ -511,6 +515,7 @@ function GameService.StartRun()
 	for _, player in Players:GetPlayers() do
 		HeroService.Reset(player)
 		player:SetAttribute("LastReward", 0)
+		player:SetAttribute("LastTokens", 0)
 		MapBuilder.Teleport(player, "Battle")
 		SeasonService.Funnel(player, 2)
 	end

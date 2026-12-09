@@ -1,0 +1,21 @@
+{
+ "id": "kobold_bomber",
+ "label": "t2m",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.3,
+  "shape": 5.7,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The goggles cover the entire eye line, hiding the kobold\u2019s expression. Push them above the brow, sculpt big eyes with a clear brow tilt, and break up the pale strip in the mouth into a few chunky teeth.",
+  "The bomb reads as a dull gray ball from the rear, and the fuse looks unlit. Paint the shell charcoal black with broad cool highlights, make the leather straps visibly wrap around it, and give the fuse a bright amber tip with a small spark silhouette.",
+  "The smooth salmon skin looks like unpainted clay beside the richer reference monsters. Paint saturated brick-red shadows, warm orange highlights, and a few broad scale clusters on the shoulders, cheeks, and tail that will hold up at phone size.",
+  "The goggles swallow the face at gameplay scale. Push them above the brow, enlarge the eyes, and give the grin two chunky, high-contrast fangs.",
+  "The bomb reads from the front and sides, but its pale rear highlight makes it look like a stone ball. Keep the shell charcoal all the way around, tighten the highlight, and give the fuse a bright orange tip with a few chunky sparks.",
+  "The washed-out skin and scuffed metal feel more like molded plastic than the painted references. Use richer orange-red scale patches, broad painted highlights, and warm brown leather on the harness."
+ ]
+}

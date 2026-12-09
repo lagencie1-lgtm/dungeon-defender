@@ -1,0 +1,32 @@
+{
+ "id": "pet_voiddrake",
+ "label": "tripo",
+ "tris": 19988,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 6.0,
+   "shape": 7.0,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 4.0,
+   "framing": 7.0,
+   "shape": 3.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The far wing disappears behind the head and the near wing droops at the gameplay angle. Spread and lift both wings until their scalloped edges read on either side of the face.",
+  "The tail juts out like a blade and its tip reads as a separate object. Curl the tail back toward the hindquarters and give the gold-edged tip a broader, curved silhouette.",
+  "The wing stars read as tiny tears. Paint one large, high-contrast four-point star onto each intact purple membrane so the motif survives at phone size.",
+  "The far wing disappears behind the head at the game angle, making the silhouette lopsided. Spread both wings outward and angle the far wing until its gold tip and scalloped edge clear the head.",
+  "The straight tail reads as a spear jutting from the shoulder. Curl it low around the hindquarters and turn the gold-edged tip outward so it reads as the end of the tail.",
+  "The pale wing stars read as tiny tears at phone size. Paint one large four-point star directly onto each membrane and give it a soft violet halo."
+ ],
+ "kit": "KIT tripo tris 19988 texture (4096, 4096) scale 2.6747 size (1.539, 2.675, 2.5)",
+ "keep": true
+}

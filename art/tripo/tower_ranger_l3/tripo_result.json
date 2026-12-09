@@ -1,0 +1,32 @@
+{
+ "id": "tower_ranger_l3",
+ "label": "tripo",
+ "tris": 19700,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.0,
+   "shape": 8.0,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 5.7,
+   "framing": 7.0,
+   "shape": 5.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The empty balcony loses the archer read. Add two low-poly hooded rangers with oversized drawn bows, posed at the front rail so their silhouettes clear it from the game camera.",
+  "The doubled gold ribs at the front make the roof look cluttered. Use one continuous gold rib per roof corner and align the shingle courses beneath them.",
+  "The lower stone shaft loses the concept\u2019s two bold faction banners. Hang broad cream pennants with green borders and oversized leaf emblems on either side of the door, and pull the ivy clear of them.",
+  "The empty, dark balcony makes the Ranger tower look unstaffed. Add two low-poly green-hooded archers with oversized bow silhouettes and warm face highlights so they read at phone size.",
+  "The roof overhang hides too much of the firing deck from the game camera. Raise the eaves and lower the rail slightly to expose the archers' hoods and bows.",
+  "The roof's paired gold ribs merge into wide stripes at phone size. Replace them with fewer, evenly spaced single ribs and let the red shingles dominate."
+ ],
+ "kit": "KIT tripo tris 19700 texture (4096, 4096) scale 14.12 size (8.703, 8.461, 14.12)",
+ "keep": true
+}

@@ -1,0 +1,32 @@
+{
+ "id": "gear_quiver",
+ "label": "tripo",
+ "tris": 19880,
+ "scores": {
+  "tripo": {
+   "phone": 9.0,
+   "framing": 9.0,
+   "shape": 8.0,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 3.7,
+   "framing": 7.3,
+   "shape": 2.7,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The oversized opening dominates the quiver and makes the leather body look squat. Reduce the mouth\u2019s front-to-back depth and lengthen the tapered body.",
+  "The fletching turns edge-on on the two shorter arrows, weakening the concept\u2019s three-feather fan. Rotate those vanes toward the camera and widen their silhouettes.",
+  "The rim reads as dull ochre and the leather looks flat. Add a narrow golden highlight along the lip and paint warm russet strokes across the leather and strap.",
+  "The oversized opening dominates the body. Narrow the mouth front to back so the brass rim reads as a band around the leather.",
+  "The middle and right feathers look stubby and edge-on. Broaden their vanes and turn them toward the camera to recover the painting\u2019s three distinct feather silhouettes.",
+  "The leather reads as muted burgundy and the brass looks dull. Shift the hide toward warm russet and paint a crisp golden highlight along the upper lip and rivets."
+ ],
+ "kit": "KIT tripo tris 19880 texture (4096, 4096) scale 3.2 size (1.159, 1.474, 3.2)",
+ "keep": true
+}

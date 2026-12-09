@@ -1,0 +1,32 @@
+{
+ "id": "tower_frost_l1",
+ "label": "tripo",
+ "tris": 19856,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 8.0,
+   "shape": 7.7,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 6.7,
+   "framing": 7.7,
+   "shape": 4.7,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The crystal is too squat and blunt. Stretch it upward by about a quarter, taper it to a sharp tip, and give it a stronger lean to screen right.",
+  "The crystal reads as dull blue stone. Paint a bright cyan core and a crisp near-white highlight along one facet, with deep blue on the shaded face.",
+  "The bare front loses the snowflake emblem. Add a cream pennant with a gold edge and one oversized blue snowflake facing the gameplay camera.",
+  "The crystal is too squat and dull. Make it taller and narrower, sharpen the leaning tip, and paint a bright cyan lower face with one crisp ivory highlight.",
+  "The missing banner leaves the front of the plinth anonymous. Add a cream pennant between the front braces and use a thick blue snowflake that survives at phone size.",
+  "The snow reads as a soft cushion. Thin it along the front rim, expose more of the stone lip, and add two tapered blue-white icicles that break the silhouette."
+ ],
+ "kit": "KIT tripo tris 19856 texture (4096, 4096) scale 9.82 size (7.912, 7.792, 9.82)",
+ "keep": true
+}

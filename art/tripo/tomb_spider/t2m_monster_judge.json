@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "t2m",
+ "scores": {
+  "phone": 4.0,
+  "framing": 6.7,
+  "shape": 2.3,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The tall, egg-shaped abdomen dominates every angle. Flatten it, widen it, and lower it between the legs so the spider has a low, broad silhouette.",
+  "The legs bunch together and several disappear behind the body. Pose four thick legs per side with knees fanning outward and staggered feet all planted on the same ground plane. Check that the front and rear views show eight distinct feet.",
+  "The tomb motif reads as a little mouth under two oversized eyes, and the back is nearly blank. Paint a bold bone-white skull across the upper abdomen so it reads from the game camera. Group four bright green eyes low on the head, give the face two small fangs, and shape the leg fuzz into a few chunky tufts.",
+  "The oversized, nearly vertical abdomen makes the spider look like an egg on legs, especially from the side and rear. Flatten the abdomen, lower it toward the ground, and widen it so the silhouette reads low and broad throughout the turntable.",
+  "The legs bunch under the body, and several disappear behind one another. Spread four thick legs on each side, stagger the knees and planted feet front to back, and check their separation from the game camera. Give the fuzzy tufts enough volume to break the leg silhouettes.",
+  "The scattered ivory spots never form a skull, and two green eye discs barely suggest a cluster. Paint one bold bone-white skull marking across the dark purple upper abdomen, with large socket shapes readable from above. Group the two main eyes with smaller glowing eyes and keep the fangs compact."
+ ]
+}

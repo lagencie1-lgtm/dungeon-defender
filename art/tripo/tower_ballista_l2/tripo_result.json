@@ -1,0 +1,32 @@
+{
+ "id": "tower_ballista_l2",
+ "label": "tripo",
+ "tris": 19644,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 9.0,
+   "shape": 8.3,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 5.7,
+   "framing": 7.7,
+   "shape": 4.7,
+   "colour": 4.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The bolt points toward the camera, so its shaft nearly disappears behind the bow. Rotate the upper assembly until the bolt reads side-on and its tip clears the bow silhouette.",
+  "The broad front leg hides the open timber frame that gives the painting its character. Slim the leg and expose a diagonal brace through the gap.",
+  "The bow looks mauve and the gold fittings look sandy. Deepen the bow to plum-brown and give the brass amber shadows with small, bright gold edge highlights.",
+  "The bolt head barely clears the bow, so the firing direction gets lost at phone size. Extend the visible shaft until the entire head projects beyond the bow silhouette.",
+  "The bow's deep central bend overlaps the stock and hides the bolt. Flatten the bend and sweep the limbs outward to recover the painting's broad, shallow arc.",
+  "The gold fittings read as matte tan blocks. Paint amber shadows under the collars and small, bright yellow highlights on their upper edges and rivets."
+ ],
+ "kit": "KIT tripo tris 19644 texture (4096, 4096) scale 8.1841 size (8.184, 6.559, 7.75)",
+ "keep": true
+}

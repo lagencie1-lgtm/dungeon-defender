@@ -2,7 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts/film.ps1 -Name before -Mode phone
 # Mode: phone (iPhone 13, graphics 1), phonehq (iPhone 13, graphics 8), pc. Output: tools/film/<Name>-<Mode>.mp4
 # and .marks.txt (each line: seconds into the clip, mark name). Closes that Studio afterwards.
-param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300, [int]$Fps = 20)   # (Fps: 60 for the shot clips, 2026-11-27)
+param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300, [int]$Fps = 20, [string]$Skin = "")   # (Fps: 60 for the shot clips, 2026-11-27)
 $ErrorActionPreference = "Stop"
 # one Studio run at a time on this PC (shared with the pets thread): tools\studio.lock, stale after 25 minutes
 $lockFile = Join-Path (Split-Path $PSScriptRoot -Parent) "tools\studio.lock"
@@ -25,8 +25,20 @@ New-Item -ItemType Directory -Force $outDir | Out-Null
 Copy-Item (Join-Path $root "test\film\HTD_Film.plugin.lua") "$env:LOCALAPPDATA\Roblox\Plugins\HTD_Film.lua" -Force
 
 $place = Join-Path $root "tools\htd-film-$Mode.rbxl"
-& "$root\tools\rojo.exe" build (Join-Path $root "test\film.project.json") -o $place
-if ($LASTEXITCODE -ne 0) { throw "rojo build failed" }
+$proj = Join-Path $root "test\film.project.json"
+if ($Skin) {
+    # (-Skin <theme>: the film owns and equips every tower skin of that theme; Film.server reads ReplicatedStorage.FilmSkin)
+    $j = Get-Content $proj -Raw | ConvertFrom-Json
+    $rs = $j.tree.ReplicatedStorage
+    $rs | Add-Member -NotePropertyName FilmSkin -NotePropertyValue ([pscustomobject]@{ '$className' = 'StringValue'; '$properties' = @{ Value = $Skin } }) -Force
+    $proj = Join-Path $root "test\film.skin.project.json"
+    # (no BOM: rojo can't parse PowerShell 5's utf8 BOM)
+    [IO.File]::WriteAllText($proj, ($j | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding $false))
+}
+& "$root\tools\rojo.exe" build $proj -o $place
+$built = $LASTEXITCODE
+if ($Skin) { Remove-Item $proj -Force }
+if ($built -ne 0) { throw "rojo build failed" }
 
 $studio = (Get-ChildItem "$env:LOCALAPPDATA\Roblox\Versions\*\RobloxStudioBeta.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
 $logDir = "$env:LOCALAPPDATA\Roblox\logs"

@@ -1,0 +1,32 @@
+{
+ "id": "tower_flame_l3",
+ "label": "tripo",
+ "tris": 19754,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 6.3,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 6.3,
+   "framing": 7.7,
+   "shape": 6.3,
+   "colour": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The third barrel turns the silhouette into a rotary cannon. Remove the top barrel and mount the remaining two side by side in a single brass cradle.",
+  "The barrels point too directly at the camera and crowd out the furnace. Rotate the turret toward a three-quarter side view and tilt the barrels upward so their length and the rear chimney read at phone size.",
+  "The muzzles look like softly lit bowls. Paint broad yellow flame tongues against deep orange interiors, with a dark inner rim to keep each opening distinct at phone size.",
+  "The third barrel turns the twin cannon into a launcher. Remove the top barrel and mount the two remaining barrels side by side at the same elevation.",
+  "The nearly head-on angle hides the barrel length and crowds the silhouette. Rotate the turret at the game camera until both muzzles and the nearer barrel's brass bands are clearly visible.",
+  "The muzzle glow looks like soft amber lighting. Paint a compact yellow flame core and a distinct orange flame edge inside each bore so both barrels read as fire cannons at phone size."
+ ],
+ "kit": "KIT tripo tris 19754 texture (4096, 4096) scale 8.47 size (8.207, 7.71, 8.47)",
+ "keep": true
+}

@@ -1405,7 +1405,10 @@ local function refreshPlayer()
 		Ui.pop(gemsLabel, 1.3)
 	end
 	lastGems = gems
+	-- (a map win also pays theme tokens for the themed tower skins: shown on the same line, once)
+	local tokens = player:GetAttribute("LastTokens") or 0
 	endGems.Text = "+" .. (player:GetAttribute("LastReward") or 0) .. " gems"
+		.. (tokens > 0 and ("  ·  +" .. tokens .. (tokens == 1 and " theme token" or " theme tokens")) or "")
 
 	local json = player:GetAttribute("Owned")
 	if json then

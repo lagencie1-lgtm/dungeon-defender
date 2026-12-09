@@ -1,4 +1,5 @@
 local HttpService = game:GetService("HttpService")
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
@@ -37,8 +38,15 @@ local function catalog(kind, category)
 			if skin.Outfit and skin.Outfit ~= "Original" then
 				detail = detail .. " · 5-piece outfit"
 			end
+			-- themed skins: the free path (theme tokens from map wins), shown with the player's count as the next goal
+			local tokens = player:GetAttribute("ThemeTokens") or 0
+			if skin.TokenPrice and not isOwned then
+				detail = detail .. " · or " .. skin.TokenPrice .. " theme tokens from map wins (you have " .. tokens .. ")"
+			end
 			table.insert(entries, { Id = id, Name = skin.Name, Color = skin.Primary, Detail = detail,
-				Price = Store.PriceOf(id), Owned = isOwned, Wearing = wearing, Outfit = skin.Outfit, Target = skin.Target })
+				Price = Store.PriceOf(id), Owned = isOwned, Wearing = wearing, Outfit = skin.Outfit, Target = skin.Target,
+				UseTokens = skin.TokenPrice ~= nil and tokens >= skin.TokenPrice, TokenPrice = skin.TokenPrice,
+				Robux = skin.Robux, ProductId = skin.Product and Store.Products[skin.Product].Id or nil })
 		end
 	else
 		local slot = GearLooks.BySlot[kind]
@@ -72,6 +80,10 @@ local function actionText(entry)
 		return entry.Outfit and "Equip outfit" or "Equip"
 	elseif entry.Reward then
 		return "Reward only"
+	elseif entry.UseTokens then
+		return "Unlock: " .. entry.TokenPrice .. " tokens"
+	elseif entry.Robux then
+		return entry.ProductId ~= 0 and ("Buy R$ " .. entry.Robux) or "Robux: soon"
 	end
 	return entry.Price == 0 and "Claim free" or "Buy " .. entry.Price .. " gems"
 end
@@ -140,7 +152,7 @@ function ShopLooks.new(shop, list, notify, top, tap)
 
 	local function updateAction()
 		action.Text = selected and actionText(selected) or ""
-		local equipped = action.Text == "Equipped" or action.Text == "Reward only"
+		local equipped = action.Text == "Equipped" or action.Text == "Reward only" or action.Text == "Robux: soon"
 		action.Interactable = selected ~= nil and not busy and not equipped and (ready or selected.Owned)
 		action.BackgroundColor3 = action.Interactable and (selected.Owned and wearColor or buyColor) or inactiveColor
 	end
@@ -218,8 +230,14 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		updateAction()
 		local ok, reason
 		if actionKind == "Skins" then
-			if not entry.Owned then
-				ok, reason = Remotes.BuySkin:InvokeServer(entry.Id)
+			if not entry.Owned and entry.Robux and not entry.UseTokens then
+				-- Robux: Roblox's own buy window; the skin arrives through the receipt (OwnedSkins changes)
+				MarketplaceService:PromptProductPurchase(player, entry.ProductId)
+				busy = false
+				updateAction()
+				return
+			elseif not entry.Owned then
+				ok, reason = Remotes.BuySkin:InvokeServer(entry.Id, entry.UseTokens == true)
 			else
 				ok, reason = Remotes.EquipSkin:InvokeServer(entry.Wearing and "None:" .. entry.Target or entry.Id)
 			end
@@ -261,7 +279,7 @@ function ShopLooks.new(shop, list, notify, top, tap)
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 			label({ Size = UDim2.fromOffset(96, 24), Position = UDim2.new(1, -8, 0.5, 0),
 				AnchorPoint = Vector2.new(1, 0.5), Text = entry.Wearing and "Equipped" or
-					(entry.Owned and "Owned" or (entry.Reward and "Reward" or entry.Price == 0 and "Free" or entry.Price .. " gems")),
+					(entry.Owned and "Owned" or (entry.Reward and "Reward" or entry.Robux and ("R$ " .. entry.Robux) or entry.Price == 0 and "Free" or entry.Price .. " gems")),
 				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Ui.TEXT_DIM, ZIndex = 23, Parent = row })
 			row.Activated:Connect(function()
 				selectEntry(entry)
@@ -296,6 +314,13 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		end)
 	end
 	filterButtons.Outfit.BackgroundColor3 = selectedColor
+
+	-- a skin bought with Robux arrives later, through the receipt: refresh the open list then
+	player:GetAttributeChangedSignal("OwnedSkins"):Connect(function()
+		if panel.Visible and shop.Visible and kind == "Skins" and not busy then
+			rebuild(true)
+		end
+	end)
 
 	return {
 		-- `pick` = an item id to select (the codex opens the wardrobe on a look)

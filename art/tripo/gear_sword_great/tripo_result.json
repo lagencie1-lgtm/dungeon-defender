@@ -1,0 +1,32 @@
+{
+ "id": "gear_sword_great",
+ "label": "tripo",
+ "tris": 17788,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 3.3,
+   "framing": 7.0,
+   "shape": 2.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The blade reads as pale stone. Give the recessed groove a warm ivory highlight and sharpen the value break between the silver face and its bevels.",
+  "The guard's wings end in thick, blunt curls. Taper each tip into a crisp upward hook and deepen the shadow between the gold layers.",
+  "The grip wrap reads as stacked brown rings. Carry a continuous diagonal seam around the grip and use a copper-red highlight to make the spiral legible at phone size.",
+  "The blade reads as pale stone at phone size. Paint a narrow warm highlight along the cutting bevel and deepen the shadow along one wall of the central groove to give the steel a crisp reflection.",
+  "The guard's broad, rounded tips blur its wing silhouette. Taper both tips into sharper upward hooks and deepen the shadow between the gold layers.",
+  "The grip wrap reads as stacked rings. Carry a continuous diagonal seam around the handle and brighten the upper lip of each leather turn so the spiral stays visible at phone size."
+ ],
+ "kit": "KIT tripo tris 17788 texture (4096, 4096) scale 6.2 size (0.919, 2.512, 6.2)",
+ "keep": true
+}

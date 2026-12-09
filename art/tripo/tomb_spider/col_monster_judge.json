@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "col",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.3,
+  "shape": 6.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The rear feet hang above the front feet in the side views, making the spider look suspended. Lower the rear feet onto the same ground plane as the front feet and adjust the knee bends to keep the belly low.",
+  "The four thick legs on each side overlap into a stack at the gameplay angle. Fan the legs farther apart and stagger the knee heights and foot positions until each side shows four distinct feet with clear gaps at phone size.",
+  "The uniform slate shading looks dull beside the painted roster, and the repeated ivory cuffs compete with the skull. Darken most cuffs to slate, paint broad cool-blue highlights across the fur tufts, and concentrate the brightest values on the skull and teal eye cluster.",
+  "The rear feet hang above the front feet in the side views, making the spider look like it\u2019s tipping forward. Lower the rear knees and pose all eight soles on one ground plane.",
+  "The knees and feet bunch together on the far side at the gameplay angle, obscuring the eight-leg silhouette. Fan out the leg pairs and stagger their bends and foot positions until each foot has a visible gap at phone size.",
+  "The fur, limbs, and abdomen merge into the same muted blue-grey, giving the model a flatter finish than the painted lineup. Paint broad cool highlights on the upper planes, deepen the shadows between tufts, and give the teal eye cluster brighter cores."
+ ]
+}

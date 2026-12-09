@@ -1,0 +1,21 @@
+{
+ "id": "crypt_skeleton",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.3,
+  "framing": 8.3,
+  "shape": 7.7,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The sword reads as a copper dagger from the gameplay camera. Widen the blade below the guard, give it a bluntly chipped tip and a worn steel edge with rust patches, and cant the broad face toward the camera while keeping it pointed down beside the right shin.",
+  "The helmet shadows swallow the green eye glow, and the tabard reads mustard olive. Paint a bright lime core inside each socket with a dark rim, and shift the cloth to deep forest green so the face and costume read cleanly against the warm armor.",
+  "The shield sticks out like a thick backpack in profile. Thin the wooden disc and pull it flush against the upper back, with short leather straps visible at the shoulders.",
+  "The sword reads as a copper dagger at phone size. Widen the lower blade, extend its tip to ankle height, and paint a pale iron bevel against dark rust. Keep it pointing down beside the right shin.",
+  "The green eyes look like dull olive beads under the helmet. Lift the brow rim slightly and paint bright lime cores inside deep green sockets so the stare survives the elevated camera.",
+  "The mustard-olive tabard and orange-brown gear make the palette muddy. Paint the tabard a deep forest green and give the helmet dark iron shadows with rusty orange patches and crisp, hand-painted edge highlights."
+ ]
+}

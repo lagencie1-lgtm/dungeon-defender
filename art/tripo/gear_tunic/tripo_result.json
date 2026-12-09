@@ -1,0 +1,32 @@
+{
+ "id": "gear_tunic",
+ "label": "tripo",
+ "tris": 19900,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.0,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 7.0,
+   "shape": 1.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The collar opening dominates the torso from above. Reduce its front-to-back depth and lower the rear rim so the shoulder cape carries more of the silhouette.",
+  "The tan patch on the near shoulder blends into the trim. Repaint the shoulder in olive folds and give the gold band a darker lower edge so it stays distinct at phone size.",
+  "The far sleeve nearly disappears behind the cape. Flare both cuffs outward and darken their interiors so the short sleeves read clearly from the game camera.",
+  "The oversized neck opening dominates the upper half. Narrow the opening and lower the back rim so the shoulders carry the silhouette.",
+  "The far sleeve merges with the shoulder cape at phone size. Shorten the cape at the shoulder and flare the cuff outward to give the sleeve a distinct outline.",
+  "The cloth has tan patches and the gold edging looks beige. Repaint the cloth highlights yellow-green and give the trim amber shadows with a narrow golden highlight."
+ ],
+ "kit": "KIT tripo tris 19900 texture (4096, 4096) scale 2.1 size (1.03, 1.761, 2.1)",
+ "keep": true
+}

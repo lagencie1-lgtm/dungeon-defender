@@ -1,0 +1,26 @@
+{
+ "id": "pet_babydragon",
+ "label": "tripo",
+ "tris": 19994,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 6.7,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The phone view hides the curled tail and far wing, and the far eye reads as a dark sliver. Use the 337.5\u00b0 view in frame 15 and tighten the crop so both horns, wingtips and paws stay inside the frame.",
+  "In profile the long exposed neck and narrow muzzle make the dragon look older than the hatchling in the painting. Shorten the neck and widen the muzzle and cheek pads to restore the low, round head silhouette.",
+  "The belly reads grey-white in the phone view, while pale patches on the near thigh in frames 10\u201313 compete with the gold horns. Warm the belly plates to honey cream and repaint the thigh highlights in lavender so the scales stay visibly purple.",
+  "At the game angle, the far wing and curled tail disappear behind the body. Swing the tail tip outside the haunch and open the far wing until both silhouettes read at phone size.",
+  "In profile, the narrow neck and long forelegs give the dragon a lankier build than the painting. Lower the head toward the shoulders, shorten the forelegs and broaden the paws.",
+  "Pale yellow patches across the rear thigh and back break up the purple scales. Repaint those patches in local violet, confine the warm highlights to narrow scale edges and warm the gray chest plates to golden cream."
+ ],
+ "kit": "KIT tripo tris 19994 texture (4096, 4096) scale 2.5 size (2.146, 2.271, 2.5)",
+ "keep": true
+}

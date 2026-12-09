@@ -31,5 +31,10 @@ The rules that matter most for this game:
   shop and Robux items in `src/shared/Store.luau`, art asset ids in `src/shared/Art.luau`.
 - Test before every publish: `bash scripts/autotest.sh` (plays the game in Studio by itself, prints errors).
 - Publish: `powershell -ExecutionPolicy Bypass -File scripts/publish.ps1` (Open Cloud). Never publish from Studio.
+- Codex (paintings, views, judges): model gpt-6.2-sol at medium effort (set once in art/tripo/pipeline.py; Astra only
+  by hand with CODEX_MODEL/CODEX_EFFORT). Every log names the model.
 - Art: painted images with Codex (owner's ChatGPT Pro login), 3D models as Blender Python scripts in `art/blender/`
   (see `art/README.md`). Upload with `scripts/upload_art.py`.
+- Tripo: second account first, on its web credits: the MCP server `tripo2` (same Tripo MCP URL, logged in as
+  account 2 via /mcp). Use `tripo2` for every job until it runs out of credits, then the MCP server `tripo` (account 1).
+  The REST API key in secrets/tripo2/ spends a separate API wallet (0 credits): don't use it. log.md names the account.

@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+BLENDER = sorted(__import__("glob").glob(r"C:\Program Files\Blender Foundation\Blender 5.*\blender.exe"))[-1]
 MODELS = {"live": os.path.join(HERE, "work", "live", "tower_ballista_l3.fbx"),
           "tripo": os.path.join(HERE, "work", "tripo", "tower_ballista_l3_tripo.fbx")}
 # camera azimuth (deg) per side: the models face -Y, so the front camera is at -90 (turntable frame 0); the tower's

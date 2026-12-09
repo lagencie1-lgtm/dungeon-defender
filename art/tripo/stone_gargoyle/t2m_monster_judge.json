@@ -1,0 +1,21 @@
+{
+ "id": "stone_gargoyle",
+ "label": "t2m",
+ "scores": {
+  "phone": 7.0,
+  "framing": 6.7,
+  "shape": 5.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The legs read as a running stride. One foot juts in front of the belly and the other tucks behind it. Hang both legs straight down under the hips and leave a visible gap between the clawed feet at the game camera angle.",
+  "The wings read as a raised flap, with one tip much higher in the phone view. Extend both wings sideways on a flatter plane and adjust the pose until both bat-wing silhouettes read clearly from the game camera.",
+  "The busy stone seams and muddy shading dull the face at phone size. Paint fewer, larger stone planes with warm highlights and cool shadows, group the moss into bold patches, and sharpen the contrast around the amber eyes and toothy grin.",
+  "The side views expose a running pose. One foot juts in front of the belly and the other folds back. Drop both legs straight beneath the hips and leave a clear gap between the clawed feet.",
+  "The wings read as a high, uneven V from the phone camera. Spread them laterally from the shoulders, lower the raised tip, and turn the broad wing faces toward the camera so the bat silhouette reads on both sides.",
+  "The busy gray stonework loses the face and moss at phone size. Merge small plates into larger painted forms, group the moss into a few bold patches, and enlarge the amber eyes so the grin and gaze carry the face."
+ ]
+}

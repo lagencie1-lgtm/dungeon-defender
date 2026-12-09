@@ -1,0 +1,21 @@
+{
+ "id": "wisp",
+ "label": "t2m",
+ "scores": {
+  "phone": 6.3,
+  "framing": 9.0,
+  "shape": 4.0,
+  "style": 5.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The body looks flattened in profile, with the pale face sitting on the front like a plate. Add front-to-back volume and blend the core into a plump, rounded body.",
+  "The back has two footlike nubs and no clear trailing tail. Remove both nubs and extend the lower rear into one tapered flame tail with a clean upward curl.",
+  "The crowded curls, bumps, and icy highlights make the Wisp read as a splash of frozen water. Reduce the wrap to three broad blue-green flame shapes, keep two tiny sparks close, and paint a warm-value-to-cool gradient from the bright pale-cyan core into saturated teal-blue edges.",
+  "The side views expose a flattened, mask-like body. Build a plump, nearly spherical core with a fuller back, and blend the face into its curved surface.",
+  "The rear silhouette has two foot-like nubs and several competing curls. Remove the nubs and sculpt one clean, tapered flame tail that curls behind the body and reads in profile and from the rear.",
+  "The crowded, chalky curls make the Wisp look like foamy ice at phone size. Merge them into a few broad blue-green flame shapes, keep the pale-cyan core as the brightest mass around the two dark eyes, and use bold painted color transitions like the fire slime."
+ ]
+}

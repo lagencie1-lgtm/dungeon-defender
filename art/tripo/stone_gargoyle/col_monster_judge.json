@@ -1,0 +1,21 @@
+{
+ "id": "stone_gargoyle",
+ "label": "col",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.7,
+  "shape": 7.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The stone looks soft and uniformly blue-grey. Paint broader slate-grey planes, lighter chipped edges and a few darker fracture seams that stay visible at phone size.",
+  "The moss looks like glossy green icing, especially on the head and wing joints. Flatten the patches against the rock and use irregular olive and yellow-green edges that follow the cracks.",
+  "The hover pose reads like a standing figure tipped toward the camera. Hang both legs directly under the hips, widen the gap between the clawed feet, and spread the wings flatter to the sides so they clear the shoulders in the game view.",
+  "The hover pose reads like a standing imp. The knees look bent, the feet crowd together, and the near claw overlaps the belly in the game view. Hang both legs straight beneath the hips, widen the visible gap between the feet, and move the claws clear of the torso.",
+  "The wings look broad head-on, but the game camera makes one sit high and the other droop. Extend both wings sideways on a flatter plane at matching heights, then check that the spread reads clearly from the elevated game camera.",
+  "The moss looks like smooth green slime, and the stone reads as uniformly blue-gray clay. Paint broken, stippled moss edges that follow the cracks, then add cool gray highlights to chipped stone edges and deepen the wing recesses so the forms hold up at phone size."
+ ]
+}

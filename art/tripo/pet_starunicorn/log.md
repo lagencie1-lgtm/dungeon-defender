@@ -1,0 +1,7 @@
+- 2026-12-06 19:41 Tripo hd v3.5 multiview, views by Tripo, task 01a24ca5-ef37-762c-bc52-d6465c10c00d model 01a24ca7-9caa-7ece-ad9a-6dd817c5c59e
+- 2026-12-06 19:45 renders tripo: 19302 tris
+- 2026-12-06 23:27 post tripo: 19302 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 5.3, 'framing': 5.0, 'shape': 5.0, 'colour': 6.0}}, keep=True
+- 2026-12-07 05:50 Tripo hd v3.5 single image (Codex painting), task 01a24ed2-b25d-78d3-8376-8937808a1653 model 01a24ed4-366c-7afe-a0df-5e64c6c470a2 (variant img: the views variant washed the mane out)
+- 2026-12-07 05:54 renders img: 19940 tris
+- 2026-12-07 10:59 post tripo: 19302 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 7.3, 'shape': 7.0, 'colour': 7.0}, 'live': {'phone': 3.0, 'framing': 6.3, 'shape': 3.7, 'colour': 2.0}}, keep=True
+- 2026-12-07 16:03 post img: 19940 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 8.0, 'framing': 7.0, 'shape': 8.0, 'colour': 7.0}, 'live': {'phone': 4.0, 'framing': 5.3, 'shape': 3.0, 'colour': 2.3}}, keep=True

@@ -1,0 +1,26 @@
+{
+ "id": "storm_wyvern",
+ "label": "v35",
+ "tris": 19854,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "framing": 6.7,
+   "shape": 7.0,
+   "colour": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The heavy brow hides most of the amber eye, losing the painting\u2019s fierce, playful expression at phone size. Lift the brow over the iris and enlarge the visible amber area.",
+  "The wings span barely half the phone frame, and the purple tail tip peeks out from behind the near wing like a detached shard. Tighten the crop and swing the tail outward until its curved stem clears the wing.",
+  "The peach membranes, beige chest plates and lavender crystals flatten into similar pastel values. Paint a stronger burnt-orange-to-gold gradient across the membranes, warm the chest to ochre and deepen the crystal shadows to saturated violet.",
+  "The long horns and heavy brow dominate the face. Shorten the horns, lift the brow and enlarge the visible amber eyes to recover the painting\u2019s fierce, wide-eyed expression at phone size.",
+  "The tail curls directly behind the near wing, leaving its crystal tip looking detached in the game view. Bend the tail outward from the hip so a visible length of blue connects the body to the tip.",
+  "The pale lavender crystals and dusty pink wings lose the painting\u2019s colour contrast. Deepen the crystal bases to violet, reserve bright lilac for the facet edges and warm the lower wing membranes to amber."
+ ],
+ "kit": "KIT v35 tris 19854 texture (4096, 4096) scale 7.5369 size (5.223, 7.537, 6.0)",
+ "keep": true
+}

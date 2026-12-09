@@ -1,0 +1,4 @@
+- 2026-12-06 18:20 views sheet by gpt-6.2-astra
+- 2026-12-06 18:37 Tripo hd v3.5 task 01a24c66-53b5-7c6a-9839-f48cf11619ea model 01a24c68-5a38-7817-b9b1-e6845cff808d
+- 2026-12-06 18:51 renders tripo: 19542 tris
+- 2026-12-07 15:53 post tripo: 19542 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 8.0, 'framing': 8.0, 'shape': 7.3, 'colour': 7.3}, 'live': {'phone': 5.0, 'framing': 7.3, 'shape': 4.0, 'colour': 3.3}}, keep=True

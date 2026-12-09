@@ -1,0 +1,21 @@
+{
+ "id": "thunder_roc",
+ "label": "t2m",
+ "scores": {
+  "phone": 7.0,
+  "framing": 7.0,
+  "shape": 4.3,
+  "style": 5.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The round belly, short beak and small feet make it look like a juvenile. Broaden the shoulder girdle, deepen the chest in profile, and enlarge the hooked gold beak and thick, curved talons.",
+  "The wings arch up and droop at the tips, making the hover look hunched and shortening the apparent wingspan. Extend them farther out from the shoulders on a flatter line, and keep the legs visible beneath the chest.",
+  "The smooth blue wings and back look molded, and the pale crystals read as ice. Paint broad indigo-to-cobalt feather groups with visible brushwork, and give the violet crown, electric-blue eyes and small crystals at the outermost wingtips crisp cyan highlights.",
+  "The oversized crested head, round belly, and short legs make it read as a juvenile mascot. Widen the shoulders, deepen and thrust forward the chest, shrink the head relative to the torso, and give it a heavier hooked beak and thicker, longer talons.",
+  "The wings arch and droop, and one hides much of the torso in profile. Extend both wings nearly level from the shoulders, fan out the long primary feathers, and move the cyan crystal clusters from the wing bends to the outermost tips.",
+  "Large stretches of the back and wings are smooth blue, with most of the definition coming from glossy lighting. Paint broad navy-to-cobalt value blocks across overlapping feather groups and add warm, off-white brush accents to the chest so the forms hold up at phone size."
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "tower_lantern_l1",
+ "label": "tripo",
+ "tris": 19780,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 5.7,
+   "shape": 6.7,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The phone view favors the bulky post and foreshortens the arm, so the lantern reads as an accessory. Rotate the model toward a three-quarter view that shows a clear gap between the lantern and post, and check that silhouette at gameplay size.",
+  "The whole tower is visible, but nearly half the image height is empty and the top margin is much larger than the bottom margin. Tighten the preview crop by roughly 20% and center it on the full silhouette, keeping the arm tip and stone base inside the frame.",
+  "The glass reads as cloudy turquoise, with one pale pane doing most of the work. Paint a saturated emerald midtone and a compact mint core into every pane, keeping the gold frame crisp so the glow reads at phone size.",
+  "The post dominates the silhouette, and the lantern nearly disappears behind it around 90\u00b0. Enlarge the lantern body by about 15% and rotate the tower so the gameplay camera sees a clear gap between the lantern and post.",
+  "The whole tower is visible, but it sits low in the frame with a large band of empty space above it. Keep the base anchored to the build tile and tighten the preview framing so the tower fills more of the phone crop.",
+  "The glass reads as dull teal, weakening the concept's strongest colour cue. Paint a bright mint core and saturated emerald edges into each pane, with a small patch of green spill on the adjacent wood."
+ ],
+ "kit": "KIT tripo tris 19780 texture (4096, 4096) scale 6.0 size (2.728, 4.756, 6.0)",
+ "keep": true
+}

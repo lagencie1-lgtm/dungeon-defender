@@ -1,0 +1,32 @@
+{
+ "id": "pet_glowbug",
+ "label": "img",
+ "tris": 19172,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.3,
+   "colour": 6.0
+  },
+  "live": {
+   "phone": 5.3,
+   "framing": 7.0,
+   "shape": 4.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The abdomen and antenna tips look dull at phone size. Paint broad honey-yellow light cores with orange falloff, preserve the dark seams between abdomen segments, and add restrained emissive masks.",
+  "The far wings collapse into a spike behind the head. Angle the far wing pair outward so their rounded tips break the silhouette beside the head from the gameplay camera.",
+  "The far eye is squeezed by the head angle, weakening the expression. Turn the head slightly toward the gameplay camera and widen the far eye's visible opening so both eyes read clearly.",
+  "The abdomen and antenna tips read as dull yellow paint. Add a warm amber-to-gold emissive gradient with bright cores, and keep the abdomen's segment bands visible.",
+  "The far upper wing reads as a spike behind the head. Angle the far-side wings outward so a rounded upper wing and a smaller lower wing show clearly from the game camera.",
+  "The face is narrower and more upright than the painting. Broaden the cream cheeks and tilt the head slightly toward the camera so both amber eyes and the open smile read at phone size."
+ ],
+ "kit": "KIT img tris 19172 texture (4096, 4096) scale 2.5525 size (1.827, 2.553, 2.5)",
+ "keep": true
+}

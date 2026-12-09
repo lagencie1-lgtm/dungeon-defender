@@ -1,0 +1,21 @@
+{
+ "id": "storm_wyvern",
+ "label": "v35",
+ "scores": {
+  "phone": 6.3,
+  "framing": 6.7,
+  "shape": 7.0,
+  "style": 5.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The wyvern sits small in the phone frame, and the camera makes one wing climb while the other droops. Tighten the crop, level the wing knuckles in the hover pose, and curl the tail tip into the open space beside the legs.",
+  "The purple crystals read as ordinary spikes, so the storm theme gets lost at phone size. Group the small spikes into fewer jagged crystal clusters, then paint bright blue-violet cores on the crest and tail tip.",
+  "The long horns, narrow eyes, and flat facets make the head feel harsher than the painted roster. Shorten the horns, widen the visible amber eyes under the fierce brow, and paint broader, warmer highlights across the muzzle and cheeks.",
+  "The phone view reads as a blue dragon before it reads as a Storm Wyvern. Merge the small neck crystals into three bold, jagged clusters, sharpen the tail crystal into a lightning-bolt silhouette, and paint bright icy-blue cores into the violet facets.",
+  "The hovering pose loses its intended symmetry at the gameplay angle. The near wing dominates the view and hides much of the tail, while the face turns away. Aim the head and chest more directly at the gameplay camera, flatten the wing spread, and curve the tail tip into the open space below the near wing.",
+  "The muted colors and evenly faceted surfaces make the wyvern feel stiffer than the painted roster. Shorten the tall horns, round the muzzle and brow, and use broader painted highlights and richer blue-violet shadows on the face and body."
+ ]
+}

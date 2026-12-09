@@ -1,0 +1,26 @@
+{
+ "id": "pet_phoenix",
+ "label": "tripo",
+ "tris": 19626,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.3,
+   "shape": 6.3,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "At 135\u00b0 the tail hides most of the body, and its flame curls read as parallel slabs. Shorten the inner plume, round its cross-section and fan the tips apart so the wing and rump stay visible.",
+  "The phone view leaves more empty space above the crest than below the claws. Tighten the crop and center it on the crest-to-claw silhouette, keeping all three sparks in frame.",
+  "The crest and tail have broad peach-to-cream gradients that lose the painting's fiery contrast. Paint narrower lemon-yellow cores into the curls and deepen the overlapping feather roots to ember red.",
+  "At 112.5\u00b0\u2013135\u00b0 the tail collapses into thin, overlapping strips. Give the main plumes fuller cross-sections and spread their tips in depth so the flame fan holds its shape in rotation.",
+  "The game camera looks down across the crest, compressing the cream bib and leaving excess space above the bird. Lower the camera pitch and tighten the crop while keeping the crest, claws and tail tip visible.",
+  "The wing and tail highlights fade to pale beige, weakening the fire effect at phone size. Paint saturated golden-yellow bands through the flame curves and reserve cream for the cheeks and chest."
+ ],
+ "kit": "KIT tripo tris 19626 texture (4096, 4096) scale 2.5 size (1.99, 2.397, 2.5)",
+ "keep": true
+}

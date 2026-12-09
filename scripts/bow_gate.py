@@ -20,7 +20,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import match_score as M  # noqa: E402
 
-BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+BLENDER = sorted(__import__("glob").glob(r"C:\Program Files\Blender Foundation\Blender 5.*\blender.exe"))[-1]
 BOW_PARTS = r"re:^W-?\d?(Arm\d+|Cap|Lash|BowBlock)"
 # the paintings' bows (outer edge out from one tip, inner edge back), pixels of art/ref3d/tower_ballista_l<n>.png
 BOWS = {

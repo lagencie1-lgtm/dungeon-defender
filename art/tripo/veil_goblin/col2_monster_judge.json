@@ -1,0 +1,21 @@
+{
+ "id": "veil_goblin",
+ "label": "col2",
+ "scores": {
+  "phone": 6.7,
+  "framing": 8.0,
+  "shape": 5.3,
+  "style": 5.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized hood, broad cuffs and chunky boots make him look stocky. Lengthen the torso, taper the sleeves and boots, and pull the cape closer to the body so the lean silhouette holds from the side and back.",
+  "At phone size the pale dagger fittings read as belt studs. Give each sheathed dagger a clean hooked silhouette just below the belt, with a small contrasting pommel that stays legible at the gameplay angle.",
+  "The cloth reads blue and the mint trim looks like flat piping. Shift the cloth to dark slate grey, paint cold teal highlights along the raised edges, and add warm ear interiors and rich leather highlights to match the roster\u2019s painted finish.",
+  "The oversized hood, short torso and broad cape make the side and rear views read as a caster. Lengthen the torso, taper the sleeves and narrow the cape toward a split hem so the legs stay visible through the turntable.",
+  "From the phone camera, the hood hides the narrow eyes and the daggers look like belt pouches. Pull the brow edge back, enlarge the exposed eye slit slightly and angle both sheathed daggers outward so their hooked grips and curved sheaths read against the hips.",
+  "The cloth and leather look flat and muted beside the painted roster. Paint broad cool highlights across the slate folds, warm scuffs on the leather and a few bright cold-teal glints along the hood and hem to suggest shimmer at phone size."
+ ]
+}

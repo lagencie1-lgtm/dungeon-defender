@@ -319,8 +319,12 @@ end
 
 -- Welds a painted Blender gear model (art/blender/gear.py) to a body part. `center` is where the middle of the
 -- model goes and `fit` is its size along `axis`. The separate accent mesh takes the rarity or the skin's colour.
+-- (2026-12-08) A faction set (GearLooks.Sets, a skin with PaintTint) has its own painted model for every piece it
+-- covers, "<model>_<set id>" (art/tripo/sets, art/tripo/game_upload.py): worn untinted, its glow part glowing in the
+-- set's colour (the accent colour the looks contract checks). Until that model has loaded, the base model in the set's tint.
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin)
-	local template = ArtService.Model(modelName)
+	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
+	local template = own or ArtService.Model(modelName)
 	if not template or not limb then
 		return false
 	end
@@ -340,13 +344,16 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			part.CanQuery = false
 			part.CanTouch = false
 			part.Massless = true
-			if part.Name == "c_255_255_255" then
+			if part.Name == "c_255_255_255" and own then
+				part.Color = skin.Color or color
+				part.Material = Enum.Material.Neon
+			elseif part.Name == "c_255_255_255" then
 				part.Color = skin and skin.Color or color
 				part.Material = skin and skin.PaintTint and Enum.Material.SmoothPlastic or Enum.Material.Neon
 				if skin and skin.Rainbow then
 					rainbowParts[part] = true
 				end
-			elseif part.Name == "Body" and skin and skin.PaintTint then
+			elseif part.Name == "Body" and skin and skin.PaintTint and not own then
 				part.Color = Color3.new(1, 1, 1):Lerp(skin.PaintTint, 0.65)
 			end
 			part.Name = "HeroWeapon"

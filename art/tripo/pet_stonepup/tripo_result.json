@@ -1,0 +1,32 @@
+{
+ "id": "pet_stonepup",
+ "label": "tripo",
+ "tris": 19752,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 3.3,
+   "framing": 7.7,
+   "shape": 4.0,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The far eye and rear silhouette nearly disappear at the game angle. Turn the head slightly toward the camera and move the tail outward until its curled tip clears the body.",
+  "The face and front legs feel tall and narrow compared with the painting. Widen the cheeks and forepaws and shorten the front legs for a squat, chunky sit.",
+  "The stone looks pale and smooth, and the moss reads as flat yellow-green patches. Paint warmer gray planes with subtle chisel marks and give the moss olive shadows and irregular, tufted edges.",
+  "The far eye and curled tail nearly disappear from the game camera. Rotate the pose slightly toward camera and flare the tail outward until its hook clears the rump.",
+  "The long, straight forelegs make the sit look stiff. Shorten the forelegs, broaden the paws, and tuck the chest closer to them to match the concept\u2019s compact pose.",
+  "The pale stone and broad yellow-green moss patches flatten the sculpt. Paint warmer highlights and darker facet breaks into the stone, then break the moss into smaller olive-green clusters."
+ ],
+ "kit": "KIT tripo tris 19752 texture (4096, 4096) scale 2.5 size (2.175, 2.02, 2.5)",
+ "keep": true
+}

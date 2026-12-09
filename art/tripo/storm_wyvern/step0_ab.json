@@ -1,0 +1,28 @@
+{
+ "v35": {
+  "phone": 8.0,
+  "framing": 7.0,
+  "shape": 7.0,
+  "colour": 6.0
+ },
+ "v31": {
+  "phone": 7.0,
+  "framing": 7.0,
+  "shape": 6.0,
+  "colour": 6.0
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws_of_winner_when_v35": [
+  "The near wing hides the tail shaft, so the crystal tip looks detached. Swing the tail outward until its curve and tip read together below the wing.",
+  "The heavy brow reduces the painted wyvern\u2019s large amber eye to a slit. Lift the brow and enlarge the visible iris so its expression survives at phone size.",
+  "The dusty pink wings and pale lavender crystals lose the painting\u2019s warm\u2013cool contrast. Paint peach-gold into the lower membranes and deepen the crystal shadow faces to saturated violet.",
+  "The heavy brow hides most of the amber eye, losing the painting\u2019s fierce, playful expression. Lift the brow and enlarge the visible iris so the eye reads at phone size.",
+  "The tail disappears behind the near wing, leaving its crystal tip looking detached. Pose the tail in a wider outward curl so a continuous strip of blue connects the body to the crystal.",
+  "The peach wing membranes and pale lilac crystals lose the painting\u2019s warm\u2013cool contrast. Paint golden light into the lower membrane panels and deepen the crystal side faces to saturated violet.",
+  "The long horns dominate the face at phone size. Shorten them, widen the visible amber eye and lift the brow to recover the painting\u2019s fierce, playful expression.",
+  "The tail disappears behind the right wing, leaving its crystal tip looking detached. Swing the tail outward so a visible blue curve connects the hip to the tip.",
+  "The pale pink membranes and lavender crest lose the painting\u2019s warm\u2013cool contrast. Paint peach-to-amber gradients into the wings and give the crystals saturated violet shadows with sharp lilac highlights."
+ ]
+}

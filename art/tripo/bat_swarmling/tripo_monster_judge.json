@@ -1,0 +1,21 @@
+{
+ "id": "bat_swarmling",
+ "label": "tripo",
+ "scores": {
+  "phone": 7.0,
+  "framing": 6.7,
+  "shape": 7.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "At the gameplay angle, the far ear overlaps the far wing and the body hides one foot. Open the wing pose so both scalloped edges clear the ears, and lower and separate the feet until both read beneath the belly.",
+  "The whole bat fits, but it looks undersized in the phone preview, and the ears take up more of the silhouette than the wings. Increase its on-screen footprint slightly and extend the outer wing tips so the wingspan defines the silhouette.",
+  "The repeated angular fur tufts read as armor plates, especially from behind. Merge them into fewer rounded clumps and paint broader slate-blue highlights with softer transitions to match the reference monsters.",
+  "The phone angle compresses the far wing into a sliver behind the ear, so the bat loses its wide silhouette. Turn the model closer to head-on in its hover pose and move the wing elbows outward until both scalloped membranes read clearly.",
+  "The full model fits in frame, but the near ear dominates and only one foot reads clearly. Tilt the ears slightly outward and lower and separate the feet so both hang visibly beneath the round body.",
+  "The fur reads as overlapping slate chips, with harder facets and muddier shadows than the painted references. Merge the smallest tufts into broad, rounded clumps, paint smoother value transitions across them, and brighten the yellow irises against the blue face."
+ ]
+}

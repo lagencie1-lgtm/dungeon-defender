@@ -29,7 +29,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from archer_classes import classes  # noqa: E402
 
-BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+BLENDER = sorted(__import__("glob").glob(r"C:\Program Files\Blender Foundation\Blender 5.*\blender.exe"))[-1]
 SPEC = json.load(open(os.path.join(ROOT, "art", "ref3d", "archer", "ranger_archer_loft.json")))
 SHEET = os.path.join(ROOT, "art", "ref3d", "archer", SPEC["sheet"])
 X0, W, H = 0, 640, 880          # the painting's front view: x 0..640, y 0..880

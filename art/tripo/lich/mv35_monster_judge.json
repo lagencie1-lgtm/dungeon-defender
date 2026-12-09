@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.3,
+  "shape": 5.0,
+  "style": 7.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Bright magenta robes and orange-gold trim dominate every angle, and the reddish crown reads as leather. Repaint the robes charcoal and dark slate, confine purple to the lining, mute the trim to aged gold and bone, and give the crown a dark iron finish.",
+  "The wide hem gives the model bulk, but the short torso and narrow stance make it look squat. Lengthen the ribcage and robe, broaden the mantle, and plant the feet farther apart with the free arm angled slightly outward.",
+  "The floating spellbook is missing, and the staff skull crowds the face at the gameplay angle. Add a chunky open book beside the free hand, move the upright staff farther outboard, and give the eyes, book, and translucent skull crystal a cold teal-green glow.",
+  "Hot magenta cloth, bright gold edging, and a reddish crown make him read as a carnival skeleton king. Repaint the robe charcoal and dark slate with restrained plum accents, use muted bone and dull gold for the trim, and give the crown a dark iron finish.",
+  "The wide hem does most of the work, while the narrow rib cage and short visible legs make him feel squat. Broaden the shoulder mantle, lengthen the torso, and plant the feet farther apart with both clearly visible below the hem.",
+  "The missing spellbook and solid lime staff skull weaken the sorcerer read. Float a compact green spellbook beside the free hand, give the staff skull faceted crystal planes with a bright green core, and shift the eye glow toward cold teal."
+ ]
+}

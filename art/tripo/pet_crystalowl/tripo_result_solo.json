@@ -1,0 +1,26 @@
+{
+ "id": "pet_crystalowl",
+ "label": "tripo",
+ "tris": 19768,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.7,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "One flank turns almost white across the side and rear views. Repaint the broad highlights in chestnut and honey, keeping pale glints on a few feather edges so the brown plumage holds through the turn.",
+  "The blue wing feathers read as soft petals at phone size. Give each a sharper tip, a crisp facet edge and a deeper blue shadow plane to match the crystal crown.",
+  "The elevated camera exposes a large dome of regularly spaced scalp feathers and makes the eyes look small against the head. Lower the dome, group the scalp feathers into broader tufts and enlarge the eyes slightly to recover the painting\u2019s expression.",
+  "One flank turns pale cream from crown to wing, so the owl appears to change colour as it rotates. Repaint that flank chestnut and confine the warm highlights to the upper feather edges.",
+  "The crown and blue wing feathers read as frosted plumage at phone size. Give each major crystal a deep blue shadow plane, a cyan face and one crisp white edge to match the painted facets.",
+  "The game camera shows a broad dome above the brow, making the eyes and open beak feel small compared with the painting. Lower the dome and enlarge the facial disc and eyes together, keeping the beak clear between the cheeks."
+ ],
+ "kit": "KIT tripo tris 19768 texture (4096, 4096) scale 2.5 size (1.92, 2.239, 2.5)",
+ "keep": true
+}

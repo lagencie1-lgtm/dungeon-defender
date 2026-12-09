@@ -1,0 +1,32 @@
+{
+ "id": "tower_frost_l2",
+ "label": "img",
+ "tris": 19876,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.3,
+   "shape": 8.0,
+   "colour": 6.0
+  },
+  "live": {
+   "phone": 7.3,
+   "framing": 8.0,
+   "shape": 5.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The crystals read as chalky blue rock. Paint saturated cyan at their roots, deeper blue on shadow facets, and narrow icy highlights along the brightest edges.",
+  "The crystal crown looks blunt and crowded. Sharpen the central spear, slim and splay the side shards, and open small silhouette gaps between the tallest tips.",
+  "The front diamond and snowflake banner sit left of center at the game angle. Rotate the model slightly toward the camera so the two emblems align beneath the central crystal.",
+  "The crystals read as dull blue stone. Paint saturated cyan at their roots, deepen the blue on shadow facets, and add narrow ice-white highlights along the upper edges.",
+  "The short, blunt front shards crowd the crown and weaken the main spike. Taper the front shards, lower their tips, and lean the side shards outward to open up the silhouette.",
+  "The camera angle pushes the snowflake banner and main rim gem off to one side. Rotate the model toward the camera until both sit near the center and the timber braces frame the banner."
+ ],
+ "kit": "KIT img tris 19876 texture (4096, 4096) scale 9.16 size (7.21, 8.04, 9.16)",
+ "keep": true
+}

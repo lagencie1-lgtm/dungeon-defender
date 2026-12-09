@@ -101,3 +101,28 @@ studs (test/ground, 4 misses, also on the commit before round 2). Now a spot who
 under the footprint is refused with "Too steep here", and the invisible base reaches the road. test/ground: PASS,
 0 of 5705. Autotest: all three maps won, portal 100. Still failing, from before: the gamepad "Readable" check (8 px
 captions).
+
+## Round 4 (2026-12-09, code only, no uploads)
+
+Step back, stills next to the target paintings (`now-vs-target-*.jpg`). The gaps the judge keeps naming, biggest first:
+1. **Value and colour grade.** The targets are bright, warm and clear with one value step between road, floor and
+   walls; the maps are murky (dark brown Magma, navy Caves) and had no colour grade at all.
+2. **The ground paintings themselves.** The road painting (`t_cobble`) is dark brown on every map, so no tint can make
+   it lighter than the floor: a tint only darkens a painting. On Magma the pale basalt paving of the courts and wall
+   rims "makes a stronger turn than the lane"; in the Caves "the brown lane blends into the floor". Targets: a light,
+   cool ash road on Magma, a mid-value clay road in the Caves, calm low-detail floors.
+3. **Edges.** Scenery reads as an island in the overview: the Forest's outer slopes are bare, the Caves' and Magma's
+   rims are an even ring of the same crystals/spires.
+
+Done here: a colour grade per battle map (`MapGrade` ColorCorrection: a little brightness, contrast and saturation,
+a warm tint; Magma and Caves exposure up), kept at about half of what first looked right. The Forest's outer hills
+in a dark canopy material. Take beauty5: Forest 3, Magma 3.5, Caves 3 (grades held; Forest ground and foliage, Magma
+landmarks and Caves ground each rose half a point). Tried and dropped: a darker cave floor beside the road (beauty5b,
+colour fell).
+
+Needs new paintings (uploads, Lemp's go): gap 2 can only close with new ground paintings as baked TexturePacks:
+a light cool ash cobble road for Magma, a mid-value clay road for the Caves, and a calmer forest-floor dirt for the
+Forest road (3 terrain TexturePacks, each colour + normal + roughness). A far-forest canopy painting would close the
+Forest's edge for good.
+
+Tests on the final code: map tour PASS, autotest won all three maps (portal 100), ground test PASS 0 of 5705.

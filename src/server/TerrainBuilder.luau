@@ -495,10 +495,12 @@ function TerrainBuilder.Forest(map, camp)
 	-- wooded hills round the valley (MapBuilder masses trees on them)
 	backdrop(layout, rngFor(71), {
 		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 38, 52 }, Material = M.Grass, Face = M.Rock },
-		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 58, 80 }, Material = M.Grass },
+		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 58, 80 }, Material = M.LeafyGrass },
 		-- (map beauty round 3: a far, higher ridge behind the hills, so the valley never ends against the sky; the blind
 		-- judge, take beauty3: "the green terrain cuts off abruptly ... a model on a tabletop")
-		{ Out = 104, Every = 58, R = { 62, 82 }, H = { 96, 128 }, Material = M.Grass, Face = M.Rock },
+		-- (round 4: the far ridge in a canopy material, dark green, so from the overview the forest goes on over it
+		-- instead of ending at bare green slopes)
+		{ Out = 104, Every = 58, R = { 62, 82 }, H = { 96, 128 }, Material = M.LeafyGrass, Face = M.Rock },
 	})
 
 	local tries
@@ -527,6 +529,7 @@ function TerrainBuilder.Forest(map, camp)
 	mountain(Vector3.new(-330, 0, 170), 130, 70, M.Grass, nil)
 
 	t:SetMaterialColor(M.Grass, Color3.fromRGB(86, 120, 64))
+	t:SetMaterialColor(M.LeafyGrass, Color3.fromRGB(52, 82, 44)) -- the far wood's canopy (round 4)
 	t:SetMaterialColor(M.Mud, Color3.fromRGB(120, 92, 66))
 	t:SetMaterialColor(M.Cobblestone, Color3.fromRGB(128, 120, 110))
 	t:SetMaterialColor(M.Rock, Color3.fromRGB(110, 112, 104))

@@ -250,6 +250,30 @@ local function setupLighting(theme)
 	end
 	Lighting.FogStart = 120
 	Lighting.FogEnd = 400
+	-- the battle maps' colour grade (map beauty round 4, 2026-12-09: side by side with the target paintings the
+	-- biggest gap was value and saturation: the targets are bright, warm and clear, the maps murky. Kept to about
+	-- half of what first looked right, 6A restraint; the hub keeps its own light, no grade)
+	local GRADE = {
+		Magma = { Brightness = 0.05, Contrast = 0.1, Saturation = 0.14, Tint = Color3.fromRGB(255, 244, 232), Exposure = 0.45 },
+		Crystal = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.16, Tint = Color3.fromRGB(240, 238, 255), Exposure = 0.85 },
+		Forest = { Brightness = 0.03, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(255, 248, 236) },
+	}
+	local grade = Lighting:FindFirstChild("MapGrade")
+	local g = GRADE[theme]
+	if g then
+		if not grade then
+			grade = Instance.new("ColorCorrectionEffect")
+			grade.Name = "MapGrade"
+			grade.Parent = Lighting
+		end
+		grade.Brightness, grade.Contrast, grade.Saturation, grade.TintColor = g.Brightness, g.Contrast, g.Saturation, g.Tint
+		grade.Enabled = true
+		if g.Exposure then
+			Lighting.ExposureCompensation = g.Exposure
+		end
+	elseif grade then
+		grade.Enabled = false
+	end
 end
 
 -- invisible walls around a rectangle so nobody falls off

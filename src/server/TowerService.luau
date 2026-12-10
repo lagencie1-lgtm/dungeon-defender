@@ -18,6 +18,8 @@ local Telemetry = require(script.Parent.Telemetry)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
 local Mastery = require(ReplicatedStorage.Shared.Mastery)
+local Units = require(ReplicatedStorage.Shared.Units)
+local UnitService = require(script.Parent.UnitService)
 
 local TowerService = {}
 
@@ -761,6 +763,13 @@ function TowerService.Place(player, towerType, position)
 	local model = Instance.new("Model")
 	model.Name = info.DisplayName
 	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
+	-- the unit on this player's build card (Summon screen, shared/Units): its name, numbers and trick; nil = plain
+	local unitId, stars = UnitService.SquadUnit(player, towerType)
+	if unitId then
+		model.Name = Units.ById[unitId].Name
+		model:SetAttribute("Unit", unitId)
+		model:SetAttribute("Stars", stars)
+	end
 	local at = spot and CFrame.lookAt(position, position + spot.Dir) or CFrame.new(position)
 	local muzzle, kicker, turners
 	if typeof(player) == "Instance" then
@@ -789,7 +798,7 @@ function TowerService.Place(player, towerType, position)
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	model:SetAttribute("TowerType", towerType)
 	model:SetAttribute("Level", 1)
-	model:SetAttribute("Range", info.Levels[1].Range)
+	model:SetAttribute("Range", Units.Stats(info.Levels[1], unitId, stars).Range)
 	model:SetAttribute("Spent", info.Cost)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
@@ -821,6 +830,8 @@ function TowerService.Place(player, towerType, position)
 		muzzle = position + muzzle,
 		kicker = kicker,
 		turners = turnInfo,
+		unit = unitId,
+		stars = stars,
 	}
 	if info.OnPath then
 		TowerService.AddWall(model, towers[model], spot)
@@ -867,7 +878,7 @@ function TowerService.Upgrade(_player, model, branchId)
 	t.level += 1
 	t.spent += nextLevel.Cost
 	model:SetAttribute("Level", t.level)
-	model:SetAttribute("Range", Config.TowerStats(t.type, t.level, t.branch).Range)
+	model:SetAttribute("Range", Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars).Range)
 	model:SetAttribute("Spent", t.spent)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	setLevelLabel(model, t.level)
@@ -1094,7 +1105,8 @@ end
 -- the owner's gear and stat points (Command = damage, Engineering = speed and range),
 -- plus the Engineer's Overclock
 local function boosted(t)
-	local base = Config.Towers[t.type].Levels[t.level]
+	-- (a summoned unit's own numbers and stars first, shared/Units)
+	local base = Units.Stats(Config.Towers[t.type].Levels[t.level], t.unit, t.stars)
 	local owner = t.owner
 	local command, engineering = 0, 0
 	if owner and owner.Parent then
@@ -1205,6 +1217,67 @@ local function runTurrets(now)
 	end
 end
 
+-- a summoned unit's trick on every hit it lands (shared/Units Trait). Small and short on screen (6A): the burn and
+-- the slow use the goblin's own looks, a splash is one small ring, a chain one thin bolt per jump.
+local function unitTrait(t, e, amount)
+	local unit = t.unit and Units.ById[t.unit]
+	local trait = unit and unit.Trait
+	if not trait or amount <= 0 or not e.position then
+		return
+	end
+	if trait.Kind == "Burn" then
+		EnemyService.Burn(e, amount * trait.Share, trait.Time, nil, t)
+	elseif trait.Kind == "Chill" then
+		EnemyService.Slow(e, trait.Slow, trait.Time)
+	elseif trait.Kind == "Stun" then
+		if not e.stats.Boss and math.random() < trait.Chance then
+			EnemyService.Freeze(e, trait.Time)
+		end
+	elseif trait.Kind == "Splash" then
+		local count = 0
+		for _, other in EnemyService.TowerTargets(e.position, trait.Radius) do
+			if count >= trait.Max then
+				break
+			end
+			if other ~= e and not other.dead then
+				count += 1
+				EnemyService.Damage(other, amount * trait.Share, nil, nil, nil, e.position, t)
+			end
+		end
+		if count > 0 then
+			Effects.Ring(e.position + Vector3.new(0, 0.3, 0), trait.Radius * 0.5, Units.ById[t.unit].Base == "Ranger"
+				and Color3.fromRGB(235, 220, 170) or Color3.fromRGB(205, 190, 160), 0.25)
+		end
+	elseif trait.Kind == "Chain" then
+		local hitSet = { [e] = true }
+		local current = e
+		for _ = 1, trait.Jumps do
+			local nextOne
+			for _, other in EnemyService.TowerTargets(current.position, trait.Reach) do
+				if not hitSet[other] and not other.dead then
+					nextOne = other
+					break
+				end
+			end
+			if not nextOne then
+				break
+			end
+			hitSet[nextOne] = true
+			local from = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
+			local to = nextOne.position + Vector3.new(0, nextOne.stats.Size * 0.6, 0)
+			Effects.Lightning(from, to, Color3.fromRGB(255, 230, 160))
+			EnemyService.Damage(nextOne, amount * trait.Share, nil, nil, nil, from, t)
+			current = nextOne
+		end
+	end
+end
+
+-- a defender's hit on a goblin: the damage, then its unit's trick (if it has one)
+local function hit(t, e, amount, showNumber, from)
+	EnemyService.Damage(e, amount, nil, showNumber, nil, from, t)
+	unitTrait(t, e, amount)
+end
+
 local function shoot(t, now, model)
 	if now < t.nextShot then
 		return
@@ -1215,6 +1288,15 @@ local function shoot(t, now, model)
 		return
 	end
 	t.nextShot = now + stats.Cooldown
+	-- Overcharge units (shared/Units): every Every-th shot hits Mult times as hard
+	local unit = t.unit and Units.ById[t.unit]
+	if unit and unit.Trait and unit.Trait.Kind == "Overcharge" then
+		t.shots = (t.shots or 0) + 1
+		if t.shots % unit.Trait.Every == 0 then
+			stats = table.clone(stats)
+			stats.Damage *= unit.Trait.Mult
+		end
+	end
 	-- (the Target button: called `first` from before there was a choice)
 	local first = pick(model, targets)
 	local hitAt = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
@@ -1258,7 +1340,7 @@ local function shoot(t, now, model)
 					local flat = Vector3.new(first.position.X - t.position.X, 0, first.position.Z - t.position.Z)
 					if first.health and first.health > 0 and flat.Magnitude <= stats.Range then
 						-- (the hit's source for the anim work's rock-back, MonsterAnim; our own knockback dropped: theirs reacts)
-						EnemyService.Damage(first, share, nil, nil, nil, t.position, t)
+						hit(t, first, share, nil, t.position)
 					end
 				end)
 			end)
@@ -1286,7 +1368,7 @@ local function shoot(t, now, model)
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
 					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
-						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
+						hit(t, e, share, nil, aim)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
 				end)
@@ -1317,7 +1399,7 @@ local function shoot(t, now, model)
 					if e.dead or not e.health or e.health <= 0 then
 						return
 					end
-					EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position, t)
+					hit(t, e, stats.Damage, nil, t.position)
 					EnemyService.Slow(e, stats.Slow, stats.SlowTime)
 					if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
 						EnemyService.Freeze(e, 1)
@@ -1348,7 +1430,7 @@ local function shoot(t, now, model)
 				hit[current] = true
 				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
-				EnemyService.Damage(current, stats.Damage, nil, true, nil, from, t)
+				hit(t, current, stats.Damage, true, from)
 				from = to
 				local nextOne = nil
 				for _, e in EnemyService.TowerTargets(current.position, 14) do
@@ -1382,7 +1464,7 @@ local function shoot(t, now, model)
 				task.delay(shot.WindUp + travel, function()
 					local flat = Vector3.new(target.position.X - t.position.X, 0, target.position.Z - t.position.Z)
 					if target.health and target.health > 0 and flat.Magnitude <= stats.Range then
-						EnemyService.Damage(target, damage, nil, true, nil, t.position, t)
+						hit(t, target, damage, true, t.position)
 						-- (a heavy hit: a 60 ms hit-stop, Ballista only; the anim work's rock-back is the knock)
 						EnemyService.HitStop(target, 0.06)
 					end
@@ -1557,7 +1639,7 @@ function TowerService.HurtWall(t, amount)
 end
 
 local function wallStats(t)
-	return Config.TowerStats(t.type, t.level, t.branch)
+	return Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars)
 end
 
 function TowerService.AddWall(model, t, spot)

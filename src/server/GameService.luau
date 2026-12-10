@@ -23,6 +23,8 @@ local Telemetry = require(script.Parent.Telemetry)
 local BossService = require(script.Parent.BossService)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
+local Units = require(ReplicatedStorage.Shared.Units)
+local UnitService = require(script.Parent.UnitService)
 local HubLayout = require(ReplicatedStorage.Shared.HubLayout)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local DataStoreService = game:GetService("DataStoreService")
@@ -201,6 +203,10 @@ function GameService.EndGame(won)
 			local tokens = Store.ThemeTokens.PerWin[diff.Id] or (diff.Tier and Store.ThemeTokens.PerWin.Mythic) or 1
 			DataService.AddThemeTokens(player, tokens)
 			player:SetAttribute("LastTokens", tokens)
+			-- free summons for the Summon screen (shared/Units ScrollsPerWin; never sold)
+			local scrolls = Units.ScrollsPerWin[diff.Id] or (diff.Tier and Units.ScrollsPerWin.Mythic) or 1
+			UnitService.AddScrolls(player, scrolls)
+			player:SetAttribute("LastScrolls", scrolls)
 		end
 	end
 	local reward = math.floor((cleared * Config.GemsPerWave + (won and Config.GemsForWin or 0)) * diff.Gems * mapInfo.Gems

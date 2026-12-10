@@ -343,7 +343,7 @@ Gamepad.KEYBOARD = {
 	Q = "B (cancel, close)",
 	F = "RT (hero attack)", E = "RB (second ability)", R = "LB (third ability)",
 	B = "d-pad up, Shop", I = "d-pad up, Backpack", P = "d-pad up, Pets", K = "d-pad up, Season",
-	J = "d-pad up, Quests", H = "d-pad up, Heroes",
+	J = "d-pad up, Quests", H = "d-pad up, Heroes", U = "d-pad up, Summon",
 	G = "LS click (ping)",
 	LeftShift = "keeps building on PC; a controller presses X again",
 }

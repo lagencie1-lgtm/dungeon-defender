@@ -184,7 +184,12 @@ local function check(name)
 		local tower = waitFor(function() return workspace.Towers:FindFirstChild(Config.Towers.Ranger.DisplayName) end)
 		local target = tower:WaitForChild("SelectionVolume", 5)
 		assert(target and target.CanQuery and target.Size.X >= 6, "missing defender selection volume")
-		assert(tower.PrimaryPart and tower.PrimaryPart.Transparency < 1, "missing visible defender base")
+		-- (2026-12-10) since the round plinth (2026-12-08) the 5 x 5 Base is the invisible pivot for labels and
+		-- selection; what you see standing on the ground is the round Plinth (4.2 across) under the look
+		local plinth = tower:FindFirstChild("Plinth")
+		assert(tower.PrimaryPart and tower.PrimaryPart.Name == "Base", "missing defender pivot")
+		assert(plinth and plinth:IsA("BasePart") and plinth.Transparency < 1 and plinth.Size.Y >= 0.5 and plinth.Size.Z >= 4,
+			"missing visible defender base")
 		assert(remotes.SellTower:InvokeServer(tower), "could not sell the defender")
 	end
 	assertGround(name)

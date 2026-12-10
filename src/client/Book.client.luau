@@ -16,8 +16,9 @@ local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.la
 local player = Players.LocalPlayer
 local isTouch = Ui.isTouch
 local TAP = isTouch and 64 or 44
-local CARD_W, CARD_H = isTouch and 112 or 104, isTouch and 132 or 124
+local CARD_W, CARD_H = isTouch and 128 or 104, isTouch and 150 or 124
 local UNKNOWN = Color3.fromRGB(70, 60, 55)
+local TEXT = isTouch and 22 or 16 -- small text on a page
 
 local gui = make("ScreenGui", { Name = "BookHud", ResetOnSpawn = false, DisplayOrder = 3,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = player:WaitForChild("PlayerGui") })
@@ -34,8 +35,8 @@ label({ Size = UDim2.fromOffset(260, 36), Position = UDim2.fromOffset(16, 8 + (T
 local closeButton = button({ Size = UDim2.fromOffset(TAP, TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = panel })
 -- the next goal (always visible): stamps, and the next reward or the Claim button
-local goal = label({ Name = "Goal", Size = UDim2.new(1, -300 - TAP - 220, 0, 24), Position = UDim2.fromOffset(290, 8 + (TAP - 24) / 2),
-	Text = "", TextScaled = false, TextSize = 20, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left,
+local goal = label({ Name = "Goal", Size = UDim2.new(1, -290 - TAP - 24, 0, 26), Position = UDim2.fromOffset(290, 8 + (TAP - 26) / 2),
+	Text = "", TextScaled = false, TextSize = isTouch and 22 or 20, TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left,
 	ZIndex = 21, Parent = panel })
 local claimButton = button({ Name = "Claim", Size = UDim2.fromOffset(200, TAP), Position = UDim2.new(1, -24 - TAP, 0, 8),
 	AnchorPoint = Vector2.new(1, 0), Text = "Claim reward", BackgroundColor3 = Color3.fromRGB(59, 113, 71), Visible = false,
@@ -49,7 +50,7 @@ local sectionRow = make("Frame", { Size = UDim2.new(1, -32, 0, TAP), Position = 
 		SortOrder = Enum.SortOrder.LayoutOrder }) })
 -- the detail line: what you tapped, its forms, and where it comes from
 local detail = label({ Name = "Detail", Size = UDim2.new(1, -32, 0, 24), Position = UDim2.fromOffset(16, SUB_TOP + TAP + 6),
-	Text = "Tap a page to see where it comes from", Font = Enum.Font.Gotham, TextScaled = false, TextSize = 19,
+	Text = "Tap a page to see where it comes from", Font = Enum.Font.Gotham, TextScaled = false, TextSize = isTouch and 22 or 19,
 	TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21,
 	Parent = panel })
 local CONTENT_TOP = SUB_TOP + TAP + 36
@@ -104,18 +105,19 @@ local function page(entry, forms, order)
 	local b = make("TextButton", { Name = entry.Key, Size = UDim2.fromOffset(CARD_W, CARD_H), Text = "",
 		BackgroundColor3 = color:Lerp(Ui.DARK, 0.75), AutoButtonColor = true, LayoutOrder = order, ZIndex = 22, Parent = pages },
 		{ corner(10), stroke(color, 2) })
-	label({ Size = UDim2.fromOffset(60, 18), Position = UDim2.fromOffset(6, 4), Text = Collection.NumberText(entry),
-		TextScaled = false, TextSize = 15, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 24,
+	-- (phone text: 22 x 0.55 on the smallest phone = 12 px, the readable minimum; 2026-12-10 device check found 8-10 px)
+	label({ Size = UDim2.fromOffset(70, TEXT + 2), Position = UDim2.fromOffset(6, 4), Text = Collection.NumberText(entry),
+		TextScaled = false, TextSize = TEXT, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 24,
 		Parent = b })
 	local picture = entry.Section == "Creatures" and Art.Image("pet_" .. string.lower(entry.Kind))
 	if picture then
 		-- not found yet: the same picture as a dark shape (you can see something is there)
-		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -20, 1, -58), Position = UDim2.fromOffset(10, 22),
+		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -20, 1, -TEXT * 2 - 30), Position = UDim2.fromOffset(10, TEXT + 6),
 			Image = picture, ScaleType = Enum.ScaleType.Fit, ImageColor3 = found and Color3.new(1, 1, 1) or Color3.new(0, 0, 0),
 			ImageTransparency = found and 0 or 0.35, ZIndex = 23, Parent = b })
 	end
-	label({ Size = UDim2.new(1, -8, 0, 18), Position = UDim2.new(0, 4, 1, -36), Text = found and entry.Name or "???",
-		TextScaled = false, TextSize = 16, TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1),
+	label({ Size = UDim2.new(1, -8, 0, TEXT + 2), Position = UDim2.new(0, 4, 1, -TEXT - 22), Text = found and entry.Name or "???",
+		TextScaled = false, TextSize = TEXT, TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1),
 		ZIndex = 24, Parent = b })
 	-- one pip per form: filled when found
 	local n = #entry.Forms
@@ -148,13 +150,15 @@ local function refreshGoal()
 	local ready = nextOne ~= nil and have >= nextOne.At
 	claimButton.Visible = ready
 	readyDot.Visible = ready
+	-- (the Claim button sits where the end of the line would be)
+	goal.Size = UDim2.new(1, -290 - TAP - 24 - (ready and 212 or 0), 0, 26)
 	if not nextOne then
-		goal.Text = string.format("%d / %d stamps  ·  every reward claimed", have, total)
+		goal.Text = string.format("%d/%d stamps, all rewards claimed", have, total)
 	elseif ready then
-		goal.Text = string.format("%d / %d stamps", have, total)
+		goal.Text = string.format("%d/%d stamps", have, total)
 	else
-		goal.Text = string.format("%d / %d stamps  ·  next reward at %d: %d gold%s", have, total, nextOne.At,
-			nextOne.Gold or 0, (nextOne.Gems or 0) > 0 and (", " .. nextOne.Gems .. " gems") or "")
+		-- (short: it has to fit a small phone; the detail line below says more when you tap a page)
+		goal.Text = string.format("%d/%d stamps, next reward at %d", have, total, nextOne.At)
 	end
 end
 

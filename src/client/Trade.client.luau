@@ -20,7 +20,8 @@ local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.la
 local player = Players.LocalPlayer
 local isTouch = Ui.isTouch
 local TAP = isTouch and 64 or 44 -- (x0.58 on the smallest phone = 37 px: the 36 px touch minimum)
-local CARD = isTouch and 84 or 76
+local CARD = isTouch and 96 or 76
+local TEXT = isTouch and 22 or 16 -- small text (22 x 0.55 on the smallest phone = 12 px, the readable minimum)
 local GOOD = Color3.fromRGB(110, 210, 120)
 local STARLIT = Color3.fromRGB(170, 200, 255)
 local SLOT_EMPTY = Color3.fromRGB(44, 32, 24)
@@ -65,19 +66,19 @@ local function card(parent, entry, order, onTap)
 		Parent = parent }, { corner(10), stroke(color, entry.Starlit and 3 or 2) })
 	local picture = entry.Kind == "Pet" and entry.PetKind and Art.Image("pet_" .. string.lower(entry.PetKind))
 	if picture then
-		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -30), Position = UDim2.fromOffset(8, 4),
+		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -TEXT - 10), Position = UDim2.fromOffset(8, 4),
 			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
 	else
-		label({ Size = UDim2.new(1, -10, 1, -30), Position = UDim2.fromOffset(5, 4), Text = entry.Name or "?",
+		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = entry.Name or "?",
 			TextColor3 = color, TextWrapped = true, ZIndex = 25, Parent = b })
 	end
 	-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
-	label({ Size = UDim2.new(1, -6, 0, 20), Position = UDim2.new(0, 3, 1, -23),
-		Text = picture and entry.Name or (entry.Sub or ""), TextScaled = false, TextSize = 16,
+	label({ Size = UDim2.new(1, -6, 0, TEXT + 2), Position = UDim2.new(0, 3, 1, -TEXT - 5),
+		Text = picture and entry.Name or (entry.Sub or ""), TextScaled = false, TextSize = TEXT,
 		TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1), ZIndex = 25, Parent = b })
 	if entry.Starlit then
-		label({ Size = UDim2.fromOffset(CARD - 8, 16), Position = UDim2.fromOffset(4, 2), Text = "Starlit",
-			TextScaled = false, TextSize = 14, TextColor3 = STARLIT, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 26,
+		label({ Size = UDim2.fromOffset(CARD - 8, TEXT), Position = UDim2.fromOffset(4, 2), Text = "Starlit",
+			TextScaled = false, TextSize = TEXT - 2, TextColor3 = STARLIT, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 26,
 			Parent = b })
 	end
 	if entry.CanOffer == false then
@@ -196,7 +197,7 @@ local function fillLobby()
 			label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 34),
 				Text = "Gave: " .. (#(h.Gave or {}) > 0 and table.concat(h.Gave, ", ") or "nothing")
 					.. "   Got: " .. (#(h.Got or {}) > 0 and table.concat(h.Got, ", ") or "nothing"),
-				Font = Enum.Font.Gotham, TextScaled = false, TextSize = 18, TextTruncate = Enum.TextTruncate.AtEnd,
+				Font = Enum.Font.Gotham, TextScaled = false, TextSize = TEXT, TextTruncate = Enum.TextTruncate.AtEnd,
 				TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 		end
 	end
@@ -217,7 +218,11 @@ local TOP = 8 + TAP + 8
 -- left: your things, with kind tabs
 local LEFT_W = 3 * (CARD + 6) + 18
 local kinds = { { Id = "All", Name = "All" }, { Id = "Pet", Name = "Pets" }, { Id = "Item", Name = "Gear" },
-	{ Id = "Look", Name = "Looks" }, { Id = "Unit", Name = "Units" } }
+	{ Id = "Look", Name = "Looks" } }
+-- (a 5th tab only once summoned units exist: five were 31 px wide on a Galaxy A06, under the 36 px touch minimum)
+if ReplicatedStorage.Shared:FindFirstChild("Units") then
+	table.insert(kinds, { Id = "Unit", Name = "Units" })
+end
 local kindRow = make("Frame", { Size = UDim2.fromOffset(LEFT_W, TAP), Position = UDim2.fromOffset(16, TOP),
 	BackgroundTransparency = 1, ZIndex = 21, Parent = window },
 	{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4),
@@ -231,8 +236,8 @@ local function offerBox(name, heading, x)
 		Position = x, BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = window }, { corner(12) })
 	local head = label({ Size = UDim2.new(1, -16, 0, 28), Position = UDim2.fromOffset(8, 6), Text = heading,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = box })
-	local ready = label({ Size = UDim2.new(0, 110, 0, 24), Position = UDim2.new(1, -8, 0, 8), AnchorPoint = Vector2.new(1, 0),
-		Text = "", TextScaled = false, TextSize = 18, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Right,
+	local ready = label({ Size = UDim2.new(0, 110, 0, TEXT + 2), Position = UDim2.new(1, -8, 0, 8), AnchorPoint = Vector2.new(1, 0),
+		Text = "", TextScaled = false, TextSize = TEXT, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Right,
 		ZIndex = 22, Parent = box })
 	local g = grid(box, "Grid", UDim2.new(1, -8, 1, -42), UDim2.fromOffset(4, 38))
 	return box, g, head, ready
@@ -245,8 +250,8 @@ local _, theirsGrid, theirsHead, theirsReady = offerBox("TheyGive", "They give",
 local balance = label({ Name = "Balance", Size = UDim2.new(1, -RIGHT_X - 260, 0, 26),
 	Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 - 26), Text = "", TextScaled = false, TextSize = 20,
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = window })
-local balanceHint = label({ Size = UDim2.new(1, -RIGHT_X - 260, 0, 20), Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 + 2),
-	Text = "A rough guide from rarity, not a price", Font = Enum.Font.Gotham, TextScaled = false, TextSize = 16,
+local balanceHint = label({ Size = UDim2.new(1, -RIGHT_X - 260, 0, TEXT + 2), Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 + 2),
+	Text = "A rough guide from rarity, not a price", Font = Enum.Font.Gotham, TextScaled = false, TextSize = TEXT,
 	TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = window })
 local readyButton = button({ Name = "Ready", Size = UDim2.fromOffset(230, TAP), Position = UDim2.new(1, -16, 1, -12),
 	AnchorPoint = Vector2.new(1, 1), Text = "Ready", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 22, Parent = window })
@@ -273,7 +278,7 @@ local confirmButton = button({ Name = "Confirm", Size = UDim2.fromOffset(230, TA
 	Parent = lastLook })
 Ui.evenText(confirmButton, 24)
 local partnerConfirm = label({ Size = UDim2.new(1, -460, 0, 24), Position = UDim2.new(0, 12, 1, -12 - TAP / 2 - 12),
-	Text = "", TextScaled = false, TextSize = 18, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 41,
+	Text = "", TextScaled = false, TextSize = TEXT, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 41,
 	Parent = lastLook })
 
 local state = nil -- the last state from the server

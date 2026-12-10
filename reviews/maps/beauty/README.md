@@ -202,3 +202,20 @@ Round 8a (2026-12-10): Magma's far wall much taller (crowns 170-230 studs, stagg
 (edges 3, same total as beauty10b): no better, dropped. The judge: "no clear foreground, middle distance or far
 silhouette". Next: one painted landmark model per map on the horizon (art/tripo_maps: magma_volcano, forest_keep,
 cave_geode; paintings and views made, Tripo jobs waiting for Lemp's go).
+
+## Round 8b: Tripo landmarks (2026-12-10)
+
+Lemp: "landmarks go". tripo2 had no credits (insufficient_balance), so the three jobs ran on Tripo account 1
+(multiview v3.5, hd, 12k faces). Turntables: `art/tripo_maps/<id>/mv35_turntable16_paint.png`.
+
+| Landmark | Tris | phone | shape | paint | fit | keep (mean >= 7) |
+|---|---|---|---|---|---|---|
+| magma_volcano (volcano with a keep and lava falls) | 11868 | 7.0 | 6.0 | 6.0 | 7.0 | no (6.5) |
+| cave_geode (crystal arch) | 11648 | 6.3 | 6.0 | 6.0 | 7.0 | no (6.3) |
+| forest_keep (ruined keep in oaks) | 11932 | 5.3 | 4.3 | 5.0 | 5.7 | no (5.1) |
+
+Mock placement (`scripts/landmark_mock.py`, take mock13): each render composited at the map rim in the spawn view
+and the overview, then the blind map judge. Result vs beauty10b: Forest 3.5 -> 3.5, Magma 3 -> 3, Caves 3.5 -> 3.5;
+the landmarks aspect did not move (5 / 4.5 / 5). Reason: the game cameras look down at the lanes and never see the
+horizon, so a backdrop landmark sits in a corner under the HUD. Not uploaded, not in the game.
+Sheet: `mock13-landmarks-placed.jpg`.

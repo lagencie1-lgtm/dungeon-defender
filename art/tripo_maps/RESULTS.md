@@ -21,3 +21,6 @@
 | forest_rocks_a | mv35c | 5984 | 5.0 / 5.3 / 4.7 / 6.0 | new piece | no |
 | cave_stalagmites | mv35c | 5812 | 6.3 / 6.0 / 5.3 / 6.3 | new piece | no |
 | forest_graves | mv35c | 5842 | 7.0 / 6.0 / 5.3 / 6.0 | new piece | no |
+| magma_volcano | mv35 | 11868 | 7.0 / 6.0 / 6.0 / 7.0 | new piece | no |
+| forest_keep | mv35 | 11932 | 5.3 / 4.3 / 5.0 / 5.7 | new piece | no |
+| cave_geode | mv35 | 11648 | 6.3 / 6.0 / 6.0 / 7.0 | new piece | no |

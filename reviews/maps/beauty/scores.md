@@ -709,3 +709,48 @@
 - fix: Use cool fill on shaded stone and confine the strongest orange bounce to lava banks. Dim crystals beside the lane and give enemies and defenders distinct, readable body values at phone size.
 - fix: Cluster crystals at a few visible fissures using one large shard and smaller satellites. Leave quieter stretches between clusters so the road bends and tower positions have room to read.
 
+
+## mock13 (2026-12-10 12:17, blind Codex judge, gpt-6.2-sol medium, mean of 2 runs)
+
+| Map | ground | landmarks | edges | foliage_props | light | colour | readability | overall | grade (weakest) |
+|---|---|---|---|---|---|---|---|---|---|
+| Cursed Forest | 4.0 | 5.0 | 4.0 | 4.5 | 3.5 | 4.0 | 3.5 | 4.0 | **3.5** |
+| Magma Fortress | 4.0 | 4.5 | 3.0 | 4.0 | 4.0 | 5.0 | 4.5 | 4.0 | **3.0** |
+| Crystal Caves | 4.0 | 5.0 | 3.5 | 4.0 | 4.0 | 4.0 | 3.5 | 4.0 | **3.5** |
+
+**Cursed Forest**, weakest: Readability. The road sometimes reads as leftover space between props, and monsters and defenders compete for the same bright silhouettes on a phone.
+- flaw: Picture 4, mid-fight bend: foreground leaves cover the road edge, while yellow-green figures and orange figures merge into the bright scenery at phone size.
+- flaw: Picture 2, first lane: the bright stone strips look more like the main route than the dirt between them. The dirt and grass meet in a hard seam.
+- flaw: Picture 3, overview: the same bright green crowns ring the clearing at nearly the same density. The forest reads as a perimeter hedge, with no visible sky or distant canopy to give it depth.
+- flaw: Picture 1, spawn: brick, grass, foliage and characters all catch similarly strong highlights. The forest feels evenly lit despite its canopy, and the orange and lime accents compete with the action.
+- flaw: Picture 5, portal approach: the pale block arch interrupts the view down the lane, and the saturated pink portal glow flattens the stonework around it.
+- fix: Clear the inside of the mid-lane bend of foreground branches and tall props. Give enemies dark feet and compact silhouettes, and give defenders a consistent low stone base so kids can tell them apart at a glance.
+- fix: Paint a continuous warm, mid-value dirt road from gate to portal. Blend the shoulders with worn grass, leaf litter and compacted earth, and darken the bordering stone so it stops suggesting a second route.
+- fix: Rebuild the portal approach as a low, root-wrapped stone threshold with a clear view down the lane. Confine the violet glow to the opening and a narrow rim of nearby stone.
+- fix: Cool and darken the canopy shadows, then break the light into a few broad warm patches across the road. Turn down the lime and orange highlights on scenery so moving figures carry the brightest accents during combat.
+- fix: Replace the uniform tree border with staggered groves of different heights. Leave gaps that reveal cooler distant silhouettes and a little sky from lane height.
+
+**Magma Fortress**, weakest: edges
+- flaw: Picture 3, around the outer rim: the road and towers sit on a dark slab ringed by lava and scattered rock spikes. The boundary reads like the edge of a play mat.
+- flaw: Picture 3, at the center: the repeated square enclosures give the fortress the silhouette of a blockout. The portal in picture 5 gets little architectural framing at the end of the lane.
+- flaw: Picture 2, across the right half: a broad patch of mottled brown ground meets the pale cobbles at a hard seam, with almost no rubble, ash, or wear to join the surfaces.
+- flaw: Pictures 2 and 4, along the road: gold and orange units merge with lava highlights and bright props. Purple units pop, but enemies and defenders take a second look to sort out.
+- flaw: Picture 1, across the spawn courtyard: lava, rocks, rooftops, and units all catch similarly hot highlights. The distant cliffs feel almost as close as the foreground, flattening the scene.
+- fix: Build a layered caldera around the perimeter with a near basalt shelf, a deeper lava channel, and distant broken cliffs fading into ash haze. Show a strip of smoky sky from the spawn view.
+- fix: Give the lane two distinct ends. Build a broad iron-toothed entry gate and seat the portal in a tall split-basalt arch with a cool violet core that reads in the overview.
+- fix: Paint the road as one continuous light-value ribbon with large worn stones. Blend its shoulders into the ash with broken curb stones, grit, and soot, and keep the open ground in broad, quiet value shapes.
+- fix: Clear bright props from the lane shoulders and group them at cliff bases and wall corners. Give enemies dark, chunky silhouettes and defenders a consistent cool accent so the teams separate at phone size.
+- fix: Use cool overhead light to reveal the road and masonry, with orange bounce concentrated near lava. Darken the side walls and soften distant rock highlights so the playable route holds the strongest contrast.
+
+**Crystal Caves**, weakest: Edges. The overview makes the cave look like a playfield outlined with crystals instead of a chamber carved into rock.
+- flaw: Picture 3, around the perimeter. The evenly scattered crystal clusters trace the edge of the playfield, with broad stretches of purple rock beyond them and little sense of how the cavern continues.
+- flaw: Pictures 2 and 4, along the road. The orange surface repeats the same mottled texture, and its abrupt seams against the cyan channel and purple paving make the materials look like separate strips.
+- flaw: Pictures 1 and 5, at the spawn and portal approach. Bright cyan, violet and orange compete at similar intensity, while broad, even lighting flattens the space between foreground and background.
+- flaw: Pictures 2 and 4, beside the lane. The green and yellow creatures and the orange defenses overlap in warm light, and their chunky silhouettes are hard to tell apart at phone size.
+- flaw: Pictures 3 and 5, at the right-hand bend. The portal has a readable pink center, but the surrounding crystals compete with its outline and leave the destination without a distinctive silhouette.
+- fix: Break up the crystal border with large, irregular cave walls and overhangs. Leave a few recesses that recede into cool darkness, and concentrate the largest crystal clusters at selected rock formations.
+- fix: Give the road a continuous, lighter center and darker worn shoulders. Paint dust, embedded stones and fractured rock into the transitions where the lane meets paving and water.
+- fix: Dim most cyan and violet emitters. Place a few warm pools of light along the road, deepen shadows under ledges and use cool haze in the far recesses to show the chamber's depth.
+- fix: Clear small crystals and props from the lane shoulders near turns and combat clusters. Give defenders broad, dark bases so their silhouettes stay distinct from monsters against the road.
+- fix: Frame the portal with a tall, asymmetrical split-rock arch, then clear the brightest nearby crystals so its opening reads as the destination from the overview.
+

@@ -113,7 +113,8 @@ def sheet(unit):
         kit = os.path.join(d, "game", "tripo.fbx")
         if not os.path.exists(kit):
             continue
-        h = HEIGHT.get(look) or float(re.search(r"HEIGHT ([\d.]+)", open(os.path.join(d, "log.md")).read()).group(1))
+        m = re.search(r"HEIGHT ([\d.]+)", open(os.path.join(d, "log.md")).read())
+        h = HEIGHT.get(look) or (float(m.group(1)) if m else __import__("skin_game").SPEC[look][0])   # (two-crossbow looks log MUZZLES, no HEIGHT)
         a = phone(live_kit(look), h, os.path.join(work, f"{look}_live_phone.png")) if live_kit(look) else None
         b = phone(kit, h, os.path.join(work, f"{look}_unit_phone.png"))
         rows.append((look, a, b, os.path.join(d, "view_front.png")))

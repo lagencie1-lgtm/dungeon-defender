@@ -1,0 +1,56 @@
+{
+ "tower_storm_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 8.0,
+    "framing": 7.0,
+    "shape": 7.0,
+    "colour": 8.0
+   },
+   "total": 30.0,
+   "flaws": [
+    "The 90\u00b0 view loses the lightning symbol, and the rear bolts are too thin to carry the read at phone size. Add a broad gold zigzag to the blank flank and thicken the secondary bolts so the tower reads as Storm through the full turn.",
+    "The phone render leaves a large dead area above the crystal, and the steep angle makes the obelisk look squat. Recenter the subject higher, tighten the crop, and lower the camera pitch slightly while keeping the full base visible.",
+    "The crystal's broad pale highlight washes the storm teal toward mint. Deepen the teal midtones and confine the brightest cyan to a few facet edges so the cap reads clearly above the gold claws."
+   ]
+  }
+ },
+ "tower_storm_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 5.7,
+    "framing": 7.3,
+    "shape": 7.0,
+    "colour": 7.3
+   },
+   "total": 27.3,
+   "flaws": [
+    "The gameplay angle shows a thin lightning slash, while several turntable angles show almost bare stone. Put a broad, clean gold zigzag on each main face and orient one toward the gameplay camera.",
+    "The two crown prongs collapse into a single lump in side views. Give the crown four evenly spaced, outward-hooked prongs so it keeps a forked silhouette as the model turns.",
+    "The orb reads as a small, dark turquoise bead under the heavy gold cage. Enlarge it by about 15%, brighten its upper teal facets, and trim the gold to short claws that leave most of the gem exposed."
+   ]
+  }
+ },
+ "tower_storm_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.3,
+    "framing": 7.7,
+    "shape": 7.0,
+    "colour": 7.0
+   },
+   "total": 29.0,
+   "flaws": [
+    "The gold hoops cut across the lightning inlays on the sides and back, breaking the bolt into scraps at phone size. Route the hoops behind the stone faces and keep one bold, uninterrupted bolt visible on each face.",
+    "The crown claws look blunt, and one overlaps the center of the orb in profile. Taper both claws to sharper tips and flare them outward to keep more of the orb visible through the turntable.",
+    "The gold reads as pale ochre and the orb looks milky at the gameplay angle. Deepen the warm gold midtones, darken the upper stone toward charcoal, and give the orb a saturated teal body with one crisp cyan highlight."
+   ]
+  }
+ }
+}

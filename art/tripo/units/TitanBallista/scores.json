@@ -1,0 +1,56 @@
+{
+ "tower_ballista_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.0,
+    "framing": 6.3,
+    "shape": 5.0,
+    "colour": 7.0
+   },
+   "total": 24.3,
+   "flaws": [
+    "The raised inner bow arms crowd the center and fill the triangular gaps that define the concept. Flatten the arms and use two taut diagonal ropes to restore those gaps when viewed head-on.",
+    "At the game camera angle, the bolt head gets lost against the pale rope and trim. Enlarge it, push it forward past the bow, and give it a bright ivory face with a warm gold underside.",
+    "The tower sits low and right in the phone render, with too much empty space above it. Recenter the subject and tighten the crop by about 15%, keeping both bow tips and the full stone base visible."
+   ]
+  }
+ },
+ "tower_ballista_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.7,
+    "framing": 6.3,
+    "shape": 5.0,
+    "colour": 7.0
+   },
+   "total": 25.0,
+   "flaws": [
+    "The bow arms fold into a steep chevron that crowds the bolt head in the front and phone views. Widen and flatten the bow arc, then move the central fittings outward so the bolt has a clear silhouette.",
+    "The timber stand and stone plinth pull attention away from the launcher, and the wide crop makes the whole tower small on screen. Bulk up the armored stock, shorten the stand slightly, and tighten the phone crop while keeping the bolt tip and full base visible.",
+    "The rims and rivets read as dull tan in the phone view, and the runes fade into the red plates. Brighten the metal to pale white-gold, push the broad plates toward rose-magenta, and make the main rune marks slightly thicker."
+   ]
+  }
+ },
+ "tower_ballista_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.3,
+    "framing": 6.7,
+    "shape": 6.3,
+    "colour": 7.0
+   },
+   "total": 26.3,
+   "flaws": [
+    "The two launchers merge into a tangle of bow arms and fletching at phone size. Widen the gap between the inner arms and shorten the exposed rear fletching until both launchers read separately from the game camera.",
+    "The tower sits low in the frame and leaves a large dead band above it. Raise the tower in the crop and zoom in slightly, keeping a clear margin around the bolt tips and stone base.",
+    "The bolt heads read as small ivory spikes, and the rose-magenta plates blend into the reddish stocks. Broaden both heads, paint in a warm gold shadow facet and a near-white highlight, then carry a thicker white-gold rim around the main armour plates."
+   ]
+  }
+ }
+}

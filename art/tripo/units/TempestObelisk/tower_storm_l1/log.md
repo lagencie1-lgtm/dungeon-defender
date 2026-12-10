@@ -1,0 +1,3 @@
+- skin TempestObelisk: views sheet by gpt-6.2-sol (medium) from tower_storm_l1/views_sheet.png
+- 2026-12-10 17:29 TempestObelisk tower_storm_l1 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260c6-114b-7e5f-9ccf-6386698d42f1 model 01a260c8-2150-7d2e-be3d-3f023c7ade2c -> tripo.glb
+- game-ready: KIT tripo tris 19524 texture (4096, 4096) scale 5.7049 size (5.08, 5.705, 5.2); MUZZLE Vector3.new(0.00, 4.68, 0.00) TOP [-0.06, 5.2, -0.22] HEIGHT 5.20; 19524 tris

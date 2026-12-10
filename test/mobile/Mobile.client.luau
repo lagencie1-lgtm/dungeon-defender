@@ -67,7 +67,7 @@ local function assertGround(name)
 				return false
 			end
 			local tint = workspace.Terrain:GetMaterialColor(material)
-			local expected = GroundLooks.Tint(texture)
+			local expected = GroundLooks.Tint(texture, theme) -- (per-theme tints since the map beauty pass, PR #21)
 			if math.max(math.abs(tint.R - expected.R), math.abs(tint.G - expected.G), math.abs(tint.B - expected.B)) > 0.012 then
 				return false
 			end

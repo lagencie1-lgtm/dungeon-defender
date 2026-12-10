@@ -38,7 +38,7 @@ Never tradeable: gems, gold, scrap, dust, game passes, heroes, towers, free look
    can't be read on a live server). No trading for Robux or anything outside the game.
 
 ## Still to do
-- The Plaza place itself: Lemp makes it in Creator Hub (Max Players 24), id into `Config.PlazaPlaceId`, publish to it.
+- The Plaza place exists (96475754054201, made in Studio Asset Manager); publish.ps1 now publishes to both places. Max Players 24 is set by Lemp in Creator Hub.
 - Plaza art (stalls, a fountain, trade booths) with the Tripo + Codex workflow; for now the Plaza runs the Keep hub
   and its map pads send you back to the game.
 - Painted icons `trade` and `book` (drawn stand-ins now).

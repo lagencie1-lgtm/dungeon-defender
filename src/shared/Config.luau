@@ -25,10 +25,10 @@ Config.OutpostCenter = Vector3.new(0, 0, 1600) -- the hub, far from the battlefi
 -- which hub: "Keep" (the Watch Keep, 2026-11-22, layout in HubLayout.luau) or "Meadow" (the old open meadow)
 Config.HubVersion = "Keep"
 -- The Trading Plaza (Lemp 2026-12-10, card: "Plaza place plus trade anywhere"): its own place in this game, same
--- code, up to 24 players, no runs (server/Plaza.luau). 0 = not made yet: the Plaza button stays hidden.
--- MainPlaceId 0 = the game's start place, looked up at run time.
-Config.PlazaPlaceId = 0
-Config.MainPlaceId = 0
+-- code, up to 24 players, no runs (server/Plaza.luau). Made 2026-12-10 in Studio (Asset Manager). 0 = hides the Plaza button.
+-- MainPlaceId = the game's start place (0 = look it up at run time).
+Config.PlazaPlaceId = 96475754054201
+Config.MainPlaceId = 125515071632433
 
 -- the camera at a run's start (src/client/RunCamera.client.luau): degrees down, studs from the hero, and how far above
 -- the hero it aims (raised, the hero sits lower on the screen and more of what is ahead shows). Was 42, 20.5, 0;

@@ -8,7 +8,9 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
+local HttpService = game:GetService("HttpService")
 local Items = require(ReplicatedStorage.Shared.Items)
+local Loot = require(ReplicatedStorage.Shared.Loot)
 local Config = require(ReplicatedStorage.Shared.Config)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local Art = require(ReplicatedStorage.Shared.Art)
@@ -342,10 +344,14 @@ label({ Size = UDim2.fromOffset(200, 36), Position = UDim2.fromOffset(16, 10), T
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
 local countLabel = label({ Size = UDim2.fromOffset(90, 26), Position = UDim2.fromOffset(176, 16), Text = "0/60",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, ZIndex = 31, Parent = panel })
-local goldLabel = label({ Size = UDim2.fromOffset(isTouch and 120 or 180, 28), Position = UDim2.fromOffset(isTouch and 280 or 300, 14), Text = "0 gold",
+local goldLabel = label({ Size = UDim2.fromOffset(isTouch and 100 or 120, 28), Position = UDim2.fromOffset(isTouch and 262 or 276, 14), Text = "0 gold",
 	TextColor3 = Ui.GOLD, ZIndex = 31, Parent = panel })
-local scrapLabel = label({ Size = UDim2.fromOffset(isTouch and 100 or 120, 28), Position = UDim2.fromOffset(isTouch and 404 or 480, 14), Text = "0 scrap",
+local scrapLabel = label({ Size = UDim2.fromOffset(isTouch and 90 or 110, 28), Position = UDim2.fromOffset(isTouch and 366 or 400, 14), Text = "0 scrap",
 	TextColor3 = Ui.SCRAP, ZIndex = 31, Parent = panel })
+-- the Legends book (named Legendaries and boss weapons, where each drops): opens over the backpack, below
+local bookButton = button({ Name = "Legends", Size = UDim2.fromOffset(isTouch and 112 or 86, isTouch and TAP or 30),
+	Position = UDim2.fromOffset(isTouch and 464 or 516, isTouch and 8 or 15), Text = "Legends",
+	BackgroundColor3 = Color3.fromRGB(150, 100, 40), ZIndex = 31, Parent = panel })
 local closeButton = button({ Size = UDim2.fromOffset(TAP, TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
@@ -407,7 +413,7 @@ paintSets()
 
 -- auto-salvage: off, Common, Common and Uncommon (worse than what you wear only)
 local AUTO_TEXT = { [0] = "Auto-salvage: off", [1] = "Auto-salvage: Common", [2] = "Auto-salvage: Uncommon" }
-local autoButton = button({ Size = UDim2.fromOffset(isTouch and 200 or 150, isTouch and TAP or 30),
+local autoButton = button({ Size = UDim2.fromOffset(isTouch and 148 or 150, isTouch and TAP or 30),
 	Position = UDim2.new(1, isTouch and -12 - TAP - 8 or -64, 0, isTouch and 8 or 15), AnchorPoint = Vector2.new(1, 0),
 	Text = AUTO_TEXT[player:GetAttribute("AutoSalvage") or 0], BackgroundColor3 = Color3.fromRGB(70, 60, 50), ZIndex = 31, Parent = panel })
 autoButton.TextScaled = true
@@ -443,9 +449,14 @@ local dSlot = make("Frame", { Size = UDim2.fromOffset(84, 84), Position = UDim2.
 	Visible = false, ZIndex = 32, Parent = detail }, { corner(10), stroke(Ui.GOLD, 3) })
 local dPicture = make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5),
 	ScaleType = Enum.ScaleType.Fit, ZIndex = 33, Parent = dSlot })
-local dName = label({ Size = UDim2.new(1, -114, 0, 52), Position = UDim2.fromOffset(104, 10), Text = "Pick an item",
+-- the reroll forge (shared/Loot): top right of the details, beside the name
+local REROLL_W = isTouch and TAP + 16 or 76
+local rerollButton = button({ Name = "Reroll", Size = UDim2.fromOffset(REROLL_W, isTouch and TAP or 36),
+	Position = UDim2.new(1, -10, 0, 10), AnchorPoint = Vector2.new(1, 0), Text = "Reroll",
+	BackgroundColor3 = Color3.fromRGB(90, 70, 130), Visible = false, ZIndex = 32, Parent = detail })
+local dName = label({ Size = UDim2.new(1, -114 - REROLL_W - 6, 0, 52), Position = UDim2.fromOffset(104, 10), Text = "Pick an item",
 	TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 32, Parent = detail })
-local dRarity = label({ Size = UDim2.new(1, -114, 0, 20), Position = UDim2.fromOffset(104, 66), Text = "",
+local dRarity = label({ Size = UDim2.new(1, -114 - (isTouch and REROLL_W + 6 or 0), 0, 20), Position = UDim2.fromOffset(104, 66), Text = "",
 	Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 32, Parent = detail })
 -- (touch: 21 x 0.53 = 11 px text on the smallest phone)
 local dStats = label({ Size = UDim2.new(1, -20, 0, isTouch and 404 - 104 - 10 - TAP - 8 or 140), Position = UDim2.fromOffset(10, 104), Text = "",
@@ -479,17 +490,20 @@ local function equippedIn(slot)
 end
 
 local refresh -- defined below
+local afterRefresh = nil -- (the reroll forge closes when another item is picked: set below)
 
 local function showDetail()
 	local item = selectedId and findItem(selectedId)
 	salvageArmed = nil
 	equipButton.Visible, upgradeButton.Visible, salvageButton.Visible = item ~= nil, item ~= nil, item ~= nil
+	rerollButton.Visible = item ~= nil and item.rarity >= Loot.RerollMinRarity
 	if not item then
 		dSlot.Visible = false
 		dName.Text = "Pick an item"
 		dName.TextColor3 = Color3.new(1, 1, 1)
 		dRarity.Text = ""
-		dStats.Text = "Click an item to see it.\nWeapons drop from monsters, and every boss drops a Victory Chest and shows its own weapon."
+		dStats.Text = "Click an item to see it.\nWeapons drop from monsters, and every boss drops a Boss Chest and its own weapon."
+			.. "\nThe Legends button shows the named Legendaries and where they drop."
 		return
 	end
 	local r = rarityOf(item)
@@ -500,13 +514,24 @@ local function showDetail()
 	dSlot:FindFirstChildOfClass("UIStroke").Color = r.Color
 	dName.Text = Items.DisplayName(item)
 	dName.TextColor3 = r.Color
-	dRarity.Text = r.Name .. " " .. item.slot .. " · item level " .. item.ilvl
+	dRarity.Text = (item.named and "Named " or "") .. r.Name .. " " .. item.slot .. " · item level " .. item.ilvl
+		.. ((item.named or item.boss) and (" · " .. Items.AwakenText(item)) or "")
 	dRarity.TextColor3 = r.Color
 
-	-- each stat, compared with what you wear in that slot now
+	-- each stat, compared with what you wear in that slot now. The +level belongs to the slot: the item is shown
+	-- with the +level it would carry once worn.
 	local current = equippedIn(item.slot)
 	local isOn = current and current.id == item.id
+	local shown = item
+	if current and not isOn and (current.plus or 0) > (item.plus or 0) then
+		shown = table.clone(item)
+		shown.plus = Items.CarriedPlus(item, current)
+	end
 	local lines = {}
+	local named = item.named and Loot.Named[item.named]
+	if named then
+		table.insert(lines, string.format('<font color="#%s"><b>%s</b></font>', named.Color:ToHex(), named.Text))
+	end
 	if item.slot == "Weapon" then
 		local w = Items.WeaponTypes[item.base]
 		if w then
@@ -514,7 +539,7 @@ local function showDetail()
 		end
 	end
 	for _, stat in Items.StatOrder do
-		local v = Items.StatValue(item, stat)
+		local v = Items.StatValue(shown, stat)
 		local old = current and not isOn and Items.StatValue(current, stat) or v
 		if v > 0 or old > 0 then
 			local diff = v - old
@@ -528,6 +553,9 @@ local function showDetail()
 	end
 	if current and not isOn then
 		table.insert(lines, '<font color="#b8b0d0">Compared with: ' .. Items.DisplayName(current) .. "</font>")
+		if shown ~= item then
+			table.insert(lines, '<font color="#ffd246">Keeps your +' .. shown.plus .. " when you put it on</font>")
+		end
 	end
 	dStats.Text = table.concat(lines, "\n")
 
@@ -649,6 +677,9 @@ function refresh()
 	end
 	totalsLabel.Text = #parts > 0 and ("Your gear: " .. table.concat(parts, "  ·  ")) or "Your gear gives no bonus yet"
 	showDetail()
+	if afterRefresh then
+		afterRefresh()
+	end
 end
 
 for slot, box in slotBoxes do
@@ -716,8 +747,9 @@ local function act(remote, okText)
 	end
 	local ok, result = remote:InvokeServer(selectedId)
 	if ok then
-		if okText then
-			toast(okText(result), Ui.GOLD)
+		local text = okText and okText(result)
+		if text then
+			toast(text, Ui.GOLD)
 		end
 		Ui.playSound("Coin")
 	else
@@ -726,7 +758,9 @@ local function act(remote, okText)
 end
 
 equipButton.Activated:Connect(function()
-	act(Remotes.EquipGear)
+	act(Remotes.EquipGear, function(moved)
+		return moved and ("Your +" .. tostring(moved) .. " moved to it") or nil
+	end)
 end)
 upgradeButton.Activated:Connect(function()
 	act(Remotes.UpgradeGear, function(plus)
@@ -750,6 +784,259 @@ salvageButton.Activated:Connect(function()
 	selectedId = nil
 end)
 
+-------------------------------------------------------------------------------
+-- reroll forge (shared/Loot): pay gold and scrap, see 3 new rolls, keep one of them or the old numbers.
+-- Gold and scrap only: never gems or Robux (no paid luck).
+-------------------------------------------------------------------------------
+local OPTION_H = isTouch and TAP or 52
+local forge = make("Frame", { Name = "Forge", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.PANEL, Visible = false,
+	ZIndex = 40, Parent = detail }, { corner(12), stroke(Color3.fromRGB(150, 120, 220), 3) })
+local forgeTitle = label({ Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOffset(10, 8), Text = "Reroll forge",
+	TextColor3 = Color3.fromRGB(200, 180, 255), ZIndex = 41, Parent = forge })
+local forgeInfo = label({ Size = UDim2.new(1, -20, 0, 34), Position = UDim2.fromOffset(10, 40), Text = "", Font = Enum.Font.Gotham,
+	TextWrapped = true, ZIndex = 41, Parent = forge })
+local forgeButtons = {}
+for i = 0, Loot.RerollOptions do
+	local b = button({ Name = "Option" .. i, Size = UDim2.new(1, -20, 0, OPTION_H), Position = UDim2.fromOffset(10, 80 + i * (OPTION_H + 6)),
+		Text = "", RichText = true, BackgroundColor3 = Color3.fromRGB(70, 55, 90), ZIndex = 41, Parent = forge })
+	forgeButtons[i] = b
+end
+local forgeItemId, forgeOptions = nil, nil
+
+local function statsLine(item, stats)
+	local copy = table.clone(item)
+	copy.stats = stats
+	local parts = {}
+	for _, stat in Items.StatOrder do
+		local v = Items.StatValue(copy, stat)
+		if v > 0 then
+			table.insert(parts, string.format("+%.1f%% %s", v, Items.Stats[stat].Name))
+		end
+	end
+	return table.concat(parts, " · "), Items.Might({ copy })
+end
+
+-- stage 1: the price and a Reroll button; stage 2 (options): the old numbers and the new rolls
+local function paintForge()
+	local item = forgeItemId and findItem(forgeItemId)
+	if not item then
+		forge.Visible = false
+		return
+	end
+	if not forgeOptions then
+		local gold, scrap = Loot.RerollCost(item)
+		forgeTitle.Text = "Reroll forge"
+		forgeInfo.Text = string.format("New numbers for your %s. You see %d rolls and keep the one you like, or the old one.",
+			item.name, Loot.RerollOptions)
+		forgeButtons[0].Text = string.format("Reroll: %d gold, %d scrap", gold, scrap)
+		local canPay = (player:GetAttribute("Gold") or 0) >= gold and (player:GetAttribute("Scrap") or 0) >= scrap
+		forgeButtons[0].BackgroundColor3 = canPay and Color3.fromRGB(120, 90, 170) or Color3.fromRGB(70, 70, 80)
+		forgeButtons[1].Text = "Cancel"
+		forgeButtons[1].BackgroundColor3 = Color3.fromRGB(110, 60, 60)
+		for i = 0, Loot.RerollOptions do
+			forgeButtons[i].Visible = i <= 1
+		end
+		return
+	end
+	forgeTitle.Text = "Pick one"
+	forgeInfo.Text = "Tap the roll to keep. The top one keeps the numbers you have."
+	local oldText, oldMight = statsLine(item, item.stats)
+	forgeButtons[0].Text = "Keep: " .. oldText
+	forgeButtons[0].BackgroundColor3 = Color3.fromRGB(70, 70, 80)
+	for i = 1, Loot.RerollOptions do
+		local text, might = statsLine(item, forgeOptions[i])
+		local diff = might - oldMight
+		forgeButtons[i].Text = text .. string.format(diff >= 0 and '  <font color="#66ff77">(+%d)</font>' or '  <font color="#ff7777">(%d)</font>', diff)
+		forgeButtons[i].BackgroundColor3 = Color3.fromRGB(70, 55, 90)
+		forgeButtons[i].Visible = true
+	end
+	forgeButtons[0].Visible = true
+end
+
+local function openForge(id)
+	forgeItemId, forgeOptions = id, nil
+	-- already paid for this one (the rolls wait for you, even after leaving): straight to the picking
+	if player:GetAttribute("ForgePending") == id then
+		local ok, options = Remotes.RerollGear:InvokeServer(id)
+		if ok and type(options) == "table" then
+			forgeOptions = options
+		end
+	end
+	forge.Visible = true
+	Ui.pop(forge, 0.9)
+	paintForge()
+end
+
+for i = 0, Loot.RerollOptions do
+	forgeButtons[i].Activated:Connect(function()
+		if not forgeItemId then
+			return
+		end
+		if not forgeOptions then
+			if i == 1 then
+				forge.Visible = false -- Cancel
+				return
+			end
+			local ok, result = Remotes.RerollGear:InvokeServer(forgeItemId)
+			if ok and type(result) == "table" then
+				forgeOptions = result
+				Ui.playSound("Coin")
+				paintForge()
+			else
+				toast(result or "Can't reroll", Ui.BAD)
+			end
+			return
+		end
+		local ok, result = Remotes.PickReroll:InvokeServer(forgeItemId, i)
+		forge.Visible = false
+		forgeItemId, forgeOptions = nil, nil
+		if ok then
+			toast(i == 0 and "Kept the old numbers" or "New numbers forged!", Ui.GOLD)
+		else
+			toast(result or "Can't do that", Ui.BAD)
+		end
+	end)
+end
+rerollButton.Activated:Connect(function()
+	if selectedId then
+		openForge(selectedId)
+	end
+end)
+-- (a new item picked closes the forge: it belongs to one item)
+afterRefresh = function()
+	if forge.Visible and forgeItemId ~= selectedId then
+		forge.Visible = false
+	end
+end
+panel:GetPropertyChangedSignal("Visible"):Connect(function()
+	if not panel.Visible then
+		forge.Visible = false
+	end
+end)
+Ui.Gamepad.Panel(forge, { default = forgeButtons[0], close = function()
+	-- (B while picking keeps the old numbers: the rolls stay until one is picked, so nothing is lost)
+	forge.Visible = false
+end })
+
+-------------------------------------------------------------------------------
+-- the Legends book: every named Legendary and boss weapon, where it drops, how close you are, how awakened
+-------------------------------------------------------------------------------
+local book = make("Frame", { Name = "LegendsBook", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.DARK, Visible = false,
+	ZIndex = 50, Parent = panel }, { corner(18), stroke(Ui.GOLD, 3) })
+label({ Size = UDim2.fromOffset(300, 36), Position = UDim2.fromOffset(16, 10), Text = "Legends", TextXAlignment = Enum.TextXAlignment.Left,
+	ZIndex = 51, Parent = book })
+local bookCount = label({ Size = UDim2.fromOffset(260, 26), Position = UDim2.fromOffset(150, 16), Text = "", Font = Enum.Font.Gotham,
+	TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 51, Parent = book })
+local bookClose = button({ Size = UDim2.fromOffset(TAP, TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 51, Parent = book })
+local ROW_H = isTouch and 104 or 84
+local bookList = make("ScrollingFrame", { Size = UDim2.new(1, -32, 1, -(TAP + 24)), Position = UDim2.fromOffset(16, TAP + 16),
+	BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6, AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	CanvasSize = UDim2.new(), ZIndex = 51, Parent = book }, {
+	make("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
+})
+
+local function bookData()
+	local ok, data = pcall(function()
+		return HttpService:JSONDecode(player:GetAttribute("LegendsBook") or "{}")
+	end)
+	data = ok and type(data) == "table" and data or {}
+	return data.found or {}, data.hunt or {}
+end
+
+-- the most awakened one you carry of a named Legendary or boss weapon (nil = none)
+local function bestCopy(match)
+	local best = nil
+	for _, item in inventory do
+		if match(item) and (not best or (item.awaken or 0) > (best.awaken or 0)) then
+			best = item
+		end
+	end
+	return best
+end
+
+local function bookRow(order, entry)
+	local have = entry.have
+	local color = have and entry.color or Color3.fromRGB(120, 110, 100)
+	local row = make("Frame", { Size = UDim2.new(1, -8, 0, ROW_H), BackgroundColor3 = have and Ui.PANEL or Color3.fromRGB(48, 38, 30),
+		LayoutOrder = order, ZIndex = 52, Parent = bookList }, { corner(10), stroke(color, have and 2 or 1) })
+	local slot = make("Frame", { Size = UDim2.fromOffset(ROW_H - 16, ROW_H - 16), Position = UDim2.fromOffset(8, 8),
+		BackgroundColor3 = color:Lerp(Color3.fromRGB(30, 24, 36), 0.7), ZIndex = 53, Parent = row }, { corner(8) })
+	local picture = itemPicture(slot, { base = entry.base }, { Size = UDim2.new(1, -8, 1, -8), Position = UDim2.fromOffset(4, 4), ZIndex = 54 })
+	if not have then
+		picture.ImageColor3 = Color3.fromRGB(40, 35, 30) -- a dark outline until it is found
+	end
+	local x = ROW_H + 2
+	label({ Size = UDim2.new(0.55, -x, 0, isTouch and 30 or 26), Position = UDim2.fromOffset(x, 6), Text = entry.name, TextColor3 = color,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 53, Parent = row })
+	label({ Size = UDim2.new(0.45, -12, 0, isTouch and 26 or 22), Position = UDim2.new(0.55, 0, 0, 8), Text = entry.status,
+		TextColor3 = have and Ui.GOLD or Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 53, Parent = row })
+	label({ Size = UDim2.new(1, -x - 10, 0, isTouch and 28 or 22), Position = UDim2.fromOffset(x, isTouch and 40 or 34), Text = entry.effect,
+		Font = Enum.Font.Gotham, TextColor3 = Color3.new(1, 1, 1), TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true,
+		ZIndex = 53, Parent = row })
+	label({ Size = UDim2.new(1, -x - 10, 0, isTouch and 26 or 20), Position = UDim2.fromOffset(x, isTouch and 72 or 58), Text = entry.source,
+		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 53, Parent = row })
+end
+
+local function refreshBook()
+	for _, child in bookList:GetChildren() do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
+	local found, hunt = bookData()
+	local haveCount, total = 0, 0
+	for i, id in Loot.NamedOrder do
+		local n = Loot.Named[id]
+		local copy = bestCopy(function(item)
+			return item.named == id
+		end)
+		local wins = hunt[n.Map .. "/" .. n.Difficulty] or 0
+		local status = found[id] and (copy and Items.AwakenText(copy) or "Found")
+			or string.format("Hunt: %d of %d wins", wins, Loot.NamedSureBy)
+		bookRow(i, { have = found[id] == true, color = n.Color, base = n.Base, name = n.Name, status = status,
+			effect = n.Slot .. ": " .. n.Text, source = Loot.SourceText(id) })
+		total += 1
+		haveCount += found[id] and 1 or 0
+	end
+	for i, bossName in Loot.BossOrder do
+		local reward = Config.BossRewards[bossName]
+		local weapon = reward and Items.WeaponTypes[reward.Item]
+		if weapon then
+			local copy = bestCopy(function(item)
+				return item.boss == bossName and not item.named
+			end)
+			local first = player:GetAttribute("BossFirst_" .. bossName) == true
+			local meter = player:GetAttribute("BossMeter_" .. bossName) or 0
+			bookRow(#Loot.NamedOrder + i, { have = first, color = Items.Rarities[reward.Rarity].Color, base = reward.Item,
+				name = weapon.Name, status = copy and Items.AwakenText(copy) or (first and "Found" or "Not yet"),
+				effect = "Weapon: " .. weapon.Text,
+				source = Loot.BossSource(bossName) .. (first and string.format(" (meter %d/%d)", meter, reward.Meter) or "") })
+			total += 1
+			haveCount += first and 1 or 0
+		end
+	end
+	bookCount.Text = haveCount .. "/" .. total .. " found · " .. Loot.AwakenText
+end
+
+local function toggleBook()
+	book.Visible = not book.Visible
+	if book.Visible then
+		Ui.pop(book, 0.9)
+		refreshBook()
+	end
+end
+bookButton.Activated:Connect(toggleBook)
+bookClose.Activated:Connect(toggleBook)
+player:GetAttributeChangedSignal("LegendsBook"):Connect(function()
+	if book.Visible then
+		refreshBook()
+	end
+end)
+Ui.Gamepad.Panel(book, { closeButton = bookClose, close = function()
+	book.Visible = false
+end })
+
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
 		return
@@ -765,7 +1052,7 @@ end)
 -- Victory Chest reveal
 -------------------------------------------------------------------------------
 local chestPanel = make("Frame", {
-	Size = UDim2.fromOffset(440, 420),
+	Size = UDim2.fromOffset(440, 448),
 	Position = UDim2.fromScale(0.5, 0.47),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
@@ -785,7 +1072,7 @@ local chestRarity = label({ Size = UDim2.new(1, -40, 0, 22), Position = UDim2.fr
 	ZIndex = 42, Parent = chestPanel })
 local chestName = label({ Size = UDim2.new(1, -40, 0, 36), Position = UDim2.fromOffset(20, 250), Text = "",
 	Font = Enum.Font.GothamBlack, ZIndex = 42, Parent = chestPanel })
-local chestStats = label({ Size = UDim2.new(1, -48, 0, 46), Position = UDim2.fromOffset(24, 290), Text = "",
+local chestStats = label({ Size = UDim2.new(1, -48, 0, 72), Position = UDim2.fromOffset(24, 290), Text = "",
 	Font = Enum.Font.Gotham, TextWrapped = true, ZIndex = 42, Parent = chestPanel })
 local chestOk = button({ Size = UDim2.fromOffset(200, 48), Position = UDim2.new(0.5, 0, 1, -24), AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundColor3 = Color3.fromRGB(100, 60, 170), Text = "Nice!", ZIndex = 42, Parent = chestPanel })
@@ -793,13 +1080,17 @@ chestOk.Activated:Connect(function()
 	chestPanel.Visible = false
 end)
 
-Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept)
+-- one reveal at a time (6A: one banner at a time): the boss chest, the boss's weapon, a named Legendary and the
+-- day's bonus chest can all come within seconds; each waits for the one before to close
+local revealQueue = {}
+local revealing = false
+local function reveal(item, kept)
 	local r = rarityOf(item)
 	-- a boss's own reward says whose it is (Config.BossRewards)
 	local boss = item.boss and Config.Enemies[item.boss]
 	-- (a chest from a boss kill is not the end of the run: the rest of the wave still has to be beaten. "VICTORY CHEST"
 	-- made Lemp take it and leave, 2026-12-02, and the Magma win never counted)
-	chestTitle.Text = boss and string.upper(boss.DisplayName .. "'s reward") or "BOSS CHEST"
+	chestTitle.Text = item.named and "NAMED LEGENDARY" or boss and string.upper(boss.DisplayName .. "'s reward") or "BOSS CHEST"
 	chestPanel.Visible = true
 	chestRarity.Text = "..."
 	chestName.Text = ""
@@ -827,16 +1118,44 @@ Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept)
 			table.insert(parts, Items.FormatStat(stat, v))
 		end
 	end
-	chestStats.Text = table.concat(parts, "  ·  ") .. (kept and "" or "\n(backpack full: turned into scrap)")
+	local merged = item.merged
+	local extra = ""
+	if merged and merged.scrap then
+		extra = "\nYours is fully awakened: +" .. merged.scrap .. " scrap"
+	elseif merged then
+		extra = "\nMerged into yours: awakened " .. (merged.awaken or 0) .. "/" .. Items.AwakenSteps
+			.. (merged.lifted and (", now item level " .. merged.lifted) or "")
+	elseif not kept then
+		extra = "\n(backpack full: turned into scrap)"
+	end
+	local named = item.named and Loot.Named[item.named]
+	chestStats.Text = (named and (named.Text .. "\n") or "") .. table.concat(parts, "  ·  ") .. extra
 	Ui.pop(chestName, 1.5)
 	Ui.playSound("Coin")
 	-- closes by itself if nobody taps it
 	local shown = chestName.Text
-	task.delay(7, function()
-		if chestPanel.Visible and chestName.Text == shown then
-			chestPanel.Visible = false
+	local started = os.clock()
+	while chestPanel.Visible and chestName.Text == shown and os.clock() - started < 7 do
+		task.wait(0.1)
+	end
+	chestPanel.Visible = false
+	task.wait(0.3) -- (a breath between two reveals)
+end
+
+Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept)
+	table.insert(revealQueue, { item = item, kept = kept })
+	if revealing then
+		return
+	end
+	revealing = true
+	while #revealQueue > 0 do
+		local entry = table.remove(revealQueue, 1)
+		local ok, err = pcall(reveal, entry.item, entry.kept)
+		if not ok then
+			warn("Chest reveal: " .. tostring(err))
 		end
-	end)
+	end
+	revealing = false
 end)
 
 -- gold earned at the end of a run

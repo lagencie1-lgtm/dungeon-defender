@@ -274,6 +274,21 @@ function GameService.EndGame(won)
 			end
 		end
 	end
+	-- the loot hunt (shared/Loot): the named Legendary of this map and difficulty, the bad-luck count and the next goal.
+	-- A moment later, after the day's bonus chest, so everything this run gave is counted.
+	do
+		local mapId = Config.Maps[State.Get("Map") or ""] and State.Get("Map") or "CursedForest"
+		local level = ItemService.ChestLevel(diff.Id)
+		for _, player in Players:GetPlayers() do
+			player:SetAttribute("NextGoal", "")
+			task.delay(3, function()
+				local ok, err = pcall(ItemService.RunEnded, player, won, mapId, diff.Id, mode == "Campaign", level)
+				if not ok then
+					warn("Run end loot for " .. player.Name .. ": " .. tostring(err))
+				end
+			end)
+		end
+	end
 	GameService.UpdateTrophies()
 	State.Set("EndMeme", Memes.Pick(won and Memes.Win or Memes.Lose))
 	if won then

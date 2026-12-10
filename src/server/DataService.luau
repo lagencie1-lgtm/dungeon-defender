@@ -45,6 +45,9 @@ local function defaultProfile()
 		Heroes = {}, -- [heroId] = { Level, Xp, Points = { Power, Vitality, Command, Engineering } }
 		SelectedHero = "Swordmaster",
 		TowerKills = {}, -- [towerType] = kills its towers landed (tower mastery, Config.TowerMastery)
+		NamedFound = {}, -- [namedId] = true: the Legends book (shared/Loot), kept even if the item is salvaged
+		Hunt = {}, -- ["Map/Difficulty"] = won runs there since its named Legendary last dropped
+		DryRuns = 0, -- won runs in a row without an upgrade (the bad-luck shield, shared/Loot)
 	}
 end
 

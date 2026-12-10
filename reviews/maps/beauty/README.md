@@ -329,3 +329,26 @@ picture 1 = the piece's own painting; keep at a mean of 7). Sheet: `art/tripo_ma
   slab", the outcrop as "two upright boulders with a level moss rim"; the paint is "waxy, soft gradients", the
   cliff's lava "rusty grooves". The fronts (what the battle camera sees on the rise) read well (phone 7-7.7).
 - Not uploaded, not in the game.
+
+## Round 12: the Tripo rim pieces in the game (2026-12-10, Lemp: "upload go")
+
+Uploaded below the keep bar on Lemp's go, as NEW assets (`art/tripo_maps/upload.py`, `FORCED`; ids in
+`map_ids.json`): `map_forest_outcrop` mv35bg (model 78956992131738, paint 87683460151259) and `map_magma_cliff`
+mv35g (model 80402609847839, paint 98321220187839). Placed by the round 7 set-piece code on the rise treads, front to
+the field, scenery only (no collision, Tall: fades over the hero). The map tour now logs the Tall pieces by name, so
+a take proves the new pieces loaded (Forest: 4 outcrops; Magma: 5 cliffs).
+
+Blind judge, 2 runs per take, against beauty14 (the code before this round):
+
+| Take | Change | Forest | Magma | Kept |
+|---|---|---|---|---|
+| beauty14 | before | 3 (edges 3.5, light 3, colour 3) | 3 (edges 3) | |
+| beauty17 | 4 outcrops (9 studs) in the Forest's rotation (10 spots); 5 cliffs (16 studs) on Magma (15 spots) | **3.5-4** (4 runs: 4, 4, 3, 3; edges 3.75, light 4, colour 4, landmarks 5.5) | 3 (edges 3, readability 5) | Forest yes |
+| beauty17b | Magma cliffs at 26 studs | | 3 (edges 3) | no |
+
+- Forest: the grade rose about half a point and nothing fell; within the judge's noise, but the first take since
+  round 7 where it went up. Kept. Sheet: `round12-forest-before-after.jpg` (left beauty14, right beauty17).
+- Magma: the cliffs show in the overview but the judge still reads "broad dark rock and red patches flatten the
+  rim" at both sizes. Taken out of the code and of Art.luau; the asset stays uploaded, unused.
+- Tests on the final code: map tour PASS (beauty17c, 0 failures), autotest no script errors (Forest portal 100),
+  the gamepad "Readable" 8 px captions fail as before (not from this round), ground test PASS 0 of 5707.

@@ -240,6 +240,7 @@ Art.Models = {
 	map_magma_spires = "85491639528099",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
 	map_magma_spires_b = "136083210524687",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
 	map_magma_wall = "103358969518868",   -- (map beauty 2026-12-08: Tripo, art/tripo_maps/map_ids.json)
+	map_forest_outcrop = "78956992131738",   -- (map beauty 2026-12-10 rim piece: Tripo, art/tripo_maps/map_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -469,6 +470,7 @@ Art.Textures = {
 	paint_map_magma_spires = "84238544609792",   -- (map beauty 2026-12-08: its paint)
 	paint_map_magma_spires_b = "128760376619570",   -- (map beauty 2026-12-08: its paint)
 	paint_map_magma_wall = "99567926803608",   -- (map beauty 2026-12-08: its paint)
+	paint_map_forest_outcrop = "87683460151259",   -- (map beauty 2026-12-10: its paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

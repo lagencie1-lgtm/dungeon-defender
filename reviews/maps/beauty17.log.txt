@@ -1,0 +1,31 @@
+[MAPTOUR] 1796933788906 ok MagmaFortress first spot at 9, 2: free, 9 studs from the spawn, 8 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1796933788907 ok MagmaFortress Heart Bastion: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1796933788908 ok MagmaFortress Gate Yard: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1796933788909 ok MagmaFortress Portal Keep: top 3.86..3.99 (wanted 4)
+[MAPTOUR] 1796933788909 ok MagmaFortress Furnace Run: 6 of 6 spots are liquid, surface -1.83..-1.22 (CrackedLava 6)
+[MAPTOUR] 1796933788910 ok MagmaFortress Lava River: 32 of 34 spots are liquid, surface -1.87..-1.16 (dry at 25, -23 (-1.3) 1, CrackedLava 32, Salt 2, dry at -73, -10 (-1.2) 1)
+[MAPTOUR] 1796933788910 ok MagmaFortress placement: 13 things in 5 sets, 0 stand alone 
+[MAPTOUR] 1796933788928 ok MagmaFortress outline: the lane keeps 16 studs from it, 1482 spots of rise checked, least room under the camera's line 2.2 at -2, 96 (20 out, ground 16.4)
+[MAPTOUR] 1796933788928 ok MagmaFortress lane: ground 0.00..3.40, biggest step 1.05 per 2 studs, furthest from the plan 1.25
+[MAPTOUR] 1796933789054 ok MagmaFortress beside the lane (8.5 to 18 studs): 55% of the ground takes a defender, room for about 181
+[MAPTOUR] 1796933789054 MagmaFortress field: A fire is in the way 0%, A wall is in the way 7%, Can't build on the path 21%, The bridge is in the way 1%, The furnace is in the way 1%, The gate is in the way 0%, Too bumpy here 5%, Too close to another defender 1%, Too close to the edge 29%, Too close to the lava 1%, Too close to the portal 1%, Too rocky here 7%, ok 25%
+[MAPTOUR] 1796933799905 MagmaFortress budget: 1302 parts, 487 mesh parts
+[MAPTOUR] 1796933799905 MagmaFortress tall pieces: map_magma_cliff 5, map_magma_forge 1, map_magma_spires 11, map_magma_spires_b 11, map_magma_wall 6, mapkit_arch_magma 2, mapkit_face_magma 32, mapkit_pillar_magma 13, mapkit_stairs_magma 4
+[MAPTOUR] 1796933801453 shot MagmaFortress hero
+[MAPTOUR] 1796933801453 start MagmaFortress camera looks to bearing 157 hero faces bearing 157 at 17, 7.013649940490723, -3
+[MAPTOUR] 1796933801453 sky MagmaFortress MapSky loaded
+[MAPTOUR] 1796933804287 shot MagmaFortress plan
+[MAPTOUR] 1796933806889 shot MagmaFortress overview
+[MAPTOUR] 1796933809505 shot MagmaFortress lane1
+[MAPTOUR] 1796933812121 shot MagmaFortress lane2
+[MAPTOUR] 1796933814737 shot MagmaFortress lane3
+[MAPTOUR] 1796933817354 shot MagmaFortress lane4
+[MAPTOUR] 1796933819954 shot MagmaFortress lane5
+[MAPTOUR] 1796933822569 shot MagmaFortress lane6
+[MAPTOUR] 1796933825170 shot MagmaFortress lane7
+[MAPTOUR] 1796933827786 shot MagmaFortress forge
+[MAPTOUR] 1796933830403 shot MagmaFortress gatewest
+[MAPTOUR] 1796933833004 shot MagmaFortress gateeast
+[MAPTOUR] 1796933835636 DONE PASS 0 failures
+
+errors:

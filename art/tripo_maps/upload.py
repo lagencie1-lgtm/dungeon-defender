@@ -29,11 +29,22 @@ def total(r):
     return sum(s.values()) / len(s)
 
 
+# Pieces uploaded below the keep bar on Lemp's typed go (round 12, "upload go" 2026-12-10): id -> (label, game dir,
+# fbx/paint stem). They go in the game only if the map's own grade rises. magma_cliff went up too (map_ids.json:
+# model 80402609847839, paint 98321220187839) but left Magma's grade at 3 (takes beauty17/17b), so it is not wired.
+FORCED = {"forest_outcrop": ("mv35bg", "game_mv35bg", "mv35b")}
+
+
 def manifest():
     out = []
+    for pid, (lab, gdir, stem) in FORCED.items():
+        r = json.load(open(os.path.join(HERE, pid, lab + "_result.json")))
+        g = os.path.join(HERE, pid, gdir)
+        out.append({"name": "map_" + pid, "label": lab, "score": round(total(r), 1), "tris": r.get("tris"),
+                    "fbx": os.path.join(g, stem + ".fbx"), "paint": os.path.join(g, stem + "_paint.png")})
     for pid in sorted(os.listdir(HERE)):
         d = os.path.join(HERE, pid)
-        if not os.path.isdir(d):
+        if not os.path.isdir(d) or pid in FORCED:
             continue
         best = None
         for f in os.listdir(d):

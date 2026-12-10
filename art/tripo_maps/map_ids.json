@@ -48,5 +48,15 @@
   "label": "mv35",
   "paint": "99567926803608",
   "model": "103358969518868"
+ },
+ "map_magma_cliff": {
+  "label": "mv35g",
+  "paint": "98321220187839",
+  "model": "80402609847839"
+ },
+ "map_forest_outcrop": {
+  "label": "mv35bg",
+  "paint": "87683460151259",
+  "model": "78956992131738"
  }
 }

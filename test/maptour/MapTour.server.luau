@@ -392,6 +392,19 @@ for _, mapId in Config.MapOrder do
 		end
 	end
 	log(mapId, "budget:", parts, "parts,", meshes, "mesh parts")
+	-- the set pieces on the rise (Tall models in the map's decor), by name: proves new pieces really loaded
+	local tall = {}
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("Model") and d:GetAttribute("Tall") then
+			tall[d.Name] = (tall[d.Name] or 0) + 1
+		end
+	end
+	local names = {}
+	for n, c in tall do
+		table.insert(names, n .. " " .. c)
+	end
+	table.sort(names)
+	log(mapId, "tall pieces:", table.concat(names, ", "))
 	done = nil
 	cue:FireClient(player, mapId)
 	local wait = os.clock() + 120

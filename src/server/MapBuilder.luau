@@ -668,10 +668,13 @@ function MapBuilder.BuildBattlefield(mapId)
 			-- tower and arches, the Caves' slope mine arches, rock pillars and crystal seams. One spot per bearing
 			-- step, on a tread (never a step face) about 24 studs past the outline, turned to face the field.
 			do
+				-- (round 12, 2026-12-10: the Forest's Tripo mossy outcrop joins the rotation, front toward the field, takes
+				-- beauty17: Forest 3 -> 3.5-4. Magma's Tripo basalt cliff, at 16 and 26 studs, left Magma at 3 with edges 3,
+				-- takes beauty17/17b: taken out, its asset map_magma_cliff stays uploaded and unused)
 				local pieces = magma and { { "map_magma_wall", 12, "wall" }, { "mapkit_pillar_magma", 22 } }
 					or crystal and { { "mapkit_arch_crystal", 18 }, { "map_cave_crystals_b", 16 }, { "mapkit_pillar_crystal", 20 } }
-					or { { "keep_field_ruin", 11 }, { "mapkit_tower_forest", 24 }, { "mapkit_arch_forest", 15 } }
-				local count = magma and 14 or crystal and 10 or 8
+					or { { "keep_field_ruin", 11 }, { "map_forest_outcrop", 9 }, { "mapkit_tower_forest", 24 }, { "map_forest_outcrop", 9 }, { "mapkit_arch_forest", 15 } }
+				local count = magma and 14 or crystal and 10 or 10
 				local set = 0
 				for _, piece in pieces do
 					ArtService.WaitModel(piece[1], 20)

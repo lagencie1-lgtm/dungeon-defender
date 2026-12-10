@@ -627,6 +627,8 @@ function MapBuilder.BuildBattlefield(mapId)
 					-- groups with gaps between them (the outside judge, 2026-11-26: the rise read as "a dense green wall"):
 					-- low noise thins whole patches out, so trunks and single crowns show between the groups
 					local grouped = math.noise(x / 26, z / 26, 2.3) > -0.08
+					-- (Caves, round 9 tried fewer, tighter crystal clusters and a few 1.9x ones, take beauty14: barer
+					-- slopes, a giant crystal over the lane view, edges 4 -> 3, dropped)
 					-- (Magma: thinned to groves near the field, map beauty 2026-12-08: the blind judge read the dead trees
 					-- as "a near-continuous ring" of repeats; the crater rim carries the edge now)
 					local chance = magma and (out < 20 and 0.4 or out < 34 and 0.2 or 0.06)
@@ -736,30 +738,44 @@ function MapBuilder.BuildBattlefield(mapId)
 				params.FilterDescendantsInstances = { workspace.Terrain }
 				local far = 0
 				local reach = 150
+				-- every spot that may take a tree first, then a random 120 of them (map beauty round 9: the old loop
+				-- planted in grid order until its cap of 110, so the last columns of the grid, one whole side of the
+				-- valley, stayed a bare green apron in the overview)
+				local spots = {}
 				for gx = -half.X - reach, half.X + reach, 15 do
 					for gz = -half.Y - reach, half.Y + reach, 15 do
 						local x = gx + rng:NextNumber(-5, 5)
 						local z = gz + rng:NextNumber(-5, 5)
 						local outX, outZ = math.abs(x) - half.X, math.abs(z) - half.Y
 						local beyond = math.max(outX, outZ) -- studs beyond the field's rectangle
-						local size, turn, keep = rng:NextNumber(), rng:NextNumber(0, math.pi * 2), rng:NextNumber()
-						if beyond > 50 and math.noise(x / 40, z / 40, 7.1) > -0.15 and keep < 0.75 and far < 110 then
-							local hit = workspace:Raycast(Vector3.new(x, 300, z), Vector3.new(0, -400, 0), params)
-							if hit and hit.Material ~= Enum.Material.Water and hit.Position.Y > 12 then
-								local look = placeModel(decor, "tree_oak", CFrame.new(hit.Position - Vector3.new(0, 0.6, 0))
-									* CFrame.Angles(0, turn, 0), 26 + size * 14)
-								if look then
-									for _, p in look:GetDescendants() do
-										if p:IsA("BasePart") then
-											p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
-										end
-									end
-								end
-								far += 1
-								if far % 10 == 0 then
-									task.wait()
+						if beyond > 50 and math.noise(x / 40, z / 40, 7.1) > -0.15 then
+							table.insert(spots, Vector3.new(x, 0, z))
+						end
+					end
+				end
+				for i = #spots, 2, -1 do
+					local j = rng:NextInteger(1, i)
+					spots[i], spots[j] = spots[j], spots[i]
+				end
+				for _, spot in spots do
+					if far >= 120 then
+						break
+					end
+					local size, turn = rng:NextNumber(), rng:NextNumber(0, math.pi * 2)
+					local hit = workspace:Raycast(Vector3.new(spot.X, 300, spot.Z), Vector3.new(0, -400, 0), params)
+					if hit and hit.Material ~= Enum.Material.Water and hit.Position.Y > 12 then
+						local look = placeModel(decor, "tree_oak", CFrame.new(hit.Position - Vector3.new(0, 0.6, 0))
+							* CFrame.Angles(0, turn, 0), 26 + size * 14)
+						if look then
+							for _, p in look:GetDescendants() do
+								if p:IsA("BasePart") then
+									p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
 								end
 							end
+						end
+						far += 1
+						if far % 10 == 0 then
+							task.wait()
 						end
 					end
 				end

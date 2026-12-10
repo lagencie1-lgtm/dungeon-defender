@@ -427,6 +427,49 @@ local function shapeLayout(layout, look)
 	end
 end
 
+-- Worn road shoulders (map beauty round 9, 2026-12-10): every blind judge, every map, picture 2: "the road meets the
+-- floor at a hard seam, it looks laid on top". The floor's own surface voxels next to the lane are repainted in
+-- `shoulder` along a band whose width wanders with noise (about 2 to 9 studs past the kerb), plus loose patches a
+-- little further out. Only the material changes, never the occupancy: the ground stays where Ground.At says.
+local function shoulders(floor, shoulder, seed)
+	local t = terrain()
+	local half = Config.MapSize / 2
+	local region = Region3.new(Vector3.new(-half.X - 8, -8, -half.Y - 8), Vector3.new(half.X + 8, 40, half.Y + 8))
+		:ExpandToGrid(4)
+	local mats, occ = t:ReadVoxels(region, 4)
+	local size = mats.Size
+	local corner = region.CFrame.Position - region.Size / 2
+	local road = Config.PathWidth / 2 + 2.5 -- the lane's kerb edge
+	local changed = 0
+	for ix = 1, size.X do
+		for iz = 1, size.Z do
+			local x = corner.X + (ix - 0.5) * 4
+			local z = corner.Z + (iz - 0.5) * 4
+			local d = Config.DistanceToPath(Vector3.new(x, 0, z))
+			local edge = road + 5.5 + math.noise(x / 11, z / 11, seed) * 7
+			local patch = d < road + 18 and math.noise(x / 7, z / 7, seed + 3.7) > 0.32
+			if d > road - 1 and (d < edge or patch) then
+				-- the top two filled voxels of the column (the surface one and the one it blends with)
+				local done = 0
+				for iy = size.Y, 1, -1 do
+					if occ[ix][iy][iz] > 0 then
+						if mats[ix][iy][iz] == floor then
+							mats[ix][iy][iz] = shoulder
+							changed += 1
+						end
+						done += 1
+						if done == 2 then
+							break
+						end
+					end
+				end
+			end
+		end
+	end
+	t:WriteVoxels(region, 4, mats, occ)
+	print("Terrain: road shoulders", changed)
+end
+
 -------------------------------------------------------------------------------
 -- Magma Fortress
 -------------------------------------------------------------------------------
@@ -456,6 +499,8 @@ function TerrainBuilder.Magma(map, camp)
 	-- beside it as ground; the road is lifted (GroundLooks.ThemeLift). Tried and dropped: the pale paving as the road,
 	-- take beauty4c, judged no better)
 	lane(layout, M.Sand, M.Cobblestone)
+	-- (round 9 tried worn shoulders here, take beauty13: they hardly show at 4-stud voxels, grade no better, dropped)
+	-- shoulders(M.Sand, M.Salt, 1.3) -- soot and dark ash on the shoulders
 	-- the crater rim: red cliffs with basalt crowns
 	backdrop(layout, rngFor(113), {
 		-- (round 6c tried low basalt shelves on the rise itself, take beauty8c: they hardly show, edges stayed 3, dropped)
@@ -530,6 +575,8 @@ function TerrainBuilder.Forest(map, camp)
 	shapeLayout(layout, { Top = M.Grass, Skirt = M.Rock, Bed = M.Mud, BedY = -3, Rim = M.Cobblestone, Liquid = M.Water, LiquidY = -1.1, Mass = M.Rock,
 		Kerb = M.Mud, RiseTop = M.Grass, RiseFace = M.Rock })
 	lane(layout, M.Mud, M.Cobblestone)
+	-- (round 9 tried worn shoulders here, take beauty13: they hardly show at 4-stud voxels, grade no better, dropped)
+	-- shoulders(M.Grass, M.Mud, 2.1) -- worn earth into the grass
 	-- wooded hills round the valley (MapBuilder masses trees on them)
 	backdrop(layout, rngFor(71), {
 		-- (round 5: the first hills in the canopy too; beauty6 judge: "broad, empty green slopes in front" of the wood)
@@ -600,6 +647,9 @@ function TerrainBuilder.Crystal(map, camp)
 	-- (kerb: the cave floor itself, map beauty round 3: the pale violet kerb "reads as a competing route" to the
 	-- blind judge; the warm, lifted road now stands alone against the cool floor)
 	lane(layout, M.Asphalt, M.Cobblestone)
+	-- (round 9 tried dark shoulders here, takes beauty14/15: readability 3.5 -> 4 but edges 4 -> 3, grade no better,
+	-- dropped. Slate there is Ground.Rough and refused building: use a smooth material if this comes back)
+	-- shoulders(M.Asphalt, M.Concrete, 3.9)
 	-- the cavern's walls beyond the stepped cave wall (map beauty round 3: the blind judge, take beauty3: "the
 	-- playable floor ends abruptly against a dark expanse"): two rows of high cave-wall crowns and a far, higher one
 	backdrop(layout, rngFor(131), {

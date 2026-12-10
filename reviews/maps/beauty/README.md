@@ -219,3 +219,18 @@ and the overview, then the blind map judge. Result vs beauty10b: Forest 3.5 -> 3
 the landmarks aspect did not move (5 / 4.5 / 5). Reason: the game cameras look down at the lanes and never see the
 horizon, so a backdrop landmark sits in a corner under the HUD. Not uploaded, not in the game.
 Sheet: `mock13-landmarks-placed.jpg`.
+
+## Round 9: the rim and slopes the battle camera sees (2026-12-10)
+
+Landmarks left out (round 8b). Grades are the weakest aspect, mean of 2 blind runs; baseline beauty10b:
+Forest 3.5, Magma 3, Caves 3.5.
+
+| Take | Change | Forest | Magma | Caves | Kept |
+|---|---|---|---|---|---|
+| beauty13 | worn road shoulders (noisy voxel band of a second floor material beside the kerb) | 3 | 3 | (refused: Slate is Ground.Rough, build test failed) | no: they hardly show at 4-stud voxels |
+| beauty14 | Forest far wood spread evenly (the old loop hit its cap in grid order, one side stayed bare); Caves clustered crystals + dark smooth shoulders | 3 (edges 3.5) | 3 | 3 (edges 3, readability 4.5) | far wood yes (a fix, edges unchanged); crystals no (barer slopes, a giant crystal over the lane view) |
+| beauty15 | Caves shoulders only | | | 3 (edges 3, readability 4) | no |
+
+Nothing in this round moved a grade past the judge's noise (about ±0.5). The edges aspect still sets the grade
+on all three maps. `shoulders()` stays in TerrainBuilder, unused, for a later try with a finer surface (decals or
+a ground mesh, not 4-stud voxels).

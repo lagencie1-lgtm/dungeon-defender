@@ -276,7 +276,23 @@ end
 -- bare slope against the sky. Two rows of big overlapping hills (balls sunk so only their crowns show) stand on the
 -- rise's far edge, higher in the outer row: wooded hills round the Forest's valley, the crater rim round Magma.
 -- Rivers keep a way out: no hill within reach of a channel's line carried on past its ends.
-local function backdrop(layout, rng, rows)
+-- (round 6, 2026-12-10: the blind judge on every map's edges, take beauty6: "an even ring", "a stack of rock rings",
+-- "a backdrop wrapped around an arena". `opts.Gap` = { Bearing, Width } (degrees, 0 = east, 90 = north, as the map
+-- tour logs the camera): rows marked `Gap` leave that sector open, so the eye sees past the rim to the far row;
+-- `opts.GapFill` is filled down the far row's face in the gap (Magma: a lava fall). A row with `Stagger` gives each
+-- hill a shoulder hill beside it at another height, so the skyline steps instead of repeating one crown.)
+local function bearingOf(pos)
+	return math.deg(math.atan2(-pos.Z, pos.X))
+end
+local function inGap(gap, pos)
+	if not gap then
+		return false
+	end
+	local d = (bearingOf(pos) - gap.Bearing + 540) % 360 - 180
+	return math.abs(d) < gap.Width / 2
+end
+local function backdrop(layout, rng, rows, opts)
+	opts = opts or {}
 	if not layout.Border then
 		return
 	end
@@ -333,15 +349,35 @@ local function backdrop(layout, rng, rows)
 				end
 				pos += Vector3.new(pos.X, 0, pos.Z).Unit * 4
 			end
-			if not nearRiver(pos, r + 10) then
+			local open = row.Gap and inGap(opts.Gap, pos)
+			if not nearRiver(pos, r + 10) and not open then
 				local crown = rng:NextNumber(row.H[1], row.H[2]) -- the hill's top, studs over the plain
 				t:FillBall(pos + Vector3.new(0, crown - r, 0), r, row.Material)
+				if row.Stagger then
+					local out = Vector3.new(pos.X, 0, pos.Z).Unit
+					local side = Vector3.new(-out.Z, 0, out.X) * (rng:NextNumber() < 0.5 and -1 or 1)
+					local r2 = r * rng:NextNumber(0.5, 0.75)
+					local crown2 = crown * rng:NextNumber(0.55, 1.35)
+					t:FillBall(pos + side * r * 0.8 + out * r * 0.3 + Vector3.new(0, crown2 - r2, 0), r2, row.Material)
+				end
 				if row.Face and rng:NextNumber() < 0.55 then
 					-- a rock shoulder showing on the field's side
 					local inward = -Vector3.new(pos.X, 0, pos.Z).Unit
 					t:FillBall(pos + inward * r * 0.55 + Vector3.new(0, crown * 0.45 - r * 0.45, 0), r * 0.55, row.Face)
 				end
 			end
+		end
+	end
+	if opts.Gap and opts.GapFill then
+		-- down the far row's inner face in the gap: a falling column of balls, from near its crown to the plain
+		local a = math.rad(opts.Gap.Bearing)
+		local dir = Vector3.new(math.cos(a), 0, -math.sin(a))
+		local far = rows[#rows]
+		local reachOut = math.max(half.X, half.Y) + 48 + far.Out
+		for i = 0, 9 do
+			local f = i / 9
+			local pos = dir * (reachOut - 20 + f * 10) + Vector3.new(0, far.H[1] * (1 - f) * 0.85, 0)
+			t:FillBall(pos, 7 - f * 2, opts.GapFill)
 		end
 	end
 end
@@ -414,18 +450,19 @@ function TerrainBuilder.Magma(map, camp)
 	local layout = MapLayouts.Magma
 	-- (the crater's terraces: rough ash treads, red cliff faces)
 	shapeLayout(layout, { Top = M.Salt, Skirt = M.Slate, Bed = M.CrackedLava, BedY = -1.6, Rim = M.Basalt, Mass = M.Rock, Kerb = M.Salt,
-		RiseTop = M.Basalt, RiseFace = M.Rock })
+		RiseTop = M.Basalt, RiseFace = M.Basalt }) -- (round 6: the faces in ash too; red faces between ash treads read
+		-- as "rippled red stripes" in the overview)
 	-- (kerb: the ash floor itself, map beauty round 3: the pale basalt kerb read as the route and the dark road
 	-- beside it as ground; the road is lifted (GroundLooks.ThemeLift). Tried and dropped: the pale paving as the road,
 	-- take beauty4c, judged no better)
 	lane(layout, M.Sand, M.Cobblestone)
 	-- the crater rim: red cliffs with basalt crowns
 	backdrop(layout, rngFor(113), {
-		{ Out = 6, Every = 30, R = { 26, 36 }, H = { 40, 56 }, Material = M.Rock, Face = M.Basalt },
-		{ Out = 40, Every = 40, R = { 40, 56 }, H = { 64, 90 }, Material = M.Basalt, Face = M.Rock },
+		{ Out = 6, Every = 30, R = { 26, 36 }, H = { 34, 62 }, Material = M.Rock, Face = M.Basalt, Gap = true, Stagger = true },
+		{ Out = 40, Every = 40, R = { 40, 56 }, H = { 56, 100 }, Material = M.Basalt, Face = M.Rock, Gap = true, Stagger = true },
 		-- (map beauty round 3: the caldera's far wall, so the rim never ends against the sky)
 		{ Out = 100, Every = 56, R = { 60, 80 }, H = { 110, 150 }, Material = M.Basalt, Face = M.Rock },
-	})
+	}, { Gap = { Bearing = 157, Width = 34 }, GapFill = M.CrackedLava }) -- (157: where the run camera looks)
 
 	-- (the lava is the river now, MapLayouts: the old scattered pools were thin fills that came out as rock bumps)
 	local tries
@@ -495,8 +532,8 @@ function TerrainBuilder.Forest(map, camp)
 	-- wooded hills round the valley (MapBuilder masses trees on them)
 	backdrop(layout, rngFor(71), {
 		-- (round 5: the first hills in the canopy too; beauty6 judge: "broad, empty green slopes in front" of the wood)
-		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 38, 52 }, Material = M.LeafyGrass, Face = M.Rock },
-		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 58, 80 }, Material = M.LeafyGrass },
+		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 34, 58 }, Material = M.LeafyGrass, Face = M.Rock, Stagger = true },
+		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 52, 92 }, Material = M.LeafyGrass, Face = M.Rock, Stagger = true },
 		-- (map beauty round 3: a far, higher ridge behind the hills, so the valley never ends against the sky; the blind
 		-- judge, take beauty3: "the green terrain cuts off abruptly ... a model on a tabletop")
 		-- (round 4: the far ridge in a canopy material, dark green, so from the overview the forest goes on over it
@@ -564,8 +601,8 @@ function TerrainBuilder.Crystal(map, camp)
 	-- the cavern's walls beyond the stepped cave wall (map beauty round 3: the blind judge, take beauty3: "the
 	-- playable floor ends abruptly against a dark expanse"): two rows of high cave-wall crowns and a far, higher one
 	backdrop(layout, rngFor(131), {
-		{ Out = 6, Every = 30, R = { 28, 38 }, H = { 66, 86 }, Material = M.Basalt, Face = M.Slate },
-		{ Out = 44, Every = 40, R = { 42, 58 }, H = { 96, 124 }, Material = M.Basalt },
+		{ Out = 6, Every = 30, R = { 28, 38 }, H = { 58, 94 }, Material = M.Basalt, Face = M.Slate, Stagger = true },
+		{ Out = 44, Every = 40, R = { 42, 58 }, H = { 88, 136 }, Material = M.Basalt, Stagger = true },
 		{ Out = 100, Every = 56, R = { 60, 80 }, H = { 130, 160 }, Material = M.Basalt },
 	})
 
@@ -615,8 +652,9 @@ function TerrainBuilder.Crystal(map, camp)
 	t:SetMaterialColor(M.Slate, Color3.fromRGB(70, 74, 100))
 	t:SetMaterialColor(M.Basalt, Color3.fromRGB(56, 52, 80))
 	t:SetMaterialColor(M.Cobblestone, Color3.fromRGB(120, 118, 140))
-	t.WaterColor = Color3.fromRGB(60, 200, 230)
-	t.WaterTransparency = 0.35
+	-- (round 6: darker, calmer canals; beauty7 judge: "cyan channels ... cut the road into parallel strips")
+	t.WaterColor = Color3.fromRGB(38, 128, 156)
+	t.WaterTransparency = 0.45
 	t.WaterWaveSize = 0.03
 	t.WaterReflectance = 0.4
 	applyLooks("Crystal")

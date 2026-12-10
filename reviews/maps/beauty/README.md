@@ -234,3 +234,58 @@ Forest 3.5, Magma 3, Caves 3.5.
 Nothing in this round moved a grade past the judge's noise (about ±0.5). The edges aspect still sets the grade
 on all three maps. `shoulders()` stays in TerrainBuilder, unused, for a later try with a finer surface (decals or
 a ground mesh, not 4-stud voxels).
+
+## Benchmark: top Roblox tower defence maps, same blind judge (2026-12-10)
+
+What does our 3-3.5 mean? The same Codex judge (gpt-6.2-sol medium, same prompt and aspects, 2 runs) scored public
+gameplay frames of popular Roblox TDs next to our maps, all shuffled, every set told only "a view of the battle map
+during play", all frames cut to 480 px wide (the YouTube frames' size; ours were scaled down to match).
+Frames: YouTube's own auto frames (hq1-hq3) of public gameplay videos; the wiki images are behind a bot check and
+the games' store pictures are promo renders. The frames are kept outside the repo (not ours to commit).
+
+| Set (frames) | ground | landmarks | edges | foliage | light | colour | readability | overall | grade |
+|---|---|---|---|---|---|---|---|---|---|
+| OURS Crystal Caves (3) | 4.0 | 4.0 | 4.5 | 4.5 | 4.0 | 5.0 | 3.5 | 4.0 | **3.5** |
+| OURS Magma Fortress (3) | 5.0 | 4.0 | 3.0 | 4.0 | 4.0 | 5.0 | 4.5 | 4.0 | **3.0** |
+| OURS Cursed Forest (3) | 4.5 | 5.5 | 4.0 | 5.0 | 4.0 | 4.0 | 3.0 | 4.0 | **3.0** |
+| Tower Defense Simulator, story cave (3) | 4.0 | 5.5 | 3.0 | 4.0 | 4.0 | 4.0 | 3.0 | 4.0 | **3.0** |
+| Tower Defense Simulator, city on a phone (3) | 4.0 | 4.0 | 3.0 | 4.0 | 4.0 | 4.0 | 3.5 | 4.0 | **3.0** |
+| Tower Defense Simulator, Ruby Escort (3) | 4.0 | 3.5 | 3.5 | 4.0 | 3.5 | 3.0 | 3.0 | 4.0 | **3.0** |
+| Anime Defenders (3) | 4.0 | 4.5 | 4.0 | 5.5 | 4.0 | 3.5 | 3.0 | 4.0 | **3.0** |
+| Toilet Tower Defense (2) | 4.0 | 4.5 | 3.5 | 2.5 | 3.0 | 3.5 | 5.0 | 3.5 | **2.5** |
+| Tower Defense X (3) | 3.0 | 2.0 | 3.0 | 3.0 | 3.0 | 3.5 | 4.0 | 3.0 | **2.0** |
+
+What it means:
+- This judge is harsh: the most played Roblox TDs grade 2-3 and never pass 5.5 on any aspect. Our maps are level
+  with them or a half point above (ground and colour are our strongest; no set beats our 5.0 colour).
+- So a 9 from this judge is not "the best Roblox TD", it is the judge's own bar: "a shipped, loved, hand-crafted
+  game world" (Kingdom Rush, Dungeon Defenders). Going by the fixes the judge gives every set, a 9 has: a layered
+  backdrop (two or more walls, ledges or tree lines, fading into haze) that continues past the field on every side;
+  a lane with one continuous mid value and painted, worn shoulders sunk into the ground; set pieces with their own
+  silhouette; props grouped with a reason; and combat that never hides the units (short, small effects).
+- The aspects that keep everyone low are the same for all: edges (3-4.5) and readability (3-3.5 when effects
+  or scenery crowd the lane). Readability under combat effects is where the others lose most; edges is where we do.
+- Caveat: 2-3 low-res frames per game, mid-fight, from other players' videos; one judge. Good for calibration, not
+  a ranking.
+
+## Plan: rim pieces as models, code first (next round)
+
+The battle camera sees the rise right behind the lanes (out 3-40 studs) and, in the overview, the rim all round.
+Two or three new pieces per map, built in `art/blender/map_kit.py` like the existing kit (one painted style, phone
+sized, about 1-3k triangles each), placed on the rise treads by the round 7 set-piece code (MapBuilder), each judged
+alone (`maps.py` judge_alone, keep at mean >= 7) and then in the game (keep only if the map's grade rises):
+
+| Map | Piece | What it is | Why (judge) |
+|---|---|---|---|
+| Magma | `cliff` | a basalt cliff block 24 long, 14-20 high, stepped ledges, two thin lava seams, flat top for a pillar | "build two layers of broad basalt cliffs around the basin" |
+| Magma | `lavafall` | a shorter cliff with one lava fall down its face into a small pool (paint, no particles) | "carry the visible lava channels into the cliffs" |
+| Magma | `rampart` | a fortress wall corner 16 long with a squat tower stub and a banner, on the crater rim | "the fortress looks like a playset dropped into a crater" |
+| Forest | `outcrop` | a mossy rock outcrop 16 across with roots over it and ferns at its foot | "a broad, nearly featureless green apron" |
+| Forest | `fallen_tree` | a fallen hollow giant trunk 20 long with a root plate, moss and mushrooms | groups with a reason, low silhouette under the canopy |
+| Forest | `ruin_long` | a long overgrown ruin wall with two arched windows, 18 long, 8 high | distant architecture between the groves |
+| Caves | `shelf` | tiered rock shelves 20 across, three steps, crystal veins in the faces | "root them in tiered rock shelves, farthest receding into haze" |
+| Caves | `stalagmites` | a group of three stalagmites 10-18 high | breaks the regular ring of crystal bouquets |
+| Caves | `scaffold` | a timber mine walkway on posts along the cave wall with a lantern and a rail end | landmark the camera sees from the lanes |
+
+Order: Magma `cliff` and Forest `outcrop` first (the two maps graded 3), one film per piece pair. Tripo only with
+Lemp's typed go.

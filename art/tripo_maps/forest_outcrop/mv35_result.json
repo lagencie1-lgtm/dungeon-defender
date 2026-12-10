@@ -1,0 +1,27 @@
+{
+ "id": "forest_outcrop",
+ "label": "mv35",
+ "tris": 11836,
+ "scores": {
+  "tripo": {
+   "phone": 5.0,
+   "shape": 5.3,
+   "paint": 5.7,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The phone camera hides the winding root, ferns, and mushrooms, so the outcrop reads as two nearly identical boulders under one moss cap. Rotate the model roughly 180\u00b0 for the default placement and keep the root-facing side visible in each group.",
+  "The twin upright boulders and bulbous root crown make the silhouette squat and repetitive from the rear and sides. Broaden the main slab, step the secondary rocks down toward the base, and carry the root over the crest as a tapering form.",
+  "The mustard moss and dusty mauve stone flatten together at phone size. Paint broad golden-green highlights and olive overlap shadows on the moss, then use cooler gray rock planes with a few crisp warm highlights.",
+  "From the phone battle camera, the S-shaped root disappears and its exposed crown reads like a pumpkin. Rotate the placed clusters toward the 157.5\u00b0\u2013202.5\u00b0 views so the root and its flare at ground level read at a glance.",
+  "The rear silhouette is two nearly equal rounded boulders under a continuous moss cap. Lower and offset one boulder, give the larger one a slanted face, and break the moss edge at the seam so the cluster has a distinct profile from behind.",
+  "The pale yellow moss and soft mauve stone make the prop look washed out. Paint broad olive shadows beneath the moss overhangs, give the rock a few crisp warm-gray planes, and add two or three broad darker bark strokes that follow the root\u2019s curve."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

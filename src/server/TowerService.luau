@@ -119,7 +119,9 @@ local BUILDERS = {
 	end,
 	-- only until its painted model is uploaded (art/blender/tower_barricade_detail.py): logs across the path
 	Barricade = function(model, at, color)
-		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3, 2), CFrame = at * CFrame.new(0, 0.15, 0),
+		-- (it reaches down to the lowest road under it like a plinth, so test/ground measures the look's real float,
+		-- at most 0.35 studs: steeper spots are refused above)
+		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3 + drop, 2), CFrame = at * CFrame.new(0, (0.3 - drop) / 2, 0),
 			Transparency = 1, CanCollide = false })
 		local wood = Color3.fromRGB(120, 82, 50)
 		for i = 0, 2 do
@@ -330,7 +332,9 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	if Config.Towers[towerType].OnPath then
 		-- on the path it stands on the road itself: an invisible base keeps labels and selection working
-		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3, 2), CFrame = at * CFrame.new(0, 0.15, 0),
+		-- (it reaches down to the lowest road under it like a plinth, so test/ground measures the look's real float,
+		-- at most 0.35 studs: steeper spots are refused above)
+		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3 + drop, 2), CFrame = at * CFrame.new(0, (0.3 - drop) / 2, 0),
 			Transparency = 1, CanCollide = false })
 		return true
 	end
@@ -732,6 +736,11 @@ function TowerService.Place(player, towerType, position)
 		end
 		-- the highest road under its footprint, like every defender (test/ground checks it stands, never floats)
 		height, low = Ground.Footprint(spot.Point, FOOT[towerType] or 2.5)
+		-- (not on the steep ramps up to a portal rise or a gate: an on-path defender has no plinth, so its low end
+		-- floated up to 2 studs there; test/ground, 2026-12-09)
+		if height - low > 0.35 then
+			return false, "Too steep here"
+		end
 		position = Vector3.new(spot.Point.X, height, spot.Point.Z)
 	else
 		ok, reason = TowerService.CanPlace(position)

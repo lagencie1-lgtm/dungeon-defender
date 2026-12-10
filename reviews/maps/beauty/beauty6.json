@@ -1,0 +1,239 @@
+{
+ "CursedForest": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 5.0,
+   "edges": 3.0,
+   "foliage_props": 4.5,
+   "light": 4.0,
+   "colour": 4.0,
+   "readability": 4.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 4,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, along the top and bottom of the overview: the canopy repeats at a uniform scale across the back, then gives way to broad, empty green slopes in front. The forest feels like a backdrop wrapped around an arena.",
+     "Pictures 2 and 4, on the road: gold enemies blend into the orange dirt and nearby warm stone. In picture 4, the bright foreground canopy also crowds the bend where the fight is happening.",
+     "Picture 2, along both sides of the first lane: the smooth orange road meets saturated grass and sharply cut paving with almost no transition. The paving reads like a separate piece laid over the terrain.",
+     "Pictures 1 and 5, at spawn and the portal approach: the tower and arch share the same repetitive blockwork. The portal has a readable glow, but the arch has little shape or detail that makes it feel specific to this forest.",
+     "Pictures 3 and 4, across the treetops and fight area: near and distant foliage share the same hot yellow-green highlights. The uniform brightness flattens the forest and leaves little room for a cursed mood."
+    ],
+    "fixes": [
+     "Rebuild the perimeter in layers. Break the even treeline with dark copses, exposed rock shelves and a few taller silhouettes. Carry the terrain into a muted distant ridge with a narrow strip of sky visible from the overview.",
+     "Set a clear value hierarchy for the lane. Use a darker, less saturated road behind gold enemies, place defenders on cool stone pads, and peel back the foreground canopy at bends where the phone camera sees combat.",
+     "Paint the road as worn earth with broad patches of compacted soil. Blend its shoulders into the grass with leaf litter, exposed roots and half-buried stones, keeping the center quiet enough for enemies to stand out.",
+     "Give the two ends distinct silhouettes. Shape the spawn tower around a broken watch platform and carve the portal into a split standing stone gripped by roots. Keep the brightest purple on the opening itself.",
+     "Light the road through a few canopy breaks. Keep the understory cool and dark, knock back yellow highlights on distant crowns, and add subtle haze between the arena and the far treeline."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 5,
+     "light": 4,
+     "colour": 4,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3 exposes the map as a ring of trees on a bare green plane. The forest has no convincing depth beyond the playable area.",
+     "In pictures 2 and 4, the orange road runs into the grass with a hard, clean edge. The broad dirt surface and repeated paving tiles make the lane feel assembled from stock pieces.",
+     "In pictures 1 and 4, yellow-green enemies, bright foliage and amber glows compete for attention. The foreground canopy in picture 4 also cuts into the fight, making enemies and defenders harder to pick out on a phone.",
+     "The tower in picture 1 and the portal arch in picture 5 share little visual identity. Repeated masonry and bright effects do most of the work, leaving neither landmark with a distinctive silhouette.",
+     "Pictures 3 and 4 give the canopy, clearing and ruins similarly bright highlights. The forest has little sense of depth or menace, even where the trees close in."
+    ],
+    "fixes": [
+     "Rebuild the perimeter as a layered woodland. Break up the circular treeline with low ridges and uneven tree clusters, then use darker, simpler canopy silhouettes and light haze to carry the forest into the distance.",
+     "Clear the lane's sightlines at phone camera height. Pull back the overhanging canopy in picture 4, group props away from combat silhouettes, and darken roadside greens so enemies and defender bases stand out.",
+     "Repaint the lane with a broad worn center and irregular shoulders of packed earth, grass tufts and embedded stones. Break up the pale paving with larger cracked sections and moss concentrated in the joints.",
+     "Give the spawn tower and portal arch distinct silhouettes and a shared ruin style. Add a broken timber crown to the tower, lean the portal's massive stone supports inward, and carry the same carved stone bands across both.",
+     "Cool the canopy shadows and use a few warm pools of directional light along the road. Reduce the amber glow around minor props so the portal's violet light anchors the approach."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty6-CursedForest-hero.jpg",
+   "beauty6-CursedForest-lane1.jpg",
+   "beauty6-CursedForest-overview.jpg",
+   "beauty6-CursedForest-lane4.jpg",
+   "beauty6-CursedForest-lane7.jpg"
+  ]
+ },
+ "MagmaFortress": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 4.5,
+   "edges": 3.0,
+   "foliage_props": 4.0,
+   "light": 4.0,
+   "colour": 5.0,
+   "readability": 4.5,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 5,
+     "overall": 4
+    },
+    "weakest": "Edges. The overview exposes a stack of red rock rings around the arena, making the fortress feel like a boxed-in diorama.",
+    "flaws": [
+     "Picture 3, around the entire arena. The continuous bands of red rock give the crater a terraced, repetitive outline with little sense of a world beyond it.",
+     "Pictures 1 and 4, at the lava crossings. Low, square masonry and repeated gray caps make the fortress look like a collection of curbs. Nothing here gives it a memorable silhouette.",
+     "Pictures 2 and 5, along the road\u2019s right shoulder. Pale cobbles end abruptly against a broad expanse of brown ground with little change in texture or detail.",
+     "Pictures 2 and 5, at the lane bend and portal approach. Bright pools on the cobbles pull the eye away from the figures, while the surrounding ground drops into a similar dark brown.",
+     "Pictures 1 and 3, beside the bends. Repeated orange and purple accents crowd the route at roughly the same visual scale as the monsters and defenders, making them harder to pick out on a phone."
+    ],
+    "fixes": [
+     "Break the crater rim into staggered basalt cliffs. Open one deep cleft beyond the playable area with a distant lavafall and a hazy ridge to give the backdrop depth.",
+     "Frame the portal with a tall, split basalt arch with chunky carved braces and a violet core. Keep the road beneath it visible from the approach.",
+     "Give the lane a continuous pale cobble center and blend its edges into ash with chipped stones, broken pavers, and cooled lava crust. Keep the center of the road clear.",
+     "Use cool directional light to define the masonry, and confine strong orange light to the lava channels and nearby rock faces. Keep the road\u2019s brightness consistent through bends.",
+     "Cluster crystals at cliff bases and lava fissures, and use low, dark rubble beside build pads and bends. Reserve the strongest yellows and purples along the route for units and the portal."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3 exposes the map as a bowl of evenly spaced red terraces. The cliff rings have almost the same profile all the way around, so the fortress feels sunk into a sculpted tray.",
+     "Picture 1 has a broad stretch of muddy brown ground between the road and the lava. The stone, dirt and lava meet in abrupt lines, with little ash, rubble or heat staining to tie them together.",
+     "Picture 3 reduces the fortress to two similar square stone enclosures. From the playable angle in picture 4, the walls read as low gray strips with little silhouette or craftsmanship.",
+     "Picture 3 repeats similarly sized pink crystals around the perimeter, while picture 2 leaves a broad patch of bare dirt beside a busy row of figures. The prop placement feels scattered and uneven.",
+     "In picture 5, purple creatures compete with defenders and bright effects around the portal approach. At phone size, it takes a second look to tell who is moving down the road and who is guarding it."
+    ],
+    "fixes": [
+     "Break the circular terraces into three large formations with distinct silhouettes. Put a collapsed basalt shelf behind the gate, a deep lava cleft along one flank and a staggered cliff behind the portal. Use light haze to separate the far cliff from the playable ground.",
+     "Give the gate and portal different silhouettes that read from ground level. Build a squat, iron-braced gate under a cracked basalt lintel and frame the portal with a tall, three-pronged stone arch.",
+     "Keep the road a consistent pale value through bends and crossings. Darken the dirt at its margins and give defenders a common low, dark footing so moving monsters stay easy to pick out on a phone.",
+     "Paint the road edges with dark grout, chipped stones and a narrow ash shoulder. Add a scorched crust at lava contacts and concentrate warm bounce light on nearby stone faces.",
+     "Replace the perimeter scatter with a few crystal clusters rooted in visible fissures. Vary each cluster with one large shard and several small broken pieces, and keep the inside of lane bends clear."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty6-MagmaFortress-hero.jpg",
+   "beauty6-MagmaFortress-lane1.jpg",
+   "beauty6-MagmaFortress-overview.jpg",
+   "beauty6-MagmaFortress-lane4.jpg",
+   "beauty6-MagmaFortress-lane7.jpg"
+  ]
+ },
+ "CrystalCaves": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 5.0,
+   "edges": 4.0,
+   "foliage_props": 4.0,
+   "light": 4.5,
+   "colour": 4.0,
+   "readability": 3.5,
+   "overall": 4.0
+  },
+  "grade": 3.5,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 4,
+     "foliage_props": 4,
+     "light": 5,
+     "colour": 4,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "Readability. At phone size, the bright streams, crystals, and roadside silhouettes compete with the lane and the units the player needs to track.",
+    "flaws": [
+     "Picture 3, across the centre of the overview: cyan channels and purple dividers cut the orange road into parallel strips, so the single route is hard to follow through its turns.",
+     "Picture 5, on the approach to the portal: green goblins, orange defenders, and pink crystals crowd the same stretch of road, making the moving enemies hard to pick out.",
+     "Picture 1, beneath the spawn pedestal: broad grey mottling and repeated white dashes make the surface look like asphalt, with a sharp cut where it meets the cyan stream.",
+     "Picture 3, around the outer rim: crystal clusters sit on a broad, nearly uniform purple floor, leaving the cave without a convincing sense of enclosing rock or depth.",
+     "Picture 4, along the raised strip on the right: the roofed wooden structure looks dropped onto a repeating purple tile border, with little rockwork or foundation to tie it to the cave."
+    ],
+    "fixes": [
+     "Give the full route a continuous band of mid-value ochre stone. Carry the same shoulder treatment around every turn and darken the channels and dividers that interrupt its silhouette.",
+     "Clear the inside of bends and the portal approach. Group defenders on distinct roadside pads, and use darker trims and stronger ground shadows to separate their silhouettes from the goblins.",
+     "Replace the grey spawn surface and white dashes with worn sandstone slabs that taper into gravel. Add broken rock shelves where the banks meet the water.",
+     "Build stepped rock walls and a few large overhangs around the perimeter. Concentrate crystal growth along visible seams, then let the outer formations recede into cool haze.",
+     "Give the portal a silhouette visible from the overview by carving its arch into a large split crystal formation. Reserve the strongest pink glow for its opening and carry the same carved stone shapes into the nearby foundations."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 4,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 4,
+     "readability": 3,
+     "overall": 4
+    },
+    "weakest": "readability",
+    "flaws": [
+     "In picture 5, where the road bends toward the portal, goblins and defenders crowd into the same orange-lit patch. Their silhouettes merge at phone size, and the next stretch of road is hard to pick out.",
+     "In picture 3, the bright cyan channels and pink crystal clusters pull the eye away from the road. The long parallel runs look nearly identical from above, so the route through the switchbacks takes effort to trace.",
+     "On the right side of picture 2, the purple ground is one broad rippled surface. Its abrupt join with the warm road makes the lane look painted onto a separate slab.",
+     "Along the lower and right edges of picture 3, repeated crystal clusters ring the arena against a broad expanse of purple rock. The perimeter reads like a decorated boundary, with little sense of a deeper cave beyond it.",
+     "At the end of the lane in picture 5, the portal arch competes with the pink and blue crystals immediately behind it. The arch lacks a strong silhouette, and its glow washes into the surrounding rock."
+    ],
+    "fixes": [
+     "Give the road a continuous matte stone surface with a consistent lightness through every hairpin. Keep tall crystals and defender bases clear of the inside corners, and darken the ground under defenders so moving goblins stand out.",
+     "Dim and desaturate the cyan water, especially beside the parallel lanes. Reserve bright aqua for a few crystal tips and carry a restrained warm light along the road so the route reads from the overview.",
+     "Repaint the road shoulder with broad patches of exposed bedrock, compacted grit, and broken stone. Let those shapes overlap the road edge to soften the seam with the cave floor.",
+     "Break the crystal ring with layered rock shelves, a few large stalagmite silhouettes, and dark recesses. Keep the brightest clusters near the playable area and fade the outer formations into cool haze.",
+     "Rebuild the portal as a tall cleft cut into the cave wall, with a chunky carved frame and a dark recess around the glow. Clear the crystals directly behind the arch so it has a distinct outline from the lane."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty6-CrystalCaves-hero.jpg",
+   "beauty6-CrystalCaves-lane1.jpg",
+   "beauty6-CrystalCaves-overview.jpg",
+   "beauty6-CrystalCaves-lane4.jpg",
+   "beauty6-CrystalCaves-lane7.jpg"
+  ]
+ }
+}

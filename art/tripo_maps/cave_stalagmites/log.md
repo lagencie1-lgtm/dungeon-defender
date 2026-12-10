@@ -1,0 +1,12 @@
+- 2026-12-08 23:19 hero painting by gpt-6.2-sol (medium)
+- 2026-12-08 23:20 views sheet by gpt-6.2-sol (medium)
+- 2026-12-08 23:21 Tripo account 1: HD v3.5, face_limit 6000, texture standard; task 01a257be-fe7f-7494-ab99-b408cf6cfb4b
+- 2026-12-08 23:28 model 01a257c1-1d04-7d99-b417-65c895b3fa9d downloaded (mv35_tripo.glb)
+- 2026-12-09 00:18 post mv35: 5908 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.3, 'shape': 5.3, 'paint': 6.0, 'fit': 6.7}}, keep=False
+- 2026-12-09 00:18 re-try (mv35 lost 6.0 vs painting): image_to_model from hero.png, HD v3.5, face_limit 10000; task 01a257f3-c964-7ba1-83fe-ec601e00b4e2
+- 2026-12-09 00:20 model 01a257f5-0fd5-71f7-914a-5df7d2930d28 downloaded (i35_tripo.glb)
+- 2026-12-09 00:38 post i35: 9828 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.7, 'shape': 6.0, 'paint': 5.3, 'fit': 7.0}}, keep=False
+- 2026-12-09 08:45 views sheet by gpt-6.2-sol (medium) (note: crisp second try: paint every rock face as a few broad, clean, flat-lit planes with hard edges between light and shadow (no soft airbrushed blotches, no cloudy patches); keep the masses clearly separated by deep notches so each piece keeps its own silhouette from every side, also from behind; moss only as distinct clumps on top edges)
+- 2026-12-09 08:49 Tripo account 1: HD v3.5, face_limit 6000, texture standard (crisp views); task 01a259c7-3745-790a-a416-762018352280
+- 2026-12-09 08:53 model 01a259c8-ff1c-7325-b1b7-c25b491b8706 downloaded (mv35c_tripo.glb)
+- 2026-12-09 09:00 post mv35c: 5812 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.3, 'shape': 6.0, 'paint': 5.3, 'fit': 6.3}}, keep=False

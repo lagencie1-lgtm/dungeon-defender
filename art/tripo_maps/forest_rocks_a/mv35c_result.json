@@ -1,0 +1,27 @@
+{
+ "id": "forest_rocks_a",
+ "label": "mv35c",
+ "tris": 5984,
+ "scores": {
+  "tripo": {
+   "phone": 5.0,
+   "shape": 5.3,
+   "paint": 4.7,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the gameplay camera, the tall boulder hides most of the cluster and reads as a moss-covered egg. Widen and offset the two smaller rocks so all three masses step down visibly, then check the silhouette at 360 px.",
+  "The moss hangs in thick, jagged points, with dark triangular creases across the crown. Clean up the pinched geometry and sculpt thinner, overlapping mats that hug the stone, with short, irregular fringes.",
+  "The mustard moss and pink stone look muddy, and the soft shading makes the boulders feel rubbery. Paint broad, crisp stone planes with warm ochre highlights and cool violet shadows, then reserve golden yellow for the sunlit edges of olive moss.",
+  "From the gameplay camera, the tall boulder hides most of the other two, so the cluster reads as one egg-shaped rock. Use the 135\u00b0 turntable view as the starting point for placement and shift the two smaller rocks outward until all three have distinct silhouettes at phone size.",
+  "The tall boulder has a round belly and the moss hangs in long, pointed strips. Cut a few broad, uneven planes into the stone, shorten the moss fringe, and clean up the dark triangular creases on the cap.",
+  "The broad pink gradients and nearly uniform mustard moss flatten the materials. Paint warm highlights and cool violet shadows along the stone planes, use olive in the moss recesses, and give the base ferns a deeper green so they still read against the cap at phone size."
+ ],
+ "keep": false,
+ "replaces": "the terrain's rock lumps"
+}

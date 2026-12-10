@@ -1,0 +1,27 @@
+{
+ "id": "forest_outcrop",
+ "label": "mv35bg",
+ "base": "mv35b",
+ "preset": "forest",
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "shape": 5.3,
+   "paint": 6.0,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the side and rear, two tall boulders form a blunt wall with an almost level moss rim. Lower and cant one boulder, cut a visible notch between their shoulders, and step the smaller rocks outward to recover the concept's low, spreading silhouette.",
+  "The root splits into two thick orange strands at the front and ends in a blunt lump at the back. Keep one dominant S-curve, taper the secondary root into the rocks, and carry a narrow tail down a rear seam so it reads as wood from every angle.",
+  "The lemon-yellow moss and hot orange bark dominate at phone size, and soft mottling makes the stone look mushy. Shift the moss toward olive and the bark toward warm ochre, reserve gold for sunlit edges, and repaint the stone in broad, clean planes so clusters sit comfortably along the valley edge.",
+  "The tall, paired boulders turn the concept\u2019s broad, low outcrop into a squat pillar, especially from behind. Lower one rear boulder, widen the base, and stagger the rock tops so repeated groups form a broken ridgeline.",
+  "The root reads as two thick orange tubes that bunch into a lump at the crest. Sculpt one dominant S-curve with a clear taper, tuck the secondary branch into a rock seam, and spread the base into short, grounded forks.",
+  "The moss reads as soft lemon-yellow blobs and the root is saturated enough to compete with the mushrooms. Paint broad olive shadow planes under the moss, reserve warm yellow for the sunlit edges, and shift the bark toward warm ochre-brown."
+ ],
+ "keep": false
+}

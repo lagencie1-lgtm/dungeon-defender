@@ -1,0 +1,25 @@
+{
+ "piece": "outcrop",
+ "theme": "forest",
+ "label": "outcrop_v2",
+ "tris": 1384,
+ "scores": {
+  "phone": 5.0,
+  "shape": 4.0,
+  "paint": 3.7,
+  "fit": 4.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The main boulder reads as a gray lump from the battle camera, and the rear angles flatten the cluster into a row. Give the main rock a broad slanted face, tuck a squat wedge into its base, and offset the smallest stone to create a clear step in the silhouette.",
+  "The moss looks like loose green lids, and the root looks like two snapped sticks. Make the moss hug the stone and wrap over selected edges, then taper the root into a continuous curve that settles into a crevice and forks at ground level.",
+  "Flat gray stone, lime moss, and blade-like grass miss the painting's warm, layered look. Paint warm highlights and cool violet-gray shadows in broad patches, shift the moss from olive in shade to gold-green on top, and replace the stiff blades with two low, rounded fern fans.",
+  "The lime-green moss reads as slabs perched on the rocks, and the largest patch visibly lifts away in side views. Wrap it over the crown and into one crevice, with broad olive shadows, golden-green highlights, and a few irregular edges that survive phone scale.",
+  "The boulders read as smooth gray lumps, especially from the back where their outlines merge. Give the main rock a broad angled face, offset and partly bury the smaller stones, and paint warm slate faces with cool violet seams so the cluster stays legible when rotated.",
+  "The root reads as a bent plank, and the identical grass fans look like cut strips. Curve and taper the root across the stone, tuck its ends into crevices, and replace the fans with two low, asymmetric fern clumps with broad leaflets."
+ ],
+ "keep": false
+}

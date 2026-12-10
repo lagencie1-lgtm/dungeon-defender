@@ -1,0 +1,27 @@
+{
+ "id": "forest_rocks_a",
+ "label": "i35",
+ "tris": 9960,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "shape": 6.3,
+   "paint": 6.0,
+   "fit": 7.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From behind, the tall boulder reads as a smooth egg. Sculpt a broad angled shoulder and two offset fracture planes into the rear so the silhouette still reads as broken stone.",
+  "The moss looks airbrushed and blotchy, especially across the back. Repaint it in broad, directional strokes with olive undersides and selective golden highlights along the upper edges.",
+  "At phone size, the two lower rocks and the foliage between them merge into one lump. Expose a wider wedge of bare stone on the small rock and simplify the center fern into three broad fronds that frame the gap.",
+  "The tall boulder turns into a smooth egg in the rear views. Carry two or three broad angular planes around the back and cut a small notch into one shoulder to keep the silhouette recognisably rocky.",
+  "The moss reads as soft yellow frosting, especially across the rear cap. Break the cap into a few overlapping, directional patches, paint olive into the folds, and reserve bright gold for the sun-facing ridges. Sharpen the stone\u2019s broad plane changes beneath it.",
+  "At the game camera angle, the small rock and low leaves crowd into a dark seam beneath the larger stones. Move the small rock slightly forward and outward, then simplify the foliage there into two distinct sprays with readable leaf tips."
+ ],
+ "keep": false,
+ "replaces": "the terrain's rock lumps"
+}

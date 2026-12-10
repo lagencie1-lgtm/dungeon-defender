@@ -1,0 +1,81 @@
+{
+ "CursedForest": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 5.0,
+   "edges": 3.5,
+   "foliage_props": 4.0,
+   "light": 3.5,
+   "colour": 3.5,
+   "readability": 4.0,
+   "overall": 4.0
+  },
+  "grade": 3.5,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 3,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "Colour. Lime foliage, orange masonry and violet effects all demand attention at the same time, flattening the scene and making the fight harder to read on a phone.",
+    "flaws": [
+     "Picture 4: The lime canopy on the right, orange combat glow and purple figures pull the eye in three directions. The fight has no clear focal point.",
+     "Picture 3: The outer forest reads as a wall of repeated crowns. The bare green apron at lower left makes the end of the dressed playfield obvious, and the frame gives no sense of sky or distance.",
+     "Picture 2: Along the first bend, smooth red dirt meets bright cobbles and grass in hard seams. The road looks like a painted strip laid over the terrain.",
+     "Picture 1: The tall brick tower fills the spawn view, but its repeating brickwork and generic roof shapes give it little identity. The smaller structures crowd its base and muddy its silhouette.",
+     "Picture 5: The portal glow spills across the stone approach, and the foreground arch cuts across the lane. The orange figures blend into the road near the lower-left bend, making the final approach hard to parse."
+    ],
+    "fixes": [
+     "Repaint the forest in subdued olive and cool pine, put the ruins in muted ochre and gray, and keep the lane a consistent mid-value clay. Reserve strong violet for the portal core and concentrated gold for defender accents.",
+     "Open sightlines at the bends and portal approach. Pull foreground crowns and arch supports away from the lane, group defenders on distinct stone pads, and give enemies clear silhouettes against the clay at phone scale.",
+     "Paint packed wheel tracks, scuffed clay and darker damp patches into the road. Feather its margins with leaf litter, exposed roots and half-buried stones, especially at the first bend.",
+     "Break the perimeter into uneven groves with a few distinctive dead trees and foreground trunks. Carry the terrain into cooler distant canopy silhouettes, and leave narrow openings for hazy sky in the overview.",
+     "Give the spawn tower and portal arch a shared visual identity with oversized carved ward stones and roots visibly splitting the masonry. Use cool canopy shade and a few warm shafts to pick out their silhouettes and the next bend."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 4,
+     "foliage_props": 4,
+     "light": 3,
+     "colour": 4,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "light",
+    "flaws": [
+     "In pictures 1 and 4, the brickwork, foliage and figures all catch the same hard yellow light. The fight and the scenery compete for attention, and the cursed forest has little mood.",
+     "In pictures 1 and 2, the orange road and green grass meet in smooth, abrupt borders. The paving repeats the same stone pattern, so the ground looks assembled from tiles.",
+     "In picture 3, bright, similarly sized tree crowns ring the clearing at almost uniform density. The forest reads as a wall around the arena, with little sense of distance.",
+     "In pictures 4 and 5, orange figures blend into the road and lime foliage, while a foreground canopy and the stone arch hide parts of the lane.",
+     "In pictures 1 and 5, repeated orange masonry gives the tower and portal approach similar silhouettes. The portal's brightest feature is its magenta glow, which washes out the nearby stone."
+    ],
+    "fixes": [
+     "Put the forest under cool canopy shade and use a single warm light direction across the lane. Reserve sharp highlights for figures and landmarks, and add subtle haze to the distant treeline.",
+     "Repaint the lane as muted, compacted earth with two worn tracks. Break the grass border with tapering patches of bare soil and leaf litter, and darken the paving where it meets the ground.",
+     "Clear low branches and tall props from the combat-side verges at the phone camera angle. Give build spots a consistent stone footing so players can pick out defenders beside moving enemies.",
+     "Rebuild the forest rim in uneven groves with gaps, varied crown heights and a darker second row of trunks behind the clearing.",
+     "Make the portal approach a visibly older ruin with a broken arch, exposed roots and a distinct silhouette. Keep the strongest violet glow inside the opening so the approach and its stonework stay legible."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty6b-CursedForest-hero.jpg",
+   "beauty6b-CursedForest-lane1.jpg",
+   "beauty6b-CursedForest-overview.jpg",
+   "beauty6b-CursedForest-lane4.jpg",
+   "beauty6b-CursedForest-lane7.jpg"
+  ]
+ }
+}

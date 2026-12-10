@@ -1,0 +1,27 @@
+{
+ "id": "cave_stalagmites",
+ "label": "mv35c",
+ "tris": 5812,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "shape": 6.0,
+   "paint": 5.3,
+   "fit": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At phone size, the foreground pillars merge into one purple mass and the cyan crystals shrink to dots. Deepen the two front clefts and enlarge the existing crystal groups so each pair reads from the game camera.",
+  "At 90\u00b0 and 270\u00b0, the secondary spires stack behind one another, and several rounded caps make the rock look melted. Offset the mid-height spires in plan and give their tips uneven facets and sharper shoulders.",
+  "Cloudy purple shading and broad peach caps give the rock a candy-like finish that will repeat visibly along the cave wall. Repaint the broad faces as crisp violet value blocks, carry a broken lavender mineral seam around each spire, and confine the warm color to narrow upper edges.",
+  "At phone size, the front spires merge into the right spire and the cluster reads as one lump. Lower and offset the front spires, deepen the gaps near their tips, and check that the tall, mid, and short peaks stay distinct through the turntable.",
+  "The rounded shoulders and shallow dents make the rock look melted. Rebuild the shoulders and base rim with broad, angular planes, and give the peaks irregular slanted caps like the concept.",
+  "The smoky purple patches soften the facets, and the cyan crystals shrink to pale specks. Repaint the stone with clean violet shadow planes, a clear lavender seam, and smaller warm highlights. Slightly enlarge the cyan clusters and give them crisp, dark-edged facets so they read against the cave wall."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

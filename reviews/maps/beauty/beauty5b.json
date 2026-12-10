@@ -1,0 +1,81 @@
+{
+ "CrystalCaves": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 5.0,
+   "edges": 4.0,
+   "foliage_props": 4.0,
+   "light": 4.0,
+   "colour": 3.5,
+   "readability": 3.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 4,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 3,
+     "readability": 3,
+     "overall": 4
+    },
+    "weakest": "readability",
+    "flaws": [
+     "Picture 3, overview: the bright cyan channels and purple-walled strips look like competing routes. The actual road is hard to trace from the gate to the portal.",
+     "Picture 5, portal approach: yellow-green monsters blend into the orange and gold defenders at the bend. On a phone, the fight reads as one noisy cluster.",
+     "Picture 4, mid-fight: the brown cobbles and purple curb meet in a hard seam, with the same coarse stone pattern running through the entire corner.",
+     "Picture 3, overview: similar crystal clusters ring the dark outer wall at regular intervals, with little rock structure behind them to make the cave feel deeper.",
+     "Picture 1, spawn: the central crystal and its pedestal get lost against cyan pools and neon props of similar brightness. The set piece needs a stronger silhouette and a clearer pool of light."
+    ],
+    "fixes": [
+     "Give the lane one continuous band of mid-value warm stone from gate to portal. Keep surrounding shelves darker and cool, and reduce the brightness of channels where they parallel the road.",
+     "Reserve bright amber for defenders and give enemies darker bodies with pale faces or weapons. Pull equally bright decorative props back from bends and defender pads.",
+     "Repaint the cobbles in broad patches of worn stone, with fewer high-contrast joints. Break the purple curb with chipped ends and blend its base into the cave floor with dark grit.",
+     "Rebuild the cave rim with overlapping rock shelves and shadowed recesses. Grow crystals in a few uneven clusters along visible cracks, leaving stretches of bare rock between them.",
+     "Frame the spawn crystal with dark rock and give it a soft cyan cast on the floor. Set the portal inside a tall, jagged stone arch and concentrate violet glow inside the opening."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 4,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 4,
+     "readability": 3,
+     "overall": 4
+    },
+    "weakest": "readability",
+    "flaws": [
+     "Picture 3, center of the overview: the brown road blends into the buildable ground, and the parallel purple walls make the single route look like several possible lanes.",
+     "Picture 5, portal approach: the yellow-green goblins and orange defenders have similar brightness and chunky silhouettes, so they merge into one crowd at phone size.",
+     "Picture 2, foreground road: the cobblestone texture repeats at the same scale and stops abruptly against the dark blue floor, making the road look like a strip laid over the cave.",
+     "Picture 3, outer rim: the same luminous crystal clusters recur along the dark wall, tracing the playfield boundary without giving the cave a convincing sense of depth.",
+     "Picture 1, spawn: the cyan pool, blue crystals and orange figures all compete at similar intensity, leaving the central crystal pedestal with little visual emphasis."
+    ],
+    "fixes": [
+     "Paint the entire gate-to-portal lane in a continuous mid-light, muted slate tone. Carry that band through turns and crossings, and keep the buildable shoulders darker.",
+     "Give goblins a consistent hunched silhouette and a restrained olive palette. Give defenders upright silhouettes and pale stone bases that stay visible when both groups overlap.",
+     "Break up the cobbles with broad worn patches and scattered embedded stones. Feather the road edges into the cave floor with crushed gravel, and concentrate brighter stone accents at turns.",
+     "Sculpt the outer wall into a few large rock masses with recessed chambers behind them. Group the crystals in uneven veins that follow rock seams, and leave long stretches of bare stone.",
+     "Dim the cyan water and ambient crystals, especially behind spawn. Give the central pedestal a soft pool of cool light and the portal a distinct violet glow, with darker rock behind each landmark."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty5b-CrystalCaves-hero.jpg",
+   "beauty5b-CrystalCaves-lane1.jpg",
+   "beauty5b-CrystalCaves-overview.jpg",
+   "beauty5b-CrystalCaves-lane4.jpg",
+   "beauty5b-CrystalCaves-lane7.jpg"
+  ]
+ }
+}

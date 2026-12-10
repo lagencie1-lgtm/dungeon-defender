@@ -1,0 +1,25 @@
+{
+ "piece": "cliff",
+ "theme": "magma",
+ "label": "cliff_v3",
+ "tris": 4684,
+ "scores": {
+  "phone": 6.0,
+  "shape": 5.0,
+  "paint": 4.0,
+  "fit": 4.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The repeated flat tops and straight sides make the cliff read as a bundle of posts. Break the skyline into three unequal rock masses, vary the column widths, and give selected tops slanted fracture planes. Check the end and rear views for a distinct profile.",
+  "The pale ash reads as separate caps, and the long dark faces look flat. Paint ash as uneven deposits that taper across recessed ledges, then add broad violet and warm plum facets to the column faces so the rock planes stay visible on a phone.",
+  "The two lava seams look like orange marks drawn onto the front. Sink them into irregular gaps between columns, paint a narrow amber bounce on the adjacent rock, and carry one seam around a corner so it reads from oblique views.",
+  "The repeated straight shafts and flat caps read as a bundle of posts. Keep the basalt hexagons, but cluster the tallest columns into one offset crest, break up the terraces with chipped shoulders, and carry the stepped profile around the back.",
+  "The pale ash caps look like separate stone lids, and the long faces have almost no painted form. Tint the ash warm mauve, feather it into the upper bevels, and paint broad plum shadows and dusty rose highlights that hold up at phone size.",
+  "The two lava seams read as orange strokes stuck onto the rock. Recess them between the columns, stagger where they end, and paint a narrow amber glow onto the neighboring facets and base rubble."
+ ],
+ "keep": false
+}

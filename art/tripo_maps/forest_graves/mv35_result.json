@@ -1,0 +1,27 @@
+{
+ "id": "forest_graves",
+ "label": "mv35",
+ "tris": 5968,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "shape": 5.3,
+   "paint": 5.0,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At the game camera angle, the round stone runs into the cross and the pointed stone nearly disappears behind its own thick side. Shift the round stone left, turn the pointed stone toward the camera, and trim the cross shoulders until all three outlines read separately at 360 px.",
+  "The thick orange fence reads as timber, and several bars merge into a solid panel in the rear views. Slim the bars and rails, reopen the gaps through the mesh, and paint the iron dark charcoal-brown with narrow warm edge highlights.",
+  "The yellow-green moss spreads into blurry patches that flatten the stone and ground. Repaint it as distinct leaf clusters on top edges and around the feet, keep the stone faces clearer, and restore two small violet flower clusters near the front.",
+  "The fence reads as chunky wood, and several bars visually merge on the turntable. Slim the bars, open consistent gaps, and paint the iron charcoal-brown with warm edge highlights and a few rust accents.",
+  "At the game angle, the center cross crowds the rounded stone and the right marker reads like a broken slab. Lower and shift the rounded stone left, then restore a distinct pointed crown on the right marker and check all three silhouettes at phone size.",
+  "The moss looks like blurry yellow icing, and the jagged clumps leave black pockets around the stones. Close the visible gaps, repaint the moss as broad olive shapes with selective gold highlights, and add two small violet flower clusters near the front."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

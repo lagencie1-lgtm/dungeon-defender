@@ -1,0 +1,27 @@
+{
+ "id": "magma_volcano",
+ "label": "mv35",
+ "tris": 11868,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The crater lip has an evenly toothed outline, and the rear collapses into a bulky cone. Break the rim into a few unequal rock fins with one deep notch, then carry broad, stepped rock faces around the back.",
+  "The pale lava and broad pink highlights flatten the rock and make the falls look chalky. Deepen the plum shadow planes, sharpen a few chipped edges, and reserve near-yellow for narrow flow channels and splash points.",
+  "The keep reads through its red roof and gold trim, but its lower walls merge into the slope at phone size. Widen the stair silhouette slightly and paint a clean shadow seam where the fortress masonry meets the rock.",
+  "From the back and sides, the volcano reads as a stack of blunt columns. Break up the evenly notched rim, slope the rear rock faces outward, and give one shoulder a stepped profile that reads against the sky.",
+  "The crater, falls, and pool blur into the same pale orange. Paint a narrow yellow-white core down the falls, keep the slower pools deeper orange, and confine the reflected glow to rock faces beside the flow.",
+  "The keep\u2019s purple masonry blends into the mountain, so the gold roof trim does most of the work at phone size. Cool the stone to slate-violet, deepen the contact shadow behind the tower, and group the stair and wall highlights into broad bands."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

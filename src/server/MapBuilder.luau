@@ -18,8 +18,43 @@ local MATTE = { tree_oak = true, tree_oak_b = true, tree_oak_c = true, tree_dead
 -- three oak shapes (the outside judge, 2026-11-26: "canopies use the exact same stacked shape across the board"):
 -- every oak picks one by where it stands, so the same map always grows the same wood
 local OAKS = { "tree_oak", "tree_oak_b", "tree_oak_c" }
+-- map beauty 2026-12-08: the Tripo map pieces that beat the piece they replace in a blind judge
+-- (art/tripo_maps/RESULTS.md). A battlefield swaps its old piece for them once they are in Art.Models (uploaded and
+-- wired); until then the old piece stays. old kind = { new kinds (picked by where it stands), height factor }
+local SWAPS = {
+	Forest = {
+		keep_field_mushrooms = { { "map_forest_mushrooms" }, 1.9 },
+		keep_lantern = { { "map_forest_lantern" }, 1.05 },
+	},
+	Magma = {
+		tree_dead = { { "map_magma_spires", "map_magma_spires_b" }, 0.75 },
+		keep_lantern = { { "map_magma_brazier" }, 0.9 },
+	},
+	Crystal = {
+		crystal_cluster = { { "map_cave_crystals", "map_cave_crystals_b" }, 1.0 },
+		keep_lantern = { { "map_cave_lantern" }, 1.05 },
+	},
+}
+local swap = {} -- the battlefield being built (empty for the Outpost)
+-- map beauty 2026-12-09: Tripo set pieces that take a building-kit piece's place (kit piece_theme -> model), and how
+-- each one fits there: as wide as the kit piece's solid (Width), no taller than Height, Back = studs it sits back from
+-- the kit piece's origin (+ = away from its front), Turn = extra turn when the model's front is not its -Z
+local KIT_SWAPS = {
+	furnace_magma = "map_magma_forge",
+	wall_magma = "map_magma_wall",
+	map_magma_forge = { Width = 12.4, Height = 17 },
+	map_magma_wall = { Width = 14, Height = 9 },
+}
 
 local function placeModel(parent, name, cframe, height)
+	local s = swap[name]
+	if s then
+		local p = cframe.Position
+		local pick = s[1][(math.floor(p.X * 5.13 + p.Z * 2.71) % #s[1]) + 1]
+		if ArtService.Model(pick) then
+			name, height = pick, height * s[2]
+		end
+	end
 	if name == "tree_oak" then
 		local p = cframe.Position
 		local pick = OAKS[(math.floor(p.X * 7.31 + p.Z * 3.17) % 3) + 1]
@@ -198,22 +233,48 @@ local function setupLighting(theme)
 	else
 		-- the Cursed Forest in the hub's bright daylight family (the hub is the target exposure on a phone); the curse
 		-- is carried by colour: a violet haze on the horizon and violet fog, never by darkness (cycle 6 film: muddy)
-		Lighting.ClockTime = 14.6
-		Lighting.ColorShift_Top = Color3.fromRGB(20, 12, 6)
+		-- (map beauty 2026-12-08: a little later and warmer, golden afternoon light with the violet haze kept)
+		Lighting.ClockTime = 15.3
+		Lighting.ColorShift_Top = Color3.fromRGB(34, 20, 6)
 		Lighting.Brightness = 2.7
 		Lighting.ExposureCompensation = 0.45 -- measured: the battle still read 17% darker than the hub (cycle 8)
 		Lighting.Ambient = Color3.fromRGB(152, 146, 150)
 		Lighting.OutdoorAmbient = Color3.fromRGB(182, 175, 180)
 		Lighting.FogColor = Color3.fromRGB(150, 120, 190)
-		atmosphere.Density = 0.26
+		-- (round 6: a little more haze, so the far wood steps back behind the field)
+		atmosphere.Density = 0.31
 		atmosphere.Offset = 0.08
-		atmosphere.Color = Color3.fromRGB(205, 185, 225)
+		atmosphere.Color = Color3.fromRGB(222, 198, 200)
 		atmosphere.Decay = Color3.fromRGB(130, 100, 170)
-		atmosphere.Haze = 1.6
+		atmosphere.Haze = 2.2
 		atmosphere.Glare = 0.3
 	end
 	Lighting.FogStart = 120
 	Lighting.FogEnd = 400
+	-- the battle maps' colour grade (map beauty round 4, 2026-12-09: side by side with the target paintings the
+	-- biggest gap was value and saturation: the targets are bright, warm and clear, the maps murky. Kept to about
+	-- half of what first looked right, 6A restraint; the hub keeps its own light, no grade)
+	local GRADE = {
+		Magma = { Brightness = 0.05, Contrast = 0.1, Saturation = 0.14, Tint = Color3.fromRGB(255, 244, 232), Exposure = 0.45 },
+		Crystal = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.16, Tint = Color3.fromRGB(240, 238, 255), Exposure = 0.85 },
+		Forest = { Brightness = 0.03, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(255, 248, 236) },
+	}
+	local grade = Lighting:FindFirstChild("MapGrade")
+	local g = GRADE[theme]
+	if g then
+		if not grade then
+			grade = Instance.new("ColorCorrectionEffect")
+			grade.Name = "MapGrade"
+			grade.Parent = Lighting
+		end
+		grade.Brightness, grade.Contrast, grade.Saturation, grade.TintColor = g.Brightness, g.Contrast, g.Saturation, g.Tint
+		grade.Enabled = true
+		if g.Exposure then
+			Lighting.ExposureCompensation = g.Exposure
+		end
+	elseif grade then
+		grade.Enabled = false
+	end
 end
 
 -- invisible walls around a rectangle so nobody falls off
@@ -303,6 +364,13 @@ function MapBuilder.BuildBattlefield(mapId)
 	local magma = mapInfo.Theme == "Magma"
 	local crystal = mapInfo.Theme == "Crystal"
 	setupLighting(mapInfo.Theme)
+	-- this map's Tripo pieces (SWAPS), loaded before anything is placed so no old piece slips in between them
+	swap = SWAPS[mapInfo.Theme] or {}
+	for _, s in swap do
+		for _, kind in s[1] do
+			ArtService.WaitModel(kind, 8)
+		end
+	end
 
 	local map = folder("Map", workspace)
 	-- (each map clears only its own terrain region: the Outpost keeps its own)
@@ -559,7 +627,13 @@ function MapBuilder.BuildBattlefield(mapId)
 					-- groups with gaps between them (the outside judge, 2026-11-26: the rise read as "a dense green wall"):
 					-- low noise thins whole patches out, so trunks and single crowns show between the groups
 					local grouped = math.noise(x / 26, z / 26, 2.3) > -0.08
-					if rise > 0 and out >= 3 and out <= 46 and grouped and roll < (out < 20 and 0.8 or out < 34 and 0.55 or 0.35)
+					-- (Caves, round 9 tried fewer, tighter crystal clusters and a few 1.9x ones, take beauty14: barer
+					-- slopes, a giant crystal over the lane view, edges 4 -> 3, dropped)
+					-- (Magma: thinned to groves near the field, map beauty 2026-12-08: the blind judge read the dead trees
+					-- as "a near-continuous ring" of repeats; the crater rim carries the edge now)
+					local chance = magma and (out < 20 and 0.4 or out < 34 and 0.2 or 0.06)
+						or (out < 20 and 0.8 or out < 34 and 0.55 or 0.35)
+					if rise > 0 and out >= 3 and out <= 46 and grouped and roll < chance
 						and planted < 150 then
 						local y = Ground.At(x, z)
 						-- (on the treads, not on a step's rock face; the gorges have no rise)
@@ -588,6 +662,128 @@ function MapBuilder.BuildBattlefield(mapId)
 				end
 			end
 			print("Map: massed on the rise", planted, kind)
+			-- Set pieces on the rise (map beauty round 7, 2026-12-10): every take's overview showed "a small field
+			-- inside a broad, bare slope" and edges held all three grades. Built from the kit and the uploaded models
+			-- only: Magma crowns its crater with wall runs between towers, the Forest's slope carries ruins, a watch
+			-- tower and arches, the Caves' slope mine arches, rock pillars and crystal seams. One spot per bearing
+			-- step, on a tread (never a step face) about 24 studs past the outline, turned to face the field.
+			do
+				-- (round 12, 2026-12-10: the Forest's Tripo mossy outcrop joins the rotation, front toward the field, takes
+				-- beauty17: Forest 3 -> 3.5-4. Magma's Tripo basalt cliff, at 16 and 26 studs, left Magma at 3 with edges 3,
+				-- takes beauty17/17b: taken out, its asset map_magma_cliff stays uploaded and unused)
+				local pieces = magma and { { "map_magma_wall", 12, "wall" }, { "mapkit_pillar_magma", 22 } }
+					or crystal and { { "mapkit_arch_crystal", 18 }, { "map_cave_crystals_b", 16 }, { "mapkit_pillar_crystal", 20 } }
+					or { { "keep_field_ruin", 11 }, { "map_forest_outcrop", 9 }, { "mapkit_tower_forest", 24 }, { "map_forest_outcrop", 9 }, { "mapkit_arch_forest", 15 } }
+				local count = magma and 14 or crystal and 10 or 10
+				local set = 0
+				for _, piece in pieces do
+					ArtService.WaitModel(piece[1], 20)
+				end
+				ArtService.WaitModel("mapkit_pillar_magma", 5)
+				for i = 0, count - 1 do
+					local bearing = (i + 0.5) / count * 360 + (rng:NextNumber() - 0.5) * 8
+					local a = math.rad(bearing)
+					local dir = Vector3.new(math.cos(a), 0, -math.sin(a))
+					-- (Magma: the rim's gap toward where the run camera looks stays open, TerrainBuilder)
+					local gapped = magma and math.abs((bearing - 157 + 540) % 360 - 180) < 22
+					local spot
+					if not gapped then
+						for r = 20, 320, 2 do
+							local q = dir * r
+							local rise, out, face = MapLayouts.RiseAt(layout, q.X, q.Z)
+							-- the first tread between 18 and 40 studs out (step faces and gorges skipped)
+							if out >= 18 and rise > 0 and not face then
+								spot = q
+								break
+							end
+							if out > 40 then
+								break
+							end
+						end
+					end
+					if spot then
+						local choice = pieces[(i % #pieces) + 1]
+						local y = Ground.At(spot.X, spot.Z)
+						local facing = CFrame.lookAt(Vector3.new(spot.X, y - 0.4, spot.Z), Vector3.new(0, y - 0.4, 0))
+						local placed = {}
+						if choice[3] == "wall" then
+							-- a wall run between two towers, along the rim (the wall's long side across the bearing)
+							table.insert(placed, placeModel(decor, choice[1], facing, choice[2]))
+							for _, side in { -1, 1 } do
+								local at = facing * CFrame.new(side * 9, 0, 0)
+								local ground = Ground.At(at.Position.X, at.Position.Z)
+								table.insert(placed, placeModel(decor, "mapkit_pillar_magma",
+									CFrame.new(at.Position.X, ground - 0.4, at.Position.Z) * facing.Rotation, 18))
+								-- (round 7 tried them about twice as big, take beauty10c: edges stayed 3, readability fell)
+							end
+						else
+							table.insert(placed, placeModel(decor, choice[1], facing, choice[2]))
+						end
+						for _, look in placed do
+							look:SetAttribute("Tall", true)
+							for _, p in look:GetDescendants() do
+								if p:IsA("BasePart") then
+									p.CanCollide, p.CanQuery, p.CanTouch = false, false, false
+								end
+							end
+							set += 1
+						end
+					end
+				end
+				print("Map: set pieces on the rise", set)
+			end
+			-- the Forest's wooded hills beyond the rise (TerrainBuilder backdrop): a far wood massed on the hills in
+			-- groups, big crowns, nothing to collide with. Planted on the terrain itself (the hills are not in the
+			-- layout's height data)
+			if forest then
+				local params = RaycastParams.new()
+				params.FilterType = Enum.RaycastFilterType.Include
+				params.FilterDescendantsInstances = { workspace.Terrain }
+				local far = 0
+				local reach = 150
+				-- every spot that may take a tree first, then a random 120 of them (map beauty round 9: the old loop
+				-- planted in grid order until its cap of 110, so the last columns of the grid, one whole side of the
+				-- valley, stayed a bare green apron in the overview)
+				local spots = {}
+				for gx = -half.X - reach, half.X + reach, 15 do
+					for gz = -half.Y - reach, half.Y + reach, 15 do
+						local x = gx + rng:NextNumber(-5, 5)
+						local z = gz + rng:NextNumber(-5, 5)
+						local outX, outZ = math.abs(x) - half.X, math.abs(z) - half.Y
+						local beyond = math.max(outX, outZ) -- studs beyond the field's rectangle
+						if beyond > 50 and math.noise(x / 40, z / 40, 7.1) > -0.15 then
+							table.insert(spots, Vector3.new(x, 0, z))
+						end
+					end
+				end
+				for i = #spots, 2, -1 do
+					local j = rng:NextInteger(1, i)
+					spots[i], spots[j] = spots[j], spots[i]
+				end
+				for _, spot in spots do
+					if far >= 120 then
+						break
+					end
+					local size, turn = rng:NextNumber(), rng:NextNumber(0, math.pi * 2)
+					local hit = workspace:Raycast(Vector3.new(spot.X, 300, spot.Z), Vector3.new(0, -400, 0), params)
+					if hit and hit.Material ~= Enum.Material.Water and hit.Position.Y > 12 then
+						local look = placeModel(decor, "tree_oak", CFrame.new(hit.Position - Vector3.new(0, 0.6, 0))
+							* CFrame.Angles(0, turn, 0), 26 + size * 14)
+						if look then
+							for _, p in look:GetDescendants() do
+								if p:IsA("BasePart") then
+									p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
+								end
+							end
+						end
+						far += 1
+						if far % 10 == 0 then
+							task.wait()
+						end
+					end
+				end
+				print("Map: far wood on the hills", far)
+			end
 			return
 		end
 		local treeModel = magma and "tree_dead" or (not crystal and "tree_oak") or nil
@@ -673,7 +869,25 @@ function MapBuilder.BuildBattlefield(mapId)
 			local y = height or ((Ground.At(at.X, at.Z)) - (sink or 0.05))
 			local flat = Vector3.new(look.X, 0, look.Z).Unit
 			local origin = CFrame.lookAt(Vector3.new(at.X, y, at.Z), Vector3.new(at.X, y, at.Z) + flat)
-			local model = placeKit(decor, name, origin)
+			-- (map beauty 2026-12-09: a Tripo piece that won its blind judge stands in the kit piece's place, as wide as
+			-- the kit piece's solid and on the same spot; the kit's solids and build blockers below stay as they were)
+			local swapTo = KIT_SWAPS[piece .. "_" .. themeKey]
+			local model
+			if swapTo and ArtService.WaitModel(swapTo, 30) then
+				local _, size = ArtService.Model(swapTo):GetBoundingBox()
+				local fit = KIT_SWAPS[swapTo]
+				local h = math.min(fit.Height, fit.Width * size.Y / math.max(size.X, 0.1))
+				model = placeModel(decor, swapTo, origin * CFrame.new(0, 0, fit.Back or 0) * CFrame.Angles(0, fit.Turn or 0, 0), h)
+				if model then
+					for _, p in model:GetDescendants() do
+						if p:IsA("BasePart") then
+							p.CanCollide, p.CanQuery, p.CanTouch = false, false, false
+						end
+					end
+					model:SetAttribute("Tall", h > 5)
+				end
+			end
+			model = model or placeKit(decor, name, origin)
 			if not model then
 				return nil
 			end
@@ -875,15 +1089,31 @@ function MapBuilder.BuildBattlefield(mapId)
 				local spot = a + dir * d + side * s * (Config.PathWidth / 2 + 1.8)
 				spot = Vector3.new(spot.X, (Ground.At(spot.X, spot.Z)), spot.Z)
 				local look = placeModel(decor, "keep_lantern", CFrame.lookAt(spot, spot - side * s), 6.5)
-				if look then
+				if look and (crystal or n % 2 == 0) then
+					local function lamp(parent)
+						local light = Instance.new("PointLight")
+						light.Color = magma and Color3.fromRGB(255, 150, 70) or Color3.fromRGB(255, 200, 120)
+						light.Range = crystal and 16 or 12
+						light.Brightness = crystal and 0.9 or 0.7
+						light.Parent = parent
+					end
+					local lit = false
 					for _, p in look:GetDescendants() do
-						if p:IsA("BasePart") and p.Material == Enum.Material.Neon and n % 2 == 0 then
-							local light = Instance.new("PointLight")
-							light.Color = Color3.fromRGB(255, 200, 120)
-							light.Range = 12
-							light.Brightness = 0.7
-							light.Parent = p
+						-- (the caves: every lantern lit, a wider warm pool, so amber light traces the road through the cool
+						-- cave; map beauty 2026-12-08, the target painting)
+						if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
+							lamp(p)
+							lit = true
 						end
+					end
+					-- a Tripo lantern or brazier is one painted mesh: its light hangs where the flame is painted, near the top
+					local body = not lit and look:FindFirstChildWhichIsA("BasePart", true)
+					if body then
+						local box, size = look:GetBoundingBox()
+						local at = Instance.new("Attachment")
+						at.Parent = body
+						at.WorldPosition = box.Position + Vector3.new(0, size.Y * (magma and 0.42 or 0.3), 0)
+						lamp(at)
 					end
 				end
 			end
@@ -909,6 +1139,7 @@ end
 -------------------------------------------------------------------------------
 -- calls onPrompt(player, action) when someone uses a stall
 function MapBuilder.BuildOutpost(onPrompt)
+	swap = {} -- (the Outpost keeps its own pieces)
 	local old = workspace:FindFirstChild("Outpost")
 	if old then
 		old:Destroy()

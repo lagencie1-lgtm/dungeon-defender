@@ -547,10 +547,98 @@ elif piece == "hoist":
     for side in (-1, 1):
         block((0.4, 0.9, 1.6), (side * 1.35, 1.9, 0.8), "trim", round_=0.05)
     beam("Crank", (1.55, 1.9, 1.3), (1.9, 1.9, 0.4), 0.18)
+elif piece == "cliff":
+    # (magma, map beauty rim round, 2026-12-10) a basalt cliff, about 24 long and 9 deep: broad hexagonal columns in
+    # three terraces (front 5-6 high, middle 10-12, a crown of 15-17 over the left half), so it reads as stepped
+    # ledges from the battle camera and as a broad, broken crown from every side. Painted in flat planes: violet-
+    # charcoal sides, warm plum broken tops, pale ash on a few wide ledges. Two lava cracks zigzag down front joints.
+    # (v1, an even grid of thin posts: 4.4, "a bundle of posts"; v2, three masses of thin columns in red-mottled
+    # basalt: 4.8, "organ pipes", "muddy mottling"; this v3: 4.9, still "a bundle of posts", paint 4)
+    SIDE, TOP, ASH = (0.25, 0.22, 0.29), (0.46, 0.35, 0.40), (0.62, 0.58, 0.55)
+    def col(x, y, r, h, ash=False):
+        global n_made
+        n_made += 1
+        k = rnd.uniform(0.88, 1.12)
+        c = lib.cone(f"Col{n_made}", r, h, (x, y, h / 2 - 0.8), W, vertices=6, radius_top=r * 0.98)
+        c.rotation_euler = (rnd.uniform(-0.03, 0.03), rnd.uniform(-0.03, 0.03), rnd.uniform(0, 1))
+        bevel(c, 0.16, 1)
+        paint.paint(c, None, tuple(v * k for v in SIDE))
+        n_made += 1
+        t = lib.cone(f"Cap{n_made}", r * 0.99, 0.55, (x, y, h - 0.55), W, vertices=6, radius_top=r * 0.8)
+        t.rotation_euler = (rnd.uniform(-0.12, 0.12), rnd.uniform(-0.12, 0.12), rnd.uniform(0, 1))
+        bevel(t, 0.12, 1)
+        paint.paint(t, None, tuple(v * k for v in (ASH if ash else TOP)))
+    rows = (  # y, terrace height by x
+        (-3.4, lambda x: 5.2 + (1.2 if -8 < x < 2 else 0.0)),
+        (-0.6, lambda x: 10.5 + (1.5 if x < 1 else -2.5 if x > 7 else 0.0)),
+        (2.2, lambda x: (16.5 if -9 < x < 0.5 else 12.0 if x < 6 else 8.0)),
+        (4.8, lambda x: (14.0 if -8 < x < -1 else 10.0 if x < 5 else 6.5)),
+    )
+    front = []
+    for ri, (y, terrace) in enumerate(rows):
+        x = -12.0 + rnd.uniform(0, 1.2)
+        while x < 12.0:
+            r = rnd.uniform(1.6, 2.3)
+            h = terrace(x) * rnd.uniform(0.93, 1.05)
+            # a notch: one gap in the crown and the middle terrace
+            if ri >= 1 and 1.5 < x < 3.8:
+                h *= 0.62
+            col(x, y + rnd.uniform(-0.3, 0.3), r, h, ash=(ri == 0 and rnd.random() < 0.5) or (ri == 1 and rnd.random() < 0.25))
+            if ri == 0:
+                front.append((x, r))
+            x += r * 1.68
+    # talus tucked into the foot
+    for i in range(9):
+        x = rnd.uniform(-11.5, 11.5)
+        sx, sy, sz = rnd.uniform(1.4, 2.6), rnd.uniform(1.2, 2.0), rnd.uniform(0.6, 1.1)
+        n_made += 1
+        t = lib.box(f"Talus{n_made}", (sx, sy, sz), (x, -5.4 + rnd.uniform(-0.4, 0.4), sz * 0.25), W,
+                    rotation=(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 3)))
+        bevel(t, 0.15, 1)
+        paint.paint(t, None, tuple(v * rnd.uniform(0.9, 1.15) for v in SIDE))
+    # lava cracks in two front joints (between neighbouring front columns), zigzagging down to the foot
+    joints = [(front[i][0] + front[i][1] * 0.84) for i in range(len(front) - 1)]
+    for jx in (joints[1], joints[3]) if len(joints) > 3 else joints[:2]:
+        seam((jx, -3.4 - 1.5, 4.4), 4.2)
+elif piece == "outcrop":
+    # (forest, map beauty rim round, 2026-12-10) a mossy rock outcrop about 16 across: three big rounded boulders
+    # stacked into one mass with a smaller one beside it, moss cushions on the tops, an old tree root over the stones,
+    # ferny bushes at its foot. Judged alone 4.75 ("cobblestone wallpaper", "clipped topiary"); v2 in broad flat
+    # planes with an angular rock and fern fans judged lower (4.1), so this one stays.
+    def boulder(name, size, at, tilt=(0, 0), shade=1.0):
+        b = lib.sphere(name, 1.0, at, W, segments=9)
+        b.scale = size
+        b.rotation_euler = (tilt[0], tilt[1], rnd.uniform(0, 3))
+        bevel(b, 0.05, 1)
+        return paint.paint(b, "t_moss_rock", (shade, shade, shade), 6.0)
+    boulder("Big", (5.2, 4.2, 4.6), (0.0, 0.6, 2.4), (0.08, -0.05), 1.0)
+    boulder("Left", (3.6, 3.2, 3.0), (-4.6, -0.4, 1.5), (0.1, 0.12), 0.92)
+    boulder("Right", (3.2, 3.0, 3.6), (4.4, 1.0, 1.9), (-0.08, 0.1), 0.96)
+    boulder("Low", (2.0, 1.8, 1.4), (6.8, -2.4, 0.6), (0.2, 0.0), 0.88)
+    boulder("Back", (3.0, 2.6, 2.4), (-1.6, 3.8, 1.4), (0.0, 0.1), 0.9)
+    for at, size in (((0.2, 0.4, 6.8), (5.0, 4.0, 0.5)), ((-4.4, -0.2, 4.3), (3.2, 2.6, 0.4)),
+                     ((4.3, 1.0, 5.3), (2.8, 2.6, 0.4)), ((6.8, -2.4, 1.9), (1.6, 1.4, 0.3))):
+        moss(at, size)
+    # a root crawling over the big boulder and down into the ground
+    pts = [(-2.6, -1.8, 0.0), (-2.4, -1.2, 3.2), (-1.0, -0.6, 5.6), (1.2, 0.0, 6.6), (3.0, 0.8, 5.8), (3.8, 1.2, 4.6)]
+    for k in range(len(pts) - 1):
+        a, b = pts[k], pts[k + 1]
+        mid = tuple((a[i] + b[i]) / 2 for i in range(3))
+        d = [b[i] - a[i] for i in range(3)]
+        length = math.sqrt(sum(v * v for v in d))
+        seg = lib.cylinder(f"Root{k}", 0.42 - k * 0.045, length + 0.3, mid, W, vertices=7,
+                           rotation=(0, math.acos(max(-1, min(1, d[2] / length))), math.atan2(d[1], d[0])))
+        paint.paint(seg, "bark", (0.9, 0.85, 0.78), 1.6)
+    for i in range(6):
+        x = rnd.uniform(-7.5, 7.5)
+        bush = lib.sphere(f"Fern{i}", 1.0, (x, -3.6 + rnd.uniform(-0.6, 0.6), 0.5), W, segments=8)
+        bush.scale = (rnd.uniform(1.1, 1.7), rnd.uniform(0.9, 1.3), rnd.uniform(0.7, 1.0))
+        paint.paint(bush, "leaves", (0.78, 0.95, 0.7), 2.0)
+    rubble(5, 7.5, 1.0, y0=-3.0)
 else:
     raise SystemExit("unknown piece " + piece)
 
-size = {"wall": 512, "arch": 512, "bridge": 512, "face": 512, "tower": 1024, "furnace": 1024, "hoist": 512}.get(piece, 256)
+size = {"wall": 512, "arch": 512, "bridge": 512, "face": 512, "tower": 1024, "furnace": 1024, "hoist": 512, "cliff": 1024, "outcrop": 1024}.get(piece, 256)
 parts = paint.bake(f"mapkit_{piece}_{theme}", out[:-4] + "_paint.png", size)
 print("TRIANGLES", lib.triangles(parts))
 lib.export_fbx(out)

@@ -45,6 +45,29 @@ def window_title(part):
     return found[0] if found else None
 
 
+def bring_front(part):
+    """Studio only draws its 3D view while it is the foreground window (2026-12-09: with another window in front the
+    whole take was one frozen frame). Windows lets a background process raise a window only after a key event, so a
+    bare Alt press and release goes first. Only for a PC nobody is using (--front)."""
+    user32 = ctypes.windll.user32
+    hits = []
+
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
+    def each(hwnd, _):
+        buf = ctypes.create_unicode_buffer(400)
+        user32.GetWindowTextW(hwnd, buf, 400)
+        if part in buf.value and user32.IsWindowVisible(hwnd):
+            hits.append(hwnd)
+        return True
+
+    user32.EnumWindows(each, 0)
+    if hits:
+        user32.keybd_event(0x12, 0, 0, 0)
+        user32.keybd_event(0x12, 0, 2, 0)
+        user32.ShowWindow(hits[0], 9)
+        user32.SetForegroundWindow(hits[0])
+
+
 def crop_view(im):
     """Cuts a frame of the Studio window down to the game view: the phone's screen in the device simulator (the
     only bright block in a dark panel), or the 3D view in pc mode."""
@@ -172,6 +195,8 @@ def main():
             print("\n".join(l[-240:] for l in read().splitlines() if "rror" in l or "FILM" in l)[-3000:])
             raise SystemExit("the tour never started")
         title = window_title(NAME)
+        if "--front" in sys.argv:
+            bring_front(NAME)
         # the mouse off the window: in the phone emulator it shows as a white touch dot over the view
         ctypes.windll.user32.SetCursorPos(0, 0)
         clip = os.path.join(work, take + ".mp4")

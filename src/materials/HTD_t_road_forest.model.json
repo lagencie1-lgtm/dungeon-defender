@@ -5,6 +5,7 @@
     "ColorMap": "rbxassetid://138255088902348",
     "NormalMap": "rbxassetid://106250796076406",
     "RoughnessMap": "rbxassetid://124800952477666",
-    "StudsPerTile": 11.0
+    "StudsPerTile": 11.0,
+    "TexturePack": "rbxassetid://115870074247899"
   }
 }

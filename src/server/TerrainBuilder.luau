@@ -494,7 +494,8 @@ function TerrainBuilder.Forest(map, camp)
 	lane(layout, M.Mud, M.Cobblestone)
 	-- wooded hills round the valley (MapBuilder masses trees on them)
 	backdrop(layout, rngFor(71), {
-		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 38, 52 }, Material = M.Grass, Face = M.Rock },
+		-- (round 5: the first hills in the canopy too; beauty6 judge: "broad, empty green slopes in front" of the wood)
+		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 38, 52 }, Material = M.LeafyGrass, Face = M.Rock },
 		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 58, 80 }, Material = M.LeafyGrass },
 		-- (map beauty round 3: a far, higher ridge behind the hills, so the valley never ends against the sky; the blind
 		-- judge, take beauty3: "the green terrain cuts off abruptly ... a model on a tabletop")

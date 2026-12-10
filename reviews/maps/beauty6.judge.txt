@@ -1,0 +1,6 @@
+CursedForest run 1 gpt-6.2-sol {'ground': 4, 'landmarks': 5, 'edges': 3, 'foliage_props': 4, 'light': 4, 'colour': 4, 'readability': 4, 'overall': 4}
+CursedForest run 2 gpt-6.2-sol {'ground': 4, 'landmarks': 5, 'edges': 3, 'foliage_props': 5, 'light': 4, 'colour': 4, 'readability': 4, 'overall': 4}
+MagmaFortress run 1 gpt-6.2-sol {'ground': 4, 'landmarks': 4, 'edges': 3, 'foliage_props': 4, 'light': 4, 'colour': 5, 'readability': 5, 'overall': 4}
+MagmaFortress run 2 gpt-6.2-sol {'ground': 4, 'landmarks': 5, 'edges': 3, 'foliage_props': 4, 'light': 4, 'colour': 5, 'readability': 4, 'overall': 4}
+CrystalCaves run 1 gpt-6.2-sol {'ground': 4, 'landmarks': 5, 'edges': 4, 'foliage_props': 4, 'light': 5, 'colour': 4, 'readability': 4, 'overall': 4}
+CrystalCaves run 2 gpt-6.2-sol {'ground': 4, 'landmarks': 5, 'edges': 4, 'foliage_props': 4, 'light': 4, 'colour': 4, 'readability': 3, 'overall': 4}

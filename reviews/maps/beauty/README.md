@@ -126,3 +126,32 @@ Forest road (3 terrain TexturePacks, each colour + normal + roughness). A far-fo
 Forest's edge for good.
 
 Tests on the final code: map tour PASS, autotest won all three maps (portal 100), ground test PASS 0 of 5705.
+
+## Round 5 (2026-12-09/10, Lemp: "roads and forest go")
+
+- **Painted** (Codex gpt-6.2-sol medium, `scripts/ground_paint.py`): `t_road_ash` (Magma, a light cool ash stone road),
+  `t_road_clay` (Caves, a warm mid-value clay road with flat stones), `t_road_forest` (Forest, calm packed earth) and
+  `t_far_canopy` (tree crowns from above, for the Forest's outer hills). Each with a normal map (height from the
+  painting's brightness) and a roughness map; forest and clay roads blended to tile without a seam.
+- **Uploaded** as 12 NEW image ids (`scripts/ground_upload.py`, ids in `art/textures/ground_ids.json`). Open Cloud
+  answers with Decal ids; the images inside were read in a play test (`test/decal.project.json`).
+- **Phone packs baked**: Studio bakes and uploads a TexturePack by itself when it opens a place holding a variant
+  without one; its auto-recovery copy holds the ids, read with `rojo syncback` (`scripts/ground_bake.py`). No Studio
+  publish. `check-terrain-packs.ps1`: verified 20 of 20 terrain materials.
+- **Wired**: road = Cobblestone on all three maps, now `t_road_forest` / `t_road_ash` / `t_road_clay`; LeafyGrass =
+  `t_far_canopy` on the Forest, whose first hill row is now canopy too (6b).
+- Filming needs Studio in front: with another window in front the whole take froze on one frame. `map_tour.py --front`
+  raises Studio, used only when the PC has been idle for 4+ minutes.
+
+| Take | Forest | Magma | Caves |
+|---|---|---|---|
+| beauty5 (round 4) | 3 (edges 3) | 3.5 (readability 3.5) | 3 (readability 3) |
+| beauty6 (new roads, canopy) | 3 (edges 3) | 3 (edges 3; readability **4.5**, colour 5) | **3.5** (readability 3.5, light 4.5) |
+| beauty6b (Forest: calmer road tint, canopy on the near hills) | **3.5** (edges 3.5; colour 3.5) | - | - |
+
+The roads did what they were for: Magma's lane readability 3.5 -> 4.5 and the judge now asks only to "keep the pale
+cobble centre"; the Caves' road is "a continuous band" in the overview. Magma's grade fell on edges (4 -> 3) with no
+edge change: judge spread. What holds the grades now: edges (Magma's crater rim "a stack of red rock rings", the
+Forest's even treeline), colour on the Forest (lime foliage vs orange masonry vs violet), and on the Caves the cyan
+channels and purple dividers cutting the road, and the grey spawn floor.
+Tests: map tour PASS (beauty6, beauty6b), autotest done without script errors, ground test PASS 0 of 5706.

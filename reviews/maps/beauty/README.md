@@ -173,3 +173,22 @@ by edges on all three maps. The overview shows a small field inside a broad bare
 terrain balls do not fill it (beauty8c). It needs set pieces on the rise (wall runs, towers, ruins, cave timbers)
 or a lower overview camera.
 Tests on the final code: map tour PASS (beauty9), autotest done without script errors, ground test PASS 0 of 5706.
+
+## Round 7 (2026-12-10, code only: set pieces on the rise, existing kit and uploaded models, no new uploads)
+
+On each map's rise, one spot per bearing step (Magma 14, Caves 10, Forest 8; Magma's rim gap left open), the first
+tread 18-40 studs past the outline, turned to the field: Magma a `map_magma_wall` run between two
+`mapkit_pillar_magma` towers, the Caves `mapkit_arch_crystal`, `map_cave_crystals_b`, `mapkit_pillar_crystal`, the
+Forest `keep_field_ruin`, `mapkit_tower_forest`, `mapkit_arch_forest`. Scenery only (no collision, fades over the hero).
+
+| Take | What | Forest | Magma | Caves |
+|---|---|---|---|---|
+| beauty9 | round 6 final | 3 | 3 | 3.5 (edges 3.5) |
+| beauty10 | set pieces (search bug: only 1 / 6 / 2 placed) | 3.5 | 3 | 3.5 |
+| beauty10b | 7 / 24 / 10 placed | **3.5** | 3 (readability 5, ground 4.5) | 3.5 (edges **4**) |
+| beauty10c | Magma's walls and towers about twice as big | - | 3 (readability 4) | - | dropped
+
+Kept beauty10b. Gains are within the judge's spread (half a point); none of the aspects fell. Magma's edges stay at 3
+whatever stands on the rise: the judge now names "a near-continuous ring of similar red crystals and dark rock", i.e.
+the massed spires on the rise and the rim, not the bare slope.
+Tests: map tour PASS (beauty10b), autotest done without script errors, ground test PASS 0 of 5705.

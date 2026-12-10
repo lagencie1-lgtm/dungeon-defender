@@ -660,6 +660,73 @@ function MapBuilder.BuildBattlefield(mapId)
 				end
 			end
 			print("Map: massed on the rise", planted, kind)
+			-- Set pieces on the rise (map beauty round 7, 2026-12-10): every take's overview showed "a small field
+			-- inside a broad, bare slope" and edges held all three grades. Built from the kit and the uploaded models
+			-- only: Magma crowns its crater with wall runs between towers, the Forest's slope carries ruins, a watch
+			-- tower and arches, the Caves' slope mine arches, rock pillars and crystal seams. One spot per bearing
+			-- step, on a tread (never a step face) about 24 studs past the outline, turned to face the field.
+			do
+				local pieces = magma and { { "map_magma_wall", 12, "wall" }, { "mapkit_pillar_magma", 22 } }
+					or crystal and { { "mapkit_arch_crystal", 18 }, { "map_cave_crystals_b", 16 }, { "mapkit_pillar_crystal", 20 } }
+					or { { "keep_field_ruin", 11 }, { "mapkit_tower_forest", 24 }, { "mapkit_arch_forest", 15 } }
+				local count = magma and 14 or crystal and 10 or 8
+				local set = 0
+				for _, piece in pieces do
+					ArtService.WaitModel(piece[1], 20)
+				end
+				ArtService.WaitModel("mapkit_pillar_magma", 5)
+				for i = 0, count - 1 do
+					local bearing = (i + 0.5) / count * 360 + (rng:NextNumber() - 0.5) * 8
+					local a = math.rad(bearing)
+					local dir = Vector3.new(math.cos(a), 0, -math.sin(a))
+					-- (Magma: the rim's gap toward where the run camera looks stays open, TerrainBuilder)
+					local gapped = magma and math.abs((bearing - 157 + 540) % 360 - 180) < 22
+					local spot
+					if not gapped then
+						for r = 20, 320, 2 do
+							local q = dir * r
+							local rise, out, face = MapLayouts.RiseAt(layout, q.X, q.Z)
+							-- the first tread between 18 and 40 studs out (step faces and gorges skipped)
+							if out >= 18 and rise > 0 and not face then
+								spot = q
+								break
+							end
+							if out > 40 then
+								break
+							end
+						end
+					end
+					if spot then
+						local choice = pieces[(i % #pieces) + 1]
+						local y = Ground.At(spot.X, spot.Z)
+						local facing = CFrame.lookAt(Vector3.new(spot.X, y - 0.4, spot.Z), Vector3.new(0, y - 0.4, 0))
+						local placed = {}
+						if choice[3] == "wall" then
+							-- a wall run between two towers, along the rim (the wall's long side across the bearing)
+							table.insert(placed, placeModel(decor, choice[1], facing, choice[2]))
+							for _, side in { -1, 1 } do
+								local at = facing * CFrame.new(side * 9, 0, 0)
+								local ground = Ground.At(at.Position.X, at.Position.Z)
+								table.insert(placed, placeModel(decor, "mapkit_pillar_magma",
+									CFrame.new(at.Position.X, ground - 0.4, at.Position.Z) * facing.Rotation, 18))
+								-- (round 7 tried them about twice as big, take beauty10c: edges stayed 3, readability fell)
+							end
+						else
+							table.insert(placed, placeModel(decor, choice[1], facing, choice[2]))
+						end
+						for _, look in placed do
+							look:SetAttribute("Tall", true)
+							for _, p in look:GetDescendants() do
+								if p:IsA("BasePart") then
+									p.CanCollide, p.CanQuery, p.CanTouch = false, false, false
+								end
+							end
+							set += 1
+						end
+					end
+				end
+				print("Map: set pieces on the rise", set)
+			end
 			-- the Forest's wooded hills beyond the rise (TerrainBuilder backdrop): a far wood massed on the hills in
 			-- groups, big crowns, nothing to collide with. Planted on the terrain itself (the hills are not in the
 			-- layout's height data)

@@ -370,7 +370,44 @@ local function addPet(player, profile, kind)
 	return pet, indexGold, indexGems
 end
 
-local function hatch(player, eggId)
+-- players whose country restricts paid random items (Roblox PolicyService) hatch with gold only. Unknown = restricted.
+local function paidRandomRestricted(player)
+	local value = player:GetAttribute("PaidRandomRestricted")
+	return value ~= false
+end
+
+local function checkPolicy(player)
+	local ok, info = pcall(function()
+		return game:GetService("PolicyService"):GetPolicyInfoForPlayerAsync(player)
+	end)
+	player:SetAttribute("PaidRandomRestricted", not (ok and type(info) == "table" and info.ArePaidRandomItemsRestricted == false))
+end
+
+local function publishPity(player, profile)
+	for _, egg in Config.Eggs do
+		player:SetAttribute("PetPity_" .. egg.Id, (profile.PetPity or {})[egg.Id] or 0)
+	end
+end
+
+-- can this player pay count eggs of this kind? pay = "Gems" or nil (gold)
+local function canPay(player, profile, egg, pay, count)
+	if pay == "Gems" then
+		if not egg.GemPrice then
+			return false, "This egg has no gem price"
+		end
+		if paidRandomRestricted(player) then
+			return false, "Gem hatching isn't available in your country. Gold hatching works the same"
+		end
+		if (profile.Gems or 0) < egg.GemPrice * count then
+			return false, "Not enough gems (need " .. egg.GemPrice * count .. ")"
+		end
+	elseif profile.Gold < egg.Price * count then
+		return false, "Not enough gold (need " .. egg.Price * count .. ")"
+	end
+	return true
+end
+
+local function hatch(player, eggId, pay)
 	local profile = DataService.Get(player)
 	local egg = Config.FindById(Config.Eggs, eggId)
 	if not profile or not egg then
@@ -380,39 +417,44 @@ local function hatch(player, eggId)
 	if #profile.Pets >= Config.PetBagSize then
 		return false, "Pet bag full (" .. Config.PetBagSize .. "). Fuse or recycle a pet first"
 	end
-	if profile.Gold < egg.Price then
-		return false, "Not enough gold (need " .. egg.Price .. ")"
+	local ok, why = canPay(player, profile, egg, pay, 1)
+	if not ok then
+		return false, why
 	end
-	profile.Gold -= egg.Price
-	local total = 0
-	for _, c in egg.Chances do
-		total += c[2]
+	if pay == "Gems" then
+		profile.Gems -= egg.GemPrice
+	else
+		profile.Gold -= egg.Price
 	end
-	local roll = rng:NextNumber() * total
-	local kind = egg.Chances[1][1]
-	for _, c in egg.Chances do
-		roll -= c[2]
-		if roll <= 0 then
-			kind = c[1]
-			break
-		end
-	end
-	local pet, indexGold, indexGems = addPet(player, profile, kind)
-	local info = Config.Pets[kind]
-	if info.Rarity >= 5 then
-		-- a big moment for the whole server
-		local chance = 0
-		for _, c in egg.Chances do
-			if c[1] == kind then
-				chance = c[2] / total * 100
+	-- pity: the hatch that reaches PityAt rolls only the Legendary-or-better pets (the screen shows those odds then)
+	profile.PetPity = profile.PetPity or {}
+	local count = profile.PetPity[eggId] or 0
+	local pity = egg.PityAt ~= nil and count + 1 >= egg.PityAt
+	local odds = Config.EggOdds(egg, pity)
+	local roll = rng:NextNumber() * 100
+	local kind, chance = nil, 0
+	for _, c in odds do
+		if c[2] > 0 then
+			kind, chance = c[1], c[2]
+			roll -= c[2]
+			if roll <= 0 then
+				break
 			end
 		end
-		Remotes.Notify:FireAllClients(string.format("%s hatched a %s %s! (%.2f%% chance)", player.DisplayName,
-			Items.Rarities[info.Rarity].Name, info.Name, chance), Items.Rarities[info.Rarity].Color)
 	end
-	-- (a copy for the hatch screen, with what the Pet Index paid)
+	local info = Config.Pets[kind]
+	profile.PetPity[eggId] = info.Rarity >= Config.EggPityRarity and 0 or count + 1
+	publishPity(player, profile)
+	local pet, indexGold, indexGems = addPet(player, profile, kind)
+	if info.Rarity >= 5 then
+		-- a big moment for the whole server
+		Remotes.Notify:FireAllClients(string.format("%s hatched a %s %s! (%s)", player.DisplayName,
+			Items.Rarities[info.Rarity].Name, info.Name, pity and "pity" or string.format("%.2f%% chance", chance)),
+			Items.Rarities[info.Rarity].Color)
+	end
+	-- (a copy for the hatch screen, with what the Pet Index paid and the odds it was rolled at)
 	local shown = table.clone(pet)
-	shown.indexGold, shown.indexGems = indexGold, indexGems
+	shown.indexGold, shown.indexGems, shown.chance, shown.pity = indexGold, indexGems, chance, pity
 	return true, shown
 end
 
@@ -697,16 +739,21 @@ function PetService.AddXpAll(amount)
 	end
 end
 
+PetService.Hatch = function(player, eggId, pay)
+	return hatch(player, eggId, pay)
+end
+
 PetService.Equip = function(player, id, action)
 	return equip(player, id, action)
 end
 
 function PetService.Start()
 	-- count 3 = Hatch x3: three eggs in one tap (research report: automate low-value steps). Same price each, same
-	-- odds, gold only (gold is earned by playing, never bought). Returns the three pets, rarest first.
-	Remotes.HatchEgg.OnServerInvoke = function(player, eggId, count)
+	-- odds (pity counts each one). pay = "Gems" pays with gems (Config.Eggs GemPrice). Returns the three, rarest first.
+	Remotes.HatchEgg.OnServerInvoke = function(player, eggId, count, pay)
+		pay = pay == "Gems" and "Gems" or nil
 		if count ~= 3 then
-			return hatch(player, eggId)
+			return hatch(player, eggId, pay)
 		end
 		local profile = DataService.Get(player)
 		local egg = Config.FindById(Config.Eggs, eggId)
@@ -716,13 +763,14 @@ function PetService.Start()
 		if #(profile.Pets or {}) + 3 > Config.PetBagSize then
 			return false, "Not enough room in the pet bag for 3 (" .. Config.PetBagSize .. " max)"
 		end
-		if profile.Gold < egg.Price * 3 then
-			return false, "Not enough gold (need " .. egg.Price * 3 .. ")"
+		local ok, why = canPay(player, profile, egg, pay, 3)
+		if not ok then
+			return false, why
 		end
 		local hatched = {}
 		for _ = 1, 3 do
-			local ok, pet = hatch(player, eggId)
-			if ok then
+			local done, pet = hatch(player, eggId, pay)
+			if done then
 				table.insert(hatched, pet)
 			end
 		end
@@ -731,6 +779,16 @@ function PetService.Start()
 		end)
 		return #hatched > 0, hatched
 	end
+	Players.PlayerAdded:Connect(checkPolicy)
+	for _, p in Players:GetPlayers() do
+		task.spawn(checkPolicy, p)
+	end
+	table.insert(DataService.OnLoaded, function(player)
+		local profile = DataService.Get(player)
+		if profile then
+			publishPity(player, profile)
+		end
+	end)
 	Remotes.EquipPet.OnServerInvoke = equip
 	Remotes.EvolvePet.OnServerInvoke = evolve
 	Remotes.ReleasePet.OnServerInvoke = release

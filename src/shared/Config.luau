@@ -24,6 +24,11 @@ Config.MapSize = Vector2.new(240, 180) -- ground size (X, Z)
 Config.OutpostCenter = Vector3.new(0, 0, 1600) -- the hub, far from the battlefield (its own terrain and hills)
 -- which hub: "Keep" (the Watch Keep, 2026-11-22, layout in HubLayout.luau) or "Meadow" (the old open meadow)
 Config.HubVersion = "Keep"
+-- The Trading Plaza (Lemp 2026-12-10, card: "Plaza place plus trade anywhere"): its own place in this game, same
+-- code, up to 24 players, no runs (server/Plaza.luau). Made 2026-12-10 in Studio (Asset Manager). 0 = hides the Plaza button.
+-- MainPlaceId = the game's start place (0 = look it up at run time).
+Config.PlazaPlaceId = 96475754054201
+Config.MainPlaceId = 125515071632433
 
 -- the camera at a run's start (src/client/RunCamera.client.luau): degrees down, studs from the hero, and how far above
 -- the hero it aims (raised, the hero sits lower on the screen and more of what is ahead shows). Was 42, 20.5, 0;
@@ -241,7 +246,8 @@ end
 function Config.PetNameOf(pet)
 	local tier = Config.PetTierOf(pet)
 	local info = Config.Pets[pet.kind]
-	return (tier.Name ~= "" and (tier.Name .. " ") or "") .. (info and info.Name or tostring(pet.kind))
+	return (pet.starlit and "Starlit " or "") .. (tier.Name ~= "" and (tier.Name .. " ") or "")
+		.. (info and info.Name or tostring(pet.kind))
 end
 -- the pet's bonus in percent: +10% per level, x2 evolved, x the tier's Bonus
 function Config.PetBonusValue(pet)
@@ -256,7 +262,15 @@ function Config.PetDustOf(pet)
 	local info = Config.Pets[pet.kind]
 	local _, tier = Config.PetTierOf(pet)
 	return (Config.PetDust[info and info.Rarity or 1] or 1) * Config.PetFuseCount ^ tier
+		* (pet.starlit and Config.StarlitDustTimes or 1)
 end
+
+-- Starlit (the Collection Book's ultra-rare form, Lemp 2026-12-10 "ultra rares"): any hatch has this exact chance
+-- to come out Starlit, on top of the egg's odds (shown on every egg). A Starlit pet looks different (a faint
+-- star shimmer, PetShine) but is NOT stronger: power stays earned, so a paid hatch never buys strength.
+-- Starlit pets are never used up by fusing (Fuse all skips them) and recycle for StarlitDustTimes the Dust.
+Config.StarlitChance = 1 / 400
+Config.StarlitDustTimes = 40
 
 -- Pet team: up to three pets walk with the hero. Slot 2 and 3 open with the level of your best hero.
 -- The first pet is the LEAD: full bonus, and it does its move in a fight. Helpers give half their bonus.

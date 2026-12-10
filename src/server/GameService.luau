@@ -6,6 +6,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Memes = require(ReplicatedStorage.Shared.Memes)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local State = require(script.Parent.State)
+local Plaza = require(script.Parent.Plaza)
 local Clock = require(script.Parent.Clock)
 local EnemyService = require(script.Parent.EnemyService)
 local TowerService = require(script.Parent.TowerService)
@@ -472,7 +473,7 @@ end
 
 -- a new run on the chosen map
 function GameService.StartRun()
-	if State.Get("State") ~= "Lobby" or State.Get("LoadingRun") then
+	if State.Get("State") ~= "Lobby" or State.Get("LoadingRun") or Plaza.IsPlaza() then
 		return
 	end
 	State.Set("LoadingRun", true)
@@ -535,6 +536,16 @@ end
 
 local function onPrompt(player, action)
 	local mapId = action:match("^Map:(%w+)$")
+	if Plaza.IsPlaza() and (mapId or action == "Start") then
+		-- (no runs in the Trading Plaza: the map pads take you back to the game)
+		if player then
+			local ok, why = Plaza.ToGame(player)
+			if not ok then
+				Remotes.Notify:FireClient(player, why, Color3.fromRGB(255, 140, 140))
+			end
+		end
+		return
+	end
 	if mapId then
 		-- a map pad in the Watch Keep: standing on it picks the map (the pad counts down, then "Start");
 		-- pressing its prompt (gamepad X, a tap) starts right away
@@ -626,7 +637,11 @@ function GameService.Start()
 			GameService.ToOutpost()
 		end
 	end)
-	Remotes.StartRun.OnServerEvent:Connect(function()
+	Remotes.StartRun.OnServerEvent:Connect(function(player)
+		if Plaza.IsPlaza() then
+			Plaza.ToGame(player)
+			return
+		end
 		GameService.StartRun()
 	end)
 

@@ -34,6 +34,8 @@ local petButton = require(script.Parent.Menu).Add("Pets", "Pets", 6)
 local function rarityColor(kind)
 	return Items.Rarities[Config.Pets[kind].Rarity].Color
 end
+local STARLIT = Color3.fromRGB(170, 200, 255) -- the Collection Book's ultra-rare form (Config.StarlitChance)
+
 local function petImage(kind)
 	return Art.Image("pet_" .. string.lower(kind))
 end
@@ -140,7 +142,7 @@ local function showReveal(egg, pet, chance)
 	revealToken += 1
 	local my = revealToken
 	local info = Config.Pets[pet.kind]
-	local color = rarityColor(pet.kind)
+	local color = pet.starlit and STARLIT or rarityColor(pet.kind)
 	reveal.Visible = true
 	revealTitle.Text = egg.Name
 	revealName.Text = ""
@@ -166,10 +168,11 @@ local function showReveal(egg, pet, chance)
 	revealSlot.BackgroundColor3 = color:Lerp(Color3.fromRGB(30, 24, 36), 0.65)
 	revealSlot:FindFirstChildOfClass("UIStroke").Color = color
 	reveal:FindFirstChildOfClass("UIStroke").Color = color
-	revealName.Text = info.Name
+	revealName.Text = Config.PetNameOf(pet)
 	revealName.TextColor3 = color
 	revealInfo.Text = string.format("%s  ·  %s chance", Items.Rarities[info.Rarity].Name,
 		chance >= 1 and string.format("%.0f%%", chance) or string.format("%.2f%%", chance))
+		.. (pet.starlit and string.format("  ·  Starlit 1 in %d", math.floor(1 / Config.StarlitChance + 0.5)) or "")
 	Ui.pop(revealSlot, info.Rarity >= 5 and 2 or 1.5)
 	Ui.pop(revealName, 1.4)
 	Ui.playSound("Coin")
@@ -214,7 +217,7 @@ local function buildEggs()
 			total += c[2]
 		end
 		local rows = math.ceil(#egg.Chances / 4)
-		local card = make("Frame", { Size = UDim2.fromOffset(428, PET_TAP + 66 + rows * 92), BackgroundColor3 = Ui.PANEL, LayoutOrder = i,
+		local card = make("Frame", { Size = UDim2.fromOffset(428, PET_TAP + 66 + rows * 92 + 26), BackgroundColor3 = Ui.PANEL, LayoutOrder = i,
 			ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(egg.Color, 2) })
 		local eggSlot = make("Frame", { Size = UDim2.fromOffset(88, 88), Position = UDim2.fromOffset(10, 10),
 			BackgroundColor3 = egg.Color:Lerp(Color3.fromRGB(30, 24, 36), 0.7), ZIndex = 33, Parent = card }, { corner(14), stroke(egg.Color, 2) })
@@ -240,6 +243,12 @@ local function buildEggs()
 				Text = percent >= 1 and string.format("%.0f%%", percent) or string.format("%.2f%%", percent),
 				TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell })
 		end
+		-- the Collection Book's ultra-rare form: the same exact chance on top of every pet above
+		label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 10, 1, -28),
+			Text = string.format("Any pet: 1 in %d hatches Starlit (%.2f%%)", math.floor(1 / Config.StarlitChance + 0.5),
+				Config.StarlitChance * 100),
+			Font = Enum.Font.Gotham, TextScaled = false, TextSize = 18, TextColor3 = STARLIT,
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card })
 		hatch3.Activated:Connect(function()
 			local ok, result = Remotes.HatchEgg:InvokeServer(egg.Id, 3)
 			if ok and type(result) == "table" and result[1] then

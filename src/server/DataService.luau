@@ -20,6 +20,16 @@ end)
 
 local profiles = {} -- [player] = profile table
 
+-- Session locks (2026-12-10, for trading): a save is held by one server at a time, so an item can't be copied by
+-- trading it away here and loading the old save in another server before this one has written. The lock lives in
+-- the save (data.Lock = { Server, At }); a server refreshes it with every save (each minute) and lets go when the
+-- player leaves. A lock older than LOCK_STALE belongs to a server that crashed and is taken over.
+local SERVER_ID = HttpService:GenerateGUID(false)
+local LOCK_STALE = 300
+local LOAD_TRIES = 8 -- x LOAD_WAIT seconds: the other server usually lets go within a few seconds of the player leaving
+local LOAD_WAIT = 4
+DataService.ServerId = SERVER_ID
+
 local equippedFields = { Titles = "Title" }
 for _, slot in GearLooks.Slots do
 	equippedFields[slot.Id] = slot.Field
@@ -194,21 +204,66 @@ local function makeLeaderstats(player)
 	stats.Parent = player
 end
 
+-- reads the save and takes its lock. Returns "ok" + data, "locked" (another server still holds it) or "error".
+local function loadLocked(key)
+	local status, data = "error", nil
+	local ok = pcall(function()
+		store:UpdateAsync(key, function(old)
+			local lock = type(old) == "table" and old.Lock or nil
+			if type(lock) == "table" and lock.Server ~= SERVER_ID and os.time() - (tonumber(lock.At) or 0) < LOCK_STALE then
+				status, data = "locked", nil
+				return nil -- (nil = leave the save as it is)
+			end
+			local fresh = type(old) == "table" and old or defaultProfile()
+			fresh.Lock = { Server = SERVER_ID, At = os.time() }
+			status, data = "ok", fresh
+			return fresh
+		end)
+	end)
+	if not ok then
+		return "error", nil
+	end
+	return status, data
+end
+
 local function load(player)
 	local data = nil
 	if storeOk and store then
-		local ok, result = pcall(function()
-			return store:GetAsync("player_" .. player.UserId)
-		end)
-		if ok then
-			data = result
-		else
+		local key = "player_" .. player.UserId
+		local status
+		for try = 1, LOAD_TRIES do
+			status, data = loadLocked(key)
+			if status ~= "locked" or not player.Parent then
+				break
+			end
+			if try == 1 then
+				player:SetAttribute("SaveWaiting", true) -- (the loading screen can say "loading your save...")
+			end
+			task.wait(LOAD_WAIT)
+		end
+		player:SetAttribute("SaveWaiting", nil)
+		if not player.Parent then
+			return
+		end
+		if status == "locked" then
+			-- still open in another server (the same account playing twice): never load a copy of it
+			player:Kick("Your save is still open in another server. Wait a minute, then join again.")
+			return
+		elseif status == "error" then
 			player:SetAttribute("SavesOff", true)
+			data = nil
 		end
 	else
 		player:SetAttribute("SavesOff", true)
 	end
 	profiles[player] = fixUp(type(data) == "table" and data or defaultProfile())
+	-- things that must happen before anything reads the profile (TradeService: finish a trade a crash cut short)
+	for _, callback in DataService.BeforeReady do
+		local ok, err = pcall(callback, player, profiles[player])
+		if not ok then
+			warn("[DataService] BeforeReady failed:", err)
+		end
+	end
 	makeLeaderstats(player)
 	publish(player)
 	for _, callback in DataService.OnLoaded do
@@ -251,25 +306,53 @@ end
 -- after the delete and bring the progress (tutorial done, heroes, everything) back
 local saving = setmetatable({}, { __mode = "k" })
 
-local function save(player)
+-- writes the profile if this server still holds its lock. release = let go of the lock (the player left).
+-- Returns true when it was written. When another server took the save over, this server's copy is dropped and
+-- the player is sent out (this copy is old: writing it would undo what happened in the other server).
+local function write(player, p, release)
+	local lost = false
+	saving[player] = (saving[player] or 0) + 1
+	local ok = pcall(function()
+		store:UpdateAsync("player_" .. player.UserId, function(old)
+			local lock = type(old) == "table" and old.Lock or nil
+			if type(lock) == "table" and lock.Server ~= SERVER_ID then
+				lost = true
+				return nil
+			end
+			p.Lock = (not release) and { Server = SERVER_ID, At = os.time() } or nil
+			return p
+		end)
+	end)
+	saving[player] -= 1
+	if lost then
+		warn(("[DataService] %s's save is held by another server: not written"):format(player.Name))
+		if profiles[player] == p then
+			profiles[player] = nil
+		end
+		if player.Parent then
+			player:Kick("Your save was opened in another server. Join again to keep playing.")
+		end
+		return false
+	end
+	return ok
+end
+
+local function save(player, release)
 	local p = profiles[player]
 	if not p or player:GetAttribute("SaveLocked") then
-		return -- (locked: the save was just reset, nothing may write the old progress back)
+		return false -- (locked: the save was just reset, nothing may write the old progress back)
 	end
 	for _, callback in DataService.BeforeSave do
 		pcall(callback, player, p)
 	end
 	if player:GetAttribute("SavesOff") or not store then
-		return
+		return false
 	end
-	saving[player] = (saving[player] or 0) + 1
-	pcall(function()
-		store:SetAsync("player_" .. player.UserId, p)
-	end)
-	saving[player] -= 1
+	return write(player, p, release)
 end
 
 DataService.OnLoaded = {} -- functions called with (player, profile) once a profile is loaded
+DataService.BeforeReady = {} -- called with (player, profile) right after loading, before anything else sees it
 DataService.BeforeSave = {} -- functions called with (player, profile) just before saving
 -- when the player was last here (for what their pet dug up while they were away, PetService)
 table.insert(DataService.BeforeSave, function(_player, profile)
@@ -293,12 +376,13 @@ function DataService.SaveNow(player)
 	if not p or player:GetAttribute("SavesOff") or player:GetAttribute("SaveLocked") or not store then
 		return false
 	end
-	saving[player] = (saving[player] or 0) + 1
-	local ok = pcall(function()
-		store:SetAsync("player_" .. player.UserId, p)
-	end)
-	saving[player] -= 1
-	return ok
+	return write(player, p, false)
+end
+
+-- true when this player's progress really is saved (not Studio without API access, not mid-reset): trading needs it
+function DataService.CanSave(player)
+	return profiles[player] ~= nil and store ~= nil and not player:GetAttribute("SavesOff")
+		and not player:GetAttribute("SaveLocked")
 end
 
 function DataService.AddGold(player, amount)
@@ -588,12 +672,21 @@ function DataService.Start()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		player:SetAttribute("Leaving", true)
-		save(player)
+		save(player, true) -- (and let go of the lock, so the next server can load at once)
 		profiles[player] = nil
 	end)
 	game:BindToClose(function()
+		local left = 0
 		for _, player in Players:GetPlayers() do
-			save(player)
+			left += 1
+			task.spawn(function()
+				save(player, true)
+				left -= 1
+			end)
+		end
+		local waited = 0
+		while left > 0 and waited < 25 do
+			waited += task.wait(0.2)
 		end
 	end)
 	-- save everyone every minute, just in case

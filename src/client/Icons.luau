@@ -132,6 +132,33 @@ DRAW.Lock = function(box, c) -- a padlock
 		ROUND)
 end
 
+DRAW.Trade = function(box, c) -- two arrows passing each other (stand-in until the painted icon "trade" is uploaded)
+	local dark = c:Lerp(Color3.new(0, 0, 0), 0.35)
+	for _, a in { { 0.34, 0.5, 0, c }, { 0.66, 0.5, 180, dark } } do
+		local y, shaft = a[1], a[4]
+		frame(box, { Position = UDim2.fromScale(0.16, y - 0.07), Size = UDim2.fromScale(0.56, 0.14), BackgroundColor3 = shaft,
+			Rotation = a[3] }, SOFT)
+	end
+	frame(box, { Position = UDim2.fromScale(0.74, 0.34), Size = UDim2.fromScale(0.22, 0.22), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = c, Rotation = 45 }, UDim.new(0.1, 0))
+	frame(box, { Position = UDim2.fromScale(0.26, 0.66), Size = UDim2.fromScale(0.22, 0.22), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = dark, Rotation = 45 }, UDim.new(0.1, 0))
+end
+
+DRAW.Book = function(box, c) -- an open book (stand-in until the painted icon "book" is uploaded)
+	local dark = c:Lerp(Color3.new(0, 0, 0), 0.4)
+	for _, side in { -1, 1 } do
+		frame(box, { Position = UDim2.fromScale(0.5 + side * 0.19, 0.5), Size = UDim2.fromScale(0.36, 0.56),
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = c, Rotation = side * 6 }, SOFT)
+		for line = 0, 2 do
+			frame(box, { Position = UDim2.fromScale(0.5 + side * 0.19, 0.38 + line * 0.12), Size = UDim2.fromScale(0.22, 0.04),
+				AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = dark, Rotation = side * 6 })
+		end
+	end
+	frame(box, { Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.05, 0.6), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = dark })
+end
+
 -- draws an icon into a square box inside `parent`, keeping it square
 function Icons.Draw(parent, name, color, props)
 	local box = Instance.new("Frame")

@@ -1,2 +1,3 @@
 - skin DragonmawCannon: views sheet by gpt-6.2-sol (medium) from tower_flame_l1/views_sheet.png
 - 2026-12-10 17:05 DragonmawCannon multiview HD v3.5 l1, account: tripo (Studio/MCP), task 01a260ae-2957-7c65-a8a4-00895e73e295 model 01a260b0-58b0-7853-b870-b65825c985b6 -> tripo.glb
+- game-ready: KIT tripo tris 19514 texture (4096, 4096) scale 6.24 size (6.195, 6.24, 5.54); MUZZLE Vector3.new(-0.08, 3.46, -2.19) TOP [0.04, 5.54, -1.53] HEIGHT 5.54; 19910 tris

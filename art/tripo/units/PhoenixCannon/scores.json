@@ -1,0 +1,56 @@
+{
+ "tower_flame_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 5.7,
+    "shape": 7.3,
+    "colour": 6.7
+   },
+   "total": 26.7,
+   "flaws": [
+    "The tower sits low and small in the phone render, with roughly a third of the frame empty above it. Tighten the crop and raise the tower in frame while keeping the full stone base and foliage visible.",
+    "The muzzle fire reads as a soft yellow patch at phone size. Paint two or three distinct orange flame tongues around a compact yellow core and deepen the shadow inside the barrel to make the flame shape legible.",
+    "The feather fan turns into a bumpy mass around the rear, and the extra side crests compete with the crest over the muzzle. Flatten the feather relief against the turret, group it into broader overlapping magenta and orange shapes, and keep the white-gold crest above the muzzle as the dominant emblem."
+   ]
+  }
+ },
+ "tower_flame_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 5.0,
+    "framing": 7.0,
+    "shape": 5.7,
+    "colour": 7.0
+   },
+   "total": 24.7,
+   "flaws": [
+    "The white-gold phoenix head crest is missing, so the tower reads as a decorated fire cannon. Sculpt a broad, raised crest above the muzzle with a hooked beak and swept-back plumage that stay legible in the gameplay view.",
+    "The long barrel and tall square coal hopper split the silhouette into two bulky masses. Shorten the barrel, lower and taper the hopper, and broaden the rose-magenta and flame-orange feather fans so they hug the turret in side and rear views.",
+    "The muzzle goes dark in the phone render while the coals carry the brightest fire cue. Paint a hot yellow-orange core inside the bore that stays visible from the gameplay angle and keep the coal glow subdued."
+   ]
+  }
+ },
+ "tower_flame_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.0,
+    "framing": 7.0,
+    "shape": 5.0,
+    "colour": 6.7
+   },
+   "total": 24.7,
+   "flaws": [
+    "The phoenix crest sits inside a barrel-shaped housing, so the turret reads as a triple cannon at phone size. Remove the housing and raise the white-gold head above and between the two muzzles so its brow and beak break the silhouette.",
+    "The feathers read as small trim beneath the side pivots, and the rear boiler dominates the back view. Enlarge the feather clusters into broad, overlapping rose-magenta and flame-orange fans that hug the turret and wrap around the rear.",
+    "The muzzles read as hollow amber tubes, with most of their glow lost from the game camera. Paint a larger yellow-hot core into each bore, grade it through saturated orange, and add a narrow warm bounce highlight to the inner white-gold rims."
+   ]
+  }
+ }
+}

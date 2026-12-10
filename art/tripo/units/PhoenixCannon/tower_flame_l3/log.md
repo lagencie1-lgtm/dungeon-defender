@@ -1,1 +1,3 @@
 - skin PhoenixCannon: views sheet by gpt-6.2-sol (medium) from tower_flame_l3/views_sheet.png
+- 2026-12-10 17:12 PhoenixCannon multiview HD v3.5 l3, account: tripo (Studio/MCP), task 01a260b3-a18b-7d6b-a72a-3cfb7ffa1307 model 01a260b6-ad92-77cc-b5eb-d64266d4c54a -> tripo.glb
+- game-ready: KIT tripo tris 19878 texture (4096, 4096) scale 8.47 size (8.012, 7.577, 8.47); MUZZLE Vector3.new(-0.08, 5.71, -3.83) TOP [0.05, 8.47, 2.67] HEIGHT 8.47; 20642 tris

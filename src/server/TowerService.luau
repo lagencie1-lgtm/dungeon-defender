@@ -1434,17 +1434,18 @@ local function shoot(t, now, model)
 			end
 			Sound.Play("Zap", t.muzzle)
 			-- lightning jumps from goblin to goblin
-			local hit = {}
+			-- (struck, not hit: a table named hit hid the hit() function and every zap errored, autotest 2026-12-10)
+			local struck = {}
 			local from = t.muzzle
 			for _ = 1, stats.Chains do
-				hit[current] = true
+				struck[current] = true
 				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
 				hit(t, current, stats.Damage, true, from)
 				from = to
 				local nextOne = nil
 				for _, e in EnemyService.TowerTargets(current.position, 14) do
-					if not hit[e] then
+					if not struck[e] then
 						nextOne = e
 						break
 					end

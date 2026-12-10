@@ -412,9 +412,23 @@ closeButton.Activated:Connect(function()
 	panel.Visible = false
 	reveal.Visible = false
 end)
-Remotes.OpenPanel.OnClientEvent:Connect(function(name)
-	if name == "Summon" and not panel.Visible then
+-- OpenPanel("Summon", tab, results): opens on a banner's tab or "Mine"; results (a summon the server made, e.g. a
+-- gift) shows on the result card
+Remotes.OpenPanel.OnClientEvent:Connect(function(name, tab, results)
+	if name ~= "Summon" then
+		return
+	end
+	if type(tab) == "string" and (tab == "Mine" or Units.Banner(tab)) then
+		current = tab
+	end
+	if not panel.Visible then
 		toggle()
+	else
+		state = Remotes.GetUnits:InvokeServer() or state
+		refresh()
+	end
+	if type(results) == "table" and #results > 0 then
+		showResults((Units.Banner(current) or Units.Banners[1]).Name, results)
 	end
 end)
 UserInputService.InputBegan:Connect(function(input, processed)

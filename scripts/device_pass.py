@@ -25,8 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 OUT = os.path.join(ROOT, "reviews", "devices")
 TOOLS = os.path.join(ROOT, "tools")
-LOCK = os.path.join(TOOLS, "studio.lock")
-STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender", "Barricade"]
+LOCK = os.environ.get("HTD_STUDIO_LOCK") or os.path.join(TOOLS, "studio.lock")
+STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Summon", "Units", "SummonTen", "Run", "Defender", "Barricade"]
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)
@@ -219,7 +219,7 @@ def sheets(results):
     cell_w, cell_h = 640, 360
     overview = []
     for key, r in results.items():
-        cols, rows = 3, 2
+        cols, rows = 3, (len(STEPS) + 2) // 3
         text_h = 40 + 22 * (len(CHECKS) + 2)
         sheet = Image.new("RGB", (cols * cell_w, 60 + rows * (cell_h + 30) + text_h), (18, 16, 14))
         d = ImageDraw.Draw(sheet)

@@ -1,0 +1,21 @@
+{
+ "id": "thunder_roc",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.3,
+  "framing": 7.0,
+  "shape": 4.0,
+  "style": 8.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized head and tall crest make the compact torso read as a juvenile. Shrink the head, lower the crest, and build out the shoulders and keel so the chest dominates from the front and in profile.",
+  "The wings curl up into short fans and collapse to a thin strip in profile. Extend the span, level the leading edges, and sweep the long flight feathers back to give each wing real front-to-back depth. Keep the tip crystals small.",
+  "The wide-open mouth reads as a grin, and the beak lacks weight. Nearly close the jaw, deepen the golden upper beak into a heavy downward hook, and lower the brow over a narrow strip of electric-blue eye.",
+  "The oversized head, tall crest, and wide-open mouth make it read like a young mascot. Shrink the head by about 20%, lower the crest by a third, and nearly close the beak while deepening its golden hook and keeping the brow low over the blue eyes.",
+  "The wings curl up into two fans, and the large tip crystals exaggerate the curl. Extend the span, bring the tips level with the shoulders, and tuck smaller crystals into the outer feathers.",
+  "At 90\u00b0 and 270\u00b0 the torso looks thin, and the dangling feet carry more visual weight than the chest. Broaden the shoulder roots, push the breast forward, and add ribcage depth under the feather ruff so the bird feels massive in profile."
+ ]
+}

@@ -47,6 +47,20 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			for _, kind in Config.TowerOrder do
 				p.Owned.Towers[kind] = true
 			end
+			-- (2026-12-08) a themed tower skin on every defender (film.ps1 -Skin frostfall): ReplicatedStorage.FilmSkin
+			local theme = ReplicatedStorage:FindFirstChild("FilmSkin") and ReplicatedStorage.FilmSkin.Value or ""
+			if theme ~= "" then
+				local Store = require(ReplicatedStorage.Shared.Store)
+				p.Owned.Skins = p.Owned.Skins or {}
+				p.Equipped.Skins = p.Equipped.Skins or {}
+				for id, skin in Store.Skins do
+					if skin.Theme == theme then
+						p.Owned.Skins[id] = true
+						p.Equipped.Skins[skin.Target] = id
+					end
+				end
+				mark("skin " .. theme)
+			end
 		end
 	elseif step == "Targets" then
 		-- (2026-11-27, shot clips) standing targets beside the tower so every level's clip has shots: two training
@@ -125,6 +139,26 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			d.Parent = workspace
 		end
 		cue:FireClient(player, "OpenArcherReady")
+	elseif step == "Showcase" then
+		-- (2026-12-08, the Tripo upload) three pets on the team, then the hero in a faction set (arg: the set id)
+		local Remotes = require(ReplicatedStorage.Shared.Remotes)
+		local PetService = require(Server.PetService)
+		if arg == "pets" then
+			for _, kind in { "BabyDragon", "EmberFox", "Slimey" } do
+				PetService.Give(player, kind, 1)
+			end
+			local p = DataService.Get(player)
+			local pets = p and p.Pets or {}
+			for i = math.max(1, #pets - 2), #pets do
+				pcall(Remotes.EquipPet.OnServerInvoke, player, pets[i].id or pets[i].Id)
+			end
+		else
+			for _, field in { "Sword", "ArmorSkin", "HelmSkin" } do
+				player:SetAttribute("Equipped" .. field, arg)
+			end
+		end
+		task.wait(2)
+		cue:FireClient(player, "ShowcaseReady")
 	elseif step == "Done" then
 		pcall(function()
 			game:GetService("StudioTestService"):EndTest("film done")

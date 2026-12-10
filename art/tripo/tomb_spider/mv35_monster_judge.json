@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.3,
+  "framing": 7.7,
+  "shape": 5.0,
+  "style": 7.7
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Magenta dominates the body and legs, and the lime eyes give the spider a candy-bright look. Repaint the main forms cold dark slate-grey, reserve dark purple for small accents, and shift the eyes to luminous cold teal-green.",
+  "The hind feet look suspended in profile, and several legs overlap from the game camera. Plant all eight feet on one ground plane and stagger the knees and feet outward and fore-to-aft so four thick legs per side read in the front and three-quarter views.",
+  "The rounded abdomen sits high over a wide, grinning face, making the spider look like a plush toy. Flatten and lower the abdomen while keeping the bone-white skull broad and readable from above, and tighten the mouth around two small fangs.",
+  "Magenta fur and orange cuffs dominate, and the eyes read lime. Repaint the main masses cold dark slate-grey, reserve dark purple for a few tufts, and shift the eyes to icy teal-green. Keep the bone-white skull as the strongest body marking.",
+  "The rear feet look suspended in profile, and the far-side legs stack together at the game angle. Plant all eight feet on one plane, then stagger the knee heights and foot positions so the four pairs separate more clearly in projection.",
+  "The bulbous abdomen rises steeply behind the head, giving the spider a hunched profile. Flatten and lower the abdomen, then widen it slightly to give the spider a heavier, low-slung silhouette."
+ ]
+}

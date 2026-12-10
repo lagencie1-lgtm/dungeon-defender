@@ -137,6 +137,9 @@ local function skinPreview(player, skin)
 		return model
 	end
 	local modelName = Config.TowerIcons[skin.Target]
+	if skin.Theme and modelName and ArtService.Model(modelName .. "_l1_" .. skin.Theme) then
+		modelName = modelName .. "_l1_" .. skin.Theme   -- (a themed tower skin: its own level-1 model)
+	end
 	if skin.Target == "Pet" then
 		local pet = PetService.EquippedPet(player)
 		modelName = "pet_" .. string.lower(pet and pet.kind or "babydragon")

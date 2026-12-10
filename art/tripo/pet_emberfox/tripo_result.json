@@ -1,0 +1,32 @@
+{
+ "id": "pet_emberfox",
+ "label": "tripo",
+ "tris": 19974,
+ "scores": {
+  "tripo": {
+   "phone": 9.0,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 3.0,
+   "framing": 8.0,
+   "shape": 3.7,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The eyes and open mouth are smaller than in the painting, weakening the delighted expression. Enlarge the eyes and widen the smile so the tongue reads at phone size.",
+  "The long, splayed forelegs make the seated pose look like a forward slide. Shorten the forelegs and plant the paws closer beneath the chest.",
+  "The tail flame reads as salmon and cream. Paint a brighter yellow core into the upper curl and deepen its outer edge to red-orange.",
+  "B's head looks narrow between the tall ears. Broaden the cheeks and round out the lower face to recover the painting's oversized cub silhouette.",
+  "The forelegs stretch forward, making the fox look braced. Tuck both paws under the chest and flatten their undersides into a level seated pose.",
+  "The tail flame loses brightness where its pale yellow blends into cream fur. Paint a bright gold core and a deeper red-orange rim so the flame stays distinct at phone size."
+ ],
+ "kit": "KIT tripo tris 19974 texture (4096, 4096) scale 2.5 size (1.828, 2.43, 2.5)",
+ "keep": true
+}

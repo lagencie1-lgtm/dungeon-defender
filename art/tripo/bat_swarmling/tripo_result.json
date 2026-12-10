@@ -1,0 +1,26 @@
+{
+ "id": "bat_swarmling",
+ "label": "tripo",
+ "tris": 19468,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.0,
+   "colour": 8.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "At the game angle, the brow hides most of the far eye and the mouth reads as a slit. Trim the brow above that eye and open the jaw enough for both fangs to stand out.",
+  "The side views reveal a shallow torso with a nearly flat face. Add depth to the chest and bring the muzzle forward so the bat keeps its plump silhouette as it turns.",
+  "The game view leaves broad empty margins around the wingtips, costing the face pixels on a phone. Tighten the framing around the full wingbeat with a small margin at maximum extension.",
+  "At the game angle, the far eye shrinks to a yellow sliver and the grin reads as a dark line. Turn the head slightly toward the camera and deepen the mouth opening so both fangs show.",
+  "In profile, the chest flattens into a narrow stack of pointed tufts. Add depth to the ribcage behind the cheeks and shorten the lowest tufts to restore the round belly.",
+  "The cool blue highlights repeat across the fur, ear rims and wing edges, making the surfaces look alike. Warm the lit fur tips and shift the wing-edge highlights toward muted violet."
+ ],
+ "kit": "KIT tripo tris 19468 texture (4096, 4096) scale 3.4562 size (1.523, 3.456, 2.5)",
+ "keep": true
+}

@@ -1,0 +1,21 @@
+{
+ "id": "cliff_ogre",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.7,
+  "framing": 8.7,
+  "shape": 7.0,
+  "style": 6.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The club hangs in the right place and has a convincing knotted end, but its orange color blends with the fur and it looks short for a giant's weapon. Extend it to nearly the length of the right leg, keep its tip just above the ground, and paint it dark timber brown.",
+  "The wide eyes and raised brows make the ogre look startled. Lower and thicken the brow, widen the lower jaw, and make both tusks bolder at phone size while keeping the head small.",
+  "Peach patches muddy the grey-blue skin, and the armbands read as leather. Group the skin into broader cool grey-blue tones and paint the bands charcoal iron with a narrow edge highlight.",
+  "The wide eyes and soft smile make the ogre look too gentle for a heavy bruiser. Lower the brow, push the lower jaw forward, and enlarge the two tusks enough to read from the elevated phone camera.",
+  "The club, fur, and cloth are all close to the same orange, so the club blends into the outfit when it crosses the silhouette. Paint the club deep walnut brown with broad grain around the knots, and shift the skin toward a cooler slate blue.",
+  "The shoulder and hip trim reads as layered leaves, and the armbands read as leather. Group the fur into fewer, thicker ragged tufts and repaint the bands dark iron with broad, cool edge highlights."
+ ]
+}

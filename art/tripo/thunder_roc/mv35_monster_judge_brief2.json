@@ -1,0 +1,21 @@
+{
+ "id": "thunder_roc",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.0,
+  "shape": 5.0,
+  "style": 7.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized crest and head dominate a short, shallow torso, giving the Roc juvenile proportions. Reduce the head and crest relative to the body, broaden the shoulder roots, and push the breast forward so it has real depth in profile.",
+  "The wings read as short, upturned fans. Their quills hang almost vertically in the side views, and the game camera makes the span look steeply diagonal. Extend the outer wings laterally, flatten the upward curl, and sweep the longest quills back so the hover reads as a broad, level spread.",
+  "The wide-open mouth looks like a squawk and weakens the heavy hooked-beak silhouette. Thicken the upper beak, deepen its hook, and bring the lower mandible nearly closed so the frowning brow and electric-blue eyes carry the threat.",
+  "The oversized crest and short, narrow torso give it juvenile proportions. Widen the shoulders at the wing roots, deepen the rib cage in profile, and reduce the crest height so the chest carries the silhouette.",
+  "The wings look short and cupped, especially at the gameplay angle. Extend the outer flight feathers, flatten the upward curl at the tips, and seat smaller crystal clusters along the tips so the wings read as one broad span.",
+  "The wide-open mouth reads as a cartoon squawk at phone size. Close the lower jaw most of the way, thicken the upper beak and sharpen its downward hook, then lower the brow over a bright electric-blue eye."
+ ]
+}

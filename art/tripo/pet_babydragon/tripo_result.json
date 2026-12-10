@@ -1,0 +1,32 @@
+{
+ "id": "pet_babydragon",
+ "label": "tripo",
+ "tris": 19994,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 7.0,
+   "shape": 8.0,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 2.7,
+   "framing": 7.3,
+   "shape": 3.7,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The tail disappears and the far wing barely reads. Curl the tail tip outside the haunch and spread the far wing until both shapes clear the body from the game camera.",
+  "The face loses the painting\u2019s broad, happy grin. Widen the muzzle and mouth opening, lift the mouth corners and enlarge the visible tongue.",
+  "The belly plates read grey and the horns look orange. Warm the plates to honey-cream and paint golden-yellow highlights along the horn ridges.",
+  "The far wing and curled tail disappear behind the body. Open the wings and curl the tail tip outward so both details read in silhouette from the game camera.",
+  "The head looks tall and narrow, and the far eye reads as a sliver. Widen the cheeks and turn the muzzle slightly toward the camera so both eyes carry the painted expression.",
+  "The throat plates read grey and the horns look like matte orange clay. Warm the plates to honey cream and paint a narrow golden highlight along each horn\u2019s upper curve."
+ ],
+ "kit": "KIT tripo tris 19994 texture (4096, 4096) scale 2.5 size (2.146, 2.271, 2.5)",
+ "keep": true
+}

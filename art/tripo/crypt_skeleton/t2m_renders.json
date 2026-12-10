@@ -1,0 +1,7 @@
+{
+ "id": "crypt_skeleton",
+ "label": "t2m",
+ "tris": 19968,
+ "kit": "KIT t2m tris 19968 texture (4096, 4096) scale 5.0 size (2.533, 4.933, 5.0)",
+ "live": false
+}

@@ -1,0 +1,32 @@
+{
+ "id": "gear_helm",
+ "label": "tripo",
+ "tris": 19796,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 9.0,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 3.0,
+   "framing": 7.7,
+   "shape": 2.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The background shows through the visor, washing out the helmet\u2019s strongest facial feature. Add a recessed charcoal plate behind the full slit.",
+  "The plume curls into a compact tuft. Extend the middle feather backward and separate the three tapered tips so the swept silhouette reads at phone size.",
+  "The dome\u2019s amber side highlight makes the steel blend into the gold trim. Repaint it in cool slate blue and reserve the strongest warm highlights for the bands.",
+  "The background shows through the visor, erasing the dark eye slit at phone size. Add a recessed charcoal plate behind the full opening.",
+  "The brow band is thin and the faceplate looks shallow. Thicken the gold brow and deepen the steel faceplate, keeping its central ridge sharp.",
+  "The gold reads as muted copper and the dome picks up a broad brown patch. Shift the trim toward golden yellow and cool the dome shadows to slate blue."
+ ],
+ "kit": "KIT tripo tris 19796 texture (4096, 4096) scale 1.8 size (1.611, 1.551, 1.8)",
+ "keep": true
+}

@@ -1,0 +1,32 @@
+{
+ "id": "tower_ranger_l1",
+ "label": "tripo",
+ "tris": 19018,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 9.0,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 4.7,
+   "framing": 7.3,
+   "shape": 5.3,
+   "colour": 5.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The empty platform reads as a generic lookout. Add the green-hooded ranger at the front rail with the head above the parapet and the bow clear of the nearest post.",
+  "The roof dominates the camera view and the firing opening looks cramped. Shorten the shingle overhang above the ladder and raise the eave enough to frame the ranger\u2019s hood.",
+  "The shingles are uniformly orange and the supports are too close to them in value. Shift the roof toward chestnut red, vary the colour across whole boards, and darken the support timbers to match the painting.",
+  "The empty platform loses the Ranger identity. Add the green-hooded archer behind the front rail, with the face visible and the bow outlined against the open side.",
+  "The low eave crowds the firing opening, while the thick ladder rails draw the eye downward. Raise the eave enough to clear the hood and slim the ladder rails while keeping the rungs legible.",
+  "The smooth orange shingles blend into the honey-coloured frame. Shift the roof toward burnt sienna, deepen the posts to walnut brown, and paint broad grain strokes that survive at phone size."
+ ],
+ "kit": "KIT tripo tris 19018 texture (4096, 4096) scale 11.36 size (7.463, 7.795, 11.36)",
+ "keep": true
+}

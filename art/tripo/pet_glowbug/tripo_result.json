@@ -1,0 +1,32 @@
+{
+ "id": "pet_glowbug",
+ "label": "tripo",
+ "tris": 19448,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.3,
+   "shape": 8.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 4.0,
+   "framing": 7.0,
+   "shape": 3.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The near antenna tip covers part of an eye. Raise the arch and bend the tip outward so both eyes read clearly from the game camera.",
+  "The abdomen and antenna tips look olive-yellow and barely glow. Paint a warm amber-to-lemon gradient and add selective emission, preserving the darker abdominal segment lines.",
+  "The wings look like thick cream petals, and the far pair nearly disappears behind the head. Thin the rims, paint lighter translucent membranes, and fan the far wings outward to restore the four-wing silhouette.",
+  "The abdomen and antenna tips read as dull ochre. Paint a honey-gold to pale-yellow gradient and add selective emission, keeping the abdominal bands visible.",
+  "One antenna tip hangs over an eye and weakens the expression at phone size. Raise its arch and sweep the tip outward until both eyes read clearly from the game camera.",
+  "The wings look like opaque cream petals. Thin their rims, warm the veins to gold, and give the membranes a translucent amber tint."
+ ],
+ "kit": "KIT tripo tris 19448 texture (4096, 4096) scale 2.6527 size (2.318, 2.653, 2.5)",
+ "keep": true
+}

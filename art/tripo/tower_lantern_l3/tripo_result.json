@@ -1,0 +1,26 @@
+{
+ "id": "tower_lantern_l3",
+ "label": "tripo",
+ "tris": 19648,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "framing": 6.7,
+   "shape": 7.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The main eye reads as a pale patch at phone size. Broaden the almond shape, darken and enlarge the pupil, and rotate the tower slightly toward the game camera so the gold ribs frame the eye.",
+  "The three satellite lanterns merge into the crown and shaft in profile, weakening the level-three silhouette. Extend and stagger their brackets so at least two lanterns break the outline in each side view.",
+  "The glass looks cloudy and the gold looks like dull ochre. Paint saturated emerald shadows and sharp lime highlights into the glass, then give the gold bright bevels and warm amber recesses.",
+  "The tower sits low in the phone render with a large dead area above the crown, and the camera angle foreshortens the eye. Raise the tower in frame, zoom in slightly, and turn its front 10\u201315 degrees toward the camera. Keep the full plinth visible.",
+  "The crown loses its sharp silhouette in the side and rear views. The flared tips look stubby, and the center finial reads as a blunt block. Recut the finial into a clean diamond profile and deepen the curved gaps between the crown tips.",
+  "The lantern glass looks minty and opaque, and the gold reads as flat ochre. Paint a brighter emerald core with darker green facets, sharpen the pale iris and dark pupil, and add narrow warm highlights to the gold bevels. Carry the glass treatment around the full lantern."
+ ],
+ "kit": "KIT tripo tris 19648 texture (4096, 4096) scale 10.0 size (5.137, 5.709, 10.0)",
+ "keep": true
+}

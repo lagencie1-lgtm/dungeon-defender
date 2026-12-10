@@ -1,0 +1,21 @@
+{
+ "id": "tomb_spider",
+ "label": "rb",
+ "scores": {
+  "phone": 7.7,
+  "framing": 7.0,
+  "shape": 6.0,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The legs bunch together in the side and rear three-quarter views, and the rear pair reads as lifted. Fan each set of four legs farther apart, stagger the knees and feet, and plant all eight feet on one ground plane.",
+  "The bulbous abdomen dominates the profile and makes the rear look heavy. Flatten its underside and broaden the shell so the spider reads as low and wide throughout the turntable.",
+  "The slate paint is muddy compared with the reference, so the tufts merge into the legs at phone size. Paint broad, cooler highlights on the upper planes of the tufts and shell, with deeper slate shadows at the joints.",
+  "The stance looks uneven. From the side, the rear feet look suspended and the swollen abdomen sits too high. Lower and flatten the abdomen, plant all eight feet on one ground plane, and stagger the knees and feet so adjacent legs separate in the game camera.",
+  "The spider leaves too much empty space above and below it, shrinking the teal eye cluster at phone size. Center the full silhouette and tighten the crop while keeping a small margin around the widest feet.",
+  "The slate-grey fur looks muddy beside the painted concept lineup, especially from behind. Paint broader blue-grey highlights across the main tufts and abdomen, with deeper cool shadows between them, so the forms stay readable at phone size."
+ ]
+}

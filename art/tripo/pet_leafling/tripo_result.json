@@ -1,0 +1,32 @@
+{
+ "id": "pet_leafling",
+ "label": "tripo",
+ "tris": 19830,
+ "scores": {
+  "tripo": {
+   "phone": 8.7,
+   "framing": 7.7,
+   "shape": 7.7,
+   "colour": 6.7
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 7.3,
+   "shape": 3.0,
+   "colour": 1.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The main leaf sits against the crown, losing the painting\u2019s curled-stem silhouette. Raise the blade and open a visible gap beneath the stem\u2019s curve.",
+  "Only one foot reads clearly, making the round body look off balance. Move the hidden foot outward and forward until both feet break the belly silhouette from the game camera.",
+  "The cheeks look beige and the belly looks grey, washing out the painting\u2019s warmth. Repaint the cheeks apricot and the belly warm cream, with golden highlights along the lit edges.",
+  "The big leaf merges into the crown. Lengthen the curved stem and tilt the blade upward until a clear gap shows beneath it at phone size.",
+  "The underside looks lopsided. One foot disappears and the belly reads as a thin strip. Move both feet forward and apart, and extend the belly patch higher on the front.",
+  "The body looks washed-out yellow and the belly looks grey. Paint olive-green shadows into the body, reserve gold for the lit edges, and warm the belly to buttery cream."
+ ],
+ "kit": "KIT tripo tris 19830 texture (4096, 4096) scale 2.5 size (1.593, 1.865, 2.5)",
+ "keep": true
+}

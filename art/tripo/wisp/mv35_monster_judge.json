@@ -1,0 +1,21 @@
+{
+ "id": "wisp",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.3,
+  "framing": 7.3,
+  "shape": 5.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The body looks plump from the front but is visibly flattened in both side profiles. Add front-to-back volume around the core until it reads as a round orb through the full turntable.",
+  "The main curl reads as a crest from the game camera and ends in a blunt edge from the side. Move its base behind the core and taper it to a point in both width and depth. Blend the chunky side protrusions into the body and add two or three tiny sparks close to the silhouette.",
+  "The pale core reads as matte, and the muddy yellow patches make the flames look painted onto a solid object. Brighten the core toward pale cyan-white, carry that light into the nearest flame folds, and use broad teal-to-deep-blue brushwork for the outer flames while keeping the eyes dark.",
+  "The body looks plump head-on but pinched in profile. Add front-to-back volume through the core and round out the rear so it stays orb-shaped through the full turn.",
+  "The tall curl reads as a crest, and the blunt lower side lobes look like little limbs. Sweep one tapered curl back from the body, fold the side wisps into the surface, and add two tiny sparks close to the tail.",
+  "The core reads as matte aqua, and the broad yellow patches compete with the face. Paint a brighter pale-cyan center that fades into teal, keep the eyes dark, and replace the yellow patches with narrow cool highlights along the flame edges."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "gear_wrench",
+ "label": "tripo",
+ "tris": 19986,
+ "scores": {
+  "tripo": {
+   "phone": 9.0,
+   "framing": 8.0,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 4.7,
+   "framing": 8.0,
+   "shape": 3.0,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The upper jaw has a pale mauve crown that makes the iron read like stone. Darken the broad face to charcoal brown and confine the warm highlight to the outer bevel.",
+  "The ivory jaw is too thick at its base and too blunt at its tip. Thin the base and sweep the tip higher to recover the painting\u2019s angular bite.",
+  "The grip wraps have deep, dark seams that break the handle into chunks. Lower their relief and carry a warm orange highlight along each spiral.",
+  "The upper jaw is blunt and the lower tooth is squat. Taper the upper hook and raise the ivory tip to recover the painting\u2019s sharp, diagonal bite.",
+  "The head occupies too much of the wrench\u2019s length. Move the gold collar toward the jaws and extend the wrapped grip until it accounts for roughly half the tool.",
+  "The iron reads as mauve stone and the gold looks dull. Deepen the iron to warm charcoal, add a narrow amber highlight along the hook, and brighten the upper edges of both gold bands."
+ ],
+ "kit": "KIT tripo tris 19986 texture (4096, 4096) scale 3.5 size (1.161, 1.575, 3.5)",
+ "keep": true
+}

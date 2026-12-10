@@ -1,0 +1,32 @@
+{
+ "id": "tower_flame_l2",
+ "label": "tripo",
+ "tris": 19542,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.0,
+   "shape": 7.3,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 5.0,
+   "framing": 7.3,
+   "shape": 4.0,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The dark muzzle reads as an empty bore at phone size. Paint a bold yellow flame core with two broad orange tongues inside the opening.",
+  "The barrel points too directly at the camera, hiding its length and crowding the coal hopper. Turn it to show more of the barrel's side and give it a steeper upward pitch like the painting.",
+  "The brass rim looks pale and flat. Paint a warmer amber band, a darker copper edge, and one broad gold highlight so the rim stays distinct from the pale stone base.",
+  "The muzzle reads as a dark copper cup at phone size. Paint a bold yellow-orange flame into the lower half of the bore and keep the upper interior dark for contrast.",
+  "The barrel reads too head-on and too level compared with the concept. Pitch it up and turn it slightly away from the game camera so the side profile, rising barrel, and open bore all read together.",
+  "The tall wooden drum makes the emplacement look less squat than the painting. Shorten the drum and lower the trunnion assembly so the braces sit closer to the stone ring."
+ ],
+ "kit": "KIT tripo tris 19542 texture (4096, 4096) scale 7.2 size (7.146, 6.615, 7.2)",
+ "keep": true
+}

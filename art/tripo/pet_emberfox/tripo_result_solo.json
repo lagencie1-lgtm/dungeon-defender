@@ -1,0 +1,26 @@
+{
+ "id": "pet_emberfox",
+ "label": "tripo",
+ "tris": 19974,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The flame tip reads as cream fur at phone size. Paint a brighter yellow core inside the red-orange flame and confine the cream to the fur below it.",
+  "In profile, the head looks shallow and the forelegs stretch forward, weakening the compact seated pose. Add volume behind the cheeks and tuck the front paws closer beneath the chest.",
+  "The game view leaves nearly a quarter of the frame empty above the ears. Tighten the crop and center the fox vertically, keeping both ears, paws and tail tip in view.",
+  "Empty space above the ears makes the fox too small in the phone view. Tighten the camera crop and center the silhouette with a small margin around the ears, paws and flame.",
+  "In profile, the head looks narrow behind the eyes and the forelegs reach too far forward. Add volume behind the cheek tufts and tuck the front paws under the chest to recover the compact seated pose.",
+  "The tail flame reads as cream fur with an orange cap. Paint a bright yellow core that tapers into the upper curl and restore the saturated red-orange edge."
+ ],
+ "kit": "KIT tripo tris 19974 texture (4096, 4096) scale 2.5 size (1.828, 2.43, 2.5)",
+ "keep": true
+}

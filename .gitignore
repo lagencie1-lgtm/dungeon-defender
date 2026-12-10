@@ -18,3 +18,25 @@ reviews/maps/img/*
 test/maptour-only.project.json
 test/maptour-pc.project.json
 reviews/devices/*/*.png
+
+# Tripo batch: the 4K paint and plain GLB come back from <label>_tripo.glb with art/tripo/pipeline.py post
+art/tripo/*/work/
+art/tripo/*/game/*_paint.png
+art/tripo/*/game/*_plain.glb
+art/tripo/*/*_flat.png
+.busy
+
+# API keys (never committed): secrets/tripo2/api_key.txt is the second Tripo account (art/tripo/tripo_api.py)
+secrets/*
+!secrets/README.md
+# Tripo gear sets: same as above, one folder deeper
+art/tripo/sets/*/*/work/
+art/tripo/sets/*/*/game/*_paint.png
+art/tripo/sets/*/*/game/*_plain.glb
+art/tripo/sets/*/*/*_flat.png
+# Tower skins (art/tripo/skins/<Theme>/<tower>): same as above
+art/tripo/skins/*/*/work/
+art/tripo/skins/*/*/views/
+art/tripo/skins/*/*/game/*_paint.png
+art/tripo/skins/*/*/game/*_plain.glb
+art/tripo/skins/*/*/*_flat.png

@@ -1,0 +1,6 @@
+- 2026-12-06 19:35 Tripo hd v3.5 single image (painting), not downloaded: task 01a24ca2-0c2c-709a-ba05-023ae50d2c93 model 01a24ca3-b4c3-7371-b81e-ec3349c1cdb6
+- 2026-12-06 19:53 Tripo hd v3.5 multiview, views by Tripo, task 01a24cb1-e27f-7a7e-9aea-a5f7c6f26e21 model 01a24cb3-804e-7a04-9735-396113c5f91f
+- right view dropped (off-colour), model from front/left/back
+- 2026-12-06 20:17 renders tripo: 19980 tris
+- 2026-12-06 23:21 post tripo: 19980 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 6.7, 'shape': 7.3, 'colour': 6.3}}, keep=True
+- 2026-12-07 10:58 post tripo: 19980 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 8.0, 'framing': 8.0, 'shape': 7.7, 'colour': 8.0}, 'live': {'phone': 2.7, 'framing': 7.3, 'shape': 2.7, 'colour': 2.0}}, keep=True

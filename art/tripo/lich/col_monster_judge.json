@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "col",
+ "scores": {
+  "phone": 7.3,
+  "framing": 8.0,
+  "shape": 6.0,
+  "style": 5.3
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The floating spellbook is missing. Add a chunky open book at waist height on the free-hand side, with a clear gap from the sleeve in the gameplay view and one bold teal rune that reads at phone size.",
+  "The boss looks squat, and the staff skull crowds his face as he turns toward the staff side. Lengthen the robe through the torso, flare the mantle farther at the shoulders, and move the staff grip outward so the upright staff skull clears the face in the gameplay view.",
+  "The charcoal cloth, beige trim, and matte green skull look flat beside the painted roster. Paint broad cool-slate highlights into the robe folds, warm the bone on lit edges, and give the staff skull a bright teal core with a tight spill onto its mount.",
+  "The floating spellbook is missing. Add a chunky open book beside the free hand, with a bright green page spread and a clear gap between the book and sleeve at the gameplay angle.",
+  "The Lich reads as a compact caster. The robe hides most of his stance, and the staff skull overlaps the shoulder at the gameplay angle. Lengthen the torso, widen the mantle, spread the feet, and shift the upright staff outward until its skull clears the shoulder.",
+  "The surfaces look flat and faceted beside the warmer, hand-painted cast. Paint broad slate-blue highlights across the robe folds, warm the raised bone planes, and add a tight teal glow to the eyes and staff skull crystal so both remain distinct at phone size."
+ ]
+}

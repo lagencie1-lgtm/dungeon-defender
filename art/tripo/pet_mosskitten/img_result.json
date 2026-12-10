@@ -1,0 +1,32 @@
+{
+ "id": "pet_mosskitten",
+ "label": "img",
+ "tris": 19972,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 6.0,
+   "shape": 7.3,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 3.7,
+   "framing": 7.3,
+   "shape": 4.0,
+   "colour": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The tail tip reads as a tuft floating above the ears. Sweep the tail outward behind the rump so the full cream-tipped curl reads in silhouette.",
+  "The near-frontal pose hides most of the moss-covered back and merges the hind legs into the body. Turn the model at the game camera until the green mantle and one rear paw are clearly visible beside the chest.",
+  "Sharp cheek and chest spikes break up the soft kitten face at phone size. Merge the smallest fur spikes into a few broad, rounded tufts and keep the cream muzzle shape clean around the smile.",
+  "The tail tip reads as a cream lump above the head. Sweep the tail outward behind the hindquarters and curl the tip inward, leaving a clear gap between the tail and ear in the game camera.",
+  "The oversized head hides most of the torso and moss mantle. Turn the body farther into profile while keeping the face angled toward the camera, so the leafy back and hindquarters read at phone size.",
+  "The narrow upper eyelids make the kitten look sleepy. Round out the eye openings, especially on the far side, and use one bold catchlight per eye to recover the painting's bright expression."
+ ],
+ "kit": "KIT img tris 19972 texture (4096, 4096) scale 2.5 size (2.1, 2.367, 2.5)",
+ "keep": true
+}

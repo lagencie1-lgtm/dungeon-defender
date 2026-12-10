@@ -1,0 +1,21 @@
+{
+ "id": "veil_goblin",
+ "label": "t2m",
+ "scores": {
+  "phone": 5.0,
+  "framing": 7.3,
+  "shape": 4.0,
+  "style": 7.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The shoulder-high arms and huge bell sleeves make the silhouette read as a spellcaster. Lower the arms into a relaxed A-pose with the hands near the hips, taper the sleeves to the wrists, and plant both feet flat.",
+  "The oversized hood and short, broad body bury the lean assassin proportions. Lengthen and narrow the torso, pull the cloak closer to the body through the side and back views, and make the eye opening shallower so the glare reads from above.",
+  "The only visible dagger reads as a bare blade tucked into the belt. Model two compact curved sheaths, one on each hip, and angle their hilts outward so they clear the cloak in front and three-quarter views.",
+  "The shoulder-high arms and bell sleeves give it a caster silhouette. Lower the arms into a relaxed A-pose, taper the sleeves close to the wrists, and plant both feet on the same ground plane.",
+  "The oversized hood and flared robe make the torso look short and squat. Reduce the hood volume, lengthen the ribcage-to-belt span, and narrow the lower robe so the lean profile holds from the side and back.",
+  "Only one dagger is clearly visible, and its exposed blade reads as a belt ornament at phone scale. Add a matched pair of compact curved sheaths at the front of the hips, with distinct hilts that clear the cloak in three-quarter views."
+ ]
+}

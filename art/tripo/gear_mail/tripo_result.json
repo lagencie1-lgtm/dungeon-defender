@@ -1,0 +1,32 @@
+{
+ "id": "gear_mail",
+ "label": "tripo",
+ "tris": 19786,
+ "scores": {
+  "tripo": {
+   "phone": 9.0,
+   "framing": 8.0,
+   "shape": 8.0,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 7.3,
+   "shape": 2.0,
+   "colour": 3.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The dark neck opening dominates the upper torso. Compress the collar front to back so the opening reads as a shallower oval from the game camera.",
+  "The left sleeve nearly disappears into the torso. Angle it outward until a clear gap shows beneath the gold cuff at phone size.",
+  "The pale beige links read like bone. Cool the mail toward smoky pewter, deepen the shadows under each row and concentrate the painted highlights on the upper edges.",
+  "The collar opening dominates the upper body. Reduce its front-to-back depth and lower the front rim so more chest mail shows from the game camera.",
+  "The links blur together across the right shoulder and lower hem. Give each exposed crescent a dark underside and a short, bright metal highlight.",
+  "The chest medallion reads as a dull grey disc. Paint its centre warm ivory, brighten the upper-left edge, and deepen the amber shadow inside the gold rim."
+ ],
+ "kit": "KIT tripo tris 19786 texture (4096, 4096) scale 2.3035 size (1.35, 2.304, 2.3)",
+ "keep": true
+}

@@ -1,0 +1,32 @@
+{
+ "id": "tower_storm_l1",
+ "label": "tripo",
+ "tris": 19762,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.0,
+   "shape": 7.7,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 6.3,
+   "framing": 7.7,
+   "shape": 5.7,
+   "colour": 4.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The bolt looks thin and pale at phone size. Widen it by about 20%, give it a saturated violet core, and keep the glow tight so the zigzag stays crisp.",
+  "The crown rises into a narrow peak. Lower and broaden the top, then cut one broad, angled face to recover the painting\u2019s squat, chipped silhouette.",
+  "The oversized yellow-green leaf clusters break up the stone base. Shrink them into low olive tufts tucked into the joints and leave the front rim mostly clear.",
+  "The thin, soft-purple bolt loses definition on a phone. Widen its narrow middle, deepen the violet in the carved edges, and keep the glow tight to the rune.",
+  "The bulky front-right brace crowds the rune and makes the obelisk read squat. Slim the brace and tuck it farther around the side to expose more of the stone down to the base.",
+  "The dusty pink stone and orange-brown bands mute the concept's warm sandstone and bright brass. Shift the stone toward golden beige and paint a crisp yellow-gold highlight along the upper edge of each band."
+ ],
+ "kit": "KIT tripo tris 19762 texture (4096, 4096) scale 5.9218 size (5.015, 5.922, 5.2)",
+ "keep": true
+}

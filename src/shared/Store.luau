@@ -106,6 +106,55 @@ Store.SkinOrder = { "CapeGreen", "RangerForest", "CapeRed", "CapeNight", "Ranger
 	"FlameGold", "FrostToxic", "StormSunset", "BallistaBone", "CapeHero", "CapeVIP",
 	"AuraForest", "AuraEmber", "AuraFrost", "AuraVoid", "AuraGold" }
 
+-- Themed tower skins (2026-12-08, Lemp: "tower skins for each tower, at least 2 themed skins"): a whole painted
+-- model per level, "<level look>_<theme>" (art/tripo/skins, Art.Models), with the same parts, muzzles and size as the
+-- level look, so it aims, shoots and upgrades the same. Sold directly for Gems (earned in play: a free path), never in
+-- a random crate. Until a themed model has loaded the plain look shows.
+-- Themed tower skins (Lemp 2026-12-08, decision card): 99 Robux each, or free with 90 theme tokens. No gem price:
+-- gems come fast in play (about 70 a Normal win, plus the daily login), and Lemp's rule is "either cashing or playing
+-- for longer times". Tokens come only from map wins (campaign or challenge), more on harder difficulties, never from
+-- daily logins. A win is about 12 minutes with the walk back, so about 5 wins an hour: Normal 10 tokens an hour,
+-- 90 tokens = about 9 hours of play per skin (Hard about 6 hours, Insane about 4.5 hours).
+Store.ThemeTokens = {
+	Price = 90,
+	PerWin = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 },
+}
+Store.ThemeSkinRobux = 99
+-- the developer products of the themed skins (made 2026-12-09 through Open Cloud, 99 Robux each, Lemp's pick)
+Store.ThemeSkinProducts = {
+	RangerFrostfall = 3742150640,
+	FlameCannonFrostfall = 3742150646,
+	FrostCrystalFrostfall = 3742150649,
+	StormObeliskFrostfall = 3742150652,
+	BallistaFrostfall = 3742150654,
+	BarricadeFrostfall = 3742150657,
+	RangerScrapworks = 3742150661,
+	FlameCannonScrapworks = 3742150663,
+	FrostCrystalScrapworks = 3742150665,
+	StormObeliskScrapworks = 3742150669,
+	BallistaScrapworks = 3742150671,
+	BarricadeScrapworks = 3742150674,
+}
+Store.SkinThemes = {
+	frostfall = { Name = "Frostfall", Description = "Snow caps, fairy lights and gifts",
+		Primary = Color3.fromRGB(196, 44, 52), Accent = Color3.fromRGB(240, 248, 255) },
+	scrapworks = { Name = "Scrapworks", Description = "Built from goblin junk: pots, cogs and patches",
+		Primary = Color3.fromRGB(184, 98, 46), Accent = Color3.fromRGB(122, 140, 62) },
+}
+for _, theme in { "frostfall", "scrapworks" } do
+	local t = Store.SkinThemes[theme]
+	for _, target in Config.TowerOrder do
+		local id = target .. t.Name
+		Store.Skins[id] = { Target = target, Theme = theme, Name = t.Name .. " " .. Config.Towers[target].DisplayName,
+			Tier = "Epic", Price = 0, Robux = Store.ThemeSkinRobux, Product = "Skin" .. id, TokenPrice = Store.ThemeTokens.Price,
+			Primary = t.Primary, Accent = t.Accent, Description = t.Description }
+		table.insert(Store.SkinOrder, id)
+		-- one developer product per skin (Store.ThemeSkinProducts; Id 0 would show "Robux: soon")
+		Store.Products["Skin" .. id] = { Id = Store.ThemeSkinProducts[id] or 0, Name = Store.Skins[id].Name,
+			Price = Store.ThemeSkinRobux, Skin = id }
+	end
+end
+
 local defenderSet = {
 	Ranger = "Brambleguard", FlameCannon = "Cinderforge", FrostCrystal = "Rimewarden",
 	StormObelisk = "Riftkeeper", Ballista = "Cinderforge",
@@ -177,7 +226,7 @@ function Store.Featured()
 	local pool = {}
 	for _, id in Store.SkinOrder do
 		local skin = Store.Skins[id]
-		if skin.Price > 0 and not skin.NotForSale then
+		if skin.Price > 0 and not skin.NotForSale and not skin.Robux then
 			table.insert(pool, id)
 		end
 	end

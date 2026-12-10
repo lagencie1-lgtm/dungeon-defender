@@ -1,0 +1,21 @@
+{
+ "id": "veil_goblin",
+ "label": "col",
+ "scores": {
+  "phone": 6.0,
+  "framing": 7.7,
+  "shape": 5.0,
+  "style": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized hood and flared, calf-length cape give him a caster silhouette, especially from behind. Lengthen the torso, taper the sleeves and wrists, and pull the cape closer to the hips so the low A-pose reads as lean from every angle.",
+  "From the phone camera, the hood hides most of the eyes and the daggers read as pale belt fittings. Lift the brow edge, sharpen the visible eye slits, and angle both sheaths outward so their hooked profiles show beside the hips.",
+  "The cloth, skin, and leather are uniformly muted compared with the painted lineup. Paint broad slate-blue highlights into the hood and cape folds, add warmer olive highlights to the ears and hands, and use short, brighter cold-teal strokes along the trim to suggest shimmer.",
+  "The oversized hood and flared cape give him a caster silhouette, especially from behind. Reduce the hood volume, narrow the cape at the hem, and lengthen the torso. Taper the sleeves and slim the hands and boots while keeping the arms low.",
+  "At the game-camera angle, the hood hides the narrow eyes and the daggers read as pale knobs. Raise the front lip enough to reveal both eyes and angle the sheaths outward so their curved profiles show at the hips.",
+  "The cloth and leather are flat and muddy beside the painted roster. Paint broad cool highlights into the slate folds, warm the worn leather edges, and add a few icy glints along the teal trim. Keep purple confined to one scarf fold."
+ ]
+}

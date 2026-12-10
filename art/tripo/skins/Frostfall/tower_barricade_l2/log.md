@@ -1,0 +1,3 @@
+- skin Frostfall: views sheet by gpt-6.2-sol (medium) from C:\Projekte\dungeon-defender\art\models/tower_barricade_l2_views.png
+- 2026-12-08 03:49 skin Frostfall Tripo hd v3.5, account: tripo (Studio/MCP), task 01a2538c-685b-7846-ba08-e3fe073ecdcc model 01a2538e-067f-7ed0-8464-5dec46794427 -> tripo.glb
+- game-ready: KIT tripo tris 19248 texture (4096, 4096) scale 10.7241 size (3.503, 10.724, 6.23); MUZZLE Vector3.new(0.00, 5.61, 0.00) TOP [2.24, 6.23, -0.02] HEIGHT 6.23; 19248 tris

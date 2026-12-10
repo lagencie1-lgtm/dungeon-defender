@@ -150,42 +150,55 @@ local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector
 -- measured clear of the look for both banners (art/blender/mastery_clip.py, reviews/mastery/clip_*.json: nothing above
 -- the spike crosses the look). Y above 0 is on the look's footing; -0.2 is on the ground beside it, the spike sunk in.
 local LEVEL_LOOKS = {
+	-- (2026-12-08, Lemp "upload": every level look except Ballista 3 and the Barricade is now the Tripo model that won the
+	-- blind judge, art/tripo/<name>/game/final.fbx from art/tripo/tower_game.py, at the same height as the kit look it
+	-- replaces. Muzzle: the weapon's mouth (tower_game.py prints it); Mark: the mastery banner's spot, both banners clear
+	-- of the look (art/blender/mastery_clip.py, 0 crossing triangles); Archers: on the new lookout floors, as far forward
+	-- as the rail allows and under the roof's edge.)
 	Ranger = {
 		-- Archers: where the archer (its own model, ranger_archer) stands: feet relative to the look's bottom centre,
-		-- the yaw his front looks to, his height (the paintings make him about a third of the tower on level 1: oversized so he reads on a phone, and as
-		-- tall as the lookout allows under the roof; standing on a hidden step so chest and bow show above the rail,
-		-- as in the paintings)
-		{ Name = "tower_ranger_l1", Height = 11.36, Mark = Vector3.new(-3.47, 0.79, 0.42), Muzzle = Vector3.new(-1.75, 6.0, -0.75),
-			Archers = { { Vector3.new(-1.6, 4.0, -0.55), 30, 3.4 } } },   -- (2026-11-27: the box wall 1.0 high and the roof 0.4 higher; the archer beside the front post, not behind it: hood, face and bow show from the run camera)
-		-- (2026-11-26, the screen-fit rule: levels 2 and 3 lowered, the archers with the balcony; level 3 also narrower)
-		{ Name = "tower_ranger_l2", Height = 14.11, Mark = Vector3.new(-5.76, -0.20, 0.70), Muzzle = Vector3.new(-0.76, 7.0, -2.46),
-			Archers = { { Vector3.new(-1.03, 4.3, -2.5), 30, 3.9 } } },   -- (balcony 1.12 wider; walls 0.82 lower so the hood shows under the roof edge and the roof keeps its painted rise, 2026-11-26)
-		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-5.06, 0.94, 0.61), Muzzle = Vector3.new(0.38, 8.2, -2.74),
+		-- the yaw his front looks to, his height (kept under each lookout's roof edge)
+		{ Name = "tower_ranger_l1", Height = 11.36, Mark = Vector3.new(-4.47, -0.20, 0.54), Muzzle = Vector3.new(-0.75, 7.6, -1.5),
+			-- (2026-12-08, measured on the Tripo looks: the film's probe saw no archer head from the run camera. The
+			-- feet now stand on the lookout floor and the head sits in the open window band, above the rail and under
+			-- the eave: floor 5.3, window 6.2-8.2. Each themed skin has its own lookout, so its own spot.)
+			Archers = { { Vector3.new(-0.6, 5.3, -1.3), 30, 2.85 } },
+			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 5.16, -1.3), 30, 2.7 } } },   -- (floor 5.16, window 6.5-7.8)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.31, -1.3), 30, 2.9 } } } } },   -- (floor 5.31, window 6.2-8.2)
+		{ Name = "tower_ranger_l2", Height = 14.11, Mark = Vector3.new(-4.47, -0.20, 0.54), Muzzle = Vector3.new(-0.75, 8.8, -2.1),
+			Archers = { { Vector3.new(-0.6, 6.59, -1.9), 30, 2.3 } },   -- (floor 6.59, window 7.5-8.8, the eave from 9.0)
+			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 6.14, -1.9), 30, 2.9 } } },   -- (floor 6.14, window 7.5-9.0)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } } } },   -- (floor 5.9, window 7.2-8.8)
+		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.35, 9.5, -1.95),
 			-- two archers, not mirror copies: different turns, and the game gives them different breathing
-			-- (2026-11-26, Codex: the archers barely read: larger, at the front rail, the rail lower, the roof's start clear of
-			-- their hooded heads so chest, hood and bow show at phone size)
-			Archers = { { Vector3.new(0.46, 5.4, -2.87), 11, 4.1 }, { Vector3.new(-1.84, 5.4, -2.26), 39, 4.0 } } },   -- (walls 0.7 lower, the roof 0.2 lower: the hooded heads clear the roof edge, the top stays 5 % below the screen's edge)
+			Archers = { { Vector3.new(0.5, 7.67, -1.75), 11, 2.2 }, { Vector3.new(-1.3, 7.67, -1.45), 39, 2.2 } },   -- (floor 7.67, window 8.5-9.8, the eave from 10.0)
+			Themes = {
+				-- (Frostfall: the rail is low and the eave close above, floor 8.4-8.55, window 8.8-9.8: smaller archers)
+				frostfall = { Archers = { { Vector3.new(0.5, 8.5, -1.75), 11, 1.65 }, { Vector3.new(-1.3, 8.55, -1.45), 39, 1.65 } } },
+				scrapworks = { Archers = { { Vector3.new(0.5, 7.9, -1.75), 11, 2.0 }, { Vector3.new(-1.3, 7.9, -1.45), 39, 2.0 } } },   -- (floor 7.9, window 8.5-9.8)
+			} },
 	},
-	-- the other four, built with the tower kit (art/blender/tower_<kind>_detail.py prints HEIGHT and MUZZLE; levels
-	-- scaled so each one is a step taller than the last)
 	FlameCannon = {
-		{ Name = "tower_flame_l1", Height = 5.54, Mark = Vector3.new(-4.27, -0.20, 0.52), Muzzle = Vector3.new(-1.63, 4.16, 1.94) },
-		{ Name = "tower_flame_l2", Height = 7.20, Mark = Vector3.new(-4.07, -0.20, 0.49), Muzzle = Vector3.new(-3.52, 5.91, 0.94) },   -- (2026-11-27: 1.125 times bigger; it read small next to the other level 2s on the phone)
-		{ Name = "tower_flame_l3", Height = 8.47, Mark = Vector3.new(-4.77, -0.20, 0.58), Muzzle = Vector3.new(-3.11, 6.42, -1.36), Muzzles = { Vector3.new(-3.11, 6.42, -1.36), Vector3.new(-2.46, 6.42, 2.34) } },
+		-- (the turret, everything above a plane cut, is Skin_barrel: it turns and recoils as one)
+		{ Name = "tower_flame_l1", Height = 5.54, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-0.08, 3.41, -2.21) },
+		{ Name = "tower_flame_l2", Height = 7.20, Mark = Vector3.new(-3.97, -0.20, 0.48), Muzzle = Vector3.new(0.24, 5.25, -3.38) },
+		{ Name = "tower_flame_l3", Height = 8.47, Mark = Vector3.new(-4.77, -0.20, 0.57), Muzzle = Vector3.new(-1.20, 5.50, -3.85), Muzzles = { Vector3.new(-1.20, 5.50, -3.85), Vector3.new(1.20, 5.50, -3.85) } },   -- (the two lower barrels' mouths)
 	},
 	FrostCrystal = {
-		{ Name = "tower_frost_l1", Height = 9.82, Mark = Vector3.new(-3.97, 0.77, 0.48), Muzzle = Vector3.new(0.00, 8.05, 0.00) },
-		{ Name = "tower_frost_l2", Height = 9.16, Mark = Vector3.new(-4.86, -0.20, 0.59), Muzzle = Vector3.new(0.00, 6.87, 0.00) },
-		{ Name = "tower_frost_l3", Height = 10.83, Mark = Vector3.new(-5.06, -0.20, 0.61), Muzzle = Vector3.new(0.00, 7.65, 0.00) },
+		-- (the crystal above the snow cap is Skin_roof: it rises and drops back on each shot)
+		{ Name = "tower_frost_l1", Height = 9.82, Mark = Vector3.new(-3.87, 0.83, 0.46), Muzzle = Vector3.new(0.00, 8.14, 0.00) },
+		{ Name = "tower_frost_l2", Height = 9.16, Mark = Vector3.new(-4.67, -0.20, 0.56), Muzzle = Vector3.new(0.00, 7.68, 0.00) },
+		{ Name = "tower_frost_l3", Height = 10.83, Mark = Vector3.new(-4.57, -0.20, 0.55), Muzzle = Vector3.new(0.00, 8.79, 0.00) },
 	},
 	StormObelisk = {
-		{ Name = "tower_storm_l1", Height = 5.20, Mark = Vector3.new(-4.57, -0.20, 0.55), Muzzle = Vector3.new(0.00, 4.32, 0.00) },
-		{ Name = "tower_storm_l2", Height = 10.37, Mark = Vector3.new(-3.47, 0.60, 0.42), Muzzle = Vector3.new(0.00, 10.11, 0.00) },
-		{ Name = "tower_storm_l3", Height = 11.94, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.00, 10.84, 0.00) },
+		{ Name = "tower_storm_l1", Height = 5.20, Mark = Vector3.new(-3.77, -0.20, 0.45), Muzzle = Vector3.new(0.00, 4.32, 0.00) },
+		{ Name = "tower_storm_l2", Height = 10.37, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 9.60, 0.00) },
+		{ Name = "tower_storm_l3", Height = 11.94, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 11.30, 0.00) },   -- (the orb on the spire's top)
 	},
 	Ballista = {
-		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.58, 0.61, 0.31), Muzzle = Vector3.new(-1.19, 6.28, 4.42) },
-		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-4.07, -0.20, 0.49), Muzzle = Vector3.new(-1.30, 7.19, 4.84) },
+		-- (levels 1 and 2: the crossbow, every piece above the trestle, is Skin_barrel; the muzzle at the bolt's tip)
+		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.78, 0.75, 0.33), Muzzle = Vector3.new(0.01, 5.45, -4.01) },   -- (2026-12-08: the bolt tip at the front; it was the left bow-arm tip, so the bow aimed sideways)
+		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-2.88, 0.59, 0.35), Muzzle = Vector3.new(-0.01, 6.21, -3.94) },
 		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-4.37, -0.20, 0.53), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
@@ -270,8 +283,17 @@ end
 
 local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	local name, height = lookFor(towerType, level, branch)
+	local skinTheme -- the themed skin worn, when its model is in (its lookout has its own archer spots)
 	if name == (levelEntry(towerType, level, branch) or {}).Name then
+		local plain = name
 		name = masteryLookName(towerType, level, model:GetAttribute("Mastery")) or name
+		-- a themed tower skin (Store.SkinThemes) wears its own model of this level, "<look>_<theme>", once loaded;
+		-- the player's chosen look wins over a mastery repaint
+		local theme = model:GetAttribute("SkinTheme")
+		if theme and ArtService.Model(plain .. "_" .. theme) then
+			name = plain .. "_" .. theme
+			skinTheme = theme
+		end
 	end
 	local template = name and ArtService.Model(name)
 	if not template or not height then
@@ -298,7 +320,9 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	look.Parent = model
 	if not noArchers then
-		placeArchers(look, levelEntry(towerType, level), at, 1) -- (the looks are built at their game height: anchors are studs)
+		local stand = levelEntry(towerType, level)
+		local themed = skinTheme and stand and stand.Themes and stand.Themes[skinTheme]
+		placeArchers(look, themed or stand, at, 1) -- (the looks are built at their game height: anchors are studs)
 	end
 	-- the stone plinth keeps upgrades, labels and effects working; on a gentle slope it reaches down to the
 	-- lowest ground under the footprint (drop studs below the stand), so no edge ever floats
@@ -314,8 +338,15 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 			Transparency = 1, CanCollide = false })
 		return true
 	end
-	newPart(model, { Name = "Base", Size = Vector3.new(5, 0.55 + drop, 5), CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0), Material = Enum.Material.Slate, Color = Color3.fromRGB(81, 74, 66),
-		CanCollide = false })
+	-- (2026-12-08) the Base stays a 5 x 5 block for the pivot, labels and selection, but invisible: the stone you see
+	-- is a round plinth 4.2 studs across, inside every look's own round foot (the smallest, the Frostfall Storm
+	-- Obelisk 1, is about 4.9 across). The old visible square stuck out as a dark slab past the corners of the small
+	-- round feet of Ballista 1, Flame Cannon 1 and Storm Obelisk 1. (A Cylinder's length runs along X.)
+	newPart(model, { Name = "Base", Size = Vector3.new(5, 0.55 + drop, 5), CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0),
+		Transparency = 1, CanCollide = false })
+	newPart(model, { Name = "Plinth", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.55 + drop, 4.2, 4.2),
+		CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0) * CFrame.Angles(0, 0, math.pi / 2), Material = Enum.Material.Slate,
+		Color = Color3.fromRGB(81, 74, 66), CanCollide = false, CanQuery = false })
 	return true
 end
 
@@ -741,6 +772,10 @@ function TowerService.Place(player, towerType, position)
 	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
 	local at = spot and CFrame.lookAt(position, position + spot.Dir) or CFrame.new(position)
 	local muzzle, kicker, turners
+	if typeof(player) == "Instance" then
+		local skin = StoreService.SkinFor(player, towerType)
+		model:SetAttribute("SkinTheme", skin and skin.Theme or nil)
+	end
 	if useModel(model, towerType, at, height - low + 0.02, 1) then
 		muzzle = select(3, lookFor(towerType, 1))
 		-- a look's own barrel part (the Flame Cannon's "Skin_barrel") kicks back on every shot

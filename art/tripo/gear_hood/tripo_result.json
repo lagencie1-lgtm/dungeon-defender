@@ -1,0 +1,32 @@
+{
+ "id": "gear_hood",
+ "label": "tripo",
+ "tris": 19808,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 9.0,
+   "shape": 6.7,
+   "colour": 6.3
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 5.7,
+   "shape": 2.0,
+   "colour": 2.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The upright peak makes the crown look like a wizard hat. Lower the peak and pull its tip backward to give the hood the painting\u2019s swept profile.",
+  "Bulky inner folds crowd the face opening and make its base look square. Pull the folds back, widen the opening and bring the lower gold rim to a soft central point.",
+  "The cloth looks mustard-yellow and blends into the trim. Repaint it in deeper olive greens, darken the fold shadows and reserve the warm gold highlights for the rim and brooch.",
+  "The tall, upright point makes the crown look like a wizard hat. Lower the peak and sweep the tip backward into a soft cloth fold.",
+  "The face opening looks pinched and partly plugged. Widen it through the cheeks and recess the bulky inner folds to recover the painting\u2019s broad, dark hollow.",
+  "The yellow cloth and pale trim blend together at phone size. Deepen the cloth to olive green and give the trim and clasp warm amber shadows with narrow gold highlights."
+ ],
+ "kit": "KIT tripo tris 19808 texture (4096, 4096) scale 1.5045 size (1.19, 1.504, 1.5)",
+ "keep": true
+}

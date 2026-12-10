@@ -1,0 +1,32 @@
+{
+ "id": "pet_voiddrake",
+ "label": "img",
+ "tris": 19896,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.0,
+   "shape": 7.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 3.7,
+   "framing": 7.0,
+   "shape": 3.3,
+   "colour": 2.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The far wing crowds the face and the near wing reads as a narrow strip. Spread both wings outward and rotate the membranes toward the game camera so both scalloped silhouettes read at phone size.",
+  "The horns rise like tall spikes, while the tail reads as a straight blade beside the foreleg. Shorten and thicken the horns into outward hooks, and curl the tail around the hindquarters so its gold-edged tip clears the paws.",
+  "The gold looks beige and the violet accents lose their punch. Paint warmer amber shadows and brighter gold edges, then deepen the plum scales and sharpen the violet highlights on the eyes, chest gem, and wing stars.",
+  "The wings read as two mismatched fins. Raise and spread the near wing and move the far wing outward until both show a broad violet membrane and a scalloped edge at the game camera angle.",
+  "The tail looks like an extra front limb. Curl it low behind the hindquarters and place its gold-edged tip outside the body silhouette, clear of the paws.",
+  "The gold reads as pale tan and the violet accents lose punch. Paint warmer amber shadows and narrow honey-gold highlights on the horns and trim, then brighten the violet in the eyes, chest gem, and wing stars."
+ ],
+ "kit": "KIT img tris 19896 texture (4096, 4096) scale 2.6969 size (1.639, 2.697, 2.5)",
+ "keep": true
+}

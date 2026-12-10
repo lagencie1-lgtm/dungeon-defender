@@ -1,0 +1,32 @@
+{
+ "id": "tower_ranger_l2",
+ "label": "tripo",
+ "tris": 19574,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 8.0,
+   "shape": 7.3,
+   "colour": 8.0
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 7.3,
+   "shape": 5.3,
+   "colour": 4.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The lookout reads as empty. Place a green-hooded archer in the camera-facing gap, with the head and bow clearly above the rail.",
+  "The visible stone base lacks the painting\u2019s focal point. Face the arched door and steps toward the camera and hang the green leaf banner above them.",
+  "The pennant reads as a green strip dangling onto the roof. Extend it sideways from the pole so its tapered tip clears the roof silhouette.",
+  "The empty lookout loses the Ranger identity. Place a green-hooded archer at the near rail, between the posts, with the bow visible below the eaves.",
+  "The camera-facing stonework is blank. Turn the arched door and steps toward the camera and hang the green leaf banner directly above them.",
+  "The pennant overlaps the roof and reads as a dangling leaf. Turn it broadside to the camera and sweep its pointed tip beyond the roofline."
+ ],
+ "kit": "KIT tripo tris 19574 texture (4096, 4096) scale 14.11 size (7.782, 7.796, 14.11)",
+ "keep": true
+}

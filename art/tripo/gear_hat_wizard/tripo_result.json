@@ -1,0 +1,32 @@
+{
+ "id": "gear_hat_wizard",
+ "label": "tripo",
+ "tris": 19878,
+ "scores": {
+  "tripo": {
+   "phone": 9.0,
+   "framing": 7.7,
+   "shape": 8.0,
+   "colour": 7.3
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 7.3,
+   "shape": 2.7,
+   "colour": 3.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The crown reads squat, and the hooked tip nearly touches the brim in silhouette. Raise the bend and lift the tip to leave a clear gap at phone size.",
+  "Broad pink highlights wash out the rich violet cloth. Deepen the brim and crown midtones to plum and keep the warm highlights narrow along the fold ridges.",
+  "The star sits far left in this view, and its thick gold rim crowds the white center. Move the buckle around the band toward camera center and widen the white inset so all five points read.",
+  "The star buckle turns away from the camera, crowding its left points together. Rotate the hat slightly until all five points read clearly at phone size.",
+  "The crown looks squat beside the broad brim. Stretch the crown vertically below the bend, preserving the hook and band thickness.",
+  "Pale pink highlights wash out the brim and crown ridge. Deepen the cloth to saturated plum and confine the warm highlights to narrow fold edges."
+ ],
+ "kit": "KIT tripo tris 19878 texture (4096, 4096) scale 1.8266 size (1.588, 1.827, 1.75)",
+ "keep": true
+}

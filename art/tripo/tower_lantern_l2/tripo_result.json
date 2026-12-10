@@ -1,0 +1,26 @@
+{
+ "id": "tower_lantern_l2",
+ "label": "tripo",
+ "tris": 19646,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 7.7,
+   "shape": 6.7,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The steep gameplay angle gives the roof too much screen space and compresses the glass chamber and timber neck. Flatten the roof pitch and add height to the chamber and neck, then check the silhouette from the gameplay camera.",
+  "The rune stones bunch together at quarter turns, and a raised stone on either side interrupts the ring\u2019s silhouette. Space the stones evenly at a consistent height and turn each rune face outward so the ring reads cleanly through the full rotation.",
+  "The pale mint flame washes into the glass, and the purple bolts read as chalky marks. Deepen the teal around the flame, rebuild its bright yellow-green core, and give the bolts saturated violet edges with bright centers.",
+  "An extra unmarked stone juts up from the rune ring and cuts across the glass at the gameplay angle. Remove the stray stone and space the rune blocks evenly around the brass band.",
+  "The flame fades into the glass in the gameplay view and nearly disappears in several side views. Paint a broader lime flame over deeper teal glass and carry the motif around the lantern so it reads from every side.",
+  "The gold reads as matte orange and the sandstone looks pink. Paint brighter yellow-gold bevels and deeper amber recesses on the metal, and shift the stone toward warm cream with darker mortar seams."
+ ],
+ "kit": "KIT tripo tris 19646 texture (4096, 4096) scale 8.0 size (3.51, 3.962, 8.0)",
+ "keep": true
+}

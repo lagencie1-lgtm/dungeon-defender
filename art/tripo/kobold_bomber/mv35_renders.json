@@ -1,0 +1,7 @@
+{
+ "id": "kobold_bomber",
+ "label": "mv35",
+ "tris": 19648,
+ "kit": "KIT mv35 tris 19648 texture (4096, 4096) scale 3.5 size (2.695, 2.393, 3.5)",
+ "live": false
+}

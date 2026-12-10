@@ -1,0 +1,32 @@
+{
+ "id": "tower_frost_l3",
+ "label": "tripo",
+ "tris": 19358,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.0,
+   "shape": 8.0,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 6.7,
+   "framing": 7.7,
+   "shape": 4.3,
+   "colour": 5.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The core reads as a dull blue ball at phone size. Give it a sharp diamond silhouette, near-white cyan facets and a tight painted halo.",
+  "The crown opening is pinched by the near-side shard. Slim that shard and move it outward to leave a clear gap around the core from the game camera.",
+  "The pale orbit bands look like solid tubing. Thin them and paint in a cyan-to-white gradient so they read as magical trails.",
+  "The core reads as a dull blue ball at phone size. Give it a distinct diamond silhouette, brighten its cyan facets with a soft emissive gradient, and make the orbit rings thinner than the core\u2019s bright edges.",
+  "The near crystal crowds the center and makes the crown look lopsided from the game camera. Rotate the model slightly toward the camera and move that crystal outward until both tall spires frame a clear opening around the core.",
+  "The base reads as pale gray stone with muted gold fittings. Paint the stone warm sandstone and add broad amber highlights to the gold so those materials stay distinct at phone size."
+ ],
+ "kit": "KIT tripo tris 19358 texture (4096, 4096) scale 10.83 size (7.163, 8.028, 10.83)",
+ "keep": true
+}

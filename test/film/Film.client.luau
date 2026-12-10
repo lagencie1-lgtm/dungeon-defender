@@ -575,6 +575,63 @@ for _, kind in { "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Ran
 		task.wait(1.2)
 	end
 end
+-- (2026-12-08) with a themed skin on (film.ps1 -Skin), the Oak Barricade too: it stands on the path, so it is not in
+-- the gallery above. Levels 1 and 2, then each level 3 branch (Thornwall, Rootwall), a close view and the run camera.
+local filmSkin = game:GetService("ReplicatedStorage"):FindFirstChild("FilmSkin")
+if filmSkin and filmSkin.Value ~= "" then
+	local pts = Config.Path or Config.Maps.CursedForest.Path
+	local best, bestLength = 1, 0
+	for i = 1, #pts - 1 do
+		local length = (pts[i + 1] - pts[i]).Magnitude
+		if length > bestLength then
+			best, bestLength = i, length
+		end
+	end
+	local onPath = pts[best]:Lerp(pts[best + 1], 0.5) + Vector3.new(1.5, 0, 0.5)
+	for _, branch in { "Thornwall", "Rootwall" } do
+		ask("Mana")
+		task.wait(0.4)
+		local ok, why = Remotes.PlaceTower:InvokeServer("Barricade", onPath)
+		task.wait(2.2)
+		local wall
+		for _, t in workspace.Towers:GetChildren() do
+			if t:GetAttribute("TowerType") == "Barricade" or t.Name == "Barricade" then
+				wall = t
+			end
+		end
+		mark(string.format("barricade placed %s %s", tostring(ok), why or ""))
+		if not wall then
+			break
+		end
+		local base = wall:GetPivot().Position
+		for level = 1, 3 do
+			local rcam = Config.RunCamera
+			local lookDir = Vector3.new(0.6, 0, 0.8).Unit
+			local aimAt = base + Vector3.new(0, rcam.AimHeight, 0)
+			local views = {
+				close = CFrame.lookAt(base + Vector3.new(-8, 6, -10), base + Vector3.new(0, 2.5, 0)),
+				run = CFrame.lookAt(aimAt - lookDir * rcam.Distance * math.cos(math.rad(rcam.Pitch))
+					+ Vector3.new(0, rcam.Distance * math.sin(math.rad(rcam.Pitch)), 0), aimAt),
+			}
+			for _, view in { "close", "run" } do
+				game:GetService("RunService"):BindToRenderStep("FilmWall", Enum.RenderPriority.Last.Value + 5, function()
+					workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
+					workspace.CurrentCamera.CFrame = views[view]
+				end)
+				task.wait(0.6)
+				mark(string.format("barricade %s level %d %s", level == 3 and branch or "", level, view))
+				task.wait(1.6)
+				game:GetService("RunService"):UnbindFromRenderStep("FilmWall")
+			end
+			if level < 3 then
+				Remotes.UpgradeTower:InvokeServer(wall, level == 2 and branch or nil)
+				task.wait(1.2)
+			end
+		end
+		Remotes.SellTower:InvokeServer(wall)
+		task.wait(1.2)
+	end
+end
 workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
 ask("Defenders")
 await("DefendersReady", 10)
@@ -770,6 +827,49 @@ for i = 2, math.min(#pts, 5) do
 	task.wait(4)
 end
 workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+-- 7 (2026-12-08, the Tripo upload) pets following the hero, then the hero in three faction sets, from the front
+do
+	ask("Showcase", "pets")
+	await("ShowcaseReady", 15)
+	task.wait(3)   -- (their models stream in)
+	mark("pets follow")
+	local from = root.Position
+	humanoid:MoveTo(from + root.CFrame.LookVector * 18)
+	task.wait(3)
+	humanoid:MoveTo(from)
+	task.wait(3)
+	local cam = workspace.CurrentCamera
+	cam.CameraType = Enum.CameraType.Scriptable
+	for _, set in { "Cinderforge", "Rimewarden", "Brambleguard" } do
+		ask("Showcase", set)
+		await("ShowcaseReady", 15)
+		task.wait(2)
+		-- (a new set can rebuild the character: take its root again and keep the camera scripted)
+		root = (player.Character or player.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+		cam.CameraType = Enum.CameraType.Scriptable
+		-- (from the open side: the first of 8 directions with nothing in the way for 10 studs, turning the hero to it)
+		local params = RaycastParams.new()
+		params.FilterDescendantsInstances = { player.Character }
+		local dir = root.CFrame.LookVector
+		for i = 0, 7 do
+			local d = (root.CFrame * CFrame.Angles(0, i * math.pi / 4, 0)).LookVector
+			if not workspace:Raycast(root.Position + Vector3.new(0, 2, 0), d * 10, params) then
+				dir = d
+				break
+			end
+		end
+		root.CFrame = CFrame.lookAt(root.Position, root.Position + dir)
+		local shot = CFrame.lookAt(root.Position + dir * 8 + Vector3.new(0, 2, 0), root.Position + Vector3.new(0, 0.6, 0))
+		mark("set " .. set)
+		local untilT = os.clock() + 2.5
+		while os.clock() < untilT do   -- (held every frame: a wave start or respawn can take the camera back)
+			cam.CameraType = Enum.CameraType.Scriptable
+			cam.CFrame = shot
+			game:GetService("RunService").RenderStepped:Wait()
+		end
+	end
+	cam.CameraType = Enum.CameraType.Custom
+end
 mark("film end")
 task.wait(1)
 ask("Done")

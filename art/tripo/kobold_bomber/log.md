@@ -1,0 +1,11 @@
+- 2026-12-07 09:40 Tripo hd v3.5 text-to-model from the brief (Codex limited until Dec 10), task 01a24fa4-33fa-73ca-ae9c-589b9f9fb351 model 01a24fa5-d6f6-78fb-a0cf-0c631c3140d3
+- 2026-12-07 09:43 Tripo rig biped, task 01a24fa9-b111-732b-92d3-5f2c52361314 model 01a24faa-dd82-74ba-853d-0d97a731a59d
+- 2026-12-07 09:47 renders t2m: 19072 tris
+- monster judge t2m ['gpt-6.2-sol']: {'phone': 8.0, 'framing': 7.7, 'shape': 6.3, 'style': 6.3}
+- 2026-12-07 16:57 hero painting by gpt-6.2-sol
+- 2026-12-07 17:00 views sheet by gpt-6.2-sol
+- 2026-12-07 17:04 Tripo hd v3.5 multiview (Codex Sol hero + front/back views), account: tripo1 (Studio/MCP), task 01a2513c-9dd6-7ad1-a527-9a7400235c02 model 01a2513e-3214-7e3f-8944-96cb2bff08b0 -> mv35_tripo.glb
+- 2026-12-07 17:06 renders mv35: 19648 tris
+- 2026-12-07 17:07 Tripo rig biped (tripo spec), account: tripo1 (Studio/MCP), task 01a2513f-6fce-749b-8805-9165c48b3495 model 01a25141-4e14-78c0-a75d-b2a62b8dbb08 -> mv35_rigged.glb
+- monster judge mv35 ['gpt-6.2-sol']: {'phone': 6.3, 'framing': 8.3, 'shape': 7.3, 'style': 7.0}
+- monster judge t2m ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.3, 'shape': 5.7, 'style': 6.0}

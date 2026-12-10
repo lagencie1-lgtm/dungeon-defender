@@ -1,0 +1,3 @@
+- skin Scrapworks: views sheet by gpt-6.2-sol (medium) from tower_frost_l3/views_sheet.png (note: the glowing pale-blue ICE CRYSTAL on top must stay a clear ice crystal (same shape and colour as the attached views), only its holder and base are rebuilt from scrap)
+- 2026-12-08 04:11 skin Scrapworks Tripo hd v3.5, account: tripo (Studio/MCP), task 01a253a0-16a6-7a4f-a2e2-23b58004ef7c model 01a253a1-e699-79ca-b3bc-5d9b0b93d79a -> tripo.glb
+- game-ready: KIT tripo tris 19908 texture (4096, 4096) scale 10.83 size (7.35, 8.204, 10.83); MUZZLE Vector3.new(-0.00, 8.84, 0.00) TOP [0.01, 10.83, -0.2] HEIGHT 10.83; 20300 tris

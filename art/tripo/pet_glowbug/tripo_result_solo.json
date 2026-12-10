@@ -1,0 +1,26 @@
+{
+ "id": "pet_glowbug",
+ "label": "tripo",
+ "tris": 19448,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 7.0,
+   "shape": 6.7,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The abdomen and antenna tips read as dull yellow plastic. Paint bright lemon cores with saturated amber edges and add masked emission so the glow survives at phone size.",
+  "The nearer antenna tip hangs over one eye in the game view. Bend the stalk upward and outward until both eye highlights are clear and the two bulbs have distinct silhouettes.",
+  "In profile the face looks shallow beside the nearly spherical abdomen. Give the cheeks more depth and taper the abdomen toward the rear to recover the painting\u2019s head-led proportions.",
+  "The abdomen and antenna tips read as dull yellow. Paint bright lemon cores with saturated amber edges and use a selective emissive mask so the glow survives at phone size.",
+  "One antenna tip hangs over an eye in the game view, hiding its catchlight. Raise the arch and bend the tip outward until both eyes read clearly.",
+  "In profile the head looks shallow and the round abdomen dominates the silhouette. Give the skull more front-to-back depth and taper the abdomen toward the rear."
+ ],
+ "kit": "KIT tripo tris 19448 texture (4096, 4096) scale 2.6527 size (2.318, 2.653, 2.5)",
+ "keep": true
+}

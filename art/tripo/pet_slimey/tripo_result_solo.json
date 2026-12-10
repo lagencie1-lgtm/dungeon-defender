@@ -1,0 +1,26 @@
+{
+ "id": "pet_slimey",
+ "label": "tripo",
+ "tris": 19980,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 6.7,
+   "shape": 7.3,
+   "colour": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "At 270\u00b0, a pale stripe runs from crest to base and makes the gel look opaque. Repaint it lime green and concentrate the cream highlight near the crest.",
+  "The crest looks stubby from the game camera. Raise the curl and deepen the notch beneath its tip so the hook reads at phone size.",
+  "The whole pet fits, but excess space above it makes the face smaller than it needs to be. Tighten the framing and center the silhouette vertically.",
+  "The side views show broad vertical paint streaks, and several highlights have dark rims that make the jelly look dented. Repaint the flanks with continuous green gradients and soften the edges of the smaller reflections.",
+  "At the game angle, the curled tip overlaps the shoulder and reads as a blunt knob. Lift the tip and deepen the notch beneath it until the hook stays visible at phone size.",
+  "The game view leaves a large gap above the pet and squeezes the far eye into a sliver. Center the body in the frame and turn the face slightly toward the camera so both eyes retain their oval shape."
+ ],
+ "kit": "KIT tripo tris 19980 texture (4096, 4096) scale 2.8103 size (2.239, 2.81, 2.5)",
+ "keep": true
+}

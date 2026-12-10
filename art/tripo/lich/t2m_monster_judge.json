@@ -1,0 +1,21 @@
+{
+ "id": "lich",
+ "label": "t2m",
+ "scores": {
+  "phone": 7.0,
+  "framing": 7.0,
+  "shape": 5.0,
+  "style": 6.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The narrow shoulders and column-like robe make him read as a regular caster. Widen the mantle through the side and back profiles, flare the hem into three large torn panels, and plant both feet visibly apart beneath it.",
+  "The spellbook merges with the staff crystal in the gameplay view and crowds the skull in several side views. Lower the book to chest height and move it farther outboard, then shift the staff grip sideways until the upright shaft clears the torso at the gameplay angle.",
+  "The robe is muddy and the crystal looks chalky beside the painted roster. Paint broad violet highlights over near-black folds, brighten the gold trim at the shoulders and cuffs, and give the green skull crystal a concentrated luminous core with a crisp silhouette.",
+  "The oversized crown, narrow shoulders and close-set feet make him look like a little court wizard. Widen the mantle through the side profile, spread and ground the feet, and flare the hem into a few large, uneven tatters.",
+  "At the game camera angle, the green book and skull crystal merge into one shape. In several turntable views, the props also cover the face. Move the upright staff farther outboard and shift the book lower and rearward until the two props have clear space between them at the gameplay angle.",
+  "The robe reads as a dark purple slab, especially from behind, and the muddy gold edging disappears at phone size. Paint broad violet fold highlights against deep plum shadows, thicken the warm gold trim, and give the ivory brow and cheekbones stronger painted highlights."
+ ]
+}

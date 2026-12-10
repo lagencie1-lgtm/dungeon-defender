@@ -1,0 +1,32 @@
+{
+ "id": "pet_phoenix",
+ "label": "tripo",
+ "tris": 19626,
+ "scores": {
+  "tripo": {
+   "phone": 8.3,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 4.3,
+   "framing": 7.0,
+   "shape": 3.0,
+   "colour": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "The far eye narrows to a sliver, weakening the chick's cheerful expression. Turn the head slightly toward the camera so both amber eyes read at phone size.",
+  "The rear crest overlaps the raised tail, creating a tangle of flame tips behind the head. Lower the innermost tail plume to leave a clear gap between crest and tail.",
+  "The pale yellow tips and deep maroon shadows dull the painted fire effect. Repaint the broad flame bands in saturated orange and gold, with narrow cream highlights along the hottest curves.",
+  "A loop of plumage behind the crest crowds the head silhouette. Lower that loop and leave a clear gap between the crest and tail from the game camera.",
+  "The flame tips fade to pale cream, weakening the fiery gold of the painting. Paint saturated amber through the tips and reserve pale yellow for a narrow highlight.",
+  "The far eye reads as a dark sliver beside the oversized near eye. Turn the head slightly toward the camera so both amber irises read at phone size."
+ ],
+ "kit": "KIT tripo tris 19626 texture (4096, 4096) scale 2.5 size (1.99, 2.397, 2.5)",
+ "keep": true
+}

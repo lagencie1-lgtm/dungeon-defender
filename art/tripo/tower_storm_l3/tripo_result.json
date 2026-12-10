@@ -1,0 +1,32 @@
+{
+ "id": "tower_storm_l3",
+ "label": "tripo",
+ "tris": 19710,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 8.3,
+   "shape": 7.3,
+   "colour": 7.7
+  },
+  "live": {
+   "phone": 5.7,
+   "framing": 8.0,
+   "shape": 5.3,
+   "colour": 5.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Both copper coils cross the face and chop up the lightning bolt. End each coil at square brass mounts on either side of the front panel so the full rune stays visible.",
+  "The main rune sits off to the left and reads like side decoration. Turn the obelisk toward the gameplay camera until the rune is centered between the front timber ribs.",
+  "The cloudy lavender orb reads as a marble. Deepen it to saturated violet and paint in two or three bold, pale lightning branches that remain distinct at phone size.",
+  "Both copper hoops cross the front and chop up the lightning emblem. Open the hoops across the front face and terminate them at four chunky brass mounts, as in the painting.",
+  "The camera-facing corner splits the shaft and pushes the rune onto a narrow side. Rotate the model so the broad rune panel faces the game camera and the crown prongs frame it on either side.",
+  "The pale, cloudy orb reads like polished marble. Deepen it to saturated violet and paint a few bold lilac lightning forks with near-white cores that stay visible at phone size."
+ ],
+ "kit": "KIT tripo tris 19710 texture (4096, 4096) scale 11.94 size (7.135, 7.127, 11.94)",
+ "keep": true
+}

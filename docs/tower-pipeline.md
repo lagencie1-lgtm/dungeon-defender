@@ -147,7 +147,7 @@ numpy, Codex image generation (Lemp's ChatGPT login), Gemini for blind judging (
 |---|---|---|
 | Roblox SurfaceAppearance (PBR maps) | real roughness and normal detail on stone and metal | free; one more texture set per model (memory on phones), must be judged on a phone |
 | An image upscaler (e.g. Real-ESRGAN) | sharper 2048 paint from the 1024 painted sheets | free; needs Lemp's OK to install |
-| Tripo image-to-3D | not used for towers any more (Lemp 2026-11-23) | - |
+| Tripo image-to-3D | used for towers again: Ballista level 3 test 2026-12-01, then Lemp 2026-12-06 "make all the bad models in tripo" (art/tripo/README.md) | - |
 ## Painterly paint, shared with pets (Lemp 2026-11-23: "use the painterly workflow from the pets thread")
 What makes the pets look painterly (read from scripts/pet_paint.py and art/blender/pet_project.py; we call them, we
 never copy or edit them):

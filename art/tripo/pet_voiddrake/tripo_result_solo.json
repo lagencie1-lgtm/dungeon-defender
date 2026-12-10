@@ -1,0 +1,26 @@
+{
+ "id": "pet_voiddrake",
+ "label": "tripo",
+ "tris": 19988,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.3,
+   "shape": 5.3,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "At the game angle, the far wing lines up with the cheek and reads as a purple fin behind the eye. Rotate the wing outward at the shoulder until a gap separates its gold tip from the head.",
+  "In profile, the muzzle is shallow and the neck is thin, so the hatchling loses the painting\u2019s round, sturdy silhouette. Add volume to the muzzle, cheeks and upper neck while preserving the large eyes.",
+  "Broad cream patches dominate the top of the tail in rear views. Repaint the upper scales deep plum, carry the violet highlight toward the tail blade, and confine cream to the underside and gold to the spine tips.",
+  "At the game angle, the far wing rises behind the head and the tail points out like an extra foreleg. Turn the body closer to the 337.5\u00b0 view in frame 15 so both wings frame the face and the tail reads as a curl.",
+  "The whole pet fits, but it occupies barely three fifths of the frame height. Tighten the camera crop until the pet fills about three quarters of the height, with clearance around both horns and wingtips.",
+  "The large gold patches on the rump and tail pull attention away from the face in side and rear views. Repaint the broad tail scales deep plum, narrow the gold to the spine tips, and restore the violet streak leading to the tail blade."
+ ],
+ "kit": "KIT tripo tris 19988 texture (4096, 4096) scale 2.6747 size (1.539, 2.675, 2.5)",
+ "keep": true
+}

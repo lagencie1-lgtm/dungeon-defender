@@ -1,0 +1,26 @@
+{
+ "id": "pet_minigolem",
+ "label": "tripo",
+ "tris": 19152,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.3,
+   "shape": 7.7,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-astra"
+ ],
+ "flaws": [
+  "At the game angle, the waving hand overlaps the chest and reads as a fist. Swing the elbow outward and turn the palm toward the camera until the three stone fingers separate against the background.",
+  "The chest crystal loses its molten glow at phone size. Paint a near-white yellow center, keep the outer facets saturated orange, and darken the surrounding stone seams.",
+  "The crown and back of the head read as rounded cobbles. Flatten the largest rock faces and sharpen a few ridges so the angular crest survives the side and rear views.",
+  "At the game angle, the waving hand overlaps the chest and reads as a fist. Rotate the forearm outward, turn the palm toward the camera, and spread the stone fingers so daylight shows between them.",
+  "The crown loses its distinctive peak in the three-quarter and rear views. Raise the tallest stone and cut a sharper notch beside it so the tilted peak survives the turn.",
+  "The chest crystal looks like another amber rock at phone size. Deepen the orange around its rim and concentrate a yellow-white highlight on the central facet so the core reads as lit from within."
+ ],
+ "kit": "KIT tripo tris 19152 texture (4096, 4096) scale 2.5 size (1.564, 2.367, 2.5)",
+ "keep": true
+}

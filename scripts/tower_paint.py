@@ -20,7 +20,7 @@ import time
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+BLENDER = sorted(__import__("glob").glob(r"C:\Program Files\Blender Foundation\Blender 5.*\blender.exe"))[-1]
 
 PROMPT = """Image 1 is a model sheet: the same 3D defense tower model seen from four sides in a 2 by 2 grid (top left
 the three-quarter front view with the door, top right its right side, bottom left its back, bottom right its left

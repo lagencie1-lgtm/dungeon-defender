@@ -28,6 +28,7 @@ end
 local function defaultProfile()
 	return {
 		Gems = 0,
+		ThemeTokens = 0, -- from map wins only (Store.ThemeTokens): the free path to the themed tower skins
 		Wins = 0,
 		BestWave = 0,
 		GamesPlayed = 0,
@@ -153,6 +154,7 @@ local function publish(player)
 		return
 	end
 	player:SetAttribute("Gems", p.Gems)
+	player:SetAttribute("ThemeTokens", p.ThemeTokens or 0)
 	player:SetAttribute("Wins", p.Wins)
 	player:SetAttribute("BestWave", p.BestWave)
 	player:SetAttribute("Owned", HttpService:JSONEncode(p.Owned))
@@ -318,6 +320,16 @@ function DataService.AddGems(player, amount)
 		return
 	end
 	p.Gems += amount
+	publish(player)
+end
+
+-- theme tokens: earned only by winning a map (GameService), spent on themed tower skins (StoreService)
+function DataService.AddThemeTokens(player, amount)
+	local p = profiles[player]
+	if not p or amount <= 0 then
+		return
+	end
+	p.ThemeTokens = (tonumber(p.ThemeTokens) or 0) + amount
 	publish(player)
 end
 

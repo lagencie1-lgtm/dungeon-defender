@@ -1,0 +1,74 @@
+{
+ "tower_barricade_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.3,
+    "framing": 7.0,
+    "shape": 7.7,
+    "colour": 6.0
+   },
+   "total": 28.0,
+   "flaws": [
+    "From the game camera, the front posts crowd the rear stakes and partly hide the oak leaves. Move the two outer leaves toward the centers of their exposed wood panels and enlarge them slightly so they read at 360 px.",
+    "The full wall fits, but it sits low with a large empty area above it. Raise the wall in the frame and tighten the crop while leaving clearance around the outer stakes and log ends.",
+    "The wood reads orange-brown and the fittings look like matte brass. Deepen the wood to chestnut, darken the seams between timbers, and add narrow, bright highlights to the gold band rims and rivets."
+   ]
+  }
+ },
+ "tower_barricade_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 8.0,
+    "framing": 7.0,
+    "shape": 7.0,
+    "colour": 6.7
+   },
+   "total": 28.7,
+   "flaws": [
+    "The wood reads as orange pine and the gold as matte brass. Deepen the logs to a rich brown, keep orange in the grain highlights, and add narrow, bright gold highlights along the bands and large rivets.",
+    "The rear looks unfinished. The tall posts disappear into the logs, leaving clipped gold bands and a visible gap beside the shield. Refit the logs around the posts so the collars wrap cleanly, and close the gap behind the shield.",
+    "The phone view pitches the wall into a steep diagonal and leaves too much empty space above it. Reduce the preview yaw and elevation slightly to keep the shield rounder and the stepped silhouette clear, then recenter the full silhouette with even padding."
+   ]
+  }
+ },
+ "tower_barricade_thorn": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.7,
+    "framing": 6.7,
+    "shape": 7.3,
+    "colour": 6.3
+   },
+   "total": 28.0,
+   "flaws": [
+    "At phone size, the front stakes crowd the shield and break up the gold oak leaves. Shorten the two stakes nearest the center by about 15% so both leaves read cleanly.",
+    "The whole wall is visible, but it sits low and left with too much empty space above. Center the projected silhouette and tighten the crop while keeping every spike tip and foot in frame.",
+    "The timber reads orange and the gold reads matte tan. Deepen the broad wood surfaces to a rich brown, keep amber on cut edges, and add crisp painted glints to the bands and rivets."
+   ]
+  }
+ },
+ "tower_barricade_root": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 8.0,
+    "framing": 6.7,
+    "shape": 7.3,
+    "colour": 6.0
+   },
+   "total": 28.0,
+   "flaws": [
+    "The timber reads orange and the hardware reads matte brass. Deepen the wood to a rich ironoak brown and give the gold bands and rivets tight, bright highlights.",
+    "The oversized roots crowd the shield and leaf emblems at phone size, and the rear repeats the front's root pattern and shield. Slim the inner roots, enlarge the leaf shapes slightly, and give the rear an exposed timber cross-brace.",
+    "The phone render sits low in the frame, leaving too much empty space above the canopy. Raise the subject and tighten the crop while keeping every root tip visible."
+   ]
+  }
+ }
+}

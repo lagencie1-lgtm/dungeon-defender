@@ -1,0 +1,3 @@
+- skin SkybreakerObelisk: views sheet by gpt-6.2-sol (medium) from tower_storm_l1/views_sheet.png
+- 2026-12-10 17:39 SkybreakerObelisk tower_storm_l1 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260d0-34af-7898-b694-e0935327ffa8 model 01a260d2-467a-76a9-9291-4473d74ed96d -> tripo.glb
+- game-ready: KIT tripo tris 19416 texture (4096, 4096) scale 5.9842 size (4.898, 5.984, 5.2); MUZZLE Vector3.new(0.00, 4.68, 0.00) TOP [0.03, 5.2, -0.14] HEIGHT 5.20; 19416 tris

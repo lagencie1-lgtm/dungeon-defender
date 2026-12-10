@@ -1,1 +1,3 @@
 - skin IronoakWall: views sheet by gpt-6.2-sol (medium) from C:\Projekte\dungeon-defender-units\art\models/tower_barricade_l2_views.png
+- 2026-12-10 18:01 IronoakWall tower_barricade_l2 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260e3-2b7a-7efa-8fcd-9759b3efea43 model 01a260e5-9e16-7876-9041-c9019a659de1 -> tripo.glb
+- game-ready: KIT tripo tris 18676 texture (4096, 4096) scale 10.606 size (3.447, 10.606, 6.23); MUZZLE Vector3.new(0.00, 5.61, 0.00) TOP [2.17, 6.23, 0.01] HEIGHT 6.23; 18676 tris

@@ -148,6 +148,26 @@ ITEMS.update({
               "a small lantern; big simple masses that read from far away",
         height=60.0, job="one landmark rising from the cave wall beyond the field, the cave's centrepiece in the distance",
         replaces="nothing (new)"),
+    # round 11 (2026-12-10, Lemp: "tripo edges go"): rim pieces for the rise behind the lanes, the "edges" aspect that
+    # holds every map's grade. The code versions (round 10) stopped at 4.9; the Tripo landmarks reached 6.3-6.5
+    "magma_cliff": dict(M, what="a stepped basalt cliff block for the rim of a volcanic crater",
+        brief="a long, chunky cliff of dark plum-grey basalt about twice as long as it is high, made of a few broad "
+              "hexagonal columns stepping down in two or three terraces like giant stairs, each column top a flat "
+              "clean facet with pale ash dust; two thin branching glowing orange lava seams running down the front "
+              "face into the base; a few fallen column chunks at its foot; flat top on the highest terrace; bold "
+              "simple masses with crisp painted edge highlights, not a bundle of thin posts",
+        height=16.0, job="in groups with gaps on the sloping rise just outside the battlefield, so the crater's edge "
+              "reads as a crafted cliff wall from the phone battle camera and the overview",
+        replaces="nothing (new)"),
+    "forest_outcrop": dict(F, what="a mossy rock outcrop with an old tree root for a friendly forest valley",
+        brief="a low, wide outcrop of three or four big rounded grey-blue boulders huddled together, the biggest one "
+              "with a flat slanting top, thick soft bright green moss caps draped over their tops, one thick old "
+              "gnarled tree root snaking over the stones and into the ground, a fan of ferns and two small "
+              "red-capped mushrooms at its foot; about twice as wide as it is high; big clean painted planes, "
+              "no busy cobblestone texture",
+        height=8.0, job="in groups with gaps on the sloping rise just outside the battlefield, so the valley's edge "
+              "reads as a crafted landscape from the phone battle camera and the overview",
+        replaces="nothing (new)"),
 })
 
 

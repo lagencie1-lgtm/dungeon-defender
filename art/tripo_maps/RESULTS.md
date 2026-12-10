@@ -29,3 +29,8 @@
 | rim cliff magma | cliff_v3 | 4684 | 6.0 / 5.0 / 4.0 / 4.7 | code piece | no |
 | rim outcrop forest | outcrop_v1 | 2860 | 5.0 / 5.0 / 4.0 / 5.0 | code piece | no |
 | rim outcrop forest | outcrop_v2 | 1384 | 5.0 / 4.0 / 3.7 / 4.0 | code piece | no |
+| forest_outcrop | mv35 | 11836 | 5.0 / 5.3 / 5.7 / 6.0 | new piece | no |
+| magma_cliff | mv35 | 11742 | 7.0 / 6.0 / 5.0 / 6.0 | new piece | no |
+| forest_outcrop | mv35b | 11836 | 7.0 / 5.7 / 5.7 / 6.3 | new piece | no |
+| forest_outcrop | mv35bg (mv35b + forest grade) | | 7.7 / 5.3 / 6.0 / 6.0 | new piece | no |
+| magma_cliff | mv35g (mv35 + basalt grade) | | 7.0 / 6.0 / 5.0 / 6.0 | new piece | no |

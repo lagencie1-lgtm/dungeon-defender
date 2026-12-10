@@ -306,3 +306,26 @@ Lemp's typed go.
 None reaches 7: built from boxes, cones and spheres with tiling paint, the judge keeps reading "a bundle of posts",
 "cobblestone wallpaper", and paint stays at 4. For comparison the Tripo landmarks (round 8b) reached 6.3-6.5 alone.
 Not uploaded, not in the game.
+
+## Round 11: rim pieces from Tripo, judged alone (2026-12-10, Lemp: "tripo edges go")
+
+Same two pieces as round 10, made the Tripo way: Codex gpt-6.2-sol (medium) hero painting and 4-view sheet, Tripo
+HD v3.5 multiview, 12k face limit, standard texture. tripo2 refused (insufficient_balance), so both jobs ran on
+Tripo account 1 (two HD jobs, about 90 credits). Judged by the same blind judge alone (`maps.py post`, 3 runs,
+picture 1 = the piece's own painting; keep at a mean of 7). Sheet: `art/tripo_maps/rim_tripo_sheet.jpg`
+(painting, phone view, 16 sides).
+
+| Piece | Try | Tris | phone | shape | paint | fit | mean |
+|---|---|---|---|---|---|---|---|
+| magma_cliff | mv35 (Tripo as delivered) | 11742 | 7.0 | 6.0 | 5.0 | 6.0 | 6.0 |
+| magma_cliff | mv35g (+ plum contrast grade of the paint, `regrade.py`) | 11742 | 7.0 | 6.0 | 5.0 | 6.0 | 6.0 |
+| forest_outcrop | mv35 (Tripo put its front at 180 deg, so the phone view showed the plain back) | 11836 | 5.0 | 5.3 | 5.7 | 6.0 | 5.5 |
+| forest_outcrop | mv35b (turned to face front, TRIPO_TURN=90) | 11836 | 7.0 | 5.7 | 5.7 | 6.3 | 6.2 |
+| forest_outcrop | mv35bg (+ olive contrast grade) | 11836 | 7.7 | 5.3 | 6.0 | 6.0 | 6.25 |
+
+- Tripo lifts both pieces about 1.2-1.5 points over the code versions (4.9 and 4.75) and lands where the Tripo
+  landmarks did (6.3-6.5). None reaches 7. A paint grade alone changes nothing past the judge's noise.
+- What the judge still marks down: from the sides and back the cliff reads as "a regular staircase" and "a broad
+  slab", the outcrop as "two upright boulders with a level moss rim"; the paint is "waxy, soft gradients", the
+  cliff's lava "rusty grooves". The fronts (what the battle camera sees on the rise) read well (phone 7-7.7).
+- Not uploaded, not in the game.

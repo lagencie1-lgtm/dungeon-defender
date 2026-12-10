@@ -1,0 +1,27 @@
+{
+ "id": "magma_cliff",
+ "label": "mv35g",
+ "base": "mv35",
+ "preset": "basalt",
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 6.0,
+   "paint": 5.0,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The broad terraces read as a staircase from the battle camera, and the end views collapse into one blunt mass. Offset the basalt columns in depth, vary their widths, and break one or two outer ledges with a chunky fractured shoulder. Keep the three main height tiers so groups still read as a crater wall.",
+  "The crown has large, shapeless orange blotches, while the sides sink into muddy magenta. Repaint the blotches as flat color shifts that follow the rock facets. Use muted plum on the walls and thin warm highlights on selected chipped rims to recover the concept's stone texture.",
+  "The lava cracks sell the front, then nearly disappear as the block turns. Give the main fissure a crisp orange core and carry one short branch around a shoulder so rotated copies retain a volcanic cue in the overview.",
+  "The terraces read at phone size, but their regular spacing and fused tops make the cliff look like a molded staircase. Break up the long rims with offset column edges and give the rear a few staggered buttresses that change its silhouette.",
+  "The summit has muddy red blotches, and the lower shelves are nearly solid pink. Repaint the tops with broad, angular patches of cool violet basalt, then confine the warm highlights to exposed rims and rock beside the fissures.",
+  "Both bright fissures face forward, so rotating copies to follow the crater rim quickly hides all the lava detail. Wrap a thinner, dimmer seam around one shoulder so side views still read as volcanic without competing with the battlefield."
+ ],
+ "keep": false
+}

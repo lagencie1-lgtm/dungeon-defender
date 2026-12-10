@@ -1,1 +1,2 @@
 - skin DragonmawCannon: views sheet by gpt-6.2-sol (medium) from tower_flame_l3/views_sheet.png
+- 2026-12-10 17:05 DragonmawCannon multiview HD v3.5 l3, account: tripo (Studio/MCP), task 01a260af-01f1-7a4d-bd61-ea665646778b model 01a260b1-9df2-70c2-97f3-cb1381757d64 -> tripo.glb

@@ -1,0 +1,1 @@
+- skin PhoenixCannon: views sheet by gpt-6.2-sol (medium) from tower_flame_l3/views_sheet.png

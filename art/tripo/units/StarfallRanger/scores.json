@@ -1,0 +1,66 @@
+{
+ "tower_ranger_l1": {
+  "floor": [
+   "FLOOR -0.6 -1.3 floor 5.34 eave 9.17 hits [0.04, 1.3, 4.3, 5.34, 9.17, 10.11]"
+  ],
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 7.3,
+    "shape": 8.0,
+    "colour": 7.0
+   },
+   "total": 29.3,
+   "flaws": [
+    "From the gameplay camera, the deep eave and tall railing squeeze the lookout into a dark slit. Raise the roof slightly on the posts and lower the railing enough to give the opening a clear silhouette at phone size.",
+    "The bow-and-falling-star crest is the strongest clue to what the tower does, but its thin lines merge with the wood grain on a phone and it disappears from rear angles. Thicken the bow and comet trail, darken the plank behind them, and add a simplified falling-star badge to the rear railing.",
+    "The roof reads bubblegum pink and the metal reads peach brass, weakening the deep rose and white-gold palette. Push the broad shingle faces toward rose-magenta, keep pale pink to the worn edges, and shift the ridge caps, finial, and crest toward ivory-gold."
+   ]
+  }
+ },
+ "tower_ranger_l2": {
+  "floor": [
+   "FLOOR -0.6 -1.9 floor 6.1 eave 9.54 hits [0.02, 6.1, 9.54, 10.48]"
+  ],
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.7,
+    "framing": 6.7,
+    "shape": 6.3,
+    "colour": 6.7
+   },
+   "total": 26.4,
+   "flaws": [
+    "The steep gameplay angle makes the roof dominate and pushes the bow-and-star crest into a narrow, oblique patch. Tighten the crop while keeping the finial and steps clear, then enlarge the crest and thicken its white-gold lines until the bow and star read at 360 px.",
+    "The pennant folds back around the mast and reads as a moustache from several angles, even masking the star finial. Rebuild it as a single tapered sweep extending to one side, with a shallower wave and more clearance below the star.",
+    "The roof reads coral pink under the gameplay lighting, and the trim reads chalky cream. Deepen the tile faces to rose-magenta, keep warm gold in the trim shadows, and reserve near-white highlights for the ridge caps and star points."
+   ]
+  }
+ },
+ "tower_ranger_l3": {
+  "floor": [
+   "FLOOR 0.5 -1.75 floor 8.35 eave 10.75 hits [0.06, 8.35, 10.75, 11.53]",
+   "FLOOR -1.3 -1.45 floor 8.35 eave 10.63 hits [0.06, 8.35, 10.63, 11.17]"
+  ],
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.0,
+    "framing": 6.7,
+    "shape": 6.3,
+    "colour": 7.0
+   },
+   "total": 26.0,
+   "flaws": [
+    "The bow-and-star crest and the doorway sit on opposite sides in the turntable. The phone view shows a sliver of crest and a broad blank wall. Move the crest above the doorway, then rotate the tower so both read in the default three-quarter view.",
+    "The tower looks too tall and narrow, and the roof hides much of the lookout from the game camera. Shorten the lower stone shaft by about 10% and raise the roof slightly to open a clearer gap above the balcony rail.",
+    "The roof reads bright pink and the trim reads buttery yellow. Deepen the tiles to rose-magenta, keep warm gold in the trim shadows, and paint crisp ivory highlights on the ridge caps and finial so the star stays legible at phone size."
+   ]
+  }
+ }
+}

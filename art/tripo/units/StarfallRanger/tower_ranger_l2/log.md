@@ -1,1 +1,3 @@
 - skin StarfallRanger: views sheet by gpt-6.2-sol (medium) from tower_ranger_l2/views_sheet.png (note: the lookout's open window band (between the rail and the roof's eave) stays fully open and the same height: archers stand in it and must be seen from outside; nothing hangs into it)
+- 2026-12-10 16:58 StarfallRanger tower_ranger_l2 multiview HD v3.5, account: tripo (Studio/MCP), task 01a260a7-8718-7056-a298-180014fea8fe model 01a260a9-ad7e-7e23-8ee1-c5fb0c056dce -> tripo.glb
+- game-ready: KIT tripo tris 19788 texture (4096, 4096) scale 14.11 size (7.507, 7.605, 14.11); MUZZLE Vector3.new(0.00, 12.70, 0.00) TOP [0.0, 14.11, -0.28] HEIGHT 14.11; 19788 tris

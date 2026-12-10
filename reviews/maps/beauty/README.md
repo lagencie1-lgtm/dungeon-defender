@@ -197,3 +197,8 @@ Round 7b (2026-12-10): Magma's rim spires thinned to fewer groups with wide gaps
 take beauty11: Magma 3 (edges 3, ground 4 vs 4.5): no better, dropped. The judge's complaint moved from the
 spire ring to "no clear cliff silhouette or distant architecture": Magma's edges need a silhouette (a new landmark
 model or a much taller cliff wall), not less clutter.
+
+Round 8a (2026-12-10): Magma's far wall much taller (crowns 170-230 studs, staggered), take beauty12: Magma 3
+(edges 3, same total as beauty10b): no better, dropped. The judge: "no clear foreground, middle distance or far
+silhouette". Next: one painted landmark model per map on the horizon (art/tripo_maps: magma_volcano, forest_keep,
+cave_geode; paintings and views made, Tripo jobs waiting for Lemp's go).

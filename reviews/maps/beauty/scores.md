@@ -690,3 +690,22 @@
 - fix: Group crystals at fissures and wall bases, and darken the clusters closest to the lane. Give monsters and defenders distinct silhouettes and contrasting value accents that hold up at phone scale.
 - fix: Light the lane from one side with cool overhead light. Add warm bounce only to surfaces facing lava and deepen the contact shadows beneath walls, props and defenders.
 
+
+## beauty12 (2026-12-10 02:57, blind Codex judge, gpt-6.2-sol medium, mean of 2 runs)
+
+| Map | ground | landmarks | edges | foliage_props | light | colour | readability | overall | grade (weakest) |
+|---|---|---|---|---|---|---|---|---|---|
+| Magma Fortress | 4.0 | 4.5 | 3.0 | 4.0 | 4.0 | 5.0 | 5.0 | 4.0 | **3.0** |
+
+**Magma Fortress**, weakest: Edges. The overview exposes the fortress as a small road layout surrounded by a broad, repetitive rock apron. The outer cliffs give the battlefield little sense of scale or depth.
+- flaw: Picture 3, along the top and right perimeter, repeats red rock masses around a broad dark slope. The backdrop has no clear foreground, middle distance or far silhouette.
+- flaw: Picture 2, across the right half, shows a large stretch of mottled brown ground meeting pale cobbles in an abrupt seam. That close-up makes the terrain look unfinished.
+- flaw: Picture 1, at the spawn-side bend, splits attention between a cropped wooden roof, low walls and a strip of lava. The fortress lacks a dominant silhouette from the arrival camera.
+- flaw: Picture 5, on the portal approach, gives orange enemies and nearby lava accents similar brightness, while purple enemies compete with the portal glow. Units take an extra beat to identify on a phone.
+- flaw: Pictures 3 and 4 scatter similarly bright crystal clusters around the perimeter and beside the road. Their repeated shapes and spacing flatten the scenery into decoration.
+- fix: Build a layered caldera rim with near black-basalt ledges, a broken fortress wall in the middle distance and a taller far cliff silhouette softened by heat haze. Check the composition from the overview and spawn cameras.
+- fix: Give the spawn view a recognizable fortress silhouette by framing the first bend with a basalt gatehouse, two offset towers and a visible lava spillway.
+- fix: Paint a narrow transition from cobbles to broken pavers, ash and exposed basalt. Break up the widest dirt banks with broad rock shelves and keep the lane surface consistently light.
+- fix: Use cool fill on shaded stone and confine the strongest orange bounce to lava banks. Dim crystals beside the lane and give enemies and defenders distinct, readable body values at phone size.
+- fix: Cluster crystals at a few visible fissures using one large shard and smaller satellites. Leave quieter stretches between clusters so the road bends and tower positions have room to read.
+

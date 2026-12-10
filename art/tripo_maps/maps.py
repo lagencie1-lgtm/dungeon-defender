@@ -127,6 +127,27 @@ ITEMS.update({
               "coil of rope, a small rock footing",
         height=7.0, job="in a rhythm along the road through the cave, warm pools of light", live=("keep_lantern", [KD, "lantern"]),
         replaces="the thin lamp posts"),
+    # round 8 (2026-12-10): one big backdrop landmark per map. The blind judge holds every map at "edges" and on Magma
+    # now asks for "a clear cliff silhouette or distant architecture"; seen far off from the run camera and the overview
+    "magma_volcano": dict(M, what="a distant volcano with a dwarven fortress keep on its shoulder for a volcanic crater map",
+        brief="a broad cone of dark basalt rising to a broken smoking crater, one bright orange lava fall pouring down a "
+              "notch in its rim into a glowing pool, and on its lower shoulder a tall square dwarven keep of dark stone "
+              "with a pointed roof, a red banner and lit windows, a stair of walls climbing to it; big simple masses, a "
+              "silhouette that reads from far away",
+        height=90.0, job="one landmark on the horizon beyond the crater rim, framed by the rim's gap where the run camera looks",
+        replaces="nothing (new)"),
+    "forest_keep": dict(F, what="a ruined castle keep on a wooded hill for a friendly haunted forest valley",
+        brief="a rounded green hill with a few big oak crowns on its slopes, crowned by a ruined stone keep: one tall "
+              "round tower with a broken top and a crooked pointed roof, a lower square hall with empty arched windows, "
+              "a crumbling curtain wall, ivy, a faint violet glow in one window; big simple masses that read from far away",
+        height=70.0, job="one landmark on the far hills beyond the valley, seen past the treeline",
+        replaces="nothing (new)"),
+    "cave_geode": dict(C, what="a giant crystal geode arch for a crystal mine cave",
+        brief="a huge arch of purple-grey cave rock split open like a geode, its inside lined with big cyan and violet "
+              "crystals glowing softly, three giant crystals spearing up from its top, mine timbers propping one side, "
+              "a small lantern; big simple masses that read from far away",
+        height=60.0, job="one landmark rising from the cave wall beyond the field, the cave's centrepiece in the distance",
+        replaces="nothing (new)"),
 })
 
 

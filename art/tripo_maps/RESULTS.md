@@ -24,3 +24,8 @@
 | magma_volcano | mv35 | 11868 | 7.0 / 6.0 / 6.0 / 7.0 | new piece | no |
 | forest_keep | mv35 | 11932 | 5.3 / 4.3 / 5.0 / 5.7 | new piece | no |
 | cave_geode | mv35 | 11648 | 6.3 / 6.0 / 6.0 / 7.0 | new piece | no |
+| rim cliff magma | cliff_v1 | 3852 | 4.7 / 5.0 / 3.7 / 4.0 | code piece | no |
+| rim cliff magma | cliff_v2 | 7992 | 5.3 / 5.0 / 4.0 / 5.0 | code piece | no |
+| rim cliff magma | cliff_v3 | 4684 | 6.0 / 5.0 / 4.0 / 4.7 | code piece | no |
+| rim outcrop forest | outcrop_v1 | 2860 | 5.0 / 5.0 / 4.0 / 5.0 | code piece | no |
+| rim outcrop forest | outcrop_v2 | 1384 | 5.0 / 4.0 / 3.7 / 4.0 | code piece | no |

@@ -1,0 +1,25 @@
+{
+ "piece": "cliff",
+ "theme": "magma",
+ "label": "cliff_v1",
+ "tris": 3852,
+ "scores": {
+  "phone": 4.7,
+  "shape": 5.0,
+  "paint": 3.7,
+  "fit": 4.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The silhouette reads as a bundle of posts. The rear views collapse into a near-flat fence. Group the columns into three unequal rock masses, offset them in depth, and break up the skyline with angled fractures and one broad stepped shoulder.",
+  "The reddish mottling turns muddy at phone size, and the pale ash caps look like separate tiles. Paint broad violet-charcoal facets with warm light on the lava-facing edges, and feather ash into a few recessed ledges.",
+  "Neither lava seam reads from the battle camera, so the cliff loses its connection to the crater. Cut two short, broken fissures into camera-facing facets, with narrow orange cores and restrained warm spill that stays readable at 360 px.",
+  "The repeated straight shafts and flat caps make the cliff read like a bundle of posts. Break the skyline into one dominant peak, a lower shoulder, and a deep notch. Chip selected rims and tuck the loose rocks into the base.",
+  "The mottled paint merges neighboring columns at phone size, while the pale ash caps look like separate slabs. Paint broad plum-charcoal facets with warm edges and deep crevice shadows. Brush patchy ash into the ledges and let it taper over a few lips.",
+  "The two lava seams disappear from the battle camera, leaving the brown cliff disconnected from the crater lighting. Put both seams in joints visible from the battle camera, give them fine amber cores and a narrow orange glow on the adjacent faces, then check that they read at 360 pixels."
+ ],
+ "keep": false
+}

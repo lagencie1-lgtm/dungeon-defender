@@ -1,0 +1,25 @@
+{
+ "piece": "cliff",
+ "theme": "magma",
+ "label": "cliff_v2",
+ "tris": 7992,
+ "scores": {
+  "phone": 5.3,
+  "shape": 5.0,
+  "paint": 4.0,
+  "fit": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The repeated straight columns and needle-like peak make the cliff read as a row of pipes. Widen a few columns into broad, fractured masses, stagger the ledges front to back, and tuck the loose base rocks into the cliff so the side views feel grounded.",
+  "The red-brown mottling blankets every face and swallows the ash at phone size. Paint broad violet-charcoal planes, add muted plum highlights to upward-facing facets, and gather the ash into a few clean patches on the widest ledges.",
+  "The bright orange slits look pasted on and compete with the map's lava. Recess both seams into irregular cracks, taper their glow, and add a narrow warm edge to the rock immediately beside each crack.",
+  "The tall, evenly spaced columns read as organ pipes, and the end views collapse into a thin slab. Build out the base with offset columns, break up the tallest shafts with angled fractures, and group the tops into three broad terraces that read from both ends.",
+  "The same muddy red-brown mottling covers every surface and swallows the ledges at phone size. Paint broad violet-gray side planes, warm plum top facets, and pale ash on a few wide shelves. Concentrate small marks around fractures.",
+  "One lava seam reads as a straight orange slit and the other as a stray bright chip. Route both through visible fractures, taper their ends into the rock, and use a narrow amber core with a restrained warm edge on the adjacent stone."
+ ],
+ "keep": false
+}

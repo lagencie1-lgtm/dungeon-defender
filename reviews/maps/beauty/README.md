@@ -289,3 +289,20 @@ alone (`maps.py` judge_alone, keep at mean >= 7) and then in the game (keep only
 
 Order: Magma `cliff` and Forest `outcrop` first (the two maps graded 3), one film per piece pair. Tripo only with
 Lemp's typed go.
+
+## Round 10: rim pieces in code, judged alone (2026-12-10)
+
+`art/blender/map_kit.py` pieces `cliff` (magma) and `outcrop` (forest), judged by `art/tripo_maps/rim_judge.py`
+(blind Codex, 3 runs, picture 1 = the map's target painting; keep at a mean of 7 over phone/shape/paint/fit):
+
+| Piece | Try | Tris | phone | shape | paint | fit | mean |
+|---|---|---|---|---|---|---|---|
+| cliff | v1 even grid of thin columns, basalt texture | 3852 | 4.7 | 5.0 | 3.7 | 4.0 | 4.4 |
+| cliff | v2 three masses, talus, lava fissures | 7992 | 5.3 | 5.0 | 4.0 | 5.0 | 4.8 |
+| cliff | v3 broad columns in terraces, flat plum paint, lava cracks (kept in the kit) | 4684 | 6.0 | 5.0 | 4.0 | 4.7 | 4.9 |
+| outcrop | v1 rounded boulders, moss rock texture, root, bushes (kept in the kit) | 2860 | 5.0 | 5.0 | 4.0 | 5.0 | 4.75 |
+| outcrop | v2 angular rocks in flat planes, fern fans | 1384 | 5.0 | 4.0 | 3.7 | 4.0 | 4.2 |
+
+None reaches 7: built from boxes, cones and spheres with tiling paint, the judge keeps reading "a bundle of posts",
+"cobblestone wallpaper", and paint stays at 4. For comparison the Tripo landmarks (round 8b) reached 6.3-6.5 alone.
+Not uploaded, not in the game.

@@ -33,7 +33,7 @@ end)
 local total, steps = 0, 0
 local function step(name)
 	probe:SetAttribute("Step", name)
-	local ok = pcall(waitFor, function() return answered[name] ~= nil end, 60, name)
+	local ok = pcall(waitFor, function() return answered[name] ~= nil end, 60 + (probe:GetAttribute("HoldLong") or 0), name)
 	steps += 1
 	if not ok or answered[name] < 0 then
 		print("[DEVICES] step", name, "FAILED")
@@ -47,19 +47,13 @@ local ok, err = pcall(function()
 	waitFor(function() return State.Get("State") == "Lobby" and player.Character ~= nil end, 90, "the Outpost")
 	task.wait(6) -- screens built, pictures loaded
 	step("Outpost")
-	for _, panel in { "Shop", "Pets", "Backpack", "Looks" } do
-		step("Clear-" .. panel) -- the screen before closes first (one panel at a time, as a player sees it)
-		Remotes.OpenPanel:FireClient(player, panel)
-		step(panel)
-	end
-	-- the Summon screen (shared/Units): a banner tab, My defenders, a 10-summon result; then the Volley Ranger goes on
-	-- the Ranger's build card for the run below
+	-- the Summon screen (shared/Units): a banner tab, My defenders, a 10-summon result; the Volley Ranger stays on the
+	-- Ranger's build card for the run below. Right after the Outpost: the Looks screen stays open under a next screen
 	local DataService = require(Server.DataService)
 	local UnitService = require(Server.UnitService)
 	local profile = DataService.Get(player)
 	profile.Scrolls = 12
 	UnitService.Publish(player)
-	step("Clear-Looks")
 	Remotes.OpenPanel:FireClient(player, "Summon", "Ember")
 	step("Summon")
 	local volley = UnitService.Give(player, "VolleyRanger")
@@ -74,7 +68,11 @@ local ok, err = pcall(function()
 	task.wait(1.2) -- (the ten pop in 0.8 s)
 	step("SummonTen")
 	step("Clear-Summon")
-	UnitService.SetSquad(player, "Ranger", volley.id)
+	for _, panel in { "Shop", "Pets", "Backpack", "Looks" } do
+		step("Clear-" .. panel) -- the screen before closes first (one panel at a time, as a player sees it)
+		Remotes.OpenPanel:FireClient(player, panel)
+		step(panel)
+	end
 	State.Set("Map", "CursedForest")
 	GameService.StartRun()
 	waitFor(function() return State.Get("State") == "Break" end, 60, "the run")

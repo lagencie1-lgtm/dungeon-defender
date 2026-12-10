@@ -1,0 +1,66 @@
+{
+ "tower_ranger_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 8.0,
+    "shape": 7.7,
+    "colour": 7.0
+   },
+   "total": 29.7,
+   "flaws": [
+    "From the game camera, the front quivers read as orange tufts stuck to the posts. Make each exterior quiver a tall, chunky leather case with a visible gold strap and several thick shafts topped by oversized orange fletching.",
+    "The roof overhang eats into the lookout in the phone view, making the upper half feel squat. Shorten the front eave and raise the roof slightly on its posts so the opening reads as a clear band.",
+    "The roof washes out to peach and the gold trim reads as pale yellow. Deepen the tiles to sunset orange, shade their edges with warm red, and give the gold caps, finial, and crest amber shadows with tight bright highlights."
+   ]
+  },
+  "floor": [
+   "FLOOR -0.6 -1.3 floor 5.34 eave 9.17 hits [0.03, 1.34, 4.51, 5.34, 9.17, 10.05]"
+  ]
+ },
+ "tower_ranger_l2": {
+  "floor": [
+   "FLOOR -0.6 -1.9 floor 6.77 eave 9.61 hits [0.03, 6.77, 9.61, 10.42]"
+  ],
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 5.3,
+    "framing": 6.7,
+    "shape": 7.3,
+    "colour": 7.3
+   },
+   "total": 26.6,
+   "flaws": [
+    "The gold bow-and-three-arrows crest is missing, so the tower reads as a generic lookout. Add a broad, raised gold crest on a dark wooden shield above the doorway, with three thick arrowheads that stay distinct at phone size.",
+    "The quivers look like small trim pieces, and the gameplay angle shows only one clearly. Make them taller, pack them with chunky orange-fletched bundles, and lash them to the exterior just below the rail at the front corners so both read without blocking the open lookout.",
+    "The phone view favors the back and leaves too much empty space above the tower. Rotate the model to a front three-quarter angle and tighten the crop while keeping the finial and base fully visible."
+   ]
+  }
+ },
+ "tower_ranger_l3": {
+  "floor": [
+   "FLOOR 0.5 -1.75 floor 8.43 eave 10.02 hits [0.05, 8.43, 10.02, 11.83]",
+   "FLOOR -1.3 -1.45 floor 8.43 eave 9.98 hits [0.05, 8.43, 9.98, 11.61]"
+  ],
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.0,
+    "framing": 7.0,
+    "shape": 6.7,
+    "colour": 7.0
+   },
+   "total": 26.7,
+   "flaws": [
+    "The quivers read as flowerpots at phone size. Make the exterior quivers taller and show three distinct bundles with visible dark shafts and broad sunset-orange fletching. Keep the lookout openings clear.",
+    "The steep camera angle makes the roof dominate and crushes the open lookout into a dark slit. Raise the roof slightly on taller posts and lift the light on the inner timber so the openings read at the gameplay angle.",
+    "The front loses its two cream-and-orange banners, while the rear stairs lead into a blank wall. Move the banners to flank the front door and remove the rear stairs so the round base reads cleanly as the tower rotates."
+   ]
+  }
+ }
+}

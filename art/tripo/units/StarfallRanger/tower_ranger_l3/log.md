@@ -1,0 +1,1 @@
+- skin StarfallRanger: views sheet by gpt-6.2-sol (medium) from tower_ranger_l3/views_sheet.png (note: the lookout's open window band (between the rail and the roof's eave) stays fully open and the same height: archers stand in it and must be seen from outside; nothing hangs into it)

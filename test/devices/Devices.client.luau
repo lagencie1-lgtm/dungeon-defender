@@ -323,7 +323,10 @@ local function run()
 		task.wait(1.5) -- springs and pictures settle
 		local count = measure(step)
 		print("[DEVICES] SHOT", DEVICE, step)
-		task.wait(HOLD)
+		-- (HoldSteps: steps held longer, "Summon,Run": Studio's log reached the runner up to 80 s late on
+		-- 2026-12-10, and with a short hold the screenshot showed a later step)
+		local long = string.find("," .. (probe:GetAttribute("HoldSteps") or "") .. ",", "," .. step .. ",", 1, true)
+		task.wait(long and (probe:GetAttribute("HoldLong") or 100) or HOLD)
 		return count
 	end)
 	if not ok then

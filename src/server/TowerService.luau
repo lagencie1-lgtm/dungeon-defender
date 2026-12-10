@@ -164,11 +164,14 @@ local LEVEL_LOOKS = {
 			-- the eave: floor 5.3, window 6.2-8.2. Each themed skin has its own lookout, so its own spot.)
 			Archers = { { Vector3.new(-0.6, 5.3, -1.3), 30, 2.85 } },
 			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 5.16, -1.3), 30, 2.7 } } },   -- (floor 5.16, window 6.5-7.8)
-				scrapworks = { Archers = { { Vector3.new(-0.6, 5.31, -1.3), 30, 2.9 } } } } },   -- (floor 5.31, window 6.2-8.2)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.31, -1.3), 30, 2.9 } } },   -- (floor 5.31, window 6.2-8.2)
+				-- the summoned units' own looks (shared/Units LookName), measured by art/tripo/archer_floor.py
+				volleyranger = { Archers = { { Vector3.new(-0.6, 5.34, -1.3), 30, 2.85 } } } } },   -- (floor 5.34, eave 9.17)
 		{ Name = "tower_ranger_l2", Height = 14.11, Mark = Vector3.new(-4.47, -0.20, 0.54), Muzzle = Vector3.new(-0.75, 8.8, -2.1),
 			Archers = { { Vector3.new(-0.6, 6.59, -1.9), 30, 2.3 } },   -- (floor 6.59, window 7.5-8.8, the eave from 9.0)
 			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 6.14, -1.9), 30, 2.9 } } },   -- (floor 6.14, window 7.5-9.0)
-				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } } } },   -- (floor 5.9, window 7.2-8.8)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } },   -- (floor 5.9, window 7.2-8.8)
+				volleyranger = { Archers = { { Vector3.new(-0.6, 6.77, -1.9), 30, 2.3 } } } } },   -- (floor 6.77, eave 9.61)
 		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.35, 9.5, -1.95),
 			-- two archers, not mirror copies: different turns, and the game gives them different breathing
 			Archers = { { Vector3.new(0.5, 7.67, -1.75), 11, 2.2 }, { Vector3.new(-1.3, 7.67, -1.45), 39, 2.2 } },   -- (floor 7.67, window 8.5-9.8, the eave from 10.0)
@@ -176,6 +179,8 @@ local LEVEL_LOOKS = {
 				-- (Frostfall: the rail is low and the eave close above, floor 8.4-8.55, window 8.8-9.8: smaller archers)
 				frostfall = { Archers = { { Vector3.new(0.5, 8.5, -1.75), 11, 1.65 }, { Vector3.new(-1.3, 8.55, -1.45), 39, 1.65 } } },
 				scrapworks = { Archers = { { Vector3.new(0.5, 7.9, -1.75), 11, 2.0 }, { Vector3.new(-1.3, 7.9, -1.45), 39, 2.0 } } },   -- (floor 7.9, window 8.5-9.8)
+				-- (Volley Ranger: its lookout floor is higher, 8.43, the eave at 10.0: smaller archers, like Frostfall's)
+				volleyranger = { Archers = { { Vector3.new(0.5, 8.43, -1.75), 11, 1.45 }, { Vector3.new(-1.3, 8.43, -1.45), 39, 1.45 } } },
 			} },
 	},
 	FlameCannon = {
@@ -299,7 +304,9 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 		local unitLook = Units.LookName(model:GetAttribute("Unit"), plain)
 		if unitLook and ArtService.Model(unitLook) then
 			name = unitLook
-			skinTheme = nil
+			-- (its own lookout: LEVEL_LOOKS Themes[<unit id lower case>] holds its archer spots, measured on the model
+			-- with art/tripo/archer_floor.py; without one the level look's spots)
+			skinTheme = string.lower(model:GetAttribute("Unit"))
 		end
 	end
 	local template = name and ArtService.Model(name)

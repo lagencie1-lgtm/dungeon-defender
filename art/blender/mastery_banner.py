@@ -29,8 +29,13 @@ import tower_kit as K  # noqa: E402
 args = sys.argv[sys.argv.index("--") + 1:]
 out, tier = args[0], args[1]
 CHAMP = tier == "champion"
+# the summoned units' rarity banners (scripts/unit_banner_art.py): the Champion's clean banner in the rarity's colour,
+# silver fittings, the foot cut to one point, a faceted gem emblem (rare: one gem; epic: a big gem between two small)
+RARITY = tier in ("rare", "epic")
+CLEAN = CHAMP or RARITY
+NAME = f"unit_banner_{tier}" if RARITY else f"mastery_{tier}"
 rad = math.radians
-rnd = random.Random(11 if CHAMP else 5)
+rnd = random.Random(11 if CLEAN else 5)
 
 BLUE = (0.2, 0.3, 0.78) if CHAMP else (0.3, 0.38, 0.72)        # (the veteran's blue is faded and dusty)
 BLUE_DARK = (0.14, 0.2, 0.55)
@@ -39,6 +44,13 @@ WOOD = (0.62, 0.36, 0.22)
 IRON = (0.42, 0.4, 0.42)
 ROPE = (0.86, 0.68, 0.45)
 DULL = (0.78, 0.6, 0.3)                                        # the veteran's dull dented brass
+SILVER = (0.8, 0.82, 0.88)                                     # the rarity banners' polished silver
+if tier == "rare":
+    BLUE, BLUE_DARK = (0.22, 0.66, 0.95), (0.12, 0.42, 0.72)   # Items.Rarities Rare (70, 150, 255), brighter
+    FACETS = ((0.97, 0.98, 1.0), (0.82, 0.86, 0.93), (0.62, 0.68, 0.8))
+elif tier == "epic":
+    BLUE, BLUE_DARK = (0.46, 0.17, 0.66), (0.3, 0.1, 0.46)     # Items.Rarities Epic (180, 90, 255), deeper
+    FACETS = ((0.98, 0.95, 1.0), (0.86, 0.76, 0.96), (0.68, 0.55, 0.86))
 
 DEFAULTS = dict(
     pole=0.34, pole_top=3.72, spike=0.3, collar_h=0.24, collar_w=0.4,
@@ -51,7 +63,7 @@ DEFAULTS = dict(
     ball_r=0.17,
 )
 P = dict(DEFAULTS)
-saved = os.path.join(HERE, "params", f"mastery_{tier}.json")
+saved = os.path.join(HERE, "params", f"{NAME}.json")
 src = args[2] if len(args) > 2 and os.path.exists(args[2]) else saved
 if os.path.exists(src):
     P.update(json.load(open(src)))
@@ -60,7 +72,8 @@ if os.environ.get("HTD_PARAMS_ONLY"):
     os._exit(0)
 S.start()
 K.GOLD_SMOOTH = CHAMP   # (the gold-trim rule, coordinator 2026-11-25: gold is a smooth flat colour)
-GOLD = K.BRASS if CHAMP else DULL
+GOLD = K.BRASS if CHAMP else (SILVER if RARITY else DULL)
+MKEY, IKEY = (None, None) if RARITY else ("brass", "iron")   # (the kit's brass and iron textures ignore the tint: silver is a flat colour)
 FRONT_Y = -1.0          # the cloth's face looks to -Y
 
 W = P["cloth_x1"] - P["cloth_x0"]
@@ -98,26 +111,26 @@ def post(name, x0, x1, y0, y1, z0, z1, color, key, rows=8, wobble=0.012, bevel=0
 s = P["pole"] / 2
 post("Pole", -s, s, -s, s, P["spike"] + P["collar_h"] * 0.5, P["pole_top"], WOOD, "wood", rows=10)
 # the foot: an iron collar and a four-sided spike
-FOOT = GOLD if CHAMP else IRON   # (the champion's foot is gold too, as painted)
-K.block("Collar", (0, 0, P["spike"] + P["collar_h"] / 2), (P["collar_w"], P["collar_w"], P["collar_h"]), FOOT, key="iron",
+FOOT = GOLD if CLEAN else IRON   # (the champion's foot is gold too, as painted)
+K.block("Collar", (0, 0, P["spike"] + P["collar_h"] / 2), (P["collar_w"], P["collar_w"], P["collar_h"]), FOOT, key=IKEY,
         tile=0.6, bevel=0.03)
 for k, (dx, dy) in enumerate(((0, -1), (-1, 0))):   # rivets on the two faces the camera sees
     K.ball(f"CollarRivet{k}", (dx * (P["collar_w"] / 2 + 0.01), dy * (P["collar_w"] / 2 + 0.01), P["spike"] + P["collar_h"] / 2),
            0.045, FOOT, seg=8)
-K.cone("Spike", (0, 0, P["spike"] / 2), P["collar_w"] * 0.42, P["spike"], FOOT, rot=(rad(180), 0, rad(45)), verts=4, key="iron",
+K.cone("Spike", (0, 0, P["spike"] / 2), P["collar_w"] * 0.42, P["spike"], FOOT, rot=(rad(180), 0, rad(45)), verts=4, key=IKEY,
        tile=0.6)
 
 # the cap
 cap_z0 = P["pole_top"] - 0.04
-cap_h = P.get("champ_cap", 0.3) if CHAMP else P["cap_h"]   # (2026-11-30, Astra x3: the champion's cap had been cut to a thin washer under the ball; chunky as painted)
-K.block("Cap", (0, 0, cap_z0 + cap_h / 2), (P["cap_w"], P["cap_w"], cap_h), GOLD, key="brass", tile=0.6, bevel=0.06)
-K.block("CapLip", (0, 0, cap_z0 + 0.04), (P["cap_w"] + 0.06, P["cap_w"] + 0.06, 0.08), GOLD, key="brass", tile=0.6, bevel=0.03)
+cap_h = P.get("champ_cap", 0.3) if CLEAN else P["cap_h"]   # (2026-11-30, Astra x3: the champion's cap had been cut to a thin washer under the ball; chunky as painted)
+K.block("Cap", (0, 0, cap_z0 + cap_h / 2), (P["cap_w"], P["cap_w"], cap_h), GOLD, key=MKEY, tile=0.6, bevel=0.06)
+K.block("CapLip", (0, 0, cap_z0 + 0.04), (P["cap_w"] + 0.06, P["cap_w"] + 0.06, 0.08), GOLD, key=MKEY, tile=0.6, bevel=0.03)
 for k, (dx, dy) in enumerate(((0, -1), (-1, 0))):
     for j in (-1, 1):
         off = Vector((dy, -dx, 0)) * (j * P["cap_w"] * 0.28)
         K.ball(f"CapRivet{k}{j}", tuple(Vector((dx, dy, 0)) * (P["cap_w"] / 2 + 0.01) + off + Vector((0, 0, cap_z0 + cap_h * 0.55))),
                0.05, GOLD, seg=10)
-if CHAMP:
+if CLEAN:
     top = cap_z0 + cap_h
     K.lathe("FinialNeck", [(0.12, top - 0.01), (0.08, top + 0.07), (0.1, top + 0.1)], GOLD, verts=14)
     K.ball("Finial", (0, 0, top + 0.08 + P["ball_r"]), P["ball_r"], GOLD, seg=16)
@@ -127,11 +140,11 @@ bz = P["bar_z"]
 post("Bar", -P["bar_left"], P["bar_right"], CY - P["bar_d"] / 2, CY + P["bar_d"] / 2, bz - P["bar_h"] / 2, bz + P["bar_h"] / 2,
      WOOD, "wood", rows=1, wobble=0.0, bevel=0.03)
 # the riveted plate holding the bar to the pole
-K.block("BarPlate", (0.02, CY - 0.02, bz), (0.42, P["bar_d"] + 0.08, P["bar_h"] + 0.12), GOLD, key="brass", tile=0.6, bevel=0.03)
+K.block("BarPlate", (0.02, CY - 0.02, bz), (0.42, P["bar_d"] + 0.08, P["bar_h"] + 0.12), GOLD, key=MKEY, tile=0.6, bevel=0.03)
 K.ball("BarRivet", (0.02, CY - P["bar_d"] / 2 - 0.07, bz), 0.065, GOLD, seg=10)
-if CHAMP:   # gold caps on the bar's ends, a tassel hanging from each
+if CLEAN:   # gold caps on the bar's ends, a tassel hanging from each
     for k, x in enumerate((-P["bar_left"], P["bar_right"])):
-        K.block(f"BarEnd{k}", (x, CY, bz), (0.14, P["bar_d"] + 0.08, P["bar_h"] + 0.08), GOLD, key="brass", tile=0.6, bevel=0.035)
+        K.block(f"BarEnd{k}", (x, CY, bz), (0.14, P["bar_d"] + 0.08, P["bar_h"] + 0.08), GOLD, key=MKEY, tile=0.6, bevel=0.035)
         cord_top, cord_bot = Vector((x, CY, bz - P["bar_h"] / 2 - 0.04)), Vector((x, CY, bz - 0.52))
         K.limb(f"Cord{k}", tuple(cord_top), tuple(cord_bot), 0.025, 0.025, GOLD, verts=6, end=False)
         K.ball(f"Knot{k}", tuple(cord_bot), 0.07, GOLD, seg=12)
@@ -141,13 +154,15 @@ if CHAMP:   # gold caps on the bar's ends, a tassel hanging from each
 
 
 # --- cloth ----------------------------------------------------------------------------------------------------------
-NX, NZ = (18, 16) if CHAMP else (24, 16)   # (the torn foot needs the columns; fewer rows keep the bake under budget without decimating the emblem)
+NX, NZ = (18, 16) if CLEAN else (24, 16)   # (the torn foot needs the columns; fewer rows keep the bake under budget without decimating the emblem)
 TAB_X = [P["cloth_x0"] + W * f for f in (0.16, 0.5, 0.84)]
 
 
 def cloth_bottom(x):
     """where the cloth ends at x: veteran ragged strips, champion a swallowtail"""
     u = (x - P["cloth_x0"]) / W
+    if RARITY:   # one point in the middle, the corners higher (a pennant)
+        return P["cloth_bottom"] + P["swallow"] * abs(u - 0.5) * 2
     if CHAMP:
         return P["cloth_bottom"] + P["swallow"] * (1 - abs(u - 0.5) * 2)
     # ragged strips: long and short teeth, deterministic, the right side burnt shorter
@@ -176,7 +191,7 @@ def top_edge(x):
 
 
 def hole(x, z):
-    if CHAMP:
+    if CLEAN:
         return False
     for hx, hz, r in ((P["cloth_x0"] + W * 0.12, 1.78, 0.09), (P["cloth_x0"] + W * 0.17, 1.52, 0.05)):
         if (x - hx) ** 2 + (z - hz) ** 2 < r * r:
@@ -245,21 +260,40 @@ def flat_shape(name, outline, color, lift, thick=0.035, key=None):
 
 
 mid_x = P["cloth_x0"] + W * 0.5
+
+
+def gem(name, cx, cz, hw, hh):
+    """a faceted diamond (rhombus) gem: four facets from its middle, light upper left to dark lower right"""
+    top, right, bottom, left, mid = (cx, cz + hh), (cx + hw, cz), (cx, cz - hh), (cx - hw, cz), (cx, cz)
+    for k, (pts, shade) in enumerate((((left, top, mid), 0), ((top, right, mid), 1), ((left, mid, bottom), 1),
+                                       ((mid, right, bottom), 2))):
+        flat_shape(f"{name}{k}", list(pts), FACETS[shade], 0.05)
+
+
 star = []
 for k in range(10):
     a = rad(90 + k * 36)
     r = P["star_r"] * (1.0 if k % 2 == 0 else 0.42)
     star.append((mid_x + math.cos(a) * r, P["star_z"] + math.sin(a) * r))
 # (lift 0.05: the coarse cloth grid sits up to 0.02 off the fold curve the emblem follows; at 0.03 an arm sank in)
-flat_shape("Star", star, EMBLEM, 0.05)
+if RARITY:
+    if tier == "rare":
+        gem("Gem", mid_x, P.get("gem_z", 2.12), P.get("gem_w", 0.44), P.get("gem_h", 0.68))
+    else:
+        gem("Gem", mid_x, P.get("gem_z", 2.3), P.get("gem_w", 0.32), P.get("gem_h", 0.52))
+        for side in (-1, 1):
+            gem(f"Gem{'L' if side < 0 else 'R'}", mid_x + side * W * 0.3, P.get("gem_z", 2.3) - 0.22, 0.17, 0.28)
+else:
+    flat_shape("Star", star, EMBLEM, 0.05)
 cw, ct, ch, cz = P["chev_w"] / 2, P["chev_t"], P["chev_h"], P["chev_z"]
 chev = [(mid_x - cw, cz + ch / 2), (mid_x, cz - ch / 2), (mid_x + cw, cz + ch / 2), (mid_x + cw, cz + ch / 2 - ct * 1.25),
         (mid_x, cz - ch / 2 - ct * 1.25), (mid_x - cw, cz + ch / 2 - ct * 1.25)]
 # (a chevron is not convex: two halves, each a convex quad)
-flat_shape("ChevL", [chev[0], chev[1], chev[4], chev[5]], EMBLEM, 0.05)
-flat_shape("ChevR", [chev[1], chev[2], chev[3], chev[4]], EMBLEM, 0.05)
+if not RARITY:
+    flat_shape("ChevL", [chev[0], chev[1], chev[4], chev[5]], EMBLEM, 0.05)
+    flat_shape("ChevR", [chev[1], chev[2], chev[3], chev[4]], EMBLEM, 0.05)
 
-if CHAMP:
+if CLEAN:
     # the gold trim: a band on both faces round the sides and the swallowtail foot (one solid each side)
     band = 0.12
 
@@ -317,4 +351,4 @@ if os.environ.get("HTD_FAST"):
     lib.export_fbx(os.path.abspath(out))
     print("EXPORTED", out)
 else:
-    K.bake_atlases(f"mastery_{tier}", out, budget=3600)   # (about a third of a tower look; one stands on every tower that earned it)
+    K.bake_atlases(NAME, out, budget=3600)   # (about a third of a tower look; one stands on every tower that earned it)

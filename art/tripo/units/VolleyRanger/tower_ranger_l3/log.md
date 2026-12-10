@@ -1,0 +1,3 @@
+- skin VolleyRanger: views sheet by gpt-6.2-sol (medium) from tower_ranger_l3/views_sheet.png (note: the lookout's open window band (between the rail and the roof's eave) stays fully open and the same height: archers stand in it and must be seen from outside; nothing hangs into it)
+- 2026-12-10 16:47 unit VolleyRanger Tripo hd v3.5 (tripo2 had no credits), account: tripo (Studio/MCP), task 01a26093-3fb1-731f-9284-d7acaf67baa1 model 01a26095-1802-7e6a-8850-965469c5b38e -> tripo.glb
+- game-ready: KIT tripo tris 19874 texture (4096, 4096) scale 14.12 size (8.836, 8.564, 14.12); MUZZLE Vector3.new(0.00, 12.71, 0.00) TOP [-0.07, 14.12, -0.22] HEIGHT 14.12; 19874 tris

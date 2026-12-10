@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 OUT = os.path.join(ROOT, "reviews", "devices")
 TOOLS = os.path.join(ROOT, "tools")
 LOCK = os.environ.get("HTD_STUDIO_LOCK") or os.path.join(TOOLS, "studio.lock")
-STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Summon", "Units", "SummonTen", "Run", "Defender", "Barricade"]
+STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender", "Barricade"]
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)
@@ -58,7 +58,9 @@ def take_lock():
 def project(key, sim, inputs):
     """writes tools/htd-devices-<key>.project.json and builds the place"""
     marker = {"$className": "RemoteEvent",
-              "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 6}}
+              "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 6,
+                                                  "HoldSteps": os.environ.get("HOLD_STEPS", ""),
+                                                  "HoldLong": int(os.environ.get("HOLD_LONG", "100"))}}
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
     if inputs == "pad":
         shared["GamepadTest"] = {"$className": "Folder"}   # Gamepad.luau acts as if a controller is in use
@@ -130,14 +132,67 @@ def window_grab(path, key):
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "gdigrab", "-i", "title=" + title, "-frames:v", "1", path])
 
 
+def print_window(path, key):
+    """the Studio window through PrintWindow(PW_RENDERFULLCONTENT): unlike gdigrab it sees the GPU-drawn game view
+    (2026-12-10: with Studio's MCP server off, gdigrab gave an empty sky)"""
+    import ctypes
+    from ctypes import wintypes
+    from PIL import Image
+    u, g = ctypes.windll.user32, ctypes.windll.gdi32
+    u.SetProcessDPIAware()
+    title = "%s - Roblox Studio" % os.path.join(TOOLS, "htd-devices-%s.rbxl" % key)
+    hwnd = u.FindWindowW(None, title)
+    if not hwnd:
+        found = []
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def each(h, _):
+            n = u.GetWindowTextLengthW(h)
+            buf = ctypes.create_unicode_buffer(n + 1)
+            u.GetWindowTextW(h, buf, n + 1)
+            if ("htd-devices-%s" % key) in buf.value and "Roblox Studio" in buf.value and u.IsWindowVisible(h):
+                found.append(h)
+            return True
+        u.EnumWindows(each, 0)
+        if not found:
+            raise RuntimeError("no Studio window for " + key)
+        hwnd = found[0]
+    r = wintypes.RECT()
+    u.GetWindowRect(hwnd, ctypes.byref(r))
+    w, h = r.right - r.left, r.bottom - r.top
+    hdc = u.GetWindowDC(hwnd)
+    mem = g.CreateCompatibleDC(hdc)
+    bmp = g.CreateCompatibleBitmap(hdc, w, h)
+    g.SelectObject(mem, bmp)
+    ok = u.PrintWindow(hwnd, mem, 2)
+    class BIH(ctypes.Structure):
+        _fields_ = [("biSize", wintypes.DWORD), ("biWidth", ctypes.c_long), ("biHeight", ctypes.c_long),
+                    ("biPlanes", wintypes.WORD), ("biBitCount", wintypes.WORD), ("biCompression", wintypes.DWORD),
+                    ("biSizeImage", wintypes.DWORD), ("biXPelsPerMeter", ctypes.c_long), ("biYPelsPerMeter", ctypes.c_long),
+                    ("biClrUsed", wintypes.DWORD), ("biClrImportant", wintypes.DWORD)]
+    bih = BIH(ctypes.sizeof(BIH), w, -h, 1, 32, 0, 0, 0, 0, 0, 0)
+    buf = ctypes.create_string_buffer(w * h * 4)
+    g.GetDIBits(mem, bmp, 0, h, buf, ctypes.byref(bih), 0)
+    g.DeleteObject(bmp)
+    g.DeleteDC(mem)
+    u.ReleaseDC(hwnd, hdc)
+    if not ok:
+        raise RuntimeError("PrintWindow failed")
+    Image.frombuffer("RGB", (w, h), buf, "raw", "BGRX", 0, 1).save(path)
+
+
 def capture(path, key, conn):
     """screenshot of the game view through Studio's connector; the whole Studio window as a fallback"""
     try:
         conn.studio().shot(path)
         return "connector"
     except BaseException as e:  # noqa: BLE001 (SystemExit from studio_mcp too)
-        window_grab(path, key)
-        return "window (%s)" % str(e)[:80]
+        try:
+            print_window(path, key)
+            return "printwindow (%s)" % str(e)[:60]
+        except Exception as e2:  # noqa: BLE001
+            window_grab(path, key)
+            return "window (%s; %s)" % (str(e)[:60], str(e2)[:60])
 
 
 def run_device(key, label, sim, inputs, expect):
@@ -166,7 +221,7 @@ def run_device(key, label, sim, inputs, expect):
         except BaseException as e:  # noqa: BLE001
             print("connector not ready yet:", str(e)[:120], flush=True)
         seen = 0
-        deadline = time.time() + 600
+        deadline = time.time() + 1200
         done = False
         while time.time() < deadline and not done:
             time.sleep(0.5)

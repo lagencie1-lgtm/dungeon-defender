@@ -133,6 +133,32 @@ function Menu.Add(name, icon, order, color)
 	b.MouseLeave:Connect(function()
 		scale.Scale = 1
 	end)
+	if isTouch then
+		-- (the phone dock is a 4-wide grid: it grows a row when a 9th, 13th... button joins)
+		local count = 0
+		for _, child in dock:GetChildren() do
+			if child:IsA("GuiButton") then
+				count += 1
+			end
+		end
+		local rows = math.max(2, math.ceil(count / 4))
+		dock.Size = UDim2.fromOffset(4 * SIZE + 40, rows * SIZE + (rows - 1) * 8 + 16)
+	else
+		-- PC/console: one column holds 8 buttons inside a 720-high layout; from the 9th on it becomes two columns
+		local count = 0
+		for _, child in dock:GetChildren() do
+			if child:IsA("GuiButton") then
+				count += 1
+			end
+		end
+		local list = dock:FindFirstChildOfClass("UIListLayout")
+		if count > 8 and list then
+			list:Destroy()
+			make("UIGridLayout", { CellSize = UDim2.fromOffset(SIZE, SIZE), CellPadding = UDim2.fromOffset(8, 8),
+				FillDirectionMaxCells = 2, SortOrder = Enum.SortOrder.LayoutOrder, Parent = dock })
+			dock.Size = UDim2.fromOffset(2 * SIZE + 24, 0)
+		end
+	end
 	b.Activated:Connect(function()
 		if menuButton then
 			dock.Visible = false

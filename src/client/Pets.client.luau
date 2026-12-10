@@ -1,4 +1,4 @@
--- The Pets screen: hatch eggs with gold (chances shown before you buy),
+-- The Pets screen: hatch eggs with gold or gems (the exact chances of the next hatch and the pity count are shown before you buy),
 -- pick the pet that follows you, evolve pets, fuse five of a kind into a Golden or Rainbow one,
 -- recycle spare pets into Pet Dust and buy the pet you want with Dust in the Pet Index.
 local Players = game:GetService("Players")
@@ -202,20 +202,25 @@ local eggColumn = make("ScrollingFrame", { Size = UDim2.fromOffset(440, 450), Po
 	BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6, AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	CanvasSize = UDim2.new(), ZIndex = 31, Parent = panel }, { make("UIListLayout", { Padding = UDim.new(0, 10) }) })
 -- (built each time the screen opens: the pictures load a moment after the game starts)
+local eggLinks = {} -- the pity listeners of the cards on screen (dropped when the cards are rebuilt)
 local function buildEggs()
+	for _, link in eggLinks do
+		link:Disconnect()
+	end
+	table.clear(eggLinks)
 	for _, child in eggColumn:GetChildren() do
 		if child:IsA("Frame") then
 			child:Destroy()
 		end
 	end
 	for i, egg in Config.Eggs do
-		local total = 0
-		for _, c in egg.Chances do
-			total += c[2]
-		end
 		local rows = math.ceil(#egg.Chances / 4)
-		local card = make("Frame", { Size = UDim2.fromOffset(428, PET_TAP + 66 + rows * 92), BackgroundColor3 = Ui.PANEL, LayoutOrder = i,
-			ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(egg.Color, 2) })
+		-- gem hatching (paid random item): only where the player's country allows it (server attribute)
+		local gems = egg.GemPrice ~= nil and player:GetAttribute("PaidRandomRestricted") == false
+		local GEM_ROW = gems and PET_TAP + 8 or 0
+		local PITY_ROW = 26
+		local card = make("Frame", { Size = UDim2.fromOffset(428, PET_TAP + 66 + GEM_ROW + PITY_ROW + rows * 92),
+			BackgroundColor3 = Ui.PANEL, LayoutOrder = i, ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(egg.Color, 2) })
 		local eggSlot = make("Frame", { Size = UDim2.fromOffset(88, 88), Position = UDim2.fromOffset(10, 10),
 			BackgroundColor3 = egg.Color:Lerp(Color3.fromRGB(30, 24, 36), 0.7), ZIndex = 33, Parent = card }, { corner(14), stroke(egg.Color, 2) })
 		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -8, 1, -8), Position = UDim2.fromOffset(4, 4),
@@ -224,24 +229,54 @@ local function buildEggs()
 			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = card })
 		local hatch = button({ Size = UDim2.fromOffset(212, PET_TAP), Position = UDim2.fromOffset(110, 50),
 			BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "Hatch: " .. egg.Price .. " gold", ZIndex = 33, Parent = card })
-		-- three at once: the same price each and the same odds (gold only)
+		-- three at once: the same price each and the same odds
 		local hatch3 = button({ Size = UDim2.fromOffset(80, PET_TAP), Position = UDim2.fromOffset(330, 50),
 			BackgroundColor3 = Color3.fromRGB(50, 105, 50), Text = "x3", ZIndex = 33, Parent = card })
-		-- what can come out
-		local inside = make("Frame", { Size = UDim2.new(1, -20, 0, rows * 92), Position = UDim2.fromOffset(10, PET_TAP + 62),
+		local gemHatch, gemHatch3
+		if gems then
+			gemHatch = button({ Size = UDim2.fromOffset(212, PET_TAP), Position = UDim2.fromOffset(110, 58 + PET_TAP),
+				BackgroundColor3 = Color3.fromRGB(50, 110, 150), Text = "Hatch: " .. egg.GemPrice .. " gems", ZIndex = 33, Parent = card })
+			gemHatch3 = button({ Size = UDim2.fromOffset(80, PET_TAP), Position = UDim2.fromOffset(330, 58 + PET_TAP),
+				BackgroundColor3 = Color3.fromRGB(40, 90, 125), Text = "x3", ZIndex = 33, Parent = card })
+		end
+		-- the pity line: how many hatches until a sure Legendary or better
+		local pityLine = label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, PET_TAP + 60 + GEM_ROW),
+			Text = "", TextColor3 = Items.Rarities[Config.EggPityRarity].Color, TextXAlignment = Enum.TextXAlignment.Left,
+			ZIndex = 33, Parent = card })
+		-- what can come out, with the exact odds of the NEXT hatch (they switch when pity is reached)
+		local inside = make("Frame", { Size = UDim2.new(1, -20, 0, rows * 92), Position = UDim2.fromOffset(10, PET_TAP + 62 + GEM_ROW + PITY_ROW),
 			BackgroundTransparency = 1, ZIndex = 33, Parent = card },
 			{ make("UIGridLayout", { CellSize = UDim2.fromOffset(96, 86), CellPadding = UDim2.fromOffset(6, 6),
 				SortOrder = Enum.SortOrder.LayoutOrder }) })
+		local percentLabels = {}
 		for n, c in egg.Chances do
-			local percent = c[2] / total * 100
 			local cell = make("Frame", { BackgroundTransparency = 1, LayoutOrder = n, ZIndex = 33, Parent = inside })
 			petTile(cell, c[1], 62, 34, { Position = UDim2.new(0.5, 0, 0, 0), AnchorPoint = Vector2.new(0.5, 0) })
-			label({ Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, 64),
-				Text = percent >= 1 and string.format("%.0f%%", percent) or string.format("%.2f%%", percent),
-				TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell })
+			percentLabels[n] = label({ Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, 64),
+				Text = "", TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell })
 		end
-		hatch3.Activated:Connect(function()
-			local ok, result = Remotes.HatchEgg:InvokeServer(egg.Id, 3)
+		local function refreshOdds()
+			local done = player:GetAttribute("PetPity_" .. egg.Id) or 0
+			local left = egg.PityAt and math.max(1, egg.PityAt - done) or nil
+			local pity = left == 1
+			for n, c in Config.EggOdds(egg, pity) do
+				local percent = c[2]
+				-- (Roblox odds rule: a number for every outcome; whole numbers stay short, the rest keep their decimals)
+				percentLabels[n].Text = percent == math.floor(percent) and string.format("%d%%", percent)
+					or percent >= 1 and string.format("%.1f%%", percent) or string.format("%.2f%%", percent)
+			end
+			if not left then
+				pityLine.Text = ""
+			elseif pity then
+				pityLine.Text = "Next hatch: Legendary or better for sure"
+			else
+				pityLine.Text = string.format("Legendary or better for sure within %d hatches", left)
+			end
+		end
+		refreshOdds()
+		table.insert(eggLinks, player:GetAttributeChangedSignal("PetPity_" .. egg.Id):Connect(refreshOdds))
+		local function hatchThree(pay)
+			local ok, result = Remotes.HatchEgg:InvokeServer(egg.Id, 3, pay)
 			if ok and type(result) == "table" and result[1] then
 				-- the rarest of the three gets the reveal, the line names all three
 				local names = {}
@@ -251,41 +286,43 @@ local function buildEggs()
 					indexGold += pet.indexGold or 0
 				end
 				local best = result[1]
-				local chance = 0
-				for _, ch in egg.Chances do
-					if ch[1] == best.kind then
-						chance = ch[2] / total * 100
-					end
-				end
 				message.Text = "Hatched: " .. table.concat(names, ", ") .. (indexGold > 0 and (" · Pet Index +" .. indexGold .. " gold") or "")
 				message.TextColor3 = Ui.GOLD
-				task.spawn(showReveal, egg, best, chance)
+				task.spawn(showReveal, egg, best, best.chance or 0)
 			else
 				message.Text = (type(result) == "string" and result) or "Can't hatch"
 				message.TextColor3 = Ui.BAD
 			end
-		end)
-		hatch.Activated:Connect(function()
-			local ok, result = Remotes.HatchEgg:InvokeServer(egg.Id)
+		end
+		local function hatchOne(pay)
+			local ok, result = Remotes.HatchEgg:InvokeServer(egg.Id, 1, pay)
 			if ok then
-				local chance = 0
-				for _, c in egg.Chances do
-					if c[1] == result.kind then
-						chance = c[2] / total * 100
-					end
-				end
 				message.Text = ""
 				if (result.indexGold or 0) > 0 then
 					-- a new kind: what the Pet Index paid for it
 					message.Text = string.format("New for your Pet Index: +%d gold, +%d gems", result.indexGold, result.indexGems or 0)
 					message.TextColor3 = Ui.GOLD
 				end
-				task.spawn(showReveal, egg, result, chance)
+				task.spawn(showReveal, egg, result, result.chance or 0)
 			else
 				message.Text = result or "Can't hatch"
 				message.TextColor3 = Ui.BAD
 			end
+		end
+		hatch.Activated:Connect(function()
+			hatchOne(nil)
 		end)
+		hatch3.Activated:Connect(function()
+			hatchThree(nil)
+		end)
+		if gems then
+			gemHatch.Activated:Connect(function()
+				hatchOne("Gems")
+			end)
+			gemHatch3.Activated:Connect(function()
+				hatchThree("Gems")
+			end)
+		end
 	end
 end
 

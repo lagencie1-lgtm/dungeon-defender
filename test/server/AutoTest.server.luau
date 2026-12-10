@@ -422,6 +422,48 @@ step("knockback can't hold a monster", function()
 	assert((boss.knockLeft or 0) == 0, "a boss got pushed by a hero")
 end)
 
+-- gem hatching and pity (Lemp 2026-12-10, paid summons): the odds on screen add up to 100, the pity hatch is a sure
+-- Legendary or better and resets the count, and gems are refused where paid random items are restricted
+step("egg odds and pity", function()
+	local PetService = require(Server.PetService)
+	for _, egg in Config.Eggs do
+		for _, pity in { false, true } do
+			local sum = 0
+			for _, c in Config.EggOdds(egg, pity) do
+				sum += c[2]
+				assert(not pity or c[2] == 0 or Config.Pets[c[1]].Rarity >= Config.EggPityRarity, "pity odds hold a low pet")
+			end
+			assert(math.abs(sum - 100) < 0.001, egg.Id .. " odds add up to " .. sum)
+		end
+	end
+	local profile = DataService.Get(player)
+	local gold, gems, restricted = profile.Gold, profile.Gems, player:GetAttribute("PaidRandomRestricted")
+	profile.Gold += 1000
+	profile.PetPity = profile.PetPity or {}
+	profile.PetPity.ForestEgg = Config.Eggs[1].PityAt - 1
+	local ok, pet = PetService.Hatch(player, "ForestEgg")
+	assert(ok, tostring(pet))
+	assert(Config.Pets[pet.kind].Rarity >= Config.EggPityRarity and pet.pity, "the pity hatch gave " .. pet.kind)
+	assert(profile.PetPity.ForestEgg == 0, "pity did not reset")
+	player:SetAttribute("PaidRandomRestricted", true)
+	profile.Gems += 1000
+	assert(not PetService.Hatch(player, "ForestEgg", "Gems"), "gems hatched in a restricted country")
+	player:SetAttribute("PaidRandomRestricted", false)
+	local done, second = PetService.Hatch(player, "ForestEgg", "Gems")
+	assert(done, "gem hatch: " .. tostring(second))
+	local expected = gems + 1000 - Config.Eggs[1].GemPrice + (pet.indexGems or 0) + (second.indexGems or 0)
+	assert(profile.Gems == expected, "gem hatch cost: " .. profile.Gems .. " gems left, expected " .. expected)
+	-- leave the save as it was (the pets the test hatched go again)
+	for i = #profile.Pets, 1, -1 do
+		if profile.Pets[i].id == pet.id or profile.Pets[i].id == second.id then
+			table.remove(profile.Pets, i)
+		end
+	end
+	profile.Gold, profile.Gems = gold, gems
+	player:SetAttribute("PaidRandomRestricted", restricted)
+	log("pity pet", pet.kind, "gem pet", second.kind)
+end)
+
 -- the Baby Dragon follows the test player, for the pet look check
 step("equip baby dragon", function()
 	local ArtService = require(Server.ArtService)

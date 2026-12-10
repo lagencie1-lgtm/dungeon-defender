@@ -189,17 +189,40 @@ Config.Pets = {
 	VoidDrake = { Name = "Void Drake", Rarity = 6, Stat = "Command", Bonus = 14, Color = Color3.fromRGB(70, 40, 130), Shape = "Dragon" },
 }
 -- the chances are shown in the game before buying (with a picture of every pet)
+-- Gem hatching (Lemp 2026-12-10: paid summons are allowed, "make it better than those games"). GemPrice = the same
+-- egg for gems (gems are sold for Robux, so this is a Roblox "paid random item": the exact odds stay on screen before
+-- every hatch, and players whose country restricts paid random items (PolicyService) get only the gold price).
+-- Pity: PityAt hatches of one egg without a Legendary or better make the next one a sure Legendary or better (the odds
+-- on screen switch to that roll). Gold and gem hatches both count, so free players get the same guarantee.
+-- No luck potions, no timers, no egg that goes away.
+Config.EggPityRarity = 5
 Config.Eggs = {
-	{ Id = "ForestEgg", Name = "Forest Egg", Price = 600, Color = Color3.fromRGB(120, 200, 100),
+	{ Id = "ForestEgg", Name = "Forest Egg", Price = 600, GemPrice = 30, PityAt = 150, Color = Color3.fromRGB(120, 200, 100),
 		Chances = { { "Slimey", 38 }, { "Leafling", 33 }, { "Stonepup", 14 }, { "MossKitten", 8 }, { "Glowbug", 5 },
 			{ "MiniGolem", 1.7 }, { "BabyDragon", 0.25 }, { "StarUnicorn", 0.05 } } },
-	{ Id = "MagmaEgg", Name = "Magma Egg", Price = 1500, Color = Color3.fromRGB(255, 110, 40),
+	{ Id = "MagmaEgg", Name = "Magma Egg", Price = 1500, GemPrice = 60, PityAt = 100, Color = Color3.fromRGB(255, 110, 40),
 		Chances = { { "Stonepup", 40 }, { "EmberFox", 34 }, { "Glowbug", 15 }, { "MiniGolem", 8.8 }, { "BabyDragon", 2 },
 			{ "Phoenix", 0.2 } } },
-	{ Id = "CrystalEgg", Name = "Crystal Egg", Price = 4000, Color = Color3.fromRGB(150, 210, 255),
+	{ Id = "CrystalEgg", Name = "Crystal Egg", Price = 4000, GemPrice = 100, PityAt = 60, Color = Color3.fromRGB(150, 210, 255),
 		Chances = { { "MossKitten", 40 }, { "CrystalOwl", 36 }, { "MiniGolem", 18 }, { "BabyDragon", 4.6 },
 			{ "StarUnicorn", 1 }, { "VoidDrake", 0.4 } } },
 }
+-- the odds of one hatch: { { kind, percent } } adding up to 100. pity = true: only the Legendary-or-better entries,
+-- scaled to 100 (what the pity hatch rolls). The server rolls and the screen shows from this same list.
+function Config.EggOdds(egg, pity)
+	local list, total = {}, 0
+	for _, c in egg.Chances do
+		if not pity or Config.Pets[c[1]].Rarity >= Config.EggPityRarity then
+			total += c[2]
+		end
+	end
+	for _, c in egg.Chances do
+		local sure = not pity or Config.Pets[c[1]].Rarity >= Config.EggPityRarity
+		table.insert(list, { c[1], sure and c[2] / total * 100 or 0 })
+	end
+	return list
+end
+
 Config.PetMaxLevel = 10
 Config.PetXpPerLevel = 60 -- pet xp per level (pets get 1 xp per enemy defeated)
 Config.PetEvolveGold = 2500

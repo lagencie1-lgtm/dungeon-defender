@@ -40,6 +40,7 @@ local function defaultProfile()
 		Gold = 0, -- earned only by playing, never bought
 		Scrap = 0, -- from salvaging gear
 		PetDust = 0, -- from recycling spare pets; buys a pet of your choice (never sold)
+		PetPity = {}, -- [eggId] = hatches of that egg since its last Legendary or better (Config.Eggs PityAt)
 		Items = {}, -- the backpack: a list of items (see shared/Items)
 		Gear = {}, -- [slot] = id of the equipped item
 		Heroes = {}, -- [heroId] = { Level, Xp, Points = { Power, Vitality, Command, Engineering } }

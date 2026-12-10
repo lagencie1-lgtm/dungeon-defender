@@ -671,3 +671,22 @@
 - fix: Cool the shadows and concentrate the strongest orange bounce along the lava banks. Dim crystals beside bends and reserve the brightest highlights for enemy heads and defender silhouettes.
 - fix: Build one oversized fortress gatehouse opposite spawn, with a stepped basalt profile and a pair of tall iron supports. Cluster nearby props against its base and clear the space in front so the silhouette reads from spawn.
 
+
+## beauty11 (2026-12-10 02:53, blind Codex judge, gpt-6.2-sol medium, mean of 2 runs)
+
+| Map | ground | landmarks | edges | foliage_props | light | colour | readability | overall | grade (weakest) |
+|---|---|---|---|---|---|---|---|---|---|
+| Magma Fortress | 4.0 | 4.0 | 3.0 | 4.0 | 4.0 | 5.0 | 5.0 | 4.0 | **3.0** |
+
+**Magma Fortress**, weakest: edges
+- flaw: Picture 3, across the top and right edges: the fort sits in a bowl of brown rock and red lava with no clear cliff silhouette or distant architecture. The overview makes it feel like a boxed-in arena.
+- flaw: Picture 2, across the right half: a broad patch of mottled brown ground meets the pale road at a hard seam. The verge has little texture or debris to tie the two surfaces together.
+- flaw: Picture 5, at the portal approach: ordinary brick walls and red crystal clusters frame the lane, but the destination has no distinctive silhouette at phone scale.
+- flaw: Picture 1, around the central junction: orange crystals, lava and orange figures compete for the same bright accents. Monsters and defenders are hard to pick out in one glance.
+- flaw: Picture 4, along the lane and across the right-hand ground: paving, walls and terrain are lit at much the same intensity. The lava barely shapes the light on nearby stone.
+- fix: Build two or three layers of broken basalt cliffs around the perimeter. Place a ruined rampart across the upper rim visible in the overview and fade the farthest rock into smoky red haze.
+- fix: Paint the lane in broad, readable patches of warm gray and add a dark basalt shoulder. Break up the seam with ash drifts and chipped stones clustered at corners and wall bases.
+- fix: Give the portal a tall, broken obsidian arch with a cool violet core and two broad buttresses. Keep the final stretch of road visually quiet so the arch reads from the overview.
+- fix: Group crystals at fissures and wall bases, and darken the clusters closest to the lane. Give monsters and defenders distinct silhouettes and contrasting value accents that hold up at phone scale.
+- fix: Light the lane from one side with cool overhead light. Add warm bounce only to surfaces facing lava and deepen the contact shadows beneath walls, props and defenders.
+

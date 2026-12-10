@@ -192,3 +192,8 @@ Kept beauty10b. Gains are within the judge's spread (half a point); none of the 
 whatever stands on the rise: the judge now names "a near-continuous ring of similar red crystals and dark rock", i.e.
 the massed spires on the rise and the rim, not the bare slope.
 Tests: map tour PASS (beauty10b), autotest done without script errors, ground test PASS 0 of 5705.
+
+Round 7b (2026-12-10): Magma's rim spires thinned to fewer groups with wide gaps (15 instead of about 40 on the rise),
+take beauty11: Magma 3 (edges 3, ground 4 vs 4.5): no better, dropped. The judge's complaint moved from the
+spire ring to "no clear cliff silhouette or distant architecture": Magma's edges need a silhouette (a new landmark
+model or a much taller cliff wall), not less clutter.

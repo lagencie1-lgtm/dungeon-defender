@@ -1,1 +1,3 @@
 - skin WinterHeart: views sheet by gpt-6.2-sol (medium) from tower_frost_l3/views_sheet.png
+- 2026-12-10 17:30 WinterHeart tower_frost_l3 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260c8-403a-7ef7-83fe-c1d9b3e29868 model 01a260ca-28e2-7e54-b51d-d88f7e3e5a2a -> tripo.glb
+- game-ready: KIT tripo tris 19508 texture (4096, 4096) scale 10.83 size (7.258, 7.956, 10.83); MUZZLE Vector3.new(-0.00, 8.82, 0.00) TOP [0.01, 10.83, -0.36] HEIGHT 10.83; 20038 tris

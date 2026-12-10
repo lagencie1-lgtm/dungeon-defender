@@ -1,0 +1,56 @@
+{
+ "tower_frost_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.3,
+    "framing": 6.0,
+    "shape": 5.7,
+    "colour": 7.0
+   },
+   "total": 25.0,
+   "flaws": [
+    "The crystal reads as a leaning shard at the gameplay angle and almost edge-on in the side views. Deepen the notch, round out both lobes, and give the crystal enough depth for the heart silhouette to hold as it turns.",
+    "The tower sits low in the gameplay frame, with a large gap above the crystal, and the steep view lets the snow cap crowd the banner. Recenter the tower, tighten the crop, and lower the camera slightly so the full base and crystal stay visible while the snowflake reads at phone size.",
+    "The crystal looks like matte lavender stone, and its white-gold filigree fades into the pale facets. Paint in stronger pink-violet facet separation and crisp icy edge highlights, then add a narrow warm shadow beneath the filigree to keep it legible."
+   ]
+  }
+ },
+ "tower_frost_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 5.3,
+    "framing": 6.3,
+    "shape": 5.3,
+    "colour": 6.7
+   },
+   "total": 23.6,
+   "flaws": [
+    "At the phone camera angle the crown reads as a blunt lump. Raise and sharpen the main crystal tip, carve a clear notch beside it, and lower the nearest shard so the crown still has a distinct silhouette from above.",
+    "The phone view hides the banner and puts the main collar jewel off to the side. Rotate the model so the banner and jewel face the gameplay camera in a slight three-quarter view.",
+    "The crystal goes muddy blue-grey in shadow, where the filigree nearly disappears. Shift those shadows toward pink-violet and brighten and widen the main white-gold strokes until they read at 360 px."
+   ]
+  }
+ },
+ "tower_frost_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.3,
+    "framing": 7.0,
+    "shape": 6.0,
+    "colour": 7.0
+   },
+   "total": 26.3,
+   "flaws": [
+    "The heart loses its outline at the gameplay angle and disappears behind the tall shards in the side views. Deepen the notch between its lobes, give the heart more depth, and move the tallest shards outward and slightly lower.",
+    "The crown sits almost flush against the pedestal, collapsing the silhouette into one continuous mass. Lift the crown slightly and recess its central support so a clean shadow gap reads from the game camera.",
+    "The heart, banner, and filigree all catch similar chalky highlights, which weakens the focal point. Give the heart crisp white facet edges and pale violet midtones, push the outer shards toward deeper raspberry, and warm the filigree shadows to champagne gold."
+   ]
+  }
+ }
+}

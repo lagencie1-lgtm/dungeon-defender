@@ -1,1 +1,3 @@
 - skin BlizzardCrystal: views sheet by gpt-6.2-sol (medium) from tower_frost_l3/views_sheet.png
+- 2026-12-10 17:24 BlizzardCrystal tower_frost_l3 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260c2-dcb2-79aa-83da-380b46ca0052 model 01a260c4-8b9a-7576-a630-96a7f9a1d164 -> tripo.glb
+- game-ready: KIT tripo tris 19922 texture (4096, 4096) scale 10.83 size (6.917, 8.085, 10.83); MUZZLE Vector3.new(-0.00, 8.80, 0.00) TOP [-0.03, 10.83, -0.39] HEIGHT 10.83; 20362 tris

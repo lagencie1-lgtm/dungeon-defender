@@ -1,0 +1,56 @@
+{
+ "tower_frost_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.7,
+    "framing": 5.7,
+    "shape": 7.0,
+    "colour": 6.0
+   },
+   "total": 25.4,
+   "flaws": [
+    "The phone camera hides the main snowflake banner, leaving a tiny side emblem to carry the tower\u2019s identity. Rotate the model so the banner faces the default camera and enlarge the side snowflakes for oblique views.",
+    "The crystal reads as dull blue stone at phone size. Brighten the cyan on the broad facets, sharpen the pale edges, and concentrate frosted white at the tip.",
+    "The tower sits low in the frame, and the steep camera angle makes the crystal look stubby. Raise the camera target, tighten the crop, and extend the crystal tip so the silhouette reads taller while keeping the whole base visible."
+   ]
+  }
+ },
+ "tower_frost_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.3,
+    "framing": 5.7,
+    "shape": 6.7,
+    "colour": 6.0
+   },
+   "total": 25.7,
+   "flaws": [
+    "The main crystal reads as a blunt lump from the game camera. Sharpen its apex and the tips of the two largest side shards, then deepen the gaps between them so each point survives at phone size.",
+    "The tower sits too low in the frame and leaves nearly a third of the image empty above it. Raise the camera target and tighten the orthographic crop while keeping every base ornament inside the frame.",
+    "The crystal reads as chalky blue stone because the frost washes across broad faces and the facets have similar values. Keep the brightest white at the tips, paint clearer cyan faces with deeper blue on the shadow sides, and add thin icy highlights along the major facet edges."
+   ]
+  }
+ },
+ "tower_frost_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 6.7,
+    "shape": 7.0,
+    "colour": 6.0
+   },
+   "total": 26.7,
+   "flaws": [
+    "At the game camera angle, the near ice shard hides part of the central orb and its rings. Move the tall shards slightly outward and raise the orb enough to keep its silhouette and front ring visible at phone size.",
+    "At 90\u00b0 and 270\u00b0, the crown collapses into a narrow stack of overlapping shards above a wide base. Stagger the shard pairs front to back and move the smaller shards off the arch plane to give the crown depth.",
+    "The ice reads as dusty blue stone, and broad cream highlights wash out the gold. Paint clearer pale cyan facet faces and crisp frost-white tips, then restore warm amber midtones to the gold bands and scrollwork."
+   ]
+  }
+ }
+}

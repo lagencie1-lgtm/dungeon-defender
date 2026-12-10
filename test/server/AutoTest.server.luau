@@ -715,6 +715,9 @@ step("summon odds, pity and stars", function()
 		return 0
 	end
 	assert(chance("Ember", "PhoenixCannon") > chance("Ember", "StarfallRanger"), "a featured Mythic is not more likely")
+	assert(Units.LookName("VolleyRanger", "tower_ranger_l2") == "tower_ranger_l2_volleyranger", "Legendary look name")
+	assert(Units.LookName("KeenRanger", "tower_ranger_l2") == nil and Units.BannerModel("KeenRanger") == "unit_banner_rare",
+		"a Rare unit should carry the rarity banner, not its own look")
 	assert(math.abs(chance("Hall", "PhoenixCannon") - chance("Hall", "StarfallRanger")) < 1e-9, "the Hall favours a unit")
 
 	local profile = DataService.Get(player)

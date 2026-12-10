@@ -270,6 +270,26 @@ function Units.Stats(stats, unitId, stars)
 	return out
 end
 
+-- Looks (Lemp 2026-12-10, decision card "Big looks for top units"): a Legendary or Mythic unit has its own model of
+-- every level, "<level look>_<unit id in lower case>" (tower_ranger_l2_volleyranger), made with Tripo + Codex like the
+-- themed skins: the same height, footing, archer spots and muzzles as the level look. Rare and Epic units keep the
+-- defender's look and carry a painted rarity banner on the plinth (the mastery banner's spot). A look that is not
+-- uploaded yet is simply not shown: the unit then looks like its defender.
+Units.Banners3D = { [3] = "unit_banner_rare", [4] = "unit_banner_epic" }
+
+function Units.LookName(unitId, levelLook)
+	local unit = unitId and Units.ById[unitId]
+	if not unit or not levelLook or unit.Rarity < Units.LegendRarity then
+		return nil
+	end
+	return levelLook .. "_" .. string.lower(unit.Id)
+end
+
+function Units.BannerModel(unitId)
+	local unit = unitId and Units.ById[unitId]
+	return unit and Units.Banners3D[unit.Rarity] or nil
+end
+
 -- the units of one defender, in rarity order
 function Units.For(base)
 	local out = {}

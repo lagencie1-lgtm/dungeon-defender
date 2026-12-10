@@ -294,6 +294,13 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 			name = plain .. "_" .. theme
 			skinTheme = theme
 		end
+		-- a Legendary or Mythic unit wears its own look of this level once its model is in (Lemp 2026-12-10, card:
+		-- "Big looks for top units"; shared/Units LookName: same height, footing and muzzles as the level look)
+		local unitLook = Units.LookName(model:GetAttribute("Unit"), plain)
+		if unitLook and ArtService.Model(unitLook) then
+			name = unitLook
+			skinTheme = nil
+		end
 	end
 	local template = name and ArtService.Model(name)
 	if not template or not height then
@@ -442,10 +449,13 @@ setMasteryMark = function(model, t)
 	local tier = model:GetAttribute("Mastery") or 0
 	local info = MASTERY.Tiers[tier]
 	-- (a wall across the path has no banner spot yet: shared/Mastery hides its tiers too)
-	if not info or t.wall or masteryLookName(t.type, t.level, tier) then
+	if t.wall or (info and masteryLookName(t.type, t.level, tier)) then
 		return
 	end
-	local template = ArtService.Model(info.Model)
+	-- no mastery banner: a Rare or Epic unit's painted rarity banner stands on the same spot (Lemp 2026-12-10, card;
+	-- shared/Units Banner). A mastery banner, earned by play, wins the spot
+	local unitBanner = not info and Units.BannerModel(model:GetAttribute("Unit"))
+	local template = (info and ArtService.Model(info.Model)) or (unitBanner and ArtService.Model(unitBanner))
 	if not template then
 		return
 	end

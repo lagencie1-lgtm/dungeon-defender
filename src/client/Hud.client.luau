@@ -19,6 +19,7 @@ local ShopLooks = require(script.Parent.ShopLooks)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Mastery = require(ReplicatedStorage.Shared.Mastery)
+local Units = require(ReplicatedStorage.Shared.Units)
 local MarketplaceService = game:GetService("MarketplaceService")
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
@@ -320,7 +321,7 @@ for i, towerType in Config.TowerOrder do
 	local b = button({ Name = "Tower_" .. towerType, Size = UDim2.fromOffset(BUTTON_W, 100), Text = "", LayoutOrder = i,
 		Parent = towerBar }) -- (named: the tutorial makes the Ranger card glow)
 	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
-	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
+	local nameLabel = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
 	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
 		Text = info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp",
 		TextColor3 = Ui.MANA, Parent = b })
@@ -336,7 +337,33 @@ for i, towerType in Config.TowerOrder do
 	local unlockMap = info.UnlockMap and Config.Maps[info.UnlockMap]
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
 		Text = unlockMap and unlockMap.Name or "", TextColor3 = Ui.GOLD, ZIndex = 5, Parent = lock })
-	towerButtons[towerType] = { button = b, cost = cost, lock = lock }
+	towerButtons[towerType] = { button = b, cost = cost, lock = lock, name = nameLabel }
+end
+
+-- the unit on each build card (Summon screen, shared/Units): its name in its rarity's colour and a rim in that colour;
+-- no unit = the plain defender as before
+do
+	local function refreshSquadCards()
+		for towerType, card in towerButtons do
+			local unit = Units.ById[player:GetAttribute("Squad_" .. towerType) or ""]
+			card.name.Text = unit and unit.Name or Config.Towers[towerType].DisplayName
+			card.name.TextColor3 = unit and Items.Rarities[unit.Rarity].Color or Color3.new(1, 1, 1)
+			local rim = card.button:FindFirstChildOfClass("UIStroke")
+			if rim then
+				if not card.rimColor then
+					card.rimColor, card.rimThickness = rim.Color, rim.Thickness
+				end
+				rim.Color = unit and Items.Rarities[unit.Rarity].Color or card.rimColor
+				rim.Thickness = unit and 3 or card.rimThickness
+			end
+		end
+	end
+	refreshSquadCards()
+	player.AttributeChanged:Connect(function(name)
+		if string.sub(name, 1, 6) == "Squad_" then
+			refreshSquadCards()
+		end
+	end)
 end
 
 local function isUnlocked(towerType)
@@ -1409,6 +1436,9 @@ local function refreshPlayer()
 	local tokens = player:GetAttribute("LastTokens") or 0
 	endGems.Text = "+" .. (player:GetAttribute("LastReward") or 0) .. " gems"
 		.. (tokens > 0 and ("  ·  +" .. tokens .. (tokens == 1 and " theme token" or " theme tokens")) or "")
+	-- (and free summons for the Summon screen, shared/Units ScrollsPerWin)
+	local scrolls = tokens > 0 and (player:GetAttribute("LastScrolls") or 0) or 0
+	endGems.Text ..= scrolls > 0 and ("  ·  +" .. scrolls .. (scrolls == 1 and " scroll" or " scrolls")) or ""
 
 	local json = player:GetAttribute("Owned")
 	if json then
@@ -1846,9 +1876,12 @@ local function refreshInfo()
 	local info = Config.Towers[towerType]
 	local level = selected:GetAttribute("Level")
 	local branchId = selected:GetAttribute("Branch")
-	local stats = Config.TowerStats(towerType, level, branchId)
+	-- (a summoned unit: its own numbers and stars, and its name in its rarity's colour, shared/Units)
+	local unit = Units.ById[selected:GetAttribute("Unit") or ""]
+	local stats = Units.Stats(Config.TowerStats(towerType, level, branchId), unit and unit.Id, selected:GetAttribute("Stars"))
 	local branch = Config.TowerBranch(towerType, branchId)
-	infoTitle.Text = (branch and branch.Name or info.DisplayName) .. "  Lv " .. level
+	infoTitle.Text = (branch and branch.Name or (unit and unit.Name) or info.DisplayName) .. "  Lv " .. level
+	infoTitle.TextColor3 = unit and Items.Rarities[unit.Rarity].Color or Color3.new(1, 1, 1)
 	local broken = info.OnPath and selected:GetAttribute("Broken") == true
 	if broken then
 		local rebuilding = selected:GetAttribute("Rebuilding") == true

@@ -665,6 +665,117 @@ step("tower target choice", function()
 	model:Destroy()
 	log("target choice: First, Strongest, Flying pick right")
 end)
+-- Summoned defenders (shared/Units, Lemp 2026-12-10: paid summons "better than those games"): the odds on screen add
+-- up to 100 on every banner and pity, pity summons give only what they promise and reset, featured units come more
+-- often, no unit is weaker than its plain defender, copies add stars then pay Crests, every summon pays a Crest, gem
+-- summons are refused where paid random items are restricted (Scrolls still work), the build card takes the unit
+step("summon odds, pity and stars", function()
+	local Units = require(game:GetService("ReplicatedStorage").Shared.Units)
+	local UnitService = require(Server.UnitService)
+	local traits = { Burn = true, Chill = true, Splash = true, Chain = true, Stun = true, Overcharge = true }
+	local seen = {}
+	for _, unit in Units.List do
+		assert(not seen[unit.Id], "two units named " .. unit.Id)
+		seen[unit.Id] = true
+		assert(Config.Towers[unit.Base], unit.Id .. " builds on an unknown defender")
+		assert(unit.Rarity >= 3 and unit.Rarity <= 6, unit.Id .. " has rarity " .. unit.Rarity)
+		assert(not unit.Trait or traits[unit.Trait.Kind], unit.Id .. " has an unknown trait")
+		for level, plain in Config.Towers[unit.Base].Levels do
+			local better = Units.Stats(plain, unit.Id, 1)
+			for _, k in { "Damage", "Range", "Health", "Chains", "BurnDps", "Radius", "SlowTime", "BossBonus" } do
+				assert(not plain[k] or better[k] >= plain[k] - 0.051, unit.Id .. " level " .. level .. " has less " .. k)
+			end
+			assert(not plain.Cooldown or better.Cooldown <= plain.Cooldown + 0.0051, unit.Id .. " shoots slower")
+			assert(not plain.Slow or better.Slow <= plain.Slow + 0.0051, unit.Id .. " slows less")
+			local five = Units.Stats(plain, unit.Id, 5)
+			assert((five.Damage or five.Health or 0) > (better.Damage or better.Health or 0), unit.Id .. ": stars add nothing")
+		end
+	end
+	for _, banner in Units.Banners do
+		for _, id in banner.Featured do
+			assert(Units.ById[id], banner.Id .. " features an unknown unit " .. id)
+		end
+		for _, pity in { false, "Legend", "Mythic" } do
+			local sum = 0
+			for _, entry in Units.Odds(banner.Id, pity or nil) do
+				sum += entry[2]
+				local rarity = Units.ById[entry[1]].Rarity
+				assert(pity ~= "Legend" or entry[2] == 0 or rarity >= Units.LegendRarity, "Legendary pity holds " .. entry[1])
+				assert(pity ~= "Mythic" or entry[2] == 0 or rarity >= Units.MythicRarity, "Mythic pity holds " .. entry[1])
+			end
+			assert(math.abs(sum - 100) < 0.001, banner.Id .. " odds add up to " .. sum)
+		end
+	end
+	local function chance(bannerId, id)
+		for _, entry in Units.Odds(bannerId) do
+			if entry[1] == id then
+				return entry[2]
+			end
+		end
+		return 0
+	end
+	assert(chance("Ember", "PhoenixCannon") > chance("Ember", "StarfallRanger"), "a featured Mythic is not more likely")
+	assert(Units.LookName("VolleyRanger", "tower_ranger_l2") == "tower_ranger_l2_volleyranger", "Legendary look name")
+	assert(Units.LookName("KeenRanger", "tower_ranger_l2") == nil and Units.BannerModel("KeenRanger") == "unit_banner_rare",
+		"a Rare unit should carry the rarity banner, not its own look")
+	assert(math.abs(chance("Hall", "PhoenixCannon") - chance("Hall", "StarfallRanger")) < 1e-9, "the Hall favours a unit")
+
+	local profile = DataService.Get(player)
+	local saved = { Units = profile.Units, Squad = profile.Squad, UnitPity = profile.UnitPity, Scrolls = profile.Scrolls,
+		Crests = profile.Crests, Gems = profile.Gems, restricted = player:GetAttribute("PaidRandomRestricted") }
+	profile.Units, profile.Squad, profile.UnitPity = {}, {}, { Legend = Units.PityLegend - 1, Mythic = 0 }
+	profile.Scrolls, profile.Crests = 1, 0
+	local ok, results = UnitService.Summon(player, "Hall", 1, "Scrolls")
+	assert(ok, tostring(results))
+	assert(Units.ById[results[1].kind].Rarity >= Units.LegendRarity and results[1].pity == "Legend", "the pity summon gave " .. results[1].kind)
+	local mythic = Units.ById[results[1].kind].Rarity >= Units.MythicRarity
+	assert(profile.UnitPity.Legend == 0 and profile.UnitPity.Mythic == (mythic and 0 or 1), "pity counts after a pity summon: "
+		.. profile.UnitPity.Legend .. ", " .. profile.UnitPity.Mythic)
+	assert(profile.Scrolls == 0 and profile.Crests == Units.CrestsPerSummon, "a summon paid " .. profile.Crests .. " Crests")
+	assert(not UnitService.Summon(player, "Hall", 1, "Scrolls"), "summoned with no Scrolls left")
+	profile.UnitPity.Mythic = Units.PityMythic - 1
+	profile.Gems = Units.TenGems
+	player:SetAttribute("PaidRandomRestricted", true)
+	assert(not UnitService.Summon(player, "Hall", 10, "Gems"), "gems summoned in a restricted country")
+	player:SetAttribute("PaidRandomRestricted", false)
+	local done, ten = UnitService.Summon(player, "Frost", 10, "Gems")
+	assert(done and #ten == 10, "ten gem summons: " .. tostring(ten))
+	assert(profile.Gems == 0, "ten summons left " .. profile.Gems .. " gems")
+	assert(Units.ById[ten[1].kind].Rarity == Units.MythicRarity, "the Mythic pity summon was missing (best: " .. ten[1].kind .. ")")
+	-- copies: stars up to the top, then Crests
+	local crests, paid = profile.Crests, 0
+	local last
+	for _ = 1, Units.MaxStars + 1 do
+		last = UnitService.Give(player, "KeenRanger")
+		paid += last.crests or 0
+	end
+	assert(last.stars == Units.MaxStars and last.crests == Units.SpareCrests[3], "a spare copy at full stars paid nothing")
+	assert(paid > 0 and profile.Crests == crests + paid, "the spare copies' Crests were not added")
+	local copies = 0
+	for _, copy in profile.Units do
+		copies += copy.kind == "KeenRanger" and 1 or 0
+	end
+	assert(copies == 1, "copies of one unit were kept apart: " .. copies)
+	-- the build card: the first unit of a defender goes on it; the panel's choice sticks; a fixed-price buy works
+	assert(UnitService.SetSquad(player, "Ranger", last.id), "could not put the Keen Ranger on its card")
+	local kind, stars = UnitService.SquadUnit(player, "Ranger")
+	assert(kind == "KeenRanger" and stars == Units.MaxStars, "the Ranger card builds " .. tostring(kind))
+	assert(player:GetAttribute("Squad_Ranger") == "KeenRanger", "the build bar was not told")
+	assert(not UnitService.SetSquad(player, "Ballista", last.id), "a Ranger unit went on the Ballista card")
+	profile.Crests = Units.CrestPrice[6]
+	assert(UnitService.Buy(player, "WinterHeart", "Crests") and profile.Crests == 0, "a Crest buy failed")
+	log("summons: pity", results[1].kind, "ten best", ten[1].kind, "card", kind, stars)
+	-- leave the save as it was
+	for k, v in saved do
+		if k ~= "restricted" then
+			profile[k] = v
+		end
+	end
+	player:SetAttribute("PaidRandomRestricted", saved.restricted)
+	DataService.Publish(player)
+	UnitService.Publish(player)
+end)
+
 -- (on the placed defenders, once, right after placeTowers in the first run below)
 local targetsChecked = false
 local function checkTargets()

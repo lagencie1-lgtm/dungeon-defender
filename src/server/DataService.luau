@@ -8,6 +8,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local Units = require(ReplicatedStorage.Shared.Units)
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
@@ -45,6 +46,13 @@ local function defaultProfile()
 		Heroes = {}, -- [heroId] = { Level, Xp, Points = { Power, Vitality, Command, Engineering } }
 		SelectedHero = "Swordmaster",
 		TowerKills = {}, -- [towerType] = kills its towers landed (tower mastery, Config.TowerMastery)
+		-- summonable defenders (shared/Units, UnitService): copies, the build card each one sits on, the shared pity,
+		-- free summons (Scrolls: from map wins, never sold; new and old saves start with Units.WelcomeScrolls) and Crests
+		Units = {},
+		Squad = {},
+		UnitPity = { Legend = 0, Mythic = 0 },
+		Scrolls = Units.WelcomeScrolls,
+		Crests = 0,
 	}
 end
 

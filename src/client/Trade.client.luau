@@ -251,7 +251,8 @@ local balance = label({ Name = "Balance", Size = UDim2.new(1, -RIGHT_X - 260, 0,
 	Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 - 26), Text = "", TextScaled = false, TextSize = 20,
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = window })
 local balanceHint = label({ Size = UDim2.new(1, -RIGHT_X - 260, 0, TEXT + 2), Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 + 2),
-	Text = "A rough guide from rarity, not a price", Font = Enum.Font.Gotham, TextScaled = false, TextSize = TEXT,
+	Text = "Guide only, not a price", -- (short: the longer line was cut off on an iPhone SE)
+	 Font = Enum.Font.Gotham, TextScaled = false, TextSize = TEXT,
 	TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = window })
 local readyButton = button({ Name = "Ready", Size = UDim2.fromOffset(230, TAP), Position = UDim2.new(1, -16, 1, -12),
 	AnchorPoint = Vector2.new(1, 1), Text = "Ready", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 22, Parent = window })

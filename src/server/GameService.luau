@@ -561,6 +561,11 @@ local function onPrompt(player, action)
 		end
 	elseif action == "Start" then
 		GameService.StartRun()
+	elseif action == "PlazaHome" then
+		local ok, why = Plaza.ToGame(player)
+		if not ok and player then
+			Remotes.Notify:FireClient(player, why, Color3.fromRGB(255, 140, 140))
+		end
 	else
 		Remotes.OpenPanel:FireClient(player, action)
 	end

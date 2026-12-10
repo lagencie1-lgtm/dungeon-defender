@@ -1146,6 +1146,32 @@ function MapBuilder.BuildOutpost(onPrompt)
 	end
 	local hub = folder("Outpost", workspace)
 	local c = Config.OutpostCenter
+	local function promptMaker(target, actionText, objectText, action, hold)
+		local p = Instance.new("ProximityPrompt")
+		p.ActionText = actionText
+		p.ObjectText = objectText
+		p.MaxActivationDistance = 12
+		p.HoldDuration = hold or 0
+		p.RequiresLineOfSight = false
+		p.Parent = target
+		p.Triggered:Connect(function(player)
+			onPrompt(player, action)
+		end)
+		return p
+	end
+	-- the Trading Plaza place builds its own bazaar instead of the Keep (server/PlazaBuilder, shared/PlazaLayout)
+	if Config.PlazaVersion == "Bazaar" and Config.PlazaPlaceId ~= 0 and game.PlaceId == Config.PlazaPlaceId then
+		local PlazaLayout = require(ReplicatedStorage.Shared.PlazaLayout)
+		TerrainBuilder.Plaza(c)
+		hub:SetAttribute("GroundTheme", "Outpost")
+		hub:SetAttribute("HubVersion", "Plaza")
+		part({ Name = "Ground", Size = Vector3.new(150, 2, 150), Position = c - Vector3.new(0, 1, 0), Transparency = 1,
+			CanCollide = false, Parent = hub })
+		walls(hub, c, PlazaLayout.Size.X + 2, PlazaLayout.Size.Y + 2)
+		require(script.Parent.PlazaBuilder).Build(hub, c, { part = part, placeModel = placeModel, onPrompt = onPrompt,
+			prompt = promptMaker })
+		return hub
+	end
 	if Config.HubVersion == "Keep" then
 		-- the Watch Keep (server/OutpostKeep, shared/HubLayout); the old meadow below stays one switch away
 		local HubLayout = require(ReplicatedStorage.Shared.HubLayout)

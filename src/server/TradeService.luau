@@ -446,6 +446,11 @@ local function request(player, targetId)
 	return true, "Asked " .. target.DisplayName
 end
 
+-- (the Plaza's stalls ask through this: BoothService)
+function TradeService.Request(player, targetId)
+	return request(player, targetId)
+end
+
 function TradeService.Open(a, b)
 	local session = { Id = HttpService:GenerateGUID(false), A = a, B = b, Offers = { [a] = {}, [b] = {} },
 		Ready = {}, Confirm = {}, Stage = "Offer", ChangedAt = os.clock() - Trade.ChangeLockSeconds, ConfirmAt = 0 }
@@ -494,6 +499,10 @@ local function action(player, kind, arg)
 		return Plaza.ToPlaza(player)
 	elseif kind == "GoGame" then
 		return Plaza.ToGame(player)
+	elseif kind == "StallShow" then
+		return require(script.Parent.BoothService).SetShow(player, arg)
+	elseif kind == "StallLeave" then
+		return require(script.Parent.BoothService).Leave(player)
 	end
 	local session = sessions[player]
 	if not session then

@@ -819,6 +819,34 @@ function TerrainBuilder.Keep(c)
 	TerrainBuilder.OutpostLooks()
 end
 
+-- the Trading Plaza (shared/PlazaLayout): a round cobbled square, a lane to the gate, meadow and hills around
+function TerrainBuilder.Plaza(c)
+	local PlazaLayout = require(ReplicatedStorage.Shared.PlazaLayout)
+	local t = terrain()
+	local rng = rngFor(7)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, 60, 0)), Vector3.new(460, 140, 460), M.Air)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, -6, 0)), Vector3.new(460, 12, 460), M.Grass)
+	local function surface(cframe, size, material)
+		t:FillBlock(cframe, size, M.Air)
+		t:FillBlock(cframe, size, material)
+	end
+	t:FillCylinder(CFrame.new(c + Vector3.new(0, -2, 0)), 4, PlazaLayout.SquareRadius, M.Air)
+	t:FillCylinder(CFrame.new(c + Vector3.new(0, -2, 0)), 4, PlazaLayout.SquareRadius, M.Cobblestone)
+	surface(CFrame.new(c + Vector3.new(0, -2, PlazaLayout.Gate.At.Z / 2)), Vector3.new(14, 4, math.abs(PlazaLayout.Gate.At.Z)),
+		M.Cobblestone)
+	for _ = 1, 22 do
+		local a = rng:NextNumber(0, math.pi * 2)
+		local d = rng:NextNumber(80, 150)
+		local h = rng:NextNumber(10, 22) * (d / 110)
+		t:FillBall(c + Vector3.new(math.cos(a) * d, h * 0.15, math.sin(a) * d), h, M.Grass)
+	end
+	for i = 0, 5 do
+		local a = i / 6 * math.pi * 2 + 0.2
+		mountain(c + Vector3.new(math.cos(a) * 240, 0, math.sin(a) * 230), rng:NextNumber(70, 100), rng:NextNumber(60, 95), M.Grass, nil)
+	end
+	TerrainBuilder.OutpostLooks()
+end
+
 -- painted looks for the Outpost's materials (while the players are in the hub)
 function TerrainBuilder.OutpostLooks()
 	local t = terrain()

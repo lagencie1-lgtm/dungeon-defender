@@ -151,12 +151,86 @@ local function ago(at)
 	return math.floor(s / 86400) .. " days ago"
 end
 
-local function fillLobby()
+-- your stall in the Trading Plaza (server/BoothService): pick up to 3 things to show on its sign
+local picker = make("Frame", { Name = "StallPicker", Size = UDim2.new(1, -24, 1, -TAP - 24), Position = UDim2.fromOffset(12, TAP + 16),
+	BackgroundColor3 = Ui.DARK, Visible = false, ZIndex = 30, Parent = lobby }, { corner(12), stroke(Ui.GOLD, 2) })
+label({ Size = UDim2.new(1, -260, 0, 30), Position = UDim2.fromOffset(12, 8 + (TAP - 30) / 2), Text = "Show on your stall (up to 3)",
+	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = picker })
+local showButton = button({ Name = "ShowThese", Size = UDim2.fromOffset(200, TAP), Position = UDim2.new(1, -8, 0, 8),
+	AnchorPoint = Vector2.new(1, 0), Text = "Show these", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 31, Parent = picker })
+Ui.evenText(showButton, 22)
+local pickGrid = grid(picker, "PickGrid", UDim2.new(1, -16, 1, -TAP - 24), UDim2.fromOffset(8, TAP + 16))
+pickGrid.ZIndex = 31
+local picked = {} -- list of keys
+local pickedAssets = {}
+local fillLobby -- (defined below)
+
+local function openPicker()
+	picker.Visible = true
+	for _, child in pickGrid:GetChildren() do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+	local ok, list = Remotes.TradeAction:InvokeServer("MyStuff")
+	picked, pickedAssets = {}, {}
+	local n = 0
+	for _, entry in ok and type(list) == "table" and list or {} do
+		if entry.CanOffer then
+			n += 1
+			local b = card(pickGrid, entry, n, nil)
+			local tick = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 28,
+				Parent = b }, { corner(10), stroke(Color3.fromRGB(110, 210, 120), 4) })
+			b.Activated:Connect(function()
+				local i = table.find(picked, entry.Key)
+				if i then
+					table.remove(picked, i)
+					table.remove(pickedAssets, i)
+					tick.Visible = false
+				elseif #picked < 3 then
+					table.insert(picked, entry.Key)
+					table.insert(pickedAssets, entry.Asset)
+					tick.Visible = true
+				end
+			end)
+		end
+	end
+end
+showButton.Activated:Connect(function()
+	local ok, why = Remotes.TradeAction:InvokeServer("StallShow", pickedAssets)
+	picker.Visible = false
+	if not ok then
+		lobbyMessage(why, Ui.BAD)
+	end
+	fillLobby()
+end)
+
+function fillLobby()
 	clear(lobbyList)
 	local ok, why = Remotes.TradeAction:InvokeServer("CanTrade")
 	lobbyNote.Text = ok and "Pick someone to trade with. Gems, gold and game passes can't be traded."
 		or ("You can't trade yet: " .. tostring(why))
 	local order = 0
+	-- your stall (Trading Plaza only): what it shows, change it, give it up
+	if player:GetAttribute("PlazaBooth") then
+		order += 1
+		local row = make("Frame", { Name = "YourStall", Size = UDim2.new(1, -10, 0, TAP + 12), BackgroundColor3 = Ui.PANEL,
+			LayoutOrder = order, ZIndex = 22, Parent = lobbyList }, { corner(10), stroke(Ui.GOLD, 2) })
+		label({ Size = UDim2.new(1, -400, 0, 30), Position = UDim2.new(0, 16, 0.5, -15), Text = "Your stall",
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
+		local change = button({ Name = "Pick", Size = UDim2.fromOffset(170, TAP), Position = UDim2.new(1, -186, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5), Text = "Pick things", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 23,
+			Parent = row })
+		Ui.evenText(change, 22)
+		local leave = button({ Name = "Leave", Size = UDim2.fromOffset(170, TAP), Position = UDim2.new(1, -8, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5), Text = "Leave stall", ZIndex = 23, Parent = row })
+		Ui.evenText(leave, 22)
+		change.Activated:Connect(openPicker)
+		leave.Activated:Connect(function()
+			Remotes.TradeAction:InvokeServer("StallLeave")
+			fillLobby()
+		end)
+	end
 	for _, other in Players:GetPlayers() do
 		if other ~= player then
 			order += 1
@@ -561,6 +635,11 @@ end)
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
 	if name == "Trade" and not lobby.Visible and not window.Visible then
 		toggleLobby()
+	elseif name == "Stall" and not window.Visible then
+		-- (a stall was just claimed or its owner tapped it: the lobby opens on the picker)
+		lobby.Visible = true
+		fillLobby()
+		openPicker()
 	end
 end)
 
@@ -580,3 +659,9 @@ Ui.Gamepad.Panel(requestCard, { default = yesButton, close = function()
 	requestCard.Visible = false
 	Remotes.TradeAction:InvokeServer("Answer", false)
 end })
+Ui.Gamepad.Panel(picker, { default = showButton })
+lobby:GetPropertyChangedSignal("Visible"):Connect(function()
+	if not lobby.Visible then
+		picker.Visible = false
+	end
+end)

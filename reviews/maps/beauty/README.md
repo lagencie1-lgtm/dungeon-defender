@@ -155,3 +155,21 @@ edge change: judge spread. What holds the grades now: edges (Magma's crater rim 
 Forest's even treeline), colour on the Forest (lime foliage vs orange masonry vs violet), and on the Caves the cyan
 channels and purple dividers cutting the road, and the grey spawn floor.
 Tests: map tour PASS (beauty6, beauty6b), autotest done without script errors, ground test PASS 0 of 5706.
+
+## Round 6 (2026-12-10, code only; the three options in order, each judged blind, kept only when better)
+
+| Take | What changed | Forest | Magma | Caves |
+|---|---|---|---|---|
+| beauty6/6b | round 5 (roads, canopy) | 3.5 | 3 | 3.5 |
+| beauty7 | edges: every rim row staggered (a shoulder hill at another height beside each hill); Magma's two near rows open a 34-degree gap where the run camera looks, onto the far wall with a lava fall; Magma's rise faces in ash, not red (the "rippled red stripes") | 3.5 (edges 4) | 3 | **4** |
+| beauty8 | Magma's ash rock to charcoal (`GroundLooks.ThemeTint`); Forest grass less lime, more haze; Caves darker canals and a warmer floor | 3.5 | 3 (colour 5, readability 5) | 3.5 -> Caves part dropped |
+| beauty8c | low shelves (Magma) and copses (Forest) on the rise itself | 3.5 | 3 | 4 | dropped: no gain
+| beauty9 | the kept code, judged once more | 3 | 3 | 3.5 |
+
+Kept: staggered rims and Magma's gap and lava fall, ash rise faces, charcoal rock, the Forest's calmer grass and haze.
+The same code scored half a point apart between takes (beauty8 vs beauty9), so round 6 moved the grades by about
+the judge's spread: Magma's colour and readability hold at 5 / 4.5-5 and its landmarks rose to 5; the grade is held
+by edges on all three maps. The overview shows a small field inside a broad bare rise on every map; tints and
+terrain balls do not fill it (beauty8c). It needs set pieces on the rise (wall runs, towers, ruins, cave timbers)
+or a lower overview camera.
+Tests on the final code: map tour PASS (beauty9), autotest done without script errors, ground test PASS 0 of 5706.

@@ -56,7 +56,17 @@ GroundLooks.Lift = { t_road_ash = 0.8, t_road_clay = 0.8, t_road_forest = 0.6, t
 -- (the tint multiplies a dark painting, so only a lift near white shows; beauty4 at 0.42 / 0.32 still read dark.
 -- The caves' rise walls are lifted too: from above, the navy cave wall read as "a dark expanse" beyond the floor)
 GroundLooks.ThemeLift = { Magma = { t_cobble = 0.72 }, Crystal = { t_cobble = 0.62, t_cave_wall = 0.55, t_cave_floor = 0.45 } }
+-- a whole tint per map, where a lift is not enough (round 6, 2026-12-10, blind judge beauty7 on Magma: "broad
+-- stretches of bare brown rock ... darken the broad rock surfaces toward charcoal"; Forest: "hot yellow-green highlights")
+GroundLooks.ThemeTint = {
+	Magma = { t_ash = Color3.fromRGB(104, 98, 100) },
+	Forest = { t_grass = Color3.fromRGB(150, 168, 128) },
+}
 function GroundLooks.Tint(texture, theme)
+	local whole = theme and GroundLooks.ThemeTint[theme] and GroundLooks.ThemeTint[theme][texture]
+	if whole then
+		return whole
+	end
 	local own = theme and GroundLooks.ThemeLift[theme] and GroundLooks.ThemeLift[theme][texture]
 	return GroundLooks.Colors[texture]:Lerp(Color3.new(1, 1, 1), own or GroundLooks.Lift[texture] or 0.15)
 end

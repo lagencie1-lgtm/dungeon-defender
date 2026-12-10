@@ -241,11 +241,12 @@ local function setupLighting(theme)
 		Lighting.Ambient = Color3.fromRGB(152, 146, 150)
 		Lighting.OutdoorAmbient = Color3.fromRGB(182, 175, 180)
 		Lighting.FogColor = Color3.fromRGB(150, 120, 190)
-		atmosphere.Density = 0.26
+		-- (round 6: a little more haze, so the far wood steps back behind the field)
+		atmosphere.Density = 0.31
 		atmosphere.Offset = 0.08
 		atmosphere.Color = Color3.fromRGB(222, 198, 200)
 		atmosphere.Decay = Color3.fromRGB(130, 100, 170)
-		atmosphere.Haze = 1.6
+		atmosphere.Haze = 2.2
 		atmosphere.Glare = 0.3
 	end
 	Lighting.FogStart = 120

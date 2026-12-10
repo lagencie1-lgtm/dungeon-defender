@@ -458,6 +458,7 @@ function TerrainBuilder.Magma(map, camp)
 	lane(layout, M.Sand, M.Cobblestone)
 	-- the crater rim: red cliffs with basalt crowns
 	backdrop(layout, rngFor(113), {
+		-- (round 6c tried low basalt shelves on the rise itself, take beauty8c: they hardly show, edges stayed 3, dropped)
 		{ Out = 6, Every = 30, R = { 26, 36 }, H = { 34, 62 }, Material = M.Rock, Face = M.Basalt, Gap = true, Stagger = true },
 		{ Out = 40, Every = 40, R = { 40, 56 }, H = { 56, 100 }, Material = M.Basalt, Face = M.Rock, Gap = true, Stagger = true },
 		-- (map beauty round 3: the caldera's far wall, so the rim never ends against the sky)
@@ -532,6 +533,7 @@ function TerrainBuilder.Forest(map, camp)
 	-- wooded hills round the valley (MapBuilder masses trees on them)
 	backdrop(layout, rngFor(71), {
 		-- (round 5: the first hills in the canopy too; beauty6 judge: "broad, empty green slopes in front" of the wood)
+		-- (round 6c tried copses on the rise itself, take beauty8c: edges +0.5 but light, colour and readability fell, dropped)
 		{ Out = 8, Every = 34, R = { 30, 42 }, H = { 34, 58 }, Material = M.LeafyGrass, Face = M.Rock, Stagger = true },
 		{ Out = 46, Every = 44, R = { 44, 60 }, H = { 52, 92 }, Material = M.LeafyGrass, Face = M.Rock, Stagger = true },
 		-- (map beauty round 3: a far, higher ridge behind the hills, so the valley never ends against the sky; the blind
@@ -652,9 +654,9 @@ function TerrainBuilder.Crystal(map, camp)
 	t:SetMaterialColor(M.Slate, Color3.fromRGB(70, 74, 100))
 	t:SetMaterialColor(M.Basalt, Color3.fromRGB(56, 52, 80))
 	t:SetMaterialColor(M.Cobblestone, Color3.fromRGB(120, 118, 140))
-	-- (round 6: darker, calmer canals; beauty7 judge: "cyan channels ... cut the road into parallel strips")
-	t.WaterColor = Color3.fromRGB(38, 128, 156)
-	t.WaterTransparency = 0.45
+	-- (round 6 tried darker, calmer canals and a warmer floor tint, take beauty8: the Caves fell 4 -> 3.5, dropped)
+	t.WaterColor = Color3.fromRGB(60, 200, 230)
+	t.WaterTransparency = 0.35
 	t.WaterWaveSize = 0.03
 	t.WaterReflectance = 0.4
 	applyLooks("Crystal")

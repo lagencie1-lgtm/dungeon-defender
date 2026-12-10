@@ -73,6 +73,9 @@ Items.MemeNames = {
 }
 
 Items.MaxPlus = 10
+-- awakening (shared/Loot): a named Legendary or boss weapon gets this much more of every stat per step
+Items.AwakenSteps = 3
+Items.AwakenStat = 0.08
 Items.BackpackSize = 60
 
 -- the backpack holds only loot: what is worn sits in its slot and takes no backpack space (Lemp 2026-12-01)
@@ -86,13 +89,29 @@ function Items.Loot(items, gear)
 	return loot
 end
 
--- a stat's value on an item, with its +level included
+-- a stat's value on an item, with its +level and awakening included
 function Items.StatValue(item, stat)
 	local v = item.stats[stat]
 	if not v then
 		return 0
 	end
-	return v * (1 + 0.1 * (item.plus or 0))
+	return v * (1 + 0.1 * (item.plus or 0)) * (1 + Items.AwakenStat * (item.awaken or 0))
+end
+
+-- the +level an item has once it is worn in place of `worn`: the +level belongs to the slot, so a new item keeps the
+-- higher of the two (core loop blind test 2026-12-10: upgrades were lost on replace, so nobody wanted to switch)
+function Items.CarriedPlus(item, worn)
+	return math.max(item.plus or 0, worn and worn.plus or 0)
+end
+
+-- how strong an item is without its +level (the +level moves with the slot, so two items compare without it).
+-- Not rounded, so a small upgrade still counts.
+function Items.BaseMight(item)
+	local might = 0
+	for stat, v in item.stats do
+		might += v * (1 + Items.AwakenStat * (item.awaken or 0)) * (Items.MightWeights[stat] or 1)
+	end
+	return might
 end
 
 function Items.UpgradeCost(item)
@@ -121,6 +140,14 @@ end
 
 function Items.DisplayName(item)
 	return (item.plus and item.plus > 0) and (item.name .. " +" .. item.plus) or item.name
+end
+
+-- "Awakened 2/3" for a named Legendary or boss weapon ("" for anything else)
+function Items.AwakenText(item)
+	if not (item.named or item.boss) then
+		return ""
+	end
+	return "Awakened " .. (item.awaken or 0) .. "/" .. Items.AwakenSteps
 end
 
 -- add up everything a player has equipped. equipped = { Weapon = item, ... }

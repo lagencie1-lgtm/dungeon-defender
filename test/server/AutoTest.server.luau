@@ -723,6 +723,105 @@ step("gear sets and auto-salvage", function()
 	assert(not kept and profile.Scrap > scrapBefore, "a weaker Common wasn't auto-salvaged")
 end)
 
+-- The loot hunt (shared/Loot, core loop blind test 2026-12-10): the +level moves with the slot, the bad-luck shield,
+-- the named Legendary hunt with its book and next goal, awakening by merging copies, the worn effects, the reroll forge.
+step("loot hunt", function()
+	local Loot = require(game:GetService("ReplicatedStorage").Shared.Loot)
+	local Items = require(game:GetService("ReplicatedStorage").Shared.Items)
+	local profile = DataService.Get(player)
+	local savedGear, savedGold, savedScrap = table.clone(profile.Gear), profile.Gold, profile.Scrap
+	local added = {}
+	local function give(item)
+		table.insert(profile.Items, item)
+		table.insert(added, item)
+		return item
+	end
+	-- 1. the +level moves with the slot: a +5 helmet swapped for a +0 one gives the new one the +5
+	local old = give(ItemService.Roll(10, 1, 2, "Helmet"))
+	local new = give(ItemService.Roll(12, 1, 2, "Helmet"))
+	old.plus, new.plus = 5, 0
+	profile.Gear.Helmet = old.id
+	local ok, moved = ItemService.Equip(player, new.id)
+	log("loot hunt: +level carry", ok, moved, "new", new.plus, "old", old.plus)
+	assert(ok and new.plus == 5 and old.plus == 0 and moved == 5, "the +level didn't move to the new item")
+
+	-- 2. the bad-luck shield: after Loot.BadLuckRuns dry runs the chest beats what is worn in the weakest slot
+	for _, slot in Items.Slots do
+		local item = give(ItemService.Roll(30, 1, 3, slot))
+		profile.Gear[slot] = item.id
+	end
+	profile.DryRuns = Loot.BadLuckRuns
+	local chest = ItemService.ChestItem(player, 25, 1)
+	local worn = nil
+	for _, item in profile.Items do
+		if item.id == profile.Gear[chest.slot] then
+			worn = item
+		end
+	end
+	log("loot hunt: shield chest", chest.slot, math.floor(Items.BaseMight(chest)), "vs worn", math.floor(Items.BaseMight(worn)),
+		"dry runs now", profile.DryRuns)
+	assert(Items.BaseMight(chest) >= Items.BaseMight(worn) * Loot.BadLuckMargin * 0.999, "the shield chest is no upgrade")
+	assert(profile.DryRuns == 0, "the shield didn't reset the dry runs")
+
+	-- 3. the hunt: Normal on the Cursed Forest brings the Bramblehide Boots by win Loot.NamedSureBy at the latest
+	profile.NamedFound, profile.Hunt = {}, {}
+	local count = #profile.Items
+	for _ = 1, Loot.NamedSureBy do
+		ItemService.RunEnded(player, true, "CursedForest", "Normal", true, 25)
+		if profile.NamedFound.Bramblehide then
+			break
+		end
+	end
+	local boots = nil
+	for _, item in profile.Items do
+		if item.named == "Bramblehide" then
+			boots = item
+			table.insert(added, item)
+		end
+	end
+	local book = game:GetService("HttpService"):JSONDecode(player:GetAttribute("LegendsBook") or "{}")
+	local goal = player:GetAttribute("NextGoal") or ""
+	log("loot hunt: named found", profile.NamedFound.Bramblehide, boots and boots.name, "book", book.found and book.found.Bramblehide,
+		"items", count, "->", #profile.Items, "next goal:", goal)
+	assert(boots and boots.rarity == 5 and boots.slot == "Boots", "the Bramblehide Boots didn't drop by win " .. Loot.NamedSureBy)
+	assert(book.found and book.found.Bramblehide, "the Legends book doesn't show the boots")
+	assert(goal ~= "", "no next goal after the run")
+
+	-- 4. awakening: a copy at a higher level merges into the boots (one step, higher numbers), no second pair
+	local before, ilvl = #profile.Items, boots.ilvl
+	assert(ItemService.AddForTest(player, ItemService.RollNamed("Bramblehide", ilvl + 20)), "the copy wasn't taken")
+	log("loot hunt: merge", "items", before, "->", #profile.Items, "awaken", boots.awaken, "item level", ilvl, "->", boots.ilvl)
+	assert(#profile.Items == before and boots.awaken == 1 and boots.ilvl == ilvl + 20, "the copy didn't merge and awaken")
+
+	-- 5. the effect is worn: "Perks" names the boots
+	assert(ItemService.Equip(player, boots.id), "couldn't wear the boots")
+	log("loot hunt: perks", player:GetAttribute("Perks"))
+	assert(string.find(player:GetAttribute("Perks") or "", "Bramblehide:1", 1, true), "the boots' effect isn't on the hero")
+
+	-- 6. the reroll forge: pay, 3 rolls, keep the second; the old numbers are one of the choices
+	profile.Gold, profile.Scrap = 100000, 1000
+	local gold = profile.Gold
+	local okRoll, options = ItemService.Reroll(player, boots.id)
+	assert(okRoll and type(options) == "table" and #options == Loot.RerollOptions, "the forge gave no rolls")
+	local again, same = ItemService.Reroll(player, boots.id)
+	assert(again and same == options and profile.Gold == gold - Loot.RerollCost({ rarity = 5, rerolls = 0 }),
+		"a second tap charged again")
+	local picked = ItemService.PickReroll(player, boots.id, 2)
+	log("loot hunt: reroll paid", gold - profile.Gold, "picked", picked, "stats now", boots.stats.Crit, boots.stats.Power)
+	assert(picked and boots.stats == options[2], "the picked roll didn't stick")
+	assert(not ItemService.PickReroll(player, boots.id, 1), "a roll was picked twice")
+
+	-- back as it was
+	for _, item in added do
+		local i = table.find(profile.Items, item)
+		if i then
+			table.remove(profile.Items, i)
+		end
+	end
+	profile.Gear, profile.Gold, profile.Scrap, profile.DryRuns = savedGear, savedGold, savedScrap, 0
+	ItemService.ApplyBonuses(player)
+end)
+
 -- The training knight in the Outpost (EnemyService.SpawnDummy): stands, never falls, doesn't hold up a wave; armor
 -- takes a bite out of every hit unless a King's Cleaver cracked it.
 step("training knight and the cleaver's crack", function()
@@ -760,6 +859,15 @@ end)
 step("boss reward and meter", function()
 	local profile = DataService.Get(player)
 	profile.BossFirst, profile.BossMeter = {}, {}
+	-- (no Cleaver in the backpack yet: a copy would merge into it, shared/Loot)
+	for i = #profile.Items, 1, -1 do
+		if profile.Items[i].boss == "GoblinKing" then
+			if profile.Gear.Weapon == profile.Items[i].id then
+				profile.Gear.Weapon = nil
+			end
+			table.remove(profile.Items, i)
+		end
+	end
 	local count = #profile.Items
 	ItemService.BossReward(player, "GoblinKing", "Normal")
 	local first = profile.Items[#profile.Items]
@@ -767,12 +875,14 @@ step("boss reward and meter", function()
 	ItemService.BossReward(player, "GoblinKing", "Normal")
 	local meter = player:GetAttribute("BossMeter_GoblinKing")
 	profile.BossMeter.GoblinKing = 7
-	local before = #profile.Items
+	local before, awakenBefore = #profile.Items, first.awaken or 0
 	ItemService.BossReward(player, "GoblinKing", "Normal")
 	log("boss reward: first", first.name, first.rarity, "stats", first.stats.Power, first.stats.Command, first.stats.Crit,
-		"meter after one more", meter, "full meter gave", #profile.Items - before, "meter now", player:GetAttribute("BossMeter_GoblinKing"))
-	assert(meter == 2 or #profile.Items > count + 1, "the meter didn't fill")
-	assert(#profile.Items == before + 1, "a full meter didn't give the reward")
+		"meter after one more", meter, "full meter: awakened", awakenBefore, "->", first.awaken, "items", before, "->", #profile.Items,
+		"meter now", player:GetAttribute("BossMeter_GoblinKing"))
+	assert(meter == 2 or (first.awaken or 0) > 0, "the meter didn't fill")
+	-- the full meter's copy merges into the Cleaver you have: one awakening step, no second Cleaver
+	assert(#profile.Items == before and (first.awaken or 0) == awakenBefore + 1, "a full meter didn't awaken the Cleaver")
 end)
 
 -- One boss, two jobs (BossService): the Goblin King winds up a charge at the nearest defender; three hero hits break
@@ -853,6 +963,11 @@ step("golem and queen rewards", function()
 	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades" } do
 		profile.BossFirst[bossName] = nil
 		profile.BossMeter[bossName] = nil
+		for i = #profile.Items, 1, -1 do
+			if profile.Items[i].boss == bossName and profile.Gear.Weapon ~= profile.Items[i].id then
+				table.remove(profile.Items, i) -- (a copy would merge into one you have, shared/Loot)
+			end
+		end
 		local count = #profile.Items
 		ItemService.BossReward(player, bossName, "Normal")
 		local item = profile.Items[#profile.Items]

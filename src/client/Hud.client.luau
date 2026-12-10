@@ -790,7 +790,7 @@ end
 -- end screen
 -------------------------------------------------------------------------------
 local endPanel = make("Frame", {
-	Size = UDim2.fromOffset(460, 270),
+	Size = UDim2.fromOffset(460, 344),
 	Position = UDim2.fromScale(0.5, 0.48),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
@@ -806,6 +806,33 @@ local endText = label({ Size = UDim2.new(1, -20, 0, 24), Position = UDim2.fromOf
 	Font = Enum.Font.Gotham, ZIndex = 11, Parent = endPanel })
 local endGems = label({ Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOffset(10, 148), Text = "",
 	TextColor3 = Ui.GEM, ZIndex = 11, Parent = endPanel })
+-- the next goal (6A: always a visible next goal; core loop blind test 2026-12-10): ItemService.NextGoal sets
+-- "NextGoal" = { Text, Progress } a moment after the run ends
+local goalCard = make("Frame", { Name = "NextGoal", Size = UDim2.new(1, -28, 0, 76), Position = UDim2.fromOffset(14, 184),
+	BackgroundColor3 = Ui.PANEL, Visible = false, ZIndex = 11, Parent = endPanel }, { corner(10), stroke(Ui.GOLD, 2) })
+label({ Size = UDim2.new(1, -20, 0, 18), Position = UDim2.fromOffset(10, 5), Text = "NEXT GOAL", TextColor3 = Ui.GOLD,
+	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 12, Parent = goalCard })
+local goalText = label({ Size = UDim2.new(1, -20, 0, 36), Position = UDim2.fromOffset(10, 24), Text = "", TextWrapped = true,
+	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 12, Parent = goalCard })
+local goalBar = make("Frame", { Size = UDim2.new(1, -20, 0, 8), Position = UDim2.new(0, 10, 1, -13), BackgroundColor3 = Ui.DARK,
+	ZIndex = 12, Parent = goalCard }, { corner(4) })
+local goalFill = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.GOLD, ZIndex = 13, Parent = goalBar }, { corner(4) })
+local function showGoal()
+	local ok, goal = pcall(function()
+		return HttpService:JSONDecode(player:GetAttribute("NextGoal") or "")
+	end)
+	local has = ok and type(goal) == "table" and type(goal.Text) == "string"
+	if has and not goalCard.Visible then
+		Ui.pop(goalCard, 0.85)
+	end
+	goalCard.Visible = has
+	if has then
+		goalText.Text = goal.Text
+		goalFill.Size = UDim2.fromScale(math.clamp(tonumber(goal.Progress) or 0, 0, 1), 1)
+	end
+end
+player:GetAttributeChangedSignal("NextGoal"):Connect(showGoal)
+showGoal()
 local playAgainButton = button({ Size = UDim2.fromOffset(240, 54), Position = UDim2.new(0.5, 0, 1, -18),
 	AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Color3.fromRGB(100, 60, 170), Text = "Back to the Outpost", ZIndex = 11,
 	Parent = endPanel })

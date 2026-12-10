@@ -27,6 +27,15 @@ local menuButton = require(script.Parent.Menu).Add("Summon", "Summon", 9)
 local state = nil -- the server's answer to GetUnits
 local current = "Hall" -- the banner on screen, or "Mine" for My defenders
 
+-- a line in one fixed size that wraps instead of shrinking (phone pass 2026-12-10: scaled names like "Skybreaker
+-- Obelisk" shrank to 7-8 pt on an iPhone SE; 20-22 units bold read like the Pets screen's 26-unit lines)
+local function fixed(lbl, size)
+	lbl.TextScaled = false
+	lbl.TextSize = size or 22
+	lbl.TextWrapped = true
+	return lbl
+end
+
 local function rarityColor(rarity)
 	return Items.Rarities[rarity].Color
 end
@@ -100,13 +109,13 @@ end
 -------------------------------------------------------------------------------
 -- the result card: every unit of the summon, rarest first, popping in one after another
 -------------------------------------------------------------------------------
-local reveal = make("Frame", { Size = UDim2.fromOffset(700, Ui.isTouch and 440 or 420), Position = UDim2.fromScale(0.5, 0.5),
+local reveal = make("Frame", { Size = UDim2.fromOffset(700, Ui.isTouch and 500 or 470), Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Ui.DARK, Visible = false, ZIndex = 50, Parent = root },
 	{ corner(18), stroke(Ui.GOLD, 4) })
 local revealTitle = label({ Size = UDim2.new(1, -40, 0, 34), Position = UDim2.fromOffset(20, 14), Text = "", Font = Enum.Font.GothamBlack,
 	TextColor3 = Ui.GOLD, ZIndex = 52, Parent = reveal })
-local revealGrid = make("Frame", { Size = UDim2.new(1, -40, 0, 290), Position = UDim2.fromOffset(20, 56), BackgroundTransparency = 1,
-	ZIndex = 52, Parent = reveal }, { make("UIGridLayout", { CellSize = UDim2.fromOffset(124, 140), CellPadding = UDim2.fromOffset(8, 8),
+local revealGrid = make("Frame", { Size = UDim2.new(1, -40, 0, 350), Position = UDim2.fromOffset(20, 56), BackgroundTransparency = 1,
+	ZIndex = 52, Parent = reveal }, { make("UIGridLayout", { CellSize = UDim2.fromOffset(124, 170), CellPadding = UDim2.fromOffset(8, 8),
 	HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }) })
 local revealOk = button({ Size = UDim2.fromOffset(200, TAP), Position = UDim2.new(0.5, 0, 1, -14), AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "Nice!", ZIndex = 52, Parent = reveal })
@@ -141,12 +150,14 @@ local function showResults(title, results)
 	for i, r in results do
 		local unit = Units.ById[r.kind]
 		local cell = make("Frame", { BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 52, Parent = revealGrid })
-		local tile = unitTile(cell, unit, 76, 53, { Position = UDim2.new(0.5, 0, 0, 0), AnchorPoint = Vector2.new(0.5, 0) })
-		label({ Size = UDim2.new(1, 0, 0, 26), Position = UDim2.fromOffset(0, 80), Text = unit.Name, TextColor3 = rarityColor(unit.Rarity),
-			ZIndex = 53, Parent = cell })
-		label({ Size = UDim2.new(1, 0, 0, 26), Position = UDim2.fromOffset(0, 108),
-			Text = resultLine(r) .. (r.chance and ("  ·  " .. (r.pity and "sure pick" or Units.Percent(r.chance))) or ""),
-			TextColor3 = Ui.TEXT_DIM, ZIndex = 53, Parent = cell })
+		local tile = unitTile(cell, unit, 64, 53, { Position = UDim2.new(0.5, 0, 0, 0), AnchorPoint = Vector2.new(0.5, 0) })
+		fixed(label({ Size = UDim2.new(1, 0, 0, 48), Position = UDim2.fromOffset(0, 68), Text = unit.Name, TextColor3 = rarityColor(unit.Rarity),
+			ZIndex = 53, Parent = cell }))
+		fixed(label({ Size = UDim2.new(1, 0, 0, 24), Position = UDim2.fromOffset(0, 118), Text = resultLine(r),
+			ZIndex = 53, Parent = cell }))
+		fixed(label({ Size = UDim2.new(1, 0, 0, 24), Position = UDim2.fromOffset(0, 144),
+			Text = r.chance and (r.pity and "sure pick" or Units.Percent(r.chance)) or "",
+			TextColor3 = Ui.TEXT_DIM, ZIndex = 53, Parent = cell }), 20)
 		Ui.pop(tile, unit.Rarity >= Units.LegendRarity and 1.35 or 1.2)
 		if #results > 1 then
 			task.wait(0.08)
@@ -162,8 +173,8 @@ end
 -- a banner: what it is, the pity counts, the summon buttons; on the right the exact odds of the next summon
 -------------------------------------------------------------------------------
 local function pityBar(parent, y, text, count, goal, color)
-	label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, y), Text = text, TextColor3 = color,
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = parent })
+	fixed(label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, y), Text = text, TextColor3 = color,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = parent }))
 	local bar = make("Frame", { Size = UDim2.new(1, -20, 0, 10), Position = UDim2.fromOffset(10, y + 30), BackgroundColor3 = Color3.fromRGB(30, 22, 16),
 		ZIndex = 33, Parent = parent }, { corner(5) })
 	make("Frame", { Size = UDim2.fromScale(math.clamp(count / goal, 0, 1), 1), BackgroundColor3 = color, ZIndex = 34, Parent = bar }, { corner(5) })
@@ -188,10 +199,9 @@ local function showBanner(banner)
 	local odds = Units.Odds(banner.Id, nextPity)
 	local left = make("Frame", { Size = UDim2.new(0, 430, 1, 0), BackgroundColor3 = Ui.PANEL, ZIndex = 32, Parent = body },
 		{ corner(12), stroke(banner.Color, 2) })
-	-- (the banner's name is on its tab; on a phone the card has room for the pity bars and two rows of buttons only)
-	label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, 8), Text = banner.Text, TextColor3 = banner.Color,
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = left })
-	-- the rarities of the next summon in one line (they change when a pity summon is next)
+	-- (the banner's name is on its tab, and "(more often)" marks its featured units in the odds list: on a phone the
+	-- card has room for the odds, the pity bars and two rows of buttons only)
+	-- the rarities of the next summon in two lines (they change when a pity summon is next)
 	local parts = {}
 	for _, r in Units.Rarities do
 		local p = Units.RarityPercent(odds, r.Rarity)
@@ -199,8 +209,12 @@ local function showBanner(banner)
 			table.insert(parts, Items.Rarities[r.Rarity].Name .. " " .. Units.Percent(p))
 		end
 	end
-	label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, 38), Text = table.concat(parts, "  ·  "),
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = left })
+	for line = 1, 2 do
+		local two = { parts[line * 2 - 1], parts[line * 2] }
+		fixed(label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, 8 + (line - 1) * 30),
+			Text = table.concat(two, "  ·  "), TextColor3 = line == 1 and Color3.new(1, 1, 1) or banner.Color,
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = left }), 20)
+	end
 	-- the pity counts: shared by every banner, free summons count too
 	local legendLeft = Units.PityLegend - pity.Legend
 	local mythicLeft = Units.PityMythic - pity.Mythic
@@ -298,7 +312,7 @@ local function showMine()
 	local okOwned, ownedData = pcall(function()
 		return HttpService:JSONDecode(player:GetAttribute("Owned") or "{}")
 	end)
-	local CARD_H = 120 + TAP
+	local CARD_H = 150 + TAP
 	for order, towerType in Config.TowerOrder do
 		local info = Config.Towers[towerType]
 		local unlocked = Config.TowerUnlocked(towerType, okCleared and cleared or {}, okOwned and ownedData and ownedData.Towers or {})
@@ -319,13 +333,13 @@ local function showMine()
 			if not copy then
 				tile.BackgroundTransparency = 0.5
 			end
-			label({ Size = UDim2.fromOffset(144, 26), Position = UDim2.fromOffset(64, 6), Text = unit.Name, TextColor3 = color,
-				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card })
-			label({ Size = UDim2.fromOffset(144, 26), Position = UDim2.fromOffset(64, 32),
+			fixed(label({ Size = UDim2.fromOffset(140, 52), Position = UDim2.fromOffset(64, 4), Text = unit.Name, TextColor3 = color,
+				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card }))
+			fixed(label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 62),
 				Text = copy and ((onCard and "In use  ·  " or "") .. copy.stars .. "/" .. Units.MaxStars .. " stars") or Items.Rarities[unit.Rarity].Name,
-				TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card })
-			label({ Size = UDim2.new(1, -16, 0, 48), Position = UDim2.fromOffset(8, 62), Text = unit.Text, TextWrapped = true,
-				TextColor3 = Color3.new(1, 1, 1), ZIndex = 34, Parent = card })
+				TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card }), 20)
+			fixed(label({ Size = UDim2.new(1, -16, 0, 52), Position = UDim2.fromOffset(8, 90), Text = unit.Text,
+				TextColor3 = Color3.new(1, 1, 1), ZIndex = 34, Parent = card }), 20)
 			if copy then
 				local use = button({ Size = UDim2.new(1, -16, 0, TAP), Position = UDim2.new(0, 8, 1, -8), AnchorPoint = Vector2.new(0, 1),
 					Text = onCard and "Take off card" or "Use on card",

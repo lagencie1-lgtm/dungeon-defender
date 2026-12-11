@@ -64,28 +64,30 @@ do
 end
 PlazaLayout.BoothPromptDistance = 10
 
--- two-sided trade counters: two along the walk's east side, two by the spawn (two players stand face to face; a
+-- two-sided trade counters: two on each side of the walk (two players stand face to face; a
 -- prompt opens the Trade screen). The spawn-to-ship lane (x -6..0) stays clear.
 PlazaLayout.Counter = { Model = "plaza_counter", Height = 4.5, StandIn = Vector3.new(8, 3.5, 3), Action = "Trade",
 	Word = "Trade counter" }
 PlazaLayout.Counters = {
 	{ At = Vector3.new(12, 0, -24), Face = Vector3.new(-1, 0, 0) }, -- (long side along the walk)
 	{ At = Vector3.new(12, 0, -4), Face = Vector3.new(-1, 0, 0) },
-	{ At = Vector3.new(-16, 0, 40), Face = Vector3.new(0, 0, -1) }, -- two by the spawn
-	{ At = Vector3.new(12, 0, 40), Face = Vector3.new(0, 0, -1) },
+	-- two along the west side (none by the spawn: 14 studs round it stay clear for the phone's thumbstick and jump
+	-- button, Lemp's coordinator 2026-12-11)
+	{ At = Vector3.new(-14, 0, -22), Face = Vector3.new(1, 0, 0) },
+	{ At = Vector3.new(-14, 0, -2), Face = Vector3.new(1, 0, 0) },
 }
 
 -- by the spawn: the Collection Book on a lectern (left) and the trade board (right)
-PlazaLayout.Lectern = { At = Vector3.new(-12, 0, 24), Height = 6, Model = "plaza_lectern", StandIn = Vector3.new(4, 5, 3),
+PlazaLayout.Lectern = { At = Vector3.new(-14, 0, 20), Height = 6, Model = "plaza_lectern", StandIn = Vector3.new(4, 5, 3),
 	Action = "Book", Word = "Collection Book" }
-PlazaLayout.Board = { At = Vector3.new(12, 0, 24), Height = 9, Model = "plaza_board", StandIn = Vector3.new(7, 7, 1),
+PlazaLayout.Board = { At = Vector3.new(14, 0, 20), Height = 9, Model = "plaza_board", StandIn = Vector3.new(7, 7, 1),
 	Action = "Trade", Word = "Trade" }
 
 -- rope posts with lanterns along the water edges (soft warm light; 6A: light sets the mood, not effects)
 PlazaLayout.Lantern = { Model = "plaza_lantern", Height = 9 }
 PlazaLayout.Lanterns = {}
 do
-	for _, x in { -27, -16, 12, 21 } do -- north edge (8+ clear of the gangplank at x -6, clear of the lighthouse)
+	for _, x in { -27, 14, 22 } do -- north edge (8+ clear of the gangplank at x -6, clear of the lighthouse)
 		table.insert(PlazaLayout.Lanterns, Vector3.new(x, 0, -46))
 	end
 	table.insert(PlazaLayout.Lanterns, Vector3.new(-28, 0, 29)) -- the west row's south end
@@ -93,7 +95,7 @@ end
 
 -- cargo piles (crates, barrels, a rope coil) at the corners and along the water edge
 PlazaLayout.Crates = { Model = "plaza_crates", Height = 5 }
-PlazaLayout.CratePiles = { Vector3.new(4, 0, -43), Vector3.new(-26, 0, 45), Vector3.new(17, 0, 45.5) }
+PlazaLayout.CratePiles = { Vector3.new(8, 0, -32), Vector3.new(-26, 0, 45), Vector3.new(17, 0, 45.5) }
 
 -- market life in the square: barrel clusters and two more lantern posts (walkways stay 8+ studs wide)
 PlazaLayout.Barrels = { Vector3.new(-17, 0, -30), Vector3.new(15, 0, -36), Vector3.new(-16, 0, 6), Vector3.new(11, 0, 12) }

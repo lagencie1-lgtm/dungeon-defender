@@ -1,0 +1,46 @@
+-- Trading Plaza tour, client side: holds phone camera views of the Harbour Bazaar and marks each one
+-- ("[MAPTOUR] <unix ms> shot Plaza <view>") so scripts/map_tour.py --tour plazatour can cut the stills.
+-- Views at player height (eyes 5 studs up, the follow camera's height behind a player): the spawn view, the ship
+-- from the middle, the plaza from the ship's deck, from a stall, from the gate, and a high overview.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Config = require(ReplicatedStorage.Shared.Config)
+local PlazaLayout = require(ReplicatedStorage.Shared.PlazaLayout)
+local cue = ReplicatedStorage:WaitForChild("TourCue")
+local camera = workspace.CurrentCamera
+
+local function mark(...)
+	print("[MAPTOUR]", DateTime.now().UnixTimestampMillis, ...)
+end
+
+local HOLD = 2.6
+local function hold(name, eye, look)
+	camera.CameraType = Enum.CameraType.Scriptable
+	local stop = os.clock() + HOLD
+	local marked = false
+	while os.clock() < stop do
+		camera.CFrame = CFrame.lookAt(eye, look)
+		if not marked and os.clock() > stop - HOLD + 1.6 then
+			marked = true
+			mark("shot", "Plaza", name)
+		end
+		RunService.RenderStepped:Wait()
+	end
+end
+
+cue.OnClientEvent:Connect(function()
+	local c = Config.OutpostCenter
+	local v = Vector3.new
+	local spawn = c + PlazaLayout.Spawn
+	local ship = c + PlazaLayout.Ship.At + v(0, PlazaLayout.Ship.DeckY + 3, 0)
+	local deckEye = c + v(PlazaLayout.Gangplank.From.X, PlazaLayout.Ship.DeckY + 7, PlazaLayout.Ship.At.Z + 4)
+	-- the follow camera as a player sees it on spawn: 12 behind, 7 up, looking north
+	hold("spawn", spawn + v(0, 8, 12), spawn + v(0, 3, -30))
+	hold("ship", c + v(10, 7, 4), ship + v(0, 8, 0))
+	hold("fromdeck", deckEye, c + v(0, 0, 20))
+	hold("stall", c + v(-40, 7, -10), c + PlazaLayout.Booths[3].At + v(0, 4, 0))
+	hold("gate", c + v(30, 7, -6), c + PlazaLayout.Gate.At + v(0, 8, 0))
+	hold("overview", c + v(70, 70, 90), c + v(-4, 0, -14))
+	camera.CameraType = Enum.CameraType.Custom
+	cue:FireServer("done")
+end)

@@ -1,0 +1,6 @@
+- 2026-12-11 09:27 hero painting by gpt-6.2-sol (medium)
+- 2026-12-11 09:32 views sheet by gpt-6.2-sol (medium)
+- 2026-12-11 09:33 Tripo account 1 (tripo; tripo2 has insufficient balance): HD v3.5, 4 views, face_limit 12000, texture standard; task 01a2643c-4972-7f22-985f-b0b8a6509f80
+- 2026-12-11 09:38 model downloaded, account: tripo (Studio/MCP), task 01a2643c-4972-7f22-985f-b0b8a6509f80 model 01a2643d-f77f-7a9c-aa8e-9faae380cb10 -> mv35_tripo.glb
+- 2026-12-11 09:41 post mv35: 11338 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.3, 'shape': 5.0, 'paint': 4.3, 'fit': 6.0}}, keep=False
+- 2026-12-11 09:44 views sheet by gpt-6.2-sol (medium) (note: simplify it so it builds cleanly in 3D: NO shelves or clutter inside, the back is one solid wall of warm wooden planks, the counter is warm wooden planks with clear board breaks (no grey or teal), the awning has four crisp continuous teal and cream bands with short scallops, the crates are two distinct stacked boxes with visible seams, the lantern hangs at the outer front corner)

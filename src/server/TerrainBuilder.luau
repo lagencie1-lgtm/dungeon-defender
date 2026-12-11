@@ -819,31 +819,57 @@ function TerrainBuilder.Keep(c)
 	TerrainBuilder.OutpostLooks()
 end
 
--- the Trading Plaza (shared/PlazaLayout): a round cobbled square, a lane to the gate, meadow and hills around
+-- the Trading Plaza, look B "Harbour Bazaar" (shared/PlazaLayout): a plank boardwalk on a sandstone edge, a turquoise
+-- lake to the north and west (the ship and the lighthouse pier stand in it), meadow and hills to the south and east
 function TerrainBuilder.Plaza(c)
 	local PlazaLayout = require(ReplicatedStorage.Shared.PlazaLayout)
 	local t = terrain()
 	local rng = rngFor(7)
-	t:FillBlock(CFrame.new(c + Vector3.new(0, 60, 0)), Vector3.new(460, 140, 460), M.Air)
-	t:FillBlock(CFrame.new(c + Vector3.new(0, -6, 0)), Vector3.new(460, 12, 460), M.Grass)
+	local hx, hz = PlazaLayout.Size.X / 2, PlazaLayout.Size.Y / 2
+	local waterY = PlazaLayout.WaterY
+	t:FillBlock(CFrame.new(c + Vector3.new(0, 60, 0)), Vector3.new(560, 140, 560), M.Air)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, -6, 0)), Vector3.new(560, 12, 560), M.Grass)
 	local function surface(cframe, size, material)
 		t:FillBlock(cframe, size, M.Air)
 		t:FillBlock(cframe, size, material)
 	end
-	t:FillCylinder(CFrame.new(c + Vector3.new(0, -2, 0)), 4, PlazaLayout.SquareRadius, M.Air)
-	t:FillCylinder(CFrame.new(c + Vector3.new(0, -2, 0)), 4, PlazaLayout.SquareRadius, M.Cobblestone)
-	surface(CFrame.new(c + Vector3.new(0, -2, PlazaLayout.Gate.At.Z / 2)), Vector3.new(14, 4, math.abs(PlazaLayout.Gate.At.Z)),
-		M.Cobblestone)
-	for _ = 1, 22 do
-		local a = rng:NextNumber(0, math.pi * 2)
-		local d = rng:NextNumber(80, 150)
+	-- the lake: everything north of the boardwalk and west of it, bed 12 under the surface
+	local function lake(centre, size)
+		t:FillBlock(CFrame.new(centre + Vector3.new(0, 4, 0)), Vector3.new(size.X, 40, size.Z), M.Air)
+		t:FillBlock(CFrame.new(centre + Vector3.new(0, waterY - 14, 0)), Vector3.new(size.X, 4, size.Z), M.Sand)
+		t:FillBlock(CFrame.new(centre + Vector3.new(0, waterY - 6, 0)), Vector3.new(size.X, 12, size.Z), M.Water)
+	end
+	lake(c + Vector3.new(0, 0, -hz - 110), Vector3.new(560, 0, 220))
+	lake(c + Vector3.new(-hx - 90, 0, 30), Vector3.new(180, 0, 300))
+	-- the sandstone edge under the planks, a little proud of them on the water sides
+	surface(CFrame.new(c + Vector3.new(-1, -4, -1)), Vector3.new(PlazaLayout.Size.X + 6, 8, PlazaLayout.Size.Y + 6), M.Sandstone)
+	-- the boardwalk itself
+	surface(CFrame.new(c + Vector3.new(0, -1, 0)), Vector3.new(PlazaLayout.Size.X, 2, PlazaLayout.Size.Y), M.WoodPlanks)
+	-- the lighthouse pier
+	local pier = PlazaLayout.Pier
+	surface(CFrame.new(c + pier.At + Vector3.new(0, -pier.Size.Y / 2, 0)), pier.Size, M.Sandstone)
+	-- the road out of the gate (east), cobbles through the meadow
+	surface(CFrame.new(c + Vector3.new(hx + 40, -1, PlazaLayout.Gate.At.Z)), Vector3.new(80, 2, 14), M.Cobblestone)
+	-- rolling meadow south and east, hills far out, the lake's far shore to the north
+	for _ = 1, 18 do
+		local a = rng:NextNumber(-math.pi * 0.45, math.pi * 0.55)
+		local d = rng:NextNumber(90, 160)
 		local h = rng:NextNumber(10, 22) * (d / 110)
 		t:FillBall(c + Vector3.new(math.cos(a) * d, h * 0.15, math.sin(a) * d), h, M.Grass)
 	end
-	for i = 0, 5 do
-		local a = i / 6 * math.pi * 2 + 0.2
-		mountain(c + Vector3.new(math.cos(a) * 240, 0, math.sin(a) * 230), rng:NextNumber(70, 100), rng:NextNumber(60, 95), M.Grass, nil)
+	for i = 0, 6 do
+		local a = i / 7 * math.pi * 2 + 0.2
+		mountain(c + Vector3.new(math.cos(a) * 270, 0, math.sin(a) * 260), rng:NextNumber(70, 100), rng:NextNumber(55, 90), M.Grass, nil)
 	end
+	t:SetMaterialColor(M.WoodPlanks, Color3.fromRGB(176, 120, 76))
+	t:SetMaterialColor(M.Sandstone, Color3.fromRGB(214, 180, 128))
+	t:SetMaterialColor(M.Sand, Color3.fromRGB(210, 190, 140))
+	local real = workspace.Terrain
+	real.WaterColor = Color3.fromRGB(40, 190, 200)
+	real.WaterTransparency = 0.4
+	real.WaterWaveSize = 0.08
+	real.WaterWaveSpeed = 6
+	real.WaterReflectance = 0.35
 	TerrainBuilder.OutpostLooks()
 end
 

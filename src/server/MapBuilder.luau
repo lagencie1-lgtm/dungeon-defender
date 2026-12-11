@@ -1160,14 +1160,15 @@ function MapBuilder.BuildOutpost(onPrompt)
 		return p
 	end
 	-- the Trading Plaza place builds its own bazaar instead of the Keep (server/PlazaBuilder, shared/PlazaLayout)
-	if Config.PlazaVersion == "Bazaar" and Config.PlazaPlaceId ~= 0 and game.PlaceId == Config.PlazaPlaceId then
-		local PlazaLayout = require(ReplicatedStorage.Shared.PlazaLayout)
+	-- (test/plaza builds it in any place: ReplicatedStorage.PlazaPreview)
+	local preview = ReplicatedStorage:FindFirstChild("PlazaPreview") ~= nil
+	if preview or (Config.PlazaVersion == "Bazaar" and Config.PlazaPlaceId ~= 0 and game.PlaceId == Config.PlazaPlaceId) then
 		TerrainBuilder.Plaza(c)
 		hub:SetAttribute("GroundTheme", "Outpost")
 		hub:SetAttribute("HubVersion", "Plaza")
 		part({ Name = "Ground", Size = Vector3.new(150, 2, 150), Position = c - Vector3.new(0, 1, 0), Transparency = 1,
 			CanCollide = false, Parent = hub })
-		walls(hub, c, PlazaLayout.Size.X + 2, PlazaLayout.Size.Y + 2)
+		-- (no walls() here: PlazaBuilder puts its own invisible rails round the boardwalk, open at the gangplank)
 		require(script.Parent.PlazaBuilder).Build(hub, c, { part = part, placeModel = placeModel, onPrompt = onPrompt,
 			prompt = promptMaker })
 		return hub

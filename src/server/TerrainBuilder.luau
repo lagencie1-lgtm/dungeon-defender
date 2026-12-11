@@ -825,51 +825,43 @@ function TerrainBuilder.Plaza(c)
 	local PlazaLayout = require(ReplicatedStorage.Shared.PlazaLayout)
 	local t = terrain()
 	local rng = rngFor(7)
-	local hx, hz = PlazaLayout.Size.X / 2, PlazaLayout.Size.Y / 2
 	local waterY = PlazaLayout.WaterY
-	t:FillBlock(CFrame.new(c + Vector3.new(0, 60, 0)), Vector3.new(560, 140, 560), M.Air)
-	t:FillBlock(CFrame.new(c + Vector3.new(0, -6, 0)), Vector3.new(560, 12, 560), M.Grass)
-	local function surface(cframe, size, material)
-		t:FillBlock(cframe, size, M.Air)
-		t:FillBlock(cframe, size, material)
+	-- open water all round (the deck itself is parts: PlazaBuilder), a deep dark bed so it reads deep turquoise
+	t:FillBlock(CFrame.new(c + Vector3.new(0, 60, 0)), Vector3.new(900, 140, 900), M.Air)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, waterY - 32, 0)), Vector3.new(900, 4, 900), M.Mud)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, waterY - 15, 0)), Vector3.new(900, 30, 900), M.Water)
+	-- green hills behind the harbour (north, past the ship, water between) and round to the east, as in the painting;
+	-- the open sea with the small ships stays to the west and south
+	local landZ = PlazaLayout.LandZ
+	t:FillBlock(CFrame.new(c + Vector3.new(210, waterY - 6, landZ - 215)), Vector3.new(620, 14, 430), M.Sand)
+	t:FillBlock(CFrame.new(c + Vector3.new(214, -3, landZ - 225)), Vector3.new(620, 6, 430), M.Grass)
+	for i = 1, 16 do
+		local x = -90 + (i - 1) * 32 + rng:NextNumber(-10, 10)
+		local z = landZ - rng:NextNumber(50, 130)
+		t:FillBall(c + Vector3.new(x, -10, z), rng:NextNumber(26, 46), M.Grass)
 	end
-	-- the lake: everything north of the boardwalk and west of it, bed 12 under the surface
-	local function lake(centre, size)
-		t:FillBlock(CFrame.new(centre + Vector3.new(0, 4, 0)), Vector3.new(size.X, 40, size.Z), M.Air)
-		t:FillBlock(CFrame.new(centre + Vector3.new(0, waterY - 14, 0)), Vector3.new(size.X, 4, size.Z), M.Sand)
-		t:FillBlock(CFrame.new(centre + Vector3.new(0, waterY - 6, 0)), Vector3.new(size.X, 12, size.Z), M.Water)
+	-- the green coast to the east, beyond the bridge: a sandy shore, grass, low hills (trees: PlazaBuilder)
+	local coastX = PlazaLayout.CoastX
+	t:FillBlock(CFrame.new(c + Vector3.new(coastX + 200, waterY - 4, 0)), Vector3.new(400, 10, 900), M.Sand)
+	t:FillBlock(CFrame.new(c + Vector3.new(coastX + 210, -3, 0)), Vector3.new(400, 6, 900), M.Grass)
+	t:FillBlock(CFrame.new(c + Vector3.new(coastX + 16, -1, PlazaLayout.Gate.At.Z)), Vector3.new(36, 2, 14), M.Cobblestone)
+	for _ = 1, 14 do
+		local z = rng:NextNumber(-320, 320)
+		local x = coastX + rng:NextNumber(70, 220)
+		t:FillBall(c + Vector3.new(x, -6, z), rng:NextNumber(18, 34), M.Grass)
 	end
-	lake(c + Vector3.new(0, 0, -hz - 110), Vector3.new(560, 0, 220))
-	lake(c + Vector3.new(-hx - 90, 0, 30), Vector3.new(180, 0, 300))
-	-- the sandstone edge under the planks, a little proud of them on the water sides
-	surface(CFrame.new(c + Vector3.new(-1, -4, -1)), Vector3.new(PlazaLayout.Size.X + 6, 8, PlazaLayout.Size.Y + 6), M.Sandstone)
-	-- the boardwalk itself
-	surface(CFrame.new(c + Vector3.new(0, -1, 0)), Vector3.new(PlazaLayout.Size.X, 2, PlazaLayout.Size.Y), M.WoodPlanks)
-	-- the lighthouse pier
-	local pier = PlazaLayout.Pier
-	surface(CFrame.new(c + pier.At + Vector3.new(0, -pier.Size.Y / 2, 0)), pier.Size, M.Sandstone)
-	-- the road out of the gate (east), cobbles through the meadow
-	surface(CFrame.new(c + Vector3.new(hx + 40, -1, PlazaLayout.Gate.At.Z)), Vector3.new(80, 2, 14), M.Cobblestone)
-	-- rolling meadow south and east, hills far out, the lake's far shore to the north
-	for _ = 1, 18 do
-		local a = rng:NextNumber(-math.pi * 0.45, math.pi * 0.55)
-		local d = rng:NextNumber(90, 160)
-		local h = rng:NextNumber(10, 22) * (d / 110)
-		t:FillBall(c + Vector3.new(math.cos(a) * d, h * 0.15, math.sin(a) * d), h, M.Grass)
+	-- far islands on the horizon (north and west), small and green
+	for _, isle in { { -330, 60, 30 }, { -260, 300, 22 } } do
+		t:FillBall(c + Vector3.new(isle[1], waterY - 10, isle[2]), isle[3], M.Grass)
+		t:FillBall(c + Vector3.new(isle[1] + 6, waterY - 6, isle[2] + 4), isle[3] * 0.55, M.Rock)
 	end
-	for i = 0, 6 do
-		local a = i / 7 * math.pi * 2 + 0.2
-		mountain(c + Vector3.new(math.cos(a) * 270, 0, math.sin(a) * 260), rng:NextNumber(70, 100), rng:NextNumber(55, 90), M.Grass, nil)
-	end
-	t:SetMaterialColor(M.WoodPlanks, Color3.fromRGB(176, 120, 76))
-	t:SetMaterialColor(M.Sandstone, Color3.fromRGB(214, 180, 128))
-	t:SetMaterialColor(M.Sand, Color3.fromRGB(210, 190, 140))
+	t:SetMaterialColor(M.Sand, Color3.fromRGB(222, 200, 150))
 	local real = workspace.Terrain
-	real.WaterColor = Color3.fromRGB(40, 190, 200)
-	real.WaterTransparency = 0.4
-	real.WaterWaveSize = 0.08
-	real.WaterWaveSpeed = 6
-	real.WaterReflectance = 0.35
+	real.WaterColor = Color3.fromRGB(26, 138, 150) -- the painting's deep turquoise, not flat cyan
+	real.WaterTransparency = 0.3
+	real.WaterWaveSize = 0.15
+	real.WaterWaveSpeed = 8
+	real.WaterReflectance = 0.5
 	TerrainBuilder.OutpostLooks()
 end
 

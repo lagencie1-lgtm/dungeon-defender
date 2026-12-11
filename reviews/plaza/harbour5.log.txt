@@ -1,0 +1,23 @@
+[MAPTOUR] 1796998918571 OK the plaza was built Plaza
+[MAPTOUR] 1796998918571 OK stalls 12
+[MAPTOUR] 1796998918571 OK trade counters 4
+[MAPTOUR] 1796998918571 OK gate home prompt
+[MAPTOUR] 1796998918571 OK open walk from the spawn to the gangplank 
+[MAPTOUR] 1796998918572 OK boardwalk middle at y 0 0 Boardwalk
+[MAPTOUR] 1796998918572 OK ship deck at y 5.3 5.300000190734863 ShipDeck
+[MAPTOUR] 1796998923271 OK walked from the spawn to the gangplank
+[MAPTOUR] 1796998924355 OK walked up the gangplank onto the deck 1.819467544555664 8.29696273803711
+[MAPTOUR] 1796998924871 checks done 0 failures
+[MAPTOUR] 1796998926504 shot Plaza spawn
+[MAPTOUR] 1796998929105 shot Plaza ship
+[MAPTOUR] 1796998931721 shot Plaza fromdeck
+[MAPTOUR] 1796998934321 shot Plaza stall
+[MAPTOUR] 1796998936953 shot Plaza gate
+[MAPTOUR] 1796998939554 shot Plaza overview
+[MAPTOUR] 1796998940670 OK no props overlap (30 props) 
+[MAPTOUR] 1796998940670 OK nothing floats 
+[MAPTOUR] 1796998940670 OK no grey stand-ins left 
+[MAPTOUR] 1796998940670 OK no enemies in the Plaza 0
+[MAPTOUR] 1796998940670 DONE PASS 0 failures
+
+errors:

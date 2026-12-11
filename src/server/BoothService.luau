@@ -54,6 +54,7 @@ local function drawSign(booth)
 		label.TextStrokeTransparency = 0.4
 		label.Parent = sign.Frame
 	end
+	booth.Anchor:SetAttribute("Owned", booth.Owner ~= nil) -- (PlazaBuilder steps its trader out of an owned stall)
 	booth.Prompt.ActionText = booth.Owner and "Ask to trade" or "Claim stall"
 	booth.Prompt.ObjectText = booth.Owner and booth.Owner.DisplayName or "Free stall"
 	if booth.Owner then
@@ -109,9 +110,10 @@ local function setup(anchor)
 	prompt.Parent = anchor
 	local sign = Instance.new("BillboardGui")
 	sign.Name = "StallSign"
-	sign.Size = UDim2.fromScale(10, 5)
+	-- one readable sign near the stall, none far off (in studs it shrank to specks across the plaza: 2026-12-11)
+	sign.Size = UDim2.fromOffset(170, 86)
 	sign.StudsOffset = Vector3.new(0, 7.5, 0)
-	sign.MaxDistance = 70
+	sign.MaxDistance = 15
 	sign.LightInfluence = 0
 	sign.Parent = anchor
 	local frame = Instance.new("Frame")

@@ -102,6 +102,8 @@ check(left <= 2.5 and root.Position.Y - c.Y > s.DeckY + 1.5, "walked up the gang
 root.CFrame = CFrame.new(from + Vector3.new(0, 3, 0))
 task.wait(0.5)
 
+log("sun direction", game:GetService("Lighting"):GetSunDirection(), "traders",
+	#(workspace.Outpost:FindFirstChild("Traders") or Instance.new("Folder")):GetChildren())
 log("checks done", failures, "failures")
 cue:FireClient(player, "Plaza")
 local done = false
@@ -114,6 +116,48 @@ local stop = os.clock() + 120
 while not done and os.clock() < stop do
 	task.wait(0.5)
 end
+-- nothing clips: no two props on the deck overlap (their boxes, shrunk 0.4 a side), none floats, none stands in
+-- the walk to the gangplank (Lemp 2026-12-11: "lots of things are missing or glitching into each other")
+local CollectionService = game:GetService("CollectionService")
+local props = {}
+for _, m in workspace.Outpost:GetChildren() do
+	if m:IsA("Model") and m.Name ~= "plaza_ship" and not m.Name:match("^tree_") and not CollectionService:HasTag(m, "PlazaBob") then
+		local cf, size = m:GetBoundingBox()
+		local half = (cf:VectorToWorldSpace(size / 2)):Abs()
+		local corner = Vector3.new(math.abs(cf.RightVector.X) * size.X + math.abs(cf.UpVector.X) * size.Y + math.abs(cf.LookVector.X) * size.Z,
+			0, math.abs(cf.RightVector.Z) * size.X + math.abs(cf.UpVector.Z) * size.Y + math.abs(cf.LookVector.Z) * size.Z) / 2
+		half = Vector3.new(corner.X, half.Y, corner.Z)
+		table.insert(props, { name = m.Name, lo = cf.Position - half, hi = cf.Position + half })
+	end
+end
+local clips, floats = {}, {}
+for i, a in props do
+	for j = i + 1, #props do
+		local b = props[j]
+		if a.lo.X + 0.4 < b.hi.X - 0.4 and b.lo.X + 0.4 < a.hi.X - 0.4 and a.lo.Z + 0.4 < b.hi.Z - 0.4 and b.lo.Z + 0.4 < a.hi.Z - 0.4 then
+			table.insert(clips, a.name .. "/" .. b.name .. "@" .. math.round(a.lo.X - c.X) .. "," .. math.round(a.lo.Z - c.Z))
+		end
+	end
+	if a.name ~= "plaza_lighthouse" and a.name ~= "plaza_gate" and a.lo.Y - c.Y > 0.6 then
+		table.insert(floats, a.name .. " " .. string.format("%.1f", a.lo.Y - c.Y))
+	end
+	-- 14 studs round the spawn and the gangplank's foot stay clear: on a phone the thumbstick and the jump button sit
+	-- over the floor there (coordinator 2026-12-11: barrels under the touch buttons)
+	for _, spot in { { "spawn", PlazaLayout.Spawn }, { "gangplank", PlazaLayout.Gangplank.From } } do
+		local q = c + spot[2]
+		local dx = math.max(a.lo.X - q.X, 0, q.X - a.hi.X)
+		local dz = math.max(a.lo.Z - q.Z, 0, q.Z - a.hi.Z)
+		if math.sqrt(dx * dx + dz * dz) < 14 then
+			table.insert(clips, a.name .. " within 14 of the " .. spot[1])
+		end
+	end
+	local g = PlazaLayout.Gangplank.From
+	if a.hi.X - c.X > g.X - 4 and a.lo.X - c.X < g.X + 4 and a.lo.Z - c.Z < g.Z + 10 then
+		table.insert(clips, a.name .. " in the gangplank walk")
+	end
+end
+check(#clips == 0, "no props overlap (" .. #props .. " props)", table.concat(clips, "; "))
+check(#floats == 0, "nothing floats", table.concat(floats, "; "))
 -- every uploaded model is in: no grey stand-in box left (the weakest visible part sets the grade)
 local left = {}
 for _, d in workspace:GetDescendants() do

@@ -102,6 +102,8 @@ check(left <= 2.5 and root.Position.Y - c.Y > s.DeckY + 1.5, "walked up the gang
 root.CFrame = CFrame.new(from + Vector3.new(0, 3, 0))
 task.wait(0.5)
 
+log("sun direction", game:GetService("Lighting"):GetSunDirection(), "traders",
+	#(workspace.Outpost:FindFirstChild("Traders") or Instance.new("Folder")):GetChildren())
 log("checks done", failures, "failures")
 cue:FireClient(player, "Plaza")
 local done = false

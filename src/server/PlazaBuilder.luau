@@ -77,6 +77,27 @@ local function codeStall(ctx, parent, facing, index)
 			Enum.Material.SmoothPlastic, false)
 		p("Flap", Vector3.new(2.3, 1.2, 0.25), CFrame.new(x, 8.0, -3.9), col, Enum.Material.SmoothPlastic, false)
 	end
+	-- dressing (round 3, painting B): a cloth in the stall's colour hung over the counter's front with a cream hem, a
+	-- runner on the counter top, a painted sign board on the back wall, a shelf with three jars, rope along both sides
+	p("Cloth", Vector3.new(7.6, 2.1, 0.12), CFrame.new(0, 2.25, -3.38), cloth, Enum.Material.Fabric, false)
+	p("Hem", Vector3.new(7.6, 0.3, 0.14), CFrame.new(0, 1.12, -3.38), CREAM, Enum.Material.Fabric, false)
+	p("Runner", Vector3.new(7.2, 0.06, 1.6), CFrame.new(0, 3.42, -2), CREAM, Enum.Material.Fabric, false)
+	p("SignBoard", Vector3.new(4.6, 1.4, 0.25), CFrame.new(0, 7.1, 2.25), DARK_WOOD, Enum.Material.Wood, false)
+	p("SignPaint", Vector3.new(4.0, 0.9, 0.08), CFrame.new(0, 7.1, 2.08), cloth, Enum.Material.SmoothPlastic, false)
+	p("Shelf", Vector3.new(7, 0.3, 0.9), CFrame.new(0, 5.0, 1.95), Color3.fromRGB(150, 104, 64), Enum.Material.Wood, false)
+	local JARS = { Color3.fromRGB(120, 200, 255), Color3.fromRGB(255, 190, 90), Color3.fromRGB(170, 230, 120) }
+	for j, x in { -2.6, -1.6, 2.4 } do
+		local jar = p("Jar", Vector3.new(0.9, 0.7, 0.7), CFrame.new(x, 5.6, 1.95) * CFrame.Angles(0, 0, math.pi / 2),
+			JARS[(j + (index or 1)) % 3 + 1], Enum.Material.Glass, false)
+		jar.Shape = Enum.PartType.Cylinder
+		p("Cork", Vector3.new(0.2, 0.36, 0.36), CFrame.new(x, 6.07, 1.95), STALL_WOOD, Enum.Material.Wood, false)
+	end
+	for _, x in { -4, 4 } do
+		for _, seg in { { -2.8, 6.4, 0, 5.8 }, { 0, 5.8, 2.8, 6.4 } } do
+			local a, b = Vector3.new(x, seg[2], seg[1]), Vector3.new(x, seg[4], seg[3])
+			p("Rope", Vector3.new(0.18, 0.18, (b - a).Magnitude), CFrame.lookAt((a + b) / 2, b), ROPE, Enum.Material.Fabric, false)
+		end
+	end
 	-- goods on the counter: the game's own pets and gear, small (blobs only until a model is in)
 	local kind = (index or 1) % 3
 	local REAL = {
@@ -391,6 +412,56 @@ function PlazaBuilder.Build(hub, c, ctx)
 		anchor:SetAttribute("Booth", i)
 		CollectionService:AddTag(anchor, "PlazaBooth") -- (BoothService puts the stall's prompt and sign on it)
 		anchors[i] = anchor
+	end
+
+	-- a few stall keepers behind their counters, idling (they step away when a player claims the stall)
+	local traders = Instance.new("Folder")
+	traders.Name = "Traders" -- (a folder: the tour's prop-overlap check looks at the hub's own models only)
+	traders.Parent = hub
+	local SHIRTS = { Color3.fromRGB(70, 128, 214), Color3.fromRGB(222, 76, 66), Color3.fromRGB(96, 178, 84) }
+	local SKINS = { Color3.fromRGB(234, 184, 146), Color3.fromRGB(160, 110, 80), Color3.fromRGB(250, 210, 170) }
+	for n, i in PlazaLayout.Traders or {} do
+		local anchor, booth = anchors[i], PlazaLayout.Booths[i]
+		if anchor and booth then
+			task.spawn(function()
+				local desc = Instance.new("HumanoidDescription")
+				desc.HeadColor, desc.LeftArmColor, desc.RightArmColor = SKINS[n], SKINS[n], SKINS[n]
+				desc.TorsoColor = SHIRTS[n]
+				desc.LeftLegColor, desc.RightLegColor = DARK_WOOD, DARK_WOOD
+				local ok, npc = pcall(function()
+					return game:GetService("Players"):CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+				end)
+				if not ok or not npc then
+					return
+				end
+				npc.Name = "Trader" .. n
+				local hum = npc:FindFirstChildOfClass("Humanoid")
+				local root = npc:FindFirstChild("HumanoidRootPart")
+				hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+				for _, part in npc:GetDescendants() do
+					if part:IsA("BasePart") then
+						part.CanQuery = false
+					end
+				end
+				root.Anchored = true
+				local at = c + booth.At
+				local facing = CFrame.lookAt(at, at + booth.Face)
+				npc:PivotTo(facing * CFrame.new(0, hum.HipHeight + root.Size.Y / 2, 0.7))
+				npc.Parent = traders
+				local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
+				local anim = Instance.new("Animation")
+				anim.AnimationId = "rbxassetid://507766388" -- Roblox's own R15 idle
+				local ok2, track = pcall(animator.LoadAnimation, animator, anim)
+				if ok2 and track then
+					track.Looped = true
+					track:Play(0.3, 1, 0.9 + 0.1 * n)
+				end
+				local home = npc:GetPivot()
+				anchor:GetAttributeChangedSignal("Owned"):Connect(function()
+					npc:PivotTo(anchor:GetAttribute("Owned") and home - Vector3.new(0, 300, 0) or home)
+				end)
+			end)
+		end
 	end
 
 	-- bunting between neighbouring stalls of a row (a rope with small coloured flags, over head height)

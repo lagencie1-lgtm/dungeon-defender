@@ -165,6 +165,9 @@ local function nameTag(parentPart, text, color, height)
 	l.Parent = gui
 end
 
+-- true once the Trading Plaza's harbour is built here (its own warm sunlit grade, PlazaBuilder)
+local plazaLook = false
+
 local function setupLighting(theme)
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not atmosphere then
@@ -251,6 +254,38 @@ local function setupLighting(theme)
 	end
 	Lighting.FogStart = 120
 	Lighting.FogEnd = 400
+	-- the Harbour Bazaar (round 3, 2026-12-11, side by side with painting B): warm early-afternoon sun from the
+	-- back-left of the spawn view (north-west: southern latitude, sun past noon), crisp soft shadows, a light warm grade
+	-- and a low bloom. Kept to about half of what first looked right (6A restraint).
+	local plaza = plazaLook and theme == "Outpost"
+	Lighting.GeographicLatitude = plaza and -20 or 41.73
+	Lighting.GlobalShadows = true
+	if plaza then
+		Lighting.ClockTime = 14.6
+		Lighting.Brightness = 2.6
+		Lighting.ExposureCompensation = 0.12
+		Lighting.ShadowSoftness = 0.25
+		Lighting.ColorShift_Top = Color3.fromRGB(30, 18, 6)
+		Lighting.Ambient = Color3.fromRGB(150, 140, 128)
+		Lighting.OutdoorAmbient = Color3.fromRGB(176, 166, 150)
+		atmosphere.Density = 0.22
+		atmosphere.Color = Color3.fromRGB(230, 214, 190)
+		atmosphere.Decay = Color3.fromRGB(150, 175, 205)
+		atmosphere.Haze = 1.2
+		atmosphere.Glare = 0.3
+	end
+	local bloom = Lighting:FindFirstChild("PlazaBloom")
+	if plaza and not bloom then
+		bloom = Instance.new("BloomEffect")
+		bloom.Name = "PlazaBloom"
+		bloom.Intensity = 0.25
+		bloom.Size = 24
+		bloom.Threshold = 1.6
+		bloom.Parent = Lighting
+	end
+	if bloom then
+		bloom.Enabled = plaza
+	end
 	-- the battle maps' colour grade (map beauty round 4, 2026-12-09: side by side with the target paintings the
 	-- biggest gap was value and saturation: the targets are bright, warm and clear, the maps murky. Kept to about
 	-- half of what first looked right, 6A restraint; the hub keeps its own light, no grade)
@@ -258,9 +293,10 @@ local function setupLighting(theme)
 		Magma = { Brightness = 0.05, Contrast = 0.1, Saturation = 0.14, Tint = Color3.fromRGB(255, 244, 232), Exposure = 0.45 },
 		Crystal = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.16, Tint = Color3.fromRGB(240, 238, 255), Exposure = 0.85 },
 		Forest = { Brightness = 0.03, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(255, 248, 236) },
+		Plaza = { Brightness = 0.02, Contrast = 0.08, Saturation = 0.12, Tint = Color3.fromRGB(255, 242, 222) },
 	}
 	local grade = Lighting:FindFirstChild("MapGrade")
-	local g = GRADE[theme]
+	local g = GRADE[plaza and "Plaza" or theme]
 	if g then
 		if not grade then
 			grade = Instance.new("ColorCorrectionEffect")
@@ -1171,6 +1207,8 @@ function MapBuilder.BuildOutpost(onPrompt)
 		-- (no walls() here: PlazaBuilder puts its own invisible rails round the boardwalk, open at the gangplank)
 		require(script.Parent.PlazaBuilder).Build(hub, c, { part = part, placeModel = placeModel, onPrompt = onPrompt,
 			prompt = promptMaker })
+		plazaLook = true
+		setupLighting("Outpost")
 		return hub
 	end
 	if Config.HubVersion == "Keep" then

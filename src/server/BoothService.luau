@@ -54,6 +54,7 @@ local function drawSign(booth)
 		label.TextStrokeTransparency = 0.4
 		label.Parent = sign.Frame
 	end
+	booth.Anchor:SetAttribute("Owned", booth.Owner ~= nil) -- (PlazaBuilder steps its trader out of an owned stall)
 	booth.Prompt.ActionText = booth.Owner and "Ask to trade" or "Claim stall"
 	booth.Prompt.ObjectText = booth.Owner and booth.Owner.DisplayName or "Free stall"
 	if booth.Owner then

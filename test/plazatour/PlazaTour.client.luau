@@ -39,7 +39,7 @@ cue.OnClientEvent:Connect(function()
 	hold("spawn", spawn + v(0, 8, 12), spawn + v(0, 3, -30))
 	hold("ship", c + v(10, 7, 4), ship + v(0, 8, 0))
 	hold("fromdeck", deckEye, c + v(0, 0, 20))
-	hold("stall", c + v(-26, 7, -14), c + v(-44, 4, 14))
+	hold("stall", c + v(-13, 6.5, 14), c + v(-27, 4, 4)) -- (a west stall with its keeper)
 	hold("gate", c + v(16, 7, -2), c + PlazaLayout.Gate.At + v(0, 8, 0))
 	hold("overview", c + v(70, 70, 90), c + v(-4, 0, -14))
 	camera.CameraType = Enum.CameraType.Custom

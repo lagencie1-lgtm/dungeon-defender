@@ -343,6 +343,14 @@ Art.Models = {
 	tower_storm_l1_scrapworks = "135245487124125",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_storm_l2_scrapworks = "128332959753150",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_storm_l3_scrapworks = "87101642963321",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	plaza_board = "128620700597636",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_counter = "88359321487526",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_crates = "109606887356550",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_gate = "125715115431810",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_lantern = "97971753078901",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_lectern = "131281907192686",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_lighthouse = "118114937185171",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_ship = "130640861163753",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -673,6 +681,14 @@ Art.Textures = {
 	paint_tower_storm_l1_scrapworks = "138534779090872",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_storm_l2_scrapworks = "94361056523256",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_storm_l3_scrapworks = "106689342336915",   -- (2026-12-08: the Tripo model's paint)
+	paint_plaza_board = "75594441602407",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_counter = "108533686174973",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_crates = "94011157894184",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_gate = "101020057183267",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_lantern = "79243910792145",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_lectern = "98734808639232",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_lighthouse = "73801018464496",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_ship = "111170981203146",   -- (Harbour Bazaar 2026-12-11: its paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

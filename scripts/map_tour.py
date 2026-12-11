@@ -20,7 +20,8 @@ import time
 from ctypes import wintypes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = os.path.join(ROOT, "tools", "studio.lock")
+# the one shared Studio lock lives in the main checkout (worktrees take it too)
+LOCK = os.path.join("C:/Projekte/dungeon-defender", "tools", "studio.lock")
 OUT = os.path.join(ROOT, "reviews", "maps")
 NAME = "htd-film-pc-maptour" if "--pc" in sys.argv else "htd-film-phonehq-maptour"
 # --tour plazatour: the Trading Plaza tour (test/plazatour.project.json, stills in reviews/plaza)

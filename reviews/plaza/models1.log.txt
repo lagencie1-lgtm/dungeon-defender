@@ -1,0 +1,19 @@
+[MAPTOUR] 1796981846442 OK the plaza was built Plaza
+[MAPTOUR] 1796981846442 OK stalls 12
+[MAPTOUR] 1796981846442 OK trade counters 4
+[MAPTOUR] 1796981846442 OK gate home prompt
+[MAPTOUR] 1796981846442 OK open walk from the spawn to the gangplank 
+[MAPTOUR] 1796981846442 OK boardwalk middle at y 0 0 Terrain
+[MAPTOUR] 1796981846442 FAIL ship deck at y 4 23.329164505004883 Body
+[MAPTOUR] 1796981851108 OK walked from the spawn to the gangplank
+[MAPTOUR] 1796981852658 OK walked up the gangplank onto the deck 0.8413158655166626 6.996095657348633
+[MAPTOUR] 1796981853175 checks done 1 failures
+[MAPTOUR] 1796981854809 shot Plaza spawn
+[MAPTOUR] 1796981857424 shot Plaza ship
+[MAPTOUR] 1796981860024 shot Plaza fromdeck
+[MAPTOUR] 1796981862624 shot Plaza stall
+[MAPTOUR] 1796981865242 shot Plaza gate
+[MAPTOUR] 1796981867841 shot Plaza overview
+[MAPTOUR] 1796981868891 DONE FAIL 1 failures
+
+errors:

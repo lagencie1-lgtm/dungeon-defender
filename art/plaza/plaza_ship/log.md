@@ -4,3 +4,4 @@
 - 2026-12-11 09:39 model downloaded, account: tripo (Studio/MCP), task 01a2643e-b25b-7ebc-87ae-f6061cbd6cdc model 01a26440-19d7-7919-9870-15aa033abd58 -> mv35_tripo.glb
 - 2026-12-11 09:42 post mv35: 18466 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.7, 'shape': 6.3, 'paint': 6.0, 'fit': 7.7}}, keep=False
 - 2026-12-11 09:45 views sheet by gpt-6.2-sol (medium) (note: straight clean tapered yard spars; sails with crisp tapered edges and pointed lower corners, the small fore sail clearly smaller and lower than the main sail; the cream and teal stripes show on BOTH faces of each sail; the deck has broad plank seams; warm cream canvas, never grey; the boarding gap in the rail has two posts with pale gold caps and a clear path with no crate in it)
+- 2026-12-11 09:45 views round 2 (teal sails by mistake, not sent to Tripo; round 1 in v1/)

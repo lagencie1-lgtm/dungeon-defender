@@ -3,3 +3,4 @@
 - 2026-12-11 09:37 Tripo account 1 (tripo; tripo2 has insufficient balance): HD v3.5, 4 views, face_limit 8000, texture standard; task 01a2643f-77c6-792c-a278-e339656658c5
 - 2026-12-11 09:39 model downloaded, account: tripo (Studio/MCP), task 01a2643f-77c6-792c-a278-e339656658c5 model 01a26440-f769-78eb-a404-c63806f579bf -> mv35_tripo.glb
 - 2026-12-11 09:42 post mv35: 7780 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.0, 'shape': 7.0, 'paint': 6.0, 'fit': 7.0}}, keep=False
+- 2026-12-11 views round 2 FAILED: Codex usage limit (resets Dec 14 10:38); views_sheet.png is still round 1 (copy in v1/)

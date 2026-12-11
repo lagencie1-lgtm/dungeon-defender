@@ -14,18 +14,23 @@ PlazaLayout.Size = Vector2.new(124, 96) -- the boardwalk (X, Z); invisible walls
 PlazaLayout.Spawn = Vector3.new(0, 0, 36) -- same spot as the Keep's (MapBuilder.Teleport uses it), faces north
 PlazaLayout.WaterY = -3 -- the lake's surface, 3 studs under the boardwalk (stone pier faces show between)
 
--- the landmark: the merchant ship moored along the north edge, bow to the east; its deck is walkable
+-- the landmark: the merchant ship moored along the north edge, its gangplank side (the model's front) towards the
+-- boardwalk. Numbers measured on the model (art/plaza/plaza_ship, Height 40): 46 long, deck 9.3 above the keel,
+-- the deck's near edge 5.2 in front of the model's centre and its far edge 12 behind, its own gangplank on the
+-- centre line reaching 15 in front. Keel 1 under the water so the model's gangplank meets the boardwalk edge.
 PlazaLayout.Ship = {
-	At = Vector3.new(-6, -3, -70), -- the hull's bottom centre at the waterline
-	Height = 40, -- waterline to masthead
-	Length = 58, -- along X
-	Beam = 18, -- along Z
-	DeckY = 4, -- deck height above the boardwalk (the collision deck; matched to the model when it is in)
+	At = Vector3.new(-6, -4, -57.8), -- the model's bottom centre (keel 1 below the water at -3)
+	Height = 40, -- keel to masthead
+	Length = 44, -- along X
+	Beam = 18, -- along Z (the deck's depth + 4)
+	DeckY = 5.3, -- deck top above the boardwalk (keel -4 + 9.3)
+	DeckZ = -3.4, -- the deck's centre behind the model's centre (towards the lake)
 	Model = "plaza_ship",
-	StandIn = Vector3.new(58, 7, 18),
+	StandIn = Vector3.new(44, 9, 16),
 }
--- the gangplank: from the boardwalk's north edge up to the ship's deck rail (rise 4 over 13: under the 2.6/4 rule)
-PlazaLayout.Gangplank = { From = Vector3.new(-6, 0, -47), To = Vector3.new(-6, 4, -60), Width = 6 }
+-- the gangplank: the model's own plank meets the boardwalk's north edge here; the code adds only its invisible
+-- walk ramp and side rails (rise 5.3 over 7.2)
+PlazaLayout.Gangplank = { From = Vector3.new(-6, 0, -47), Width = 5 }
 
 PlazaLayout.Lighthouse = { At = Vector3.new(50, 0, -58), Height = 30, Model = "plaza_lighthouse",
 	StandIn = Vector3.new(10, 30, 10) }

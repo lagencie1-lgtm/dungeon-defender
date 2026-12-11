@@ -1,0 +1,42 @@
+{
+ "plaza_board": {
+  "label": "mv35",
+  "paint": "75594441602407",
+  "model": "128620700597636"
+ },
+ "plaza_counter": {
+  "label": "mv35",
+  "paint": "108533686174973",
+  "model": "88359321487526"
+ },
+ "plaza_crates": {
+  "label": "mv35",
+  "paint": "94011157894184",
+  "model": "109606887356550"
+ },
+ "plaza_gate": {
+  "label": "mv35",
+  "paint": "101020057183267",
+  "model": "125715115431810"
+ },
+ "plaza_lantern": {
+  "label": "mv35",
+  "paint": "79243910792145",
+  "model": "97971753078901"
+ },
+ "plaza_lectern": {
+  "label": "mv35",
+  "paint": "98734808639232",
+  "model": "131281907192686"
+ },
+ "plaza_lighthouse": {
+  "label": "mv35",
+  "paint": "73801018464496",
+  "model": "118114937185171"
+ },
+ "plaza_ship": {
+  "label": "mv35",
+  "paint": "111170981203146",
+  "model": "130640861163753"
+ }
+}

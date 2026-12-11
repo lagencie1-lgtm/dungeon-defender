@@ -70,6 +70,7 @@ check(#names == 0, "open walk from the spawn to the gangplank", table.concat(nam
 local rp = RaycastParams.new()
 rp.FilterType = Enum.RaycastFilterType.Exclude
 rp.FilterDescendantsInstances = { player.Character }
+rp.RespectCanCollide = true -- the ground you stand on, not the ship's sails
 local function groundAt(p)
 	local hit = workspace:Raycast(p + Vector3.new(0, 30, 0), Vector3.new(0, -60, 0), rp)
 	return hit and hit.Position.Y - c.Y, hit and hit.Instance.Name
@@ -77,7 +78,7 @@ end
 local y, what = groundAt(c + Vector3.new(0, 0, 0))
 check(y and math.abs(y) < 0.6, "boardwalk middle at y 0", y, what)
 local s = PlazaLayout.Ship
-y, what = groundAt(c + s.At + Vector3.new(0, 0, 0))
+y, what = groundAt(c + s.At + Vector3.new(0, 0, s.DeckZ or 0))
 check(y and math.abs(y - s.DeckY) < 1.5, "ship deck at y " .. s.DeckY, y, what)
 
 -- the walk: spawn -> gangplank foot -> up onto the deck
@@ -95,7 +96,7 @@ local function walk(target, seconds)
 end
 local foot = c + PlazaLayout.Gangplank.From + Vector3.new(0, 0, 3)
 check(walk(foot, 12) <= 2.5, "walked from the spawn to the gangplank")
-local onDeck = Vector3.new(c.X + PlazaLayout.Gangplank.From.X, c.Y + s.DeckY, c.Z + s.At.Z)
+local onDeck = Vector3.new(c.X + PlazaLayout.Gangplank.From.X, c.Y + s.DeckY, c.Z + s.At.Z + (s.DeckZ or 0))
 local left = walk(onDeck, 10)
 check(left <= 2.5 and root.Position.Y - c.Y > s.DeckY + 1.5, "walked up the gangplank onto the deck", left, root.Position.Y - c.Y)
 root.CFrame = CFrame.new(from + Vector3.new(0, 3, 0))

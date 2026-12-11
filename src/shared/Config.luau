@@ -31,7 +31,7 @@ Config.PlazaPlaceId = 96475754054201
 Config.MainPlaceId = 125515071632433
 -- the Plaza's look: "Keep" = the Outpost's Keep (until the bazaar models are uploaded), "Bazaar" = its own lantern
 -- bazaar with 12 trade stalls (shared/PlazaLayout.luau, Lemp's card 2026-12-10)
-Config.PlazaVersion = "Keep"
+Config.PlazaVersion = "Bazaar"
 
 -- the camera at a run's start (src/client/RunCamera.client.luau): degrees down, studs from the hero, and how far above
 -- the hero it aims (raised, the hero sits lower on the screen and more of what is ahead shows). Was 42, 20.5, 0;

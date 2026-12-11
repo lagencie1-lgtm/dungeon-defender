@@ -39,6 +39,35 @@ local function piece(ctx, parent, model, cframe, height, standIn, solid)
 	end)
 end
 
+-- a plain parts stall in the bazaar's colours (wood, teal and cream striped awning), shown until the painted stall
+-- model is uploaded (never a grey box: the weakest visible part sets the grade). `facing` looks out of the stall.
+local TEAL = Color3.fromRGB(46, 150, 140)
+local CREAM = Color3.fromRGB(240, 226, 192)
+local function codeStall(ctx, parent, facing)
+	local m = Instance.new("Model")
+	m.Name = "StallStandIn"
+	local function p(name, size, cf, color, material, collide)
+		ctx.part({ Name = name, Size = size, CFrame = facing * cf, Color = color, Material = material,
+			CanCollide = collide ~= false, Parent = m })
+	end
+	p("Counter", Vector3.new(8, 3, 2), CFrame.new(0, 1.5, -2), WOOD, Enum.Material.WoodPlanks)
+	p("CounterTop", Vector3.new(8.6, 0.4, 2.6), CFrame.new(0, 3.2, -2), Color3.fromRGB(150, 104, 64), Enum.Material.Wood)
+	p("Back", Vector3.new(8, 7.5, 0.6), CFrame.new(0, 3.75, 2.7), WOOD, Enum.Material.WoodPlanks)
+	for _, x in { -4, 4 } do
+		p("Post", Vector3.new(0.8, 8.4, 0.8), CFrame.new(x, 4.2, -2.8), WOOD, Enum.Material.Wood)
+		p("Post", Vector3.new(0.8, 9.8, 0.8), CFrame.new(x, 4.9, 2.8), WOOD, Enum.Material.Wood)
+	end
+	for i = 0, 3 do
+		local x = -3.3 + i * 2.2
+		local col = i % 2 == 0 and TEAL or CREAM
+		p("Awning", Vector3.new(2.2, 0.3, 6.8), CFrame.new(x, 9.1, 0) * CFrame.Angles(-0.2, 0, 0), col,
+			Enum.Material.Fabric, false)
+		p("Flap", Vector3.new(2.2, 0.9, 0.2), CFrame.new(x, 8.1, -3.4), col, Enum.Material.Fabric, false)
+	end
+	m.Parent = parent
+	return m
+end
+
 -- a soft warm lantern light (no shadows: many small lights; range kept short)
 local function lanternLight(ctx, parent, at)
 	local glow = ctx.part({ Name = "LanternLight", Size = Vector3.new(0.5, 0.5, 0.5), CFrame = CFrame.new(at),
@@ -89,13 +118,13 @@ function PlazaBuilder.Build(hub, c, ctx)
 		invisible(ctx, hub, "Rail", CFrame.new(c + w[1]), w[2])
 	end
 
-	-- the landmark: the merchant ship, bow east, gangplank side towards the boardwalk
-	local shipCf = CFrame.lookAt(shipAt, shipAt + Vector3.new(1, 0, 0))
+	-- the landmark: the merchant ship, its gangplank side (the model's front) towards the boardwalk
+	local shipCf = CFrame.lookAt(shipAt, shipAt + Vector3.new(0, 0, 1))
 	piece(ctx, hub, s.Model, shipCf, s.Height, s.StandIn, false)
 	-- its walkable deck and the rails round it (the model is the picture, these boxes are the collision)
 	local deckTop = c.Y + s.DeckY
 	local deckW, deckD = s.Length - 10, s.Beam - 4
-	local deckCentre = Vector3.new(shipAt.X, deckTop - 0.5, shipAt.Z)
+	local deckCentre = Vector3.new(shipAt.X, deckTop - 0.5, shipAt.Z + (s.DeckZ or 0))
 	invisible(ctx, hub, "ShipDeck", CFrame.new(deckCentre), Vector3.new(deckW, 1, deckD))
 	for _, w in {
 		{ Vector3.new(0, 4.5, -deckD / 2 - 0.5), Vector3.new(deckW, 8, 1) }, -- far side
@@ -113,23 +142,24 @@ function PlazaBuilder.Build(hub, c, ctx)
 		Vector3.new(left, 8, 1))
 	invisible(ctx, hub, "ShipRail", CFrame.new(Vector3.new(deckCentre.X + deckW / 2 - right / 2, deckTop + 4, nearZ)),
 		Vector3.new(right, 8, 1))
-	-- the gangplank: a real plank ramp with rope rails (code-built: thin, exact, walkable)
+	-- the gangplank is the model's own; the code adds its invisible walk ramp and side rails. Until the model is in,
+	-- a plain plank stand-in shows the way up.
 	local from, to = c + g.From, Vector3.new(plankX, deckTop, nearZ - 0.5)
 	local mid, run = (from + to) / 2, (to - from)
 	local plankCf = CFrame.lookAt(mid, to) * CFrame.new(0, -0.3, 0)
-	ctx.part({ Name = "Gangplank", Size = Vector3.new(g.Width, 0.6, run.Magnitude), CFrame = plankCf, Color = WOOD,
-		Material = Enum.Material.WoodPlanks, Parent = hub })
-	for _, side in { -1, 1 } do
-		ctx.part({ Name = "GangplankRope", Size = Vector3.new(0.35, 0.35, run.Magnitude),
-			CFrame = plankCf * CFrame.new(side * (g.Width / 2 - 0.2), 3, 0), Color = Color3.fromRGB(196, 160, 104),
-			Material = Enum.Material.Fabric, CanCollide = false, Parent = hub })
-		invisible(ctx, hub, "GangplankRail", plankCf * CFrame.new(side * (g.Width / 2 + 0.5), 3, 0),
-			Vector3.new(1, 6, run.Magnitude))
-		for _, t in { -0.5, 0.5 } do
-			ctx.part({ Name = "GangplankPost", Size = Vector3.new(0.6, 3.4, 0.6),
-				CFrame = plankCf * CFrame.new(side * (g.Width / 2 - 0.2), 1.7, t * (run.Magnitude - 0.6)), Color = WOOD,
-				Material = Enum.Material.Wood, Parent = hub })
+	local ramp = ctx.part({ Name = "Gangplank", Size = Vector3.new(g.Width, 0.6, run.Magnitude + 1), CFrame = plankCf,
+		Color = WOOD, Material = Enum.Material.WoodPlanks, Parent = hub })
+	task.spawn(function()
+		if ArtService.WaitModel(s.Model, 40) then
+			ramp.Transparency = 1
 		end
+	end)
+	for _, side in { -1, 1 } do
+		-- upright side rails, starting 1 stud up the plank so the foot stays open from every side
+		local flat = Vector3.new(run.X, 0, run.Z)
+		local railMid = from + flat.Unit * (flat.Magnitude + 1) / 2 + Vector3.new(0, (to.Y - from.Y) / 2 + 3, 0)
+		invisible(ctx, hub, "GangplankRail", CFrame.lookAt(railMid, railMid + flat) * CFrame.new(side * (g.Width / 2 + 0.5), 0, 0),
+			Vector3.new(1, to.Y - from.Y + 6, flat.Magnitude - 1))
 	end
 
 	-- the lighthouse on its stone pier, door towards the spawn
@@ -173,7 +203,12 @@ function PlazaBuilder.Build(hub, c, ctx)
 	for i, booth in PlazaLayout.Booths do
 		local at = c + booth.At
 		local facing = CFrame.lookAt(at, at + booth.Face)
-		piece(ctx, hub, b.Model, facing, b.Height, b.StandIn)
+		local stand = codeStall(ctx, hub, facing)
+		task.spawn(function()
+			if ArtService.WaitModel(b.Model, 40) and ctx.placeModel(hub, b.Model, facing, b.Height) then
+				stand:Destroy()
+			end
+		end)
 		local anchor = ctx.part({ Name = "Booth" .. i, Size = Vector3.new(6, 6, 2), CFrame = facing * CFrame.new(0, 3, -4),
 			Transparency = 1, CanCollide = false, Parent = hub })
 		anchor:SetAttribute("Booth", i)

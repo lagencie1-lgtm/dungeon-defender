@@ -462,7 +462,8 @@ end
 
 -- the training knight by the forge (HubLayout.Dummy): try new gear on it in the Outpost
 function GameService.PlaceTrainingKnight()
-	if not HubLayout.Dummy then
+	-- (not in the Trading Plaza: its spot there is a trade counter, and nobody fights in the Plaza)
+	if not HubLayout.Dummy or ReplicatedStorage:GetAttribute("IsPlaza") == true then
 		return
 	end
 	local at = Config.OutpostCenter + HubLayout.Dummy
@@ -561,6 +562,11 @@ local function onPrompt(player, action)
 		end
 	elseif action == "Start" then
 		GameService.StartRun()
+	elseif action == "PlazaHome" then
+		local ok, why = Plaza.ToGame(player)
+		if not ok and player then
+			Remotes.Notify:FireClient(player, why, Color3.fromRGB(255, 140, 140))
+		end
 	else
 		Remotes.OpenPanel:FireClient(player, action)
 	end

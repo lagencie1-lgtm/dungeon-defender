@@ -40,6 +40,7 @@ ShopPreviewService.Start()
 DevService.Start()
 require(script.Parent.Plaza).Start()
 TradeService.Start()
+require(script.Parent.BoothService).Start()
 BookService.Start()
 -- after a trade, each player's screens get their new pets, backpack, looks and book stamps
 table.insert(TradeService.OnTraded, function(player)

@@ -704,7 +704,18 @@ end)
 mapClose.Activated:Connect(function()
 	mapPanel.Visible = false
 end)
+-- the Trading Plaza (its own place): no runs here, so the hub bar's one button takes you home through the gate
+local function inPlaza()
+	return ReplicatedStorage:GetAttribute("IsPlaza") == true
+end
 runButton.Activated:Connect(function()
+	if inPlaza() then
+		local ok, why = Remotes.TradeAction:InvokeServer("GoGame")
+		if not ok and why then
+			runButton.Text = tostring(why)
+		end
+		return
+	end
 	Remotes.StartRun:FireServer()
 end)
 
@@ -731,6 +742,9 @@ make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyS
 
 local function nextGoal()
 	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
+	if inPlaza() then
+		return "Next: claim a free stall or tap Trade"
+	end
 	local hint = player:GetAttribute("TutorialHint")
 	if hint then
 		return "Next: " .. hint
@@ -1245,7 +1259,10 @@ local function refreshTop()
 	local inLobby = s == "Lobby"
 	local loading = GameState:GetAttribute("LoadingRun") == true
 	lobbyBar.Visible = inLobby
-	runButton.Text = loading and "Preparing battlefield…" or "Start run"
+	local plaza = inPlaza()
+	mapButton.Visible = not plaza
+	runButton.Text = plaza and "Back to Outpost" or loading and "Preparing battlefield…" or "Start run"
+	runButton.Size = UDim2.fromOffset(plaza and 300 or 240, isTouch and 76 or 60)
 	runButton.Interactable = not loading
 	mapButton.Interactable = not loading
 	if isTouch then
@@ -1257,7 +1274,7 @@ local function refreshTop()
 		abilityHolder.Visible = not inLobby
 	end
 	-- the weekly twist is announced when a run starts; on a phone its line only covered the hub
-	eventLabel.Visible = inLobby and not isTouch
+	eventLabel.Visible = inLobby and not isTouch and not plaza
 	goalLabel.Text = nextGoal()
 	local showGoal = goalLabel.Text ~= ""
 	-- phones in a run: the chip sits over the road ahead (a wall 30 studs down the road was hidden), so it shows
@@ -1286,11 +1303,14 @@ local function refreshTop()
 	speedButton.Text = isTouch and (speed .. "x speed") or ("Speed " .. speed .. "x")
 	if inLobby then
 		local mapInfo = Config.Maps[mapId] or Config.Maps.CursedForest
-		waveLabel.Text = "The Outpost"
+		waveLabel.Text = inPlaza() and "Trading Plaza" or "The Outpost"
 		local modeInfo = Config.FindById(Config.Modes, GameState:GetAttribute("Mode") or "Campaign")
 		stateLabel.Text = mapInfo.Name .. " · " .. difficultyName()
 			.. (modeInfo and modeInfo.Id ~= "Campaign" and (" · " .. modeInfo.Name) or "")
 			.. (mapId == Config.RiftMap() and " · Rift map: double drops" or "")
+		if inPlaza() then
+			stateLabel.Text = "Trade, show your stall, meet players"
+		end
 
 		mapButton.Text = mapInfo.Name .. " · " .. difficultyName()
 	elseif s == "Break" then
@@ -1369,6 +1389,7 @@ local function queueTop()
 end
 GameState.AttributeChanged:Connect(queueTop)
 player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
+ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
 refreshTop()
 
 -- combo fades after a moment without kills

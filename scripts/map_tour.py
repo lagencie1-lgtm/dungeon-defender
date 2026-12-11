@@ -20,9 +20,15 @@ import time
 from ctypes import wintypes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = os.path.join(ROOT, "tools", "studio.lock")
+# the one shared Studio lock lives in the main checkout (worktrees take it too)
+LOCK = os.path.join("C:/Projekte/dungeon-defender", "tools", "studio.lock")
 OUT = os.path.join(ROOT, "reviews", "maps")
 NAME = "htd-film-pc-maptour" if "--pc" in sys.argv else "htd-film-phonehq-maptour"
+# --tour plazatour: the Trading Plaza tour (test/plazatour.project.json, stills in reviews/plaza)
+TOUR = sys.argv[sys.argv.index("--tour") + 1] if "--tour" in sys.argv else "maptour"
+if TOUR != "maptour":
+    OUT = os.path.join(ROOT, "reviews", TOUR.replace("tour", ""))
+    NAME = NAME.replace("maptour", TOUR)
 
 
 def arg(flag, default=None):
@@ -145,7 +151,7 @@ def main():
         os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
         work = os.path.join(ROOT, "tools", "maptour")
         os.makedirs(work, exist_ok=True)
-        project = os.path.join(ROOT, "test", "maptour.project.json")
+        project = os.path.join(ROOT, "test", TOUR + ".project.json")
         if src_root != ROOT:
             # the other copy's game code with this checkout's tour scripts
             shutil.copytree(os.path.join(ROOT, "test", "maptour"), os.path.join(src_root, "test", "maptour"), dirs_exist_ok=True)

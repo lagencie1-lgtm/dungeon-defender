@@ -1,0 +1,27 @@
+{
+ "id": "plaza_board",
+ "label": "mv35",
+ "tris": 7780,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "shape": 7.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the phone camera, the roof hides the tops of the notices and the board reads like a little roofed stall. Shorten the front overhang, enlarge the center notice, and paint a bold two-arrow trade symbol on it.",
+  "In the side views, the two feet overlap and the silhouette collapses into a chunky post under a wide roof. Narrow the gable overhang and give the stone feet a slightly wider front-to-back stance so the base still feels planted in profile.",
+  "The phone render dulls the parchment and brass into a similar beige, and the bell has a muddy olive patch. Repaint the bell with a clean gold highlight and a sharp dark rim, then keep the parchment a bright, warm cream.",
+  "From the gameplay camera, the roof crowds the notices and makes the board read like a tiny shelter. Shorten the front overhang and lower the two upper notices until all three silhouettes read clearly at 360 px.",
+  "The gold bell blends into the orange bracket and post at phone size, weakening the board\u2019s most distinctive landmark. Move it slightly outward to open an air gap against the post, and give the bell a brighter rim and darker mouth.",
+  "The roof\u2019s pink and lavender patches look cloudy, and the parchment curls look like crumpled clay. Paint each shingle with a broad violet midtone, a controlled warm highlight and a clean dark lip. Give each notice a flat cream face and one crisp curled corner."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

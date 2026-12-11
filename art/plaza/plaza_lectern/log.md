@@ -1,0 +1,6 @@
+- 2026-12-11 09:28 hero painting by gpt-6.2-sol (medium)
+- 2026-12-11 09:33 views sheet by gpt-6.2-sol (medium)
+- 2026-12-11 09:36 Tripo account 1 (tripo; tripo2 has insufficient balance): HD v3.5, 4 views, face_limit 8000, texture standard; task 01a2643f-1476-7ea7-8c53-93fc75b5275b
+- 2026-12-11 09:39 model downloaded, account: tripo (Studio/MCP), task 01a2643f-1476-7ea7-8c53-93fc75b5275b model 01a26440-8938-7b7c-9fb3-8fcb9bc2e921 -> mv35_tripo.glb
+- 2026-12-11 09:42 post mv35: 7674 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 5.0, 'shape': 6.0, 'paint': 6.0, 'fit': 6.7}}, keep=False
+- 2026-12-11 views round 2 FAILED: Codex usage limit (resets Dec 14 10:38); views_sheet.png is still round 1 (copy in v1/)

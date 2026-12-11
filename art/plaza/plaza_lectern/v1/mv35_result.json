@@ -1,0 +1,27 @@
+{
+ "id": "plaza_lectern",
+ "label": "mv35",
+ "tris": 7674,
+ "scores": {
+  "tripo": {
+   "phone": 5.0,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the spawn camera, the book reads as a thin cream strip behind a huge wooden lip. Tilt the book toward the spawn camera and lower the lip until both page faces and the center crease are visible at 360 px.",
+  "The bookmark looks like a plaque stuck under the ledge, while the empty brass hook on the opposite side looks like a missing lantern. Run the ribbon from the book's spine over the ledge and remove the spare hook and mounting plate.",
+  "The orange midtones flatten the wood, brass, and sandstone into one mass, and the lantern has a dull olive center. Paint clearer material values with deeper amber wood, pale sandy stone, bright gold edge highlights, and a warm ivory lantern core.",
+  "From the gameplay camera, the thick wooden rail dominates and the open book reads as a thin cream ridge. Face the page side toward the spawn approach, thin the rail, and raise the back of the book until both page faces and the center crease read at 360 px.",
+  "The bookmark looks like a badge stuck under the rail, and the empty hook on the opposite side looks like a missing lantern. Run the ribbon visibly from the book's spine over the rail, and remove the spare hook and mounting plate.",
+  "The wood and stone merge into one orange mass, and the lantern glass looks dull. Paint the base a lighter, less saturated sandstone, sharpen the painted bevel highlights on the wood, and give the lantern glass a warm ivory center."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "plaza_stall",
+ "label": "mv35",
+ "tris": 11338,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "shape": 5.0,
+   "paint": 4.3,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The long awning flap crowds the display opening at the gameplay camera angle. Shorten the scallops and raise their bottom edge until a featured item on the counter reads clearly at 360 px.",
+  "The side crates and step merge into a lumpy base, and the rear canvas corners look melted. Rebuild the crates as two distinct stacked boxes with a visible seam, and shape the rear hem as one taut edge with defined corners.",
+  "The teal-gray smears on the counter look like dirt, and the roof stripes bleed together from behind. Repaint the counter as warm wooden planks with broad highlights, carry crisp teal and cream bands across the full roof, and confine deep shadows to contact points.",
+  "The awning stripes dissolve into a teal-and-cream smear across the roof. Repaint four continuous bands from the rear rail to the front scallops, with crisp boundaries and soft shading within each band.",
+  "The tall corner posts and long front flap make the stall look boxy and squeeze the display opening at the gameplay angle. Match the concept's high rear rail and low front rail, shorten the scallops, and move the lantern to the outer front corner so it reads in silhouette.",
+  "Gray-green blotches make the display counter look dirty, and the posts read as nearly flat orange. Repaint the counter in warm plank tones with distinct board breaks, add broad grain strokes and brighter edge wear to the posts, and confine cool shadow to the areas directly under the awning and shelves."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

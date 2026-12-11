@@ -1,0 +1,22 @@
+{
+  "name": "htd-film-phonehq-plazatour",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "../src/shared" },
+      "TourCue": { "$className": "RemoteEvent" },
+      "PlazaPreview": { "$className": "Folder" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "../src/server" },
+      "PlazaTour": { "$path": "plazatour/PlazaTour.server.luau" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "../src/client" },
+        "PlazaTourClient": { "$path": "plazatour/PlazaTour.client.luau" }
+      }
+    },
+    "MaterialService": { "$path": "../src/materials" }
+  }
+}

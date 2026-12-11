@@ -13,7 +13,10 @@ local PlazaBuilder = {}
 
 local STONE = Color3.fromRGB(150, 140, 125)
 local WOOD = Color3.fromRGB(120, 82, 52)
-local PLANK = Color3.fromRGB(168, 112, 66)
+local PLANK = Color3.fromRGB(190, 128, 76)
+local DARK_WOOD = Color3.fromRGB(86, 58, 38)
+local STONE_LIGHT = Color3.fromRGB(222, 190, 140)
+local ROPE = Color3.fromRGB(206, 172, 112)
 
 local function piece(ctx, parent, model, cframe, height, standIn, solid)
 	local stand
@@ -43,13 +46,20 @@ end
 -- a plain parts stall in the bazaar's colours (wood, teal and cream striped awning), shown until the painted stall
 -- model is uploaded (never a grey box: the weakest visible part sets the grade). `facing` looks out of the stall.
 local TEAL = Color3.fromRGB(70, 196, 182)
+-- each stall its own awning colour with cream, as in the painting (teal, red, green, blue, purple, orange)
+local AWNINGS = { TEAL, Color3.fromRGB(222, 76, 66), Color3.fromRGB(96, 178, 84), Color3.fromRGB(70, 128, 214),
+	Color3.fromRGB(150, 96, 206), Color3.fromRGB(240, 150, 60) }
 local CREAM = Color3.fromRGB(255, 242, 212)
 local STALL_WOOD = Color3.fromRGB(198, 136, 80)
-local function codeStall(ctx, parent, facing)
+local GOODS = { -- what lies on a stall's counter, by stall (pets' eggs, potions, little crates)
+	{ Color3.fromRGB(255, 214, 120), Color3.fromRGB(160, 220, 255), Color3.fromRGB(255, 160, 200) },
+	{ Color3.fromRGB(200, 120, 255), Color3.fromRGB(120, 230, 160), Color3.fromRGB(255, 120, 110) },
+}
+local function codeStall(ctx, parent, facing, index)
 	local m = Instance.new("Model")
 	m.Name = "StallStandIn"
 	local function p(name, size, cf, color, material, collide)
-		ctx.part({ Name = name, Size = size, CFrame = facing * cf, Color = color, Material = material,
+		return ctx.part({ Name = name, Size = size, CFrame = facing * cf, Color = color, Material = material,
 			CanCollide = collide ~= false, Parent = m })
 	end
 	p("Counter", Vector3.new(8, 3, 2), CFrame.new(0, 1.5, -2), STALL_WOOD, Enum.Material.WoodPlanks)
@@ -59,12 +69,30 @@ local function codeStall(ctx, parent, facing)
 		p("Post", Vector3.new(0.8, 8.4, 0.8), CFrame.new(x, 4.2, -2.8), STALL_WOOD, Enum.Material.Wood)
 		p("Post", Vector3.new(0.8, 9.8, 0.8), CFrame.new(x, 4.9, 2.8), STALL_WOOD, Enum.Material.Wood)
 	end
+	local cloth = AWNINGS[(index or 1) % #AWNINGS + 1]
 	for i = 0, 3 do
 		local x = -3.3 + i * 2.2
-		local col = i % 2 == 0 and TEAL or CREAM
+		local col = i % 2 == 0 and cloth or CREAM
 		p("Awning", Vector3.new(2.3, 0.4, 7.6), CFrame.new(x, 9.3, -0.2) * CFrame.Angles(-0.2, 0, 0), col,
 			Enum.Material.SmoothPlastic, false)
 		p("Flap", Vector3.new(2.3, 1.2, 0.25), CFrame.new(x, 8.0, -3.9), col, Enum.Material.SmoothPlastic, false)
+	end
+	-- goods on the counter
+	local kind = (index or 1) % 3
+	for j, x in { -2.6, 0, 2.6 } do
+		local col = GOODS[(index or 1) % 2 + 1][j]
+		if kind == 0 then -- eggs
+			p("Egg", Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 4.1, -2), col, Enum.Material.SmoothPlastic, false).Shape =
+				Enum.PartType.Ball
+		elseif kind == 1 then -- potions
+			p("Potion", Vector3.new(1.4, 0.9, 0.9), CFrame.new(x, 4.1, -2) * CFrame.Angles(0, 0, math.pi / 2), col,
+				Enum.Material.Glass, false)
+		else -- little crates
+			p("Box", Vector3.new(1.5, 1.2, 1.2), CFrame.new(x, 4, -2) * CFrame.Angles(0, 0.3 * j, 0), STALL_WOOD,
+				Enum.Material.WoodPlanks, false)
+			p("Lid", Vector3.new(1.6, 0.2, 1.3), CFrame.new(x, 4.7, -2) * CFrame.Angles(0, 0.3 * j, 0), col,
+				Enum.Material.SmoothPlastic, false)
+		end
 	end
 	m.Parent = parent
 	return m
@@ -101,23 +129,57 @@ function PlazaBuilder.Build(hub, c, ctx)
 		decal:Destroy()
 	end
 
-	-- the floor the players stand on (the terrain boardwalk is the picture; this keeps it flat and exact)
-	invisible(ctx, hub, "Boardwalk", CFrame.new(c + Vector3.new(0, -1, 0)), Vector3.new(PlazaLayout.Size.X, 2, PlazaLayout.Size.Y))
-	-- the plank walks: thin wooden parts (real plank grain) just over the floor, with a darker edge board each side
-	for i, w in PlazaLayout.PlankWalks do
-		local a, b = c + w.From, c + w.To
-		local len = (b - a).Magnitude
-		local cf = CFrame.lookAt((a + b) / 2, b) * CFrame.new(0, 0.05 + i * 0.01, 0)
-		ctx.part({ Name = "PlankWalk", Size = Vector3.new(w.Width, 0.2, len), CFrame = cf, Color = PLANK,
-			Material = Enum.Material.WoodPlanks, CanCollide = false, CanQuery = false, Parent = hub })
-		for _, side in { -1, 1 } do
-			ctx.part({ Name = "PlankEdge", Size = Vector3.new(0.8, 0.3, len), CFrame = cf * CFrame.new(side * (w.Width / 2 - 0.4), 0.03, 0),
-				Color = WOOD, Material = Enum.Material.Wood, CanCollide = false, CanQuery = false, Parent = hub })
+	-- the harbour deck: one warm plank floor, edge to edge (parts: real plank grain, planks running north-south)
+	local hx, hz = PlazaLayout.Size.X / 2, PlazaLayout.Size.Y / 2
+	ctx.part({ Name = "Boardwalk", Size = Vector3.new(PlazaLayout.Size.X, 2, PlazaLayout.Size.Y), CFrame = CFrame.new(c + Vector3.new(0, -1, 0)),
+		Color = Color3.fromRGB(104, 68, 42), Material = Enum.Material.WoodPlanks, Parent = hub }) -- (shows as the seams)
+	-- the planks read at phone distance: boards 2.4 wide in two warm tones, a dark seam between, end joints staggered
+	local boardRng = Random.new(5)
+	local nBoards = math.floor(PlazaLayout.Size.X / 2.4)
+	for i = 0, nBoards - 1 do
+		local x = -PlazaLayout.Size.X / 2 + 1.2 + i * 2.4
+		local tone = PLANK:Lerp(i % 2 == 0 and Color3.fromRGB(214, 150, 92) or Color3.fromRGB(168, 108, 62), boardRng:NextNumber(0.35, 0.65))
+		ctx.part({ Name = "Board", Size = Vector3.new(2.25, 0.1, PlazaLayout.Size.Y), CFrame = CFrame.new(c + Vector3.new(x, 0.03, 0)),
+			Color = tone, Material = Enum.Material.WoodPlanks, CanCollide = false, CanQuery = false, CastShadow = false, Parent = hub })
+		local joint = boardRng:NextNumber(-PlazaLayout.Size.Y / 2 + 6, PlazaLayout.Size.Y / 2 - 6)
+		ctx.part({ Name = "Joint", Size = Vector3.new(2.25, 0.12, 0.15), CFrame = CFrame.new(c + Vector3.new(x, 0.04, joint)),
+			Color = DARK_WOOD, Material = Enum.Material.Wood, CanCollide = false, CanQuery = false, CastShadow = false, Parent = hub })
+	end
+	-- the sandstone quay edge round it (outside the invisible rails), bollards on it, wooden piles under it
+	local e = PlazaLayout.QuayEdge
+	local g0 = PlazaLayout.Gangplank
+	for _, side in {
+		{ Vector3.new(0, 0, -hz - e / 2), Vector3.new(PlazaLayout.Size.X + 2 * e, 0, e), Vector3.new(1, 0, 0) },
+		{ Vector3.new(0, 0, hz + e / 2), Vector3.new(PlazaLayout.Size.X + 2 * e, 0, e), Vector3.new(1, 0, 0) },
+		{ Vector3.new(-hx - e / 2, 0, 0), Vector3.new(e, 0, PlazaLayout.Size.Y), Vector3.new(0, 0, 1) },
+		{ Vector3.new(hx + e / 2, 0, 0), Vector3.new(e, 0, PlazaLayout.Size.Y), Vector3.new(0, 0, 1) },
+	} do
+		local centre, size, along = side[1], side[2], side[3]
+		ctx.part({ Name = "QuayEdge", Size = Vector3.new(size.X, 3.4, size.Z), CFrame = CFrame.new(c + centre + Vector3.new(0, -1.1, 0)),
+			Color = STONE_LIGHT, Material = Enum.Material.Sandstone, Parent = hub })
+		local len = along.X ~= 0 and size.X or size.Z
+		for d = -len / 2 + 4, len / 2 - 4, 6 do
+			local at = c + centre + along * d
+			ctx.part({ Name = "Pile", Shape = Enum.PartType.Cylinder, Size = Vector3.new(7, 1.4, 1.4),
+				CFrame = CFrame.new(at + Vector3.new(0, -5.6, 0)) * CFrame.Angles(0, 0, math.pi / 2), Color = WOOD,
+				Material = Enum.Material.Wood, CanCollide = false, CanQuery = false, Parent = hub })
+		end
+		for d = -len / 2 + 6, len / 2 - 6, PlazaLayout.BollardEvery do
+			local at = c + centre + along * d
+			local nearPlank = math.abs(at.X - (c.X + g0.From.X)) < 6 and at.Z < c.Z
+			local nearGate = math.abs(at.Z - (c.Z + PlazaLayout.Gate.At.Z)) < 12 and at.X > c.X
+			if not nearPlank and not nearGate then
+				ctx.part({ Name = "Bollard", Shape = Enum.PartType.Cylinder, Size = Vector3.new(1.6, 1.3, 1.3),
+					CFrame = CFrame.new(at + Vector3.new(0, 1.4, 0)) * CFrame.Angles(0, 0, math.pi / 2), Color = DARK_WOOD,
+					Material = Enum.Material.Wood, CanCollide = false, Parent = hub })
+				ctx.part({ Name = "BollardRope", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.4, 1.5, 1.5),
+					CFrame = CFrame.new(at + Vector3.new(0, 1.2, 0)) * CFrame.Angles(0, 0, math.pi / 2), Color = ROPE,
+					Material = Enum.Material.Fabric, CanCollide = false, CanQuery = false, Parent = hub })
+			end
 		end
 	end
 
 	-- invisible rails round the boardwalk, open where the gangplank leaves the north edge
-	local hx, hz = PlazaLayout.Size.X / 2, PlazaLayout.Size.Y / 2
 	local g = PlazaLayout.Gangplank
 	local gapW = g.Width + 1
 	local westLen = (g.From.X - gapW / 2) + hx
@@ -176,9 +238,45 @@ function PlazaBuilder.Build(hub, c, ctx)
 			Vector3.new(1, to.Y - from.Y + 6, flat.Magnitude - 1))
 	end
 
+	-- the west pier and the smaller ship moored at it
+	local p2 = PlazaLayout.Pier2
+	local p2Mid = c + p2.From + Vector3.new(-e - p2.Length / 2, 0, 0)
+	ctx.part({ Name = "Pier", Size = Vector3.new(p2.Length, 1, p2.Width), CFrame = CFrame.new(p2Mid + Vector3.new(0, -0.5, 0)),
+		Color = PLANK, Material = Enum.Material.WoodPlanks, Parent = hub })
+	for d = -p2.Length / 2 + 1.5, p2.Length / 2 - 1.5, 5 do
+		for _, side in { -1, 1 } do
+			ctx.part({ Name = "Pile", Shape = Enum.PartType.Cylinder, Size = Vector3.new(9, 1.2, 1.2),
+				CFrame = CFrame.new(p2Mid + Vector3.new(d, -3.4, side * (p2.Width / 2 - 0.4))) * CFrame.Angles(0, 0, math.pi / 2),
+				Color = WOOD, Material = Enum.Material.Wood, CanCollide = false, Parent = hub })
+		end
+	end
+	local function boat(model, at, face, height)
+		task.spawn(function()
+			if ArtService.WaitModel(model, 40) then
+				local look = ctx.placeModel(hub, model, CFrame.lookAt(at, at + face), height)
+				if look then
+					for _, part in look:GetDescendants() do
+						if part:IsA("BasePart") then
+							part.CanCollide = false
+						end
+					end
+					CollectionService:AddTag(look, "PlazaBob") -- (client/PlazaBob: a slow, small bob and roll)
+				end
+			end
+		end)
+	end
+	boat(PlazaLayout.Boat.Model, c + PlazaLayout.Boat.At, PlazaLayout.Boat.Face, PlazaLayout.Boat.Height)
+	for _, ship in PlazaLayout.FarShips do
+		boat(PlazaLayout.Ship.Model, c + ship.At, ship.Face, ship.Height)
+	end
+
 	-- the lighthouse on its stone pier, door towards the spawn
 	local l = PlazaLayout.Lighthouse
 	local lightAt = c + l.At
+	local pier = PlazaLayout.Pier
+	ctx.part({ Name = "LighthousePier", Size = pier.Size + Vector3.new(0, 4, 0),
+		CFrame = CFrame.new(c + pier.At + Vector3.new(0, -(pier.Size.Y + 4) / 2, 0)), Color = STONE_LIGHT,
+		Material = Enum.Material.Sandstone, Parent = hub })
 	piece(ctx, hub, l.Model, CFrame.lookAt(lightAt, Vector3.new(spawnAt.X, lightAt.Y, spawnAt.Z)), l.Height, l.StandIn)
 	lanternLight(ctx, hub, lightAt + Vector3.new(0, l.Height - 5, 0))
 
@@ -189,6 +287,37 @@ function PlazaBuilder.Build(hub, c, ctx)
 	local gateAnchor = invisible(ctx, hub, "PlazaGate", CFrame.new(gateAt + Vector3.new(-3, 4, 0)), Vector3.new(4, 8, 8))
 	gateAnchor.CanCollide = false
 	ctx.prompt(gateAnchor, "Back to the Outpost", "Gate", "PlazaHome", 0)
+	-- the stone bridge from the gate to the coast (looked at: the gate's prompt is the way home)
+	local br = PlazaLayout.Bridge
+	local brMid = Vector3.new(c.X + hx + e + br.Length / 2, c.Y, gateAt.Z)
+	ctx.part({ Name = "Bridge", Size = Vector3.new(br.Length, 2, br.Width), CFrame = CFrame.new(brMid + Vector3.new(0, -1, 0)),
+		Color = Color3.fromRGB(150, 140, 126), Material = Enum.Material.Cobblestone, Parent = hub })
+	for _, side in { -1, 1 } do
+		ctx.part({ Name = "BridgeWall", Size = Vector3.new(br.Length, 2.2, 1.4),
+			CFrame = CFrame.new(brMid + Vector3.new(0, 1.1, side * (br.Width / 2 - 0.7))), Color = STONE_LIGHT,
+			Material = Enum.Material.Sandstone, Parent = hub })
+	end
+	for i = 1, 2 do
+		local x = brMid.X - br.Length / 2 + i * br.Length / 3
+		ctx.part({ Name = "BridgePier", Size = Vector3.new(4, 10, br.Width - 2), CFrame = CFrame.new(Vector3.new(x, c.Y - 7, gateAt.Z)),
+			Color = STONE_LIGHT, Material = Enum.Material.Sandstone, Parent = hub })
+	end
+	-- trees on the coast (the Outpost's oaks)
+	local treeRng = Random.new(11)
+	for i = 1, 16 do
+		local at = c + Vector3.new(PlazaLayout.CoastX + treeRng:NextNumber(14, 90), 0, treeRng:NextNumber(-150, 150))
+		if math.abs(at.Z - gateAt.Z) > 12 then
+			local name = ({ "tree_oak", "tree_oak_b", "tree_oak_c" })[i % 3 + 1]
+			task.spawn(function()
+				if ArtService.WaitModel(name, 40) then
+					local hit = workspace:Raycast(at + Vector3.new(0, 60, 0), Vector3.new(0, -120, 0))
+					local y = hit and hit.Position.Y or at.Y
+					ctx.placeModel(hub, name, CFrame.new(at.X, y - 0.5, at.Z) * CFrame.Angles(0, treeRng:NextNumber(0, 6.28), 0),
+						treeRng:NextNumber(18, 28))
+				end
+			end)
+		end
+	end
 
 	-- the Collection Book lectern and the trade board by the spawn
 	for _, spot in { PlazaLayout.Lectern, PlazaLayout.Board } do
@@ -217,7 +346,7 @@ function PlazaBuilder.Build(hub, c, ctx)
 	for i, booth in PlazaLayout.Booths do
 		local at = c + booth.At
 		local facing = CFrame.lookAt(at, at + booth.Face)
-		local stand = codeStall(ctx, hub, facing)
+		local stand = codeStall(ctx, hub, facing, i)
 		task.spawn(function()
 			if ArtService.WaitModel(b.Model, 40) and ctx.placeModel(hub, b.Model, facing, b.Height) then
 				stand:Destroy()
@@ -228,6 +357,28 @@ function PlazaBuilder.Build(hub, c, ctx)
 		anchor:SetAttribute("Booth", i)
 		CollectionService:AddTag(anchor, "PlazaBooth") -- (BoothService puts the stall's prompt and sign on it)
 		anchors[i] = anchor
+	end
+
+	-- bunting between neighbouring stalls of a row (a rope with small coloured flags, over head height)
+	local FLAGS = { Color3.fromRGB(230, 80, 70), Color3.fromRGB(250, 200, 70), Color3.fromRGB(70, 190, 180),
+		Color3.fromRGB(160, 100, 220) }
+	for i, a in PlazaLayout.Booths do
+		local nb = PlazaLayout.Booths[i + 1]
+		if nb and nb.Face == a.Face and (nb.At - a.At).Magnitude < 14 then
+			local p1 = c + a.At + a.Face * 3.2 + Vector3.new(0, 9.4, 0)
+			local p2 = c + nb.At + nb.Face * 3.2 + Vector3.new(0, 9.4, 0)
+			local len = (p2 - p1).Magnitude
+			local cf = CFrame.lookAt((p1 + p2) / 2, p2)
+			ctx.part({ Name = "Bunting", Size = Vector3.new(0.15, 0.15, len), CFrame = cf * CFrame.new(0, -0.4, 0), Color = ROPE,
+				Material = Enum.Material.Fabric, CanCollide = false, CanQuery = false, Parent = hub })
+			for f = 1, 4 do
+				local z = -len / 2 + f * len / 5
+				local sag = -0.4 - 0.5 * (1 - (2 * z / len) ^ 2)
+				ctx.part({ ClassName = "WedgePart", Name = "Flag", Size = Vector3.new(0.1, 1.1, 0.9),
+					CFrame = cf * CFrame.new(0, sag - 0.55, z) * CFrame.Angles(math.pi, 0, 0), Color = FLAGS[(i + f) % 4 + 1],
+					Material = Enum.Material.Fabric, CanCollide = false, CanQuery = false, Parent = hub })
+			end
+		end
 	end
 
 	-- rope posts with lanterns along the water, facing inwards

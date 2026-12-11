@@ -826,10 +826,20 @@ function TerrainBuilder.Plaza(c)
 	local t = terrain()
 	local rng = rngFor(7)
 	local waterY = PlazaLayout.WaterY
-	-- open water all round (the deck itself is parts: PlazaBuilder), bed 14 under the surface
+	-- open water all round (the deck itself is parts: PlazaBuilder), a deep dark bed so it reads deep turquoise
 	t:FillBlock(CFrame.new(c + Vector3.new(0, 60, 0)), Vector3.new(900, 140, 900), M.Air)
-	t:FillBlock(CFrame.new(c + Vector3.new(0, waterY - 16, 0)), Vector3.new(900, 4, 900), M.Sand)
-	t:FillBlock(CFrame.new(c + Vector3.new(0, waterY - 7, 0)), Vector3.new(900, 14, 900), M.Water)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, waterY - 32, 0)), Vector3.new(900, 4, 900), M.Mud)
+	t:FillBlock(CFrame.new(c + Vector3.new(0, waterY - 15, 0)), Vector3.new(900, 30, 900), M.Water)
+	-- green hills behind the harbour (north, past the ship, water between) and round to the east, as in the painting;
+	-- the open sea with the small ships stays to the west and south
+	local landZ = PlazaLayout.LandZ
+	t:FillBlock(CFrame.new(c + Vector3.new(210, waterY - 6, landZ - 215)), Vector3.new(620, 14, 430), M.Sand)
+	t:FillBlock(CFrame.new(c + Vector3.new(214, -3, landZ - 225)), Vector3.new(620, 6, 430), M.Grass)
+	for i = 1, 16 do
+		local x = -90 + (i - 1) * 32 + rng:NextNumber(-10, 10)
+		local z = landZ - rng:NextNumber(50, 130)
+		t:FillBall(c + Vector3.new(x, -10, z), rng:NextNumber(26, 46), M.Grass)
+	end
 	-- the green coast to the east, beyond the bridge: a sandy shore, grass, low hills (trees: PlazaBuilder)
 	local coastX = PlazaLayout.CoastX
 	t:FillBlock(CFrame.new(c + Vector3.new(coastX + 200, waterY - 4, 0)), Vector3.new(400, 10, 900), M.Sand)
@@ -841,17 +851,17 @@ function TerrainBuilder.Plaza(c)
 		t:FillBall(c + Vector3.new(x, -6, z), rng:NextNumber(18, 34), M.Grass)
 	end
 	-- far islands on the horizon (north and west), small and green
-	for _, isle in { { -150, -300, 26 }, { 120, -330, 34 }, { -330, 60, 30 }, { -260, 300, 22 } } do
+	for _, isle in { { -330, 60, 30 }, { -260, 300, 22 } } do
 		t:FillBall(c + Vector3.new(isle[1], waterY - 10, isle[2]), isle[3], M.Grass)
 		t:FillBall(c + Vector3.new(isle[1] + 6, waterY - 6, isle[2] + 4), isle[3] * 0.55, M.Rock)
 	end
 	t:SetMaterialColor(M.Sand, Color3.fromRGB(222, 200, 150))
 	local real = workspace.Terrain
-	real.WaterColor = Color3.fromRGB(40, 190, 200)
-	real.WaterTransparency = 0.35
-	real.WaterWaveSize = 0.08
-	real.WaterWaveSpeed = 6
-	real.WaterReflectance = 0.35
+	real.WaterColor = Color3.fromRGB(26, 138, 150) -- the painting's deep turquoise, not flat cyan
+	real.WaterTransparency = 0.3
+	real.WaterWaveSize = 0.15
+	real.WaterWaveSpeed = 8
+	real.WaterReflectance = 0.5
 	TerrainBuilder.OutpostLooks()
 end
 

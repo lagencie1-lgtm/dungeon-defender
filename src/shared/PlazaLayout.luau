@@ -95,6 +95,10 @@ PlazaLayout.Crates = { Model = "plaza_crates", Height = 5 }
 PlazaLayout.CratePiles = { Vector3.new(-38, 0, -43), Vector3.new(6, 0, -43),
 	Vector3.new(35, 0, 45), Vector3.new(-35, 0, 45) }
 
+-- market life in the square: barrel clusters and two more lantern posts (walkways stay 8+ studs wide)
+PlazaLayout.Barrels = { Vector3.new(-31, 0, -8), Vector3.new(27, 0, -8), Vector3.new(12, 0, -32), Vector3.new(8, 0, 12) }
+PlazaLayout.SquareLanterns = { Vector3.new(-28, 0, 16), Vector3.new(24, 0, 16) }
+
 -- the quay: a sandstone edge round the deck with dark wooden bollards, wooden piles into the water under it
 PlazaLayout.QuayEdge = 2.4 -- width of the stone edge outside the deck
 PlazaLayout.BollardEvery = 12
@@ -103,16 +107,17 @@ PlazaLayout.BollardEvery = 12
 PlazaLayout.Pier2 = { From = Vector3.new(-52, 0, -4), Length = 18, Width = 7 } -- runs west from the deck edge
 PlazaLayout.Boat = { Model = "plaza_ship", Height = 20, At = Vector3.new(-69, -2.5, -16.5), Face = Vector3.new(0, 0, 1) }
 -- small sailing ships far out on the water (the same ship model, small), gently bobbing (client/PlazaBob)
-PlazaLayout.FarShips = {
-	{ At = Vector3.new(-70, -3.6, -190), Height = 16, Face = Vector3.new(1, 0, 0.3) },
-	{ At = Vector3.new(80, -3.6, -230), Height = 13, Face = Vector3.new(-1, 0, 0.2) },
-	{ At = Vector3.new(-200, -3.6, -40), Height = 14, Face = Vector3.new(0.2, 0, 1) },
-	{ At = Vector3.new(-170, -3.6, 160), Height = 12, Face = Vector3.new(1, 0, -0.4) },
-	{ At = Vector3.new(40, -3.6, 210), Height = 15, Face = Vector3.new(-1, 0, -0.2) },
+PlazaLayout.FarShips = { -- (west and south: the hills are north and east)
+	{ At = Vector3.new(-130, -3.6, -100), Height = 16, Face = Vector3.new(1, 0, 0.3) },
+	{ At = Vector3.new(-215, -3.6, -25), Height = 14, Face = Vector3.new(0.2, 0, 1) },
+	{ At = Vector3.new(-175, -3.6, 75), Height = 12, Face = Vector3.new(1, 0, -0.4) },
+	{ At = Vector3.new(-120, -3.6, 175), Height = 12, Face = Vector3.new(1, 0, 0.6) },
+	{ At = Vector3.new(40, -3.6, 200), Height = 15, Face = Vector3.new(-1, 0, -0.2) },
 }
 -- the land: a stone bridge from the gate east to the coast; the coast starts at x 98 (trees, hills)
 PlazaLayout.Bridge = { Length = 44, Width = 14 }
 PlazaLayout.CoastX = 98
+PlazaLayout.LandZ = -130 -- the hills' shore behind the ship (water between it and the deck)
 
 -- the stall a player may hold, and how long they may walk away before it frees up
 PlazaLayout.BoothShowMax = 3

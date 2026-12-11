@@ -34,7 +34,7 @@ cue.OnClientEvent:Connect(function()
 	local spawn = c + PlazaLayout.Spawn
 	local S = PlazaLayout.Ship
 	local ship = c + v(S.At.X, S.DeckY + 3, S.At.Z)
-	local deckEye = c + v(S.At.X + 3, S.DeckY + 9, S.At.Z + (S.DeckZ or 0) + 5)
+	local deckEye = c + v(S.At.X - 4, S.DeckY + 7, S.At.Z + (S.DeckZ or 0) + 9) -- (at the rail, over the gangplank)
 	-- the follow camera as a player sees it on spawn: 12 behind, 7 up, looking north
 	hold("spawn", spawn + v(0, 8, 12), spawn + v(0, 3, -30))
 	hold("ship", c + v(10, 7, 4), ship + v(0, 8, 0))

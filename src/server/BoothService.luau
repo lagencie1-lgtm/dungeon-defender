@@ -109,9 +109,10 @@ local function setup(anchor)
 	prompt.Parent = anchor
 	local sign = Instance.new("BillboardGui")
 	sign.Name = "StallSign"
-	sign.Size = UDim2.fromScale(10, 5)
+	-- one readable sign near the stall, none far off (in studs it shrank to specks across the plaza: 2026-12-11)
+	sign.Size = UDim2.fromOffset(170, 86)
 	sign.StudsOffset = Vector3.new(0, 7.5, 0)
-	sign.MaxDistance = 70
+	sign.MaxDistance = 22
 	sign.LightInfluence = 0
 	sign.Parent = anchor
 	local frame = Instance.new("Frame")

@@ -77,24 +77,56 @@ local function codeStall(ctx, parent, facing, index)
 			Enum.Material.SmoothPlastic, false)
 		p("Flap", Vector3.new(2.3, 1.2, 0.25), CFrame.new(x, 8.0, -3.9), col, Enum.Material.SmoothPlastic, false)
 	end
-	-- goods on the counter
+	-- goods on the counter: the game's own pets and gear, small (blobs only until a model is in)
 	local kind = (index or 1) % 3
+	local REAL = {
+		[0] = { "pet_slimey", "pet_emberfox", "pet_mosskitten", "pet_babydragon", "pet_glowbug", "pet_stonepup" },
+		[1] = { "gear_sword_long", "gear_staff", "gear_bow", "gear_sword_twin", "gear_sword_great", "gear_wrench" },
+		[2] = { "gear_helm", "gear_hat_wizard", "gear_crown", "gear_goggles", "gear_hood", "gear_pack" },
+	}
+	local HEIGHT = { [0] = 1.8, [1] = 2.6, [2] = 1.4 }
 	for j, x in { -2.6, 0, 2.6 } do
 		local col = GOODS[(index or 1) % 2 + 1][j]
+		local made
 		if kind == 0 then -- eggs
-			p("Egg", Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 4.1, -2), col, Enum.Material.SmoothPlastic, false).Shape =
-				Enum.PartType.Ball
+			made = { p("Egg", Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 4.1, -2), col, Enum.Material.SmoothPlastic, false) }
+			made[1].Shape = Enum.PartType.Ball
 		elseif kind == 1 then -- potions
-			p("Potion", Vector3.new(1.4, 0.9, 0.9), CFrame.new(x, 4.1, -2) * CFrame.Angles(0, 0, math.pi / 2), col,
-				Enum.Material.Glass, false)
+			made = { p("Potion", Vector3.new(1.4, 0.9, 0.9), CFrame.new(x, 4.1, -2) * CFrame.Angles(0, 0, math.pi / 2), col,
+				Enum.Material.Glass, false) }
 		else -- little crates
-			p("Box", Vector3.new(1.5, 1.2, 1.2), CFrame.new(x, 4, -2) * CFrame.Angles(0, 0.3 * j, 0), STALL_WOOD,
-				Enum.Material.WoodPlanks, false)
-			p("Lid", Vector3.new(1.6, 0.2, 1.3), CFrame.new(x, 4.7, -2) * CFrame.Angles(0, 0.3 * j, 0), col,
-				Enum.Material.SmoothPlastic, false)
+			made = { p("Box", Vector3.new(1.5, 1.2, 1.2), CFrame.new(x, 4, -2) * CFrame.Angles(0, 0.3 * j, 0), STALL_WOOD,
+				Enum.Material.WoodPlanks, false),
+				p("Lid", Vector3.new(1.6, 0.2, 1.3), CFrame.new(x, 4.7, -2) * CFrame.Angles(0, 0.3 * j, 0), col,
+				Enum.Material.SmoothPlastic, false) }
+		end
+		for _, part in made do
+			part:SetAttribute("Good", j)
 		end
 	end
 	m.Parent = parent
+	for j, x in { -2.6, 0, 2.6 } do
+		local list = REAL[kind]
+		local name = list[((index or 1) + j) % #list + 1]
+		task.spawn(function()
+			if ArtService.WaitModel(name, 40) and m.Parent then
+				local look = ctx.placeModel(m, name, facing * CFrame.new(x, 3.4, -2) * CFrame.Angles(0, math.pi + (j - 2) * 0.35, 0), HEIGHT[kind])
+				if look then
+					for _, part in look:GetDescendants() do
+						if part:IsA("BasePart") then
+							part.CanCollide = false
+							part.CanQuery = false
+						end
+					end
+					for _, blob in m:GetChildren() do
+						if blob:IsA("BasePart") and blob:GetAttribute("Good") == j then
+							blob:Destroy()
+						end
+					end
+				end
+			end
+		end)
+	end
 	return m
 end
 
@@ -304,8 +336,10 @@ function PlazaBuilder.Build(hub, c, ctx)
 	end
 	-- trees on the coast (the Outpost's oaks)
 	local treeRng = Random.new(11)
-	for i = 1, 16 do
-		local at = c + Vector3.new(PlazaLayout.CoastX + treeRng:NextNumber(14, 90), 0, treeRng:NextNumber(-150, 150))
+	for i = 1, 40 do
+		-- 16 on the east coast, 24 on the hills behind the ship
+		local at = i <= 16 and c + Vector3.new(PlazaLayout.CoastX + treeRng:NextNumber(14, 90), 0, treeRng:NextNumber(-150, 150))
+			or c + Vector3.new(treeRng:NextNumber(-90, 160), 0, PlazaLayout.LandZ - treeRng:NextNumber(18, 120))
 		if math.abs(at.Z - gateAt.Z) > 12 then
 			local name = ({ "tree_oak", "tree_oak_b", "tree_oak_c" })[i % 3 + 1]
 			task.spawn(function()
@@ -379,6 +413,30 @@ function PlazaBuilder.Build(hub, c, ctx)
 					Material = Enum.Material.Fabric, CanCollide = false, CanQuery = false, Parent = hub })
 			end
 		end
+	end
+
+	-- market life: barrel clusters (three barrels and a rope coil)
+	for i, offset in PlazaLayout.Barrels do
+		local at = c + offset
+		for j, o in { Vector3.new(0, 0, 0), Vector3.new(2.1, 0, 0.6), Vector3.new(0.8, 0, 2) } do
+			local h = j == 3 and 2.2 or 2.8
+			ctx.part({ Name = "Barrel", Shape = Enum.PartType.Cylinder, Size = Vector3.new(h, 1.9, 1.9),
+				CFrame = CFrame.new(at + o + Vector3.new(0, h / 2, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+				Color = Color3.fromRGB(150, 96, 54), Material = Enum.Material.Wood, Parent = hub })
+			for _, y in { 0.45, h - 0.45 } do
+				ctx.part({ Name = "Hoop", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.22, 2.0, 2.0),
+					CFrame = CFrame.new(at + o + Vector3.new(0, y, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+					Color = DARK_WOOD, Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, Parent = hub })
+			end
+		end
+		ctx.part({ Name = "RopeCoil", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.5, 1.8, 1.8),
+			CFrame = CFrame.new(at + Vector3.new(-1.6, 0.25, 1.4)) * CFrame.Angles(0, 0, math.pi / 2), Color = ROPE,
+			Material = Enum.Material.Fabric, CanCollide = false, Parent = hub })
+	end
+	for _, offset in PlazaLayout.SquareLanterns do
+		local at = c + offset
+		piece(ctx, hub, PlazaLayout.Lantern.Model, CFrame.lookAt(at, at + Vector3.new(0, 0, -1)), PlazaLayout.Lantern.Height, nil)
+		lanternLight(ctx, hub, at + Vector3.new(0, PlazaLayout.Lantern.Height - 1.5, 0))
 	end
 
 	-- rope posts with lanterns along the water, facing inwards

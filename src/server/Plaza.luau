@@ -79,7 +79,8 @@ function Plaza.ToGame(player)
 end
 
 function Plaza.Start()
-	ReplicatedStorage:SetAttribute("IsPlaza", Plaza.IsPlaza())
+	-- (a Studio preview of the plaza, test/plazatour, shows the Plaza's screens too)
+	ReplicatedStorage:SetAttribute("IsPlaza", Plaza.IsPlaza() or ReplicatedStorage:FindFirstChild("PlazaPreview") ~= nil)
 	ReplicatedStorage:SetAttribute("PlazaOpen", Config.PlazaPlaceId ~= 0)
 	TeleportService.TeleportInitFailed:Connect(function(player, _result, message)
 		busy[player] = nil

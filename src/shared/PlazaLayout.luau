@@ -78,7 +78,7 @@ PlazaLayout.Board = { At = Vector3.new(12, 0, 24), Height = 9, Model = "plaza_bo
 PlazaLayout.Lantern = { Model = "plaza_lantern", Height = 9 }
 PlazaLayout.Lanterns = {}
 do
-	for _, x in { -56, -40, -24, 12, 28 } do -- north edge (the gangplank at x -6 stays clear)
+	for _, x in { -56, -40, -24, 22, 36 } do -- north edge (18+ clear of the gangplank at x -6: not in the deck view)
 		table.insert(PlazaLayout.Lanterns, Vector3.new(x, 0, -46))
 	end
 	for _, z in { -40, -16, 8, 32 } do -- west edge, between the stalls
@@ -86,10 +86,18 @@ do
 	end
 end
 
--- cargo piles (crates, barrels, a rope coil) at corners and by the gangplank
+-- cargo piles (crates, barrels, a rope coil) at the corners and along the water edge
 PlazaLayout.Crates = { Model = "plaza_crates", Height = 5 }
-PlazaLayout.CratePiles = { Vector3.new(-58, 0, -44), Vector3.new(4, 0, -43), Vector3.new(36, 0, -44),
+PlazaLayout.CratePiles = { Vector3.new(-58, 0, -44), Vector3.new(-32, 0, -44), Vector3.new(14, 0, -44), Vector3.new(29, 0, -44),
 	Vector3.new(58, 0, 46), Vector3.new(-58, 0, 44) }
+
+-- plank walks on the boardwalk (parts with real plank grain over the terrain: the painting's wooden harbour floor):
+-- {From, To, Width}. The middle one runs from the spawn to the gangplank, so the way to the ship reads at a glance.
+PlazaLayout.PlankWalks = {
+	{ From = Vector3.new(0, 0, 40), To = Vector3.new(-6, 0, -48), Width = 12 },
+	{ From = Vector3.new(-62, 0, -42), To = Vector3.new(62, 0, -42), Width = 10 }, -- along the water
+	{ From = Vector3.new(0, 0, -20), To = Vector3.new(62, 0, -20), Width = 10 }, -- to the gate
+}
 
 -- the stall a player may hold, and how long they may walk away before it frees up
 PlazaLayout.BoothShowMax = 3

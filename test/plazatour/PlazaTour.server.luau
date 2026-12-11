@@ -114,6 +114,17 @@ local stop = os.clock() + 120
 while not done and os.clock() < stop do
 	task.wait(0.5)
 end
+-- every uploaded model is in: no grey stand-in box left (the weakest visible part sets the grade)
+local left = {}
+for _, d in workspace:GetDescendants() do
+	if d:IsA("BasePart") and d.Name:match("_standin$") then
+		table.insert(left, d.Name .. "@" .. tostring(Vector3.new(math.round(d.Position.X - c.X), 0, math.round(d.Position.Z - c.Z))))
+	end
+end
+check(#left == 0, "no grey stand-ins left", table.concat(left, ", "))
+-- no fighting in the Plaza: no enemy (the Outpost's training knight stood on a trade counter)
+check(#workspace:FindFirstChild("Enemies"):GetChildren() == 0, "no enemies in the Plaza",
+	#workspace:FindFirstChild("Enemies"):GetChildren())
 log("DONE", failures == 0 and "PASS" or "FAIL", failures, "failures")
 pcall(function()
 	game:GetService("StudioTestService"):EndTest(failures)

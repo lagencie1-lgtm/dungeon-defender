@@ -13,6 +13,7 @@ local PlazaBuilder = {}
 
 local STONE = Color3.fromRGB(150, 140, 125)
 local WOOD = Color3.fromRGB(120, 82, 52)
+local PLANK = Color3.fromRGB(168, 112, 66)
 
 local function piece(ctx, parent, model, cframe, height, standIn, solid)
 	local stand
@@ -41,8 +42,9 @@ end
 
 -- a plain parts stall in the bazaar's colours (wood, teal and cream striped awning), shown until the painted stall
 -- model is uploaded (never a grey box: the weakest visible part sets the grade). `facing` looks out of the stall.
-local TEAL = Color3.fromRGB(46, 150, 140)
-local CREAM = Color3.fromRGB(240, 226, 192)
+local TEAL = Color3.fromRGB(70, 196, 182)
+local CREAM = Color3.fromRGB(255, 242, 212)
+local STALL_WOOD = Color3.fromRGB(198, 136, 80)
 local function codeStall(ctx, parent, facing)
 	local m = Instance.new("Model")
 	m.Name = "StallStandIn"
@@ -50,19 +52,19 @@ local function codeStall(ctx, parent, facing)
 		ctx.part({ Name = name, Size = size, CFrame = facing * cf, Color = color, Material = material,
 			CanCollide = collide ~= false, Parent = m })
 	end
-	p("Counter", Vector3.new(8, 3, 2), CFrame.new(0, 1.5, -2), WOOD, Enum.Material.WoodPlanks)
+	p("Counter", Vector3.new(8, 3, 2), CFrame.new(0, 1.5, -2), STALL_WOOD, Enum.Material.WoodPlanks)
 	p("CounterTop", Vector3.new(8.6, 0.4, 2.6), CFrame.new(0, 3.2, -2), Color3.fromRGB(150, 104, 64), Enum.Material.Wood)
-	p("Back", Vector3.new(8, 7.5, 0.6), CFrame.new(0, 3.75, 2.7), WOOD, Enum.Material.WoodPlanks)
+	p("Back", Vector3.new(8, 7.5, 0.6), CFrame.new(0, 3.75, 2.7), STALL_WOOD, Enum.Material.WoodPlanks)
 	for _, x in { -4, 4 } do
-		p("Post", Vector3.new(0.8, 8.4, 0.8), CFrame.new(x, 4.2, -2.8), WOOD, Enum.Material.Wood)
-		p("Post", Vector3.new(0.8, 9.8, 0.8), CFrame.new(x, 4.9, 2.8), WOOD, Enum.Material.Wood)
+		p("Post", Vector3.new(0.8, 8.4, 0.8), CFrame.new(x, 4.2, -2.8), STALL_WOOD, Enum.Material.Wood)
+		p("Post", Vector3.new(0.8, 9.8, 0.8), CFrame.new(x, 4.9, 2.8), STALL_WOOD, Enum.Material.Wood)
 	end
 	for i = 0, 3 do
 		local x = -3.3 + i * 2.2
 		local col = i % 2 == 0 and TEAL or CREAM
-		p("Awning", Vector3.new(2.2, 0.3, 6.8), CFrame.new(x, 9.1, 0) * CFrame.Angles(-0.2, 0, 0), col,
-			Enum.Material.Fabric, false)
-		p("Flap", Vector3.new(2.2, 0.9, 0.2), CFrame.new(x, 8.1, -3.4), col, Enum.Material.Fabric, false)
+		p("Awning", Vector3.new(2.3, 0.4, 7.6), CFrame.new(x, 9.3, -0.2) * CFrame.Angles(-0.2, 0, 0), col,
+			Enum.Material.SmoothPlastic, false)
+		p("Flap", Vector3.new(2.3, 1.2, 0.25), CFrame.new(x, 8.0, -3.9), col, Enum.Material.SmoothPlastic, false)
 	end
 	m.Parent = parent
 	return m
@@ -101,6 +103,18 @@ function PlazaBuilder.Build(hub, c, ctx)
 
 	-- the floor the players stand on (the terrain boardwalk is the picture; this keeps it flat and exact)
 	invisible(ctx, hub, "Boardwalk", CFrame.new(c + Vector3.new(0, -1, 0)), Vector3.new(PlazaLayout.Size.X, 2, PlazaLayout.Size.Y))
+	-- the plank walks: thin wooden parts (real plank grain) just over the floor, with a darker edge board each side
+	for i, w in PlazaLayout.PlankWalks do
+		local a, b = c + w.From, c + w.To
+		local len = (b - a).Magnitude
+		local cf = CFrame.lookAt((a + b) / 2, b) * CFrame.new(0, 0.05 + i * 0.01, 0)
+		ctx.part({ Name = "PlankWalk", Size = Vector3.new(w.Width, 0.2, len), CFrame = cf, Color = PLANK,
+			Material = Enum.Material.WoodPlanks, CanCollide = false, CanQuery = false, Parent = hub })
+		for _, side in { -1, 1 } do
+			ctx.part({ Name = "PlankEdge", Size = Vector3.new(0.8, 0.3, len), CFrame = cf * CFrame.new(side * (w.Width / 2 - 0.4), 0.03, 0),
+				Color = WOOD, Material = Enum.Material.Wood, CanCollide = false, CanQuery = false, Parent = hub })
+		end
+	end
 
 	-- invisible rails round the boardwalk, open where the gangplank leaves the north edge
 	local hx, hz = PlazaLayout.Size.X / 2, PlazaLayout.Size.Y / 2

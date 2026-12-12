@@ -235,6 +235,10 @@ local function measure(step)
 	end
 	-- Road: in a run, the road ahead (the middle 40% of the width, 18-45% down the screen: 30+ studs down the lane
 	-- on the run camera) stays at least 92% clear of our UI, counting see-through chips and text too
+	local roadMark = marks:FindFirstChild("RoadAhead")
+	if roadMark then
+		roadMark:Destroy() -- (the last run step's box crossed the win screen's chest in its picture)
+	end
 	if step == "Run" or step == "Defender" or step == "Barricade" or step == "Boss" then
 		local r0, r1 = viewport * Vector2.new(0.3, 0.18), viewport * Vector2.new(0.7, 0.45)
 		outline("RoadAhead", r0, r1, Color3.fromRGB(255, 190, 70))

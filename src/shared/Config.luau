@@ -115,15 +115,18 @@ end
 
 
 -------------------------------------------------------------------------------
--- Modes: the normal 10 waves, Endless, or a challenge with a twist
+-- Modes: the normal 10 waves, Endless, or a challenge with a twist (Short: the map table's card, two lines on a phone)
 -------------------------------------------------------------------------------
 Config.Modes = {
 	{ Id = "Campaign", Name = "Campaign", Text = "10 waves and a boss" },
-	{ Id = "Endless", Name = "Endless", Text = "Waves never stop. How far can you get? Best wave goes on the leaderboard" },
+	{ Id = "Endless", Name = "Endless", Text = "Waves never stop. How far can you get? Best wave goes on the leaderboard",
+		Short = "Waves never stop. Beat your best" },
 	{ Id = "RangersOnly", Name = "Challenge: Rangers Only", Text = "You can only build Rangers", Challenge = true },
-	{ Id = "Pacifist", Name = "Challenge: Hands Off", Text = "Your hero can't attack. Defenders only", Challenge = true },
+	{ Id = "Pacifist", Name = "Challenge: Hands Off", Text = "Your hero can't attack. Defenders only", Challenge = true,
+		Short = "Your hero can't attack" },
 	{ Id = "GlassPortal", Name = "Challenge: Glass Portal", Text = "The portal has only 10 health", Challenge = true, PortalHealth = 10 },
 	{ Id = "BossRush", Name = "Boss Rush", Text = "Bosses back to back. Win for a big chest (Epic or better)", BossRush = true,
+		Short = "Bosses back to back, big chest",
 		Waves = {
 			{ Title = "The King returns", { Enemy = "GoblinKing", Count = 1, Gap = 1 }, { Enemy = "Brute", Count = 4, Gap = 1.5 } },
 			{ Title = "Rock and roll", { Enemy = "MoltenGolem", Count = 1, Gap = 1 }, { Enemy = "ObsidianKnight", Count = 4, Gap = 1.5 } },

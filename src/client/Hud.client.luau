@@ -42,6 +42,9 @@ local LIST_TOP = 56 + PANEL_TAP + 8 -- the shop list starts under the tab bar
 local gui = make("ScreenGui", {
 	Name = "RealmGuardiansHud",
 	ResetOnSpawn = false,
+	-- (above the side menu, 1: on phones the Menu button and the wallet covered the Shop's and the map table's
+	-- titles, device pass 2026-12-12. The Shop shows its own gem count.)
+	DisplayOrder = 2,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	Parent = player:WaitForChild("PlayerGui"),
 })
@@ -608,8 +611,12 @@ local eventLabel = label({ Size = UDim2.fromOffset(760, 24), Position = UDim2.ne
 local mapButton = button({ Name = "PickMap", Size = UDim2.fromOffset(260, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
 	Text = "Map and difficulty", LayoutOrder = 2, Parent = lobbyBar })
 
+-- the modes: a grid of two columns beside the maps, each as tall as a map card (rows 36 high were 21 px on a phone)
+local MODE_COLUMNS = 2
+local MODE_ROWS = math.ceil(#Config.Modes / MODE_COLUMNS)
+local MAP_LIST_H = math.max(#Config.MapOrder * 92, 32 + MODE_ROWS * 92)
 local mapPanel = make("Frame", {
-	Size = UDim2.fromOffset(900, 56 + math.max(#Config.MapOrder * 92, 32 + #Config.Modes * 42) + 120),
+	Size = UDim2.fromOffset(900, 56 + MAP_LIST_H + 120),
 	Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
@@ -619,7 +626,7 @@ local mapPanel = make("Frame", {
 }, { corner(18), stroke(Color3.fromRGB(255, 160, 80), 3) })
 label({ Size = UDim2.new(1, -80, 0, 36), Position = UDim2.fromOffset(16, 10), Text = "Choose a map",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = mapPanel })
-local mapClose = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+local mapClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = mapPanel })
 for i, mapId in Config.MapOrder do
 	local info = Config.Maps[mapId]
@@ -668,13 +675,16 @@ label({ Size = UDim2.fromOffset(434, 28), Position = UDim2.fromOffset(450, MODES
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = mapPanel })
 local modeButtons = {}
 for i, mode in Config.Modes do
-	local b = button({ Size = UDim2.fromOffset(434, 36), Position = UDim2.fromOffset(450, MODES_TOP + 32 + (i - 1) * 42), Text = "",
-		BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapPanel })
-	label({ Size = UDim2.new(0.42, -10, 1, -10), Position = UDim2.fromOffset(10, 5), Text = mode.Name,
+	local column, row = (i - 1) % MODE_COLUMNS, (i - 1) // MODE_COLUMNS
+	local b = button({ Size = UDim2.fromOffset(213, 86), Position = UDim2.fromOffset(450 + column * 221, MODES_TOP + 32 + row * 92),
+		Text = "", BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapPanel })
+	label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 6), Text = (mode.Name:gsub("^Challenge: ", "")),
 		TextColor3 = mode.Challenge and Color3.fromRGB(255, 160, 90) or Color3.new(1, 1, 1),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
-	label({ Size = UDim2.new(0.58, -10, 1, -12), Position = UDim2.new(0.42, 0, 0, 6), Text = mode.Text,
-		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
+	-- (fixed size, two lines: scaled text shrank the long ones to 6-8 px on a phone)
+	label({ Size = UDim2.new(1, -16, 0, 46), Position = UDim2.fromOffset(8, 34), Text = mode.Short or mode.Text, TextWrapped = true,
+		TextScaled = false, TextSize = 20, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22, Parent = b })
 	b.Activated:Connect(function()
 		Remotes.PickMode:FireServer(mode.Id)
 	end)
@@ -683,7 +693,7 @@ end
 -- difficulty lives here too, so it never covers the game
 diffPanel.Parent = mapPanel
 diffPanel.AnchorPoint = Vector2.zero
-diffPanel.Position = UDim2.fromOffset(16, 56 + math.max(#Config.MapOrder * 92, 32 + #Config.Modes * 42) + 6)
+diffPanel.Position = UDim2.fromOffset(16, 56 + MAP_LIST_H + 6)
 diffPanel.BackgroundTransparency = 1
 diffPanel.Visible = true
 
@@ -728,8 +738,16 @@ local goalLabel = label({ Name = "NextGoal", Size = UDim2.fromOffset(440, 18), P
 -- a small dark-wood chip behind it, so the line reads over bright signs and sky
 goalLabel.TextScaled = false
 goalLabel.TextSize = 15 -- (touch: fitTaps below)
-goalLabel.AutomaticSize = Enum.AutomaticSize.X
+-- (its width from the words, measured: with AutomaticSize the iPhone SE and the old iPad reported the line as cut
+-- off, device pass 2026-12-12)
 goalLabel.Size = UDim2.fromOffset(0, 22)
+local function fitGoal()
+	local words = game:GetService("TextService"):GetTextSize(goalLabel.Text, goalLabel.TextSize, goalLabel.Font,
+		Vector2.new(4000, 4000))
+	goalLabel.Size = UDim2.fromOffset(math.ceil(words.X) + 26, goalLabel.TextSize + 7)
+end
+goalLabel:GetPropertyChangedSignal("Text"):Connect(fitGoal)
+goalLabel:GetPropertyChangedSignal("TextSize"):Connect(fitGoal)
 goalLabel.BackgroundColor3 = Color3.fromRGB(58, 38, 24)
 goalLabel.BackgroundTransparency = 0.12
 make("UICorner", { CornerRadius = UDim.new(0, 8), Parent = goalLabel })
@@ -820,7 +838,7 @@ local endText = label({ Size = UDim2.new(1, -20, 0, 24), Position = UDim2.fromOf
 	Font = Enum.Font.Gotham, ZIndex = 11, Parent = endPanel })
 local endGems = label({ Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOffset(10, 148), Text = "",
 	TextColor3 = Ui.GEM, ZIndex = 11, Parent = endPanel })
-local playAgainButton = button({ Size = UDim2.fromOffset(240, 54), Position = UDim2.new(0.5, 0, 1, -18),
+local playAgainButton = button({ Size = UDim2.fromOffset(240, isTouch and 76 or 54), Position = UDim2.new(0.5, 0, 1, isTouch and -10 or -18),
 	AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Color3.fromRGB(100, 60, 170), Text = "Back to the Outpost", ZIndex = 11,
 	Parent = endPanel })
 
@@ -1026,6 +1044,7 @@ end
 
 for i, tab in TABS do
 	local b = button({ Size = UDim2.new(1 / #TABS, -7, 1, 0), Name = tab.Id, Text = tab.Name, LayoutOrder = i, ZIndex = 22, Parent = tabBar })
+	Ui.evenText(b, 22) -- (scaled text drew "Defenders" at half the size of the short tab words)
 	local function selectTab()
 		shopTab = tab.Id
 		list.CanvasPosition = Vector2.zero
@@ -1072,9 +1091,10 @@ local dailyPanel = make("Frame", {
 }, { corner(18), stroke(Ui.GOLD, 3) })
 label({ Size = UDim2.new(1, -80, 0, 36), Position = UDim2.fromOffset(16, 10), Text = "Daily reward",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
-local dailyClose = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+local dailyClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = dailyPanel })
-local dayRow = make("Frame", { Size = UDim2.new(1, -32, 0, 118), Position = UDim2.fromOffset(16, 56),
+-- (touch: under the bigger close button, PANEL_TAP)
+local dayRow = make("Frame", { Size = UDim2.new(1, -32, 0, 118), Position = UDim2.fromOffset(16, isTouch and 8 + PANEL_TAP + 8 or 56),
 	BackgroundTransparency = 1, ZIndex = 21, Parent = dailyPanel },
 	{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6),
 		HorizontalAlignment = Enum.HorizontalAlignment.Center }) })
@@ -1095,7 +1115,7 @@ for day, reward in Config.DailyRewards do
 	end
 	dayBoxes[day] = box
 end
-local claimButton = button({ Size = UDim2.fromOffset(260, 54), Position = UDim2.new(0.5, 0, 1, -18), AnchorPoint = Vector2.new(0.5, 1),
+local claimButton = button({ Size = UDim2.fromOffset(260, isTouch and PANEL_TAP or 54), Position = UDim2.new(0.5, 0, 1, -18), AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundColor3 = Color3.fromRGB(60, 140, 60), Text = "Claim", ZIndex = 21, Parent = dailyPanel })
 
 local function dailyReady()
@@ -2275,6 +2295,11 @@ Gamepad.Panel(shopPanel, { closeButton = shopClose, default = function()
 end })
 Gamepad.Panel(dailyPanel, { default = claimButton, closeButton = dailyClose })
 Gamepad.Panel(mapPanel, { closeButton = mapClose })
+-- on touch, Roblox's thumbstick and jump button hide while a big screen is open: its rows reach the bottom corners
+-- (the old iPad's Shop rows lay under the jump button, device pass 2026-12-12)
+for _, p in { shopPanel, dailyPanel, mapPanel } do
+	Ui.hideTouchControlsWhileOpen(p)
+end
 Gamepad.Panel(endPanel, { default = playAgainButton, closable = false })
 Gamepad.Panel(infoPanel, { default = function()
 	return branchButtons[1].Visible and branchButtons[1] or upgradeButton
@@ -2493,7 +2518,7 @@ if isTouch then
 			infoPanel.Position = UDim2.new(1, -160, 1, -130)
 		end
 		goalLabel.TextSize = math.max(15, math.ceil(11 / scale))
-		goalLabel.Size = UDim2.fromOffset(0, goalLabel.TextSize + 7)
+		fitGoal()
 	end
 	if hudScale then
 		hudScale:GetPropertyChangedSignal("Scale"):Connect(fitTaps)

@@ -224,6 +224,47 @@ function Ui.hideTouchControlsWhileOpen(panel)
 	update()
 end
 
+-- Phones: a tall panel (made for a 600+ high layout) was shrunk to fit the phone's height, so its buttons came out
+-- 12-19 px (device pass 2026-12-12). On touch its screen is scaled by the phone's width instead (fitRoot with a short
+-- mobile height) and everything under the header (the top `header` units: title, close) scrolls. The panel keeps
+-- its layout: its children move into a scrolling frame of the panel's full design height. Call after building it.
+function Ui.scrollOnTouch(panel, header)
+	if not Ui.isTouch then
+		return nil
+	end
+	local design = panel.Size.Y.Offset
+	local scroll = Ui.make("ScrollingFrame", { Name = "TouchScroll", Size = UDim2.new(1, 0, 1, -header),
+		Position = UDim2.fromOffset(0, header), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6,
+		ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.fromOffset(0, design - header),
+		ZIndex = panel.ZIndex, Selectable = false })
+	local content = Ui.make("Frame", { Name = "Content", Size = UDim2.new(1, 0, 0, design), Position = UDim2.fromOffset(0, -header),
+		BackgroundTransparency = 1, ZIndex = panel.ZIndex, Parent = scroll })
+	for _, child in panel:GetChildren() do
+		if child:IsA("GuiObject") and child.Position.Y.Scale == 0 and child.Position.Y.Offset >= header then
+			child.Parent = content
+		elseif child:IsA("GuiObject") and child.Position.Y.Scale > 0 then
+			child.Parent = content -- (placed from the bottom: stays at the bottom of the full layout)
+		end
+	end
+	scroll.Parent = panel
+	local root = panel.Parent
+	local function fit()
+		local scale = root:FindFirstChildOfClass("UIScale")
+		local factor = scale and scale.Scale > 0 and scale.Scale or 1
+		local room = root.AbsoluteSize.Y / factor - 16
+		if room > 0 then
+			panel.Size = UDim2.new(panel.Size.X.Scale, panel.Size.X.Offset, 0, math.min(design, room))
+		end
+	end
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	local scale = root:FindFirstChildOfClass("UIScale")
+	if scale then
+		scale:GetPropertyChangedSignal("Scale"):Connect(fit)
+	end
+	fit()
+	return scroll
+end
+
 -- A row of tab buttons with words of different lengths: one text size for all (scaled text made "Armor" big and
 -- "Weapons" small, and a long word touched its edges on a phone). 20 = the size of the longest tab word that fits.
 function Ui.evenText(b, size)

@@ -115,14 +115,14 @@ local portalText = label({ Size = UDim2.fromScale(1, 0.85), Position = UDim2.fro
 -- phones: a compact stack in the top-right corner, off the lane (it sat over the middle of the map before)
 local controls = make("Frame", {
 	Name = "WaveControls",
-	Size = isTouch and UDim2.fromOffset(160, HUD_TAP * 2 + 6) or UDim2.fromOffset(330, 44),
+	Size = isTouch and UDim2.fromOffset(160, HUD_TAP * 2 + 12) or UDim2.fromOffset(330, 44),
 	-- (phones: left of the ability column, which reaches up the right edge; PC and controller: under the run bar)
 	Position = isTouch and UDim2.new(1, -118, 0, 8) or UDim2.new(1, -10, 0, 86),
 	AnchorPoint = Vector2.new(1, 0),
 	BackgroundTransparency = 1,
 	Parent = root,
 }, { make("UIListLayout", { FillDirection = isTouch and Enum.FillDirection.Vertical or Enum.FillDirection.Horizontal,
-	Padding = UDim.new(0, isTouch and 6 or 10),
+	Padding = UDim.new(0, 10), -- (touch: 6 read as one stuck-together block on the iPhone SE)
 	HorizontalAlignment = Enum.HorizontalAlignment.Right }) })
 local startButton = button({ Name = "StartWave", Size = UDim2.fromOffset(isTouch and 140 or 200, isTouch and HUD_TAP or 44), BackgroundColor3 = Color3.fromRGB(160, 60, 40),
 	Text = isTouch and "Start wave" or "Start wave now", LayoutOrder = 1, Parent = controls })
@@ -524,7 +524,7 @@ local infoPanel = make("Frame", {
 	Name = "TowerInfo",
 	Size = UDim2.fromOffset(240, 100 + MASTERY_ROW + INFO_BUTTON * 2),
 	-- (touch: under the wave buttons and 170 from the right edge, clear of Roblox's jump button on every phone)
-	Position = isTouch and UDim2.new(1, -170, 0, 8 + HUD_TAP * 2 + 6 + 8) or UDim2.new(1, -44, 0.5, 0), -- (room for the B badge on its corner: "Circle" on a PlayStation is 72 wide)
+	Position = isTouch and UDim2.new(1, -170, 0, 8 + HUD_TAP * 2 + 12 + 8) or UDim2.new(1, -44, 0.5, 0), -- (room for the B badge on its corner: "Circle" on a PlayStation is 72 wide)
 	AnchorPoint = isTouch and Vector2.new(1, 0) or Vector2.new(1, 0.5),
 	BackgroundColor3 = Ui.DARK,
 	BackgroundTransparency = 0.1,
@@ -1315,7 +1315,9 @@ local function refreshTop()
 		end
 		showGoal = os.clock() < goalHideAt
 	end
-	goalLabel.Visible = showGoal
+	-- (phones: one thing at a time at the bottom: the line hides while a defender's panel is open, it lay on its
+	-- Target button)
+	goalLabel.Visible = showGoal and not (isTouch and not inLobby and infoPanel.Visible)
 	goalScale.Scale = player:GetAttribute("TutorialHint") and 1.35 or 1
 	-- (in a run on PC and controller: at the top, just left of the run bar in the corner; under it the chip lay on the
 	-- road ahead)
@@ -1424,6 +1426,7 @@ end
 GameState.AttributeChanged:Connect(queueTop)
 player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
 ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
+infoPanel:GetPropertyChangedSignal("Visible"):Connect(refreshTop) -- (the goal line hides under it on phones)
 refreshTop()
 
 -- combo fades after a moment without kills
@@ -2514,7 +2517,7 @@ if isTouch then
 		end
 		startButton.Size = UDim2.fromOffset(140, tap(66))
 		speedButton.Size = UDim2.fromOffset(88, tap(64))
-		controls.Size = UDim2.fromOffset(160, startButton.Size.Y.Offset + speedButton.Size.Y.Offset + 6)
+		controls.Size = UDim2.fromOffset(160, startButton.Size.Y.Offset + speedButton.Size.Y.Offset + 10)
 		for _, b in { attackButton, whirlButton, leapButton } do
 			local size = tap(72)
 			b.Size = UDim2.fromOffset(size, size)

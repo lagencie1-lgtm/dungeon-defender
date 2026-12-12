@@ -70,8 +70,21 @@ local function card(parent, entry, order, onTap)
 			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
 	else
 		-- (one fixed size on two or three lines: scaled, "Uncommon Helmet" shrank past readable and was cut off)
-		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = entry.Name or "?",
-			TextColor3 = color, TextWrapped = true, TextScaled = false, TextSize = TEXT, TextTruncate = Enum.TextTruncate.AtEnd,
+		-- (touch: without the rarity word, the card's colour already says it; "Uncommon Helmet" didn't fit a card)
+		local name = entry.Name or "?"
+		if isTouch and entry.Kind == "Item" then
+			name = name:gsub("^(%a+) ", function(word)
+				for _, r in Items.Rarities do
+					if r.Name == word then
+						return ""
+					end
+				end
+				return word .. " "
+			end, 1)
+		end
+		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = name,
+			TextColor3 = color, TextWrapped = true, TextScaled = false, TextSize = isTouch and 20 or TEXT,
+			TextTruncate = Enum.TextTruncate.AtEnd,
 			ZIndex = 25, Parent = b })
 	end
 	-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
@@ -345,7 +358,8 @@ local function lastColumn(heading, x)
 	label({ Size = UDim2.new(0.5, -24, 0, 26), Position = x + UDim2.fromOffset(0, 46), Text = heading,
 		TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 41, Parent = lastLook })
 	return label({ Size = UDim2.new(0.5, -24, 1, -TAP - 100), Position = x + UDim2.fromOffset(0, 78), Text = "",
-		Font = Enum.Font.Gotham, TextScaled = false, TextSize = 20, TextWrapped = true,
+		-- (touch: 26, 15 px on the smallest phone; 20 was 7 px on the iPhone SE's last look)
+		Font = Enum.Font.Gotham, TextScaled = false, TextSize = isTouch and 26 or 20, TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 41, Parent = lastLook })
 end
 local leavesText = lastColumn("Leaves your bag", UDim2.fromOffset(12, 0))
@@ -356,6 +370,7 @@ local confirmButton = button({ Name = "Confirm", Size = UDim2.fromOffset(230, TA
 	AnchorPoint = Vector2.new(1, 1), Text = "Confirm", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 41,
 	Parent = lastLook })
 Ui.evenText(confirmButton, 24)
+Ui.evenText(backButton, 24) -- (scaled, "Back" came out twice the size of "Confirm (2)")
 local partnerConfirm = label({ Size = UDim2.new(1, -460, 0, 24), Position = UDim2.new(0, 12, 1, -12 - TAP / 2 - 12),
 	Text = "", TextScaled = false, TextSize = TEXT, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 41,
 	Parent = lastLook })

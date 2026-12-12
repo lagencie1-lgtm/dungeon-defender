@@ -5,6 +5,7 @@ each step and makes one labelled sheet per device plus an overview.
   python scripts/device_pass.py                  every device below
   python scripts/device_pass.py ipad_old xbox_4k only these
   python scripts/device_pass.py --list           the emulator's device ids found in Studio's files (to fix SIM ids)
+  python scripts/device_pass.py --plaza          the same devices in the Trading Plaza place (<key>_plaza)
   python scripts/device_pass.py --sheets         only remake the sheets from reviews/devices/results.json
 
 Output: reviews/devices/<key>/<step>.png, reviews/devices/<key>-sheet.jpg, reviews/devices/overview.jpg,
@@ -25,8 +26,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 OUT = os.path.join(ROOT, "reviews", "devices")
 TOOLS = os.path.join(ROOT, "tools")
-LOCK = os.path.join(TOOLS, "studio.lock")
-STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender", "Barricade"]
+# the one shared Studio lock on this PC (worktrees too: per-folder locks let two runs kill each other, 2026-11-29)
+LOCK = os.environ.get("HTD_STUDIO_LOCK", r"C:\Projekte\dungeon-defender\tools\studio.lock")
+if not os.path.isdir(os.path.dirname(LOCK)):
+    LOCK = os.path.join(TOOLS, "studio.lock")
+# the route (test/devices/Devices.server.luau): every side-menu screen and its tabs, the trade screens, a run
+STEPS = ["Outpost", "Menu",
+         "Dock-Shop", "Tab-Shop-Titles", "Tab-Shop-Skins", "Tab-Shop-Robux", "Tab-Shop-Codes",
+         "Dock-Daily", "Dock-Backpack", "Dock-Heroes", "Dock-Quests", "Dock-Pets", "Dock-Season",
+         "Dock-Looks", "Tab-Looks-Codex", "Dock-Trade", "Dock-Book", "Tab-Book-Defenders", "Tab-Book-Legends",
+         "Maps", "TradeRequest", "TradeWindow", "TradeConfirm",
+         "Run", "Defender", "Barricade", "Boss", "Victory"]
+# --plaza: the same devices in the Trading Plaza place (its look and its screens; key <device>_plaza)
+PLAZA_STEPS = ["Outpost", "Menu", "Trade", "Stall", "Dock-Shop", "Dock-Pets", "Dock-Backpack", "Dock-Book"]
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)
@@ -55,11 +67,13 @@ def take_lock():
         f.write("device pass %s" % time.strftime("%Y-%m-%dT%H:%M:%S"))
 
 
-def project(key, sim, inputs):
+def project(key, sim, inputs, plaza=False):
     """writes tools/htd-devices-<key>.project.json and builds the place"""
     marker = {"$className": "RemoteEvent",
-              "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 6}}
+              "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 4}}
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
+    if plaza:
+        shared["PlazaPreview"] = {"$className": "Folder"}   # server/Plaza: this place is the Trading Plaza
     if inputs == "pad":
         shared["GamepadTest"] = {"$className": "Folder"}   # Gamepad.luau acts as if a controller is in use
     if inputs == "touch":
@@ -140,8 +154,8 @@ def capture(path, key, conn):
         return "window (%s)" % str(e)[:80]
 
 
-def run_device(key, label, sim, inputs, expect):
-    place = project(key, sim, inputs)
+def run_device(key, label, sim, inputs, expect, plaza=False):
+    place = project(key, sim, inputs, plaza)
     folder = os.path.join(OUT, key)
     os.makedirs(folder, exist_ok=True)
     # (every log that exists now: with another Studio open, the newest log can be that Studio's)
@@ -154,7 +168,8 @@ def run_device(key, label, sim, inputs, expect):
         if new:
             log = max(new, key=os.path.getmtime)
             break
-    result = {"label": label, "sim": sim, "input": inputs, "expect": expect, "steps": {}, "lines": []}
+    result = {"label": label, "sim": sim, "input": inputs, "expect": expect, "steps": {}, "lines": [],
+              "plaza": plaza}
     if not log:
         proc.kill()
         result["error"] = "no Studio log"
@@ -166,7 +181,7 @@ def run_device(key, label, sim, inputs, expect):
         except BaseException as e:  # noqa: BLE001
             print("connector not ready yet:", str(e)[:120], flush=True)
         seen = 0
-        deadline = time.time() + 600
+        deadline = time.time() + 1500   # (about 30 steps)
         done = False
         while time.time() < deadline and not done:
             time.sleep(0.5)
@@ -216,23 +231,27 @@ def sheets(results):
     rpath = os.path.join(OUT, "ratings.json")
     if os.path.exists(rpath):
         ratings = json.load(open(rpath, encoding="utf-8"))
-    cell_w, cell_h = 640, 360
+    cell_w, cell_h = 480, 270
     overview = []
     for key, r in results.items():
-        cols, rows = 3, 2
-        text_h = 40 + 22 * (len(CHECKS) + 2)
+        steps = PLAZA_STEPS if r.get("plaza") else STEPS
+        cols = 4
+        rows = (len(steps) + cols - 1) // cols
+        text_h = 50 + 20 * (len(steps) + 2)
         sheet = Image.new("RGB", (cols * cell_w, 60 + rows * (cell_h + 30) + text_h), (18, 16, 14))
         d = ImageDraw.Draw(sheet)
         score = ratings.get(key)
         title = r["label"] + ("   -   rating %s/10: %s" % (score[0], score[1]) if score else "")
         d.text((14, 16), title, fill=(255, 225, 150), font=font)
         thumbs = []
-        for i, step in enumerate(STEPS):
+        for i, step in enumerate(steps):
             x, y = (i % cols) * cell_w, 60 + (i // cols) * (cell_h + 30)
             info = r["steps"].get(step, {})
             vp = info.get("viewport")
-            caption = "%d. %s%s" % (i + 1, step, ("   (%dx%d)" % tuple(vp)) if vp else "")
-            d.text((x + 10, y + 4), caption, fill=(235, 235, 235), font=small)
+            bad = sum(c[0] for c in info.get("checks", {}).values()) if info.get("checks") else None
+            caption = "%d. %s%s%s" % (i + 1, step, ("  (%dx%d)" % tuple(vp)) if vp else "",
+                                     "" if bad is None else ("  ok" if bad == 0 else "  %d problems" % bad))
+            d.text((x + 10, y + 4), caption, fill=(235, 235, 235) if not bad else (255, 150, 120), font=small)
             shot = os.path.join(OUT, key, step + ".png")
             if os.path.exists(shot):
                 im = Image.open(shot).convert("RGB")
@@ -243,14 +262,14 @@ def sheets(results):
             else:
                 d.text((x + 20, y + 120), "no screenshot", fill=(255, 120, 120), font=font)
         y = 60 + rows * (cell_h + 30) + 10
-        d.text((14, y), "Check".ljust(10) + "  ".join(s[:8].ljust(9) for s in STEPS), fill=(255, 225, 150), font=small)
-        for j, check in enumerate(CHECKS):
+        d.text((14, y), "Step".ljust(22) + "".join(c[:8].ljust(10) for c in CHECKS), fill=(255, 225, 150), font=small)
+        for j, step in enumerate(steps):
             row = []
-            for step in STEPS:
+            for check in CHECKS:
                 c = r["steps"].get(step, {}).get("checks", {}).get(check)
-                row.append(("-" if c is None else ("ok" if c[0] == 0 else str(c[0]))).ljust(9))
-            d.text((14, y + 22 * (j + 1)), check.ljust(10) + "  ".join(row), fill=(220, 220, 220), font=small)
-        d.text((14, y + 22 * (len(CHECKS) + 1)), "numbers = how many things broke the rule (test/devices/Devices.client.luau)",
+                row.append(("-" if c is None else ("ok" if c[0] == 0 else str(c[0]))).ljust(10))
+            d.text((14, y + 20 * (j + 1)), step[:20].ljust(22) + "".join(row), fill=(220, 220, 220), font=small)
+        d.text((14, y + 20 * (len(steps) + 1)), "numbers = how many things broke the rule (test/devices/Devices.client.luau)",
                fill=(160, 160, 160), font=small)
         sheet.save(os.path.join(OUT, key + "-sheet.jpg"), quality=88)
         overview.append((key, r["label"], score, thumbs))
@@ -299,17 +318,24 @@ def main():
         install_plugin()
         take_lock()
         try:
+            plaza = "--plaza" in sys.argv
             for key, label, sim, inputs, expect in DEVICES:
                 if args and key not in args:
                     continue
+                if plaza:
+                    key, label = key + "_plaza", label + " - Trading Plaza"
                 print("==", key, label, flush=True)
-                results[key] = run_device(key, label, sim, inputs, expect)
+                results[key] = run_device(key, label, sim, inputs, expect, plaza)
                 with open(rpath, "w", encoding="utf-8") as f:
                     json.dump(results, f, indent=1)
         finally:
             if os.path.exists(LOCK):
                 os.remove(LOCK)
-    ordered = {k: results[k] for k, *_ in DEVICES if k in results}
+    ordered = {}
+    for k, *_ in DEVICES:
+        for kk in (k, k + "_plaza"):
+            if kk in results:
+                ordered[kk] = results[kk]
     sheets(ordered)
 
 

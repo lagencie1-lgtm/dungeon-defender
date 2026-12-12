@@ -71,6 +71,10 @@ local function audit(where)
 	assert(#bad == 0, "no controller route to: " .. table.concat(bad, ", "))
 end
 
+-- the tab buttons the Dock round presses inside each screen
+local TABS = { Titles = true, Skins = true, Robux = true, Codes = true, Towers = true, Codex = true, Wardrobe = true,
+	Creatures = true, Defenders = true, Legends = true }
+
 local function check(name)
 	assert(Gamepad.active, "the test build did not switch the game to controller mode")
 	if name:sub(1, 6) == "Panel " then
@@ -176,6 +180,14 @@ local function check(name)
 				return top and top.Visible and inside(GuiService.SelectedObject, top) and top
 			end, "the " .. b.Name .. " screen with a highlighted button", 6)
 			audit("menu " .. b.Name)
+			-- every tab of the screen too (Shop's Skins and Robux, Looks' Codex, the Book's sections)
+			for _, d in frame:GetDescendants() do
+				if d:IsA("GuiButton") and TABS[d.Name] and d:FindFirstChild("Press") and shown(d) then
+					d.Press:Fire()
+					task.wait(0.4)
+					audit("menu " .. b.Name .. " tab " .. d.Name)
+				end
+			end
 			assert(Gamepad.Press(Key.ButtonB), "B did nothing in " .. b.Name)
 			waitFor(function() return not frame.Visible end, "B to close " .. b.Name, 3)
 			print("[GAMEPAD] Dock", b.Name, "opens", frame.Name, "and B closes it")

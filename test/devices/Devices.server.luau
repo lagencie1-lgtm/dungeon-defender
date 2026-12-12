@@ -1,5 +1,6 @@
 -- Only in the device pass builds: walks one player through the same route as Rule 1 of CLAUDE.md (the Outpost,
--- the big screens, a run with a Ranger, the Ranger's upgrade panel). At each step the client measures and the
+-- every side-menu screen and its tabs, the trade screens, a run with a Ranger, its upgrade panel, the Oak Barricade,
+-- a boss and the win screen; in the Trading Plaza build its spawn and trade screens). At each step the client measures and the
 -- runner takes a screenshot. Ends the play test with the number of problems.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -47,11 +48,67 @@ local ok, err = pcall(function()
 	waitFor(function() return State.Get("State") == "Lobby" and player.Character ~= nil end, 90, "the Outpost")
 	task.wait(6) -- screens built, pictures loaded
 	step("Outpost")
-	for _, panel in { "Shop", "Pets", "Backpack", "Looks" } do
-		step("Clear-" .. panel) -- the screen before closes first (one panel at a time, as a player sees it)
-		Remotes.OpenPanel:FireClient(player, panel)
-		step(panel)
+	if ReplicatedStorage:FindFirstChild("PlazaPreview") then
+		-- the Trading Plaza place (same code, no runs): its spawn, the menu, the trade screens and the dock screens
+		step("Menu")
+		for _, panel in { "Trade", "Stall" } do
+			step("Clear-" .. panel)
+			Remotes.OpenPanel:FireClient(player, panel)
+			step(panel)
+		end
+		for _, name in { "Shop", "Pets", "Backpack", "Book" } do
+			step("Dock-" .. name)
+		end
+		return
 	end
+	-- things to show in the screens: five of a pet (the Fuse card), Pet Dust, gear in the backpack, a season level
+	pcall(function()
+		local PetService = require(Server.PetService)
+		PetService.Give(player, "Slimey", Config.PetFuseCount)
+		PetService.AddDust(player, 500)
+		local ItemService = require(Server.ItemService)
+		for _ = 1, 4 do
+			ItemService.GiveReward(player, nil, 20)
+		end
+	end)
+	task.wait(2)
+	step("Menu")
+	-- every side-menu screen through its own dock button (what a player taps), its tabs one by one
+	local TABS = {
+		Shop = { "Titles", "Skins", "Robux", "Codes" },
+		Looks = { "Codex" },
+		Book = { "Defenders", "Legends" },
+	}
+	for _, name in { "Shop", "Daily", "Backpack", "Heroes", "Quests", "Pets", "Season", "Looks", "Trade", "Book" } do
+		step("Dock-" .. name)
+		for _, tab in TABS[name] or {} do
+			step("Tab-" .. name .. "-" .. tab)
+		end
+	end
+	-- the Outpost's map table (Maps) and the trade screens a second player brings: a request, the offer window,
+	-- the last look before the swap (sent the way TradeService sends them)
+	step("Clear-Maps")
+	Remotes.OpenPanel:FireClient(player, "Maps")
+	step("Maps")
+	step("Clear-TradeRequest")
+	Remotes.Trade:FireClient(player, "Request", { From = "Builder_Kid42", FromId = 1, Seconds = 60 })
+	step("TradeRequest")
+	local function offer(stage)
+		local pet = { Key = "Pet:1", Asset = { Kind = "Pet", Id = 1 }, Name = "Slimey", Rarity = "Common", Kind = "Pet",
+			PetKind = "Slimey" }
+		local gear = { Key = "Item:2", Asset = { Kind = "Item", Id = 2 }, Name = "King's Cleaver", Rarity = "Epic",
+			Kind = "Item", Sub = "Sword" }
+		return { Id = 1, Stage = stage, Partner = "Builder_Kid42", PartnerId = 1, Mine = { pet }, Theirs = { gear, pet },
+			ReadyMe = stage == "Confirm", ReadyThem = true, ConfirmMe = false, ConfirmThem = false, LockLeft = 0,
+			ConfirmLeft = stage == "Confirm" and 3 or 0, Balance = "Fair", Busy = false }
+	end
+	step("Clear-TradeWindow")
+	Remotes.Trade:FireClient(player, "State", offer("Offer"))
+	step("TradeWindow")
+	Remotes.Trade:FireClient(player, "State", offer("Confirm"))
+	step("TradeConfirm")
+	Remotes.Trade:FireClient(player, "Closed", "Trade cancelled")
+	step("Clear-Run")
 	State.Set("Map", "CursedForest")
 	GameService.StartRun()
 	waitFor(function() return State.Get("State") == "Break" end, 60, "the run")
@@ -124,6 +181,17 @@ local ok, err = pcall(function()
 	rootPart.AssemblyLinearVelocity = Vector3.zero
 	task.wait(2)
 	step("Barricade")
+	-- a boss fight: the Goblin King on the road (boss bar, his charge), then the win screen and its chest
+	pcall(function()
+		local EnemyService = require(Server.EnemyService)
+		State.Set("BossAlert", (State.Get("BossAlert") or 0) + 1)
+		EnemyService.Spawn("GoblinKing", 1, 40)
+	end)
+	task.wait(5)
+	step("Boss")
+	GameService.EndGame(true)
+	task.wait(4)
+	step("Victory")
 end)
 if not ok then
 	total += 1

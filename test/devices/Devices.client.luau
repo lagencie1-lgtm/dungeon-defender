@@ -1,5 +1,6 @@
 -- Only in the device pass builds (scripts/device_pass.py makes one per device; Studio's Device Emulator shows the
--- device). At each step the server asks for (Outpost, Shop, Pets, Backpack, Run, Defender) this script measures the
+-- device). At each step the server asks for (Outpost, Menu, every Dock- screen and Tab-, the trade screens, Run,
+-- Defender, Barricade, Boss, Victory; Devices.server.luau has the list) this script measures the
 -- screen, prints the results, draws thin outlines of Roblox's own touch controls and the TV-safe frame, and holds
 -- still while the runner takes a screenshot.
 --
@@ -234,7 +235,7 @@ local function measure(step)
 	end
 	-- Road: in a run, the road ahead (the middle 40% of the width, 18-45% down the screen: 30+ studs down the lane
 	-- on the run camera) stays at least 92% clear of our UI, counting see-through chips and text too
-	if step == "Run" or step == "Defender" or step == "Barricade" then
+	if step == "Run" or step == "Defender" or step == "Barricade" or step == "Boss" then
 		local r0, r1 = viewport * Vector2.new(0.3, 0.18), viewport * Vector2.new(0.7, 0.45)
 		outline("RoadAhead", r0, r1, Color3.fromRGB(255, 190, 70))
 		local cols, rows, cells, covered = 40, 27, {}, 0
@@ -291,6 +292,11 @@ local function measure(step)
 end
 
 local function closeAll()
+	-- (the phone's side menu stays open until its Menu button is tapped again)
+	local side = gui:FindFirstChild("SideMenu")
+	if side and side.Root:FindFirstChild("OpenMenu") then
+		side.Root.Dock.Visible = false
+	end
 	for _ = 1, 6 do
 		if not Gamepad.TopPanel() then
 			break
@@ -315,6 +321,36 @@ local function run()
 	local ok, result = pcall(function()
 		if step == "Outpost" or step == "Run" then
 			closeAll()
+		elseif step == "Menu" then
+			-- the side menu open, the way each input opens it: Menu on a phone, d-pad up on a controller
+			closeAll()
+			local dock = gui:WaitForChild("SideMenu").Root.Dock
+			if INPUT == "pad" then
+				assert(Gamepad.Press(Enum.KeyCode.DPadUp), "d-pad up did nothing")
+			else
+				dock.Visible = true
+			end
+		elseif string.sub(step, 1, 5) == "Dock-" then
+			-- a side-menu screen, opened through its own dock button
+			closeAll()
+			task.wait(0.3)
+			local b = gui:WaitForChild("SideMenu").Root.Dock:FindFirstChild(string.sub(step, 6))
+			assert(b and b.Visible, "no " .. string.sub(step, 6) .. " button in the side menu")
+			b.Press:Fire()
+		elseif string.sub(step, 1, 4) == "Tab-" then
+			-- a tab inside the open screen (Shop-Skins, Looks-Codex...)
+			local name = string.match(step, "^Tab%-[^%-]+%-(.+)$")
+			local top = Gamepad.TopPanel()
+			assert(top, "no screen open for " .. step)
+			local tab
+			for _, d in top:GetDescendants() do
+				if d:IsA("GuiButton") and d.Name == name and d:FindFirstChild("Press") then
+					tab = d
+					break
+				end
+			end
+			assert(tab, "no tab " .. name .. " in " .. top.Name)
+			tab.Press:Fire()
 		elseif step == "Defender" or step == "Barricade" then
 			closeAll()
 			-- the nearest defender's info panel, the way a controller opens it (works with any input)

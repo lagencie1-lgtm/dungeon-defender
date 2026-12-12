@@ -14,16 +14,25 @@ local player = Players.LocalPlayer
 local gui = make("ScreenGui", { Name = "HeroHud", ResetOnSpawn = false, DisplayOrder = 3,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = player:WaitForChild("PlayerGui") })
 local root = make("Frame", { Name = "Root", BackgroundTransparency = 1, Parent = gui })
-Ui.fitRoot(gui, root, 784, 624)
+-- (touch: scaled by the phone's width, the panel scrolls, Ui.scrollOnTouch; a 624-high layout on a phone made
+-- its +1 buttons 12 px, device pass 2026-12-12)
+Ui.fitRoot(gui, root, 784, Ui.isTouch and 340 or 624)
+-- touch sizes: 44 units = 36 px on the smallest phone
+local TAP = Ui.isTouch and 44 or 32
+local ROW_H = Ui.isTouch and 48 or 34
+local ROW_STEP = ROW_H + 6
+local ROWS_TOP = 278
+local ROWS_END = ROWS_TOP + #Config.StatPoints * ROW_STEP
+local PANEL_H = ROWS_END + 10 + TAP + 8 + 22 + 6 + TAP + 8 + TAP + 12
 
 local heroButton, pointDot = require(script.Parent.Menu).Add("Heroes", "Heroes", 4)
 
-local panel = make("Frame", { Size = UDim2.fromOffset(760, 600), Position = UDim2.fromScale(0.5, 0.5),
+local panel = make("Frame", { Size = UDim2.fromOffset(760, math.max(600, PANEL_H)), Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Ui.DARK, Visible = false, ZIndex = 30, Parent = root },
 	{ corner(18), stroke(Color3.fromRGB(120, 200, 120), 3) })
 label({ Size = UDim2.fromOffset(300, 36), Position = UDim2.fromOffset(16, 10), Text = "Heroes",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
-local closeButton = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+local closeButton = button({ Size = UDim2.fromOffset(Ui.isTouch and 48 or 44, Ui.isTouch and 48 or 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
 -- hero cards
@@ -64,13 +73,13 @@ local freeLabel = label({ Size = UDim2.fromOffset(300, 28), Position = UDim2.new
 	Text = "", TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 31, Parent = panel })
 local rows = {}
 for i, s in Config.StatPoints do
-	local row = make("Frame", { Size = UDim2.new(1, -32, 0, 34), Position = UDim2.fromOffset(16, 278 + (i - 1) * 40),
+	local row = make("Frame", { Size = UDim2.new(1, -32, 0, ROW_H), Position = UDim2.fromOffset(16, ROWS_TOP + (i - 1) * ROW_STEP),
 		BackgroundColor3 = Ui.PANEL, ZIndex = 31, Parent = panel }, { corner(8) })
-	label({ Size = UDim2.fromOffset(140, 26), Position = UDim2.fromOffset(10, 4), Text = s.Name,
+	label({ Size = UDim2.fromOffset(140, 26), Position = UDim2.new(0, 10, 0.5, -13), Text = s.Name,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 32, Parent = row })
-	local value = label({ Size = UDim2.fromOffset(420, 22), Position = UDim2.fromOffset(160, 6), Text = "",
+	local value = label({ Size = UDim2.fromOffset(420, 22), Position = UDim2.new(0, 160, 0.5, -11), Text = "",
 		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 32, Parent = row })
-	local plus = button({ Size = UDim2.fromOffset(60, 28), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+	local plus = button({ Size = UDim2.fromOffset(Ui.isTouch and 76 or 60, Ui.isTouch and TAP or 28), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 		Text = "+1", BackgroundColor3 = Color3.fromRGB(60, 130, 60), ZIndex = 32, Parent = row })
 	plus.Activated:Connect(function()
 		local ok, reason = Remotes.SpendPoint:InvokeServer(s.Id)
@@ -81,21 +90,21 @@ for i, s in Config.StatPoints do
 	rows[s.Id] = { value = value, plus = plus }
 end
 -- Rebirth and Ascension (for heroes at the level cap)
-local rebirthLabel = label({ Size = UDim2.fromOffset(440, 24), Position = UDim2.fromOffset(16, 446), Text = "",
+local rebirthLabel = label({ Size = UDim2.fromOffset(440, 24), Position = UDim2.fromOffset(16, ROWS_END + 10 + (TAP - 24) / 2), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Color3.fromRGB(255, 240, 170), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
-local rebirthButton = button({ Size = UDim2.fromOffset(220, 32), Position = UDim2.new(1, -16, 0, 442), AnchorPoint = Vector2.new(1, 0),
+local rebirthButton = button({ Size = UDim2.fromOffset(220, TAP), Position = UDim2.new(1, -16, 0, ROWS_END + 10), AnchorPoint = Vector2.new(1, 0),
 	Text = "Rebirth", BackgroundColor3 = Color3.fromRGB(150, 120, 40), ZIndex = 31, Parent = panel })
 rebirthButton.Activated:Connect(function()
 	local ok, result = Remotes.Rebirth:InvokeServer()
 	freeLabel.Text = ok and ("Reborn! Rebirth " .. tostring(result)) or (result or "Can't")
 end)
-local ascLabel = label({ Size = UDim2.new(1, -32, 0, 22), Position = UDim2.fromOffset(16, 482), Text = "",
+local ascLabel = label({ Size = UDim2.new(1, -32, 0, 22), Position = UDim2.fromOffset(16, ROWS_END + 10 + TAP + 8), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Color3.fromRGB(200, 220, 255), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
-local ascRow = make("Frame", { Size = UDim2.new(1, -32, 0, 34), Position = UDim2.fromOffset(16, 508), BackgroundTransparency = 1,
+local ascRow = make("Frame", { Size = UDim2.new(1, -32, 0, math.max(34, TAP)), Position = UDim2.fromOffset(16, ROWS_END + 10 + TAP + 8 + 22 + 6), BackgroundTransparency = 1,
 	ZIndex = 31, Parent = panel }, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8) }) })
 local ascButtons = {}
 for i, perk in Config.AscensionPerks do
-	local b = button({ Size = UDim2.fromOffset(176, 34), Text = "", BackgroundColor3 = Color3.fromRGB(60, 70, 120), LayoutOrder = i,
+	local b = button({ Size = UDim2.fromOffset(176, math.max(34, TAP)), Text = "", BackgroundColor3 = Color3.fromRGB(60, 70, 120), LayoutOrder = i,
 		ZIndex = 32, Parent = ascRow })
 	b.Activated:Connect(function()
 		local ok, reason = Remotes.SpendAscension:InvokeServer(perk.Id)
@@ -106,8 +115,11 @@ for i, perk in Config.AscensionPerks do
 	ascButtons[perk.Id] = b
 end
 
-local resetButton = button({ Size = UDim2.fromOffset(260, 32), Position = UDim2.new(0.5, 0, 1, -12), AnchorPoint = Vector2.new(0.5, 1),
+local resetButton = button({ Size = UDim2.fromOffset(260, TAP), Position = UDim2.new(0.5, 0, 1, -12), AnchorPoint = Vector2.new(0.5, 1),
 	Text = "Reset points", BackgroundColor3 = Color3.fromRGB(110, 60, 60), ZIndex = 31, Parent = panel })
+-- phones: everything under the title scrolls (the panel is as tall as the phone)
+Ui.scrollOnTouch(panel, 56)
+
 resetButton.Activated:Connect(function()
 	local ok, result = Remotes.ResetPoints:InvokeServer()
 	freeLabel.Text = ok and ("Reset done (-" .. tostring(result) .. " gold)") or (result or "Can't")
@@ -189,3 +201,5 @@ end)
 
 -- controllers: the highlight jumps into the panel when it opens, B closes it
 Ui.Gamepad.Panel(panel, { closeButton = closeButton })
+-- on touch, Roblox's thumbstick and jump button hide while it is open (its rows reach both bottom corners)
+Ui.hideTouchControlsWhileOpen(panel)

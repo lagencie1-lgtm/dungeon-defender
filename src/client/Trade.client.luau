@@ -19,7 +19,7 @@ local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.la
 
 local player = Players.LocalPlayer
 local isTouch = Ui.isTouch
-local TAP = isTouch and 64 or 44 -- (x0.58 on the smallest phone = 37 px: the 36 px touch minimum)
+local TAP = isTouch and 68 or 44 -- (x0.58 on the smallest phone = 39 px; in the Plaza 44 px, its stall screen counts as always on screen, device pass 2026-12-12)
 local CARD = isTouch and 96 or 76
 local TEXT = isTouch and 22 or 16 -- small text (22 x 0.55 on the smallest phone = 12 px, the readable minimum)
 local GOOD = Color3.fromRGB(110, 210, 120)
@@ -57,6 +57,19 @@ local function messageLine(parent, size, position, anchor)
 	end
 end
 
+-- "Uncommon Helmet" -> "Helmet": the card's colour already says the rarity, and the long word didn't fit a card
+-- (device pass 2026-12-12, every device)
+local function withoutRarity(text)
+	return (text:gsub("^(%a+) ", function(word)
+		for _, r in Items.Rarities do
+			if r.Name == word then
+				return ""
+			end
+		end
+		return word .. " "
+	end, 1))
+end
+
 -- a thing as a card: its picture (pets) or its name on its rarity colour, a short line under it
 local function card(parent, entry, order, onTap)
 	local rarity = Items.Rarities[math.clamp(entry.Rarity or 1, 1, #Items.Rarities)]
@@ -69,12 +82,19 @@ local function card(parent, entry, order, onTap)
 		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -TEXT - 10), Position = UDim2.fromOffset(8, 4),
 			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
 	else
-		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = entry.Name or "?",
-			TextColor3 = color, TextWrapped = true, ZIndex = 25, Parent = b })
+		-- (one fixed size on two or three lines: scaled, "Uncommon Helmet" shrank past readable and was cut off)
+		local name = entry.Name or "?"
+		if isTouch and entry.Kind == "Item" then
+			name = withoutRarity(name)
+		end
+		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = name,
+			TextColor3 = color, TextWrapped = true, TextScaled = false, TextSize = isTouch and 20 or TEXT,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			ZIndex = 25, Parent = b })
 	end
 	-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
 	label({ Size = UDim2.new(1, -6, 0, TEXT + 2), Position = UDim2.new(0, 3, 1, -TEXT - 5),
-		Text = picture and entry.Name or (entry.Sub or ""), TextScaled = false, TextSize = TEXT,
+		Text = picture and entry.Name or withoutRarity(entry.Sub or ""), TextScaled = false, TextSize = TEXT,
 		TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1), ZIndex = 25, Parent = b })
 	if entry.Starlit then
 		label({ Size = UDim2.fromOffset(CARD - 8, TEXT), Position = UDim2.fromOffset(4, 2), Text = "Starlit",
@@ -283,7 +303,9 @@ end
 local window = panelFrame("TradeWindow", Vector2.new(900, 480))
 local title = label({ Size = UDim2.fromOffset(420, 36), Position = UDim2.fromOffset(16, 8 + (TAP - 36) / 2), Text = "Trade",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = window })
-local cancelButton = button({ Name = "Cancel", Size = UDim2.fromOffset(TAP, TAP), Position = UDim2.new(1, -12, 0, 8),
+-- (touch: 76, 44 px on the smallest phone: on the last look it is the one button outside that card)
+local cancelButton = button({ Name = "Cancel", Size = UDim2.fromOffset(isTouch and 76 or TAP, isTouch and 76 or TAP),
+	Position = UDim2.new(1, -12, 0, isTouch and 4 or 8),
 	AnchorPoint = Vector2.new(1, 0), Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = window })
 local notify = messageLine(window, UDim2.new(0.5, -TAP - 30, 0, 22), UDim2.new(1, -24 - TAP, 0, 8 + (TAP - 22) / 2),
 	Vector2.new(1, 0))
@@ -341,7 +363,8 @@ local function lastColumn(heading, x)
 	label({ Size = UDim2.new(0.5, -24, 0, 26), Position = x + UDim2.fromOffset(0, 46), Text = heading,
 		TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 41, Parent = lastLook })
 	return label({ Size = UDim2.new(0.5, -24, 1, -TAP - 100), Position = x + UDim2.fromOffset(0, 78), Text = "",
-		Font = Enum.Font.Gotham, TextScaled = false, TextSize = 20, TextWrapped = true,
+		-- (touch: 26, 15 px on the smallest phone; 20 was 7 px on the iPhone SE's last look)
+		Font = Enum.Font.Gotham, TextScaled = false, TextSize = isTouch and 26 or 20, TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 41, Parent = lastLook })
 end
 local leavesText = lastColumn("Leaves your bag", UDim2.fromOffset(12, 0))
@@ -352,6 +375,7 @@ local confirmButton = button({ Name = "Confirm", Size = UDim2.fromOffset(230, TA
 	AnchorPoint = Vector2.new(1, 1), Text = "Confirm", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 41,
 	Parent = lastLook })
 Ui.evenText(confirmButton, 24)
+Ui.evenText(backButton, 24) -- (scaled, "Back" came out twice the size of "Confirm (2)")
 local partnerConfirm = label({ Size = UDim2.new(1, -460, 0, 24), Position = UDim2.new(0, 12, 1, -12 - TAP / 2 - 12),
 	Text = "", TextScaled = false, TextSize = TEXT, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 41,
 	Parent = lastLook })
@@ -503,6 +527,9 @@ local function show(newState)
 	end
 	balanceHint.Visible = state.Balance ~= "Empty"
 	lastLook.Visible = state.Stage == "Confirm"
+	-- (the last look covers the tabs and Ready: they hide, so only its own Back and Confirm can be tapped)
+	kindRow.Visible = not lastLook.Visible
+	readyButton.Visible = not lastLook.Visible
 	if lastLook.Visible then
 		leavesText.Text = names(state.Mine)
 		arrivesText.Text = names(state.Theirs)
@@ -520,6 +547,7 @@ end
 local function closeWindow()
 	window.Visible = false
 	lastLook.Visible = false
+	kindRow.Visible, readyButton.Visible = true, true
 	state = nil
 end
 

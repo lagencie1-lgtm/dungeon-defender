@@ -59,6 +59,9 @@ if isTouch then
 	dock:GetPropertyChangedSignal("Visible"):Connect(function()
 		menuButton.Text = dock.Visible and "Close" or "Menu"
 	end)
+	-- the open dock's lower rows reach the thumbstick's resting place: the thumbstick and jump button hide while it
+	-- is open, so a tap there opens a screen and never walks the hero (device pass 2026-12-12)
+	Ui.hideTouchControlsWhileOpen(dock)
 end
 
 -- controllers: d-pad up puts the highlight on the first menu button (and opens the dock on a phone with a

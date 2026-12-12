@@ -217,7 +217,7 @@ local function buildEggs()
 			total += c[2]
 		end
 		local rows = math.ceil(#egg.Chances / 4)
-		local card = make("Frame", { Size = UDim2.fromOffset(428, PET_TAP + 66 + rows * 92 + 26), BackgroundColor3 = Ui.PANEL, LayoutOrder = i,
+		local card = make("Frame", { Size = UDim2.fromOffset(428, PET_TAP + 66 + rows * 92 + (Ui.isTouch and 52 or 26)), BackgroundColor3 = Ui.PANEL, LayoutOrder = i,
 			ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(egg.Color, 2) })
 		local eggSlot = make("Frame", { Size = UDim2.fromOffset(88, 88), Position = UDim2.fromOffset(10, 10),
 			BackgroundColor3 = egg.Color:Lerp(Color3.fromRGB(30, 24, 36), 0.7), ZIndex = 33, Parent = card }, { corner(14), stroke(egg.Color, 2) })
@@ -244,10 +244,11 @@ local function buildEggs()
 				TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell })
 		end
 		-- the Collection Book's ultra-rare form: the same exact chance on top of every pet above
-		label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 10, 1, -28),
+		label({ Size = UDim2.new(1, -20, 0, Ui.isTouch and 48 or 22), Position = UDim2.new(0, 10, 1, Ui.isTouch and -52 or -28),
 			Text = string.format("Any pet: 1 in %d hatches Starlit (%.2f%%)", math.floor(1 / Config.StarlitChance + 0.5),
 				Config.StarlitChance * 100),
-			Font = Enum.Font.Gotham, TextScaled = false, TextSize = 18, TextColor3 = STARLIT,
+			-- (touch: 23, 11 px on the smallest phone; 18 was 8 px there)
+			Font = Enum.Font.Gotham, TextScaled = false, TextSize = Ui.isTouch and 23 or 18, TextColor3 = STARLIT, TextWrapped = true,
 			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card })
 		hatch3.Activated:Connect(function()
 			local ok, result = Remotes.HatchEgg:InvokeServer(egg.Id, 3)
@@ -358,17 +359,20 @@ local function buildIndex()
 			break
 		end
 	end
-	local rows = math.ceil(#kinds / 6)
-	local card = make("Frame", { Name = "IndexCard", Size = UDim2.fromOffset(428, 70 + rows * 68 + SHOP_H + 10), BackgroundColor3 = Ui.PANEL,
+	-- (touch: 4 bigger tiles a row; 62 was 30 px on a phone, device pass 2026-12-12)
+	local cellSize = Ui.isTouch and 96 or 62
+	local perRow = Ui.isTouch and 4 or 6
+	local rows = math.ceil(#kinds / perRow)
+	local card = make("Frame", { Name = "IndexCard", Size = UDim2.fromOffset(428, 70 + rows * (cellSize + 6) + SHOP_H + 10), BackgroundColor3 = Ui.PANEL,
 		LayoutOrder = 0, ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(Ui.GOLD, 2) })
 	label({ Size = UDim2.fromOffset(200, 26), Position = UDim2.fromOffset(12, 6), Text = string.format("Pet Index %d/%d", found, #kinds),
 		TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = card })
 	label({ Size = UDim2.new(1, -24, 0, 26), Position = UDim2.fromOffset(12, 34),
 		Text = nextAt and string.format("New pets pay gold · %d found: +%d", nextAt.At, nextAt.Gold) or "Complete! You found every pet",
 		TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = card })
-	local grid = make("Frame", { Size = UDim2.new(1, -20, 0, rows * 68), Position = UDim2.fromOffset(10, 66),
+	local grid = make("Frame", { Size = UDim2.new(1, -20, 0, rows * (cellSize + 6)), Position = UDim2.fromOffset(10, 66),
 		BackgroundTransparency = 1, ZIndex = 33, Parent = card },
-		{ make("UIGridLayout", { CellSize = UDim2.fromOffset(62, 62), CellPadding = UDim2.fromOffset(6, 6),
+		{ make("UIGridLayout", { CellSize = UDim2.fromOffset(cellSize, cellSize), CellPadding = UDim2.fromOffset(6, 6),
 			SortOrder = Enum.SortOrder.LayoutOrder }) })
 	-- the Dust shop along the bottom: tap a pet above, then Buy
 	local shop = make("Frame", { Size = UDim2.new(1, -20, 0, SHOP_H), Position = UDim2.new(0, 10, 1, -(SHOP_H + 6)),
@@ -415,7 +419,7 @@ local function buildIndex()
 	end)
 	for n, kind in kinds do
 		local cell = make("Frame", { BackgroundTransparency = 1, LayoutOrder = n, ZIndex = 33, Parent = grid })
-		petTile(cell, kind, 62, 34)
+		petTile(cell, kind, cellSize, 34)
 		picks[kind] = make("Frame", { Size = UDim2.new(1, 6, 1, 6), Position = UDim2.fromOffset(-3, -3), BackgroundTransparency = 1,
 			Visible = false, ZIndex = 39, Parent = cell }, { corner(12), stroke(Color3.fromRGB(200, 170, 255), 3) })
 		-- the whole tile is the button (touch and controller): it picks the pet for the Dust shop

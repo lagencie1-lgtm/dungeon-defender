@@ -235,7 +235,7 @@ function Ui.scrollOnTouch(panel, header)
 	local design = panel.Size.Y.Offset
 	local scroll = Ui.make("ScrollingFrame", { Name = "TouchScroll", Size = UDim2.new(1, 0, 1, -header),
 		Position = UDim2.fromOffset(0, header), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6,
-		ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.fromOffset(0, design - header),
+		ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(1, 0, 0, design - header),
 		ZIndex = panel.ZIndex, Selectable = false })
 	local content = Ui.make("Frame", { Name = "Content", Size = UDim2.new(1, 0, 0, design), Position = UDim2.fromOffset(0, -header),
 		BackgroundTransparency = 1, ZIndex = panel.ZIndex, Parent = scroll })

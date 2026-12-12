@@ -88,6 +88,7 @@ local function rewardBox(column, reward, level, track, y)
 	local b = button({ Size = UDim2.new(1, -12, 0, TAP), Position = UDim2.new(0, 6, 1, -TAP - 6), ZIndex = 33, Parent = box,
 		Text = claimed and "Got it" or (not reached and "Lv " .. level) or (locked and "Pass") or "Claim",
 		BackgroundColor3 = (reached and not claimed and not locked) and Color3.fromRGB(60, 140, 60) or Color3.fromRGB(70, 70, 80) })
+	Ui.evenText(b, 22) -- (scaled text filled the taller touch button with huge letters)
 	b.Activated:Connect(function()
 		local ok = Remotes.ClaimSeason:InvokeServer(level, track)
 		if ok then

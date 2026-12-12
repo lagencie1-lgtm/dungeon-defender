@@ -136,8 +136,10 @@ local function difficultyName()
 end
 
 -- difficulty picker, only before the first wave
+-- (touch: 64 tall buttons, 37 px on the smallest phone; 56 was 32 px)
+local DIFF_TAP = isTouch and 64 or 56
 local diffPanel = make("Frame", {
-	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, 92),
+	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, DIFF_TAP + 36),
 	Position = UDim2.new(0.5, 0, 0, 132),
 	AnchorPoint = Vector2.new(0.5, 0),
 	BackgroundColor3 = Ui.DARK,
@@ -148,7 +150,7 @@ label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 4), Tex
 	Parent = diffPanel })
 local diffButtons = {}
 for i, diff in Config.Difficulties do
-	local b = button({ Size = UDim2.fromOffset(148, 56), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
+	local b = button({ Size = UDim2.fromOffset(148, DIFF_TAP), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
 		Text = "", BackgroundColor3 = Ui.PANEL, Parent = diffPanel })
 	label({ Size = UDim2.new(1, -10, 0, 26), Position = UDim2.fromOffset(5, 4), Text = diff.Name,
 		TextColor3 = diff.Color, Parent = b })
@@ -660,9 +662,10 @@ for i, mapId in Config.MapOrder do
 		local weapon = Items.WeaponTypes[reward.Item]
 		local function showReward()
 			local first = not player:GetAttribute("BossFirst_" .. bossName)
-			statsLine.Text = string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique",
-				first and "first win takes it" or string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0,
-					reward.Meter))
+			local meter = string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0, reward.Meter)
+			-- (touch: short, so it stays readable; the long line shrank to 6 px on a phone)
+			statsLine.Text = isTouch and string.format("Boss: %s · %s", weapon.Name, first and "first win" or meter)
+				or string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique", first and "first win takes it" or meter)
 			statsLine.TextColor3 = Items.Rarities[reward.Rarity].Color
 		end
 		showReward()

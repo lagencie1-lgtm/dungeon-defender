@@ -29,7 +29,7 @@ local inventory, gear = {}, {} -- the backpack and what is worn (kept up to date
 local gui = make("ScreenGui", {
 	Name = "LootHud",
 	ResetOnSpawn = false,
-	DisplayOrder = 2,
+	DisplayOrder = 3, -- (over the HUD, 2: the boss chest stays on top of the win screen)
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	Parent = player:WaitForChild("PlayerGui"),
 })
@@ -856,3 +856,5 @@ Ui.Gamepad.Panel(panel, { closeButton = closeButton, close = function()
 	end
 end })
 Ui.Gamepad.Panel(chestPanel, { default = chestOk })
+-- on touch, Roblox's thumbstick and jump button hide while the backpack is open (its grid reached the thumbstick)
+Ui.hideTouchControlsWhileOpen(panel)

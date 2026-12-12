@@ -303,16 +303,20 @@ end)
 -------------------------------------------------------------------------------
 -- defender buttons (bottom middle)
 -------------------------------------------------------------------------------
-local BUTTON_W = isTouch and 98 or 112
+-- (touch: six cards fit between the thumbstick and the jump button on the iPhone SE and the old iPad; fitTaps
+-- below centres the bar in the room between them, device pass 2026-12-12)
+local BUTTON_W = isTouch and 90 or 112
+local BAR_GAP = isTouch and 6 or 8
 local towerBar = make("Frame", {
 	Name = "TowerBar",
-	Size = UDim2.fromOffset(#Config.TowerOrder * (BUTTON_W + 8), 100),
-	-- (touch: 24 to the right, so the left card stays off the thumbstick on a 667-wide iPhone)
-	Position = UDim2.new(0.5, isTouch and 24 or 0, 1, isTouch and -14 or -10),
+	Size = UDim2.fromOffset(#Config.TowerOrder * (BUTTON_W + BAR_GAP), 100),
+	Position = UDim2.new(0.5, 0, 1, isTouch and -14 or -10),
 	AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundTransparency = 1,
 	Parent = root,
-}, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
+}, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, BAR_GAP),
+	-- (in Config.TowerOrder, as the 1-6 keys: without it the cards came out by name, Ballista first)
+	SortOrder = Enum.SortOrder.LayoutOrder,
 	HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Bottom }) })
 
 local owned = { Swords = {}, Titles = {}, Towers = {} }
@@ -325,7 +329,8 @@ for i, towerType in Config.TowerOrder do
 	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
 	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
-		Text = info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp",
+		-- (touch: the mana price alone, at a readable size; "160 mana · 4 bp" shrank to 6 px on a phone)
+		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
 	if not isTouch then
 		label({ Name = "KeyHint", Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -18, 0, -8), Text = tostring(i),
@@ -2519,6 +2524,13 @@ if isTouch then
 		end
 		goalLabel.TextSize = math.max(15, math.ceil(11 / scale))
 		fitGoal()
+		-- the defender cards in the middle of the room between the thumbstick's resting place (bottom-left, a quarter
+		-- of the width up to 220 px) and Roblox's jump button (bottom-right; 70 px on a small screen, else 120)
+		local x0 = math.min(viewport.X * 0.25, 220)
+		local jump = small and 70 or 120
+		local x1 = viewport.X - (jump * 1.5 - 10)
+		local rootMiddle = root.AbsolutePosition.X + root.AbsoluteSize.X / 2
+		towerBar.Position = UDim2.new(0.5, math.floor(((x0 + x1) / 2 - rootMiddle) / scale), 1, -14)
 	end
 	if hudScale then
 		hudScale:GetPropertyChangedSignal("Scale"):Connect(fitTaps)

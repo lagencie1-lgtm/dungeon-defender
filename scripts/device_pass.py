@@ -117,7 +117,7 @@ class Connector:
         self.key, self.s, self.failed = key, None, None
 
     def studio(self):
-        # one failed connect during the route is final: each retry waits 20 s, so the shots fell behind the
+        # one failed connect is final: each retry waits 20 s, so the shots fell behind the
         # route and every shot after the 8th showed Studio's edit view (device pass 2026-12-12)
         if self.failed:
             raise RuntimeError(self.failed)
@@ -187,8 +187,8 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
         return result
     conn = Connector(key)
     try:
-        try:   # connect now, so the first screenshot does not wait for the connector (a miss here is not final)
-            conn._studio()
+        try:   # connect now (Studio is still loading the place); a miss is final, so no shot waits for it
+            conn.studio()
         except BaseException as e:  # noqa: BLE001
             print("connector not ready yet:", str(e)[:120], flush=True)
         seen = 0

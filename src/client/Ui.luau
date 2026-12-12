@@ -236,9 +236,11 @@ function Ui.scrollOnTouch(panel, header)
 	local scroll = Ui.make("ScrollingFrame", { Name = "TouchScroll", Size = UDim2.new(1, 0, 1, -header),
 		Position = UDim2.fromOffset(0, header), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6,
 		ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(1, 0, 0, design - header),
-		ZIndex = panel.ZIndex, Selectable = false })
+		ZIndex = panel.ZIndex + 1, Selectable = false })
+	-- (+1: the painted board, Ui.skin, is a sibling at the panel's own ZIndex and was drawn over the scroll,
+	-- so the touch Heroes panel showed an empty board; device pass 2026-12-12)
 	local content = Ui.make("Frame", { Name = "Content", Size = UDim2.new(1, 0, 0, design), Position = UDim2.fromOffset(0, -header),
-		BackgroundTransparency = 1, ZIndex = panel.ZIndex, Parent = scroll })
+		BackgroundTransparency = 1, ZIndex = panel.ZIndex + 1, Parent = scroll })
 	for _, child in panel:GetChildren() do
 		if child:IsA("GuiObject") and child.Position.Y.Scale == 0 and child.Position.Y.Offset >= header then
 			child.Parent = content

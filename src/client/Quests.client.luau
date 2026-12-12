@@ -24,7 +24,8 @@ label({ Size = UDim2.fromOffset(300, 36), Position = UDim2.fromOffset(16, 10), T
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
 local resetLabel = label({ Size = UDim2.fromOffset(240, 22), Position = UDim2.new(1, -70, 0, 18), AnchorPoint = Vector2.new(1, 0),
 	Text = "", Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 31, Parent = panel })
-local closeButton = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+-- (touch: 48, 36 px on the smallest phone; 44 was 34 px, device pass 2026-12-12)
+local closeButton = button({ Size = UDim2.fromOffset(Ui.isTouch and 48 or 44, Ui.isTouch and 48 or 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
 local rows = {}
@@ -113,3 +114,5 @@ end)
 
 -- controllers: the highlight jumps into the panel when it opens, B closes it
 Ui.Gamepad.Panel(panel, { closeButton = closeButton })
+-- on touch, Roblox's thumbstick and jump button hide while it is open
+Ui.hideTouchControlsWhileOpen(panel)

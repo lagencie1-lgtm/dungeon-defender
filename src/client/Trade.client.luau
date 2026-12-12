@@ -19,7 +19,7 @@ local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.la
 
 local player = Players.LocalPlayer
 local isTouch = Ui.isTouch
-local TAP = isTouch and 64 or 44 -- (x0.58 on the smallest phone = 37 px: the 36 px touch minimum)
+local TAP = isTouch and 68 or 44 -- (x0.58 on the smallest phone = 39 px; in the Plaza 44 px, its stall screen counts as always on screen, device pass 2026-12-12)
 local CARD = isTouch and 96 or 76
 local TEXT = isTouch and 22 or 16 -- small text (22 x 0.55 on the smallest phone = 12 px, the readable minimum)
 local GOOD = Color3.fromRGB(110, 210, 120)

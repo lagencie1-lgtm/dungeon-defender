@@ -787,7 +787,9 @@ local chestName = label({ Size = UDim2.new(1, -40, 0, 36), Position = UDim2.from
 	Font = Enum.Font.GothamBlack, ZIndex = 42, Parent = chestPanel })
 local chestStats = label({ Size = UDim2.new(1, -48, 0, 46), Position = UDim2.fromOffset(24, 290), Text = "",
 	Font = Enum.Font.Gotham, TextWrapped = true, ZIndex = 42, Parent = chestPanel })
-local chestOk = button({ Size = UDim2.fromOffset(200, 48), Position = UDim2.new(0.5, 0, 1, -24), AnchorPoint = Vector2.new(0.5, 1),
+-- (touch: 68 tall, 36 px on the smallest phone; 48 was 25 px there, device pass 2026-12-12)
+local chestOk = button({ Size = UDim2.fromOffset(200, isTouch and 68 or 48), Position = UDim2.new(0.5, 0, 1, isTouch and -12 or -24),
+	AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundColor3 = Color3.fromRGB(100, 60, 170), Text = "Nice!", ZIndex = 42, Parent = chestPanel })
 chestOk.Activated:Connect(function()
 	chestPanel.Visible = false

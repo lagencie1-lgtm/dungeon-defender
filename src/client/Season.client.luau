@@ -31,9 +31,9 @@ local barBack = make("Frame", { Size = UDim2.fromOffset(400, 10), Position = UDi
 	BackgroundColor3 = Color3.fromRGB(50, 45, 60), ZIndex = 31, Parent = panel }, { corner(4) })
 local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(255, 120, 200), ZIndex = 32, Parent = barBack },
 	{ corner(4) })
-local passLabel = label({ Size = UDim2.fromOffset(360, 22), Position = UDim2.new(1, -70, 0, 50), AnchorPoint = Vector2.new(1, 0),
+local passLabel = label({ Size = UDim2.fromOffset(360, 22), Position = UDim2.new(1, Ui.isTouch and -90 or -70, 0, 50), AnchorPoint = Vector2.new(1, 0),
 	Text = "", TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 31, Parent = panel })
-local closeButton = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+local closeButton = button({ Size = UDim2.fromOffset(Ui.isTouch and 64 or 44, Ui.isTouch and 64 or 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 label({ Size = UDim2.fromOffset(60, 20), Position = UDim2.fromOffset(16, 178), Text = "FREE", Font = Enum.Font.GothamBlack,
 	TextColor3 = Color3.fromRGB(120, 255, 160), ZIndex = 31, Parent = panel })
@@ -60,6 +60,10 @@ local function rewardText(r)
 end
 
 local state = nil
+-- touch: the Claim button takes the lower half of each reward card (32 high was 18 px on a small phone, device pass
+-- 2026-12-12); the picture gets smaller to make room
+local TAP = Ui.isTouch and 62 or 32
+local PICTURE = Ui.isTouch and 40 or 60
 
 local function rewardBox(column, reward, level, track, y)
 	local claimed = state and (track == "Paid" and state.PaidClaimed[tostring(level)] or track == "Free" and state.Free[tostring(level)])
@@ -69,19 +73,19 @@ local function rewardBox(column, reward, level, track, y)
 		BackgroundColor3 = reward.Kind == "Skin" and Color3.fromRGB(80, 50, 110) or Ui.PANEL, Parent = column },
 		{ corner(10), stroke(track == "Paid" and Ui.GOLD or Color3.fromRGB(120, 255, 160), claimed and 1 or 2) })
 	-- the reward itself as a picture (gem pile, gold, a preview of the skin), its amount or name under it
-	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0.5, 0, 0, 6),
+	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(PICTURE, PICTURE), Position = UDim2.new(0.5, 0, 0, 4),
 		AnchorPoint = Vector2.new(0.5, 0), BackgroundTransparency = 1, ZIndex = 33, Parent = box })
 	local _, hasPicture = Ui.rewardPicture(pictureSlot, reward, reward.Kind == "Skin" and Store.Skins[reward.Id] or nil, 33)
-	local caption = label({ Size = UDim2.new(1, -8, 0, 22), Position = UDim2.fromOffset(4, 68), Text = rewardText(reward),
+	local caption = label({ Size = UDim2.new(1, -8, 0, 22), Position = UDim2.fromOffset(4, PICTURE + 6), Text = rewardText(reward),
 		TextWrapped = true, TextColor3 = reward.Kind == "Gems" and Ui.GEM or reward.Kind == "Gold" and Ui.GOLD or Color3.new(1, 1, 1),
 		ZIndex = 33, Parent = box })
 	if not hasPicture then
-		caption.Size, caption.Position = UDim2.new(1, -8, 0, 80), UDim2.fromOffset(4, 6)
+		caption.Size, caption.Position = UDim2.new(1, -8, 0, 134 - TAP - 16), UDim2.fromOffset(4, 6)
 	end
 	if claimed then
 		box.BackgroundTransparency = 0.5 -- already yours: faded
 	end
-	local b = button({ Size = UDim2.new(1, -12, 0, 32), Position = UDim2.new(0, 6, 1, -38), ZIndex = 33, Parent = box,
+	local b = button({ Size = UDim2.new(1, -12, 0, TAP), Position = UDim2.new(0, 6, 1, -TAP - 6), ZIndex = 33, Parent = box,
 		Text = claimed and "Got it" or (not reached and "Lv " .. level) or (locked and "Pass") or "Claim",
 		BackgroundColor3 = (reached and not claimed and not locked) and Color3.fromRGB(60, 140, 60) or Color3.fromRGB(70, 70, 80) })
 	b.Activated:Connect(function()
@@ -152,3 +156,5 @@ end)
 
 -- controllers: the highlight jumps into the panel when it opens, B closes it
 Ui.Gamepad.Panel(panel, { closeButton = closeButton })
+-- on touch, Roblox's thumbstick and jump button hide while it is open (its rows reach both bottom corners)
+Ui.hideTouchControlsWhileOpen(panel)

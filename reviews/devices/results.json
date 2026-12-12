@@ -559,7 +559,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Dock-Looks viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 29 buttons, 52 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Dock-Looks viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 28 buttons, 50 texts",
     "checks": {
      "Cut": [
       0,
@@ -601,7 +601,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se Tab-Looks-Codex viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 21 buttons, 76 texts",
+    "size_line": "[DEVICES] SIZE iphone_se Tab-Looks-Codex viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 20 buttons, 76 texts",
     "checks": {
      "Cut": [
       0,
@@ -919,7 +919,7 @@
      ],
      "Fits": [
       4,
-      "TradeHud.TradeWindow.YourThings.Item:488a6f13-e82.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:bb35f329-730.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:461c59c1-400.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:b00b672f-4a3.TextLabel 'Uncommon Boots'"
+      "TradeHud.TradeWindow.YourThings.Item:70921942-ba8.TextLabel 'Common Boots'; TradeHud.TradeWindow.YourThings.Item:f2e1bfe0-0d8.TextLabel 'Legendary Trinket'; TradeHud.TradeWindow.YourThings.Item:0e0a76a3-b3a.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:bc0e441e-34c.TextLabel 'Uncommon Boots'"
      ],
      "Overlap": [
       0,
@@ -937,7 +937,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se TradeConfirm viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 23 buttons, 44 texts",
+    "size_line": "[DEVICES] SIZE iphone_se TradeConfirm viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 18 buttons, 39 texts",
     "checks": {
      "Cut": [
       0,
@@ -961,7 +961,7 @@
      ],
      "Fits": [
       4,
-      "TradeHud.TradeWindow.YourThings.Item:488a6f13-e82.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:bb35f329-730.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:461c59c1-400.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:b00b672f-4a3.TextLabel 'Uncommon Boots'"
+      "TradeHud.TradeWindow.YourThings.Item:70921942-ba8.TextLabel 'Common Boots'; TradeHud.TradeWindow.YourThings.Item:f2e1bfe0-0d8.TextLabel 'Legendary Trinket'; TradeHud.TradeWindow.YourThings.Item:0e0a76a3-b3a.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:bc0e441e-34c.TextLabel 'Uncommon Boots'"
      ],
      "Overlap": [
       0,
@@ -1010,8 +1010,8 @@
       ""
      ],
      "Road": [
-      1,
-      "14% of the road ahead covered by RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -1052,8 +1052,8 @@
       ""
      ],
      "Road": [
-      1,
-      "18% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -1094,8 +1094,8 @@
       ""
      ],
      "Road": [
-      1,
-      "18% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -1136,8 +1136,8 @@
       ""
      ],
      "Road": [
-      1,
-      "18% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -1319,7 +1319,7 @@
    "[DEVICES] CHECK iphone_se Dock-Season Overlap 0",
    "[DEVICES] CHECK iphone_se Dock-Season Road 0",
    "[DEVICES] SHOT iphone_se Dock-Season",
-   "[DEVICES] SIZE iphone_se Dock-Looks viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 29 buttons, 52 texts",
+   "[DEVICES] SIZE iphone_se Dock-Looks viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 28 buttons, 50 texts",
    "[DEVICES] CHECK iphone_se Dock-Looks Cut 0",
    "[DEVICES] CHECK iphone_se Dock-Looks TV safe 0",
    "[DEVICES] CHECK iphone_se Dock-Looks Thumbs 0",
@@ -1329,7 +1329,7 @@
    "[DEVICES] CHECK iphone_se Dock-Looks Overlap 0",
    "[DEVICES] CHECK iphone_se Dock-Looks Road 0",
    "[DEVICES] SHOT iphone_se Dock-Looks",
-   "[DEVICES] SIZE iphone_se Tab-Looks-Codex viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 21 buttons, 76 texts",
+   "[DEVICES] SIZE iphone_se Tab-Looks-Codex viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 20 buttons, 76 texts",
    "[DEVICES] CHECK iphone_se Tab-Looks-Codex Cut 0",
    "[DEVICES] CHECK iphone_se Tab-Looks-Codex TV safe 0",
    "[DEVICES] CHECK iphone_se Tab-Looks-Codex Thumbs 0",
@@ -1405,17 +1405,17 @@
    "[DEVICES] CHECK iphone_se TradeWindow Thumbs 0",
    "[DEVICES] CHECK iphone_se TradeWindow Tap 0",
    "[DEVICES] CHECK iphone_se TradeWindow Text 0",
-   "[DEVICES] CHECK iphone_se TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:488a6f13-e82.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:bb35f329-730.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:461c59c1-400.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:b00b672f-4a3.TextLabel 'Uncommon Boots'",
+   "[DEVICES] CHECK iphone_se TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:70921942-ba8.TextLabel 'Common Boots'; TradeHud.TradeWindow.YourThings.Item:f2e1bfe0-0d8.TextLabel 'Legendary Trinket'; TradeHud.TradeWindow.YourThings.Item:0e0a76a3-b3a.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:bc0e441e-34c.TextLabel 'Uncommon Boots'",
    "[DEVICES] CHECK iphone_se TradeWindow Overlap 0",
    "[DEVICES] CHECK iphone_se TradeWindow Road 0",
    "[DEVICES] SHOT iphone_se TradeWindow",
-   "[DEVICES] SIZE iphone_se TradeConfirm viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 23 buttons, 44 texts",
+   "[DEVICES] SIZE iphone_se TradeConfirm viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 18 buttons, 39 texts",
    "[DEVICES] CHECK iphone_se TradeConfirm Cut 0",
    "[DEVICES] CHECK iphone_se TradeConfirm TV safe 0",
    "[DEVICES] CHECK iphone_se TradeConfirm Thumbs 0",
    "[DEVICES] CHECK iphone_se TradeConfirm Tap 0",
    "[DEVICES] CHECK iphone_se TradeConfirm Text 0",
-   "[DEVICES] CHECK iphone_se TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:488a6f13-e82.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:bb35f329-730.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:461c59c1-400.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:b00b672f-4a3.TextLabel 'Uncommon Boots'",
+   "[DEVICES] CHECK iphone_se TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:70921942-ba8.TextLabel 'Common Boots'; TradeHud.TradeWindow.YourThings.Item:f2e1bfe0-0d8.TextLabel 'Legendary Trinket'; TradeHud.TradeWindow.YourThings.Item:0e0a76a3-b3a.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:bc0e441e-34c.TextLabel 'Uncommon Boots'",
    "[DEVICES] CHECK iphone_se TradeConfirm Overlap 0",
    "[DEVICES] CHECK iphone_se TradeConfirm Road 0",
    "[DEVICES] SHOT iphone_se TradeConfirm",
@@ -1427,7 +1427,7 @@
    "[DEVICES] CHECK iphone_se Run Text 0",
    "[DEVICES] CHECK iphone_se Run Fits 0",
    "[DEVICES] CHECK iphone_se Run Overlap 0",
-   "[DEVICES] CHECK iphone_se Run Road 1: 14% of the road ahead covered by RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK iphone_se Run Road 0",
    "[DEVICES] SHOT iphone_se Run",
    "[DEVICES] SIZE iphone_se Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 35 texts",
    "[DEVICES] CHECK iphone_se Defender Cut 0",
@@ -1437,7 +1437,7 @@
    "[DEVICES] CHECK iphone_se Defender Text 0",
    "[DEVICES] CHECK iphone_se Defender Fits 0",
    "[DEVICES] CHECK iphone_se Defender Overlap 0",
-   "[DEVICES] CHECK iphone_se Defender Road 1: 18% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK iphone_se Defender Road 0",
    "[DEVICES] SHOT iphone_se Defender",
    "[DEVICES] SIZE iphone_se Barricade viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 33 texts",
    "[DEVICES] CHECK iphone_se Barricade Cut 0",
@@ -1447,7 +1447,7 @@
    "[DEVICES] CHECK iphone_se Barricade Text 0",
    "[DEVICES] CHECK iphone_se Barricade Fits 0",
    "[DEVICES] CHECK iphone_se Barricade Overlap 0",
-   "[DEVICES] CHECK iphone_se Barricade Road 1: 18% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK iphone_se Barricade Road 0",
    "[DEVICES] SHOT iphone_se Barricade",
    "[DEVICES] SIZE iphone_se Boss viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 15 buttons, 33 texts",
    "[DEVICES] CHECK iphone_se Boss Cut 0",
@@ -1457,7 +1457,7 @@
    "[DEVICES] CHECK iphone_se Boss Text 0",
    "[DEVICES] CHECK iphone_se Boss Fits 0",
    "[DEVICES] CHECK iphone_se Boss Overlap 0",
-   "[DEVICES] CHECK iphone_se Boss Road 1: 18% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK iphone_se Boss Road 0",
    "[DEVICES] SHOT iphone_se Boss",
    "[DEVICES] SIZE iphone_se Victory viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 35 texts",
    "[DEVICES] CHECK iphone_se Victory Cut 0",
@@ -1469,7 +1469,7 @@
    "[DEVICES] CHECK iphone_se Victory Overlap 0",
    "[DEVICES] CHECK iphone_se Victory Road 0",
    "[DEVICES] SHOT iphone_se Victory",
-   "[DEVICES] DONE iphone_se 32 steps, 12 problems"
+   "[DEVICES] DONE iphone_se 32 steps, 8 problems"
   ],
   "plaza": false
  },
@@ -3297,7 +3297,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old Dock-Backpack viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 15 buttons, 28 texts",
+    "size_line": "[DEVICES] SIZE android_old Dock-Backpack viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 16 buttons, 30 texts",
     "checks": {
      "Cut": [
       0,
@@ -3507,7 +3507,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old Dock-Looks viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 27 buttons, 48 texts",
+    "size_line": "[DEVICES] SIZE android_old Dock-Looks viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 28 buttons, 50 texts",
     "checks": {
      "Cut": [
       0,
@@ -3867,7 +3867,7 @@
      ],
      "Fits": [
       4,
-      "TradeHud.TradeWindow.YourThings.Item:99ef0012-fe3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:4136e968-bdb.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:fcfa6543-ea1.TextLabel 'Rare Helmet'; TradeHud.TradeWindow.YourThings.Item:87fd9266-3d6.TextLabel 'Uncommon Armor'"
+      "TradeHud.TradeWindow.YourThings.Item:93fd02d6-f52.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:7c8ddd0f-728.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:26024979-fd2.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:6eacb855-fb7.TextLabel 'Common Helmet'"
      ],
      "Overlap": [
       0,
@@ -3885,7 +3885,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old TradeConfirm viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 23 buttons, 44 texts",
+    "size_line": "[DEVICES] SIZE android_old TradeConfirm viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 18 buttons, 39 texts",
     "checks": {
      "Cut": [
       0,
@@ -3900,8 +3900,8 @@
       ""
      ],
      "Tap": [
-      6,
-      "TradeHud.TradeWindow.Cancel 39x39 (needs 44); TradeHud.TradeWindow.Frame.All 44x39 (needs 44); TradeHud.TradeWindow.Frame.Pet 44x39 (needs 44); TradeHud.TradeWindow.Frame.Item 44x39 (needs 44); TradeHud.TradeWindow.Frame.Look 44x39 (needs 44); TradeHud.TradeWindow.Ready 134x39 (needs 44)"
+      0,
+      ""
      ],
      "Text": [
       0,
@@ -3909,7 +3909,7 @@
      ],
      "Fits": [
       4,
-      "TradeHud.TradeWindow.YourThings.Item:99ef0012-fe3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:4136e968-bdb.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:fcfa6543-ea1.TextLabel 'Rare Helmet'; TradeHud.TradeWindow.YourThings.Item:87fd9266-3d6.TextLabel 'Uncommon Armor'"
+      "TradeHud.TradeWindow.YourThings.Item:93fd02d6-f52.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:7c8ddd0f-728.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:26024979-fd2.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:6eacb855-fb7.TextLabel 'Common Helmet'"
      ],
      "Overlap": [
       0,
@@ -3958,8 +3958,8 @@
       ""
      ],
      "Road": [
-      1,
-      "16% of the road ahead covered by RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -4000,8 +4000,8 @@
       ""
      ],
      "Road": [
-      1,
-      "16% of the road ahead covered by RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -4042,8 +4042,8 @@
       ""
      ],
      "Road": [
-      1,
-      "16% of the road ahead covered by RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -4084,8 +4084,8 @@
       ""
      ],
      "Road": [
-      1,
-      "16% of the road ahead covered by RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -4095,7 +4095,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old Victory viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 35 texts",
+    "size_line": "[DEVICES] SIZE android_old Victory viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 36 texts",
     "checks": {
      "Cut": [
       0,
@@ -4217,7 +4217,7 @@
    "[DEVICES] CHECK android_old Dock-Daily Overlap 0",
    "[DEVICES] CHECK android_old Dock-Daily Road 0",
    "[DEVICES] SHOT android_old Dock-Daily",
-   "[DEVICES] SIZE android_old Dock-Backpack viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 15 buttons, 28 texts",
+   "[DEVICES] SIZE android_old Dock-Backpack viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 16 buttons, 30 texts",
    "[DEVICES] CHECK android_old Dock-Backpack Cut 0",
    "[DEVICES] CHECK android_old Dock-Backpack TV safe 0",
    "[DEVICES] CHECK android_old Dock-Backpack Thumbs 0",
@@ -4267,7 +4267,7 @@
    "[DEVICES] CHECK android_old Dock-Season Overlap 0",
    "[DEVICES] CHECK android_old Dock-Season Road 0",
    "[DEVICES] SHOT android_old Dock-Season",
-   "[DEVICES] SIZE android_old Dock-Looks viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 27 buttons, 48 texts",
+   "[DEVICES] SIZE android_old Dock-Looks viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 28 buttons, 50 texts",
    "[DEVICES] CHECK android_old Dock-Looks Cut 0",
    "[DEVICES] CHECK android_old Dock-Looks TV safe 0",
    "[DEVICES] CHECK android_old Dock-Looks Thumbs 0",
@@ -4353,17 +4353,17 @@
    "[DEVICES] CHECK android_old TradeWindow Thumbs 0",
    "[DEVICES] CHECK android_old TradeWindow Tap 0",
    "[DEVICES] CHECK android_old TradeWindow Text 0",
-   "[DEVICES] CHECK android_old TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:99ef0012-fe3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:4136e968-bdb.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:fcfa6543-ea1.TextLabel 'Rare Helmet'; TradeHud.TradeWindow.YourThings.Item:87fd9266-3d6.TextLabel 'Uncommon Armor'",
+   "[DEVICES] CHECK android_old TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:93fd02d6-f52.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:7c8ddd0f-728.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:26024979-fd2.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:6eacb855-fb7.TextLabel 'Common Helmet'",
    "[DEVICES] CHECK android_old TradeWindow Overlap 0",
    "[DEVICES] CHECK android_old TradeWindow Road 0",
    "[DEVICES] SHOT android_old TradeWindow",
-   "[DEVICES] SIZE android_old TradeConfirm viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 23 buttons, 44 texts",
+   "[DEVICES] SIZE android_old TradeConfirm viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 18 buttons, 39 texts",
    "[DEVICES] CHECK android_old TradeConfirm Cut 0",
    "[DEVICES] CHECK android_old TradeConfirm TV safe 0",
    "[DEVICES] CHECK android_old TradeConfirm Thumbs 0",
-   "[DEVICES] CHECK android_old TradeConfirm Tap 6: TradeHud.TradeWindow.Cancel 39x39 (needs 44); TradeHud.TradeWindow.Frame.All 44x39 (needs 44); TradeHud.TradeWindow.Frame.Pet 44x39 (needs 44); TradeHud.TradeWindow.Frame.Item 44x39 (needs 44); TradeHud.TradeWindow.Frame.Look 44x39 (needs 44); TradeHud.TradeWindow.Ready 134x39 (needs 44)",
+   "[DEVICES] CHECK android_old TradeConfirm Tap 0",
    "[DEVICES] CHECK android_old TradeConfirm Text 0",
-   "[DEVICES] CHECK android_old TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:99ef0012-fe3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:4136e968-bdb.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:fcfa6543-ea1.TextLabel 'Rare Helmet'; TradeHud.TradeWindow.YourThings.Item:87fd9266-3d6.TextLabel 'Uncommon Armor'",
+   "[DEVICES] CHECK android_old TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:93fd02d6-f52.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:7c8ddd0f-728.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:26024979-fd2.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:6eacb855-fb7.TextLabel 'Common Helmet'",
    "[DEVICES] CHECK android_old TradeConfirm Overlap 0",
    "[DEVICES] CHECK android_old TradeConfirm Road 0",
    "[DEVICES] SHOT android_old TradeConfirm",
@@ -4375,7 +4375,7 @@
    "[DEVICES] CHECK android_old Run Text 0",
    "[DEVICES] CHECK android_old Run Fits 0",
    "[DEVICES] CHECK android_old Run Overlap 0",
-   "[DEVICES] CHECK android_old Run Road 1: 16% of the road ahead covered by RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK android_old Run Road 0",
    "[DEVICES] SHOT android_old Run",
    "[DEVICES] SIZE android_old Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 15 buttons, 35 texts",
    "[DEVICES] CHECK android_old Defender Cut 0",
@@ -4385,7 +4385,7 @@
    "[DEVICES] CHECK android_old Defender Text 0",
    "[DEVICES] CHECK android_old Defender Fits 0",
    "[DEVICES] CHECK android_old Defender Overlap 0",
-   "[DEVICES] CHECK android_old Defender Road 1: 16% of the road ahead covered by RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK android_old Defender Road 0",
    "[DEVICES] SHOT android_old Defender",
    "[DEVICES] SIZE android_old Barricade viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 15 buttons, 33 texts",
    "[DEVICES] CHECK android_old Barricade Cut 0",
@@ -4395,7 +4395,7 @@
    "[DEVICES] CHECK android_old Barricade Text 0",
    "[DEVICES] CHECK android_old Barricade Fits 0",
    "[DEVICES] CHECK android_old Barricade Overlap 0",
-   "[DEVICES] CHECK android_old Barricade Road 1: 16% of the road ahead covered by RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK android_old Barricade Road 0",
    "[DEVICES] SHOT android_old Barricade",
    "[DEVICES] SIZE android_old Boss viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 15 buttons, 33 texts",
    "[DEVICES] CHECK android_old Boss Cut 0",
@@ -4405,9 +4405,9 @@
    "[DEVICES] CHECK android_old Boss Text 0",
    "[DEVICES] CHECK android_old Boss Fits 0",
    "[DEVICES] CHECK android_old Boss Overlap 0",
-   "[DEVICES] CHECK android_old Boss Road 1: 16% of the road ahead covered by RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK android_old Boss Road 0",
    "[DEVICES] SHOT android_old Boss",
-   "[DEVICES] SIZE android_old Victory viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 35 texts",
+   "[DEVICES] SIZE android_old Victory viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 36 texts",
    "[DEVICES] CHECK android_old Victory Cut 0",
    "[DEVICES] CHECK android_old Victory TV safe 0",
    "[DEVICES] CHECK android_old Victory Thumbs 0",
@@ -4417,7 +4417,7 @@
    "[DEVICES] CHECK android_old Victory Overlap 0",
    "[DEVICES] CHECK android_old Victory Road 0",
    "[DEVICES] SHOT android_old Victory",
-   "[DEVICES] DONE android_old 32 steps, 18 problems"
+   "[DEVICES] DONE android_old 32 steps, 8 problems"
   ],
   "plaza": false
  },
@@ -6820,8 +6820,8 @@
       ""
      ],
      "Fits": [
-      4,
-      "TradeHud.TradeWindow.YourThings.Item:adbac6cd-24b.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:ab54db91-4f3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:066ebb95-613.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:af381a02-a8e.TextLabel 'Common Trinket'"
+      5,
+      "TradeHud.TradeWindow.YourThings.Item:62a3700a-73e.TextLabel 'Common Trinket'; TradeHud.TradeWindow.YourThings.Item:b26e0ea9-7cf.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:4a123c19-8a7.TextLabel 'Uncommon Trinket'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Budget Twin Blades'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Common Weapon'"
      ],
      "Overlap": [
       0,
@@ -6839,7 +6839,7 @@
      1023,
      768
     ],
-    "size_line": "[DEVICES] SIZE ipad_old TradeConfirm viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 23 buttons, 44 texts",
+    "size_line": "[DEVICES] SIZE ipad_old TradeConfirm viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 18 buttons, 39 texts",
     "checks": {
      "Cut": [
       0,
@@ -6862,8 +6862,8 @@
       ""
      ],
      "Fits": [
-      4,
-      "TradeHud.TradeWindow.YourThings.Item:adbac6cd-24b.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:ab54db91-4f3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:066ebb95-613.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:af381a02-a8e.TextLabel 'Common Trinket'"
+      5,
+      "TradeHud.TradeWindow.YourThings.Item:62a3700a-73e.TextLabel 'Common Trinket'; TradeHud.TradeWindow.YourThings.Item:b26e0ea9-7cf.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:4a123c19-8a7.TextLabel 'Uncommon Trinket'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Budget Twin Blades'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Common Weapon'"
      ],
      "Overlap": [
       0,
@@ -6954,8 +6954,8 @@
       ""
      ],
      "Road": [
-      1,
-      "9% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal"
+      0,
+      ""
      ]
     },
     "shot": "window (this device's Studio is not on the connector)"
@@ -7049,7 +7049,7 @@
      1023,
      768
     ],
-    "size_line": "[DEVICES] SIZE ipad_old Victory viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 12 buttons, 35 texts",
+    "size_line": "[DEVICES] SIZE ipad_old Victory viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 12 buttons, 36 texts",
     "checks": {
      "Cut": [
       0,
@@ -7307,17 +7307,17 @@
    "[DEVICES] CHECK ipad_old TradeWindow Thumbs 0",
    "[DEVICES] CHECK ipad_old TradeWindow Tap 0",
    "[DEVICES] CHECK ipad_old TradeWindow Text 0",
-   "[DEVICES] CHECK ipad_old TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:adbac6cd-24b.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:ab54db91-4f3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:066ebb95-613.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:af381a02-a8e.TextLabel 'Common Trinket'",
+   "[DEVICES] CHECK ipad_old TradeWindow Fits 5: TradeHud.TradeWindow.YourThings.Item:62a3700a-73e.TextLabel 'Common Trinket'; TradeHud.TradeWindow.YourThings.Item:b26e0ea9-7cf.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:4a123c19-8a7.TextLabel 'Uncommon Trinket'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Budget Twin Blades'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Common Weapon'",
    "[DEVICES] CHECK ipad_old TradeWindow Overlap 0",
    "[DEVICES] CHECK ipad_old TradeWindow Road 0",
    "[DEVICES] SHOT ipad_old TradeWindow",
-   "[DEVICES] SIZE ipad_old TradeConfirm viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 23 buttons, 44 texts",
+   "[DEVICES] SIZE ipad_old TradeConfirm viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 18 buttons, 39 texts",
    "[DEVICES] CHECK ipad_old TradeConfirm Cut 0",
    "[DEVICES] CHECK ipad_old TradeConfirm TV safe 0",
    "[DEVICES] CHECK ipad_old TradeConfirm Thumbs 0",
    "[DEVICES] CHECK ipad_old TradeConfirm Tap 0",
    "[DEVICES] CHECK ipad_old TradeConfirm Text 0",
-   "[DEVICES] CHECK ipad_old TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:adbac6cd-24b.TextLabel 'Epic Trinket'; TradeHud.TradeWindow.YourThings.Item:ab54db91-4f3.TextLabel 'Common Armor'; TradeHud.TradeWindow.YourThings.Item:066ebb95-613.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:af381a02-a8e.TextLabel 'Common Trinket'",
+   "[DEVICES] CHECK ipad_old TradeConfirm Fits 5: TradeHud.TradeWindow.YourThings.Item:62a3700a-73e.TextLabel 'Common Trinket'; TradeHud.TradeWindow.YourThings.Item:b26e0ea9-7cf.TextLabel 'Uncommon Helmet'; TradeHud.TradeWindow.YourThings.Item:4a123c19-8a7.TextLabel 'Uncommon Trinket'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Budget Twin Blades'; TradeHud.TradeWindow.YourThings.Item:583018b6-5d3.TextLabel 'Common Weapon'",
    "[DEVICES] CHECK ipad_old TradeConfirm Overlap 0",
    "[DEVICES] CHECK ipad_old TradeConfirm Road 0",
    "[DEVICES] SHOT ipad_old TradeConfirm",
@@ -7339,7 +7339,7 @@
    "[DEVICES] CHECK ipad_old Defender Text 0",
    "[DEVICES] CHECK ipad_old Defender Fits 0",
    "[DEVICES] CHECK ipad_old Defender Overlap 0",
-   "[DEVICES] CHECK ipad_old Defender Road 1: 9% of the road ahead covered by RealmGuardiansHud.TowerInfo, RealmGuardiansHud.NextGoal",
+   "[DEVICES] CHECK ipad_old Defender Road 0",
    "[DEVICES] SHOT ipad_old Defender",
    "[DEVICES] SIZE ipad_old Barricade viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 15 buttons, 33 texts",
    "[DEVICES] CHECK ipad_old Barricade Cut 0",
@@ -7361,7 +7361,7 @@
    "[DEVICES] CHECK ipad_old Boss Overlap 0",
    "[DEVICES] CHECK ipad_old Boss Road 0",
    "[DEVICES] SHOT ipad_old Boss",
-   "[DEVICES] SIZE ipad_old Victory viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 12 buttons, 35 texts",
+   "[DEVICES] SIZE ipad_old Victory viewport 1023x768 inset 0,58 touch true pad false hud scale 1.10, 12 buttons, 36 texts",
    "[DEVICES] CHECK ipad_old Victory Cut 0",
    "[DEVICES] CHECK ipad_old Victory TV safe 0",
    "[DEVICES] CHECK ipad_old Victory Thumbs 0",
@@ -7371,7 +7371,7 @@
    "[DEVICES] CHECK ipad_old Victory Overlap 0",
    "[DEVICES] CHECK ipad_old Victory Road 0",
    "[DEVICES] SHOT ipad_old Victory",
-   "[DEVICES] DONE ipad_old 32 steps, 9 problems"
+   "[DEVICES] DONE ipad_old 32 steps, 10 problems"
   ],
   "plaza": false
  },
@@ -13843,7 +13843,7 @@
      1365,
      768
     ],
-    "size_line": "[DEVICES] SIZE pc_laptop Dock-Looks viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 41 buttons, 68 texts",
+    "size_line": "[DEVICES] SIZE pc_laptop Dock-Looks viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 40 buttons, 66 texts",
     "checks": {
      "Cut": [
       0,
@@ -13885,7 +13885,7 @@
      1365,
      768
     ],
-    "size_line": "[DEVICES] SIZE pc_laptop Tab-Looks-Codex viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 33 buttons, 92 texts",
+    "size_line": "[DEVICES] SIZE pc_laptop Tab-Looks-Codex viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 34 buttons, 92 texts",
     "checks": {
      "Cut": [
       0,
@@ -14203,7 +14203,7 @@
      ],
      "Fits": [
       4,
-      "TradeHud.TradeWindow.YourThings.Item:90b89b7f-e23.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:8b47cc5d-2d0.TextLabel 'Uncommon Boots'; TradeHud.TradeWindow.YourThings.Item:092aea90-2db.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:74ab270e-58c.TextLabel 'Common Helmet'"
+      "TradeHud.TradeWindow.YourThings.Item:019745e7-369.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:3b1d6b76-c9f.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:94c80a50-ff4.TextLabel 'Rare Trinket'; TradeHud.TradeWindow.YourThings.Item:fbe193af-78f.TextLabel 'Common Weapon'"
      ],
      "Overlap": [
       0,
@@ -14221,7 +14221,7 @@
      1365,
      768
     ],
-    "size_line": "[DEVICES] SIZE pc_laptop TradeConfirm viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 35 buttons, 60 texts",
+    "size_line": "[DEVICES] SIZE pc_laptop TradeConfirm viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 30 buttons, 55 texts",
     "checks": {
      "Cut": [
       0,
@@ -14245,7 +14245,7 @@
      ],
      "Fits": [
       4,
-      "TradeHud.TradeWindow.YourThings.Item:90b89b7f-e23.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:8b47cc5d-2d0.TextLabel 'Uncommon Boots'; TradeHud.TradeWindow.YourThings.Item:092aea90-2db.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:74ab270e-58c.TextLabel 'Common Helmet'"
+      "TradeHud.TradeWindow.YourThings.Item:019745e7-369.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:3b1d6b76-c9f.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:94c80a50-ff4.TextLabel 'Rare Trinket'; TradeHud.TradeWindow.YourThings.Item:fbe193af-78f.TextLabel 'Common Weapon'"
      ],
      "Overlap": [
       0,
@@ -14603,7 +14603,7 @@
    "[DEVICES] CHECK pc_laptop Dock-Season Overlap 0",
    "[DEVICES] CHECK pc_laptop Dock-Season Road 0",
    "[DEVICES] SHOT pc_laptop Dock-Season",
-   "[DEVICES] SIZE pc_laptop Dock-Looks viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 41 buttons, 68 texts",
+   "[DEVICES] SIZE pc_laptop Dock-Looks viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 40 buttons, 66 texts",
    "[DEVICES] CHECK pc_laptop Dock-Looks Cut 0",
    "[DEVICES] CHECK pc_laptop Dock-Looks TV safe 0",
    "[DEVICES] CHECK pc_laptop Dock-Looks Thumbs 0",
@@ -14613,7 +14613,7 @@
    "[DEVICES] CHECK pc_laptop Dock-Looks Overlap 0",
    "[DEVICES] CHECK pc_laptop Dock-Looks Road 0",
    "[DEVICES] SHOT pc_laptop Dock-Looks",
-   "[DEVICES] SIZE pc_laptop Tab-Looks-Codex viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 33 buttons, 92 texts",
+   "[DEVICES] SIZE pc_laptop Tab-Looks-Codex viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 34 buttons, 92 texts",
    "[DEVICES] CHECK pc_laptop Tab-Looks-Codex Cut 0",
    "[DEVICES] CHECK pc_laptop Tab-Looks-Codex TV safe 0",
    "[DEVICES] CHECK pc_laptop Tab-Looks-Codex Thumbs 0",
@@ -14689,17 +14689,17 @@
    "[DEVICES] CHECK pc_laptop TradeWindow Thumbs 0",
    "[DEVICES] CHECK pc_laptop TradeWindow Tap 0",
    "[DEVICES] CHECK pc_laptop TradeWindow Text 0",
-   "[DEVICES] CHECK pc_laptop TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:90b89b7f-e23.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:8b47cc5d-2d0.TextLabel 'Uncommon Boots'; TradeHud.TradeWindow.YourThings.Item:092aea90-2db.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:74ab270e-58c.TextLabel 'Common Helmet'",
+   "[DEVICES] CHECK pc_laptop TradeWindow Fits 4: TradeHud.TradeWindow.YourThings.Item:019745e7-369.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:3b1d6b76-c9f.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:94c80a50-ff4.TextLabel 'Rare Trinket'; TradeHud.TradeWindow.YourThings.Item:fbe193af-78f.TextLabel 'Common Weapon'",
    "[DEVICES] CHECK pc_laptop TradeWindow Overlap 0",
    "[DEVICES] CHECK pc_laptop TradeWindow Road 0",
    "[DEVICES] SHOT pc_laptop TradeWindow",
-   "[DEVICES] SIZE pc_laptop TradeConfirm viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 35 buttons, 60 texts",
+   "[DEVICES] SIZE pc_laptop TradeConfirm viewport 1365x768 inset 0,58 touch false pad false hud scale 0.99, 30 buttons, 55 texts",
    "[DEVICES] CHECK pc_laptop TradeConfirm Cut 0",
    "[DEVICES] CHECK pc_laptop TradeConfirm TV safe 0",
    "[DEVICES] CHECK pc_laptop TradeConfirm Thumbs 0",
    "[DEVICES] CHECK pc_laptop TradeConfirm Tap 0",
    "[DEVICES] CHECK pc_laptop TradeConfirm Text 0",
-   "[DEVICES] CHECK pc_laptop TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:90b89b7f-e23.TextLabel 'Common Weapon'; TradeHud.TradeWindow.YourThings.Item:8b47cc5d-2d0.TextLabel 'Uncommon Boots'; TradeHud.TradeWindow.YourThings.Item:092aea90-2db.TextLabel 'Uncommon Weapon'; TradeHud.TradeWindow.YourThings.Item:74ab270e-58c.TextLabel 'Common Helmet'",
+   "[DEVICES] CHECK pc_laptop TradeConfirm Fits 4: TradeHud.TradeWindow.YourThings.Item:019745e7-369.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:3b1d6b76-c9f.TextLabel 'Rare Armor'; TradeHud.TradeWindow.YourThings.Item:94c80a50-ff4.TextLabel 'Rare Trinket'; TradeHud.TradeWindow.YourThings.Item:fbe193af-78f.TextLabel 'Common Weapon'",
    "[DEVICES] CHECK pc_laptop TradeConfirm Overlap 0",
    "[DEVICES] CHECK pc_laptop TradeConfirm Road 0",
    "[DEVICES] SHOT pc_laptop TradeConfirm",

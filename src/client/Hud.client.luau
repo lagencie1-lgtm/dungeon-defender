@@ -1330,7 +1330,10 @@ local function refreshTop()
 		goalLabel.AnchorPoint = Vector2.new(0.5, 1)
 		goalLabel.Position = UDim2.new(towerBar.Position.X.Scale, towerBar.Position.X.Offset, 1, -14 - 100 - 10)
 	end
-	towerBar.Visible = not inLobby
+	-- (small phones: a picked defender's panel reaches down to the cards and lay on Storm Obelisk and Ballista; the
+	-- cards step aside while it is open, one thing at a time)
+	local smallPhone = isTouch and math.min(workspace.CurrentCamera.ViewportSize.X, workspace.CurrentCamera.ViewportSize.Y) <= 500
+	towerBar.Visible = not inLobby and not (smallPhone and infoPanel.Visible)
 	top.Visible = not inLobby
 	portalBack.Visible = not inLobby
 	startButton.Visible = s == "Break"

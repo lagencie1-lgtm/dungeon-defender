@@ -57,6 +57,19 @@ local function messageLine(parent, size, position, anchor)
 	end
 end
 
+-- "Uncommon Helmet" -> "Helmet": the card's colour already says the rarity, and the long word didn't fit a card
+-- (device pass 2026-12-12, every device)
+local function withoutRarity(text)
+	return (text:gsub("^(%a+) ", function(word)
+		for _, r in Items.Rarities do
+			if r.Name == word then
+				return ""
+			end
+		end
+		return word .. " "
+	end, 1))
+end
+
 -- a thing as a card: its picture (pets) or its name on its rarity colour, a short line under it
 local function card(parent, entry, order, onTap)
 	local rarity = Items.Rarities[math.clamp(entry.Rarity or 1, 1, #Items.Rarities)]
@@ -70,17 +83,9 @@ local function card(parent, entry, order, onTap)
 			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
 	else
 		-- (one fixed size on two or three lines: scaled, "Uncommon Helmet" shrank past readable and was cut off)
-		-- (touch: without the rarity word, the card's colour already says it; "Uncommon Helmet" didn't fit a card)
 		local name = entry.Name or "?"
 		if isTouch and entry.Kind == "Item" then
-			name = name:gsub("^(%a+) ", function(word)
-				for _, r in Items.Rarities do
-					if r.Name == word then
-						return ""
-					end
-				end
-				return word .. " "
-			end, 1)
+			name = withoutRarity(name)
 		end
 		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = name,
 			TextColor3 = color, TextWrapped = true, TextScaled = false, TextSize = isTouch and 20 or TEXT,
@@ -89,7 +94,7 @@ local function card(parent, entry, order, onTap)
 	end
 	-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
 	label({ Size = UDim2.new(1, -6, 0, TEXT + 2), Position = UDim2.new(0, 3, 1, -TEXT - 5),
-		Text = picture and entry.Name or (entry.Sub or ""), TextScaled = false, TextSize = TEXT,
+		Text = picture and entry.Name or withoutRarity(entry.Sub or ""), TextScaled = false, TextSize = TEXT,
 		TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1), ZIndex = 25, Parent = b })
 	if entry.Starlit then
 		label({ Size = UDim2.fromOffset(CARD - 8, TEXT), Position = UDim2.fromOffset(4, 2), Text = "Starlit",

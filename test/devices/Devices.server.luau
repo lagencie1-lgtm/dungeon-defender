@@ -94,9 +94,9 @@ local ok, err = pcall(function()
 	Remotes.Trade:FireClient(player, "Request", { From = "Builder_Kid42", FromId = 1, Seconds = 60 })
 	step("TradeRequest")
 	local function offer(stage)
-		local pet = { Key = "Pet:1", Asset = { Kind = "Pet", Id = 1 }, Name = "Slimey", Rarity = "Common", Kind = "Pet",
+		local pet = { Key = "Pet:1", Asset = { Kind = "Pet", Id = 1 }, Name = "Slimey", Rarity = 1, Kind = "Pet",
 			PetKind = "Slimey" }
-		local gear = { Key = "Item:2", Asset = { Kind = "Item", Id = 2 }, Name = "King's Cleaver", Rarity = "Epic",
+		local gear = { Key = "Item:2", Asset = { Kind = "Item", Id = 2 }, Name = "King's Cleaver", Rarity = 4,
 			Kind = "Item", Sub = "Sword" }
 		return { Id = 1, Stage = stage, Partner = "Builder_Kid42", PartnerId = 1, Mine = { pet }, Theirs = { gear, pet },
 			ReadyMe = stage == "Confirm", ReadyThem = true, ConfirmMe = false, ConfirmThem = false, LockLeft = 0,

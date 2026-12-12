@@ -114,9 +114,20 @@ def install_plugin():
 class Connector:
     """one connection to Studio's own connector per device run; finds that device's Studio by its file name"""
     def __init__(self, key):
-        self.key, self.s = key, None
+        self.key, self.s, self.failed = key, None, None
 
     def studio(self):
+        # one failed connect during the route is final: each retry waits 20 s, so the shots fell behind the
+        # route and every shot after the 8th showed Studio's edit view (device pass 2026-12-12)
+        if self.failed:
+            raise RuntimeError(self.failed)
+        try:
+            return self._studio()
+        except BaseException as e:  # noqa: BLE001
+            self.failed = str(e)[:120] or "connector failed"
+            raise
+
+    def _studio(self):
         from studio_mcp import Studio
         if self.s is None:
             self.s = Studio()
@@ -176,8 +187,8 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
         return result
     conn = Connector(key)
     try:
-        try:   # connect now, so the first screenshot does not wait for the connector
-            conn.studio()
+        try:   # connect now, so the first screenshot does not wait for the connector (a miss here is not final)
+            conn._studio()
         except BaseException as e:  # noqa: BLE001
             print("connector not ready yet:", str(e)[:120], flush=True)
         seen = 0

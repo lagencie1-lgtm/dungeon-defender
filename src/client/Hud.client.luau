@@ -1322,6 +1322,12 @@ local function refreshTop()
 	goalLabel.AnchorPoint = (inLobby or isTouch) and Vector2.new(0.5, 0) or Vector2.new(1, 0)
 	goalLabel.Position = inLobby and UDim2.new(0.5, 0, 0, 8)
 		or (isTouch and UDim2.new(0.5, 0, 0, 60) or UDim2.new(1, -10 - 600 - 10, 0, 8))
+	-- phones in a run: the tutorial line sits just above the defender cards, where its next tap is, and leaves the
+	-- road ahead clear (up top it covered 14-18% of it, device pass 2026-12-12)
+	if isTouch and not inLobby then
+		goalLabel.AnchorPoint = Vector2.new(0.5, 1)
+		goalLabel.Position = UDim2.new(towerBar.Position.X.Scale, towerBar.Position.X.Offset, 1, -14 - 100 - 10)
+	end
 	towerBar.Visible = not inLobby
 	top.Visible = not inLobby
 	portalBack.Visible = not inLobby

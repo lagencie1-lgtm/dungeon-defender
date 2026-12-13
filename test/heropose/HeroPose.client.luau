@@ -34,6 +34,11 @@ character:WaitForChild("Humanoid")
 workspace:WaitForChild("Outpost")
 task.wait(10)
 say("start")
+local heroId = marker:GetAttribute("Hero")
+if heroId and heroId ~= "" then
+	cue:FireServer("Hero", heroId)
+	task.wait(3)
+end
 cue:FireServer("StartRun", "CursedForest", "nowaves")
 await("RunReady", 60)
 character = player.Character
@@ -131,9 +136,15 @@ local VIEWS = {
 }
 
 -- the combo as a player mashes it: a press every 16 frames (0.53 s; the attack cooldown is 0.5 s)
-local COMBO = HeroMoves.Moves.Swordmaster.AttackReadyAt
-local PRESS_EVERY = 16
-local TAIL = 26 -- frames after the last press (the chop's recovery)
+-- the moves and when each is pressed (frames at 30 fps): marker attribute Moves = "name:frame,name:frame,..."
+-- (default: the Swordmaster's combo as a player mashes it, a press every 16 frames = 0.53 s; the cooldown is 0.5 s)
+local COMBO, START = {}, {}
+for item in string.gmatch(marker:GetAttribute("Moves") or "slashRight:0,slashLeft:16,chop:32", "[^,]+") do
+	local name, frame = string.match(item, "(%w+):(%d+)")
+	table.insert(COMBO, name)
+	table.insert(START, tonumber(frame))
+end
+local TAIL = 26 -- frames after the last press (the last move's recovery)
 
 local function stepTo(t)
 	workspace:SetAttribute("HeroAnimClock", t)
@@ -180,18 +191,22 @@ end
 local function combo(viewName, shoot, fps)
 	stepTo(H.clock())
 	local t0 = H.clock() + 0.001
-	local total = PRESS_EVERY * (#COMBO - 1) * fps / FPS + TAIL * fps / FPS
+	local total = (START[#START] + TAIL) * fps / FPS
 	local track = {}
 	for k = 0, math.floor(total) do
 		local t = t0 + k / fps
 		stepTo(t)
-		local idx = k / (PRESS_EVERY * fps / FPS)
-		if idx == math.floor(idx) and idx < #COMBO then
-			H.play(character, COMBO[idx + 1])
-			stepTo(t)
+		local move = 1
+		for m, f in START do
+			if k == f * fps / FPS then
+				H.play(character, COMBO[m])
+				stepTo(t)
+			end
+			if k >= f * fps / FPS then
+				move = m
+			end
 		end
-		local move = math.min(#COMBO, math.floor(k / (PRESS_EVERY * fps / FPS)) + 1)
-		local local_ = k / fps - (move - 1) * PRESS_EVERY / FPS
+		local local_ = k / fps - START[move] / FPS
 		local st = H.state and H.state(character)
 		if not shoot and k % 8 == 0 and st then
 			local lf, rf = footBottom("LeftFoot"), footBottom("RightFoot")
@@ -199,7 +214,11 @@ local function combo(viewName, shoot, fps)
 				tostring(st.plant ~= nil), lf.X, lf.Y, lf.Z, rf.X, rf.Y, rf.Z))
 		end
 		table.insert(track, { t = k / fps, move = move, lt = local_, lf = footBottom("LeftFoot"), rf = footBottom("RightFoot"),
-			tip = swordTip(), hand = part("RightHand") and part("RightHand").Position })
+			tip = swordTip(), hand = part("RightHand") and part("RightHand").Position,
+			lgrip = part("LeftHand") and part("LeftHand").CFrame * Vector3.new(0, -part("LeftHand").Size.Y / 2, 0),
+			-- the string hand's grip point against the point HeroAnim pulls the string to (0 = the hand holds the string)
+			draw = st and st.drawn and part("RightHand")
+				and ((part("RightHand").CFrame * Vector3.new(0, -part("RightHand").Size.Y / 2, 0)) - st.drawn.hand).Magnitude })
 		if shoot then
 			hideHud(true)
 			say("SHOT", string.format("%s_f%02d_%s_%.3f", viewName, k, COMBO[move], local_), box())
@@ -262,6 +281,12 @@ for i = 1, #track, 2 do
 	if f.tip then
 		local rel = root.CFrame:PointToObjectSpace(f.tip)
 		say("TIP", string.format("%.4f %d %.3f %.3f %.3f", f.t, f.move, -rel.Z, rel.Y, rel.X))
+	end
+	-- the bow hand and the string hand (forward, up, right of the root), for the arrow's start point
+	if f.lgrip then
+		local l = root.CFrame:PointToObjectSpace(f.lgrip)
+		say("GEAR", string.format("%.4f %d %.3f %.3f %.3f %s", f.t, f.move, -l.Z, l.Y, l.X,
+			f.draw and string.format("%.3f", f.draw) or "-"))
 	end
 end
 workspace:SetAttribute("HeroAnimClock", nil)

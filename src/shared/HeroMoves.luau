@@ -9,6 +9,7 @@
 --   and the pose itself: each joint's turn in degrees { forward/back, twist, sideways }, plus
 --   Drop   how far the body crouches, in studs (the legs bend so the feet stay on the ground)
 --   Push   how far the body lunges forward, in studs
+--   Shift  how far the hips move sideways towards the hero's left (over the front foot), in studs
 -- NoPlant = true on a clip: the feet are not pinned to the ground while it plays (spins, jumps). Every other move
 -- plants the feet where they stood (HeroAnim solves the legs), so lunges and twists never slide them.
 -- A joint that a key leaves out is back at rest in that key. The first key always starts from wherever the
@@ -53,6 +54,17 @@ HeroMoves.Stance = {
 -- stay where they stand until the hero walks off (HeroAnim bends the legs to reach them)
 -- MinDrop: while planted the hips stay at least this low, so the front leg always reaches its foot (with the hips at
 -- full height the stepped-out foot lifted 0.25 studs in each recovery, 2026-12-13)
+-- two-handed clips (TwoHand): the left hand grips this far below the right fist, towards the pommel (studs)
+HeroMoves.TwoHandGap = 0.45
+-- Hold: a small pose added on top of everything for heroes that carry their weapon in a
+-- particular way (the mage's fist turned so the staff stands up, the hunter's bow hand).
+HeroMoves.Hold = {
+	RuneMage = { RWrist = { 90, 0, 0 } },
+	BeastHunter = { LWrist = { 90, 0, 0 } },
+}
+-- BowHalf: half the bow's height in studs, where the string is tied (string visual only).
+HeroMoves.BowHalf = 2.1
+
 HeroMoves.PlantStep = { Time = 0.1, Lift = 0.22, L = { 0.5, -0.1 }, R = { -0.1, 0.05 }, MinDrop = 0.2 }
 
 -- life that is always on (all heroes)
@@ -92,7 +104,7 @@ HeroMoves.Clips = {
 				RShoulder = { 160, 0, 75 }, RElbow = { 30, 0, 0 }, RWrist = { -60, 0, 0 }, LShoulder = { 35, 0, -25 },
 				LElbow = { 55, 0, 0 } },
 			-- contact: lunged into the cut, the blade forward and down across to the left
-			{ t = 0.07, ease = "out", Drop = 0.36, Push = 0.5, Root = { -12, 0, 0 }, Waist = { -6, 14, 0 },
+			{ t = 0.07, ease = "out", Drop = 0.42, Push = 0.5, Shift = 0.15, Root = { -12, 0, 0 }, Waist = { -6, 14, 0 },
 				Neck = { 0, -8, 0 }, RShoulder = { 45, 0, -55 }, RElbow = { 5, 0, 0 }, RWrist = { -75, 40, 0 },
 				LShoulder = { -35, 0, -25 }, LElbow = { 25, 0, 0 } },
 			{ t = 0.13, hold = true },
@@ -112,8 +124,8 @@ HeroMoves.Clips = {
 			{ t = 0.035, ease = "out", Drop = 0.22, Root = { -3, 20, 0 }, Waist = { 0, 34, 0 }, Neck = { 0, -16, 0 },
 				RShoulder = { 35, 0, -55 }, RElbow = { 40, 0, 0 }, RWrist = { -100, 30, 0 }, LShoulder = { -10, 0, -25 } },
 			-- contact: the fist in front of the chest, the blade rising about 40 degrees as it sweeps right
-			{ t = 0.07, ease = "out", Drop = 0.34, Push = 0.5, Root = { -10, -16, 0 }, Waist = { -6, -36, 0 },
-				Neck = { 0, 22, 0 }, RShoulder = { 60, 0, 50 }, RElbow = { 5, 0, 0 }, RWrist = { -40, -10, 0 },
+			{ t = 0.07, ease = "out", Drop = 0.48, Push = 0.55, Shift = 0.22, Root = { -12, -20, 0 }, Waist = { -6, -40, 0 },
+				Neck = { 0, 24, 0 }, RShoulder = { 75, 0, 45 }, RElbow = { 5, 0, 0 }, RWrist = { -40, -10, 0 },
 				LShoulder = { 30, 0, -40 }, LElbow = { 30, 0, 0 } },
 			{ t = 0.13, hold = true },
 			-- follow-through: the arm swept out to the right, the blade up
@@ -125,25 +137,27 @@ HeroMoves.Clips = {
 			{ t = 0.6, ease = "back" },
 		},
 	},
-	-- combo 3: the big one, an overhead chop with both hands, longer freeze
+	-- combo 3: the finisher, an overhead chop with both hands. It may land at 0.10 s instead of 0.07 (Lemp
+	-- 2026-12-13: at 0.07 the overhead wind-up got one frame and the chop stopped feeling big). TwoHand: the left
+	-- hand holds the handle below the right fist (HeroAnim solves the left arm). Shift: the hips move over the
+	-- front foot (studs towards the hero's left), which reads as weight without a longer step.
 	chop = {
-		Shudder = { From = 0.07, To = 0.17, Joint = "RShoulder", Deg = 5 },
+		Shudder = { From = 0.09, To = 0.19, Joint = "RShoulder", Deg = 5 },
 		EndsIn = "Swordmaster",
+		TwoHand = true,
+		ContactBy = 0.1,
 		Keys = {
-			-- wind-up: both hands together high, the elbows bent, the sword back over the head
-			{ t = 0.035, ease = "out", Drop = 0.05, Root = { 6, 0, 0 }, Waist = { 8, -8, 0 }, Neck = { 6, 0, 0 },
-				RShoulder = { 172, 0, 8 }, RElbow = { 40, 0, 0 }, RWrist = { -90, 0, 0 }, LShoulder = { 168, 0, -14 },
-				LElbow = { 45, 0, 0 }, LWrist = { -90, 0, 0 } },
-			-- contact: a deep lunge, chest pitched forward, the arms reaching, the blade level in front
-			{ t = 0.07, ease = "out", Drop = 0.4, Push = 0.6, Root = { -20, 0, 0 }, Waist = { -14, 0, 0 },
-				Neck = { 14, 0, 0 }, RShoulder = { 75, 0, -8 }, RElbow = { 0, 0, 0 }, RWrist = { -10, 0, 0 },
-				LShoulder = { 78, 0, 26 }, LElbow = { 20, 0, 0 }, LWrist = { -10, 0, 0 } },
-			{ t = 0.17, hold = true },
+			-- wind-up: up on the back foot, leaning back, the sword high over the head and pointing back
+			{ t = 0.06, ease = "out", Drop = 0.02, Root = { 8, 0, 0 }, Waist = { 10, -8, 0 }, Neck = { 4, 0, 0 },
+				RShoulder = { 172, 0, 10 }, RElbow = { 40, 0, 0 }, RWrist = { -90, 0, 0 } },
+			-- contact: a deep lunge over the front foot, the chest pitched forward, the blade level in front
+			{ t = 0.095, ease = "out", Drop = 0.5, Push = 0.6, Shift = 0.25, Root = { -20, 0, 0 }, Waist = { -14, 0, 0 },
+				Neck = { 14, 0, 0 }, RShoulder = { 75, 0, -12 }, RElbow = { 0, 0, 0 }, RWrist = { -10, 0, 0 } },
+			{ t = 0.2, hold = true },
 			-- follow-through: the hands driven down the centre line, the blade 45 degrees below level
-			{ t = 0.3, ease = "out", Drop = 0.38, Push = 0.55, Root = { -18, 0, 0 }, Waist = { -12, 0, 0 },
-				Neck = { 10, 0, 0 }, RShoulder = { 35, 0, -6 }, RElbow = { 0, 0, 0 }, RWrist = { -80, 0, 0 },
-				LShoulder = { 37, 0, 10 }, LWrist = { -80, 0, 0 } },
-			{ t = 0.7, ease = "inout" },
+			{ t = 0.34, ease = "out", Drop = 0.48, Push = 0.55, Shift = 0.25, Root = { -18, 0, 0 }, Waist = { -12, 0, 0 },
+				Neck = { 10, 0, 0 }, RShoulder = { 35, 0, -10 }, RElbow = { 0, 0, 0 }, RWrist = { -80, 0, 0 } },
+			{ t = 0.75, ease = "inout" },
 		},
 	},
 	-- Whirlwind: wind up the other way, then one and a quarter turns with the sword held out, then settle
@@ -182,6 +196,8 @@ HeroMoves.Clips = {
 
 	-- Rune Mage: the staff thrusts forward, the other hand pushes the spell
 	cast = {
+		-- the staff points where the spell goes
+		Aim = { Hand = "R", From = 0, To = 0.3, Reach = 0.85, Up = -5, Lift = 0.3 },
 		Keys = {
 			{ t = 0.04, ease = "out", Drop = 0.08, Root = { 4, 6, 0 }, Waist = { 6, 15, 0 }, RShoulder = { 70, 0, 25 },
 				RElbow = { 70, 0, 0 }, LShoulder = { 40, 0, -20 }, LElbow = { 80, 0, 0 } },
@@ -226,6 +242,11 @@ HeroMoves.Clips = {
 	},
 	-- Beast Hunter: bow arm out, string hand draws to the cheek and lets go with a kick
 	shoot = {
+		-- the bow hand points the bow at the target; the string hand pulls the string from the bow to the cheek
+		-- and lets go at Release (the arrow leaves within 0.07 s of the press)
+		Aim = { Hand = "L", From = 0, To = 0.42, Reach = 0.95, Up = 90, Lift = 0.1 },
+		Draw = { Hand = "R", From = 0, Nock = 0.02, Full = 0.06, Release = 0.07, To = 0.14, Nocked = 0.15,
+			Cheek = { 0.35, -0.3, 0.15 } },
 		Keys = {
 			{ t = 0.06, ease = "out", Drop = 0.12, Root = { 0, 30, 0 }, Waist = { 0, 20, 0 }, Neck = { 0, -40, 0 },
 				LShoulder = { 90, 0, -10 }, LElbow = { 0, 0, 0 }, RShoulder = { 85, -30, -25 }, RElbow = { 110, 0, 0 } },

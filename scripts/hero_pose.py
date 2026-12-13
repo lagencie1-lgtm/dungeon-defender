@@ -25,7 +25,18 @@ LOCK = os.path.join(MAIN, "tools", "studio.lock")
 ROJO = os.path.join(MAIN, "tools", "rojo.exe")
 FFMPEG = (glob.glob(os.path.join(MAIN, "tools", "ffmpeg", "*", "bin", "ffmpeg.exe"))
           + glob.glob(os.path.join(MAIN, "tools", "ffmpeg", "bin", "ffmpeg.exe")) + [shutil.which("ffmpeg") or "ffmpeg"])[0]
-MOVES = ["slashRight", "slashLeft", "chop"]
+# per hero (--hero <id>): the moves filmed and the frame (30 fps) each is pressed on
+SCHEDULES = {
+    "Swordmaster": "slashRight:0,slashLeft:16,chop:32",
+    "RuneMage": "cast:0,castLeft:16,raise:40,slam:76",
+    "BeastHunter": "shoot:0,cast:24,raise:52",
+}
+HERO = sys.argv[sys.argv.index("--hero") + 1] if "--hero" in sys.argv else "Swordmaster"
+MOVES = [x.split(":")[0] for x in SCHEDULES[HERO].split(",")]
+# contact limits (6A: 0.07 s; the finisher chop may land at 0.10 s, HeroMoves ContactBy, Lemp 2026-12-13)
+LIMIT = {"chop": 0.10}
+# the moves whose contact is checked (a sword or a wrench hit; spells and arrows are checked by their own rules)
+MELEE = {"slashRight", "slashLeft", "chop", "wrench", "wrenchBack"}
 # the strip's frames: seconds after each press (wind-up, contact, hit-stop, follow-through, recovery, settle)
 STRIP_T = [0.0, 0.033, 0.067, 0.1, 0.167, 0.267, 0.4, 0.5]
 
@@ -44,13 +55,24 @@ def capture(out):
     place = os.path.join(ROOT, "tools", "htd-heropose.rbxl")
     os.makedirs(os.path.dirname(place), exist_ok=True)
     if "--no-build" not in sys.argv:   # (--no-build: film a place built earlier, e.g. from an older HeroAnim)
-        subprocess.run([ROJO, "build", os.path.join(ROOT, "test", "heropose.project.json"), "-o", place], check=True)
+        proj = os.path.join(ROOT, "test", "heropose.project.json")
+        tree = json.load(open(proj))
+        tree["tree"]["ReplicatedStorage"]["HeroPoseTest"]["$attributes"].update({"Hero": HERO, "Moves": SCHEDULES[HERO]})
+        tmp = os.path.join(ROOT, "test", "heropose.%s.project.json" % HERO)
+        json.dump(tree, open(tmp, "w"), indent=1)
+        try:
+            subprocess.run([ROJO, "build", tmp, "-o", place], check=True)
+        finally:
+            os.remove(tmp)
     if "--build-only" in sys.argv:
         raise SystemExit(0)
     plugins = os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Plugins")
     shutil.copy(os.path.join(ROOT, "test", "heropose", "HTD_HeroPose.plugin.lua"), os.path.join(plugins, "HTD_HeroPose.lua"))
     studio = sorted(glob.glob(os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Versions\*\RobloxStudioBeta.exe")), key=os.path.getmtime)[-1]
     take_lock()
+    # keep the display on while filming (a dark screen gives black grabs)
+    import ctypes
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000002 | 0x00000001)
     logs = os.path.expandvars(r"%LOCALAPPDATA%\Roblox\logs\*Studio*.log")
     before = set(glob.glob(logs))
     proc = subprocess.Popen([studio, place])
@@ -78,6 +100,16 @@ def capture(out):
                 if m:
                     t0 = time.time()
                     im = grab(title)
+                    for _ in range(4):
+                        # a black or tiny grab: the window lost the screen or was minimised (2026-12-13, half of a
+                        # capture came out black); judge the game view itself, bring the window back, grab again
+                        ok = im is not None and rect and im.width >= rect[2] and im.height >= rect[3] \
+                            and im.crop(rect).convert("L").getextrema()[1] > 10
+                        if ok:
+                            break
+                        print("  bad grab for", m.group(1), "- bringing Studio back", flush=True)
+                        _active.clear()
+                        im = grab(title)
                     if im is not None and rect:
                         im.crop(rect).save(os.path.join(frames, m.group(1) + ".png"))
                     lag.append(time.time() - t0)
@@ -89,7 +121,7 @@ def capture(out):
                 if "[HEROPOSE] CALIB" in ln:
                     rect = calibrate(grab(title))
                     print("game view in the window:", rect, flush=True)
-                if "MEASURE" in ln or "TIP" in ln or "FEET" in ln:
+                if "MEASURE" in ln or "TIP" in ln or "FEET" in ln or "GEAR" in ln:
                     numbers.append(ln.split("[HEROPOSE] ", 1)[1])
                 if "[HEROPOSE] DONE" in ln:
                     done = True
@@ -188,7 +220,8 @@ def sheets(out):
         for move in MOVES:
             mine = [f for f in fr if f[1] == move]
             picks = []
-            for t in STRIP_T + ([0.6, 0.7] if move == "chop" else []):
+            longest = max(f[2] for f in mine)
+            for t in STRIP_T + [x for x in (0.6, 0.7, 0.8) if x <= longest + 0.01]:
                 best = min(mine, key=lambda f: abs(f[2] - t))
                 if abs(best[2] - t) < 0.02 and best not in picks:
                     picks.append(best)
@@ -221,6 +254,12 @@ def analyze(out):
         p = ln.split()
         if p and p[0] == "TIP":
             tips.setdefault(int(p[2]), []).append((float(p[1]), float(p[3]), float(p[4]), float(p[5])))
+    gears = {}
+    for ln in lines:
+        p = ln.split()
+        if p and p[0] == "GEAR":
+            gears.setdefault(int(p[2]), []).append((float(p[1]), float(p[3]), float(p[4]), float(p[5]),
+                                                     None if p[6] == "-" else float(p[6])))
     res = []
     for ln in lines:
         p = ln.split()
@@ -233,13 +272,32 @@ def analyze(out):
                 # (the blade reaches the target: the first moment the tip is within 0.15 studs of its farthest point in
                 # front of the hero in the move's first 0.15 s, the hit-stop window; the shudder on impact keeps a speed-based test from working)
                 t0 = tr[0][0]
-                early = [r for r in tr if r[0] - t0 <= 0.15]
+                early = [r for r in tr if r[0] - t0 <= LIMIT.get(move, 0.07) + 0.08]
                 far = max(r[1] for r in early)
                 contact = next(r[0] - t0 for r in early if r[1] >= far - 0.15)
-            res.append("%s: foot slide %.3f studs (%s, limit 0.02), contact %s (%s, limit 0.07 s)" % (
+            if move not in MELEE:
+                res.append("%s: foot slide %.3f studs (%s, limit 0.02)" % (move, slide, "PASS" if slide < 0.02 else "FAIL"))
+                gear = [g for g in gears.get(m, [])]
+                if move == "shoot" and gear:
+                    # the string hand holds the string while drawn (under 0.25 studs from it); where the bow is when
+                    # the arrow leaves (0.07 s) = Config Shot.Origin (forward, up, right of the root)
+                    t0 = gear[0][0]
+                    drawn = [g[4] for g in gear if g[4] is not None]
+                    worst = max(drawn) if drawn else None
+                    res.append("shoot: string hand off the string by %s (%s, limit 0.25)" % (
+                        "%.3f" % worst if worst is not None else "never drawn",
+                        "PASS" if worst is not None and worst < 0.25 else "FAIL"))
+                    rel = min(gear, key=lambda g: abs(g[0] - t0 - 0.07))
+                    res.append("shoot: bow grip at release forward %.2f up %.2f right %.2f" % rel[1:4])
+                if move in ("cast", "castLeft") and tr:
+                    t0 = tr[0][0]
+                    rel = min(tr, key=lambda r: abs(r[0] - t0 - 0.07))
+                    res.append("%s: staff tip at 0.07 s forward %.2f up %.2f right %.2f" % ((move,) + rel[1:4]))
+                continue
+            res.append("%s: foot slide %.3f studs (%s, limit 0.02), contact %s (%s, limit %.2f s)" % (
                 move, slide, "PASS" if slide < 0.02 else "FAIL",
                 "%.3f s" % contact if contact is not None else "not found",
-                "PASS" if contact is not None and contact <= 0.075 else "FAIL"))
+                "PASS" if contact is not None and contact <= LIMIT.get(move, 0.07) + 0.005 else "FAIL", LIMIT.get(move, 0.07)))
     with open(os.path.join(out, "checks.txt"), "w") as f:
         f.write("\n".join(res) + "\n")
     print("\n".join(res))

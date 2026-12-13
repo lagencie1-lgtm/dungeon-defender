@@ -45,7 +45,7 @@ local clockNow = 0
 -- poses: { [joint] = Vector3 degrees, Drop = studs, Push = studs }
 -------------------------------------------------------------------------------
 local function emptyPose()
-	local p = { Drop = 0, Push = 0, Fall = 0 }
+	local p = { Drop = 0, Push = 0, Shift = 0, Fall = 0 }
 	for _, name in POSE_JOINTS do
 		p[name] = ZERO
 	end
@@ -56,6 +56,7 @@ local function poseFromKey(key)
 	local p = emptyPose()
 	p.Drop = key.Drop or 0
 	p.Push = key.Push or 0
+	p.Shift = key.Shift or 0
 	p.Fall = key.Fall or 0
 	for _, name in POSE_JOINTS do
 		local v = key[name]
@@ -68,6 +69,7 @@ end
 
 local function lerpPose(a, b, w)
 	local p = { Drop = a.Drop + (b.Drop - a.Drop) * w, Push = a.Push + (b.Push - a.Push) * w,
+		Shift = a.Shift + (b.Shift - a.Shift) * w,
 		Fall = a.Fall + (b.Fall - a.Fall) * w }
 	for _, name in POSE_JOINTS do
 		p[name] = a[name]:Lerp(b[name], w)
@@ -79,6 +81,7 @@ end
 local function addPose(out, p, w)
 	out.Drop += p.Drop * w
 	out.Push += p.Push * w
+	out.Shift += p.Shift * w
 	out.Fall += p.Fall * w
 	for _, name in POSE_JOINTS do
 		out[name] += p[name] * w
@@ -114,7 +117,8 @@ for name, clip in HeroMoves.Clips do
 		table.insert(keys, { t = key.t, ease = EASE[key.ease or "inout"] or EASE.inout, pose = pose })
 		last = pose
 	end
-	clips[name] = { keys = keys, length = keys[#keys].t, shudder = clip.Shudder, noPlant = clip.NoPlant,
+	clips[name] = { keys = keys, length = keys[#keys].t, shudder = clip.Shudder, noPlant = clip.NoPlant, twoHand = clip.TwoHand,
+		aim = clip.Aim, draw = clip.Draw,
 		endsInStance = clip.EndsIn ~= nil }
 end
 
@@ -305,6 +309,17 @@ local function watch(player)
 				st.lastCombo = now
 				move = move[st.combo]
 			end
+			-- a shot or a spell at a target: our own hero turns to face it first (the server sets AimAt together
+			-- with the press), so the bow or staff points where the arrow or bolt flies
+			local clip = HeroMoves.Clips[move]
+			local at = player:GetAttribute("AimAt")
+			local root = character:FindFirstChild("HumanoidRootPart")
+			if player == Players.LocalPlayer and clip and clip.Aim and typeof(at) == "Vector3" and root and not root.Anchored then
+				local flat = Vector3.new(at.X - root.Position.X, 0, at.Z - root.Position.Z)
+				if flat.Magnitude > 0.5 then
+					root.CFrame = CFrame.lookAt(root.Position, root.Position + flat)
+				end
+			end
 			play(st, move, "action")
 		end)
 	end
@@ -349,7 +364,7 @@ local function turn(v) -- degrees → rotation
 	return CFrame.fromEulerAnglesYXZ(v.X * RAD, v.Y * RAD, v.Z * RAD)
 end
 
-local plantFeet, plantedLeg
+local plantFeet, plantedLeg, twoHandGrip, stringOf
 -- where each foot stands now: the ankle joint and the foot's turn, in the world
 function plantFeet(j, stepFrom, scale)
 	local feet = {}
@@ -420,6 +435,120 @@ function plantedLeg(st, root, rootJoint, rootT, hip, knee, ankle, plant)
 	return baseOf(st, hip):Inverse() * hipT, baseOf(st, knee):Inverse() * kneeT, baseOf(st, ankle):Inverse() * ankleT
 end
 
+local function seg(parent, joint)
+	return parent * c0(joint) * joint.Transform * c1(joint):Inverse()
+end
+
+-- an arm (side "L" or "R") solved so the hand's grip point reaches `target` (world): the elbow bends in its own plane
+-- (halving), the shoulder turns the arm the shortest way onto it; the hand turns to `handRot` (world) when given.
+-- Returns the shoulder, elbow and wrist changes on top of the animator's pose.
+local function solveArm(st, root, j, side, target, handRot)
+	local sh, el, wr = j[side .. "Shoulder"], j[side .. "Elbow"], j[side .. "Wrist"]
+	local upper = seg(seg(root.CFrame, j.Root), j.Waist)
+	local pivot = upper * c0(sh)
+	local p = pivot:PointToObjectSpace(target)
+	local c1s, c0e, c1e, c0w, c1w = c1(sh):Inverse(), c0(el), c1(el):Inverse(), c0(wr), c1(wr):Inverse()
+	local grip = CFrame.new(0, -wr.Parent.Size.Y / 2, 0)
+	local function gripAt(bend)
+		return (c1s * c0e * CFrame.Angles(bend, 0, 0) * c1e * c0w * c1w * grip).Position
+	end
+	local lo, hi = 0, 2.6 -- the elbow bends forwards (positive X)
+	if gripAt(0).Magnitude <= p.Magnitude then
+		hi = 0
+	else
+		for _ = 1, 18 do
+			local mid = (lo + hi) / 2
+			if gripAt(mid).Magnitude > p.Magnitude then
+				lo = mid
+			else
+				hi = mid
+			end
+		end
+	end
+	local bend = (lo + hi) / 2
+	local v = gripAt(bend)
+	local shoulderT = CFrame.identity
+	local axis = v:Cross(p)
+	if axis.Magnitude > 1e-6 then
+		shoulderT = CFrame.fromAxisAngle(axis.Unit, math.acos(math.clamp(v.Unit:Dot(p.Unit), -1, 1)))
+	end
+	local elbowT = CFrame.Angles(bend, 0, 0)
+	local wristT = CFrame.identity
+	if handRot then
+		local wristPivot = pivot * shoulderT * c1s * c0e * elbowT * c1e * c0w
+		wristT = (wristPivot:Inverse() * handRot * c1(wr)).Rotation
+	end
+	return baseOf(st, sh):Inverse() * shoulderT, baseOf(st, el):Inverse() * elbowT,
+		handRot and baseOf(st, wr):Inverse() * wristT or nil
+end
+
+-- the left hand on the sword's handle: the right hand's grip point moved TwoHandGap studs towards the pommel,
+-- the left fist turned like the right one
+function twoHandGrip(st, root, j)
+	local upper = seg(seg(root.CFrame, j.Root), j.Waist)
+	local rightHand = seg(seg(seg(upper, j.RShoulder), j.RElbow), j.RWrist)
+	local target = rightHand * Vector3.new(0, -j.RWrist.Parent.Size.Y / 2, HeroMoves.TwoHandGap)
+	return solveArm(st, root, j, "L", target, rightHand.Rotation)
+end
+
+-- a hand that points its weapon along `aim` (a flat world direction): the arm reaches Reach of its length towards
+-- the aim at shoulder height (Lift studs up), the fist turned so the weapon held across it (its -Z) points along
+-- the aim turned up by Up degrees (a staff at the target, a bow upright: Up = 90)
+local function aimHand(st, root, j, side, aim, spec)
+	local upper = seg(seg(root.CFrame, j.Root), j.Waist)
+	local shoulder = (upper * c0(j[side .. "Shoulder"])).Position
+	local reach = (spec.Reach or 0.9) * (st.armLength or 2)
+	local target = shoulder + aim * reach + Vector3.new(0, spec.Lift or 0, 0)
+	local up = math.rad(spec.Up or 0)
+	local weaponDir = (aim * math.cos(up) + Vector3.yAxis * math.sin(up)).Unit
+	-- (the hand's -Y runs along the arm out of the fist, its -Z is the weapon)
+	local along = (target - shoulder).Unit
+	local z = -weaponDir
+	local y = -(along - z * along:Dot(z))
+	if y.Magnitude < 1e-3 then
+		y = Vector3.yAxis
+	end
+	y = y.Unit
+	local x = y:Cross(z)
+	return solveArm(st, root, j, side, target, CFrame.fromMatrix(Vector3.zero, x, y, z))
+end
+
+-- the drawn bow string (two thin lines from the bow's tips to the drawing hand) and the nocked arrow, shown only
+-- while the string is drawn; this computer's view only
+local STRING_COLOR = Color3.fromRGB(236, 226, 196)
+local function line(st, key, a, b, width, color)
+	st.lines = st.lines or {}
+	local p = st.lines[key]
+	if not p then
+		p = Instance.new("Part")
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+		p.Material = Enum.Material.SmoothPlastic
+		p.Color = color
+		p.Name = "HeroString"
+		st.lines[key] = p
+	end
+	local len = (b - a).Magnitude
+	p.Size = Vector3.new(width, width, math.max(len, 0.01))
+	p.CFrame = CFrame.lookAt((a + b) / 2, b)
+	p.Parent = workspace
+end
+function stringOf(st)
+	local d = st.drawn
+	if not d then
+		if st.lines then
+			for _, p in st.lines do
+				p.Parent = nil
+			end
+		end
+		return
+	end
+	local half = HeroMoves.BowHalf
+	local top, bottom = d.grip + d.up.Unit * half - d.aim * 0.25, d.grip - d.up.Unit * half - d.aim * 0.25
+	line(st, "top", top, d.hand, 0.05, STRING_COLOR)
+	line(st, "bottom", bottom, d.hand, 0.05, STRING_COLOR)
+	line(st, "arrow", d.hand, d.grip + d.aim * 0.6, 0.09, Color3.fromRGB(150, 105, 60))
+end
+
 local function animate(st, dt, now)
 	local character = st.character
 	local root = character:FindFirstChild("HumanoidRootPart")
@@ -431,6 +560,8 @@ local function animate(st, dt, now)
 		st.joints = findJoints(character)
 		st.legR = legLength(st.joints, "RHip", "RKnee", "RAnkle")
 		st.legL = legLength(st.joints, "LHip", "LKnee", "LAnkle")
+		local arm = legLength(st.joints, "RShoulder", "RElbow", "RWrist")
+		st.armLength = arm[1] + arm[2]
 	end
 	local j = st.joints
 	if not j.Root then
@@ -490,6 +621,11 @@ local function animate(st, dt, now)
 	pose.Root += Vector3.new(st.lean, 0, st.bank)
 
 	local heroId = st.player and st.player:GetAttribute("HeroId") or "Swordmaster"
+	-- how the hero always holds its weapon (a staff or a bow held across the fist stands upright)
+	local hold = HeroMoves.Hold[heroId]
+	if hold and not st.dead then
+		addPose(pose, poseFromKey(hold), 1)
+	end
 	local stance = HeroMoves.Stance[heroId]
 	local moving = flat.Magnitude > 2
 	local fighting = now - st.lastMove < HeroMoves.CombatStance
@@ -591,7 +727,8 @@ local function animate(st, dt, now)
 		root.CFrame = CFrame.new(pivot) * CFrame.fromAxisAngle(base.RightVector, pose.Fall * st.fallScale * RAD)
 			* CFrame.new(-pivot) * base
 	end
-	local rootDelta = CFrame.new(0, -drop, -push) * turn(pose.Root)
+	-- (Shift moves the hips sideways towards the hero's left: the weight goes over the front foot)
+	local rootDelta = CFrame.new(-pose.Shift * scale, -drop, -push) * turn(pose.Root)
 	local rootT = baseOf(st, j.Root) * rootDelta
 	write(st, j.Root, rootDelta)
 	for _, name in { "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist" } do
@@ -599,6 +736,61 @@ local function animate(st, dt, now)
 			write(st, j[name], turn(pose[name]))
 		end
 	end
+	-- two hands on the hilt (clips with TwoHand): the left arm reaches the handle just below the right fist
+	if st.action and st.action.clip.twoHand and j.LShoulder and j.LElbow and j.LWrist and j.RWrist and j.Waist then
+		local t = now - st.action.start
+		local w = math.clamp(t / 0.04, 0, 1) * math.clamp((st.action.clip.length - t) / 0.18, 0, 1)
+		if w > 0.001 then
+			local ls, le, lw = twoHandGrip(st, root, j)
+			write(st, j.LShoulder, turn(pose.LShoulder):Lerp(ls, w))
+			write(st, j.LElbow, turn(pose.LElbow):Lerp(le, w))
+			write(st, j.LWrist, turn(pose.LWrist):Lerp(lw, w))
+		end
+	end
+	-- a weapon pointed at the target (Aim: a staff, a bow) and a bow string drawn to the cheek (Draw)
+	local clip = st.action and st.action.clip
+	if clip and (clip.aim or clip.draw) and j.Waist then
+		local t = now - st.action.start
+		local look = root.CFrame.LookVector
+		local aim = Vector3.new(look.X, 0, look.Z).Unit
+		local function window(spec)
+			return math.clamp((t - spec.From) / 0.04 + (spec.From == 0 and 1 or 0), 0, 1) * math.clamp((spec.To - t) / 0.06, 0, 1)
+		end
+		local a = clip.aim
+		if a and j[a.Hand .. "Wrist"] then
+			local w = window(a)
+			if w > 0.001 then
+				local s1, e1, w1 = aimHand(st, root, j, a.Hand, aim, a)
+				write(st, j[a.Hand .. "Shoulder"], turn(pose[a.Hand .. "Shoulder"]):Lerp(s1, w))
+				write(st, j[a.Hand .. "Elbow"], turn(pose[a.Hand .. "Elbow"]):Lerp(e1, w))
+				write(st, j[a.Hand .. "Wrist"], turn(pose[a.Hand .. "Wrist"]):Lerp(w1, w))
+			end
+		end
+		local d = clip.draw
+		st.drawn = nil
+		if d and a and j[d.Hand .. "Wrist"] and j.Neck then
+			local w = window(d)
+			if w > 0.001 then
+				local upper = seg(seg(root.CFrame, j.Root), j.Waist)
+				local bowSide = a.Hand
+				local bowHand = seg(seg(seg(upper, j[bowSide .. "Shoulder"]), j[bowSide .. "Elbow"]), j[bowSide .. "Wrist"])
+				local bowGrip = bowHand * Vector3.new(0, -j[bowSide .. "Wrist"].Parent.Size.Y / 2, 0)
+				local head = seg(upper, j.Neck)
+				local right = aim:Cross(Vector3.yAxis)
+				local nock = bowGrip - aim * d.Nocked
+				local anchor = head.Position + right * d.Cheek[1] + Vector3.new(0, d.Cheek[2], 0) + aim * d.Cheek[3]
+				local k = math.clamp((t - d.Nock) / math.max(1e-3, d.Full - d.Nock), 0, 1)
+				local target = nock:Lerp(anchor, k * k * (3 - 2 * k))
+				local s1, e1 = solveArm(st, root, j, d.Hand, target, nil)
+				write(st, j[d.Hand .. "Shoulder"], turn(pose[d.Hand .. "Shoulder"]):Lerp(s1, w))
+				write(st, j[d.Hand .. "Elbow"], turn(pose[d.Hand .. "Elbow"]):Lerp(e1, w))
+				if t >= d.Nock and t < d.Release then
+					st.drawn = { grip = bowGrip, hand = target, aim = aim, up = (bowHand * CFrame.new(0, 0, -1)).Position - bowHand.Position }
+				end
+			end
+		end
+	end
+	stringOf(st)
 	for _, side in { "R", "L" } do
 		local hip, knee, ankle = j[side .. "Hip"], j[side .. "Knee"], j[side .. "Ankle"]
 		if hip and knee then
@@ -666,6 +858,8 @@ RunService.Stepped:Connect(function(_, dt)
 	local eye = camera and camera.CFrame.Position
 	for character, st in states do
 		if not character.Parent then
+			st.drawn = nil
+			stringOf(st)
 			states[character] = nil
 			continue
 		end

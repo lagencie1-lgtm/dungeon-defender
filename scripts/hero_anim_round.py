@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "art", "tripo"))
 import pipeline  # noqa: E402
 
-MOVES = {
+SWORD = {
     "slashRight": "combo hit 1: a forehand cut from high over the right shoulder diagonally down across the body to the "
                   "left hip, with a lunge step",
     "slashLeft": "combo hit 2: a backhand cut from the left hip back across the body to the right, low to high, with a "
@@ -28,33 +28,57 @@ MOVES = {
             "chop straight down in front with a deep crouch and lunge",
 }
 
-TARGET = """Picture 1 is a frame from our Roblox game: our hero, the Swordmaster (a chunky blocky Roblox R15 avatar body
-holding a long sword in the right hand). Keep exactly that character, body proportions and sword, but paint him from a
+# the other heroes (--hero <id>): what each move is, for the painter and the judge
+HEROES = {
+    "Swordmaster": (SWORD, "a long sword in the right hand"),
+    "RuneMage": ({
+        "cast": "basic attack 1: the staff (held in the right hand) thrusts forward and its glowing head points straight "
+                "at the enemy in front, the free left hand pushes the spell after it, a small step in",
+        "castLeft": "basic attack 2: the left hand thrusts a spell forward at the enemy in front while the staff (right "
+                    "hand) swings back for balance, a small step in",
+        "raise": "Frost Nova: a crouch, then both arms and the staff rise high over the head and hold there while frost "
+                 "bursts out around the mage",
+        "slam": "Meteor: the staff raised high in both hands, then slammed down to the ground in front, bending at the "
+                "waist, calling a meteor onto the spot",
+    }, "a long magic staff with a glowing gem head in the right hand"),
+    "BeastHunter": ({
+        "shoot": "basic attack: the bow (in the LEFT hand) held out straight towards the enemy in front, the right hand "
+                 "draws the string back to the cheek, then lets go; the arrow leaves from the bow",
+        "cast": "Net throw: an overhand throw with the right arm, stepping in, throwing a rope net far forward",
+        "raise": "Wolf call: a crouch, then both arms raised high, calling the wolf companion, then back to ready",
+    }, "a wooden hunting bow in the left hand"),
+}
+HERO = sys.argv[sys.argv.index("--hero") + 1] if "--hero" in sys.argv else "Swordmaster"
+MOVES, WEAPON = HEROES[HERO]
+
+TARGET = """Picture 1 is a frame from our Roblox game: our hero (a chunky blocky Roblox R15 avatar body). Keep exactly
+that character and body proportions, give him {weapon}, and paint him from a
 three-quarter front view from his front right, camera slightly above chest height, whole body in frame.
 
 Use your image generation tool to paint ONE wide image (3:1) with FOUR panels in a row, left to right, showing the key
 poses an expert animator would give this move: {what}.
-  panel 1 WIND-UP (anticipation: the body coils away from the cut, the sword cocked, weight on the back foot)
-  panel 2 CONTACT (the blade at the target in front of the chest, the body lunged into it, front knee bent)
-  panel 3 FOLLOW-THROUGH (the blade carried past the target, the torso twisted through, arms extended)
-  panel 4 RECOVERY (back towards a ready stance, sword up, knees soft)
+  panel 1 WIND-UP (anticipation: the body coils away from the action, weight on the back foot)
+  panel 2 CONTACT / RELEASE (the strike lands, or the spell or arrow leaves, the body committed into it)
+  panel 3 FOLLOW-THROUGH (the motion carried on past that moment, arms extended)
+  panel 4 RECOVERY (back towards a ready stance, knees soft)
 Rules: the same blocky Roblox R15 body in every panel (no muscles, no realistic anatomy, block limbs with elbows and
 knees), both feet planted on the same ground line in every panel (no sliding, no jumping), strong clear silhouettes and
-a strong line of action that read on a small phone screen, the sword's path easy to see, no motion blur, no effects, no
+a strong line of action that read on a small phone screen, the weapon's path easy to see, no motion blur, no effects, no
 text or numbers, plain light grey background, painterly soft shading in a friendly fantasy style.
 Save the image as {name}.png in the current folder. Reply only with the file path."""
 
-JUDGE = """You judge a sword attack animation in a Roblox game for 9-13 year olds played on phones.
+JUDGE = """You judge a hero move animation in a Roblox game for 9-13 year olds played on phones.
 Picture 1: the TARGET key poses for the move (wind-up, contact, follow-through, recovery), painted by an animator.
 Picture 2: frames of the game's move, three-quarter front view, the time after the button press above each frame.
 Picture 3: the same frames from the game's own camera, cropped from a phone screen (844x390).
-The move is: {what}. In the game the hit lands at once, so contact must come within about 0.07 s of the press; the
-frames after it are the freeze on impact, the follow-through and the recovery.
+The move is: {what}. In the game the hit or the shot happens at once, so the key moment must come within about 0.07 s
+of the press (a big finisher may take 0.10 s); the frames after it are the freeze, the follow-through and the recovery.
 
 Score the GAME's move (pictures 2 and 3) 1-10 on each, where 9 means it would pass a top Roblox studio's review:
   readability: on the phone camera the attack reads at a glance (clear silhouette, clear sword line)
-  weight: anticipation and commitment, the body drives the cut (hips, lunge, knees), not just the arm
-  arc: the sword travels a clean, wide, readable arc that matches the cut described
+  weight: anticipation and commitment, the body drives the move (hips, lunge, knees), not just the arm
+  arc: the weapon travels a clean, readable path that matches the move described (a staff or bow points where the
+       spell or arrow goes)
   settle: follow-through then a recovery that settles without snapping or stiffness
   match: how closely the key poses match the target poses in picture 1
 Then list the 3 most important fixes as concrete body-part changes (which frame, which joint, which direction, roughly
@@ -69,7 +93,7 @@ def target(d, ref):
         if os.path.exists(out):
             continue
         refs = [ref % move] if "%s" in ref else [ref]
-        model = pipeline.codex_image(TARGET.format(what=what, name="target_" + move), refs, out, d)
+        model = pipeline.codex_image(TARGET.format(what=what, weapon=WEAPON, name="target_" + move), refs, out, d)
         with open(os.path.join(d, "scores.md"), "a", encoding="utf-8") as f:
             f.write("- %s target strip for %s painted by %s (effort %s)\n" % (time.strftime("%Y-%m-%d %H:%M"), move, model, pipeline.EFFORT))
         print(move, "target by", model)
@@ -99,7 +123,7 @@ def judge(d, cap, label):
     json.dump({k: v[1] for k, v in rows.items()}, open(os.path.join(d, "judge_%s.json" % label), "w"), indent=1)
 
 
-AB = """You compare two versions of a sword attack animation in a Roblox game for 9-13 year olds played on phones.
+AB = """You compare two versions of a hero move animation in a Roblox game for 9-13 year olds played on phones.
 Picture 1: the TARGET key poses for the move, painted by an animator. The move is: {what}.
 Pictures 2 and 3: version X, three-quarter front view and the game's own phone camera (time after the press above
 each frame). Pictures 4 and 5: version Y, the same views.

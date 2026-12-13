@@ -1313,7 +1313,10 @@ step("hero moves: joint limits, short way, contact time", function()
 							if math.abs(v[axis] or 0) > limit then
 								table.insert(problems, string.format("%s key %d %s axis %d is %d (over %d)", name, i, j, axis, v[axis], limit))
 							end
-							if math.abs((v[axis] or 0) - (p[axis] or 0)) > 180 then
+							-- (a shoulder may swing forward from behind the back to overhead, -35 to 170 in the leap: the
+							-- keys blend as numbers, so the arm passes in front, never flips over the back)
+							local most = (j:find("Shoulder") and axis == 1) and 215 or 180
+							if math.abs((v[axis] or 0) - (p[axis] or 0)) > most then
 								table.insert(problems, string.format("%s key %d %s axis %d turns the long way", name, i, j, axis))
 							end
 						end
@@ -1328,9 +1331,12 @@ step("hero moves: joint limits, short way, contact time", function()
 		if (hero == "Swordmaster" or hero == "Engineer") and type(moves.AttackReadyAt) == "table" then
 			for _, name in moves.AttackReadyAt do
 				local keys = HeroMoves.Clips[name].Keys
+				-- (a clip may set ContactBy: the Swordmaster's finisher chop lands at 0.10 s so its overhead wind-up
+				-- shows, Lemp 2026-12-13; every other hit stays within 0.07)
+				local limit = HeroMoves.Clips[name].ContactBy or 0.07
 				for i, key in keys do
-					if key.hold and keys[i - 1] and keys[i - 1].t > 0.07 then
-						table.insert(problems, string.format("%s contact at %.2f s (over 0.07)", name, keys[i - 1].t))
+					if key.hold and keys[i - 1] and keys[i - 1].t > limit + 1e-6 then
+						table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, keys[i - 1].t, limit))
 					end
 					if key.hold then
 						break

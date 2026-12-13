@@ -45,7 +45,8 @@ look: it looks good and fits the cartoon style.
 Answer in JSON only: {"A": {"grip": n, "draw": n, "clean": n, "look": n}, "B": {...}, "better": "A" or "B",
 "flaws_A": ["short"], "flaws_B": ["short"]}"""
 
-new, old = strip("grip"), strip("split")
+NEW, OLD = os.environ.get("NEW", "grip"), os.environ.get("OLD", "split")
+new, old = strip(NEW), strip(OLD)
 tmp = os.path.join(HERE, "_judge")
 os.makedirs(tmp, exist_ok=True)
 runs = []
@@ -67,8 +68,8 @@ tot = {w: round(sum(sum(r[w].values()) for r in runs) / len(runs), 1) for w in (
 grip = {w: round(sum(r[w]["grip"] for r in runs) / len(runs), 1) for w in ("new", "old")}
 wins = sum(r["better"] == "new" for r in runs)
 out = dict(runs=runs, total_of_40=tot, grip_of_10=grip, new_wins=wins, keep=tot["new"] > tot["old"] and wins >= 2)
-json.dump(out, open(os.path.join(HERE, "grip_judge.json"), "w"), indent=1)
-P.log(ID, f"grip judge [{runs[0]['model']}]: new {tot['new']} vs old {tot['old']} of 40, grip {grip}, new wins {wins}/3")
+json.dump(dict(new=NEW, old=OLD, **out), open(os.path.join(HERE, f"grip_judge_{NEW}_vs_{OLD}.json"), "w"), indent=1)
+P.log(ID, f"grip judge {NEW} vs {OLD} [{runs[0]['model']}]: new {tot['new']} vs old {tot['old']} of 40, grip {grip}, new wins {wins}/3")
 print("RESULT", json.dumps(out))
 
 # the review sheet: old row, new row, labelled
@@ -78,7 +79,7 @@ sheet = Image.new("RGB", (cell * 6, 40 + 2 * (ch + 30)), "white")
 d = ImageDraw.Draw(sheet)
 d.text((8, 10), "Ranger archer bow grip: blind judge %s/40 (new) vs %s/40 (before), grip %s vs %s of 10, new wins %d/3"
        % (tot["new"], tot["old"], grip["new"], grip["old"], wins), fill="black")
-for r, (tag, name) in enumerate((("split", "before: hand on the curved limb"), ("grip", "new: even bow, hand on the middle grip, string to the hand"))):
+for r, (tag, name) in enumerate(((OLD, os.environ.get("OLD_NAME", "before: hand on the curved limb")), (NEW, os.environ.get("NEW_NAME", "new: even bow, hand on the middle grip, string to the hand")))):
     y = 40 + r * (ch + 30)
     d.text((8, y + 4), name, fill="black")
     for i, (p, v) in enumerate(VIEWS):
@@ -88,5 +89,6 @@ for r, (tag, name) in enumerate((("split", "before: hand on the curved limb"), (
             d.text((i * cell + 8, y + 30), f"{p} {v}", fill="black")
 out_dir = os.path.join(ROOT, "reviews", "models_20261213")
 os.makedirs(out_dir, exist_ok=True)
-sheet.save(os.path.join(out_dir, "ranger_archer_grip.png"))
-print("SHEET", os.path.join(out_dir, "ranger_archer_grip.png"))
+SHEET = os.environ.get("SHEET", "ranger_archer_grip.png")
+sheet.save(os.path.join(out_dir, SHEET))
+print("SHEET", os.path.join(out_dir, SHEET))

@@ -22,7 +22,7 @@ local archers = {} -- [model] = state
 local MARKERS = { Grip = true, TipTop = true, TipBottom = true, HandR = true }
 local GRIP_POSE = {
 	ArmL = { 83, -3, 30 },    -- the bow arm up to shoulder height, ahead and a little inwards
-	Bow = { -84, 18, 0 },     -- the bow upright across the shot, string towards him
+	Bow = { -84, -24, 0 },    -- the bow upright across the shot, string towards him
 	ArmR = { 102, 11, -45 },  -- the string hand up beside his face
 }
 local strings = Instance.new("Folder")
@@ -235,7 +235,7 @@ RunService.RenderStepped:Connect(function(dt)
 			local top, bottom = bow * g.top, bow * g.bottom
 			local held = d > 0.15 and since < RELEASE
 			local nock = held and armR * g.hand or (top + bottom) / 2
-			local thick = st.height * 0.006
+			local thick = st.height * 0.009   -- (option B: thick enough to read on a phone)
 			stretch(st.strands[1], top, nock, thick)
 			stretch(st.strands[2], nock, bottom, thick)
 			continue

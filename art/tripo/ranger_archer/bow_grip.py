@@ -26,12 +26,14 @@ GRIP = Vector((0.935, -0.80, 1.315))   # (Tripo's bow at the finger scraps; the 
 STRING_XY = Vector((0.745, -0.668, 0))
 # Tripo's bow hung half a stud in front of the fist, held only by a few finger scraps (round 1 gave those to the bow
 # arm). The new bow goes through the fist itself; its wood faces forward, its string back (clear of his side).
-N = Vector((0, -1, 0))   # from the string to the wood
+# (Lemp/coordinator 2026-12-13, option B: "turn the bow so its curve reads from the front at rest") the bow's plane is
+# turned 45 degrees: wood forward and out, string back and in, so the curve shows from the front and from the side
+N = Vector((0.7071, -0.7071, 0))   # from the string to the wood
 HALF = 0.86            # half the bow's length (Tripo's: 0.94, its lower tip near the boots)
 RISER = 0.13           # the straight grip, as a share of the half length
 DEPTH = 0.29           # how far the limbs bend back towards the string side
 R_GRIP, R_LIMB, R_TIP = 0.07, 0.068, 0.04   # (Tripo's bow is chunky: about 0.12 across its limbs)
-R_STRING = 0.008
+R_STRING = 0.013   # (option B: thicker, so it reads on a phone)
 
 
 def load(fn):
@@ -328,7 +330,7 @@ def search_pose(parts, pivot):
     t0 = Vector((0, 0, 1))
     hand = hand_of(parts["ArmR"])
     best = None
-    for phi in (0, 12, 24):
+    for phi in [int(x) for x in os.environ.get("PHIS", "0,12,24").split(",")]:
         f = math.radians(phi)
         want = sl + Vector((-math.sin(f), -math.cos(f), 0)) * reach
         ba = None

@@ -8,7 +8,7 @@
   ],
   "Bow": [
    -84,
-   18,
+   -24,
    0
   ],
   "ArmR": [
@@ -17,5 +17,5 @@
    -45
   ]
  },
- "why": "phi 12: the bow stands upright (bow_err 0.06); the string hand cannot reach the string with a straight arm, so it comes up beside his face (ArmR 102, 11, -45) and ArcherLife draws the string to the hand"
+ "why": "option B: bow plane turned 45 degrees (curve reads from the front); phi 12 keeps the bow upright (bow_err 0.09); the string hand cannot reach the string with a straight arm, so it comes up beside his face and ArcherLife draws the string to the hand"
 }

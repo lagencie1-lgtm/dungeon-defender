@@ -16,3 +16,4 @@
 - 2026-12-13 14:40 grip judge [gpt-6.2-sol]: new 30.7 vs old 25.7 of 40, grip {'new': 6.7, 'old': 6.7}, new wins 2/3
 - 2026-12-13 14:51 grip judge [gpt-6.2-sol]: new 34.0 vs old 25.3 of 40, grip {'new': 8.0, 'old': 6.3}, new wins 3/3
 - 2026-12-13 14:52 grip judge [gpt-6.2-sol]: new 32.3 vs old 25.7 of 40, grip {'new': 7.3, 'old': 6.0}, new wins 3/3
+- 2026-12-13 14:56 grip judge grip vs gripA [gpt-6.2-sol]: new 34.7 vs old 32.0 of 40, grip {'new': 8.3, 'old': 6.7}, new wins 3/3

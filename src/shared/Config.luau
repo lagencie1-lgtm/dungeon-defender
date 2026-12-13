@@ -922,7 +922,7 @@ Config.Heroes = {
 		Abilities = { F = "Bolt", E = "Nova", R = "Meteor" },
 		Help = "F: magic bolt at the closest goblin  E: frost nova that slows everything near you  R: meteor on the biggest group",
 		-- Origin: where the bolt leaves, the staff's head in the cast pose (studs forward, right, up from the root)
-		Bolt = { Damage = 14, Range = 34, Cooldown = 0.6, Origin = { Forward = 5.8, Right = 0.3, Up = 1.3 } },
+		Bolt = { Damage = 14, Range = 34, Cooldown = 0.6, Origin = { Forward = 5.8, Right = 1.8, Up = 1.4 } },
 		Nova = { Damage = 18, Radius = 18, Slow = 0.4, SlowTime = 3, Cooldown = 9 },
 		Meteor = { Damage = 80, Radius = 12, Range = 50, Cooldown = 12 },
 	},

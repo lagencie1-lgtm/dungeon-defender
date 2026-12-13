@@ -104,9 +104,93 @@ local EASE = {
 	end,
 }
 
+-- keyframed clips (Tracks): every joint keyed on its own times, so joints can lead and trail one another (hips first,
+-- then chest, shoulder, elbow, wrist), with smooth curves through the keys. Built once into sorted points per field.
+local SCALARS = { "Drop", "Push", "Shift" }
+local function buildTracks(clip)
+	local tracks, length = {}, 0
+	local stance = clip.EndsIn and HeroMoves.Stance[clip.EndsIn]
+	for field, keys in clip.Tracks do
+		local pts = {}
+		for _, key in keys do
+			-- ({ t, value } for Drop / Push / Shift, { t, x, y, z } degrees for a joint: { t, 45 } = 45 on x)
+			local v = table.find(SCALARS, field) and key[2] or Vector3.new(key[2] or 0, key[3] or 0, key[4] or 0)
+			table.insert(pts, { t = key[1], v = v, flat = key.flat })
+			length = math.max(length, key[1])
+		end
+		table.sort(pts, function(x, y)
+			return x.t < y.t
+		end)
+		tracks[field] = pts
+	end
+	length = clip.Length or length
+	-- every field ends at the stance (or at rest) when the clip ends
+	local function final(field)
+		local v = stance and stance[field]
+		if table.find(SCALARS, field) then
+			return v or 0
+		end
+		return v and Vector3.new(v[1] or 0, v[2] or 0, v[3] or 0) or ZERO
+	end
+	for _, field in POSE_JOINTS do
+		tracks[field] = tracks[field] or { { t = 0.06, v = ZERO } }
+		local pts = tracks[field]
+		if pts[#pts].t < length - 1e-6 then
+			table.insert(pts, { t = length, v = final(field), flat = true })
+		end
+	end
+	for _, field in SCALARS do
+		tracks[field] = tracks[field] or { { t = 0.06, v = 0 } }
+		local pts = tracks[field]
+		if pts[#pts].t < length - 1e-6 then
+			table.insert(pts, { t = length, v = final(field), flat = true })
+		end
+	end
+	return tracks, length
+end
+
+-- a track's value at `t`, starting from `start` at t = 0: a cubic curve through the keys (each key's slope from its
+-- neighbours; flat keys and the first and last stop there: the moment of an extreme)
+local function sampleTrack(pts, start, t)
+	local n = #pts
+	if t >= pts[n].t then
+		return pts[n].v
+	end
+	local prevT, prevV, i = 0, start, 1
+	while pts[i].t <= t do
+		prevT, prevV = pts[i].t, pts[i].v
+		i += 1
+	end
+	local nextT, nextV = pts[i].t, pts[i].v
+	local function slope(k)
+		-- the slope at point k (0 = the start point)
+		local p = pts[k]
+		if k == 0 or k >= n or p.flat then
+			return prevV * 0
+		end
+		local aT, aV = 0, start
+		if k > 1 then
+			aT, aV = pts[k - 1].t, pts[k - 1].v
+		end
+		local b = pts[k + 1]
+		return (b.v - aV) / math.max(1e-3, b.t - aT)
+	end
+	local h = math.max(1e-3, nextT - prevT)
+	local u = math.clamp((t - prevT) / h, 0, 1)
+	local m0, m1 = slope(i - 1) * h, slope(i) * h
+	local u2, u3 = u * u, u * u * u
+	return prevV * (2 * u3 - 3 * u2 + 1) + m0 * (u3 - 2 * u2 + u) + nextV * (-2 * u3 + 3 * u2) + m1 * (u3 - u2)
+end
+
 -- each clip's keys turned into full poses once ("hold" copies the pose before it)
 local clips = {}
 for name, clip in HeroMoves.Clips do
+	if clip.Tracks then
+		local tracks, length = buildTracks(clip)
+		clips[name] = { tracks = tracks, length = length, shudder = clip.Shudder, noPlant = clip.NoPlant,
+			twoHand = clip.TwoHand, aim = clip.Aim, draw = clip.Draw, endsInStance = clip.EndsIn ~= nil }
+		continue
+	end
 	local keys = {}
 	local last = emptyPose()
 	for i, key in clip.Keys do
@@ -124,6 +208,13 @@ end
 
 -- the pose of a clip `t` seconds after it started from pose `from`; second value true once it has ended
 local function sample(clip, from, t)
+	if clip.tracks then
+		local p = emptyPose()
+		for field, pts in clip.tracks do
+			p[field] = sampleTrack(pts, from[field], t)
+		end
+		return p, t >= clip.length
+	end
 	local prevT, prevPose = 0, from
 	for _, key in clip.keys do
 		if t < key.t then

@@ -1301,9 +1301,25 @@ step("hero moves: joint limits, short way, contact time", function()
 	local problems = {}
 	for name, clip in HeroMoves.Clips do
 		local last = {}
-		for i, key in clip.Keys do
+		-- (a keyframed clip, Tracks: each joint's keys checked in their own order, in the same key format)
+		local list = clip.Keys or {}
+		if clip.Tracks then
+			list = {}
+			for j, keys in clip.Tracks do
+				if table.find(JOINTS, j) then
+					for _, k in keys do
+						table.insert(list, { t = k[1], [j] = { k[2], k[3], k[4] } })
+					end
+				end
+			end
+			assert(type(clip.ContactAt) == "number", name .. ": a keyframed clip names its hit time (ContactAt)")
+		end
+		for i, key in list do
 			if not key.hold then
 				for _, j in JOINTS do
+					if clip.Tracks and not key[j] then
+						continue -- (each track key holds one joint)
+					end
 					local v = key[j] or { 0, 0, 0 }
 					local p = last[j] or { 0, 0, 0 }
 					for axis = 1, 3 do
@@ -1330,7 +1346,12 @@ step("hero moves: joint limits, short way, contact time", function()
 		-- (melee only: a spell or an arrow leaves the hand later and flies)
 		if (hero == "Swordmaster" or hero == "Engineer") and type(moves.AttackReadyAt) == "table" then
 			for _, name in moves.AttackReadyAt do
-				local keys = HeroMoves.Clips[name].Keys
+				local keys = HeroMoves.Clips[name].Keys or {}
+				local at = HeroMoves.Clips[name].ContactAt
+				if at and at > (HeroMoves.Clips[name].ContactBy or 0.07) + 1e-6 then
+					table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, at,
+						HeroMoves.Clips[name].ContactBy or 0.07))
+				end
 				-- (a clip may set ContactBy: the Swordmaster's finisher chop lands at 0.10 s so its overhead wind-up
 				-- shows, Lemp 2026-12-13; every other hit stays within 0.07)
 				local limit = HeroMoves.Clips[name].ContactBy or 0.07

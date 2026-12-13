@@ -56,6 +56,38 @@ root.CFrame = CFrame.lookAt(root.Position, root.Position + Vector3.new(dir.X, 0,
 task.wait(1)
 root.Anchored = true -- the hero stands still: the camera does not drift between frames
 
+-- the rig as numbers (scripts/hero_rig.py builds the same body in Blender to key clips on): every joint's parts and
+-- frames, every part's size and colour, the weapon's parts relative to their hand. RigOnly: stop after that.
+do
+	local Http = game:GetService("HttpService")
+	local function cf(c)
+		return { c:GetComponents() }
+	end
+	for _, d in character:GetDescendants() do
+		if d:IsA("Motor6D") and d.Part0 and d.Part1 then
+			say("RIG " .. Http:JSONEncode({ kind = "joint", name = d.Name, p0 = d.Part0.Name, p1 = d.Part1.Name,
+				c0 = cf(d.C0), c1 = cf(d.C1) }))
+		elseif d:IsA("AnimationConstraint") and d.Attachment0 and d.Attachment1 then
+			say("RIG " .. Http:JSONEncode({ kind = "joint", name = d.Name, p0 = d.Attachment0.Parent.Name,
+				p1 = d.Attachment1.Parent.Name, c0 = cf(d.Attachment0.CFrame), c1 = cf(d.Attachment1.CFrame) }))
+		end
+	end
+	for _, d in character:GetChildren() do
+		if d:IsA("BasePart") then
+			local c = d.Color
+			local entry = { kind = "part", name = d.Name, size = { d.Size.X, d.Size.Y, d.Size.Z },
+				color = { c.R, c.G, c.B }, cf = cf(root.CFrame:ToObjectSpace(d.CFrame)),
+				shape = d:IsA("Part") and d.Shape.Name or d.ClassName }
+			say("RIG " .. Http:JSONEncode(entry))
+		end
+	end
+	if marker:GetAttribute("RigOnly") then
+		say("DONE")
+		cue:FireServer("Done")
+		return
+	end
+end
+
 local H
 while not H do
 	H = _G.HeroAnimTest

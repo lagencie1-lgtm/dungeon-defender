@@ -380,4 +380,10 @@ HeroMoves.Clips = {
 	},
 }
 
+-- keyframed clips (round 4, baked from scripts/hero_clips.py into HeroClips): they replace the key-pose clips of the
+-- same name
+for name, clip in require(script.Parent.HeroClips) do
+	HeroMoves.Clips[name] = clip
+end
+
 return HeroMoves

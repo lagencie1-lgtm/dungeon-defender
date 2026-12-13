@@ -58,6 +58,8 @@ def capture(out):
         proj = os.path.join(ROOT, "test", "heropose.project.json")
         tree = json.load(open(proj))
         tree["tree"]["ReplicatedStorage"]["HeroPoseTest"]["$attributes"].update({"Hero": HERO, "Moves": SCHEDULES[HERO]})
+        if "--rig" in sys.argv:   # (only the rig as numbers: RIG lines, scripts/hero_rig.py)
+            tree["tree"]["ReplicatedStorage"]["HeroPoseTest"]["$attributes"]["RigOnly"] = True
         tmp = os.path.join(ROOT, "test", "heropose.%s.project.json" % HERO)
         json.dump(tree, open(tmp, "w"), indent=1)
         try:
@@ -121,7 +123,7 @@ def capture(out):
                 if "[HEROPOSE] CALIB" in ln:
                     rect = calibrate(grab(title))
                     print("game view in the window:", rect, flush=True)
-                if "MEASURE" in ln or "TIP" in ln or "FEET" in ln or "GEAR" in ln:
+                if "MEASURE" in ln or "TIP" in ln or "FEET" in ln or "GEAR" in ln or "[HEROPOSE] RIG" in ln:
                     numbers.append(ln.split("[HEROPOSE] ", 1)[1])
                 if "[HEROPOSE] HERO" in ln and " true " not in ln:
                     raise SystemExit("the hero was not picked: " + ln)   # (all captures showed the Swordmaster, 2026-12-13)
@@ -310,5 +312,7 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     if "--sheets" not in sys.argv:
         capture(out)
+    if "--rig" in sys.argv:
+        raise SystemExit(0)
     sheets(out)
     analyze(out)

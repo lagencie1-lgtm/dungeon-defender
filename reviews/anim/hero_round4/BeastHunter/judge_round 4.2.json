@@ -1,0 +1,38 @@
+{
+ "shoot": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 4,
+  "settle": 6,
+  "match": 5,
+  "fixes": [
+   "From 0.03 to 0.07 s, raise the left upper arm about 20\u00b0 toward the enemy and extend the left elbow about 30\u00b0. Keep the bow upright and push the grip far enough forward that it clears the chest silhouette in the phone view.",
+   "At 0.03 s, pull the right elbow back about 25\u00b0 and bring the drawing hand to the cheek. By 0.07 s, open the right fingers and let the hand recoil past the cheek while the string straightens and the arrow leaves the bow along the aim line.",
+   "By 0.03 s, turn the hips about 15\u00b0 into the shooting stance and bend both knees about 10\u00b0 with the feet planted. Hold that base through 0.17 s, then ease the knees back toward standing as the left shoulder lowers about 25\u00b0 from 0.27 to 0.60 s."
+  ]
+ },
+ "cast": {
+  "readability": 3,
+  "weight": 4,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 55\u00b0 and bend the elbow another 30\u00b0 to bring the net hand above and just behind the head. Lower the left shoulder about 15\u00b0 to keep the bow outside the throwing silhouette on the phone camera.",
+   "At 0.07 s, plant the lead foot half a shoe-length farther forward, turn the hips about 20\u00b0 toward the throw, and straighten the right elbow by about 45\u00b0 so the hand releases at eye height. Start the net opening just beyond the fingertips and send it straight ahead.",
+   "From 0.10 to 0.27 s, bend the lead knee another 15\u00b0 and tip the chest forward about 20\u00b0 as the right shoulder carries the hand down about 35\u00b0. Ease the hips back over both feet and return the bow arm to idle by 0.45 s to remove the second bow swing at 0.50 s."
+  ]
+ },
+ "raise": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 5,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, add about 20\u00b0 of bend at both knees and 15\u00b0 of forward hip hinge, keeping both feet planted. At 0.07 s, reverse the hinge and extend both knees about 15\u00b0 as the arms rise so the legs drive the call.",
+   "Move the first full call pose from 0.17 s to 0.07 s. At 0.07 s, lift both upper arms about 40\u00b0 above the shoulder line and rotate the bow wrist about 30\u00b0 toward upright, with the upper bow tip clear of the head in the phone view. From 0.10 to 0.17 s, let the shoulders rise another 10\u00b0 as the knees finish extending.",
+   "From 0.50 to 0.70 s, ease both shoulders down in stages. At 0.60 s, keep the upper arms about 20\u00b0 above their ready angles and both elbows about 15\u00b0 more bent than in ready. Let the elbows and bow wrist finish settling by 0.80 s."
+  ]
+ }
+}

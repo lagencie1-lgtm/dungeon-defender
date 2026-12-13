@@ -1,0 +1,32 @@
+{
+ "id": "ranger_archer",
+ "label": "split",
+ "tris": 20222,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "framing": 7.7,
+   "shape": 7.7,
+   "colour": 7.0
+  },
+  "live": {
+   "phone": 2.0,
+   "framing": 5.0,
+   "shape": 2.0,
+   "colour": 3.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The bow hangs beside the boot and has a stray hand wrapped around it. Remove the stray hand, seat the grip in the ranger\u2019s actual hand, and raise the bow into an aiming pose with its curved profile clear of the body.",
+  "The quiver and arrow fletching barely peek out from behind the hood. Shift the quiver outward and raise the fletching until two or three pale arrow ends clearly break the silhouette at phone size.",
+  "The hood reads as a broad yellow-green mass. Repaint it in the concept\u2019s deeper leaf green with a few broad hand-painted highlights and warmer golden trim to keep the face framed at phone size.",
+  "The bow overlaps the bracer and boot, and a stray hand mesh wraps the grip. Remove the stray mesh, fit the ranger's hand around the grip, and angle the bow outward so both recurved tips and the string read against open space.",
+  "The lowered arms and tucked chin make the ranger look passive from the game camera. Raise the bow arm to chest height, bring the draw hand near the cheek, and lift the chin until both eyes read beneath the hood.",
+  "The lime hood and orange leather flatten the concept's palette. Shift the cloth toward rich leaf green, deepen the leather to warm chestnut, and add broad painted highlights along folds and edges."
+ ],
+ "kit": "split.fbx: Head, Body, ArmL, ArmR, Bow, Quiver",
+ "keep": true
+}

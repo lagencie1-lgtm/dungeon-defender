@@ -328,6 +328,11 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 	if not template or not limb then
 		return false
 	end
+	-- (a set's own helm whose cape or spikes made it fit small on the head: GearLooks HelmScale)
+	local headwear = modelName == "gear_helm" or modelName == "gear_hood" or modelName == "gear_crown"
+	if own and headwear and skin.HelmScale then
+		fit *= skin.HelmScale
+	end
 	-- a hero grown by its Might (MightService) wears its gear a size bigger too
 	local wearer = Players:GetPlayerFromCharacter(character)
 	local rank = wearer and Config.MightRanks[wearer:GetAttribute("MightRank") or 1]

@@ -1,0 +1,35 @@
+{
+  "name": "htd-film-archershot",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "../src/shared"
+      },
+      "FilmCue": {
+        "$className": "RemoteEvent"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "../src/server"
+      },
+      "FilmServer": {
+        "$path": "film/Film.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "../src/client"
+        },
+        "FilmClient": {
+          "$path": "archershot/ArcherShot.client.luau"
+        }
+      }
+    },
+    "MaterialService": {
+      "$path": "../src/materials"
+    }
+  }
+}

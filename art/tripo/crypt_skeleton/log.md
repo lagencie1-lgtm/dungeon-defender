@@ -10,3 +10,10 @@
 - 2026-12-07 16:37 Tripo rig biped (tripo spec), account: tripo1 (Studio/MCP), task 01a25121-c082-7ef0-afb2-d6372062e20e model 01a25122-2842-7dc5-bd04-fd936186fc92 -> mv35_rigged.glb
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.3, 'framing': 8.3, 'shape': 7.7, 'style': 7.0}
 - monster judge t2m ['gpt-6.2-sol']: {'phone': 6.7, 'framing': 7.0, 'shape': 4.0, 'style': 5.7}
+- 2026-12-13 11:14 hero painting by gpt-6.2-sol
+- 2026-12-13 11:17 views sheet by gpt-6.2-sol
+- 2026-12-13 10:12 round 5 (coordinator: "Crypt Skeleton has no sword" - the Dec 7 sword is small at phone size): brief now a BIG broad rusty sword as long as its leg; hero + views by gpt-6.2-sol (old: hero_dec7.png, views_sheet_dec7.png). The views shrank the sword again.
+- 2026-12-13 10:17 Tripo hd v3.5 single image from the round 5 hero painting (hero_r5.png), account: tripo1 (tripo2 has no credits), task 01a26ee8-5810-7e30-a9c4-04f93d776ce9
+- 2026-12-13 10:20 model 01a26ee9-8aee-7472-b0c9-e7d1265dc325 -> img5_tripo.glb; Tripo rig biped (tripo spec), account: tripo1, task 01a26ee9-be32-7198-9481-e285fb2e953f
+- 2026-12-13 11:22 A/B img5 vs mv35 [gpt-6.2-sol]: {'new': 37.0, 'old': 29.3}, new wins 3/3, keep=True
+- 2026-12-13 10:22 rigged (model 01a26eea-09dd-7b0b-99fe-37246573bccb) -> img5_rigged.glb

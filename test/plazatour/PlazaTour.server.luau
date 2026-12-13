@@ -107,8 +107,10 @@ log("sun direction", game:GetService("Lighting"):GetSunDirection(), "traders",
 log("checks done", failures, "failures")
 cue:FireClient(player, "Plaza")
 local done = false
-cue.OnServerEvent:Connect(function(sender)
-	if sender == player then
+cue.OnServerEvent:Connect(function(sender, what, fits, text, width, words)
+	if sender == player and what == "goal" then
+		check(fits == true, "next-goal line shows whole", text, width, words)
+	elseif sender == player then
 		done = true
 	end
 end)

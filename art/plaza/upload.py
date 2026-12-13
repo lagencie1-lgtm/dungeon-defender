@@ -23,6 +23,11 @@ U.WORK = os.path.join(U.ROOT, "tools", "art-upload", "plaza")
 
 FORCED = {k: "mv35" for k in ("plaza_ship", "plaza_lighthouse", "plaza_gate", "plaza_counter", "plaza_lectern",
                               "plaza_board", "plaza_lantern", "plaza_crates")}
+# Lemp's pick B on 2026-12-13: the stall try 1 and the lighthouse try 1 (both 6.5, below the 7 bar) go in as NEW
+# assets; the lighthouse replaces the live mv35 (6.17). Both were posted with TRIPO_TURN=90 (front the right way).
+FORCED.update({"plaza_stall": "mv35r3", "plaza_lighthouse": "mv35r3"})
+# the stall's awning colours (art/plaza/stall_colours.py): extra paints of the same stall model, one per colour
+COLOURS = ("red", "green", "blue", "purple", "rose")
 
 
 def result(pid, lab):
@@ -44,7 +49,7 @@ def manifest():
                 r = json.load(open(os.path.join(d, f)))
                 if r.get("keep") and (best is None or U.total(r) > U.total(best[1])):
                     best = (f[: -len("_result.json")], r)
-        if best is None and pid in FORCED:
+        if pid in FORCED:
             best = (FORCED[pid], result(pid, FORCED[pid]))
         if best is None:
             continue
@@ -58,6 +63,28 @@ def manifest():
 
 U.manifest = manifest
 
+
+def upload_colours():
+    """the stall's extra awning paints as Decals; ids in plaza_ids.json plaza_stall.paint_<colour>"""
+    from PIL import Image
+    gu = U.gu
+    gu.KEY = open(os.path.join(U.ROOT, "tools", "roblox-api-key.txt")).read().strip()
+    gu.UNIVERSE = json.load(open(os.path.join(U.ROOT, "scripts", "publish.json")))["universeId"]
+    owner = gu.api("GET", f"https://apis.roblox.com/cloud/v2/universes/{gu.UNIVERSE}").get("user", "").split("/")[-1]
+    os.makedirs(U.WORK, exist_ok=True)
+    for c in COLOURS:
+        ids = json.load(open(U.IDS))
+        rec = ids["plaza_stall"]
+        if rec.get("paint_" + c):
+            continue
+        src = os.path.join(HERE, "plaza_stall", "game", rec["label"] + "_paint_" + c + ".png")
+        small = os.path.join(U.WORK, "plaza_stall_paint_" + c + ".png")
+        Image.open(src).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(small)
+        rec["paint_" + c] = str(gu.create("Decal", "plaza_stall paint " + c, small, "image/png", owner,
+                                          "Heroes Tower Defense paint"))
+        json.dump(ids, open(U.IDS, "w"), indent=1)
+        print("ok plaza_stall", c, rec["paint_" + c], flush=True)
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
     if cmd == "list":
@@ -66,5 +93,7 @@ if __name__ == "__main__":
             print("ok " if ok else "MISSING", e["name"], e["label"], e["score"], e["tris"], "tris")
     elif cmd == "upload":
         U.upload(sys.argv[2:])
+    elif cmd == "colours":
+        upload_colours()
     elif cmd == "wire":
         U.wire()

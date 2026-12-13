@@ -46,15 +46,76 @@ end
 -- a plain parts stall in the bazaar's colours (wood, teal and cream striped awning), shown until the painted stall
 -- model is uploaded (never a grey box: the weakest visible part sets the grade). `facing` looks out of the stall.
 local TEAL = Color3.fromRGB(70, 196, 182)
--- each stall its own awning colour with cream, as in the painting (teal, red, green, blue, purple, orange)
+-- each stall its own awning colour with cream, as in the painting (teal, red, green, blue, purple, rose)
+-- (the stall model wears the same colours: its paint repainted per colour, Art.Textures paint_plaza_stall_<colour>,
+-- art/plaza/stall_colours.py; teal is the paint's own)
 local AWNINGS = { TEAL, Color3.fromRGB(222, 76, 66), Color3.fromRGB(96, 178, 84), Color3.fromRGB(70, 128, 214),
-	Color3.fromRGB(150, 96, 206), Color3.fromRGB(240, 150, 60) }
+	Color3.fromRGB(150, 96, 206), Color3.fromRGB(226, 98, 150) }
+local AWNING_PAINTS = { false, "red", "green", "blue", "purple", "rose" }
 local CREAM = Color3.fromRGB(255, 242, 212)
 local STALL_WOOD = Color3.fromRGB(198, 136, 80)
 local GOODS = { -- what lies on a stall's counter, by stall (pets' eggs, potions, little crates)
 	{ Color3.fromRGB(255, 214, 120), Color3.fromRGB(160, 220, 255), Color3.fromRGB(255, 160, 200) },
 	{ Color3.fromRGB(200, 120, 255), Color3.fromRGB(120, 230, 160), Color3.fromRGB(255, 120, 110) },
 }
+-- goods on a stall's counter: the game's own pets and gear, small (blobs only until a model is in). `at` says where
+-- the counter is in the stall's own space: the goods' X, the counter top Y, depth Z and their Size (1 = stand-in size)
+local function stallGoods(ctx, m, facing, index, at)
+	local kind = (index or 1) % 3
+	local k = at.Size
+	local function p(name, size, cf, color, material)
+		return ctx.part({ Name = name, Size = size * k, CFrame = facing * cf, Color = color, Material = material,
+			CanCollide = false, Parent = m })
+	end
+	local REAL = {
+		[0] = { "pet_slimey", "pet_emberfox", "pet_mosskitten", "pet_babydragon", "pet_glowbug", "pet_stonepup" },
+		[1] = { "gear_sword_long", "gear_staff", "gear_bow", "gear_sword_twin", "gear_sword_great", "gear_wrench" },
+		[2] = { "gear_helm", "gear_hat_wizard", "gear_crown", "gear_goggles", "gear_hood", "gear_pack" },
+	}
+	local HEIGHT = { [0] = 1.8, [1] = 2.6, [2] = 1.4 }
+	for j, x in at.X do
+		local col = GOODS[(index or 1) % 2 + 1][j]
+		local made
+		if kind == 0 then -- eggs
+			made = { p("Egg", Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, at.Y + 0.7 * k, at.Z), col, Enum.Material.SmoothPlastic) }
+			made[1].Shape = Enum.PartType.Ball
+		elseif kind == 1 then -- potions
+			made = { p("Potion", Vector3.new(1.4, 0.9, 0.9), CFrame.new(x, at.Y + 0.7 * k, at.Z) * CFrame.Angles(0, 0, math.pi / 2), col,
+				Enum.Material.Glass) }
+		else -- little crates
+			made = { p("Box", Vector3.new(1.5, 1.2, 1.2), CFrame.new(x, at.Y + 0.6 * k, at.Z) * CFrame.Angles(0, 0.3 * j, 0), STALL_WOOD,
+				Enum.Material.WoodPlanks),
+				p("Lid", Vector3.new(1.6, 0.2, 1.3), CFrame.new(x, at.Y + 1.3 * k, at.Z) * CFrame.Angles(0, 0.3 * j, 0), col,
+				Enum.Material.SmoothPlastic) }
+		end
+		for _, part in made do
+			part:SetAttribute("Good", j)
+		end
+	end
+	for j, x in at.X do
+		local list = REAL[kind]
+		local name = list[((index or 1) + j) % #list + 1]
+		task.spawn(function()
+			if ArtService.WaitModel(name, 40) and m.Parent then
+				local look = ctx.placeModel(m, name, facing * CFrame.new(x, at.Y, at.Z) * CFrame.Angles(0, math.pi + (j - 2) * 0.35, 0), HEIGHT[kind] * k)
+				if look then
+					for _, part in look:GetDescendants() do
+						if part:IsA("BasePart") then
+							part.CanCollide = false
+							part.CanQuery = false
+						end
+					end
+					for _, blob in m:GetChildren() do
+						if blob:IsA("BasePart") and blob:GetAttribute("Good") == j then
+							blob:Destroy()
+						end
+					end
+				end
+			end
+		end)
+	end
+end
+
 local function codeStall(ctx, parent, facing, index)
 	local m = Instance.new("Model")
 	m.Name = "StallStandIn"
@@ -98,57 +159,39 @@ local function codeStall(ctx, parent, facing, index)
 			p("Rope", Vector3.new(0.18, 0.18, (b - a).Magnitude), CFrame.lookAt((a + b) / 2, b), ROPE, Enum.Material.Fabric, false)
 		end
 	end
-	-- goods on the counter: the game's own pets and gear, small (blobs only until a model is in)
-	local kind = (index or 1) % 3
-	local REAL = {
-		[0] = { "pet_slimey", "pet_emberfox", "pet_mosskitten", "pet_babydragon", "pet_glowbug", "pet_stonepup" },
-		[1] = { "gear_sword_long", "gear_staff", "gear_bow", "gear_sword_twin", "gear_sword_great", "gear_wrench" },
-		[2] = { "gear_helm", "gear_hat_wizard", "gear_crown", "gear_goggles", "gear_hood", "gear_pack" },
-	}
-	local HEIGHT = { [0] = 1.8, [1] = 2.6, [2] = 1.4 }
-	for j, x in { -2.6, 0, 2.6 } do
-		local col = GOODS[(index or 1) % 2 + 1][j]
-		local made
-		if kind == 0 then -- eggs
-			made = { p("Egg", Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 4.1, -2), col, Enum.Material.SmoothPlastic, false) }
-			made[1].Shape = Enum.PartType.Ball
-		elseif kind == 1 then -- potions
-			made = { p("Potion", Vector3.new(1.4, 0.9, 0.9), CFrame.new(x, 4.1, -2) * CFrame.Angles(0, 0, math.pi / 2), col,
-				Enum.Material.Glass, false) }
-		else -- little crates
-			made = { p("Box", Vector3.new(1.5, 1.2, 1.2), CFrame.new(x, 4, -2) * CFrame.Angles(0, 0.3 * j, 0), STALL_WOOD,
-				Enum.Material.WoodPlanks, false),
-				p("Lid", Vector3.new(1.6, 0.2, 1.3), CFrame.new(x, 4.7, -2) * CFrame.Angles(0, 0.3 * j, 0), col,
-				Enum.Material.SmoothPlastic, false) }
-		end
-		for _, part in made do
-			part:SetAttribute("Good", j)
-		end
-	end
 	m.Parent = parent
-	for j, x in { -2.6, 0, 2.6 } do
-		local list = REAL[kind]
-		local name = list[((index or 1) + j) % #list + 1]
+	stallGoods(ctx, m, facing, index, { X = { -2.6, 0, 2.6 }, Y = 3.4, Z = -2, Size = 1 })
+	return m
+end
+
+-- the painted stall model in a stand-in's place: its awning in the stall's own colour, the goods on its counter
+local function modelStall(ctx, parent, facing, index)
+	local b = PlazaLayout.Booth
+	local look = ctx.placeModel(parent, b.Model, facing, b.Height)
+	if not look then
+		return nil
+	end
+	local colour = AWNING_PAINTS[(index or 1) % #AWNING_PAINTS + 1]
+	if colour then
 		task.spawn(function()
-			if ArtService.WaitModel(name, 40) and m.Parent then
-				local look = ctx.placeModel(m, name, facing * CFrame.new(x, 3.4, -2) * CFrame.Angles(0, math.pi + (j - 2) * 0.35, 0), HEIGHT[kind])
-				if look then
-					for _, part in look:GetDescendants() do
-						if part:IsA("BasePart") then
-							part.CanCollide = false
-							part.CanQuery = false
-						end
-					end
-					for _, blob in m:GetChildren() do
-						if blob:IsA("BasePart") and blob:GetAttribute("Good") == j then
-							blob:Destroy()
-						end
+			local image = ArtService.Image("paint_plaza_stall_" .. colour, 30)
+			if image and look.Parent then
+				for _, part in look:GetDescendants() do
+					if part:IsA("MeshPart") and part.TextureID ~= "" then
+						part.TextureID = image
 					end
 				end
 			end
 		end)
 	end
-	return m
+	local g = b.Goods
+	local k = b.Height / g.At
+	local xs = {}
+	for i, x in g.X do
+		xs[i] = x * k
+	end
+	stallGoods(ctx, look, facing, index, { X = xs, Y = g.Y * k, Z = g.Z * k, Size = g.Size })
+	return look
 end
 
 -- a soft warm lantern light (no shadows: many small lights; range kept short)
@@ -403,7 +446,7 @@ function PlazaBuilder.Build(hub, c, ctx)
 		local facing = CFrame.lookAt(at, at + booth.Face)
 		local stand = codeStall(ctx, hub, facing, i)
 		task.spawn(function()
-			if ArtService.WaitModel(b.Model, 40) and ctx.placeModel(hub, b.Model, facing, b.Height) then
+			if ArtService.WaitModel(b.Model, 40) and modelStall(ctx, hub, facing, i) then
 				stand:Destroy()
 			end
 		end)

@@ -1,0 +1,24 @@
+{
+ "id": "plaza_lectern",
+ "label": "mv35",
+ "scores": {
+  "phone": 5.3,
+  "shape": 6.0,
+  "paint": 6.0,
+  "fit": 6.3
+ },
+ "avg": 5.9,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "From the spawn camera, the book reads as a thin cream strip and the purple bookmark looks like a badge nailed to the stand. Flatten the book tray, lower the front lip, and drape the bookmark from the spine over the front edge so the open book reads at phone size.",
+  "The empty hook on the camera-facing side looks like a missing lantern, and its bulky mount crowds the silhouette. Remove that hardware and move the existing lantern slightly outward so it reads clear of the stand.",
+  "The wood and stone blur into the same orange mass, while the shaded wood looks muddy. Cool and lighten the stone, deepen the red cover, and replace the cloudy shading with a few broad grain strokes and crisp bevel highlights.",
+  "From the gameplay camera, the open book reads as a thin cream strip above a thick rail. Flatten the book platform toward the camera and lower the rail until both pages and the center crease read clearly at 360 px.",
+  "The bookmark appears to start under the rail, and the empty hook on the right looks like a missing lantern. Run the ribbon visibly from the page crease over the rail and remove the spare hook. Keep the left lantern clear of the stand's silhouette.",
+  "The wood and stone merge into one orange mass at phone size, and the carved face looks muddy in shadow. Paint the base pale sandstone, cool the shadows beneath the rail, and give the carving broad, clean highlights that hold up at gameplay scale."
+ ]
+}

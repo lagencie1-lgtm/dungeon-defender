@@ -1,0 +1,24 @@
+{
+ "id": "plaza_gate",
+ "label": "mv35",
+ "scores": {
+  "phone": 6.0,
+  "shape": 7.0,
+  "paint": 6.0,
+  "fit": 7.3
+ },
+ "avg": 6.58,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "At the game camera angle, the near tower hides most of its door and the far door crowds the opening. Swing both doors closer to their towers and widen the clear span until the route reads instantly at 360 px.",
+  "The stone and gold have nearly the same pale peach value, and the windows barely glow. Paint cooler stone shadows, give the finials a stronger gold highlight, and put a bright amber core in each window.",
+  "The ivy loses the concept\u2019s leaf shapes and reads as angular yellow clumps, especially over the arch. Replace each clump with a few broad, overlapping green leaves and paint a crisp shadow where they meet the stone.",
+  "From the gameplay camera, the near tower hides most of its door, while the far door crowds the opening. Swing both doors farther back against the towers and verify that the path under the arch reads at 360 px.",
+  "The arch reads as a thick slab from above. Reduce its front-to-back depth and bevel the top edges of the individual stones so the keystone and the curve stay distinct at oblique angles.",
+  "The peach stone and pink roofs flatten into broad, soft patches, and the windows lose the concept's glow. Paint warm highlights and firm, cool shadows on selected edges, deepen the roof purples, and give each window a crisp amber center."
+ ]
+}

@@ -349,7 +349,8 @@ Art.Models = {
 	plaza_gate = "125715115431810",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
 	plaza_lantern = "97971753078901",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
 	plaza_lectern = "131281907192686",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
-	plaza_lighthouse = "118114937185171",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	plaza_lighthouse = "139935586647676",   -- (Harbour Bazaar redo 2026-12-13: try 1 mv35r3, 6.5, Lemp's pick B; was 118114937185171)
+	plaza_stall = "77685929681825",   -- (Harbour Bazaar redo 2026-12-13: try 1 mv35r3, 6.5, Lemp's pick B; the 12 stalls)
 	plaza_ship = "130640861163753",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
 }
 
@@ -687,7 +688,13 @@ Art.Textures = {
 	paint_plaza_gate = "101020057183267",   -- (Harbour Bazaar 2026-12-11: its paint)
 	paint_plaza_lantern = "79243910792145",   -- (Harbour Bazaar 2026-12-11: its paint)
 	paint_plaza_lectern = "98734808639232",   -- (Harbour Bazaar 2026-12-11: its paint)
-	paint_plaza_lighthouse = "73801018464496",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_plaza_lighthouse = "81195837117803",   -- (Harbour Bazaar redo 2026-12-13: its paint; was 73801018464496)
+	paint_plaza_stall = "81975057783826",   -- (Harbour Bazaar redo 2026-12-13: its paint, teal awning)
+	paint_plaza_stall_red = "113032251575201",   -- (the stall with a red awning, art/plaza/stall_colours.py)
+	paint_plaza_stall_green = "130611084556341",   -- (the stall with a green awning, art/plaza/stall_colours.py)
+	paint_plaza_stall_blue = "127022202916934",   -- (the stall with a blue awning, art/plaza/stall_colours.py)
+	paint_plaza_stall_purple = "138182761218699",   -- (the stall with a purple awning, art/plaza/stall_colours.py)
+	paint_plaza_stall_rose = "103873167259603",   -- (the stall with a rose awning, art/plaza/stall_colours.py)
 	paint_plaza_ship = "111170981203146",   -- (Harbour Bazaar 2026-12-11: its paint)
 }
 

@@ -752,9 +752,18 @@ goalLabel.Size = UDim2.fromOffset(0, 22)
 local function fitGoal()
 	local words = game:GetService("TextService"):GetTextSize(goalLabel.Text, goalLabel.TextSize, goalLabel.Font,
 		Vector2.new(4000, 4000))
-	goalLabel.Size = UDim2.fromOffset(math.ceil(words.X) + 26, goalLabel.TextSize + 7)
+	-- (the measure can run before the font has loaded and come out short: the Plaza's line, which never changes,
+	-- stayed cut at "...or tap" in every tour view, 2026-12-13; so the drawn text's own width counts too)
+	local wide = math.max(words.X, goalLabel.TextBounds.X)
+	goalLabel.Size = UDim2.fromOffset(math.ceil(wide) + 26, goalLabel.TextSize + 7)
 end
 goalLabel:GetPropertyChangedSignal("Text"):Connect(fitGoal)
+goalLabel:GetPropertyChangedSignal("TextBounds"):Connect(fitGoal)
+goalLabel:GetPropertyChangedSignal("TextFits"):Connect(function()
+	if not goalLabel.TextFits then
+		fitGoal()
+	end
+end)
 goalLabel:GetPropertyChangedSignal("TextSize"):Connect(fitGoal)
 goalLabel.BackgroundColor3 = Color3.fromRGB(58, 38, 24)
 goalLabel.BackgroundTransparency = 0.12
@@ -769,7 +778,7 @@ make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyS
 local function nextGoal()
 	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
 	if inPlaza() then
-		return "Next: claim a free stall or tap Trade"
+		return "Next: claim a stall or tap Trade"
 	end
 	local hint = player:GetAttribute("TutorialHint")
 	if hint then

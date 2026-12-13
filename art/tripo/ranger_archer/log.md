@@ -13,3 +13,6 @@
 - 2026-12-13 10:55 archer_split round 3: the skin-coloured fist round the bow grip (110 tris) moved from Bow to ArmL; drawn-pose preview also from above his side
 - 2026-12-13 11:22 post split: 20222 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 7.7, 'shape': 7.7, 'colour': 7.0}, 'live': {'phone': 2.0, 'framing': 5.0, 'shape': 2.0, 'colour': 3.7}}, keep=True
 - 2026-12-13 11:22 pose judge split [gpt-6.2-sol]: {'reads_as_drawing': 3, 'clean_parts': 4, 'flaws': ['The bow stays low and overlaps his face.', 'The string hand sticks out in front with an open palm.', 'The string looks straight and misses the drawing hand.', 'A visible gap opens under the bow-side sleeve.', 'Jagged mesh shows behind the bow grip.']}
+- 2026-12-13 14:40 grip judge [gpt-6.2-sol]: new 30.7 vs old 25.7 of 40, grip {'new': 6.7, 'old': 6.7}, new wins 2/3
+- 2026-12-13 14:51 grip judge [gpt-6.2-sol]: new 34.0 vs old 25.3 of 40, grip {'new': 8.0, 'old': 6.3}, new wins 3/3
+- 2026-12-13 14:52 grip judge [gpt-6.2-sol]: new 32.3 vs old 25.7 of 40, grip {'new': 7.3, 'old': 6.0}, new wins 3/3

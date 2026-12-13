@@ -1,0 +1,21 @@
+{
+ "chosen": {
+  "phi": 12,
+  "ArmL": [
+   83,
+   -3,
+   30
+  ],
+  "Bow": [
+   -84,
+   18,
+   0
+  ],
+  "ArmR": [
+   102,
+   11,
+   -45
+  ]
+ },
+ "why": "phi 12: the bow stands upright (bow_err 0.06); the string hand cannot reach the string with a straight arm, so it comes up beside his face (ArmR 102, 11, -45) and ArcherLife draws the string to the hand"
+}

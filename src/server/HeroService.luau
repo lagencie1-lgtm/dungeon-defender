@@ -322,7 +322,7 @@ end
 -- (2026-12-08) A faction set (GearLooks.Sets, a skin with PaintTint) has its own painted model for every piece it
 -- covers, "<model>_<set id>" (art/tripo/sets, art/tripo/game_upload.py): worn untinted, its glow part glowing in the
 -- set's colour (the accent colour the looks contract checks). Until that model has loaded, the base model in the set's tint.
-local function attachGear(character, limb, modelName, center, fit, axis, color, skin)
+local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
 	if not template or not limb then
@@ -339,8 +339,17 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 	fit *= rank and rank.Scale or 1
 	local look = template:Clone()
 	local _, size = look:GetBoundingBox()
-	look:ScaleTo(look:GetScale() * fit / size[axis or "Y"])
+	local scale = fit / size[axis or "Y"]
+	-- (headwear, 2026-12-13) at least this wide, so it covers a wide or big head (minWidth: the head's own width)
+	if minWidth and size.X * scale < minWidth then
+		scale = minWidth / size.X
+	end
+	look:ScaleTo(look:GetScale() * scale)
 	local box, fitted = look:GetBoundingBox()
+	-- (center can be a function of the fitted size: headwear is placed by its bottom edge)
+	if type(center) == "function" then
+		center = center(fitted)
+	end
 	look:PivotTo(center * box:ToObjectSpace(look:GetPivot()))
 	for _, part in look:GetChildren() do
 		if part:IsA("BasePart") then
@@ -407,7 +416,43 @@ local function hairHidden(player)
 end
 
 -- A shop appearance can supply the visual even when the player has no item equipped in that slot.
-local HELMET_MODEL = { Helm = { "gear_helm", 1.75, 0.45 }, Hood = { "gear_hood", 1.9, 0.3 }, Crown = { "gear_crown", 0.75, 0.85 } }
+-- (2026-12-13, Lemp: "is there some special integration from roblox side for helm skins?") Headwear is placed the way
+-- Roblox places a rigid accessory: on the head's own HatAttachment, which Roblox keeps at the top of every head shape
+-- (scaled heads, dynamic heads, bundles), and sized to that head's real height and width. Per piece: height and the
+-- width it must cover (in head heights and head widths), and where its BOTTOM edge sits below the top of the head.
+-- A crown sits on the avatar's hair: its bottom sinks `sink` of its height into the top of the hair, so its band shows
+-- whole (before, it sat at a fixed height and was half buried in big hair: "a small crown on the hair", sets film v86).
+local HELMET_MODEL = {
+	-- (helm and hood: the same height and place as before on a standard head; the width only grows them on a wide head)
+	Helm = { model = "gear_helm", height = 1.46, width = 1.05, bottom = 0.85 },
+	Hood = { model = "gear_hood", height = 1.58, width = 1.05, bottom = 1.04 },
+	-- (crown: 0.63 -> 0.8 head heights)
+	Crown = { model = "gear_crown", height = 0.8, width = 0.95, sink = 0.35, onHair = true },
+}
+local HAIR_LIFT_MAX = 0.7   -- (head heights: a tall hairdo still gets its crown near the head)
+
+-- the top of the head (Roblox's HatAttachment), and how far the avatar's hair reaches above it, in studs
+local function headTop(character, head)
+	local att = head:FindFirstChild("HatAttachment")
+	local top = att and att.WorldCFrame or head.CFrame * CFrame.new(0, head.Size.Y / 2, 0)
+	local lift = 0
+	for _, accessory in character:GetChildren() do
+		local handle = accessory:IsA("Accessory") and accessory:FindFirstChild("Handle")
+		if handle and handle:IsA("BasePart")
+			and (accessory.AccessoryType == Enum.AccessoryType.Hair or handle:FindFirstChild("HairAttachment")) then
+			-- the highest point of the hair's box, measured along the head's up direction
+			local rel = top:ToObjectSpace(handle.CFrame)
+			local s = handle.Size
+			if handle:IsA("Part") and handle:FindFirstChildOfClass("SpecialMesh") then
+				s = s * handle:FindFirstChildOfClass("SpecialMesh").Scale
+			end
+			local reach = rel.Y + (math.abs(rel.RightVector.Y) * s.X + math.abs(rel.UpVector.Y) * s.Y
+				+ math.abs(rel.LookVector.Y) * s.Z) / 2
+			lift = math.max(lift, reach)
+		end
+	end
+	return top, math.clamp(lift, 0, HAIR_LIFT_MAX * head.Size.Y)
+end
 local function giveArmor(player, character)
 	local head = character:FindFirstChild("Head")
 	local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
@@ -417,8 +462,16 @@ local function giveArmor(player, character)
 	local helmet = HELMET_MODEL[base or ""]
 	local worn = false
 	if helmet and head then
-		worn = attachGear(character, head, helmet[1], head.CFrame * CFrame.new(0, helmet[3] * head.Size.Y / 1.2, 0),
-			helmet[2] * head.Size.Y / 1.2, "Y", rarity.Color, helmSkin)
+		local top, hair = headTop(character, head)
+		local h = head.Size.Y
+		worn = attachGear(character, head, helmet.model, function(fitted)
+			-- a crown: its bottom edge into the top of the hair; a helm or hood: over the head
+			-- (a helm or hood made bigger, HelmScale or Might, grows about its middle as before, over the head)
+			if helmet.onHair then
+				return top * CFrame.new(0, hair - helmet.sink * fitted.Y + fitted.Y / 2, 0)
+			end
+			return top * CFrame.new(0, (helmet.height / 2 - helmet.bottom) * h, 0)
+		end, helmet.height * h, "Y", rarity.Color, helmSkin, helmet.width * head.Size.X)
 	end
 	local armorSkin = GearLooks.Worn(player, "ArmorSkins", "ArmorSkin")
 	base, rarity = wornGear(player, "Armor", armorSkin)

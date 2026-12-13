@@ -28,6 +28,7 @@ end
 profile()
 
 local filmTargets = {}
+local filmAvatar = nil   -- (the player's own avatar, kept for the sets film's avatar changes)
 cue.OnServerEvent:Connect(function(sender, step, arg)
 	if sender ~= player then
 		return
@@ -62,6 +63,40 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 				mark("skin " .. theme)
 			end
 		end
+	elseif step == "Avatar" then
+		-- (2026-12-13, helm fit) the hero's avatar changed for the sets film: own, bighead (head 1.4x), longhair, bald
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			filmAvatar = filmAvatar or humanoid:GetAppliedDescription()
+			local d = filmAvatar:Clone()
+			if arg == "longhair" then
+				d.HairAccessory = "16630147"   -- (Beautiful Hair for Beautiful People: long hair past the shoulders)
+			elseif arg == "puffyhair" then
+				d.HairAccessory = "376548738"   -- (a tall, full hairdo)
+			elseif arg == "bald" then
+				d.HairAccessory = ""
+				d.HatAccessory = ""
+			end
+			local ok, err = pcall(function()
+				humanoid:ApplyDescription(d)
+			end)
+			local scale = humanoid:FindFirstChild("HeadScale")
+			if scale then
+				scale.Value = arg == "bighead" and 1.4 or 1
+			end
+			task.wait(1.5)
+			local names = {}
+			for _, a in character:GetChildren() do
+				if a:IsA("Accessory") then
+					table.insert(names, a.Name)
+				end
+			end
+			local head = character:FindFirstChild("Head")
+			mark(string.format("avatar %s applied %s %s head %s accessories [%s]", tostring(arg), tostring(ok), tostring(err or ""),
+				head and tostring(head.Size) or "?", table.concat(names, ", ")))
+		end
+		cue:FireClient(player, "AvatarReady")
 	elseif step == "Targets" then
 		-- (2026-11-27, shot clips) standing targets beside the tower so every level's clip has shots: two training
 		-- knights at arg (a list of positions), cleared by "ClearTargets"

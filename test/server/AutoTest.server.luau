@@ -1292,6 +1292,55 @@ step("rebirth and ascension", function()
 	log("ascension points", player:GetAttribute("AscensionPoints"), "rebirths", player:GetAttribute("Rebirths"))
 end)
 
+-- hero moves (src/shared/HeroMoves.luau), checked as numbers (6A: joints under 110 degrees, limbs turn the short way,
+-- sword contact within 0.07 s of the press because the server hits at once). Shoulders may reach 180 (arm overhead).
+step("hero moves: joint limits, short way, contact time", function()
+	local HeroMoves = require(game:GetService("ReplicatedStorage").Shared.HeroMoves)
+	local JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "LShoulder", "LElbow", "RHip", "RKnee", "LHip", "LKnee" }
+	local problems = {}
+	for name, clip in HeroMoves.Clips do
+		local last = {}
+		for i, key in clip.Keys do
+			if not key.hold then
+				for _, j in JOINTS do
+					local v = key[j] or { 0, 0, 0 }
+					local p = last[j] or { 0, 0, 0 }
+					for axis = 1, 3 do
+						local spin = j == "Root" and axis == 2 and name == "spin"
+						if not spin then
+							local limit = j:find("Shoulder") and 180 or 110
+							if math.abs(v[axis] or 0) > limit then
+								table.insert(problems, string.format("%s key %d %s axis %d is %d (over %d)", name, i, j, axis, v[axis], limit))
+							end
+							if math.abs((v[axis] or 0) - (p[axis] or 0)) > 180 then
+								table.insert(problems, string.format("%s key %d %s axis %d turns the long way", name, i, j, axis))
+							end
+						end
+					end
+					last[j] = v
+				end
+			end
+		end
+	end
+	for hero, moves in HeroMoves.Moves do
+		-- (melee only: a spell or an arrow leaves the hand later and flies)
+		if (hero == "Swordmaster" or hero == "Engineer") and type(moves.AttackReadyAt) == "table" then
+			for _, name in moves.AttackReadyAt do
+				local keys = HeroMoves.Clips[name].Keys
+				for i, key in keys do
+					if key.hold and keys[i - 1] and keys[i - 1].t > 0.07 then
+						table.insert(problems, string.format("%s contact at %.2f s (over 0.07)", name, keys[i - 1].t))
+					end
+					if key.hold then
+						break
+					end
+				end
+			end
+		end
+	end
+	assert(#problems == 0, table.concat(problems, "; "))
+end)
+
 step("quests", function()
 	local q = DataService.Get(player).Quests
 	for _, quest in q.List do

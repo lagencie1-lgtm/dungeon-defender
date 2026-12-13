@@ -34,6 +34,9 @@ local JOINTS = {
 local POSE_JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "LShoulder", "LElbow", "RHip", "RKnee", "LHip", "LKnee" }
 local ZERO = Vector3.zero
 local RAD = math.pi / 180
+-- the animation clock: the sum of every frame's time. Tests (test/heropose) can step it by hand with the workspace
+-- attribute HeroAnimClock, so each frame of a move can be photographed; the game never sets it.
+local clockNow = 0
 
 -------------------------------------------------------------------------------
 -- poses: { [joint] = Vector3 degrees, Drop = studs, Push = studs }
@@ -224,10 +227,10 @@ local function play(st, name, layer)
 		return
 	end
 	if layer == "react" then
-		st.react = { clip = clip, start = os.clock(), from = wrapped(st.reactPose), name = name }
+		st.react = { clip = clip, start = clockNow, from = wrapped(st.reactPose), name = name }
 	else
-		st.action = { clip = clip, start = os.clock(), from = wrapped(st.actionPose), name = name }
-		st.lastMove = os.clock()
+		st.action = { clip = clip, start = clockNow, from = wrapped(st.actionPose), name = name }
+		st.lastMove = clockNow
 	end
 end
 
@@ -284,7 +287,7 @@ local function watch(player)
 			local move = moves[attr]
 			if type(move) == "table" then
 				-- a combo: the next one if pressed soon after the last, otherwise the first again
-				local now = os.clock()
+				local now = clockNow
 				if st.lastCombo and now - st.lastCombo < HeroMoves.ComboWindow then
 					st.combo = st.combo % #move + 1
 				else
@@ -525,8 +528,16 @@ end
 -- after Roblox's animator has posed the body each frame, add ours on top
 local FAR = 180 -- beyond this a hero is not animated (too small to see on a phone)
 RunService.Stepped:Connect(function(_, dt)
-	dt = math.clamp(dt, 1 / 240, 1 / 15)
-	local now = os.clock()
+	local manual = workspace:GetAttribute("HeroAnimClock")
+	if type(manual) == "number" then
+		-- (tests only: the clock stands still between steps, the pose is held, the springs do not move)
+		dt = math.clamp(manual - clockNow, 0, 1 / 15)
+		clockNow = math.max(clockNow, manual)
+	else
+		dt = math.clamp(dt, 1 / 240, 1 / 15)
+		clockNow += dt
+	end
+	local now = clockNow
 	local camera = workspace.CurrentCamera
 	local eye = camera and camera.CFrame.Position
 	for character, st in states do
@@ -541,3 +552,13 @@ RunService.Stepped:Connect(function(_, dt)
 		animate(st, dt, now)
 	end
 end)
+
+-- tests only (test/heropose): the clock, and a move played on a character without a server round trip
+_G.HeroAnimTest = {
+	clock = function()
+		return clockNow
+	end,
+	play = function(character, name)
+		play(stateOf(character), name, "action")
+	end,
+}

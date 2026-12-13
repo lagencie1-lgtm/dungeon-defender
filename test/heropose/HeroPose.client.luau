@@ -1,0 +1,263 @@
+-- Hero pose capture (test/heropose, driven by scripts/hero_pose.py): a real run as the Swordmaster, the animation
+-- clock stepped by hand (HeroAnim's HeroAnimClock), so every 1/30 s of the sword combo is held still for a
+-- screenshot. Prints "[HEROPOSE] SHOT <name> <box>" when a frame is ready (the hero's screen box, 0-1 of the view)
+-- and "[HEROPOSE] MEASURE ..." lines: foot slide, contact time, joint angles.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Config = require(ReplicatedStorage.Shared.Config)
+local HeroMoves = require(ReplicatedStorage.Shared.HeroMoves)
+local cue = ReplicatedStorage.AnimCue
+local marker = ReplicatedStorage:WaitForChild("HeroPoseTest")
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+
+local HOLD = marker:GetAttribute("Hold") or 1.6 -- seconds each frame is held for its screenshot
+local FPS = 30
+local function say(...)
+	print("[HEROPOSE]", ...)
+end
+local waiting = {}
+cue.OnClientEvent:Connect(function(step)
+	waiting[step] = true
+end)
+local function await(step, limit)
+	local deadline = os.clock() + (limit or 60)
+	while not waiting[step] and os.clock() < deadline do
+		task.wait(0.1)
+	end
+	waiting[step] = nil
+end
+
+local character = player.Character or player.CharacterAdded:Wait()
+character:WaitForChild("Humanoid")
+workspace:WaitForChild("Outpost")
+task.wait(10)
+say("start")
+cue:FireServer("StartRun", "CursedForest", "nowaves")
+await("RunReady", 60)
+character = player.Character
+task.wait(8) -- the sword and the look load
+local root = character:WaitForChild("HumanoidRootPart")
+-- face along the path on open ground
+local pts = Config.Path
+local dir = pts[#pts - 1] - pts[#pts]
+root.CFrame = CFrame.lookAt(root.Position, root.Position + Vector3.new(dir.X, 0, dir.Z))
+task.wait(1)
+root.Anchored = true -- the hero stands still: the camera does not drift between frames
+
+local H
+while not H do
+	H = _G.HeroAnimTest
+	task.wait(0.1)
+end
+
+local function hideHud(on)
+	-- (the tutorial's guide arrow stands over the hero)
+	local arrow = workspace:FindFirstChild("TutorialArrow")
+	if arrow then
+		arrow:Destroy()
+	end
+	for _, g in player.PlayerGui:GetChildren() do
+		if g:IsA("ScreenGui") then
+			if on then
+				if g.Enabled then
+					g:SetAttribute("HeroPoseHidden", true)
+					g.Enabled = false
+				end
+			elseif g:GetAttribute("HeroPoseHidden") then
+				g.Enabled = true
+				g:SetAttribute("HeroPoseHidden", nil)
+			end
+		end
+	end
+end
+
+-- the hero on screen: the corners of every part (sword included), as 0-1 of the view
+local function box()
+	local vs = camera.ViewportSize
+	local x0, y0, x1, y1 = 1, 1, 0, 0
+	for _, d in character:GetDescendants() do
+		if d:IsA("BasePart") and d.Transparency < 1 and d.Name ~= "HumanoidRootPart" then
+			local cf, s = d.CFrame, d.Size / 2
+			for _, x in { -1, 1 } do
+				for _, y in { -1, 1 } do
+					for _, z in { -1, 1 } do
+						local p = camera:WorldToViewportPoint(cf * Vector3.new(s.X * x, s.Y * y, s.Z * z))
+						x0, y0 = math.min(x0, p.X / vs.X), math.min(y0, p.Y / vs.Y)
+						x1, y1 = math.max(x1, p.X / vs.X), math.max(y1, p.Y / vs.Y)
+					end
+				end
+			end
+		end
+	end
+	return string.format("%.4f %.4f %.4f %.4f", x0, y0, x1, y1)
+end
+
+-- calibration: a magenta screen for a moment, so the capture script finds the game view inside the Studio window
+do
+	local g = Instance.new("ScreenGui")
+	g.IgnoreGuiInset = true
+	g.DisplayOrder = 1000
+	g.Name = "HeroPoseCalib"
+	local f = Instance.new("Frame")
+	f.Size = UDim2.fromScale(1, 1)
+	f.BackgroundColor3 = Color3.fromRGB(255, 0, 255)
+	f.BorderSizePixel = 0
+	f.Parent = g
+	g.Parent = player.PlayerGui
+	task.wait(0.5)
+	say("CALIB", camera.ViewportSize.X, camera.ViewportSize.Y)
+	task.wait(HOLD + 1)
+	g:Destroy()
+end
+
+-- camera views
+local view = nil
+RunService:BindToRenderStep("HeroPoseCam", Enum.RenderPriority.Camera.Value + 1, function()
+	if view then
+		camera.CameraType = Enum.CameraType.Scriptable
+		camera.CFrame = view(root.CFrame)
+	end
+end)
+local VIEWS = {
+	-- the game's own camera, as the player sees it
+	{ name = "game", fn = nil },
+	-- from the front right at 45 degrees, chest high (a pure side view hides the cuts across the body)
+	{ name = "front", fn = function(cf)
+		local at = cf.Position + Vector3.new(0, 0.4, 0)
+		return CFrame.lookAt(at + (cf.LookVector + cf.RightVector).Unit * 11 + Vector3.new(0, 1.2, 0), at)
+	end },
+}
+
+-- the combo as a player mashes it: a press every 16 frames (0.53 s; the attack cooldown is 0.5 s)
+local COMBO = HeroMoves.Moves.Swordmaster.AttackReadyAt
+local PRESS_EVERY = 16
+local TAIL = 26 -- frames after the last press (the chop's recovery)
+
+local function stepTo(t)
+	workspace:SetAttribute("HeroAnimClock", t)
+	RunService.Stepped:Wait()
+	RunService.Stepped:Wait()
+	RunService.RenderStepped:Wait()
+end
+
+local function part(name)
+	return character:FindFirstChild(name)
+end
+local function footBottom(foot)
+	local p = part(foot)
+	return p and (p.CFrame * Vector3.new(0, -p.Size.Y / 2, 0))
+end
+-- the sword's tip: the corner of the HeroWeapon's parts farthest from the right hand
+local function swordTip()
+	local hand = part("RightHand")
+	local weapon = character:FindFirstChild("HeroWeapon")
+	if not hand or not weapon then
+		return nil
+	end
+	local best, far = nil, -1
+	for _, d in weapon:GetDescendants() do
+		if d:IsA("BasePart") then
+			local cf, s = d.CFrame, d.Size / 2
+			for _, x in { -1, 1 } do
+				for _, y in { -1, 1 } do
+					for _, z in { -1, 1 } do
+						local p = cf * Vector3.new(s.X * x, s.Y * y, s.Z * z)
+						local dist = (p - hand.Position).Magnitude
+						if dist > far then
+							best, far = p, dist
+						end
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+-- one pass of the combo; shoot = take screenshots (else measure at fine steps)
+local function combo(viewName, shoot, fps)
+	stepTo(H.clock())
+	local t0 = H.clock() + 0.001
+	local total = PRESS_EVERY * (#COMBO - 1) * fps / FPS + TAIL * fps / FPS
+	local track = {}
+	for k = 0, math.floor(total) do
+		local t = t0 + k / fps
+		stepTo(t)
+		local idx = k / (PRESS_EVERY * fps / FPS)
+		if idx == math.floor(idx) and idx < #COMBO then
+			H.play(character, COMBO[idx + 1])
+			stepTo(t)
+		end
+		local move = math.min(#COMBO, math.floor(k / (PRESS_EVERY * fps / FPS)) + 1)
+		local local_ = k / fps - (move - 1) * PRESS_EVERY / FPS
+		table.insert(track, { t = k / fps, move = move, lt = local_, lf = footBottom("LeftFoot"), rf = footBottom("RightFoot"),
+			tip = swordTip(), hand = part("RightHand") and part("RightHand").Position })
+		if shoot then
+			hideHud(true)
+			say("SHOT", string.format("%s_f%02d_%s_%.3f", viewName, k, COMBO[move], local_), box())
+			task.wait(HOLD)
+		end
+	end
+	return track
+end
+
+local function measure(track)
+	for m, name in COMBO do
+		local first
+		local slide, lift, peak, peakAt, contact = 0, 0, 0, 0, nil
+		local last
+		for _, f in track do
+			if f.move == m then
+				first = first or f
+				for _, side in { "lf", "rf" } do
+					if f[side] and first[side] then
+						local d = f[side] - first[side]
+						slide = math.max(slide, Vector3.new(d.X, 0, d.Z).Magnitude)
+						lift = math.max(lift, math.abs(d.Y))
+					end
+				end
+				if last and f.tip and last.tip then
+					local v = (f.tip - last.tip).Magnitude / (f.t - last.t)
+					if v > peak then
+						peak, peakAt = v, f.lt
+					elseif not contact and peak > 0 and v < peak * 0.25 and f.lt > peakAt then
+						contact = last.lt
+					end
+				end
+				last = f
+			end
+		end
+		say("MEASURE", name, string.format("footslide %.3f footlift %.3f tipspeedpeak %.1f at %.3f contact %.3f",
+			slide, lift, peak, peakAt, contact or -1))
+	end
+end
+
+for _, v in VIEWS do
+	view = v.fn
+	if not view then
+		camera.CameraType = Enum.CameraType.Custom
+	end
+	workspace:SetAttribute("HeroAnimClock", nil)
+	task.wait(4.5) -- the ready stance from the last take eases out
+	combo(v.name, true, FPS)
+end
+-- the measured pass: fine steps, no screenshots
+view = VIEWS[2].fn
+workspace:SetAttribute("HeroAnimClock", nil)
+task.wait(4.5)
+local track = combo("measure", false, 240)
+measure(track)
+-- the tip's path for the arc picture and the contact time: every 1/120 s, side view coordinates (forward, up) relative to the root
+for i = 1, #track, 2 do
+	local f = track[i]
+	if f.tip then
+		local rel = root.CFrame:PointToObjectSpace(f.tip)
+		say("TIP", string.format("%.4f %d %.3f %.3f %.3f", f.t, f.move, -rel.Z, rel.Y, rel.X))
+	end
+end
+workspace:SetAttribute("HeroAnimClock", nil)
+hideHud(false)
+say("DONE")
+cue:FireServer("Done")

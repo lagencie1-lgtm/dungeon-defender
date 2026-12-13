@@ -115,6 +115,19 @@ for name, kind, path in jobs:
         if walls["front"] and walls["back"]:
             cy += (walls["back"] - walls["front"]) / 2
     ceiling, walls, solid = measure(cx, cy)
+    if solid and kind == "hood" and walls["front"] and walls["back"]:
+        # (helm cycle 4, blind judge: "the face sits too deep inside the hood") a solid hood has a shallow face pocket
+        # in front: the head goes forward until its face is at the pocket's back wall (2 % of the depth into it), so
+        # the face shows in the opening. The pocket wall: rays from the front at three heights, the median first hit.
+        probe = ceiling - size.z * 0.3
+        hits = sorted(h[0].y for h in (tree.ray_cast(Vector((cx, lo.y - 1, probe + dz)), Vector((0, 1, 0)))
+                                       for dz in (-0.1 * size.z, 0, 0.1 * size.z)) if h[0])
+        if hits:
+            depth = walls["front"] + walls["back"]
+            pocket = hits[len(hits) // 2]
+            cy = pocket + depth / 2 - 0.02 * size.y
+            walls["front"] = walls["back"] = depth / 2
+            print("POCKET", name, "wall %.3f" % ((pocket - lo.y) / size.y), "centre moved to %.3f" % ((cy - lo.y) / size.y))
     inner_w = (walls["left"] or 0) + (walls["right"] or 0) if walls["left"] and walls["right"] else None
     inner_d = (walls["front"] or 0) + (walls["back"] or 0) if walls["front"] and walls["back"] else None
     # Roblox axes: x = x, y = z, z = y (front is -z in Roblox and -y here; cycle 1 had z = -y: the Cinderforge helm

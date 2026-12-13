@@ -103,7 +103,9 @@ local function measure(character, set, avatar)
 	local off = math.max(math.abs(mid.X), math.abs(mid.Z)) / head.Size.X
 	local ok = turn < 10 and off <= 0.1
 	if set.Helm == "Crown" then
-		ok = ok and lo.Y <= hair + 0.02 and (hi.Y - hair) >= 0.6 * ht
+		-- (helm cycle 5: a crown rests round the hair where it is as wide as the crown, partway down: its lower edge
+		-- under the hair's top, at least a quarter of it above)
+		ok = ok and lo.Y <= hair + 0.02 and (hi.Y - hair) >= 0.25 * ht
 	else
 		-- (round 2: the shell's INSIDE goes round the boxy head, wide AND deep; the box middle is not the shell's
 		-- middle when a plume or cape sticks out, so the centre check is the server's: inside measured, shell placed)
@@ -118,7 +120,7 @@ local function measure(character, set, avatar)
 end
 
 -- (gear fit cycles, 2026-12-13) body armour replaces the torso (HeroService attachGear): the torso hidden, the
--- armour's waist over the tops of the legs (0.9+ of the hips' width), its shoulders out to the arms' middles (0.95+),
+-- armour's waist over the tops of the legs, its shoulders out to the arms' middles,
 -- its shoulders to its lower edge at least the torso's shoulders to hips
 local armourFailures = 0
 local function measureArmour(character, set, avatar)
@@ -130,7 +132,9 @@ local function measureArmour(character, set, avatar)
 	end
 	local upper, lower = character:FindFirstChild("UpperTorso"), character:FindFirstChild("LowerTorso")
 	local hidden = upper and lower and upper.Transparency >= 1 and lower.Transparency >= 1
-	local ok = fit ~= nil and hidden and fit.X >= 0.9 and fit.Y >= 0.95 and fit.Z >= 1.0
+	-- (armour cycle 1, judge: plates wide on slim avatars, no complaint about the waist) shoulders 0.95-1.15 of the
+	-- arms' middles, the waist at least 0.65 of the hips
+	local ok = fit ~= nil and hidden and fit.X >= 0.65 and fit.Y >= 0.95 and fit.Y <= 1.15 and fit.Z >= 1.0
 	if not ok then
 		armourFailures += 1
 	end

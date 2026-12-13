@@ -380,7 +380,9 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local s = body.span * ARMOUR_DROP / ((cavity.centre.Y - cavity.bottom) * fitted.Y)
 		look:ScaleTo(look:GetScale() * s)
 		box, fitted = look:GetBoundingBox()
-		local kx = math.clamp(math.max(body.hips * 0.95 / (cavity.waist * fitted.X), body.reach / fitted.X), 1, ARMOUR_STRETCH)
+		-- (armour cycle 1, blind judge 8-9: "shoulder plates sit wide on slimmer avatars") the shoulders end over the
+		-- middle of the arms: stretched OR squeezed sideways to that (0.75 to ARMOUR_STRETCH); the waist follows
+		local kx = math.clamp(body.reach / fitted.X, 0.75, ARMOUR_STRETCH)
 		local kz = math.max(1, body.torso.Z * 1.08 / fitted.Z)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
 		stretch(shell, kx, 1, kz)
@@ -506,8 +508,9 @@ local HELMET_MODEL = {
 	-- (helm and hood: the same place as before; at least 1.25 head widths wide and deep, round the boxy Roblox head)
 	Helm = { model = "gear_helm", height = 1.46, width = 1.25, bottom = 0.85 },
 	Hood = { model = "gear_hood", height = 1.58, width = 1.25, bottom = 1.04 },
-	-- (crown: 0.63 -> 0.8 head heights)
-	Crown = { model = "gear_crown", height = 0.8, width = 0.95, sink = 0.35, onHair = true },
+	-- (crown: 0.63 -> 0.8 head heights; helm cycle 5: sized by the hair's width where it rests, giveArmor, its lower
+	-- edge `sink` of its height under CROWN_SEAT of the hair)
+	Crown = { model = "gear_crown", height = 0.5, width = 0.95, sink = 0.1, onHair = true },
 }
 local HAIR_LIFT_MAX = 0.7   -- (head heights: a tall hairdo still gets its crown near the head)
 
@@ -560,6 +563,39 @@ local function headTop(character, head)
 	end
 	return top, math.clamp(lift, 0, HAIR_LIFT_MAX * head.Size.Y)
 end
+-- (helm cycle 4, blind judge 5-7: crowns "perched high on full hair" and "hair clips through the band") A crown is
+-- a ring: it rests where the hair is as wide as it is. This measures the hair (and head) across at a height above the
+-- head's top: rays from outside in, 8 directions, onto the hair and the head only; the widest across.
+local function hairAcross(character, head, top, y)
+	local list = { head }
+	for _, accessory in character:GetChildren() do
+		local handle = accessory:IsA("Accessory") and accessory:FindFirstChild("Handle")
+		if handle and handle:IsA("BasePart") and handle.Transparency < 1
+			and (accessory.AccessoryType == Enum.AccessoryType.Hair or handle:FindFirstChild("HairAttachment")) then
+			table.insert(list, handle)
+		end
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = list
+	local far = head.Size.X * 3
+	local reach = {}
+	for i = 0, 7 do
+		local a = i * math.pi / 4
+		local dir = Vector3.new(math.cos(a), 0, math.sin(a))
+		local from = top * CFrame.new(dir * far + Vector3.new(0, y, 0))
+		local hit = workspace:Raycast(from.Position, top:VectorToWorldSpace(-dir) * far, params)
+		reach[i] = hit and far - (hit.Position - from.Position).Magnitude or 0
+	end
+	local across = 0
+	for i = 0, 3 do
+		across = math.max(across, reach[i] + reach[i + 4])
+	end
+	return across
+end
+local CROWN_SEAT = 0.55    -- (a crown's lower edge: this share of the way up the hair above the head's top)
+local CROWN_INNER = 0.8    -- (a crown's inside: this share of its outer width)
+
 local function giveArmor(player, character)
 	local head = character:FindFirstChild("Head")
 	local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
@@ -571,16 +607,21 @@ local function giveArmor(player, character)
 	if helmet and head then
 		local top, hair = headTop(character, head)
 		local h = head.Size.Y
+		-- (a crown: as wide as the hair where it rests, its inside 3 % wider; at least the head's width; by its width
+		-- only: the Suncrest crown is shallow, sized by its depth it grew twice too big, helm cycle 5)
+		local seat = hair * CROWN_SEAT
+		local crownWidth = helmet.onHair and math.clamp(hairAcross(character, head, top, seat) / CROWN_INNER * 1.03,
+			head.Size.X * helmet.width, head.Size.X * 1.7)
 		worn = attachGear(character, head, helmet.model, function(fitted)
 			-- a crown: its bottom edge into the top of the hair; a helm or hood: over the head
 			-- (a helm or hood made bigger, HelmScale or Might, grows about its middle as before, over the head)
 			if helmet.onHair then
-				return top * CFrame.new(0, hair - helmet.sink * fitted.Y + fitted.Y / 2, 0)
+				return top * CFrame.new(0, seat - helmet.sink * fitted.Y + fitted.Y / 2, 0)
 			end
 			return top * CFrame.new(0, (helmet.height / 2 - helmet.bottom) * h, 0)
 		end, helmet.height * h, "Y", rarity.Color, helmSkin,
 			-- (helm, hood: fitted by their measured inside round this head; crown: at least this wide)
-			helmet.onHair and head.Size * helmet.width or { top = top, head = head.Size })
+			helmet.onHair and Vector3.new(crownWidth, 0, 0) or { top = top, head = head.Size })
 	end
 	local armorSkin = GearLooks.Worn(player, "ArmorSkins", "ArmorSkin")
 	base, rarity = wornGear(player, "Armor", armorSkin)

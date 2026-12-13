@@ -9,7 +9,8 @@ Per model, from the middle of its box seen from above:
   walls    - rays out sideways from 30 % of the shell's height below the ceiling: left, right, front, back inner walls
              (an open face or open back meets nothing: that side is left open)
 Writes src/shared/HelmCentres.luau, all as fractions of the model's box size from the box middle, Roblox axes
-(x right, y up, z back; Blender z up, -y front).
+(x right, y up, z back; Roblox x = -Blender x, z = +Blender y: the importer turns the model
+180 degrees, helm cycle 3: the Cinderforge helm sat off to one side; Blender z up, -y front).
 Run: blender -b -P art/tripo/helm_centre.py
 """
 import glob
@@ -57,57 +58,68 @@ for name, kind, path in jobs:
         if best is None or w > best[0]:
             best = (w, z, (max(v.x for v in ring) + min(v.x for v in ring)) / 2, (max(v.y for v in ring) + min(v.y for v in ring)) / 2)
     _, zr, cx, cy = best
-    axis = Vector((cx, cy, 0))
-    if kind == "crown":
-        ceiling = min(v.z for v in verts if abs(v.x - cx) < size.x * 0.5)
-        ceiling = lo.z
-    else:
-        hit = tree.ray_cast(Vector((cx, cy, lo.z - 1)), Vector((0, 0, 1)))
-        ceiling = hit[0].z if hit[0] else hi.z
-        # (the first face from below can be a scarf or cape under the shell: step up through faces until the hit is
-        # within the shell's top 60 %)
-        z0 = lo.z - 1
-        for _ in range(8):
-            hit = tree.ray_cast(Vector((cx, cy, z0)), Vector((0, 0, 1)))
-            if not hit[0]:
-                break
-            if hit[0].z >= hi.z - size.z * 0.6:
-                ceiling = hit[0].z
-                break
-            z0 = hit[0].z + 1e-3
-    probe_z = ceiling - (size.z * 0.3 if kind != "crown" else -size.z * 0.15)
-    # A SOLID model (Tripo meshes are often closed: no hollow for the head) has no inside: the "ceiling" found is its
-    # outer top and the "walls" its outer walls. Seen by counting faces on a ray straight up from the probe point: an
-    # odd count means the point is inside the solid. Then the head goes into the solid: its top a shell's thickness
-    # (SOLID_SHELL of the height) under the outer top, and the inner size a shell's thickness inside the outer size.
-    count, z0 = 0, probe_z
-    for _ in range(30):
-        hh = tree.ray_cast(Vector((cx, cy, z0)), Vector((0, 0, 1)))
-        if not hh[0]:
-            break
-        count += 1
-        z0 = hh[0].z + 1e-4
-    solid = kind != "crown" and count % 2 == 1
-    if solid:
-        top_hit = tree.ray_cast(Vector((cx, cy, hi.z + 1)), Vector((0, 0, -1)))
-        outer_top = top_hit[0].z if top_hit[0] else hi.z
-        ceiling = outer_top - size.z * 0.10
-        probe_z = ceiling - size.z * 0.3
-    walls = {}
-    for key, d in (("left", Vector((-1, 0, 0))), ("right", Vector((1, 0, 0))), ("front", Vector((0, -1, 0))), ("back", Vector((0, 1, 0)))):
-        if solid:
-            # (from outside in: the outer wall, then a shell's thickness inside it)
-            start = Vector((cx, cy, probe_z)) + d * max(size.x, size.y) * 2
-            h = tree.ray_cast(start, -d, max(size.x, size.y) * 4)
-            walls[key] = ((h[0] - Vector((cx, cy, probe_z))).length - size.z * 0.08) if h[0] else None
+    def measure(cx, cy):
+        axis = Vector((cx, cy, 0))
+        if kind == "crown":
+            ceiling = min(v.z for v in verts if abs(v.x - cx) < size.x * 0.5)
+            ceiling = lo.z
         else:
-            h = tree.ray_cast(Vector((cx, cy, probe_z)), d, max(size.x, size.y) * 2)
-            walls[key] = (h[0] - Vector((cx, cy, probe_z))).length if h[0] else None
+            hit = tree.ray_cast(Vector((cx, cy, lo.z - 1)), Vector((0, 0, 1)))
+            ceiling = hit[0].z if hit[0] else hi.z
+            # (the first face from below can be a scarf or cape under the shell: step up through faces until the hit is
+            # within the shell's top 60 %)
+            z0 = lo.z - 1
+            for _ in range(8):
+                hit = tree.ray_cast(Vector((cx, cy, z0)), Vector((0, 0, 1)))
+                if not hit[0]:
+                    break
+                if hit[0].z >= hi.z - size.z * 0.6:
+                    ceiling = hit[0].z
+                    break
+                z0 = hit[0].z + 1e-3
+        probe_z = ceiling - (size.z * 0.3 if kind != "crown" else -size.z * 0.15)
+        # A SOLID model (Tripo meshes are often closed: no hollow for the head) has no inside: the "ceiling" found is its
+        # outer top and the "walls" its outer walls. Seen by counting faces on a ray straight up from the probe point: an
+        # odd count means the point is inside the solid. Then the head goes into the solid: its top a shell's thickness
+        # (SOLID_SHELL of the height) under the outer top, and the inner size a shell's thickness inside the outer size.
+        count, z0 = 0, probe_z
+        for _ in range(30):
+            hh = tree.ray_cast(Vector((cx, cy, z0)), Vector((0, 0, 1)))
+            if not hh[0]:
+                break
+            count += 1
+            z0 = hh[0].z + 1e-4
+        solid = kind != "crown" and count % 2 == 1
+        if solid:
+            top_hit = tree.ray_cast(Vector((cx, cy, hi.z + 1)), Vector((0, 0, -1)))
+            outer_top = top_hit[0].z if top_hit[0] else hi.z
+            ceiling = outer_top - size.z * 0.10
+            probe_z = ceiling - size.z * 0.3
+        walls = {}
+        for key, d in (("left", Vector((-1, 0, 0))), ("right", Vector((1, 0, 0))), ("front", Vector((0, -1, 0))), ("back", Vector((0, 1, 0)))):
+            if solid:
+                # (from outside in: the outer wall, then a shell's thickness inside it)
+                start = Vector((cx, cy, probe_z)) + d * max(size.x, size.y) * 2
+                h = tree.ray_cast(start, -d, max(size.x, size.y) * 4)
+                walls[key] = ((h[0] - Vector((cx, cy, probe_z))).length - size.z * 0.08) if h[0] else None
+            else:
+                h = tree.ray_cast(Vector((cx, cy, probe_z)), d, max(size.x, size.y) * 2)
+                walls[key] = (h[0] - Vector((cx, cy, probe_z))).length if h[0] else None
+        return ceiling, walls, solid
+    # (cycle 2: the widest ring can be a plume's: the middle is then refined from the inner walls the rays find,
+    # three times, so it is the middle of the space the head goes into)
+    for _ in range(3):
+        ceiling, walls, solid = measure(cx, cy)
+        if walls["left"] and walls["right"]:
+            cx += (walls["right"] - walls["left"]) / 2
+        if walls["front"] and walls["back"]:
+            cy += (walls["back"] - walls["front"]) / 2
+    ceiling, walls, solid = measure(cx, cy)
     inner_w = (walls["left"] or 0) + (walls["right"] or 0) if walls["left"] and walls["right"] else None
     inner_d = (walls["front"] or 0) + (walls["back"] or 0) if walls["front"] and walls["back"] else None
     # Roblox axes: x = x, y = z, z = y (front is -z in Roblox and -y here; cycle 1 had z = -y: the Cinderforge helm
     # moved the wrong way and the back of the head poked out)
-    r = dict(name=name, cx=(cx - mid.x) / size.x, cz=(cy - mid.y) / size.y, ceiling=(ceiling - mid.z) / size.z,
+    r = dict(name=name, cx=-(cx - mid.x) / size.x, cz=(cy - mid.y) / size.y, ceiling=(ceiling - mid.z) / size.z,
              w=(inner_w / size.x) if inner_w else 0, d=(inner_d / size.y) if inner_d else 0,
              back=(walls["back"] / size.y) if walls["back"] else 0, front=(walls["front"] / size.y) if walls["front"] else 0,
              size=tuple(size))

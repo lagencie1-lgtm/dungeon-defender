@@ -325,6 +325,9 @@ end
 local HelmCentres = require(ReplicatedStorage.Shared.HelmCentres)
 local HEAD_ROOM = 1.06     -- (a helm's inside: this times the head's width and depth)
 local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; beyond, it grows whole)
+local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
+local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
+local ARMOUR_STRETCH = 1.4 -- (body armour is stretched sideways at most this much)
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -344,13 +347,48 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 	local _, size = look:GetBoundingBox()
 	local scale = fit / size[axis or "Y"]
 	-- (headwear, 2026-12-13) at least this wide AND this deep (minWidth: a Vector3, X and Z used)
-	local cavity = typeof(minWidth) == "table" and HelmCentres[own and (modelName .. "_" .. string.lower(skin.Id)) or modelName]
+	local key = own and (modelName .. "_" .. string.lower(skin.Id)) or modelName
+	local cavity = typeof(minWidth) == "table" and (minWidth.body and ArmorCentres[key] or HelmCentres[key])
 	if typeof(minWidth) == "Vector3" then
 		scale = math.max(scale, minWidth.X / size.X, minWidth.Z / size.Z)
 	end
 	look:ScaleTo(look:GetScale() * scale)
 	local box, fitted = look:GetBoundingBox()
-	if cavity then
+	local function stretch(shell, kx, ky, kz)
+		if kx > 1.001 or kx < 0.999 or ky > 1.001 or ky < 0.999 or kz > 1.001 or kz < 0.999 then
+			for _, part in look:GetDescendants() do
+				if part:IsA("BasePart") then
+					local rel = shell:ToObjectSpace(part.CFrame)
+					local p = rel.Position
+					local function along(v)   -- how much this part axis is stretched
+						return math.sqrt((v.X * kx) ^ 2 + (v.Y * ky) ^ 2 + (v.Z * kz) ^ 2)
+					end
+					part.Size = part.Size * Vector3.new(along(rel.RightVector), along(rel.UpVector), along(-rel.LookVector))
+					part.CFrame = shell * CFrame.new(p.X * kx, p.Y * ky, p.Z * kz) * rel.Rotation
+				end
+			end
+		end
+	end
+	if cavity and minWidth.body then
+		-- (gear fit cycles, 2026-12-13) Body armour, made for a person (tall, narrow, a waist) on the Roblox torso
+		-- (a wide short box): it REPLACES the torso, which is hidden under it (giveArmor), so nothing can poke out.
+		-- Its shoulders (art/tripo/armor_centre.py) sit on the top of UpperTorso, and it is grown until it reaches
+		-- down to the hips; then stretched sideways (at most ARMOUR_STRETCH) until its waist covers the tops of the
+		-- legs and its shoulders reach over the middle of the arms. Before, fitted by its whole width, it read as a
+		-- narrow strip on the shirt.
+		local body = minWidth
+		local s = body.span * ARMOUR_DROP / ((cavity.centre.Y - cavity.bottom) * fitted.Y)
+		look:ScaleTo(look:GetScale() * s)
+		box, fitted = look:GetBoundingBox()
+		local kx = math.clamp(math.max(body.hips * 0.95 / (cavity.waist * fitted.X), body.reach / fitted.X), 1, ARMOUR_STRETCH)
+		local kz = math.max(1, body.torso.Z * 1.08 / fitted.Z)
+		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
+		stretch(shell, kx, 1, kz)
+		look:PivotTo(body.top * CFrame.new(0, 0.03 * body.span, 0) * shell:ToObjectSpace(look:GetPivot()))
+		-- (for the sets film's checks: waist over the hips, shoulders over the arms, height over shoulders to hips)
+		look:SetAttribute("ArmourFit", Vector3.new(cavity.waist * fitted.X * kx / body.hips, fitted.X * kx / body.reach,
+			(cavity.centre.Y - cavity.bottom) * fitted.Y / body.span))
+	elseif cavity then
 		-- (PR 33 round 2) Fitted like a Roblox rigid accessory: the shell's INSIDE (art/tripo/helm_centre.py, measured
 		-- with rays) goes round the head. Its inner ceiling sits on the top of the head, its middle over the head's
 		-- middle, and its inner width and depth are made at least HEAD_ROOM times the head's: first by growing the
@@ -363,28 +401,18 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			return w, d
 		end
 		local w, d = inner()
-		local need = math.max(head.X * HEAD_ROOM / w, head.Z * HEAD_ROOM / d, 1)
-		if need > MAX_STRETCH then
-			look:ScaleTo(look:GetScale() * need / MAX_STRETCH)
-			box, fitted = look:GetBoundingBox()
-			w, d = inner()
-		end
+		-- (helm cycle 3, blind judge: hoods too big on small heads, a gap round the face; grown only, never shrunk)
+		-- the whole piece grown OR shrunk until its inside fits the head on its looser side, then stretched on the
+		-- other side (at most MAX_STRETCH; beyond, grown a bit more)
+		local nx, nz = head.X * HEAD_ROOM / w, head.Z * HEAD_ROOM / d
+		local u = math.max(math.min(nx, nz), math.max(nx, nz) / MAX_STRETCH)
+		look:ScaleTo(look:GetScale() * u)
+		box, fitted = look:GetBoundingBox()
+		w, d = inner()
 		local kx = math.max(1, head.X * HEAD_ROOM / w)
 		local kz = math.max(1, head.Z * HEAD_ROOM / d)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
-		if kx > 1.001 or kz > 1.001 then
-			for _, part in look:GetDescendants() do
-				if part:IsA("BasePart") then
-					local rel = shell:ToObjectSpace(part.CFrame)
-					local p = rel.Position
-					local function along(v)   -- how much this part axis is stretched
-						return math.sqrt((v.X * kx) ^ 2 + v.Y ^ 2 + (v.Z * kz) ^ 2)
-					end
-					part.Size = part.Size * Vector3.new(along(rel.RightVector), along(rel.UpVector), along(-rel.LookVector))
-					part.CFrame = shell * CFrame.new(p.X * kx, p.Y, p.Z * kz) * rel.Rotation
-				end
-			end
-		end
+		stretch(shell, kx, 1, kz)
 		-- the shell's inner ceiling on the top of the head (a hair's breadth above it)
 		look:PivotTo(minWidth.top * CFrame.new(0, 0.02 * head.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the inside as a share of the head, width and depth)
@@ -422,6 +450,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 				part:SetAttribute("HeadwearTurn", turn)
 				part:SetAttribute("HeadwearInner", look:GetAttribute("HeadwearInner"))
 			end
+			part:SetAttribute("ArmourFit", look:GetAttribute("ArmourFit"))
 			weld(character, limb, part)
 		end
 	end
@@ -490,10 +519,12 @@ local function headTop(character, head)
 	local y = att and head.CFrame:PointToObjectSpace(att.WorldPosition).Y or head.Size.Y / 2
 	local top = head.CFrame * CFrame.new(0, y, 0)
 	local lift = 0
+	local hairs = {}
 	for _, accessory in character:GetChildren() do
 		local handle = accessory:IsA("Accessory") and accessory:FindFirstChild("Handle")
 		if handle and handle:IsA("BasePart")
 			and (accessory.AccessoryType == Enum.AccessoryType.Hair or handle:FindFirstChild("HairAttachment")) then
+			table.insert(hairs, handle)
 			-- the highest point of the hair's box, measured along the head's up direction
 			local rel = top:ToObjectSpace(handle.CFrame)
 			local s = handle.Size
@@ -503,6 +534,28 @@ local function headTop(character, head)
 			local reach = rel.Y + (math.abs(rel.RightVector.Y) * s.X + math.abs(rel.UpVector.Y) * s.Y
 				+ math.abs(rel.LookVector.Y) * s.Z) / 2
 			lift = math.max(lift, reach)
+		end
+	end
+	-- (helm cycle 3, blind judge: crowns floated on full hair and sank into flat hair; the box's top is not where a
+	-- crown rests) the hair's real surface where the crown's band sits: rays straight down onto the hair only, on a
+	-- ring 0.4 head widths round the head's axis, the median hit. The box top stays the fallback if no ray hits.
+	if #hairs > 0 then
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = hairs
+		local hits = {}
+		local above = head.Size.Y * 3
+		for i = 0, 11 do
+			local a = i * math.pi / 6
+			local from = top * CFrame.new(math.cos(a) * 0.4 * head.Size.X, above, math.sin(a) * 0.4 * head.Size.Z)
+			local hit = workspace:Raycast(from.Position, -top.UpVector * above * 2, params)
+			if hit then
+				table.insert(hits, top:PointToObjectSpace(hit.Position).Y)
+			end
+		end
+		if #hits >= 4 then
+			table.sort(hits)
+			lift = math.max(0, hits[math.ceil(#hits / 2)])
 		end
 	end
 	return top, math.clamp(lift, 0, HAIR_LIFT_MAX * head.Size.Y)
@@ -533,9 +586,26 @@ local function giveArmor(player, character)
 	base, rarity = wornGear(player, "Armor", armorSkin)
 	local armorSize
 	if base and torso then
-		local _, fitted = attachGear(character, torso, "gear_" .. string.lower(base), torso.CFrame, torso.Size.X * 1.22, "X",
-			rarity.Color, armorSkin)
+		-- (body armour replaces the torso: shoulders on UpperTorso's top, down to LowerTorso's bottom, see attachGear)
+		local lowerTorso = character:FindFirstChild("LowerTorso")
+		local arm = character:FindFirstChild("RightUpperArm")
+		local body = lowerTorso and arm and {
+			body = true,
+			top = torso.CFrame * CFrame.new(0, torso.Size.Y / 2, 0),
+			torso = torso.Size,
+			span = torso.Size.Y / 2 - torso.CFrame:PointToObjectSpace(lowerTorso.Position).Y + lowerTorso.Size.Y / 2,
+			hips = lowerTorso.Size.X,
+			reach = torso.Size.X + arm.Size.X,
+		}
+		local armourOn, fitted = attachGear(character, torso, "gear_" .. string.lower(base), torso.CFrame, torso.Size.X * 1.22, "X",
+			rarity.Color, armorSkin, body)
 		armorSize = fitted
+		if armourOn and body then
+			for _, part in { torso, lowerTorso } do
+				part:SetAttribute("ArmourHidden", part:GetAttribute("ArmourHidden") or part.Transparency)
+				part.Transparency = 1
+			end
+		end
 	end
 
 	local bootSkin = GearLooks.Worn(player, "BootSkins", "BootSkin")
@@ -593,6 +663,14 @@ local function giveWeapon(player, character)
 		if old.Name == "HeroWeapon" or old.Name == "HeroHat" or old.Name == "HeroBoot" or old.Name == "HeroAmulet" then
 			rainbowParts[old] = nil
 			old:Destroy()
+		end
+	end
+	-- (a torso hidden under body armour shows again; giveArmor hides it again if armour is still worn)
+	for _, name in { "UpperTorso", "LowerTorso" } do
+		local part = character:FindFirstChild(name)
+		if part and part:GetAttribute("ArmourHidden") then
+			part.Transparency = part:GetAttribute("ArmourHidden")
+			part:SetAttribute("ArmourHidden", nil)
 		end
 	end
 	local helmetWorn = giveArmor(player, character)

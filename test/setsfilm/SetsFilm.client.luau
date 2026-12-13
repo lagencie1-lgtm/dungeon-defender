@@ -117,6 +117,28 @@ local function measure(character, set, avatar)
 		inner and string.format("%.2fx%.2f", inner.X, inner.Z) or "-", ok and "PASS" or "FAIL"))
 end
 
+-- (gear fit cycles, 2026-12-13) body armour replaces the torso (HeroService attachGear): the torso hidden, the
+-- armour's waist over the tops of the legs (0.9+ of the hips' width), its shoulders out to the arms' middles (0.95+),
+-- its shoulders to its lower edge at least the torso's shoulders to hips
+local armourFailures = 0
+local function measureArmour(character, set, avatar)
+	local fit
+	for _, p in character:GetChildren() do
+		if p.Name == "HeroWeapon" and p:GetAttribute("ArmourFit") then
+			fit = p:GetAttribute("ArmourFit")
+		end
+	end
+	local upper, lower = character:FindFirstChild("UpperTorso"), character:FindFirstChild("LowerTorso")
+	local hidden = upper and lower and upper.Transparency >= 1 and lower.Transparency >= 1
+	local ok = fit ~= nil and hidden and fit.X >= 0.9 and fit.Y >= 0.95 and fit.Z >= 1.0
+	if not ok then
+		armourFailures += 1
+	end
+	mark(string.format("armourfit %s %s waist %s reach %s height %s torso %s %s", set.Id, avatar,
+		fit and string.format("%.2f", fit.X) or "-", fit and string.format("%.2f", fit.Y) or "-",
+		fit and string.format("%.2f", fit.Z) or "-", hidden and "hidden" or "SHOWN", ok and "PASS" or "FAIL"))
+end
+
 for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do
 ask("Avatar", avatar)
 await("AvatarReady", 30)
@@ -129,6 +151,7 @@ for _, set in GearLooks.Sets do
 	local root = character:WaitForChild("HumanoidRootPart")
 	local head = character:WaitForChild("Head")
 	measure(character, set, avatar)
+	measureArmour(character, set, avatar)
 	-- (from the open side: the first of 8 directions with nothing in the way for 10 studs, turning the hero to it)
 	local params = RaycastParams.new()
 	params.FilterDescendantsInstances = { character }
@@ -158,9 +181,17 @@ for _, set in GearLooks.Sets do
 	hold(CFrame.lookAt(hc.Position + hc.LookVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
 	mark("set " .. set.Id .. " " .. avatar .. " side")
 	hold(CFrame.lookAt(hc.Position + hc.RightVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
+	-- (the armour: the body straight from the front, a little from above, and from behind-left)
+	local torso = character:FindFirstChild("UpperTorso") or root
+	local tc = torso.CFrame
+	mark("set " .. set.Id .. " " .. avatar .. " body")
+	hold(CFrame.lookAt(tc.Position + tc.LookVector * 6 + tc.UpVector * 1.2 + tc.RightVector * 1.5, tc.Position - tc.UpVector * 0.3), 1.2)
+	mark("set " .. set.Id .. " " .. avatar .. " back")
+	hold(CFrame.lookAt(tc.Position - tc.LookVector * 6 + tc.UpVector * 1.2 - tc.RightVector * 2, tc.Position - tc.UpVector * 0.3), 1.2)
 end
 end
 mark(string.format("helm fit %d failures %s", failures, failures == 0 and "PASS" or "FAIL"))
+mark(string.format("armour fit %d failures %s", armourFailures, armourFailures == 0 and "PASS" or "FAIL"))
 cam.CameraType = Enum.CameraType.Custom
 mark("film end")
 task.wait(1)

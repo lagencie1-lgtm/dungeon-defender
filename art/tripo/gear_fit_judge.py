@@ -28,7 +28,7 @@ SCREEN = (0.30, 0.43, 0.70, 0.76)
 
 ASK = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13 year
 olds on phones. Each row is a different player avatar (different head size, hair, body), each column a different
-camera view (full body, close, straight at the face, from the side). Judge ONLY how well each worn piece FITS the
+camera view (full body, close, straight at the face, from the side, the body from the front, from behind). Judge ONLY how well each worn piece FITS the
 character, as a player would see it on a phone: placed on the right body part, centred, facing the way the body faces,
 the right size for that body part, covering what it should, nothing floating in the air or sunk into the body, no face
 or head poking out through a helmet, no gaps, the same good fit on every avatar.
@@ -51,7 +51,7 @@ def sheets(film, sets_wanted):
     marks = [l.rstrip("\n").split("\t") for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8") if "\t" in l]
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|back)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")
@@ -60,7 +60,7 @@ def sheets(film, sets_wanted):
     for s, avatars in shots.items():
         if sets_wanted and s not in sets_wanted:
             continue
-        views = [v for v in ("full", "close", "face", "side", "back") if any(v in a for a in avatars.values())]
+        views = [v for v in ("full", "close", "face", "side", "body", "back") if any(v in a for a in avatars.values())]
         cw, chh = 260, 214
         sheet = Image.new("RGB", (cw * len(views), chh * len(avatars)), (200, 200, 200))
         for r, (a, vs) in enumerate(avatars.items()):
@@ -88,13 +88,13 @@ def judge(path, runs=3):
 if __name__ == "__main__":
     film, label, wanted = sys.argv[1], sys.argv[2], sys.argv[3:]
     os.makedirs(OUT, exist_ok=True)
-    checks = {}
+    checks, achecks = {}, {}
     for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8"):
-        m = re.search(r"fit (\w+) (\w+) .* (PASS|FAIL)$", l)
+        m = re.search(r"\t(armour)?fit (\w+) (\w+) .* (PASS|FAIL)$", l)
         if m:
-            checks.setdefault(m.group(1), []).append(m.group(3))
+            (achecks if m.group(1) else checks).setdefault(m.group(2), []).append(m.group(4))
     lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')})\n",
-             "| set | checks | head | armor | weapon | head flaws | armor flaws |", "|---|---|---|---|---|---|---|"]
+             "| set | head checks | armor checks | head | armor | weapon | head flaws | armor flaws |", "|---|---|---|---|---|---|---|---|"]
     allres = {}
     for s, path in sheets(film, wanted).items():
         r = judge(path)
@@ -102,9 +102,11 @@ if __name__ == "__main__":
         sc = {k: [x.get(k, 0) for x in r] for k in ("head", "armor", "weapon")}
         ok = checks.get(s, [])
         cs = "%d/%d" % (ok.count("PASS"), len(ok))
+        ao = achecks.get(s, [])
+        acs = "%d/%d" % (ao.count("PASS"), len(ao))
         fl = lambda k: "; ".join(sorted({f for x in r for f in x.get(k + "_flaws", [])}))[:300]
-        lines.append(f"| {s} | {cs} | {sc['head']} | {sc['armor']} | {sc['weapon']} | {fl('head')} | {fl('armor')} |")
-        print("JUDGE", s, cs, json.dumps(sc), "model", r[0]["model"], flush=True)
+        lines.append(f"| {s} | {cs} | {acs} | {sc['head']} | {sc['armor']} | {sc['weapon']} | {fl('head')} | {fl('armor')} |")
+        print("JUDGE", s, cs, acs, json.dumps(sc), "model", r[0]["model"], flush=True)
     with open(os.path.join(OUT, "cycles.md"), "a", encoding="utf-8") as f:
         if os.path.getsize(os.path.join(OUT, "cycles.md")) == 0 if os.path.exists(os.path.join(OUT, "cycles.md")) else True:
             pass

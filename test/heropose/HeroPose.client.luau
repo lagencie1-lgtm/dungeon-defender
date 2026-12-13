@@ -270,16 +270,40 @@ local function measure(track)
 	for m, name in COMBO do
 		local first
 		local slide, lift, peak, peakAt, contact = 0, 0, 0, 0, nil
+		local slideAt = "-"
 		local last
-		for _, f in track do
+		-- a foot may move only while it is in the air (a keyed step): it slides when it moves on the ground. Each
+		-- foot's ground is its lowest point in the move; a run on the ground is measured from where it touched down.
+		local function inMove(f)
 			-- (the first move's first 0.12 s are the step out into the stance: a lifted step, not a slide)
-			if f.move == m and (m > 1 or f.lt >= (HeroMoves.PlantStep and HeroMoves.PlantStep.Time or 0.1) + 0.02) then
+			return f.move == m and (m > 1 or f.lt >= (HeroMoves.PlantStep and HeroMoves.PlantStep.Time or 0.1) + 0.02)
+		end
+		local ground, down = {}, {}
+		for _, f in track do
+			if inMove(f) then
+				for _, side in { "lf", "rf" } do
+					if f[side] then
+						ground[side] = math.min(ground[side] or math.huge, f[side].Y)
+					end
+				end
+			end
+		end
+		for _, f in track do
+			if inMove(f) then
 				first = first or f
 				for _, side in { "lf", "rf" } do
 					if f[side] and first[side] then
-						local d = f[side] - first[side]
-						slide = math.max(slide, Vector3.new(d.X, 0, d.Z).Magnitude)
-						lift = math.max(lift, math.abs(d.Y))
+						lift = math.max(lift, math.abs(f[side].Y - first[side].Y))
+						if f[side].Y - ground[side] < 0.03 then
+							down[side] = down[side] or f[side]
+							local d = f[side] - down[side]
+							local h = Vector3.new(d.X, 0, d.Z).Magnitude
+							if h > slide then
+								slide, slideAt = h, string.format("%s %.3f", side, f.lt)
+							end
+						else
+							down[side] = nil
+						end
 					end
 				end
 				if last and f.tip and last.tip then
@@ -293,8 +317,8 @@ local function measure(track)
 				last = f
 			end
 		end
-		say("MEASURE", name, string.format("footslide %.3f footlift %.3f tipspeedpeak %.1f at %.3f contact %.3f",
-			slide, lift, peak, peakAt, contact or -1))
+		say("MEASURE", name, string.format("footslide %.3f footlift %.3f tipspeedpeak %.1f at %.3f contact %.3f slideat %s",
+			slide, lift, peak, peakAt, contact or -1, slideAt))
 	end
 end
 

@@ -107,23 +107,38 @@ local EASE = {
 -- keyframed clips (Tracks): every joint keyed on its own times, so joints can lead and trail one another (hips first,
 -- then chest, shoulder, elbow, wrist), with smooth curves through the keys. Built once into sorted points per field.
 local SCALARS = { "Drop", "Push", "Shift" }
+-- a foot's step (LStep / RStep: { t, forward, right, up } studs from where it was planted, along the hero's facing
+-- when it planted) and its pivot (LPivot / RPivot: { t, degrees } turned on the spot): kept apart from the pose
+local STEPS = { LStep = "L", RStep = "R", LPivot = "LPivot", RPivot = "RPivot" }
 local function buildTracks(clip)
 	local tracks, length = {}, 0
+	local steps = {}
 	local stance = clip.EndsIn and HeroMoves.Stance[clip.EndsIn]
 	for field, keys in clip.Tracks do
 		local pts = {}
+		local scalar = table.find(SCALARS, field) or field == "LPivot" or field == "RPivot"
 		for _, key in keys do
 			-- ({ t, value } for Drop / Push / Shift, { t, x, y, z } degrees for a joint: { t, 45 } = 45 on x)
-			local v = table.find(SCALARS, field) and key[2] or Vector3.new(key[2] or 0, key[3] or 0, key[4] or 0)
+			local v = scalar and key[2] or Vector3.new(key[2] or 0, key[3] or 0, key[4] or 0)
 			table.insert(pts, { t = key[1], v = v, flat = key.flat })
 			length = math.max(length, key[1])
 		end
 		table.sort(pts, function(x, y)
 			return x.t < y.t
 		end)
-		tracks[field] = pts
+		if STEPS[field] then
+			steps[STEPS[field]] = pts
+		else
+			tracks[field] = pts
+		end
 	end
 	length = clip.Length or length
+	-- (a step ends back home: the clip keys the step back in with a lift; this last key only closes the curve)
+	for _, pts in steps do
+		if pts[#pts].t < length - 1e-6 then
+			table.insert(pts, { t = length, v = typeof(pts[1].v) == "number" and 0 or ZERO, flat = true })
+		end
+	end
 	-- every field ends at the stance (or at rest) when the clip ends
 	local function final(field)
 		local v = stance and stance[field]
@@ -146,7 +161,7 @@ local function buildTracks(clip)
 			table.insert(pts, { t = length, v = final(field), flat = true })
 		end
 	end
-	return tracks, length
+	return tracks, length, next(steps) and steps or nil
 end
 
 -- a track's value at `t`, starting from `start` at t = 0: a cubic curve through the keys (each key's slope from its
@@ -186,8 +201,8 @@ end
 local clips = {}
 for name, clip in HeroMoves.Clips do
 	if clip.Tracks then
-		local tracks, length = buildTracks(clip)
-		clips[name] = { tracks = tracks, length = length, shudder = clip.Shudder, noPlant = clip.NoPlant,
+		local tracks, length, steps = buildTracks(clip)
+		clips[name] = { tracks = tracks, length = length, steps = steps, shudder = clip.Shudder, noPlant = clip.NoPlant,
 			twoHand = clip.TwoHand, aim = clip.Aim, draw = clip.Draw, endsInStance = clip.EndsIn ~= nil }
 		continue
 	end
@@ -318,6 +333,8 @@ local function stateOf(character)
 		follow = {}, -- [joint] = { x, v }
 		dead = false,
 		plant = nil, -- [side] = { pos, foot }: the planted feet
+		stepOff = {}, -- [L / R / LPivot / RPivot] = the step each foot has made from its plant now (see stepNow)
+		stepFrom = {}, stepFromAt = 0,
 		ik = 0, ikVel = 0,
 		phase = math.random() * 10,
 	}
@@ -337,6 +354,7 @@ local function play(st, name, layer)
 	else
 		st.action = { clip = clip, start = clockNow, from = wrapped(st.actionPose), name = name }
 		st.lastMove = clockNow
+		st.stepFrom, st.stepFromAt = table.clone(st.stepOff), clockNow
 	end
 end
 
@@ -472,7 +490,9 @@ function plantFeet(j, stepFrom, scale)
 			if stepFrom and s then
 				step = (stepFrom.LookVector * s[1] + stepFrom.RightVector * s[2]) * scale
 			end
-			feet[side] = { pos = at.Position, foot = foot.CFrame, step = step }
+			-- (bottom: the sole under the foot's middle, the point a heel turns about)
+			feet[side] = { pos = at.Position, foot = foot.CFrame, step = step,
+				bottom = foot.CFrame * Vector3.new(0, -foot.Size.Y / 2, 0) }
 		end
 	end
 	return feet
@@ -486,7 +506,44 @@ local function plantedNow(plant, since)
 	local k = math.clamp(since / HeroMoves.PlantStep.Time, 0, 1)
 	local e = k * k * (3 - 2 * k)
 	local off = plant.step * e + Vector3.new(0, math.sin(math.pi * k) * HeroMoves.PlantStep.Lift, 0)
-	return { pos = plant.pos + off, foot = CFrame.new(off) * plant.foot }
+	return { pos = plant.pos + off, foot = CFrame.new(off) * plant.foot, bottom = plant.bottom and plant.bottom + off }
+end
+
+-- a foot's step now: the move's keyed step (from where the foot was when the move began), or, for a move without
+-- one, a short lifted step back home (a foot left out in front when the next move cut in)
+local STEP_HOME = 0.14
+local function stepNow(st, key, now)
+	local a = st.action
+	local from = st.stepFrom[key]
+	local pts = a and a.clip.steps and a.clip.steps[key]
+	if pts then
+		return sampleTrack(pts, from or (typeof(pts[1].v) == "number" and 0 or ZERO), now - a.start)
+	end
+	if not from then
+		return nil
+	end
+	local k = math.clamp((now - st.stepFromAt) / STEP_HOME, 0, 1)
+	local e = k * k * (3 - 2 * k)
+	if typeof(from) == "number" then
+		return from * (1 - e)
+	end
+	-- (X forward, Y right, Z up)
+	local far = Vector2.new(from.X, from.Y).Magnitude
+	return Vector3.new(from.X * (1 - e), from.Y * (1 - e), from.Z * (1 - e) + math.min(0.2, far * 0.5) * math.sin(math.pi * k))
+end
+
+-- the planted foot moved by its step (studs along the facing at the plant) and turned by its pivot (about the sole
+-- under its middle, so the foot turns on the spot and does not slide)
+local function steppedFoot(plant, off, pivot, facing, scale)
+	if not off and not pivot then
+		return plant
+	end
+	off = off or ZERO
+	local move = (facing.LookVector * off.X + facing.RightVector * off.Y + Vector3.yAxis * off.Z) * scale
+	local about = (plant.bottom or plant.foot.Position) + move
+	local turnAt = CFrame.new(about) * CFrame.Angles(0, math.rad(pivot or 0), 0) * CFrame.new(-about)
+	return { pos = turnAt * (plant.pos + move), foot = turnAt * (CFrame.new(move) * plant.foot),
+		bottom = plant.bottom and about }
 end
 
 -- a two-bone leg reaching a planted ankle: the knee bends in its own plane (solved by halving), the hip turns
@@ -696,6 +753,7 @@ local function animate(st, dt, now)
 			end
 			st.action = nil
 			st.actionPose = emptyPose()
+			st.stepFrom, st.stepFromAt = table.clone(st.stepOff), now
 		end
 	else
 		st.actionPose = emptyPose()
@@ -802,6 +860,15 @@ local function animate(st, dt, now)
 		-- (the front foot steps out into a wide fighting stance only when the feet were free before)
 		st.plant = plantFeet(j, st.ik < 0.05 and root.CFrame or nil, scale)
 		st.plantAt, st.plantYaw, st.plantStart = root.Position, yawNow, now
+		st.plantFacing = CFrame.fromEulerAnglesYXZ(0, yawNow, 0)
+		-- (the feet were read where their step had put them: home is that much back)
+		for side, plant in st.plant do
+			local off = st.stepOff[side]
+			if off and off.Magnitude > 1e-3 then
+				local back = steppedFoot(plant, -off, nil, st.plantFacing, scale)
+				plant.pos, plant.foot, plant.bottom = back.pos, back.foot, back.bottom
+			end
+		end
 	elseif st.plant and not wantPlant and st.ik < 0.02 then
 		st.plant = nil
 	end
@@ -809,6 +876,9 @@ local function animate(st, dt, now)
 	if not st.plant or moving then
 		st.ik, st.ikVel = 0, 0 -- (walking: the walk animation owns the feet at once)
 		st.plant = nil
+	end
+	for _, key in { "L", "R", "LPivot", "RPivot" } do
+		st.stepOff[key] = st.plant and stepNow(st, key, now) or nil
 	end
 	if st.ik > 0 then
 		-- (the hips stay low enough for the planted legs to reach their feet)
@@ -953,7 +1023,8 @@ local function animate(st, dt, now)
 			-- planted feet: while a move or the ready stance plays standing still, each foot stays where it stood
 			local plant = st.plant and st.plant[side]
 			if plant and ankle and st.ik > 0.001 then
-				local ih, ik, ia = plantedLeg(st, root, j.Root, rootT, hip, knee, ankle, plantedNow(plant, now - st.plantStart))
+				local ih, ik, ia = plantedLeg(st, root, j.Root, rootT, hip, knee, ankle, steppedFoot(plantedNow(plant, now - st.plantStart),
+					st.stepOff[side], st.stepOff[side .. "Pivot"], st.plantFacing or root.CFrame, scale))
 				local w = math.min(st.ik, 1)
 				hipD, kneeD, ankleD = hipD:Lerp(ih, w), kneeD:Lerp(ik, w), ankleD:Lerp(ia, w)
 			end

@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 6,
+  "weight": 5,
+  "arc": 6,
+  "settle": 5,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, turn the hips about 15\u00b0 away from the enemy and bend the rear knee another 15\u00b0. By 0.07 s, plant the lead foot half a foot-length toward the enemy, bend the lead knee another 15\u00b0, and turn the hips back toward the enemy so the body drives the thrust.",
+   "At 0.07 s, straighten the right elbow another 20\u00b0 and pitch the staff head up about 10\u00b0 at the wrist so the shaft aims straight at the enemy at chest height. From 0.07 to 0.10 s, lift the left upper arm about 25\u00b0 and open the left wrist about 20\u00b0 to show a pushing palm above the shaft.",
+   "From 0.17 to 0.27 s, bend the right elbow back about 25\u00b0 and lower the right shoulder about 15\u00b0 while keeping the staff head aimed forward. From 0.27 to 0.50 s, ease the staff up about 30\u00b0 into its diagonal ready pose as the left elbow softens and the hips rise."
+  ]
+ },
+ "castLeft": {
+  "readability": 4,
+  "weight": 3,
+  "arc": 3,
+  "settle": 3,
+  "match": 3,
+  "fixes": [
+   "At 0.07 s, rotate the left shoulder 25\u201330\u00b0 toward the enemy, open the elbow another 35\u201345\u00b0, and extend the wrist 15\u201320\u00b0 so the palm faces the enemy. Get the palm beyond the hat and torso silhouette in the phone view, then hold that contact shape through 0.10 s.",
+   "At 0.03 s, bend both knees another 10\u00b0 and turn the hips 10\u00b0 away from the enemy. By 0.07 s, plant the left foot half a shoe length forward, turn the hips 20\u00b0 into the cast, and bend the lead knee another 15\u00b0 as the pelvis shifts over it.",
+   "At 0.07 s, extend the right shoulder 30\u00b0 behind the ribs and rotate the forearm about 25\u00b0 to carry the staff behind the torso on a diagonal, with the crystal high and the butt low. Let it travel another 10\u00b0 back by 0.17 s, then ease the shoulder and staff back to guard by 0.40 s. Remove the second staff swing at 0.50 s."
+  ]
+ },
+ "raise": {
+  "readability": 4,
+  "weight": 5,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "Move the crouch to 0.03 s and the overhead contact to 0.07 s. At 0.03 s, drop the hips, add about 20\u00b0 of bend at both knees, and hinge the torso forward 15\u00b0. By 0.07 s, drive the hips up and straighten the knees about 15\u00b0 to power the lift.",
+   "At 0.07 s, lift the free upper arm about 45\u00b0 and open that elbow about 20\u00b0 so the free hand clears the hat in the phone view. Lift the staff-side elbow about 25\u00b0 and roll the forearm to bring the shaft nearly horizontal above the hat. From 0.07 to 0.17 s, rotate the staff tip up and outward about 45\u00b0 in one continuous sweep.",
+   "From 0.17 to 0.50 s, keep both hands overhead and let the elbows soften about 10\u00b0 through the hold. From 0.50 to 0.80 s, lower both upper arms about 60\u00b0 and guide the staff down beside the body, ending with the shaft within 10\u00b0 of vertical. Ease the shoulder and wrist motion into the final pose."
+  ]
+ },
+ "slam": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 4,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift both upper arms about 40\u00b0 and lean the chest back 15\u00b0. Close the free hand around the shaft above the main grip. Angle the staff about 30\u00b0 off vertical so the two-handed overhead pose clears the hat in the phone view.",
+   "At 0.07 s, plant the staff butt on the ground just ahead of the lead foot. Hinge the torso forward 30\u00b0 at the hips, bend the lead knee another 20\u00b0, and drop both shoulders about 45\u00b0 from the wind-up. Keep both hands on the shaft and leave it about 15\u00b0 off vertical at contact.",
+   "From 0.07 to 0.17 s, keep the staff butt planted and hinge another 10\u00b0 at the hips. Start straightening the lead knee and torso by 0.27 s, then release the upper grip around 0.40 s and ease the staff upright by 0.55 s."
+  ]
+ }
+}

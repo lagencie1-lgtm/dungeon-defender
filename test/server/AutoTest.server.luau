@@ -1313,6 +1313,23 @@ step("hero moves: joint limits, short way, contact time", function()
 				end
 			end
 			assert(type(clip.ContactAt) == "number", name .. ": a keyframed clip names its hit time (ContactAt)")
+			-- a keyed step (LStep / RStep: forward, right, up studs): a short step that never goes under the ground and
+			-- comes back home by the end of the move (the ready stance stands on the plant)
+			for _, field in { "LStep", "RStep" } do
+				local keys = clip.Tracks[field]
+				if keys then
+					for i, k in keys do
+						if math.abs(k[2] or 0) > 1.5 or math.abs(k[3] or 0) > 0.8 or (k[4] or 0) < 0 or (k[4] or 0) > 0.5 then
+							table.insert(problems, string.format("%s %s key %d steps too far (%s, %s, %s)", name, field, i,
+								tostring(k[2]), tostring(k[3]), tostring(k[4])))
+						end
+					end
+					local e = keys[#keys]
+					if math.abs(e[2] or 0) + math.abs(e[3] or 0) + math.abs(e[4] or 0) > 1e-3 or e[1] > (clip.Length or 0) - 0.05 then
+						table.insert(problems, string.format("%s %s does not come home before the move ends", name, field))
+					end
+				end
+			end
 		end
 		for i, key in list do
 			if not key.hold then

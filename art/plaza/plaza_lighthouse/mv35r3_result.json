@@ -1,0 +1,27 @@
+{
+ "id": "plaza_lighthouse",
+ "label": "mv35r3",
+ "tris": 11408,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The upper windows look fused from the front and leave a stranded half-arch in the phone view. Remove the orphaned trim and rebuild one complete upper window and one lower side window, spaced far enough apart to read cleanly as the camera rotates.",
+  "The beacon looks like dull yellow glass at phone size. Paint a bright honey-yellow center with amber edges, and darken the mullions so the lantern reads as lit even in full sun.",
+  "The masonry reads as smooth orange clay, with murky gray-green shadows on the phone view. Paint broad cream highlights on sun-facing stone edges, use warmer shadows in the joints, and vary the stone tones subtly in large patches that survive downscaling.",
+  "The lantern reads as dull yellow glass at phone size, weakening the lighthouse's main landmark cue. Paint a pale gold core with amber edges and darken the mullions so the lit panes read from every angle.",
+  "The upper windows look broken as the tower rotates. The paired arches crowd each other and a blind arch trails into a stray stone foot. Rebuild that band with complete, evenly spaced openings and remove the stray trim.",
+  "The stone courses blur into broad peach bands, especially on the back. Break up the long rows with staggered joints, add a few broad hand-painted facets per block, and reserve the brightest edge highlights for the balcony and doorway."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

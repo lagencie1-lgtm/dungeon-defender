@@ -1,0 +1,24 @@
+{
+ "id": "plaza_counter",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.0,
+  "shape": 7.0,
+  "paint": 5.7,
+  "fit": 7.0
+ },
+ "avg": 6.67,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "The wood reads as broad orange slabs, especially on the tabletop. Paint two or three bold grain strokes per board and deepen the plank seams so the construction reads on a phone.",
+  "The rope wraps look like soft lumps from several angles. Define the diagonal twist with broader grooves and keep a clean gap between the two coils.",
+  "The scale pans merge with the beam and near posts from oblique views, and the brass is too close to the wood in color. Raise the scale on a taller stem and give the pan rims bright yellow-gold highlights so the trade symbol reads at a glance.",
+  "At the gameplay angle, the gold scale blends into the orange countertop. Darken the pan interiors and undersides, add a crisp highlight along the rims, and shift the tabletop toward a less saturated honey brown so the trade symbol reads at a glance.",
+  "The wood reads as softly shaded plastic. Paint broad grain strokes that follow each plank, sharpen the highlights on the worn edges, and keep the darkest values in the joints. Check that the grain still reads at phone size.",
+  "The scale pans and struts look lumpy in the turntable, especially from the ends where they overlap the corner posts. Give both pans a consistent rim thickness, straighten the struts, and raise the whole scale slightly above the post tops."
+ ]
+}

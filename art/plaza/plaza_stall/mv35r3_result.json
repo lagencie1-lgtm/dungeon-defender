@@ -1,0 +1,27 @@
+{
+ "id": "plaza_stall",
+ "label": "mv35r3",
+ "tris": 11372,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "shape": 5.7,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The scalloped canvas hangs on the back, while the customer-facing edge reads as a bare beam. Move the four alternating teal-and-cream scallops to the counter side and make them deep enough to read from the phone camera.",
+  "The empty counter gets squeezed between thick posts and a busy base. Slim the front posts, give the display surface more depth toward the customer, and tuck the stacked crates against one side so listed items have a clear stage.",
+  "The timber and sandstone blur into the same orange-beige mass, especially under the roof. Paint the wood with broad amber grain and crisp worn edges, shift the stone toward pale sand, and replace the muddy shelf shadows with a clean, cooler tone.",
+  "The scalloped valance is on the back, leaving a straight timber beam across the customer-facing side. Move the four scallops to the low front edge so the canvas gives the stall its signature silhouette from the game camera.",
+  "The awning dominates the phone view, and the shelves recede into shadow. Bring the upper shelf forward and give it a light-painted lip so a featured item reads clearly beneath the canopy.",
+  "The shaded wood turns muddy brown, and the canvas looks airbrushed. Paint broader warm highlights on the beam faces, keep the undersides a cleaner terracotta, and give each canvas stripe one broad fold highlight with a crisp seam."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

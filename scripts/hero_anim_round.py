@@ -4,6 +4,7 @@ scores 9 or more.
 
   python scripts/hero_anim_round.py target <dir> <ref.png>      paints <dir>/target_<move>.png per move (ref: a side frame)
   python scripts/hero_anim_round.py judge  <dir> <capture dir> <label>    scores every move, appends to <dir>/scores.md
+  python scripts/hero_anim_round.py ab     <dir> <capture A> <capture B> <label>   blind A/B per move
   python scripts/hero_anim_round.py sheet  <dir> <before dir> <now dir> <label>   target | before | now per move
 
 Codex model and effort come from art/tripo/pipeline.py (gpt-6.2-sol, medium); every score line names the model.
@@ -98,6 +99,40 @@ def judge(d, cap, label):
     json.dump({k: v[1] for k, v in rows.items()}, open(os.path.join(d, "judge_%s.json" % label), "w"), indent=1)
 
 
+AB = """You compare two versions of a sword attack animation in a Roblox game for 9-13 year olds played on phones.
+Picture 1: the TARGET key poses for the move, painted by an animator. The move is: {what}.
+Pictures 2 and 3: version X, three-quarter front view and the game's own phone camera (time after the press above
+each frame). Pictures 4 and 5: version Y, the same views.
+For each of readability, weight, arc, settle and match-to-target say which version is better (X, Y or same), then
+give an overall pick and one sentence why.
+Reply with JSON only: {{"readability": "X|Y|same", "weight": "...", "arc": "...", "settle": "...", "match": "...",
+"overall": "X|Y|same", "why": "..."}}"""
+
+
+def ab(d, a_dir, b_dir, label):
+    """blind A/B: which of two captures is better per move (the order is shuffled; the log says which was which)"""
+    import random
+    lines = []
+    for move, what in MOVES.items():
+        pair = [("A", a_dir), ("B", b_dir)]
+        random.shuffle(pair)
+        imgs = [os.path.join(d, "target_%s.png" % move)]
+        for _, cap in pair:
+            imgs += [os.path.join(cap, "strip_front_%s.png" % move), os.path.join(cap, "strip_game_%s.png" % move)]
+        model, text = pipeline.codex_text(AB.format(what=what), imgs, pipeline.JUDGE_MODEL)
+        m = re.search(r"\{.*\}", text, re.S)
+        g = json.loads(m.group(0)) if m else {"raw": text}
+        name = {"X": pair[0][0], "Y": pair[1][0], "same": "same"}
+        picks = {k: name.get(v, v) for k, v in g.items() if k != "why"}
+        lines.append("| %s | %s | %s | %s | %s | %s | **%s** | %s |" % (move, picks.get("readability"), picks.get("weight"),
+                     picks.get("arc"), picks.get("settle"), picks.get("match"), picks.get("overall"), g.get("why", "")))
+        print(move, picks, g.get("why", "")[:200])
+    with open(os.path.join(d, "scores.md"), "a", encoding="utf-8") as f:
+        f.write("\n## %s (%s): blind A/B, A = %s, B = %s\n\n| move | readability | weight | arc | settle | match | overall | why |\n"
+                "|---|---|---|---|---|---|---|---|\n" % (label, time.strftime("%Y-%m-%d %H:%M"), os.path.basename(a_dir), os.path.basename(b_dir)))
+        f.write("\n".join(lines) + "\n\nJudge: %s, effort %s; the order X/Y was shuffled per move.\n" % (pipeline.JUDGE_MODEL, pipeline.EFFORT))
+
+
 def sheet(d, before, now, label):
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("arialbd.ttf", 26)
@@ -136,5 +171,7 @@ if __name__ == "__main__":
         target(os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]))
     elif cmd == "judge":
         judge(os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]), sys.argv[4])
+    elif cmd == "ab":
+        ab(os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]), os.path.abspath(sys.argv[4]), sys.argv[5])
     elif cmd == "sheet":
         sheet(os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]), os.path.abspath(sys.argv[4]), sys.argv[5])

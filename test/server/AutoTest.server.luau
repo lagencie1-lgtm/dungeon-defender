@@ -1296,7 +1296,8 @@ end)
 -- sword contact within 0.07 s of the press because the server hits at once). Shoulders may reach 180 (arm overhead).
 step("hero moves: joint limits, short way, contact time", function()
 	local HeroMoves = require(game:GetService("ReplicatedStorage").Shared.HeroMoves)
-	local JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "LShoulder", "LElbow", "RHip", "RKnee", "LHip", "LKnee" }
+	local JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist", "RHip", "RKnee",
+		"LHip", "LKnee" }
 	local problems = {}
 	for name, clip in HeroMoves.Clips do
 		local last = {}

@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm 20\u201325\u00b0 farther out from the ribs and open the right elbow about 15\u00b0. Put the fist just above and outside the right shoulder so the blade clears the head silhouette in the phone view.",
+   "At 0.07 s, plant the left foot ahead and slightly left, bend the left knee about 30\u00b0, and turn the pelvis 20\u201325\u00b0 toward the lead leg. Sweep the right upper arm about 30\u00b0 across the chest so the fist reaches the torso centerline with the blade pointing 20\u201330\u00b0 below horizontal.",
+   "Hold contact through 0.10 s. By 0.17 s, turn the chest another 10\u201315\u00b0 left and carry the right fist down to the left hip with the lead knee still bent. From 0.27 to 0.50 s, ease the chest back toward neutral and open the lead knee about 15\u00b0 as the right elbow lifts the blade into guard."
+  ]
+ },
+ "slashLeft": {
+  "readability": 6,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, turn the pelvis about 15\u00b0 toward the hero\u2019s left, bend both knees another 15\u00b0, and bring the right fist across to the left hip. By 0.07 s, plant the right foot half a foot-length forward and to the right, and rotate the pelvis about 25\u00b0 back to the right into the lunge.",
+   "At 0.07 s, open the right elbow about 20\u00b0 and angle the blade 30\u201340\u00b0 above horizontal, with the tip clear of the head in the phone view. From 0.10 to 0.17 s, raise the right upper arm another 15\u00b0 toward the hero\u2019s right and extend the left arm outward about 20\u00b0 for balance.",
+   "From 0.17 to 0.27 s, soften the right elbow by about 15\u00b0 and lower the sword shoulder about 10\u00b0 so the blade stops climbing. From 0.27 to 0.50 s, ease the pelvis back toward guard by about 20\u00b0 and straighten the lead knee by about 15\u00b0 while the sword returns upright."
+  ]
+ },
+ "chop": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 4,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, raise both upper arms about 25\u00b0 and bend the lead elbow another 20\u00b0. Bring the free hand across onto the lower hilt and keep it there through recovery. Angle the blade about 35\u00b0 above horizontal so it clears the hair in the phone view.",
+   "At 0.07 s, shift the pelvis toward the lead foot, bend the lead knee about 25\u00b0 more, and pitch the torso forward about 15\u00b0 at the hips. Extend both elbows about 25\u00b0 from the wind-up so the blade reaches forward near horizontal at contact, then rotate it down another 35\u201345\u00b0 by 0.17 s for the low finish.",
+   "From 0.27 to 0.60 s, ease the lead knee about 20\u00b0 toward straight and bring the torso upright about 15\u00b0. Start bending both elbows around 0.40 s and add about 25\u00b0 of flexion through 0.60 s, drawing the hilt toward the waist as the blade rises into guard."
+  ]
+ }
+}

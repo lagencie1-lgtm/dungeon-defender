@@ -24,6 +24,8 @@ local JOINTS = {
 	RElbow = { "RightLowerArm", "RightElbow" },
 	LShoulder = { "LeftUpperArm", "LeftShoulder" },
 	LElbow = { "LeftLowerArm", "LeftElbow" },
+	RWrist = { "RightHand", "RightWrist" },
+	LWrist = { "LeftHand", "LeftWrist" },
 	RHip = { "RightUpperLeg", "RightHip" },
 	RKnee = { "RightLowerLeg", "RightKnee" },
 	RAnkle = { "RightFoot", "RightAnkle" },
@@ -31,7 +33,8 @@ local JOINTS = {
 	LKnee = { "LeftLowerLeg", "LeftKnee" },
 	LAnkle = { "LeftFoot", "LeftAnkle" },
 }
-local POSE_JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "LShoulder", "LElbow", "RHip", "RKnee", "LHip", "LKnee" }
+local POSE_JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist", "RHip", "RKnee",
+	"LHip", "LKnee" }
 local ZERO = Vector3.zero
 local RAD = math.pi / 180
 -- the animation clock: the sum of every frame's time. Tests (test/heropose) can step it by hand with the workspace
@@ -103,12 +106,16 @@ local clips = {}
 for name, clip in HeroMoves.Clips do
 	local keys = {}
 	local last = emptyPose()
-	for _, key in clip.Keys do
+	for i, key in clip.Keys do
 		local pose = key.hold and last or poseFromKey(key)
+		if i == #clip.Keys and clip.EndsIn and HeroMoves.Stance[clip.EndsIn] then
+			pose = poseFromKey(HeroMoves.Stance[clip.EndsIn]) -- (ends in the ready stance)
+		end
 		table.insert(keys, { t = key.t, ease = EASE[key.ease or "inout"] or EASE.inout, pose = pose })
 		last = pose
 	end
-	clips[name] = { keys = keys, length = keys[#keys].t, shudder = clip.Shudder }
+	clips[name] = { keys = keys, length = keys[#keys].t, shudder = clip.Shudder, noPlant = clip.NoPlant,
+		endsInStance = clip.EndsIn ~= nil }
 end
 
 -- the pose of a clip `t` seconds after it started from pose `from`; second value true once it has ended
@@ -215,6 +222,8 @@ local function stateOf(character)
 		yaw = nil,
 		follow = {}, -- [joint] = { x, v }
 		dead = false,
+		plant = nil, -- [side] = { pos, foot }: the planted feet
+		ik = 0, ikVel = 0,
 		phase = math.random() * 10,
 	}
 	states[character] = st
@@ -340,6 +349,77 @@ local function turn(v) -- degrees → rotation
 	return CFrame.fromEulerAnglesYXZ(v.X * RAD, v.Y * RAD, v.Z * RAD)
 end
 
+local plantFeet, plantedLeg
+-- where each foot stands now: the ankle joint and the foot's turn, in the world
+function plantFeet(j, stepFrom, scale)
+	local feet = {}
+	for _, side in { "R", "L" } do
+		local ankle = j[side .. "Ankle"]
+		local foot = ankle and ankle:IsA("Motor6D") and ankle.Part1 or (ankle and ankle.Parent)
+		if foot and foot:IsA("BasePart") then
+			local at = foot.CFrame * c1(ankle)
+			local step = Vector3.zero
+			local s = HeroMoves.PlantStep[side]
+			if stepFrom and s then
+				step = (stepFrom.LookVector * s[1] + stepFrom.RightVector * s[2]) * scale
+			end
+			feet[side] = { pos = at.Position, foot = foot.CFrame, step = step }
+		end
+	end
+	return feet
+end
+
+-- the planted foot now: on its way out into the stance (a short step, lifted in an arc), then still
+local function plantedNow(plant, since)
+	if plant.step.Magnitude < 1e-3 then
+		return plant
+	end
+	local k = math.clamp(since / HeroMoves.PlantStep.Time, 0, 1)
+	local e = k * k * (3 - 2 * k)
+	local off = plant.step * e + Vector3.new(0, math.sin(math.pi * k) * HeroMoves.PlantStep.Lift, 0)
+	return { pos = plant.pos + off, foot = CFrame.new(off) * plant.foot }
+end
+
+-- a two-bone leg reaching a planted ankle: the knee bends in its own plane (solved by halving), the hip turns
+-- the leg the shortest way onto the target, the ankle keeps the foot as it stood. Returns hip, knee and ankle
+-- changes on top of what the animator put there this frame.
+function plantedLeg(st, root, rootJoint, rootT, hip, knee, ankle, plant)
+	local lowerTorso = root.CFrame * c0(rootJoint) * rootT * c1(rootJoint):Inverse()
+	local hipPivot = lowerTorso * c0(hip)
+	local p = hipPivot:PointToObjectSpace(plant.pos)
+	local c1h, c0k, c1k, c0a = c1(hip):Inverse(), c0(knee), c1(knee):Inverse(), c0(ankle)
+	local function ankleAt(bend)
+		return (c1h * c0k * CFrame.Angles(bend, 0, 0) * c1k * c0a).Position
+	end
+	local want = p.Magnitude
+	local lo, hi = -2.6, 0 -- the knee bends backwards (negative X)
+	if ankleAt(0).Magnitude <= want then
+		lo = 0
+	else
+		for _ = 1, 18 do
+			local mid = (lo + hi) / 2
+			if ankleAt(mid).Magnitude < want then
+				lo = mid
+			else
+				hi = mid
+			end
+		end
+	end
+	local bend = (lo + hi) / 2
+	local v = ankleAt(bend)
+	local axis = v:Cross(p)
+	local hipT = CFrame.identity
+	if axis.Magnitude > 1e-6 then
+		local angle = math.acos(math.clamp(v.Unit:Dot(p.Unit), -1, 1))
+		hipT = CFrame.fromAxisAngle(axis.Unit, angle)
+	end
+	local kneeT = CFrame.Angles(bend, 0, 0)
+	local lowerLeg = hipPivot * hipT * c1h * c0k * kneeT * c1k
+	local anklePivot = lowerLeg * c0a
+	local ankleT = (anklePivot:Inverse() * plant.foot * c1(ankle)).Rotation
+	return baseOf(st, hip):Inverse() * hipT, baseOf(st, knee):Inverse() * kneeT, baseOf(st, ankle):Inverse() * ankleT
+end
+
 local function animate(st, dt, now)
 	local character = st.character
 	local root = character:FindFirstChild("HumanoidRootPart")
@@ -363,7 +443,12 @@ local function animate(st, dt, now)
 		local pose, done = sample(st.action.clip, st.action.from, now - st.action.start)
 		st.actionPose = pose
 		if done and not st.dead then
+			if st.action.clip.endsInStance then
+				-- (the clip ended in the stance pose: the stance takes over at full strength, no dip)
+				st.stance, st.stanceVel = 1, 0
+			end
 			st.action = nil
+			st.actionPose = emptyPose()
 		end
 	else
 		st.actionPose = emptyPose()
@@ -452,6 +537,33 @@ local function animate(st, dt, now)
 	local drop = pose.Drop * scale
 	local push = pose.Push * scale
 
+	-- planted feet (IK): on while a move or the ready stance plays and the hero stands on the ground; the feet are
+	-- pinned where they stood when it began. Off (eased) when the hero walks, jumps or falls.
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local grounded = humanoid and humanoid.FloorMaterial ~= Enum.Material.Air
+	local wantPlant = (st.action ~= nil or st.stance > 0.05) and not moving and grounded and not st.dead
+		and not (st.action and st.action.clip.noPlant)
+	local yawNow = math.atan2(-look.X, -look.Z)
+	if wantPlant and (not st.plant or (root.Position - st.plantAt).Magnitude > 1.5 * scale
+		or math.abs((yawNow - st.plantYaw + math.pi) % (2 * math.pi) - math.pi) > math.rad(25)) then
+		-- (new plant: at the start, or after the hero was pushed or turned to a new target)
+		-- (the front foot steps out into a wide fighting stance only when the feet were free before)
+		st.plant = plantFeet(j, st.ik < 0.05 and root.CFrame or nil, scale)
+		st.plantAt, st.plantYaw, st.plantStart = root.Position, yawNow, now
+	elseif st.plant and not wantPlant and st.ik < 0.02 then
+		st.plant = nil
+	end
+	st.ik, st.ikVel = springStep(st.ik, st.ikVel, (st.plant and wantPlant) and 1 or 0, 9, 1, dt)
+	if not st.plant or moving then
+		st.ik, st.ikVel = 0, 0 -- (walking: the walk animation owns the feet at once)
+		st.plant = nil
+	end
+	if st.ik > 0 then
+		-- (the hips stay low enough for the planted legs to reach their feet)
+		local floor = HeroMoves.PlantStep.MinDrop * scale * math.min(st.ik, 1)
+		drop = math.max(drop, floor)
+	end
+
 	-- the knock-out fall: the whole body tips over backwards on the (anchored) root part, about a line under the
 	-- hips at the height of half the body's depth, so it lies on its back on the ground. Turning the Root joint
 	-- instead did not tip the body once the hero was dead (upgraded joints, 2026-11-25). Only this computer's view.
@@ -479,8 +591,10 @@ local function animate(st, dt, now)
 		root.CFrame = CFrame.new(pivot) * CFrame.fromAxisAngle(base.RightVector, pose.Fall * st.fallScale * RAD)
 			* CFrame.new(-pivot) * base
 	end
-	write(st, j.Root, CFrame.new(0, -drop, -push) * turn(pose.Root))
-	for _, name in { "Waist", "Neck", "RShoulder", "RElbow", "LShoulder", "LElbow" } do
+	local rootDelta = CFrame.new(0, -drop, -push) * turn(pose.Root)
+	local rootT = baseOf(st, j.Root) * rootDelta
+	write(st, j.Root, rootDelta)
+	for _, name in { "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist" } do
 		if j[name] then
 			write(st, j[name], turn(pose[name]))
 		end
@@ -516,10 +630,20 @@ local function animate(st, dt, now)
 				end
 			end
 			local a = (lo + hi) / 2
-			write(st, hip, CFrame.fromEulerAnglesYXZ(hipTurn.X + a + back, hipTurn.Y, hipTurn.Z - pose.Root.Z * RAD))
-			write(st, knee, CFrame.fromEulerAnglesYXZ(kneeTurn.X - 2 * a, kneeTurn.Y, kneeTurn.Z))
+			local hipD = CFrame.fromEulerAnglesYXZ(hipTurn.X + a + back, hipTurn.Y, hipTurn.Z - pose.Root.Z * RAD)
+			local kneeD = CFrame.fromEulerAnglesYXZ(kneeTurn.X - 2 * a, kneeTurn.Y, kneeTurn.Z)
+			local ankleD = CFrame.Angles(a + lunge, 0, 0)
+			-- planted feet: while a move or the ready stance plays standing still, each foot stays where it stood
+			local plant = st.plant and st.plant[side]
+			if plant and ankle and st.ik > 0.001 then
+				local ih, ik, ia = plantedLeg(st, root, j.Root, rootT, hip, knee, ankle, plantedNow(plant, now - st.plantStart))
+				local w = math.min(st.ik, 1)
+				hipD, kneeD, ankleD = hipD:Lerp(ih, w), kneeD:Lerp(ik, w), ankleD:Lerp(ia, w)
+			end
+			write(st, hip, hipD)
+			write(st, knee, kneeD)
 			if ankle then
-				write(st, ankle, CFrame.Angles(a + lunge, 0, 0))
+				write(st, ankle, ankleD)
 			end
 		end
 	end
@@ -557,6 +681,9 @@ end)
 _G.HeroAnimTest = {
 	clock = function()
 		return clockNow
+	end,
+	state = function(character)
+		return states[character]
 	end,
 	play = function(character, name)
 		play(stateOf(character), name, "action")

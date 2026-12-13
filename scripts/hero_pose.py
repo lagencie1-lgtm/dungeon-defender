@@ -43,7 +43,10 @@ def capture(out):
     os.makedirs(frames, exist_ok=True)
     place = os.path.join(ROOT, "tools", "htd-heropose.rbxl")
     os.makedirs(os.path.dirname(place), exist_ok=True)
-    subprocess.run([ROJO, "build", os.path.join(ROOT, "test", "heropose.project.json"), "-o", place], check=True)
+    if "--no-build" not in sys.argv:   # (--no-build: film a place built earlier, e.g. from an older HeroAnim)
+        subprocess.run([ROJO, "build", os.path.join(ROOT, "test", "heropose.project.json"), "-o", place], check=True)
+    if "--build-only" in sys.argv:
+        raise SystemExit(0)
     plugins = os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Plugins")
     shutil.copy(os.path.join(ROOT, "test", "heropose", "HTD_HeroPose.plugin.lua"), os.path.join(plugins, "HTD_HeroPose.lua"))
     studio = sorted(glob.glob(os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Versions\*\RobloxStudioBeta.exe")), key=os.path.getmtime)[-1]
@@ -86,7 +89,7 @@ def capture(out):
                 if "[HEROPOSE] CALIB" in ln:
                     rect = calibrate(grab(title))
                     print("game view in the window:", rect, flush=True)
-                if "MEASURE" in ln or "TIP" in ln:
+                if "MEASURE" in ln or "TIP" in ln or "FEET" in ln:
                     numbers.append(ln.split("[HEROPOSE] ", 1)[1])
                 if "[HEROPOSE] DONE" in ln:
                     done = True
@@ -105,7 +108,7 @@ def grab(title):
     from PIL import Image
     tmp = os.path.join(ROOT, "tools", "_heropose_grab.png")
     activate(title)
-    r = subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "gdigrab", "-i", "title=" + title, "-frames:v", "1", tmp])
+    r = subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "gdigrab", "-draw_mouse", "0", "-i", "title=" + title, "-frames:v", "1", tmp])
     if r.returncode != 0 or not os.path.exists(tmp):
         return None
     im = Image.open(tmp).convert("RGB")
@@ -120,9 +123,14 @@ def activate(title):
     """bring the Studio window to the front once (gdigrab records the screen area: a window over it would show)"""
     if _active.get(title):
         return
-    subprocess.run(["powershell", "-NoProfile", "-Command",
-                    "(New-Object -ComObject WScript.Shell).AppActivate('%s') | Out-Null" % title.replace("'", "''")])
-    time.sleep(0.5)
+    # maximised: the emulated phone screen is drawn as large as the window allows (605x279 in a normal window)
+    ps = ("Add-Type -Name W -Namespace U -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool "
+          "ShowWindow(System.IntPtr h, int c); [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(System.IntPtr h);'; "
+          "$p = Get-Process RobloxStudioBeta | Where-Object { $_.MainWindowTitle -eq '%s' } | Select-Object -First 1; "
+          "if ($p) { [U.W]::ShowWindow($p.MainWindowHandle, 3) | Out-Null; [U.W]::SetForegroundWindow($p.MainWindowHandle) | Out-Null }"
+          % title.replace("'", "''"))
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps])
+    time.sleep(2)
     _active[title] = True
 
 
@@ -149,10 +157,16 @@ def frames_of(out, view):
 def crop_box(out, view, names, pad=0.25, aspect=0.8):
     """one crop for all these frames (so the hero does not jump): the union of the hero's boxes, padded"""
     boxes = json.load(open(os.path.join(out, "boxes.json")))
-    x0 = min(boxes[n][0] for n in names if n in boxes)
-    y0 = min(boxes[n][1] for n in names if n in boxes)
-    x1 = max(boxes[n][2] for n in names if n in boxes)
-    y1 = max(boxes[n][3] for n in names if n in boxes)
+    got = [boxes[n] for n in names if n in boxes]
+    # (a robust union: the 10th and 90th percentile of each edge, clamped to the view; a part far off screen in
+    # one frame made the crop the whole frame)
+    def pct(vals, q):
+        vals = sorted(vals)
+        return vals[min(len(vals) - 1, int(q * len(vals)))]
+    x0 = max(0, pct([g[0] for g in got], 0.1))
+    y0 = max(0, pct([g[1] for g in got], 0.1))
+    x1 = min(1, pct([g[2] for g in got], 0.9))
+    y1 = min(1, pct([g[3] for g in got], 0.9))
     return x0, y0, x1, y1
 
 
@@ -166,10 +180,11 @@ def sheets(out):
         W, H = Image.open(fr[0][3]).size
         names = [os.path.basename(p)[:-4] for *_, p in fr]
         x0, y0, x1, y1 = crop_box(out, view, names)
-        cx, cy = (x0 + x1) / 2 * W, (y0 + y1) / 2 * H
-        h = max((y1 - y0) * H, (x1 - x0) * W / 0.8) * 1.15
-        w = h * 0.8
-        box = (int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))
+        # (the union of the hero's boxes over the whole combo, padded: the same crop in every frame, so he does not jump)
+        padx, pady = (x1 - x0) * 0.08, (y1 - y0) * 0.08
+        box = (max(0, int((x0 - padx) * W)), max(0, int((y0 - pady) * H)), min(W, int((x1 + padx) * W)), min(H, int((y1 + pady) * H)))
+        ch = 300
+        cw = int(ch * (box[2] - box[0]) / max(1, box[3] - box[1]))
         for move in MOVES:
             mine = [f for f in fr if f[1] == move]
             picks = []
@@ -177,13 +192,12 @@ def sheets(out):
                 best = min(mine, key=lambda f: abs(f[2] - t))
                 if abs(best[2] - t) < 0.02 and best not in picks:
                     picks.append(best)
-            cell = 220
-            strip = Image.new("RGB", (cell * len(picks), int(cell / 0.8) + 30), (24, 24, 28))
+            strip = Image.new("RGB", (cw * len(picks), ch + 30), (24, 24, 28))
             d = ImageDraw.Draw(strip)
             for i, f in enumerate(picks):
-                im = Image.open(f[3]).convert("RGB").crop(box).resize((cell, int(cell / 0.8)), Image.LANCZOS)
-                strip.paste(im, (i * cell, 30))
-                d.text((i * cell + 8, 6), "%.2f s" % f[2], fill=(240, 230, 200), font=font)
+                im = Image.open(f[3]).convert("RGB").crop(box).resize((cw, ch), Image.LANCZOS)
+                strip.paste(im, (i * cw, 30))
+                d.text((i * cw + 8, 6), "%.2f s" % f[2], fill=(240, 230, 200), font=font)
             strip.save(os.path.join(out, "strip_%s_%s.png" % (view, move)))
         # clips: the whole frame (phone size) at 30 fps and at quarter speed
         tmp = os.path.join(out, "_seq")
@@ -200,8 +214,7 @@ def sheets(out):
 
 
 def analyze(out):
-    """the measured checks (6A): feet slide under 0.02 studs, the blade at the target within 0.07 s of the press.
-    Contact = the moment the sword tip stops (the hit-stop) after it has travelled at least 2 studs."""
+    """the measured checks (6A): feet slide under 0.02 studs, the blade at the target within 0.07 s of the press."""
     lines = open(os.path.join(out, "numbers.txt")).read().splitlines()
     tips = {}
     for ln in lines:
@@ -217,14 +230,12 @@ def analyze(out):
             tr = tips.get(m, [])
             contact = None
             if tr:
+                # (the blade reaches the target: the first moment the tip is within 0.15 studs of its farthest point in
+                # front of the hero in the move's first 0.15 s, the hit-stop window; the shudder on impact keeps a speed-based test from working)
                 t0 = tr[0][0]
-                start = tr[0][1:]
-                for (ta, *a), (tb, *b) in zip(tr, tr[1:]):
-                    moved = sum((x - y) ** 2 for x, y in zip(b, start)) ** 0.5
-                    v = sum((x - y) ** 2 for x, y in zip(b, a)) ** 0.5 / (tb - ta)
-                    if moved > 2 and v < 3:
-                        contact = ta - t0
-                        break
+                early = [r for r in tr if r[0] - t0 <= 0.15]
+                far = max(r[1] for r in early)
+                contact = next(r[0] - t0 for r in early if r[1] >= far - 0.15)
             res.append("%s: foot slide %.3f studs (%s, limit 0.02), contact %s (%s, limit 0.07 s)" % (
                 move, slide, "PASS" if slide < 0.02 else "FAIL",
                 "%.3f s" % contact if contact is not None else "not found",

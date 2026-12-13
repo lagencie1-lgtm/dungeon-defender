@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 5,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, rotate the chest about 15\u00b0 toward the sword side and raise the right upper arm another 20\u00b0. Roll the right forearm about 20\u00b0 so the blade angles up over the right shoulder and the tip clears the head silhouette in the phone view.",
+   "By 0.07 s, plant the left foot about half a foot-length forward and bend the left knee another 20\u00b0. Turn the pelvis about 20\u00b0 left and bring the right upper arm about 25\u00b0 across the chest so the blade cuts diagonally toward the left hip. Keep that contact pose through the 0.10 s impact freeze.",
+   "At 0.17\u20130.27 s, let the chest turn another 10\u00b0 left and lower the right upper arm about 15\u00b0 to finish with the hilt by the left hip. From 0.27\u20130.50 s, ease the chest back to center and straighten the lead knee while bending the right elbow about 20\u00b0 to bring the sword back to guard."
+  ]
+ },
+ "slashLeft": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 5,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, bring the sword hand across to the left hip and angle the blade down about 30 degrees. Coil the pelvis 15 degrees left and bend both knees about 20 degrees. By 0.07 s, plant the right foot a half-foot farther toward the cut, bend the right knee another 15 degrees, and drive the pelvis about 30 degrees back to the right.",
+   "At 0.07 s, lower the sword-side upper arm about 25 degrees from the current high pose. Put the fist in front of the lower chest and aim the blade tip about 30 degrees above horizontal, clear of the head in the phone view. Hold that contact pose through 0.10 s, then sweep the upper arm another 30 degrees out to the right and lift the blade to about 55 degrees by 0.17 s.",
+   "At 0.27 s, fold the right elbow about 25 degrees from the follow-through and bring the blade near vertical beside the right shoulder. Keep both feet planted and ease the pelvis back toward center while straightening the loaded knee about 15 degrees through 0.40 s. Lower the sword into guard by 0.50 s."
+  ]
+ },
+ "chop": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 3,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, lift both upper arms about 20\u00b0 and bend both elbows another 20\u201325\u00b0. Bring the left hand onto the hilt below the right and lift the grip until the blade clears the hairline in the phone view.",
+   "At 0.07 s, plant the lead foot about half a foot-length farther forward, bend the lead knee another 25\u201330\u00b0, and pitch the pelvis and chest forward about 15\u00b0. Extend both elbows toward the contact point with the hands still together and the blade nearly level in front.",
+   "From the 0.07\u20130.10 s impact hold through 0.27 s, drive the hands down the centerline with about 35\u201345\u00b0 of shoulder rotation and carry the blade through to about 45\u00b0 below horizontal. Remove the upward rebound at 0.17 s, then ease the knees and hips up into a two-handed guard by 0.50 s."
+  ]
+ }
+}

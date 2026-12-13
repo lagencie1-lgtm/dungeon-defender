@@ -108,7 +108,7 @@ do
 	g.Parent = player.PlayerGui
 	task.wait(0.5)
 	say("CALIB", camera.ViewportSize.X, camera.ViewportSize.Y)
-	task.wait(HOLD + 1)
+	task.wait(HOLD + 5) -- (the capture script maximises the Studio window first)
 	g:Destroy()
 end
 
@@ -126,7 +126,7 @@ local VIEWS = {
 	-- from the front right at 45 degrees, chest high (a pure side view hides the cuts across the body)
 	{ name = "front", fn = function(cf)
 		local at = cf.Position + Vector3.new(0, 0.4, 0)
-		return CFrame.lookAt(at + (cf.LookVector + cf.RightVector).Unit * 11 + Vector3.new(0, 1.2, 0), at)
+		return CFrame.lookAt(at + (cf.LookVector + cf.RightVector).Unit * 8.5 + Vector3.new(0, 1, 0), at)
 	end },
 }
 
@@ -149,16 +149,16 @@ local function footBottom(foot)
 	local p = part(foot)
 	return p and (p.CFrame * Vector3.new(0, -p.Size.Y / 2, 0))
 end
--- the sword's tip: the corner of the HeroWeapon's parts farthest from the right hand
+-- the sword's tip: the corner of the weapon's parts farthest from the right hand
 local function swordTip()
 	local hand = part("RightHand")
-	local weapon = character:FindFirstChild("HeroWeapon")
-	if not hand or not weapon then
+	if not hand then
 		return nil
 	end
 	local best, far = nil, -1
-	for _, d in weapon:GetDescendants() do
-		if d:IsA("BasePart") then
+	-- (HeroService names every part of the held weapon "HeroWeapon", welded to the hand)
+	for _, d in character:GetChildren() do
+		if d:IsA("BasePart") and d.Name == "HeroWeapon" then
 			local cf, s = d.CFrame, d.Size / 2
 			for _, x in { -1, 1 } do
 				for _, y in { -1, 1 } do
@@ -192,6 +192,12 @@ local function combo(viewName, shoot, fps)
 		end
 		local move = math.min(#COMBO, math.floor(k / (PRESS_EVERY * fps / FPS)) + 1)
 		local local_ = k / fps - (move - 1) * PRESS_EVERY / FPS
+		local st = H.state and H.state(character)
+		if not shoot and k % 8 == 0 and st then
+			local lf, rf = footBottom("LeftFoot"), footBottom("RightFoot")
+			say("FEET", string.format("%.3f ik %.2f plant %s L %.3f %.3f %.3f R %.3f %.3f %.3f", k / fps, st.ik or -1,
+				tostring(st.plant ~= nil), lf.X, lf.Y, lf.Z, rf.X, rf.Y, rf.Z))
+		end
 		table.insert(track, { t = k / fps, move = move, lt = local_, lf = footBottom("LeftFoot"), rf = footBottom("RightFoot"),
 			tip = swordTip(), hand = part("RightHand") and part("RightHand").Position })
 		if shoot then
@@ -209,7 +215,8 @@ local function measure(track)
 		local slide, lift, peak, peakAt, contact = 0, 0, 0, 0, nil
 		local last
 		for _, f in track do
-			if f.move == m then
+			-- (the first move's first 0.12 s are the step out into the stance: a lifted step, not a slide)
+			if f.move == m and (m > 1 or f.lt >= HeroMoves.PlantStep.Time + 0.02) then
 				first = first or f
 				for _, side in { "lf", "rf" } do
 					if f[side] and first[side] then

@@ -44,7 +44,12 @@ PlazaLayout.Pier = { At = Vector3.new(38, 0, -57), Size = Vector3.new(20, 6, 18)
 PlazaLayout.Gate = { At = Vector3.new(32, 0, -30), Height = 24, Model = "plaza_gate", StandIn = Vector3.new(4, 24, 18) }
 
 -- the stalls (claimable, BoothService), each facing the open middle
-PlazaLayout.Booth = { Model = "plaza_stall", Height = 11, StandIn = Vector3.new(9, 9, 6) }
+-- the stall model (try 1, Lemp's pick B 2026-12-13) is 11.5 x 11 x 8.5 at height 11; at 9.2 it is 9.6 wide, so the
+-- rows' 10-stud spacing keeps a gap between neighbours. Goods: where the model's counter is (measured in Blender at
+-- height 11, scaled by Height / 11 in the game): its top at y 3.2, the clear stretch between the front posts
+-- (x -1.5..2.5), the goods 1.6 studs behind the front of the counter's top (z -1.6), and the goods at 0.8 size.
+PlazaLayout.Booth = { Model = "plaza_stall", Height = 9.2, StandIn = Vector3.new(9, 9, 6),
+	Goods = { X = { -1.0, 0.5, 2.0 }, Y = 3.2, Z = -1.6, Size = 0.8, At = 11 } }
 -- stalls with an idle stall keeper behind the counter until a player claims them (indexes into Booths)
 PlazaLayout.Traders = { 5, 9, 11 }
 PlazaLayout.Booths = {}

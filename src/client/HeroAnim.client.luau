@@ -235,7 +235,9 @@ local function stateOf(character)
 end
 
 local function play(st, name, layer)
-	local clip = clips[name]
+	-- (a hero may have its own version of a shared move: "RuneMage:raise" before "raise")
+	local heroId = st.player and st.player:GetAttribute("HeroId")
+	local clip = heroId and clips[heroId .. ":" .. name] or clips[name]
 	if not clip then
 		return
 	end
@@ -311,7 +313,8 @@ local function watch(player)
 			end
 			-- a shot or a spell at a target: our own hero turns to face it first (the server sets AimAt together
 			-- with the press), so the bow or staff points where the arrow or bolt flies
-			local clip = HeroMoves.Clips[move]
+			local heroId = player:GetAttribute("HeroId") or "Swordmaster"
+			local clip = HeroMoves.Clips[heroId .. ":" .. move] or HeroMoves.Clips[move]
 			local at = player:GetAttribute("AimAt")
 			local root = character:FindFirstChild("HumanoidRootPart")
 			if player == Players.LocalPlayer and clip and clip.Aim and typeof(at) == "Vector3" and root and not root.Anchored then
@@ -494,6 +497,28 @@ end
 -- a hand that points its weapon along `aim` (a flat world direction): the arm reaches Reach of its length towards
 -- the aim at shoulder height (Lift studs up), the fist turned so the weapon held across it (its -Z) points along
 -- the aim turned up by Up degrees (a staff at the target, a bow upright: Up = 90)
+-- the aim's Reach / Up / Lift at `t`: fixed, or from its Keys ({ t, Reach, Up, Lift }, eased in between) when the
+-- weapon moves during the move (a staff raised over the head, then driven down)
+local function aimAt(spec, t)
+	local keys = spec.Keys
+	if not keys then
+		return spec
+	end
+	local prev = keys[1]
+	for _, key in keys do
+		if t < key.t then
+			local k = math.clamp((t - prev.t) / math.max(1e-3, key.t - prev.t), 0, 1)
+			k = k * k * (3 - 2 * k)
+			local function mix(f)
+				return (prev[f] or 0) + ((key[f] or 0) - (prev[f] or 0)) * k
+			end
+			return { Reach = mix("Reach"), Up = mix("Up"), Lift = mix("Lift") }
+		end
+		prev = key
+	end
+	return prev
+end
+
 local function aimHand(st, root, j, side, aim, spec)
 	local upper = seg(seg(root.CFrame, j.Root), j.Waist)
 	local shoulder = (upper * c0(j[side .. "Shoulder"])).Position
@@ -736,17 +761,6 @@ local function animate(st, dt, now)
 			write(st, j[name], turn(pose[name]))
 		end
 	end
-	-- two hands on the hilt (clips with TwoHand): the left arm reaches the handle just below the right fist
-	if st.action and st.action.clip.twoHand and j.LShoulder and j.LElbow and j.LWrist and j.RWrist and j.Waist then
-		local t = now - st.action.start
-		local w = math.clamp(t / 0.04, 0, 1) * math.clamp((st.action.clip.length - t) / 0.18, 0, 1)
-		if w > 0.001 then
-			local ls, le, lw = twoHandGrip(st, root, j)
-			write(st, j.LShoulder, turn(pose.LShoulder):Lerp(ls, w))
-			write(st, j.LElbow, turn(pose.LElbow):Lerp(le, w))
-			write(st, j.LWrist, turn(pose.LWrist):Lerp(lw, w))
-		end
-	end
 	-- a weapon pointed at the target (Aim: a staff, a bow) and a bow string drawn to the cheek (Draw)
 	local clip = st.action and st.action.clip
 	if clip and (clip.aim or clip.draw) and j.Waist then
@@ -754,13 +768,16 @@ local function animate(st, dt, now)
 		local look = root.CFrame.LookVector
 		local aim = Vector3.new(look.X, 0, look.Z).Unit
 		local function window(spec)
-			return math.clamp((t - spec.From) / 0.04 + (spec.From == 0 and 1 or 0), 0, 1) * math.clamp((spec.To - t) / 0.06, 0, 1)
+			-- (In / Out: how long the arm takes to reach the aim and to let it go; a quick let-go swung the staff out
+			-- sideways, 2026-12-13)
+			return math.clamp((t - spec.From) / (spec.In or 0.04) + (spec.From == 0 and not spec.In and 1 or 0), 0, 1)
+				* math.clamp((spec.To - t) / (spec.Out or 0.06), 0, 1)
 		end
 		local a = clip.aim
 		if a and j[a.Hand .. "Wrist"] then
 			local w = window(a)
 			if w > 0.001 then
-				local s1, e1, w1 = aimHand(st, root, j, a.Hand, aim, a)
+				local s1, e1, w1 = aimHand(st, root, j, a.Hand, aim, aimAt(a, t))
 				write(st, j[a.Hand .. "Shoulder"], turn(pose[a.Hand .. "Shoulder"]):Lerp(s1, w))
 				write(st, j[a.Hand .. "Elbow"], turn(pose[a.Hand .. "Elbow"]):Lerp(e1, w))
 				write(st, j[a.Hand .. "Wrist"], turn(pose[a.Hand .. "Wrist"]):Lerp(w1, w))
@@ -785,9 +802,26 @@ local function animate(st, dt, now)
 				write(st, j[d.Hand .. "Shoulder"], turn(pose[d.Hand .. "Shoulder"]):Lerp(s1, w))
 				write(st, j[d.Hand .. "Elbow"], turn(pose[d.Hand .. "Elbow"]):Lerp(e1, w))
 				if t >= d.Nock and t < d.Release then
-					st.drawn = { grip = bowGrip, hand = target, aim = aim, up = (bowHand * CFrame.new(0, 0, -1)).Position - bowHand.Position }
+					-- (the string runs to where the hand really is: across the body at the start of the draw the arm
+					-- cannot reach the bow, and a string to the target point hung in the air, 2026-12-13)
+					local hand = seg(seg(seg(upper, j[d.Hand .. "Shoulder"]), j[d.Hand .. "Elbow"]), j[d.Hand .. "Wrist"])
+					local grip = hand * Vector3.new(0, -j[d.Hand .. "Wrist"].Parent.Size.Y / 2, 0)
+					st.drawn = { grip = bowGrip, hand = grip, target = target, full = t >= d.Full, aim = aim,
+						up = (bowHand * CFrame.new(0, 0, -1)).Position - bowHand.Position }
 				end
 			end
+		end
+	end
+	-- two hands on the hilt (clips with TwoHand): the left arm reaches the handle just below the right fist (after the
+	-- aim, so the left hand follows a staff that is pointed)
+	if st.action and st.action.clip.twoHand and j.LShoulder and j.LElbow and j.LWrist and j.RWrist and j.Waist then
+		local t = now - st.action.start
+		local w = math.clamp(t / 0.04, 0, 1) * math.clamp((st.action.clip.length - t) / 0.18, 0, 1)
+		if w > 0.001 then
+			local ls, le, lw = twoHandGrip(st, root, j)
+			write(st, j.LShoulder, turn(pose.LShoulder):Lerp(ls, w))
+			write(st, j.LElbow, turn(pose.LElbow):Lerp(le, w))
+			write(st, j.LWrist, turn(pose.LWrist):Lerp(lw, w))
 		end
 	end
 	stringOf(st)

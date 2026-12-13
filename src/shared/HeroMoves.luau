@@ -194,28 +194,72 @@ HeroMoves.Clips = {
 		},
 	},
 
-	-- Rune Mage: the staff thrusts forward, the other hand pushes the spell
+	-- Rune Mage (round 3, from Codex target poses): the staff stands upright in the right fist (Hold); a bolt is
+	-- a step in with the staff swung up behind the shoulder, then thrust at the target (Aim) with the left palm beside it
 	cast = {
-		-- the staff points where the spell goes
-		Aim = { Hand = "R", From = 0, To = 0.3, Reach = 0.85, Up = -5, Lift = 0.3 },
+		EndsIn = "RuneMage",
+		-- the staff points where the spell goes (from the wind-up on)
+		-- (the staff tips forward from upright, like a lance lowered: In 0.06; let go slowly: Out 0.2)
+		Aim = { Hand = "R", From = 0, In = 0.06, To = 0.45, Out = 0.2, Reach = 0.9, Up = 0, Lift = 0.25 },
 		Keys = {
-			{ t = 0.04, ease = "out", Drop = 0.08, Root = { 4, 6, 0 }, Waist = { 6, 15, 0 }, RShoulder = { 70, 0, 25 },
-				RElbow = { 70, 0, 0 }, LShoulder = { 40, 0, -20 }, LElbow = { 80, 0, 0 } },
-			{ t = 0.09, ease = "out", Drop = 0.2, Push = 0.3, Root = { -8, -6, 0 }, Waist = { -6, -12, 0 },
-				Neck = { -6, 0, 0 }, RShoulder = { 95, 0, 5 }, RElbow = { 5, 0, 0 }, LShoulder = { 85, 0, -10 },
-				LElbow = { 10, 0, 0 } },
+			{ t = 0.035, ease = "out", Drop = 0.12, Root = { 4, 18, 0 }, Waist = { 6, 22, 0 }, Neck = { 0, -18, 0 },
+				LShoulder = { 50, 0, -10 }, LElbow = { 90, 0, 0 } },
+			{ t = 0.07, ease = "out", Drop = 0.36, Push = 0.45, Shift = 0.12, Root = { -10, -8, 0 }, Waist = { -6, -12, 0 },
+				Neck = { 0, 10, 0 }, LShoulder = { 88, 0, -4 }, LElbow = { 6, 0, 0 }, LWrist = { -60, 0, 0 } },
+			{ t = 0.15, hold = true },
+			{ t = 0.5, ease = "back" },
+		},
+	},
+	-- the second bolt: the left palm pushes the spell out to the side (round 3 tried it pointed straight ahead with the
+	-- body turned: three blind A/Bs preferred this one, the hand stays clear of the body on the phone camera)
+	castLeft = {
+		EndsIn = "RuneMage",
+		Keys = {
+			{ t = 0.04, ease = "out", Drop = 0.08, Root = { 4, -6, 0 }, Waist = { 6, -15, 0 }, RShoulder = { 45, 0, 20 },
+				RElbow = { 60, 0, 0 }, LShoulder = { 70, 0, -25 }, LElbow = { 70, 0, 0 } },
+			{ t = 0.07, ease = "out", Drop = 0.3, Push = 0.35, Shift = 0.1, Root = { -8, 6, 0 }, Waist = { -6, 12, 0 },
+				RShoulder = { 60, 0, 10 }, RElbow = { 20, 0, 0 }, LShoulder = { 98, 0, -5 }, LElbow = { 5, 0, 0 } },
 			{ t = 0.15, hold = true },
 			{ t = 0.45, ease = "back" },
 		},
 	},
-	castLeft = {
+	-- Nova: crouch with the staff low, then rise onto the toes with the staff high over the head, the free hand up
+	["RuneMage:raise"] = {
+		EndsIn = "RuneMage",
+		-- the staff stays upright all through (raising the arm alone turned its head down, 2026-12-13): low in front
+		-- the crouch (the staff laid low across the front), then lifted high over the head
+		Aim = { Hand = "R", From = 0, In = 0.1, To = 0.75, Out = 0.15, Keys = {
+			{ t = 0, Reach = 0.7, Up = 60, Lift = -1.0 },
+			{ t = 0.08, Reach = 0.6, Up = -15, Lift = -1.6 },
+			{ t = 0.19, Reach = 0.3, Up = 70, Lift = 2.0 },
+		} },
 		Keys = {
-			{ t = 0.04, ease = "out", Drop = 0.08, Root = { 4, -6, 0 }, Waist = { 6, -15, 0 }, RShoulder = { 45, 0, 20 },
-				RElbow = { 60, 0, 0 }, LShoulder = { 70, 0, -25 }, LElbow = { 70, 0, 0 } },
-			{ t = 0.09, ease = "out", Drop = 0.2, Push = 0.3, Root = { -8, 6, 0 }, Waist = { -6, 12, 0 },
-				RShoulder = { 60, 0, 10 }, RElbow = { 20, 0, 0 }, LShoulder = { 98, 0, -5 }, LElbow = { 5, 0, 0 } },
-			{ t = 0.15, hold = true },
-			{ t = 0.45, ease = "back" },
+			{ t = 0.08, ease = "out", Drop = 0.5, Root = { -20, 10, 0 }, Waist = { -10, 6, 0 },
+				LShoulder = { 40, 0, -40 }, LElbow = { 30, 0, 0 } },
+			{ t = 0.19, ease = "out", Drop = -0.05, Root = { 6, 0, 0 }, Waist = { 10, 0, 0 }, Neck = { 16, 0, 0 },
+				LShoulder = { 165, 0, -35 }, LElbow = { 10, 0, 0 } },
+			{ t = 0.5, hold = true },
+			{ t = 0.85, ease = "back" },
+		},
+	},
+	-- Meteor: both hands on the staff high over the head, then the staff's foot driven into the ground in a deep
+	-- bend. A big finisher: it lands at 0.22 s (the meteor itself falls later), so the wind-up reads
+	["RuneMage:slam"] = {
+		Shudder = { From = 0.22, To = 0.32, Joint = "RShoulder", Deg = 4 },
+		EndsIn = "RuneMage",
+		TwoHand = true,
+		-- the staff upright the whole time: high over the head, then its foot driven down in front
+		Aim = { Hand = "R", From = 0, In = 0.08, To = 0.75, Out = 0.2, Keys = {
+			{ t = 0, Reach = 0.5, Up = 80, Lift = 0 },
+			{ t = 0.12, Reach = 0.35, Up = 70, Lift = 1.9 },
+			{ t = 0.22, Reach = 0.75, Up = 80, Lift = -1.0 },
+		} },
+		Keys = {
+			{ t = 0.12, ease = "out", Drop = 0.05, Root = { 8, 0, 0 }, Waist = { 12, 0, 0 }, Neck = { 6, 0, 0 } },
+			{ t = 0.22, ease = "out", Drop = 0.6, Push = 0.4, Shift = 0.15, Root = { -20, 0, 0 }, Waist = { -24, 0, 0 },
+				Neck = { 14, 0, 0 } },
+			{ t = 0.5, hold = true },
+			{ t = 0.85, ease = "back" },
 		},
 	},
 	-- both arms up and out, held for a moment (summons, buffs, big spells)
@@ -240,20 +284,51 @@ HeroMoves.Clips = {
 			{ t = 0.85, ease = "back" },
 		},
 	},
-	-- Beast Hunter: bow arm out, string hand draws to the cheek and lets go with a kick
+	-- Beast Hunter (round 3, from Codex target poses): the bow in the LEFT fist, held out at the target and upright
+	-- (Aim); the right hand takes the string at the bow, pulls it to the cheek and lets go at 0.07 s (Draw). The keys
+	-- turn the body side-on to the shot.
 	shoot = {
-		-- the bow hand points the bow at the target; the string hand pulls the string from the bow to the cheek
-		-- and lets go at Release (the arrow leaves within 0.07 s of the press)
-		Aim = { Hand = "L", From = 0, To = 0.42, Reach = 0.95, Up = 90, Lift = 0.1 },
-		Draw = { Hand = "R", From = 0, Nock = 0.02, Full = 0.06, Release = 0.07, To = 0.14, Nocked = 0.15,
+		EndsIn = "BeastHunter",
+		Aim = { Hand = "L", From = 0, To = 0.42, Reach = 1.0, Up = 90, Lift = 0.45 },
+		Draw = { Hand = "R", From = 0, Nock = 0.02, Full = 0.06, Release = 0.07, To = 0.16, Nocked = 0.15,
 			Cheek = { 0.35, -0.3, 0.15 } },
 		Keys = {
-			{ t = 0.06, ease = "out", Drop = 0.12, Root = { 0, 30, 0 }, Waist = { 0, 20, 0 }, Neck = { 0, -40, 0 },
-				LShoulder = { 90, 0, -10 }, LElbow = { 0, 0, 0 }, RShoulder = { 85, -30, -25 }, RElbow = { 110, 0, 0 } },
-			{ t = 0.1, ease = "out", Drop = 0.14, Root = { 4, 32, 0 }, Waist = { 0, 22, 0 }, Neck = { 0, -40, 0 },
-				LShoulder = { 92, 0, -8 }, RShoulder = { 70, -30, 15 }, RElbow = { 60, 0, 0 } },
-			{ t = 0.22, hold = true },
-			{ t = 0.5, ease = "back" },
+			{ t = 0.04, ease = "out", Drop = 0.16, Root = { 0, -34, 0 }, Waist = { 0, -22, 0 }, Neck = { 0, 44, 0 } },
+			{ t = 0.07, ease = "out", Drop = 0.2, Root = { 2, -36, 0 }, Waist = { 0, -24, 0 }, Neck = { 0, 46, 0 } },
+			-- the string hand flies back past the cheek after the release
+			{ t = 0.12, ease = "out", Drop = 0.18, Root = { 2, -36, 0 }, Waist = { 0, -24, 0 }, Neck = { 0, 46, 0 },
+				RShoulder = { 80, 0, -10 }, RElbow = { 60, 0, 0 } },
+			{ t = 0.3, hold = true },
+			{ t = 0.6, ease = "back" },
+		},
+	},
+	-- Net: the right hand swings the net back behind the head, then throws it overhand with a long step, the bow
+	-- held low in the left hand. The wind-up turns the hero to its right (right shoulder back), the throw back to
+	-- its left (turned the other way it showed its back, 2026-12-13)
+	["BeastHunter:cast"] = {
+		EndsIn = "BeastHunter",
+		Keys = {
+			{ t = 0.035, ease = "out", Drop = 0.12, Root = { 6, -24, 0 }, Waist = { 8, -26, 0 }, Neck = { 0, 24, 0 },
+				RShoulder = { 160, 0, 60 }, RElbow = { 100, 0, 0 }, LShoulder = { 20, 0, -10 } },
+			{ t = 0.07, ease = "out", Drop = 0.4, Push = 0.55, Shift = 0.15, Root = { -14, 14, 0 }, Waist = { -10, 20, 0 },
+				Neck = { 0, -14, 0 }, RShoulder = { 100, 0, -5 }, RElbow = { 5, 0, 0 }, RWrist = { -30, 0, 0 },
+				LShoulder = { 5, 0, -12 } },
+			{ t = 0.14, hold = true },
+			{ t = 0.28, ease = "out", Drop = 0.36, Push = 0.5, Shift = 0.15, Root = { -16, 18, 0 }, Waist = { -12, 24, 0 },
+				Neck = { 0, -16, 0 }, RShoulder = { 50, 0, -30 }, RElbow = { 10, 0, 0 }, LShoulder = { 5, 0, -12 } },
+			{ t = 0.6, ease = "back" },
+		},
+	},
+	-- Wolf call: a crouch, then up with both arms thrown wide and high, the bow raised in the left hand
+	["BeastHunter:raise"] = {
+		EndsIn = "BeastHunter",
+		Keys = {
+			{ t = 0.1, ease = "out", Drop = 0.4, Root = { -16, 0, 0 }, Waist = { -10, 0, 0 }, Neck = { -6, 0, 0 },
+				RShoulder = { 20, 0, 20 }, RElbow = { 50, 0, 0 }, LShoulder = { 20, 0, -20 }, LElbow = { 50, 0, 0 } },
+			{ t = 0.24, ease = "out", Drop = -0.05, Root = { 8, 0, 0 }, Waist = { 12, 0, 0 }, Neck = { 22, 0, 0 },
+				RShoulder = { 150, 0, 45 }, RElbow = { 20, 0, 0 }, LShoulder = { 150, 0, -45 }, LElbow = { 20, 0, 0 } },
+			{ t = 0.5, hold = true },
+			{ t = 0.85, ease = "back" },
 		},
 	},
 	-- Engineer: a wrench swing and a back swing

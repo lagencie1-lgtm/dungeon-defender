@@ -922,7 +922,7 @@ Config.Heroes = {
 		Abilities = { F = "Bolt", E = "Nova", R = "Meteor" },
 		Help = "F: magic bolt at the closest goblin  E: frost nova that slows everything near you  R: meteor on the biggest group",
 		-- Origin: where the bolt leaves, the staff's head in the cast pose (studs forward, right, up from the root)
-		Bolt = { Damage = 14, Range = 34, Cooldown = 0.6, Origin = { Forward = 3.0, Right = 0.8, Up = 1.8 } },
+		Bolt = { Damage = 14, Range = 34, Cooldown = 0.6, Origin = { Forward = 5.8, Right = 0.3, Up = 1.3 } },
 		Nova = { Damage = 18, Radius = 18, Slow = 0.4, SlowTime = 3, Cooldown = 9 },
 		Meteor = { Damage = 80, Radius = 12, Range = 50, Cooldown = 12 },
 	},
@@ -943,7 +943,7 @@ Config.Heroes.BeastHunter = {
 	Abilities = { F = "Shot", E = "Net", R = "Wolf" },
 	Help = "F: quick bow shot at the most dangerous goblin  E: net that holds a group in place  R: call a wolf that bites for 15s",
 	-- Origin: where the arrow leaves, the bow in the drawn pose (studs forward, right, up from the root)
-	Shot = { Damage = 11, Range = 38, Cooldown = 0.35, Origin = { Forward = 2.2, Right = -0.8, Up = 1.6 } },
+	Shot = { Damage = 11, Range = 38, Cooldown = 0.35, Origin = { Forward = 2.4, Right = -0.7, Up = 0.55 } },
 	Net = { Radius = 9, Range = 40, Time = 2.5, Cooldown = 10 },
 	Wolf = { Damage = 16, Range = 14, Every = 0.6, Time = 15, Cooldown = 20 },
 }

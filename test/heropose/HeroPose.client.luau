@@ -36,7 +36,12 @@ task.wait(10)
 say("start")
 local heroId = marker:GetAttribute("Hero")
 if heroId and heroId ~= "" then
-	cue:FireServer("Hero", heroId)
+	cue:FireServer("Hero", heroId) -- (the server opens the hero: gives the wins)
+	task.wait(2)
+	-- (picked the way the hero menu does it: the test server cannot call the remote's own handler, 2026-12-13)
+	local Remotes = require(game:GetService("ReplicatedStorage").Shared.Remotes)
+	local ok, why = Remotes.SelectHero:InvokeServer(heroId)
+	say("HERO " .. heroId .. " " .. tostring(ok) .. " " .. tostring(why) .. " now " .. tostring(player:GetAttribute("HeroId")))
 	task.wait(3)
 end
 cue:FireServer("StartRun", "CursedForest", "nowaves")
@@ -217,8 +222,9 @@ local function combo(viewName, shoot, fps)
 			tip = swordTip(), hand = part("RightHand") and part("RightHand").Position,
 			lgrip = part("LeftHand") and part("LeftHand").CFrame * Vector3.new(0, -part("LeftHand").Size.Y / 2, 0),
 			-- the string hand's grip point against the point HeroAnim pulls the string to (0 = the hand holds the string)
-			draw = st and st.drawn and part("RightHand")
-				and ((part("RightHand").CFrame * Vector3.new(0, -part("RightHand").Size.Y / 2, 0)) - st.drawn.hand).Magnitude })
+			-- (only at full draw: early in the draw the arm cannot reach across to the bow)
+			draw = st and st.drawn and st.drawn.full and part("RightHand")
+				and ((part("RightHand").CFrame * Vector3.new(0, -part("RightHand").Size.Y / 2, 0)) - st.drawn.target).Magnitude })
 		if shoot then
 			hideHud(true)
 			say("SHOT", string.format("%s_f%02d_%s_%.3f", viewName, k, COMBO[move], local_), box())
@@ -235,7 +241,7 @@ local function measure(track)
 		local last
 		for _, f in track do
 			-- (the first move's first 0.12 s are the step out into the stance: a lifted step, not a slide)
-			if f.move == m and (m > 1 or f.lt >= HeroMoves.PlantStep.Time + 0.02) then
+			if f.move == m and (m > 1 or f.lt >= (HeroMoves.PlantStep and HeroMoves.PlantStep.Time or 0.1) + 0.02) then
 				first = first or f
 				for _, side in { "lf", "rf" } do
 					if f[side] and first[side] then

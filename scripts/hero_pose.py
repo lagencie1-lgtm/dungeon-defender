@@ -123,6 +123,8 @@ def capture(out):
                     print("game view in the window:", rect, flush=True)
                 if "MEASURE" in ln or "TIP" in ln or "FEET" in ln or "GEAR" in ln:
                     numbers.append(ln.split("[HEROPOSE] ", 1)[1])
+                if "[HEROPOSE] HERO" in ln and " true " not in ln:
+                    raise SystemExit("the hero was not picked: " + ln)   # (all captures showed the Swordmaster, 2026-12-13)
                 if "[HEROPOSE] DONE" in ln:
                     done = True
             seen = len(lines)
@@ -284,12 +286,12 @@ def analyze(out):
                     t0 = gear[0][0]
                     drawn = [g[4] for g in gear if g[4] is not None]
                     worst = max(drawn) if drawn else None
-                    res.append("shoot: string hand off the string by %s (%s, limit 0.25)" % (
+                    res.append("shoot: string hand off the string at full draw by %s (%s, limit 0.25)" % (
                         "%.3f" % worst if worst is not None else "never drawn",
                         "PASS" if worst is not None and worst < 0.25 else "FAIL"))
                     rel = min(gear, key=lambda g: abs(g[0] - t0 - 0.07))
                     res.append("shoot: bow grip at release forward %.2f up %.2f right %.2f" % rel[1:4])
-                if move in ("cast", "castLeft") and tr:
+                if HERO == "RuneMage" and move in ("cast", "castLeft") and tr:
                     t0 = tr[0][0]
                     rel = min(tr, key=lambda r: abs(r[0] - t0 - 0.07))
                     res.append("%s: staff tip at 0.07 s forward %.2f up %.2f right %.2f" % ((move,) + rel[1:4]))

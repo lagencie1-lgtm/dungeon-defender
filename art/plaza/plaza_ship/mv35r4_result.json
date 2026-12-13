@@ -1,0 +1,27 @@
+{
+ "id": "plaza_ship",
+ "label": "mv35r4",
+ "tris": 18300,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "shape": 5.0,
+   "paint": 6.0,
+   "fit": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the game camera, the sails overlap and the extra crosswise panels interrupt the two-mast silhouette. Remove the extra panels and turn the two main sails so both red-and-cream faces read from the plaza approach.",
+  "The gangplank is visible, but its deck entrance blends into the gold railing. Widen the opening, put matching posts on either side, and run a continuous band of sunlit planks from the ramp onto the deck.",
+  "The cream canvas goes gray-brown in shadow and the gold trim loses its sparkle. Paint in broad warm folds, lift the cream midtones, and add crisp golden highlights along the top edges of the rails and mast caps.",
+  "Extra sail panels and crossbars crowd the two main sails. Several turntable angles show thin cloth slivers and what looks like a third pennant. Rebuild the rig as two clean sail forms, one yard and one pennant per mast, and check the silhouette through all 16 views.",
+  "The gangplank is visible, but at the game angle its orange boards blend into the deck and the rail opening reads poorly. Widen the opening, lighten the walking surface, and frame the entrance with two matching gold-capped posts so the route is obvious on a phone.",
+  "The sail cream falls into muddy gray-brown shadow, and the cabin windows look beige instead of glowing. Paint broad warm-cream and vermilion shapes, soften the baked shadows, and give the windows and lantern bright honey-yellow centers to restore the sunny harbor look."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

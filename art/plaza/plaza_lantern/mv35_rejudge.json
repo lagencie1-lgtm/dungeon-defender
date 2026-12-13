@@ -1,0 +1,24 @@
+{
+ "id": "plaza_lantern",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.3,
+  "shape": 5.3,
+  "paint": 6.0,
+  "fit": 7.3
+ },
+ "avg": 6.47,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "At the game camera angle, the hollow top makes the post look like an open barrel. Fill it with a solid cut-timber cap, with broad end-grain rings and two or three deep splits.",
+  "The lantern disappears behind the post or merges with the rope from several turntable angles. Extend the bracket slightly and raise the lantern enough to clear the rope, then orient boardwalk placements so the game camera sees a clear gap between lantern and post.",
+  "The glass reads as dull yellow panels in daylight, and the bronze trim blends into the orange wood. Paint a pale honey center with amber edges on each pane, and use cooler, darker bronze on the bracket and cage to keep the forms legible at phone size.",
+  "From the game camera, the deep hollow makes the post look like an open barrel. Fill it with a slightly uneven cut-timber cap and paint two broad end-grain rings that read at phone size.",
+  "The lantern glass reads as dull yellow panels in daylight. Paint a warm ivory center fading to amber at the edges on each pane, and darken the mullions so the glow and cage both read at phone size.",
+  "The bracket and collar are so close to the wood in color that they look carved from the same material. Shift them to cool charcoal iron with a few chipped edge highlights, and keep the warm gold on the lantern and rivets."
+ ]
+}

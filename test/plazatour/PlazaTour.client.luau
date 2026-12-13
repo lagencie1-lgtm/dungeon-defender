@@ -43,5 +43,9 @@ cue.OnClientEvent:Connect(function()
 	hold("gate", c + v(16, 7, -2), c + PlazaLayout.Gate.At + v(0, 8, 0))
 	hold("overview", c + v(70, 70, 90), c + v(-4, 0, -14))
 	camera.CameraType = Enum.CameraType.Custom
+	-- the next-goal line at the top shows whole (it read "...or tap" with "Trade" cut off, 2026-12-13)
+	local goal = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("NextGoal", true)
+	cue:FireServer("goal", goal and goal.Visible and goal.TextFits, goal and goal.Text or "missing",
+		goal and goal.AbsoluteSize.X or 0, goal and goal.TextBounds.X or 0)
 	cue:FireServer("done")
 end)

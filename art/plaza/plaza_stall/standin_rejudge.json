@@ -1,0 +1,24 @@
+{
+ "id": "plaza_stall",
+ "label": "standin",
+ "scores": {
+  "phone": 4.0,
+  "shape": 2.0,
+  "paint": 3.0,
+  "fit": 3.0
+ },
+ "avg": 3.0,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "At phone size, the stripes are the only clear cue. The solid front hides the display opening, so the stall reads as a striped box.",
+  "The rigid roof and rectangular body lose the concept\u2019s scalloped canvas, chunky timber posts, and hanging lantern.",
+  "Flat, dull brown panels lack the painted wood and warm stone of the concept, making the row of stalls feel unfinished.",
+  "At phone size, the teal stripes catch the eye, but the solid brown front makes the stall read as a closed crate. There\u2019s no clear counter for displaying items.",
+  "The blocky silhouette loses the painting\u2019s sloped, scalloped canvas, open timber frame, and hanging lantern.",
+  "The broad brown faces lack the painting\u2019s warm wood grain, golden stone, and sunlit edges, making the stall look flat against the bright plaza."
+ ]
+}

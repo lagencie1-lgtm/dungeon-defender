@@ -1,0 +1,27 @@
+{
+ "id": "plaza_stall",
+ "label": "mv35r2",
+ "tris": 11038,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 5.3,
+   "paint": 6.0,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The solid back wall and deep scallops make the display bay look like a dark cubby from the gameplay camera. Replace the wall with two slim open shelves and shorten the scallops so displayed items read clearly against the lake.",
+  "The long lower crate merges with the stall base, and the rear canvas edge looks fused into the beam. Separate the two stacked crates from the stonework with a clear seam, then give the rear hem an even thickness and a visible edge.",
+  "The orange wood flattens into one mass, the cream canvas goes gray under the awning, and the lanterns barely register. Paint crisp highlights on the counter and beam edges, keep the canvas shadows warm, and bring one amber lantern onto the front corner visible from the gameplay camera.",
+  "The solid plank back and deep counter make the stall read like a booth. Replace the upper back wall with the concept\u2019s two narrow shelves, leave daylight between them, and shorten the counter so displayed items sit closer to the boardwalk.",
+  "The awning has a lumpy side profile, and the rear hem bunches into uneven blobs in the turntable. Rebuild the canvas as a thin, taut sheet with a smooth sag, four crisp front scallops, and a clean rear hem. Align the stripe boundaries across the folds.",
+  "Gray-green blotches dull the cream canvas, and the orange wood loses definition under the roof. Repaint the canvas with clean teal and warm cream, then use broad grain strokes and warm edge highlights to make the counter and posts read at phone size."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

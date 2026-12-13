@@ -135,9 +135,10 @@ for _, set in GearLooks.Sets do
 	hold(CFrame.lookAt(root.Position + dir * 8 + Vector3.new(0, 2, 0), root.Position + Vector3.new(0, 0.6, 0)), 1.5)
 	mark("set " .. set.Id .. " " .. avatar .. " close")
 	local h = head.Position
-	-- (framed on the top of the head, so a crown on tall hair stays in the picture)
+	-- (framed on the top of the head, so a crown on tall hair stays in the picture; the same camera distance for every
+	-- avatar, so the 1.4x head shows bigger on the sheet: PR 33 review, the scaled distance made it look the same)
 	local s = head.Size.Y / 1.2
-	hold(CFrame.lookAt(h + (dir + side * 0.45).Unit * 5 * s + Vector3.new(0, 1.0 * s, 0), h + Vector3.new(0, 0.35 * s, 0)), 1.5)
+	hold(CFrame.lookAt(h + (dir + side * 0.45).Unit * 5.6 + Vector3.new(0, 1.1, 0), h + Vector3.new(0, 0.35 * s, 0)), 1.5)
 end
 end
 mark(string.format("helm fit %d failures %s", failures, failures == 0 and "PASS" or "FAIL"))

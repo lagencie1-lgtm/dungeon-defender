@@ -85,6 +85,13 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			if scale then
 				scale.Value = arg == "bighead" and 1.4 or 1
 			end
+			-- (widebody: a broad, tall body, for the armor fit)
+			for name, v in { BodyWidthScale = 1.3, BodyDepthScale = 1.2, BodyHeightScale = 1.15 } do
+				local s = humanoid:FindFirstChild(name)
+				if s then
+					s.Value = arg == "widebody" and v or 1
+				end
+			end
 			task.wait(1.5)
 			local names = {}
 			for _, a in character:GetChildren() do

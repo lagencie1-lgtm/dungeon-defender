@@ -61,8 +61,11 @@ local function measure(character, set, avatar)
 	if not head then
 		return
 	end
+	-- (the head's own frame at the attachment's height, as HeroService places it)
 	local att = head:FindFirstChild("HatAttachment")
-	local top = att and att.WorldCFrame or head.CFrame * CFrame.new(0, head.Size.Y / 2, 0)
+	local top = head.CFrame * CFrame.new(0, att and head.CFrame:PointToObjectSpace(att.WorldPosition).Y or head.Size.Y / 2, 0)
+	local turn = 0
+	local inner = nil   -- (helm, hood: the server's measured inside as a share of the head, x width, z depth)
 	local lo, hi = Vector3.one * 1e9, -Vector3.one * 1e9
 	local any = false
 	for _, p in character:GetChildren() do
@@ -70,6 +73,8 @@ local function measure(character, set, avatar)
 			local rel = top:PointToObjectSpace(p.Position)
 			-- (pieces on the head only: near its axis and above its middle)
 			if math.abs(rel.X) < head.Size.X * 1.5 and math.abs(rel.Z) < head.Size.Z * 1.5 and rel.Y > -head.Size.Y * 0.6 then
+				turn = math.max(turn, p:GetAttribute("HeadwearTurn") or 0)
+				inner = p:GetAttribute("HeadwearInner") or inner
 				local cf = top:ToObjectSpace(p.CFrame)
 				local s = p.Size / 2
 				for _, sx in { -1, 1 } do
@@ -92,20 +97,27 @@ local function measure(character, set, avatar)
 	end
 	local w, ht = math.max(hi.X - lo.X, hi.Z - lo.Z), hi.Y - lo.Y
 	local hair = hairTopOf(character, top)
-	local ok
+	-- (PR 33 round 2, Lemp: helms turned sideways and off the head) every piece faces the way the face does (under
+	-- 10 degrees) and sits centred over the head (its box middle within 0.1 head widths of the head's axis)
+	local mid = (lo + hi) / 2
+	local off = math.max(math.abs(mid.X), math.abs(mid.Z)) / head.Size.X
+	local ok = turn < 10 and off <= 0.1
 	if set.Helm == "Crown" then
-		ok = lo.Y <= hair + 0.02 and (hi.Y - hair) >= 0.6 * ht
+		ok = ok and lo.Y <= hair + 0.02 and (hi.Y - hair) >= 0.6 * ht
 	else
-		ok = w >= head.Size.X * 0.98
+		-- (round 2: the shell's INSIDE goes round the boxy head, wide AND deep; the box middle is not the shell's
+		-- middle when a plume or cape sticks out, so the centre check is the server's: inside measured, shell placed)
+		ok = turn < 10 and inner ~= nil and inner.X >= 1.04 and inner.Z >= 1.04
 	end
 	if not ok then
 		failures += 1
 	end
-	mark(string.format("fit %s %s %s head %.2fx%.2f piece %.2fx%.2f bottom %.2f top %.2f hair %.2f %s", set.Id, avatar,
-		set.Helm, head.Size.X, head.Size.Y, w, ht, lo.Y, hi.Y, hair, ok and "PASS" or "FAIL"))
+	mark(string.format("fit %s %s %s head %.2fx%.2f piece %.2fx%.2fx%.2f bottom %.2f top %.2f hair %.2f turn %.1f off %.2f inner %s %s",
+		set.Id, avatar, set.Helm, head.Size.X, head.Size.Y, hi.X - lo.X, hi.Z - lo.Z, ht, lo.Y, hi.Y, hair, turn, off,
+		inner and string.format("%.2fx%.2f", inner.X, inner.Z) or "-", ok and "PASS" or "FAIL"))
 end
 
-for _, avatar in { "own", "bighead", "longhair", "bald" } do
+for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do
 ask("Avatar", avatar)
 await("AvatarReady", 30)
 task.wait(2)
@@ -139,6 +151,13 @@ for _, set in GearLooks.Sets do
 	-- avatar, so the 1.4x head shows bigger on the sheet: PR 33 review, the scaled distance made it look the same)
 	local s = head.Size.Y / 1.2
 	hold(CFrame.lookAt(h + (dir + side * 0.45).Unit * 5.6 + Vector3.new(0, 1.1, 0), h + Vector3.new(0, 0.35 * s, 0)), 1.5)
+	-- (PR 33 round 2) straight at the face and from the side, from the HEAD's own frame (not the body's): shows whether
+	-- the headwear sits square on the head
+	local hc = head.CFrame
+	mark("set " .. set.Id .. " " .. avatar .. " face")
+	hold(CFrame.lookAt(hc.Position + hc.LookVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
+	mark("set " .. set.Id .. " " .. avatar .. " side")
+	hold(CFrame.lookAt(hc.Position + hc.RightVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
 end
 end
 mark(string.format("helm fit %d failures %s", failures, failures == 0 and "PASS" or "FAIL"))

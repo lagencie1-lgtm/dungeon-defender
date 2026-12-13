@@ -1,0 +1,113 @@
+"""Blind fit judge for the hero's gear (Lemp 2026-12-13: "make adaptions and checks in cycles with blind tests ...
+We need all skins and models to be 10/10"). For each faction set: one sheet of the hero wearing the set on every test
+avatar (rows) from every view (columns), cut from a sets film (scripts/film.ps1 -Project test/setsfilm.project.json).
+Codex (pipeline.JUDGE_MODEL, medium) scores how each piece FITS the body, 0-10, 3 runs; it is not told which round,
+set or change it sees. A piece is done (10/10) when the film's number checks pass on every avatar AND the judge gives
+it 9.5+ in 3 of 3 runs. Scores go to reviews/gear_fit/cycles.md.
+Run: python art/tripo/gear_fit_judge.py <film name, e.g. helmfit6-phonehq> <cycle label> [set ...]
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pipeline as P  # noqa: E402
+
+ROOT = P.ROOT
+FILM = os.path.join(ROOT, "tools", "film")
+OUT = os.path.join(ROOT, "reviews", "gear_fit")
+FFMPEG = sorted(__import__("glob").glob(r"C:\Projekte\dungeon-defender\tools\ffmpeg\*\bin\ffmpeg.exe"))[-1]
+# the phone screen inside the Studio window (iPhone 13 view, film.ps1 phonehq), as fractions of the frame
+SCREEN = (0.30, 0.43, 0.70, 0.76)
+
+ASK = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13 year
+olds on phones. Each row is a different player avatar (different head size, hair, body), each column a different
+camera view (full body, close, straight at the face, from the side). Judge ONLY how well each worn piece FITS the
+character, as a player would see it on a phone: placed on the right body part, centred, facing the way the body faces,
+the right size for that body part, covering what it should, nothing floating in the air or sunk into the body, no face
+or head poking out through a helmet, no gaps, the same good fit on every avatar.
+Pieces: "head" (the helmet, hood or crown), "armor" (the chest/body armor), "weapon" (the held weapon).
+Score each 0-10 (10 = fits perfectly on every avatar and view, like gear made for this character; 5 = clearly wrong
+in some views; 0 = not wearable). Ignore the art style, the colours and the background.
+Answer in JSON only: {"head": n, "armor": n, "weapon": n, "head_flaws": ["short"], "armor_flaws": ["short"],
+"weapon_flaws": ["short"]}"""
+
+
+def frame(clip, t, path, crop=SCREEN):
+    x0, y0, x1, y1 = crop
+    vf = "crop=iw*%.3f:ih*%.3f:iw*%.3f:ih*%.3f" % (x1 - x0, y1 - y0, x0, y0)
+    subprocess.run([FFMPEG, "-loglevel", "error", "-y", "-ss", "%.2f" % t, "-i", clip, "-frames:v", "1", "-vf", vf, path],
+                   check=True)
+
+
+def sheets(film, sets_wanted):
+    clip = os.path.join(FILM, film + ".mp4")
+    marks = [l.rstrip("\n").split("\t") for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8") if "\t" in l]
+    shots = {}
+    for t, name in marks:
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|back)$", name)
+        if m:
+            shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
+    tmp = os.path.join(OUT, "_frames")
+    os.makedirs(tmp, exist_ok=True)
+    out = {}
+    for s, avatars in shots.items():
+        if sets_wanted and s not in sets_wanted:
+            continue
+        views = [v for v in ("full", "close", "face", "side", "back") if any(v in a for a in avatars.values())]
+        cw, chh = 260, 214
+        sheet = Image.new("RGB", (cw * len(views), chh * len(avatars)), (200, 200, 200))
+        for r, (a, vs) in enumerate(avatars.items()):
+            for c, v in enumerate(views):
+                if v in vs:
+                    p = os.path.join(tmp, f"{film}_{s}_{a}_{v}.png")
+                    frame(clip, vs[v] + 0.9, p)
+                    sheet.paste(Image.open(p).convert("RGB").resize((cw, chh), Image.LANCZOS), (c * cw, r * chh))
+        path = os.path.join(OUT, f"{film}_{s}.png")
+        sheet.save(path)
+        out[s] = path
+    return out
+
+
+def judge(path, runs=3):
+    res = []
+    for _ in range(runs):
+        m, text = P.codex_text(ASK, [path], P.JUDGE_MODEL)
+        j = P.parse_json(text)
+        j["model"] = m
+        res.append(j)
+    return res
+
+
+if __name__ == "__main__":
+    film, label, wanted = sys.argv[1], sys.argv[2], sys.argv[3:]
+    os.makedirs(OUT, exist_ok=True)
+    checks = {}
+    for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8"):
+        m = re.search(r"fit (\w+) (\w+) .* (PASS|FAIL)$", l)
+        if m:
+            checks.setdefault(m.group(1), []).append(m.group(3))
+    lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')})\n",
+             "| set | checks | head | armor | weapon | head flaws | armor flaws |", "|---|---|---|---|---|---|---|"]
+    allres = {}
+    for s, path in sheets(film, wanted).items():
+        r = judge(path)
+        allres[s] = r
+        sc = {k: [x.get(k, 0) for x in r] for k in ("head", "armor", "weapon")}
+        ok = checks.get(s, [])
+        cs = "%d/%d" % (ok.count("PASS"), len(ok))
+        fl = lambda k: "; ".join(sorted({f for x in r for f in x.get(k + "_flaws", [])}))[:300]
+        lines.append(f"| {s} | {cs} | {sc['head']} | {sc['armor']} | {sc['weapon']} | {fl('head')} | {fl('armor')} |")
+        print("JUDGE", s, cs, json.dumps(sc), "model", r[0]["model"], flush=True)
+    with open(os.path.join(OUT, "cycles.md"), "a", encoding="utf-8") as f:
+        if os.path.getsize(os.path.join(OUT, "cycles.md")) == 0 if os.path.exists(os.path.join(OUT, "cycles.md")) else True:
+            pass
+        f.write("\n".join(lines) + "\n")
+    json.dump(allres, open(os.path.join(OUT, f"{label}.json"), "w"), indent=1)
+    print("WROTE", os.path.join(OUT, "cycles.md"))

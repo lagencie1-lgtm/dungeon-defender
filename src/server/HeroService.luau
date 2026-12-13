@@ -322,6 +322,9 @@ end
 -- (2026-12-08) A faction set (GearLooks.Sets, a skin with PaintTint) has its own painted model for every piece it
 -- covers, "<model>_<set id>" (art/tripo/sets, art/tripo/game_upload.py): worn untinted, its glow part glowing in the
 -- set's colour (the accent colour the looks contract checks). Until that model has loaded, the base model in the set's tint.
+local HelmCentres = require(ReplicatedStorage.Shared.HelmCentres)
+local HEAD_ROOM = 1.06     -- (a helm's inside: this times the head's width and depth)
+local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; beyond, it grows whole)
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -340,17 +343,61 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 	local look = template:Clone()
 	local _, size = look:GetBoundingBox()
 	local scale = fit / size[axis or "Y"]
-	-- (headwear, 2026-12-13) at least this wide, so it covers a wide or big head (minWidth: the head's own width)
-	if minWidth and size.X * scale < minWidth then
-		scale = minWidth / size.X
+	-- (headwear, 2026-12-13) at least this wide AND this deep (minWidth: a Vector3, X and Z used)
+	local cavity = typeof(minWidth) == "table" and HelmCentres[own and (modelName .. "_" .. string.lower(skin.Id)) or modelName]
+	if typeof(minWidth) == "Vector3" then
+		scale = math.max(scale, minWidth.X / size.X, minWidth.Z / size.Z)
 	end
 	look:ScaleTo(look:GetScale() * scale)
 	local box, fitted = look:GetBoundingBox()
-	-- (center can be a function of the fitted size: headwear is placed by its bottom edge)
-	if type(center) == "function" then
-		center = center(fitted)
+	if cavity then
+		-- (PR 33 round 2) Fitted like a Roblox rigid accessory: the shell's INSIDE (art/tripo/helm_centre.py, measured
+		-- with rays) goes round the head. Its inner ceiling sits on the top of the head, its middle over the head's
+		-- middle, and its inner width and depth are made at least HEAD_ROOM times the head's: first by growing the
+		-- whole piece (up to the part the stretch can't do), then by stretching it sideways and front-to-back at most
+		-- MAX_STRETCH. Before, a plume, crest or scarf counted in its size, and the head poked out at the front and below.
+		local head = minWidth.head
+		local function inner()
+			local w = cavity.w * fitted.X
+			local d = cavity.d > 0 and cavity.d * fitted.Z or (cavity.back > 0 and 2 * cavity.back * fitted.Z) or w
+			return w, d
+		end
+		local w, d = inner()
+		local need = math.max(head.X * HEAD_ROOM / w, head.Z * HEAD_ROOM / d, 1)
+		if need > MAX_STRETCH then
+			look:ScaleTo(look:GetScale() * need / MAX_STRETCH)
+			box, fitted = look:GetBoundingBox()
+			w, d = inner()
+		end
+		local kx = math.max(1, head.X * HEAD_ROOM / w)
+		local kz = math.max(1, head.Z * HEAD_ROOM / d)
+		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
+		if kx > 1.001 or kz > 1.001 then
+			for _, part in look:GetDescendants() do
+				if part:IsA("BasePart") then
+					local rel = shell:ToObjectSpace(part.CFrame)
+					local p = rel.Position
+					local function along(v)   -- how much this part axis is stretched
+						return math.sqrt((v.X * kx) ^ 2 + v.Y ^ 2 + (v.Z * kz) ^ 2)
+					end
+					part.Size = part.Size * Vector3.new(along(rel.RightVector), along(rel.UpVector), along(-rel.LookVector))
+					part.CFrame = shell * CFrame.new(p.X * kx, p.Y, p.Z * kz) * rel.Rotation
+				end
+			end
+		end
+		-- the shell's inner ceiling on the top of the head (a hair's breadth above it)
+		look:PivotTo(minWidth.top * CFrame.new(0, 0.02 * head.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
+		-- (for the sets film's checks: the inside as a share of the head, width and depth)
+		look:SetAttribute("HeadwearInner", Vector3.new(w * kx / head.X, 0, d * kz / head.Z))
+	else
+		-- (center can be a function of the fitted size: headwear is placed by its bottom edge)
+		if type(center) == "function" then
+			center = center(fitted)
+		end
+		look:PivotTo(center * box:ToObjectSpace(look:GetPivot()))
 	end
-	look:PivotTo(center * box:ToObjectSpace(look:GetPivot()))
+	-- (headwear: how far its front is turned from the face, in degrees; the sets film checks it stays under 10)
+	local turn = headwear and math.deg(math.acos(math.clamp(look:GetPivot().LookVector:Dot(limb.CFrame.LookVector), -1, 1)))
 	for _, part in look:GetChildren() do
 		if part:IsA("BasePart") then
 			part.Anchored = false
@@ -371,6 +418,10 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 				part.Color = Color3.new(1, 1, 1):Lerp(skin.PaintTint, 0.65)
 			end
 			part.Name = "HeroWeapon"
+			if turn then
+				part:SetAttribute("HeadwearTurn", turn)
+				part:SetAttribute("HeadwearInner", look:GetAttribute("HeadwearInner"))
+			end
 			weld(character, limb, part)
 		end
 	end
@@ -423,9 +474,9 @@ end
 -- A crown sits on the avatar's hair: its bottom sinks `sink` of its height into the top of the hair, so its band shows
 -- whole (before, it sat at a fixed height and was half buried in big hair: "a small crown on the hair", sets film v86).
 local HELMET_MODEL = {
-	-- (helm and hood: the same height and place as before on a standard head; the width only grows them on a wide head)
-	Helm = { model = "gear_helm", height = 1.46, width = 1.05, bottom = 0.85 },
-	Hood = { model = "gear_hood", height = 1.58, width = 1.05, bottom = 1.04 },
+	-- (helm and hood: the same place as before; at least 1.25 head widths wide and deep, round the boxy Roblox head)
+	Helm = { model = "gear_helm", height = 1.46, width = 1.25, bottom = 0.85 },
+	Hood = { model = "gear_hood", height = 1.58, width = 1.25, bottom = 1.04 },
 	-- (crown: 0.63 -> 0.8 head heights)
 	Crown = { model = "gear_crown", height = 0.8, width = 0.95, sink = 0.35, onHair = true },
 }
@@ -433,8 +484,11 @@ local HAIR_LIFT_MAX = 0.7   -- (head heights: a tall hairdo still gets its crown
 
 -- the top of the head (Roblox's HatAttachment), and how far the avatar's hair reaches above it, in studs
 local function headTop(character, head)
+	-- Only the attachment's HEIGHT on the head is used: turned and centred like the head itself. (PR 33 round 1 took
+	-- its whole frame; it is turned on some heads, and helms sat sideways with the visor at the ear, Lemp 2026-12-13)
 	local att = head:FindFirstChild("HatAttachment")
-	local top = att and att.WorldCFrame or head.CFrame * CFrame.new(0, head.Size.Y / 2, 0)
+	local y = att and head.CFrame:PointToObjectSpace(att.WorldPosition).Y or head.Size.Y / 2
+	local top = head.CFrame * CFrame.new(0, y, 0)
 	local lift = 0
 	for _, accessory in character:GetChildren() do
 		local handle = accessory:IsA("Accessory") and accessory:FindFirstChild("Handle")
@@ -471,7 +525,9 @@ local function giveArmor(player, character)
 				return top * CFrame.new(0, hair - helmet.sink * fitted.Y + fitted.Y / 2, 0)
 			end
 			return top * CFrame.new(0, (helmet.height / 2 - helmet.bottom) * h, 0)
-		end, helmet.height * h, "Y", rarity.Color, helmSkin, helmet.width * head.Size.X)
+		end, helmet.height * h, "Y", rarity.Color, helmSkin,
+			-- (helm, hood: fitted by their measured inside round this head; crown: at least this wide)
+			helmet.onHair and head.Size * helmet.width or { top = top, head = head.Size })
 	end
 	local armorSkin = GearLooks.Worn(player, "ArmorSkins", "ArmorSkin")
 	base, rarity = wornGear(player, "Armor", armorSkin)

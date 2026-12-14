@@ -1,0 +1,15 @@
+
+## back round 1 (arm guards on the upper arms, Brambleguard and Lanternwood backs repainted) (fit59-phonehq, 2026-12-14 23:30, judge gpt-6.2-sol)
+
+Calibration (the plain backs, fit58-phonehq): [5, 5, 5, 5, 5, 5, 5, 5, 5, 6] median 5.0
+
+| set | back scores | median | verdict | flaws |
+|---|---|---|---|---|
+| Suncrest | [5, 5, 6, 6, 6] | 6 | fail | The broad backplate has a plain center with little panel or seam detail.; The broad backplate is mostly smooth, with little panel or seam detail inside the raised trim.; The broad backplate looks plain beside the front, with an uninterrupted center and most detail confined to the edges and belt.; Th |
+| Brambleguard | [6, 6, 7, 7, 7] | 7 | fail | The back of the chest piece has visible straps and trim, but its broad center panel has less detail than the front.; The backs of the shoulder pads and arm guards are mostly smooth, with little detail beyond their edges.; The backs of the shoulder pads and arm guards are mostly smooth, with little d |
+| Riftkeeper | [7, 7, 7, 7, 8] | 7 | fail | The avatar’s dark clothing shows through at the lower back on some fits.; The backplate has shaped edges and trim, but its broad center lacks the layered detail of the front.; The broad center of the backplate looks plain on a phone compared with the detailed front.; The central backplate is mostly  |
+| Rimewarden | [7, 8, 8, 8, 8] | 8 | fail | The back of the chest piece is mostly uninterrupted chainmail above the belt, with fewer plate and trim details than the front.; The back of the chest piece is mostly uninterrupted chainmail, with less panel and trim detail than the front.; The back of the chest piece relies on a uniform chainmail p |
+| Moonstone | [7, 7, 7, 8, 8] | 7 | fail | The back of the chest piece has a broad, mostly uninterrupted mail panel with fewer defined plate edges and seams than the front.; The back torso has fewer defined plate edges and panel details than the front.; The center back is mostly uniform chainmail and has less defined platework than the front |
+| Lanternwood | [9, 9, 9, 9, 10] | 9 | PASS | The center back has softer panel edges and less defined trim than the front.; The raised chest-back details are harder to read at normal phone zoom than the front details.; The raised panels on the back of the chest piece have softer, less distinct edges than the front plates.; The rear shoulder pla |
+| Hearthwatch | [7, 7, 7, 7, 7] | 7 | fail | The backs of the shoulder pads and arm guards have simpler detailing than their front faces.; The broad upper back plate has fewer panel lines and trim details than the front.; The broad upper-back panel has little definition beyond its folds.; The broad upper-back panel has little visible detail co |
+| Cinderforge | [6, 6, 6, 7, 7] | 6 | fail | Dark avatar clothing shows through in narrow gaps between the back plate and the arms.; The backs of the shoulder pads have broad, plain faces with most of the detail along the edges.; The broad back plate has a defined rim but little interior detail compared with the front.; The broad center backpl |

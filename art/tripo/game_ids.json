@@ -192,8 +192,8 @@
   "model": "133008776365940"
  },
  "gear_tunic_brambleguard": {
-  "paint": "134850331631992",
-  "model": "90644231454929"
+  "model": "90644231454929",
+  "paint": "121188901503427"
  },
  "gear_staff_cinderforge": {
   "paint": "120586328747930",
@@ -216,8 +216,8 @@
   "model": "110813193389143"
  },
  "gear_chestplate_cinderforge": {
-  "paint": "125642909555777",
-  "model": "131148954880466"
+  "model": "131148954880466",
+  "paint": "127715433423453"
  },
  "gear_staff_rimewarden": {
   "paint": "110267733555431",
@@ -240,8 +240,8 @@
   "model": "76905949213424"
  },
  "gear_mail_rimewarden": {
-  "paint": "100086152938997",
-  "model": "117801167116897"
+  "model": "117801167116897",
+  "paint": "106339353896733"
  },
  "gear_bow_riftkeeper": {
   "paint": "123878384361466",
@@ -272,8 +272,8 @@
   "model": "79266828109851"
  },
  "gear_chestplate_riftkeeper": {
-  "paint": "127240915440380",
-  "model": "96392645105744"
+  "model": "96392645105744",
+  "paint": "140706603403521"
  },
  "gear_staff_hearthwatch": {
   "paint": "90808707689563",
@@ -296,8 +296,8 @@
   "model": "74224165119072"
  },
  "gear_mail_hearthwatch": {
-  "paint": "139181942841703",
-  "model": "107713144489663"
+  "model": "107713144489663",
+  "paint": "80992388673994"
  },
  "gear_bow_lanternwood": {
   "paint": "114105626967654",
@@ -344,16 +344,16 @@
   "model": "70904993495164"
  },
  "gear_tunic_lanternwood": {
-  "paint": "117350277702332",
-  "model": "72414322440604"
+  "model": "72414322440604",
+  "paint": "98166420531824"
  },
  "gear_wrench_moonstone": {
   "paint": "109238082943759",
   "model": "133527766261715"
  },
  "gear_mail_moonstone": {
-  "paint": "136476984137151",
-  "model": "93539469126048"
+  "model": "93539469126048",
+  "paint": "109472278492283"
  },
  "gear_bow_suncrest": {
   "paint": "130143018296144",
@@ -380,8 +380,8 @@
   "model": "71482768170766"
  },
  "gear_chestplate_suncrest": {
-  "paint": "101621372002674",
-  "model": "82433702982024"
+  "model": "82433702982024",
+  "paint": "125878956576163"
  },
  "gear_sword_twin_suncrest": {
   "paint": "84596841366951",
@@ -592,8 +592,8 @@
   "model": "82862372467821"
  },
  "gear_hood_brambleguard": {
-  "paint": "90946672779036",
-  "model": "113039998497018"
+  "model": "113039998497018",
+  "paint": "140209683046418"
  },
  "gear_helm_cinderforge": {
   "paint": "94849832124861",
@@ -814,5 +814,41 @@
  "gear_padr_suncrest_cut": {
   "paint": "101621372002674",
   "model": "82704310009846"
+ },
+ "gear_tunic_brambleguard_backplain": {
+  "paint": "134850331631992",
+  "model": "90644231454929"
+ },
+ "gear_tunic_lanternwood_backplain": {
+  "paint": "117350277702332",
+  "model": "72414322440604"
+ },
+ "gear_chestplate_cinderforge_backplain": {
+  "paint": "125642909555777",
+  "model": "131148954880466"
+ },
+ "gear_mail_hearthwatch_backplain": {
+  "paint": "139181942841703",
+  "model": "107713144489663"
+ },
+ "gear_mail_moonstone_backplain": {
+  "paint": "136476984137151",
+  "model": "93539469126048"
+ },
+ "gear_chestplate_riftkeeper_backplain": {
+  "paint": "127240915440380",
+  "model": "96392645105744"
+ },
+ "gear_mail_rimewarden_backplain": {
+  "paint": "100086152938997",
+  "model": "117801167116897"
+ },
+ "gear_chestplate_suncrest_backplain": {
+  "paint": "101621372002674",
+  "model": "82433702982024"
+ },
+ "gear_hood_brambleguard_backplain": {
+  "paint": "90946672779036",
+  "model": "113039998497018"
  }
 }

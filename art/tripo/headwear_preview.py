@@ -16,6 +16,8 @@ fbx, centres, key, kind, out = sys.argv[sys.argv.index("--") + 1:][:5]
 text = open(centres, encoding="utf-8").read()
 CAL = fbx == "-"
 row = None if CAL else re.search(r"\b%s = \{ centre = Vector3.new\(([-\d.]+), ([-\d.]+), ([-\d.]+)\), w = ([\d.]+), d = ([\d.]+)" % key, text)
+back = None if CAL else re.search(r"\b%s = \{[^}]*back = ([-\d.]+)" % key, text)
+back = float(back.group(1)) if back else 0
 cx, ceil, cz, cw, cd = (float(v) for v in row.groups()) if row else (0, 0, 0, 1, 1)
 rim = None if CAL else re.search(r"\b%s = \{[^}]*rim = ([-\d.]+)" % key, text)
 rim = float(rim.group(1)) if rim else None
@@ -92,6 +94,8 @@ else:
     parts = [o for o in bpy.context.selected_objects if o.type == "MESH"]
     import os
     paint = os.path.abspath(os.path.join(os.path.dirname(fbx), "final_paint.png"))
+    if not os.path.exists(paint):   # (pieces in git keep only the 1024 texture)
+        paint = os.path.abspath(os.path.join(os.path.dirname(fbx), "tripo_paint_1024.png"))
     for o in parts:
         for m in o.data.materials:
             if m and not m.name.startswith("c_") and os.path.exists(paint):
@@ -130,13 +134,17 @@ else:
     else:
         # (Roblox axes in the table: x = -Blender x, z = +Blender y)
         shell = Vector((mid.x - cx * size.x, mid.y + cz * size.y, mid.z + ceil * size.z))
-        w, d = cw * size.x, cd * size.y
+        # (HeroService: an open-faced hood has no measured depth: twice its back wall's distance, else its width)
+        w = cw * size.x
+        d = cd * size.y if cd > 0 else (2 * back * size.y if back > 0 else w)
         nx, nz = H * 1.06 / w, H * 1.06 / d
         u = max(min(nx, nz), max(nx, nz) / 1.25)
         kx, kz = max(1, nx / u), max(1, nz / u)
         ky = 1
-        if rim is not None:   # (HeroService: stretched down until the rim reaches the head's bottom, at most 1.25)
+        if rim is not None and kind == "helm":   # (HeroService: stretched down until the rim reaches the head's bottom, at most 1.25)
             ky = min(max(1, H * 1.12 / ((ceil - rim) * size.z * u)), 1.25)
+        elif rim is not None and kind == "hood":   # (HeroService HOOD_DROP: its collar on the shoulders)
+            ky = min(max(1, H * 1.04 / ((ceil - rim) * size.z * u)), 1.25)
         transform(Matrix.Translation(-shell))
         transform(Matrix.Diagonal((u * kx, u * kz, u * ky, 1)))
         transform(Matrix.Translation((0, 0, top + 0.02 * H)))

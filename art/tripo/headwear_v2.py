@@ -37,6 +37,13 @@ band ROUND seen from above (a circle, not an oval), one complete unbroken ring t
 front, sides and back (no dip, notch, gap or opening anywhere in it, its bottom edge perfectly level), and a small
 soft velvet cap in the set's colour filling the inside of the band (it covers the top of the head). Nothing hanging
 down, nothing thin. Show it empty, upright as if worn by an invisible hero, front three-quarter view.""",
+    # (preview judge 2026-12-14, hoods 6: the head poked through the top, the face opening sat low over the eyes)
+    "hood": """the SAME hood as picture 1 (same cloth, trim, clasp, colours and motif), changed only so it fits a
+chunky toy figure's big, slightly squarish head: a roomy rounded hood, its inside clearly bigger than the head all
+round (generous room at the top and the back), a wide oval face opening at the front showing the WHOLE face from
+the brows to the chin, the opening's edge a neat folded rim, the hood's lower edge resting on the shoulders as a
+short round collar all round. No long tail, no cape, nothing hanging down the back, no ears or points on top.
+Show it empty, upright as if worn by an invisible hero, front three-quarter view.""",
     "crown": """the SAME crown as picture 1 (same points, gems, trim, colours and motif, still clearly a proud crown with
 tall points), changed only so it can sit on a chunky toy figure's bald, slightly squarish head: the band a little
 wider and level all round, and a small soft velvet cap in the set's colour filling the inside of the band and showing

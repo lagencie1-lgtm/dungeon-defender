@@ -328,6 +328,8 @@ local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; b
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
+local HOOD_DROP = 1.04     -- (a hood: its ceiling to its collar, this many head heights: the collar on the shoulders)
+local ARMOUR_REACH = 0.75   -- (shoulder to shoulder: the torso and this share of both arms' widths)
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -382,7 +384,8 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		box, fitted = look:GetBoundingBox()
 		-- (armour cycle 1, blind judge 8-9: "shoulder plates sit wide on slimmer avatars") the shoulders end over the
 		-- middle of the arms: stretched OR squeezed sideways to that (0.75 to ARMOUR_STRETCH); the waist follows
-		local kx = math.clamp(body.reach / fitted.X, 0.75, ARMOUR_STRETCH)
+		-- (and at least so wide that its waist covers half the hips: the Riftkeeper armour's narrow waist, fit17)
+		local kx = math.clamp(math.max(body.reach / fitted.X, 0.5 * body.hips / (cavity.waist * fitted.X)), 0.75, ARMOUR_STRETCH)
 		local kz = math.max(1, body.torso.Z * 1.08 / fitted.Z)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
 		stretch(shell, kx, 1, kz)
@@ -420,6 +423,10 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local ky = 1
 		if modelName == "gear_helm" and cavity.rim then
 			ky = math.clamp(head.Y * 1.12 / ((cavity.centre.Y - cavity.rim) * fitted.Y), 1, MAX_STRETCH)
+		elseif modelName == "gear_hood" and cavity.rim then
+			-- (hood v2 preview judge, 6-7: "the head shows below the hood at the back", "a large gap below the chin")
+			-- a hood from its ceiling on the head's top down to its collar on the shoulders: stretched (squeezed, it read flat)
+			ky = math.clamp(head.Y * HOOD_DROP / ((cavity.centre.Y - cavity.rim) * fitted.Y), 1, MAX_STRETCH)
 		end
 		stretch(shell, kx, ky, kz)
 		-- the shell's inner ceiling on the top of the head (a hair's breadth above it)
@@ -647,7 +654,9 @@ local function giveArmor(player, character)
 			torso = torso.Size,
 			span = torso.Size.Y / 2 - torso.CFrame:PointToObjectSpace(lowerTorso.Position).Y + lowerTorso.Size.Y / 2,
 			hips = lowerTorso.Size.X,
-			reach = torso.Size.X + arm.Size.X,
+			-- (shoulders over 3/8 of each arm, not its middle: cycle 7 judge, "shoulder plates sit wide on slimmer
+			-- avatars", "the lower edge flares at the waist")
+			reach = torso.Size.X + ARMOUR_REACH * arm.Size.X,
 		}
 		local armourOn, fitted = attachGear(character, torso, "gear_" .. string.lower(base), torso.CFrame, torso.Size.X * 1.22, "X",
 			rarity.Color, armorSkin, body)

@@ -111,3 +111,16 @@ All three crowns got worse (8, 9, 8: the head cut through the bands at the front
 bottom, so a crown sized by the measured ring came out too small. Sizing went back to CROWN_INNER (0.8); the centring
 on the measured ring stays (it moves the crown at most 4 % of its depth). The Moonstone crown is repainted with a round,
 level, unbroken band (headwear_v2.py `crown_ring`; v2a kept in _v2a/).
+
+### preview_cal3 (Moonstone crown v2b, round level band; crowns sized by CROWN_INNER, centred on their ring)
+
+Calibration [10 x 10], median 10, no flaws named.
+
+| piece | scores | median | verdict | flaws |
+|---|---|---|---|---|
+| Moonstone crown v2b | 9 9 10 10 10 | 10 | PASS | (two runs: the band slightly wider than the head) |
+| Rimewarden crown v2 | 9 10 10 10 10 | 10 | PASS | (one run: the band overhangs slightly) |
+| Suncrest crown v2 | 10 10 10 10 10 | 10 | PASS | none |
+
+All 6 remade or refit headwear pieces now pass the calibrated preview judge (3 helms in preview_cal1, 3 crowns here).
+They still need the in-game pass on the 5 film avatars once they are uploaded (Lemp's go).

@@ -120,7 +120,7 @@ local function measure(character, set, avatar)
 end
 
 -- (gear fit cycles, 2026-12-13) body armour replaces the torso (HeroService attachGear): the torso hidden, the
--- armour's waist over the tops of the legs, its shoulders out to the arms' middles,
+-- armour's waist over the tops of the legs, its shoulders over 3/8 of each arm (HeroService ARMOUR_REACH),
 -- its shoulders to its lower edge at least the torso's shoulders to hips
 local armourFailures = 0
 local function measureArmour(character, set, avatar)

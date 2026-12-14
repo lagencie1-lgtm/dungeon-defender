@@ -1,0 +1,13 @@
+{
+ "set": "Suncrest",
+ "kind": "chestplate",
+ "half": 0.7339,
+ "zcut": 0.588,
+ "top": 2.1,
+ "height": 2.1,
+ "faces": {
+  "torso": 17448,
+  "pad_l": 1138,
+  "pad_r": 1101
+ }
+}

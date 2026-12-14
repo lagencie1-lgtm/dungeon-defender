@@ -1,0 +1,13 @@
+{
+ "set": "Hearthwatch",
+ "kind": "mail",
+ "half": 0.6743,
+ "zcut": 0.644,
+ "top": 2.3,
+ "height": 2.3,
+ "faces": {
+  "torso": 17229,
+  "pad_l": 1498,
+  "pad_r": 1300
+ }
+}

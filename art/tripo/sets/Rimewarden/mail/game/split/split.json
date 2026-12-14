@@ -1,0 +1,13 @@
+{
+ "set": "Rimewarden",
+ "kind": "mail",
+ "half": 0.6642,
+ "zcut": 0.644,
+ "top": 2.3,
+ "height": 2.3,
+ "faces": {
+  "torso": 15464,
+  "pad_l": 2164,
+  "pad_r": 2184
+ }
+}

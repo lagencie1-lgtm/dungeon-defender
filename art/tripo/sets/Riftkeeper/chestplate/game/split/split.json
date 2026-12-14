@@ -1,0 +1,13 @@
+{
+ "set": "Riftkeeper",
+ "kind": "chestplate",
+ "half": 0.6443,
+ "zcut": 0.588,
+ "top": 2.1,
+ "height": 2.1,
+ "faces": {
+  "torso": 12873,
+  "pad_l": 3294,
+  "pad_r": 3445
+ }
+}

@@ -149,6 +149,21 @@ local function measureArmour(character, set, avatar)
 			bracerText = string.format("%.2fx%.2f len %.2f (%d parts)", b.X, b.Z, b.Y, count)
 		end
 	end
+	-- (2026-12-14, shoulder pads) a set with pad models wears one on each upper arm, welded to it (it moves with the
+	-- arm): 1.1-1.5 of the arm's width and 0.9-1.5 of its depth, its top 0-0.25 of the arm's length over the arm's top
+	local pads, padOk, padText = 0, true, "none"
+	for _, p in character:GetChildren() do
+		local f = p.Name == "HeroWeapon" and p:GetAttribute("PadFit")
+		if f then
+			local w = p:FindFirstChildOfClass("WeldConstraint")
+			local onArm = w and w.Part0 and w.Part0.Name:match("UpperArm$") ~= nil
+			pads += 1
+			padOk = padOk and onArm and f.X >= 1.1 and f.X <= 1.5 and f.Z >= 0.9 and f.Z <= 1.5 and f.Y >= 0 and f.Y <= 0.25
+			padText = string.format("%.2fx%.2f top %.2f %s (%d parts)", f.X, f.Z, f.Y, onArm and "on arm" or "NOT ON ARM", pads)
+		end
+	end
+	bracerOk = bracerOk and padOk
+	bracerText = bracerText .. " pads " .. padText
 	if count > 0 then   -- (bracer cycle 5: the forearms hidden under the bracers)
 		for _, name in { "LeftLowerArm", "RightLowerArm" } do
 			local arm = character:FindFirstChild(name)

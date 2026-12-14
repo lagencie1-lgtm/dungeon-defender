@@ -333,6 +333,15 @@ local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and 
 local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
 -- (bracer cycle 11: Riftkeeper 8 five rounds running, "the guards flare away near the wrists" - its model is wider at
 -- the wrist end)
+-- (2026-12-14, Lemp: "the shoulder pads are still off the model") a set's armour cut in three (art/tripo/armour_split.py):
+-- the chest piece fits the torso only (ARMOUR_TORSO times its width), each shoulder pad sits on its UpperArm like a
+-- cap and moves with it: PAD_WIDTH times the arm's width (its inner edge on the arm's inner side, the rest out over
+-- the arm), PAD_DEPTH times its depth, at most PAD_DROP of the arm's length, its top PAD_LIFT of the arm over it
+local ARMOUR_TORSO = 1.06
+local PAD_WIDTH = 1.3
+local PAD_DEPTH = 1.2
+local PAD_DROP = 0.7
+local PAD_LIFT = 0.1
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
@@ -396,7 +405,20 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			end
 		end
 	end
-	if cavity and minWidth.bracer then
+	if typeof(minWidth) == "table" and minWidth.pad then
+		local arm = minWidth.arm
+		local a = arm.Size
+		local out = minWidth.side == "Left" and -1 or 1   -- (outwards, in the arm's x: the left arm is on -x)
+		look:ScaleTo(look:GetScale() * a.X * PAD_WIDTH / fitted.X)
+		box, fitted = look:GetBoundingBox()
+		stretch(box, 1, math.min(1, a.Y * PAD_DROP / fitted.Y), math.clamp(a.Z * PAD_DEPTH / fitted.Z, 0.6, 2))
+		box, fitted = look:GetBoundingBox()
+		local x = out * (fitted.X - a.X) / 2   -- (its inner edge on the arm's inner side)
+		local y = a.Y / 2 + PAD_LIFT * a.Y - fitted.Y / 2
+		look:PivotTo(arm.CFrame * CFrame.new(x, y, 0) * box:ToObjectSpace(look:GetPivot()))
+		-- (for the sets film's checks: its width over the arm's, its top over the arm's top in arm lengths, its depth)
+		look:SetAttribute("PadFit", Vector3.new(fitted.X / a.X, (y + fitted.Y / 2 - a.Y / 2) / a.Y, fitted.Z / a.Z))
+	elseif cavity and minWidth.bracer then
 		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
 		-- a helm round the head (until bracer cycle 4: its measured inside, bracer_centre.py, round the arm)
 		local arm = minWidth.arm
@@ -554,6 +576,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			end
 			part:SetAttribute("ArmourFit", look:GetAttribute("ArmourFit"))
 			part:SetAttribute("BracerFit", look:GetAttribute("BracerFit"))
+			part:SetAttribute("PadFit", look:GetAttribute("PadFit"))
 			weld(character, limb, part)
 		end
 	end
@@ -734,6 +757,9 @@ local function giveArmor(player, character)
 		-- (body armour replaces the torso: shoulders on UpperTorso's top, down to LowerTorso's bottom, see attachGear)
 		local lowerTorso = character:FindFirstChild("LowerTorso")
 		local arm = character:FindFirstChild("RightUpperArm")
+		-- (a set whose shoulder pads are their own models: the chest piece over the torso only, the pads on the arms)
+		local padded = armorSkin and armorSkin.PaintTint and armorSkin.Id
+			and ArtService.Model("gear_padl_" .. string.lower(armorSkin.Id)) ~= nil
 		local body = lowerTorso and arm and {
 			body = true,
 			top = torso.CFrame * CFrame.new(0, torso.Size.Y / 2, 0),
@@ -742,7 +768,7 @@ local function giveArmor(player, character)
 			hips = lowerTorso.Size.X,
 			-- (shoulders over 3/8 of each arm, not its middle: cycle 7 judge, "shoulder plates sit wide on slimmer
 			-- avatars", "the lower edge flares at the waist")
-			reach = torso.Size.X + ARMOUR_REACH * arm.Size.X,
+			reach = padded and torso.Size.X * ARMOUR_TORSO or torso.Size.X + ARMOUR_REACH * arm.Size.X,
 		}
 		local armourOn, fitted = attachGear(character, torso, "gear_" .. string.lower(base), torso.CFrame, torso.Size.X * 1.22, "X",
 			rarity.Color, armorSkin, body)
@@ -751,6 +777,17 @@ local function giveArmor(player, character)
 			for _, part in { torso, lowerTorso } do
 				part:SetAttribute("ArmourHidden", part:GetAttribute("ArmourHidden") or part.Transparency)
 				part.Transparency = 1
+			end
+		end
+	end
+
+	-- (2026-12-14) a faction set's armour brings its shoulder pads, one on each upper arm, moving with it
+	if armorSkin and armorSkin.PaintTint and armorSkin.Id and rarity then
+		for _, side in { "Left", "Right" } do
+			local arm = character:FindFirstChild(side .. "UpperArm")
+			if arm then
+				attachGear(character, arm, side == "Left" and "gear_padl" or "gear_padr", arm.CFrame, arm.Size.X, "X",
+					rarity.Color, armorSkin, { pad = true, arm = arm, side = side })
 			end
 		end
 	end

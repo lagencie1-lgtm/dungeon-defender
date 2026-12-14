@@ -206,7 +206,7 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			if head and torso and lower then
 				for _, part in character:GetChildren() do
 					local w = part:IsA("BasePart") and part.Name == "HeroWeapon" and part:FindFirstChildOfClass("WeldConstraint")
-					local arm = w and w.Part0.Name:match("LowerArm$")
+					local arm = w and (w.Part0.Name:match("LowerArm$") or w.Part0.Name:match("UpperArm$"))
 					if w and (w.Part0 == head or w.Part0 == torso or w.Part0 == lower or arm) then
 						part:Destroy()
 					end
@@ -272,6 +272,23 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 				attach(piece(Vector3.new(ts.X * 1.03, ts.Y * 1.0, ts.Z * 1.12), torso.CFrame, nil, Color3.fromRGB(120, 125, 135)), torso)
 				local ls = lower.Size
 				attach(piece(Vector3.new(ls.X * 1.04, ls.Y * 0.9, ls.Z * 1.14), lower.CFrame, nil, Color3.fromRGB(110, 80, 55)), lower)
+				-- (2026-12-14, shoulder pads) a cap of 2 plates on each upper arm: a plate on its top a little wider and
+				-- deeper than the arm, and one down its outer side (as HeroService PAD_WIDTH, PAD_DEPTH, PAD_LIFT)
+				for _, side in { "Left", "Right" } do
+					local arm = character:FindFirstChild(side .. "UpperArm")
+					if arm then
+						local a = arm.Size
+						local out = side == "Left" and -1 or 1
+						local t = 0.12 * a.X
+						local w, dz = a.X * 1.3, a.Z * 1.2
+						local cx = out * (w - a.X) / 2
+						attach(piece(Vector3.new(w, t, dz), arm.CFrame * CFrame.new(cx, a.Y / 2 + t / 2, 0), nil,
+							Color3.fromRGB(140, 145, 155)), arm)
+						local drop = a.Y * 0.55
+						attach(piece(Vector3.new(t, drop, dz), arm.CFrame * CFrame.new(cx + out * (w / 2 - t / 2), a.Y / 2 - drop / 2 + t, 0),
+							nil, Color3.fromRGB(140, 145, 155)), arm)
+					end
+				end
 				-- (2026-12-14, bracers) a sleeve of 4 plates round each forearm, its inside 1.08 x the arm, 0.72 of its
 				-- length, ending a hair above the wrist (as HeroService BRACER_ROOM, BRACER_LENGTH)
 				for _, name in { "LeftLowerArm", "RightLowerArm" } do

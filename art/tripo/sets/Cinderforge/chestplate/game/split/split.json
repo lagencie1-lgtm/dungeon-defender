@@ -1,0 +1,13 @@
+{
+ "set": "Cinderforge",
+ "kind": "chestplate",
+ "half": 0.6833,
+ "zcut": 0.588,
+ "top": 2.1,
+ "height": 2.1,
+ "faces": {
+  "torso": 17155,
+  "pad_l": 1406,
+  "pad_r": 1332
+ }
+}

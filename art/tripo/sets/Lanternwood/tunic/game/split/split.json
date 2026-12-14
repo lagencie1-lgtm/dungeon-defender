@@ -1,0 +1,13 @@
+{
+ "set": "Lanternwood",
+ "kind": "tunic",
+ "half": 0.5767,
+ "zcut": 0.588,
+ "top": 2.1,
+ "height": 2.1,
+ "faces": {
+  "torso": 18070,
+  "pad_l": 915,
+  "pad_r": 936
+ }
+}

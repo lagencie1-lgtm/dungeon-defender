@@ -258,19 +258,30 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 					plate(Vector3.new(t, wall, D + 2 * t), side * (W + t) / 2, (top + bottom) / 2, 0)
 				end
 				plate(Vector3.new(W, wall, t), 0, (top + bottom) / 2, (D + t) / 2)
-				local brow = 0.3 * hs.Y
+				local brow = 0.2 * hs.Y   -- (fit16 judge: "the face opening crowds the eyes" at 0.3)
 				plate(Vector3.new(W, brow, t), 0, top - brow / 2, -(D + t) / 2)
-				local cheek = 0.18 * W
+				local cheek = 0.12 * W
 				for _, side in { -1, 1 } do
 					plate(Vector3.new(cheek, wall - brow, t), side * (W - cheek) / 2, (bottom + top - brow) / 2, -(D + t) / 2)
 				end
 				-- the armour: a breastplate over the upper torso and a belt over the lower, a little bigger all round
 				local ts = torso.Size
-				attach(piece(Vector3.new(ts.X * 1.08, ts.Y * 1.02, ts.Z * 1.25), torso.CFrame), torso)
+				-- (fit16 judge: "the chest plate projects past the torso at the sides" at 1.08 x 1.25: now a skin's breadth over it,
+				-- and a darker steel than the helm, so the two read as two pieces)
+				attach(piece(Vector3.new(ts.X * 1.03, ts.Y * 1.0, ts.Z * 1.12), torso.CFrame, nil, Color3.fromRGB(120, 125, 135)), torso)
 				local ls = lower.Size
-				attach(piece(Vector3.new(ls.X * 1.1, ls.Y * 0.9, ls.Z * 1.3), lower.CFrame, nil, Color3.fromRGB(110, 80, 55)), lower)
+				attach(piece(Vector3.new(ls.X * 1.04, ls.Y * 0.9, ls.Z * 1.14), lower.CFrame, nil, Color3.fromRGB(110, 80, 55)), lower)
 			end
 		else
+			-- (the calibration gear off again: an avatar change keeps the character, fit16 filmed the next avatars'
+			-- sets under the calibration blocks)
+			if player.Character then
+				for _, part in player.Character:GetChildren() do
+					if part.Name == "CalibrationGear" then
+						part:Destroy()
+					end
+				end
+			end
 			for _, field in { "Sword", "ArmorSkin", "HelmSkin" } do
 				player:SetAttribute("Equipped" .. field, arg)
 			end

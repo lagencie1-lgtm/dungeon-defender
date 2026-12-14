@@ -198,6 +198,27 @@ elif kind in GEM and kind != "bracer":   # (a silver bracer whose gem is not pai
         glows.append(lib.sphere("Gem", r, (p.x, p.y + side * r * 0.35, p.z), (1, 1, 1), segments=10))
     else:
         print("GEM MISSED", kind)
+# (after the glow is found on the full mesh) light pieces worn twice per hero (bracers: 2 per hero, 4 heroes on a
+# phone) are collapsed to about this many triangles. The kit splits the mesh at every UV seam: welded first, the
+# collapse keeps the UVs per corner and the 1024 paint fits as before (unwelded, the seams pull open: dark cracks).
+TRIS = {"bracer": 2800}
+if kind in TRIS:
+    import bmesh
+    n = sum(len(p.vertices) - 2 for p in body.data.polygons)
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bm.to_mesh(body.data)
+    bm.free()
+    bpy.context.view_layer.objects.active = body
+    m = body.modifiers.new("dec", "DECIMATE")
+    m.ratio = TRIS[kind] / n
+    bpy.ops.object.modifier_apply(modifier=m.name)
+    if body.data.has_custom_normals:
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    for poly in body.data.polygons:
+        poly.use_smooth = True
+    print("TRIS", n, "->", sum(len(p.vertices) - 2 for p in body.data.polygons))
 for g in glows:
     lib._paint(g, (1, 1, 1))
 if glows:

@@ -65,7 +65,7 @@ def finish(s):
     B = P.BLENDER
     r = subprocess.run([B, "-b", "-P", os.path.join(HERE, "gear_finish.py"), "--", os.path.join(g, "tripo.fbx"),
                         os.path.join(g, "final.fbx"), "bracer"], capture_output=True, text=True, errors="ignore")
-    print(s, " | ".join(l for l in r.stdout.splitlines() if l.startswith(("SCALE", "GLOW", "WHITE f", "GEM"))))
+    print(s, " | ".join(l for l in r.stdout.splitlines() if l.startswith(("TRIS", "SCALE", "GLOW", "WHITE f", "GEM"))))
     Image.open(os.path.join(g, "tripo_paint.png")).save(os.path.join(g, "final_paint.png"))
     subprocess.run([B, "-b", "-P", os.path.join(ROOT, "art", "blender", "phone_proxy.py"), "--",
                     os.path.join(g, "final.fbx"), os.path.join(d, "final_phone360.png"), "360"], capture_output=True)

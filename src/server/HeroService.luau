@@ -333,11 +333,14 @@ local ARMOUR_REACH = 0.75   -- (shoulder to shoulder: the torso and this share o
 -- (a helm's rim this many head heights under its ceiling, instead of 1.12; squeezed to it, at most to 0.75)
 -- (Riftkeeper, cycle 12: 1.0 still "the rim nearly touches the shoulder"; cycle 13: 0.9 "a strip of the head shows
 -- below the rim"; Hearthwatch, cycle 13: "a small gap between the helmet and the collar")
-local HELM_RIM_DROP = { gear_helm_riftkeeper = 0.95, gear_helm_hearthwatch = 1.18 }
+-- (cycle 14: 0.95 "a neck gap below the rim"; Hearthwatch 1.18 "the faceguard over the collar", 8: back to 1.12)
+local HELM_RIM_DROP = { gear_helm_riftkeeper = 0.98 }
+-- (a helm's inside, instead of HEAD_ROOM)
+local HELM_ROOM_OF = { gear_helm_riftkeeper = 1.04 }
 local ARMOUR_REACH_OF = { gear_tunic_lanternwood = 0.65 }
 -- (a crown's inside as a share of its outer width, where its measured ring is much wider than CROWN_INNER: the Moonstone
 -- crown's band "overhangs narrower heads" in cycles 12-13 at 0.85; ring 0.946)
-local CROWN_INNER_OF = { gear_crown_moonstone = 0.9 }
+local CROWN_INNER_OF = { gear_crown_moonstone = 0.94 }   -- (cycle 14 at 0.9: "the rim overhangs smaller heads")
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -421,20 +424,23 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- (helm cycle 3, blind judge: hoods too big on small heads, a gap round the face; grown only, never shrunk)
 		-- the whole piece grown OR shrunk until its inside fits the head on its looser side, then stretched on the
 		-- other side (at most MAX_STRETCH; beyond, grown a bit more)
-		local nx, nz = head.X * HEAD_ROOM / w, head.Z * HEAD_ROOM / d
+		local openFront = cavity.d == 0 and cavity.back > 0
+		-- (cycle 13, judge 9: the Lanternwood hood "slightly oversized on smaller heads": a hood's room 1.045; cycle 14:
+		-- the Riftkeeper helm "slightly oversized on the slimmer avatars", HELM_ROOM_OF)
+		local room = HELM_ROOM_OF[key] or (openFront and 1.045) or HEAD_ROOM
+		local nx, nz = head.X * room / w, head.Z * room / d
 		local u = math.max(math.min(nx, nz), math.max(nx, nz) / MAX_STRETCH)
 		-- (cycle 11, in-game judge 8: "the hood leaves a wide gap beside the face", "bulges behind the head"; inner
 		-- 1.38 head widths) an open-front hood has only a back wall, so its depth said "grow" and its sides came out
 		-- loose: a hood is sized by its width alone and moved back until its back wall clears the head (below)
-		local openFront = cavity.d == 0 and cavity.back > 0
 		if openFront then
-			u = nx
+			u = head.X * room / w
 		end
 		look:ScaleTo(look:GetScale() * u)
 		box, fitted = look:GetBoundingBox()
 		w, d = inner()
-		local kx = math.max(1, head.X * HEAD_ROOM / w)
-		local kz = openFront and 1 or math.max(1, head.Z * HEAD_ROOM / d)
+		local kx = math.max(1, head.X * room / w)
+		local kz = openFront and 1 or math.max(1, head.Z * room / d)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
 		-- (the hood: its back wall HEAD_ROOM/2 head depths behind the head's middle; the face goes forward into the opening)
 		-- (cycle 12, judge 9: "the hood sits loose behind the head": 1.06 -> 1.04, the film's floor)

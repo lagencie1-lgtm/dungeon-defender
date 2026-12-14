@@ -180,7 +180,7 @@ elif kind == "bow":
 white = painted_white() if kind in GEM and kind not in WEAPON else None
 if white:
     glows.append(white)
-elif kind in GEM:
+elif kind in GEM and kind != "bracer":   # (a silver bracer whose gem is not painted white: no glow, not a blob)
     rel, side = GEM[kind]
     p = None
     # (a jaw or crown can be open at the centre line: try nearby heights, then the other side)

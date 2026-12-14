@@ -330,6 +330,8 @@ local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, thi
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
 local HOOD_DROP = 1.04     -- (a hood: its ceiling to its collar, this many head heights: the collar on the shoulders)
 local ARMOUR_REACH = 0.75   -- (shoulder to shoulder: the torso and this share of both arms' widths)
+-- (a helm's rim this many head heights under its ceiling, instead of 1.12; squeezed to it, at most to 0.85)
+local HELM_RIM_DROP = { gear_helm_riftkeeper = 1.0 }
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -411,18 +413,32 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- other side (at most MAX_STRETCH; beyond, grown a bit more)
 		local nx, nz = head.X * HEAD_ROOM / w, head.Z * HEAD_ROOM / d
 		local u = math.max(math.min(nx, nz), math.max(nx, nz) / MAX_STRETCH)
+		-- (cycle 11, in-game judge 8: "the hood leaves a wide gap beside the face", "bulges behind the head"; inner
+		-- 1.38 head widths) an open-front hood has only a back wall, so its depth said "grow" and its sides came out
+		-- loose: a hood is sized by its width alone and moved back until its back wall clears the head (below)
+		local openFront = cavity.d == 0 and cavity.back > 0
+		if openFront then
+			u = nx
+		end
 		look:ScaleTo(look:GetScale() * u)
 		box, fitted = look:GetBoundingBox()
 		w, d = inner()
 		local kx = math.max(1, head.X * HEAD_ROOM / w)
-		local kz = math.max(1, head.Z * HEAD_ROOM / d)
+		local kz = openFront and 1 or math.max(1, head.Z * HEAD_ROOM / d)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
+		-- (the hood: its back wall HEAD_ROOM/2 head depths behind the head's middle; the face goes forward into the opening)
+		local back = openFront and math.max(0, head.Z * HEAD_ROOM / 2 - cavity.back * fitted.Z) or 0
+		if openFront then
+			d = 2 * cavity.back * fitted.Z + 2 * back
+		end
 		-- (cycle 8, preview judge "a strip of the head shows below the rim"): a helm stretched down from its ceiling
 		-- until its rim (helm_centre.py, the lowest height its back and side walls stand) is 1.12 head heights below it,
 		-- at most MAX_STRETCH
 		local ky = 1
 		if modelName == "gear_helm" and cavity.rim then
-			ky = math.clamp(head.Y * 1.12 / ((cavity.centre.Y - cavity.rim) * fitted.Y), 1, MAX_STRETCH)
+			-- (cycle 11, judge 8: the Riftkeeper helm "hangs low toward the shoulders": its rim to the jaw, squeezed if longer)
+			local drop = HELM_RIM_DROP[key] or 1.12
+			ky = math.clamp(head.Y * drop / ((cavity.centre.Y - cavity.rim) * fitted.Y), HELM_RIM_DROP[key] and 0.85 or 1, MAX_STRETCH)
 		elseif modelName == "gear_hood" and cavity.rim then
 			-- (hood v2 preview judge, 6-7: "the head shows below the hood at the back", "a large gap below the chin")
 			-- a hood from its ceiling on the head's top down to its collar on the shoulders: stretched (squeezed, it read flat)
@@ -430,7 +446,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		end
 		stretch(shell, kx, ky, kz)
 		-- the shell's inner ceiling on the top of the head (a hair's breadth above it)
-		look:PivotTo(minWidth.top * CFrame.new(0, 0.02 * head.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
+		look:PivotTo(minWidth.top * CFrame.new(0, 0.02 * head.Y, back) * shell:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the inside as a share of the head, width and depth)
 		look:SetAttribute("HeadwearInner", Vector3.new(w * kx / head.X, 0, d * kz / head.Z))
 	else
@@ -609,7 +625,9 @@ local function hairAcross(character, head, top, y)
 	end
 	return across
 end
-local CROWN_DROP = 0.18    -- (a crown's lower edge: this share of the head's height under its top; the hair is hidden)
+-- (cycle 11, in-game judge 8: "the crown band sits low over the eyes", "overhangs narrower heads in profile": 0.18 ->
+-- 0.12, higher where the head is narrower, so the crown measured there comes out smaller too)
+local CROWN_DROP = 0.12    -- (a crown's lower edge: this share of the head's height under its top; the hair is hidden)
 local CROWN_INNER = 0.8    -- (a crown's inside: this share of its outer width)
 
 local function giveArmor(player, character)

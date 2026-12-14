@@ -110,6 +110,8 @@ local function measure(character, set, avatar)
 		-- (round 2: the shell's INSIDE goes round the boxy head, wide AND deep; the box middle is not the shell's
 		-- middle when a plume or cape sticks out, so the centre check is the server's: inside measured, shell placed)
 		ok = turn < 10 and inner ~= nil and inner.X >= 1.04 and inner.Z >= 1.04
+		-- (cycle 11, judge: "the hood leaves a wide gap beside the face", inner 1.38 head widths) and not loose
+		ok = ok and inner.X <= 1.15
 	end
 	if not ok then
 		failures += 1

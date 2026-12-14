@@ -330,7 +330,7 @@ local BracerCentres = require(ReplicatedStorage.Shared.BracerCentres)
 local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and depth, the forearm hidden; 1.08 in bracer cycle 5: judge 8-10, "a little wider than the forearms, the upper rims stand away")
 -- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
 -- their widest part: a little narrower, so the rims end within the arm's outline)
-local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93 }
+local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)

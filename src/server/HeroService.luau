@@ -328,6 +328,7 @@ local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; b
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
 local BracerCentres = require(ReplicatedStorage.Shared.BracerCentres)
 local PadCentres = require(ReplicatedStorage.Shared.PadCentres)
+local SleeveColours = require(ReplicatedStorage.Shared.SleeveColours)
 local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and depth, the forearm hidden; 1.08 in bracer cycle 5: judge 8-10, "a little wider than the forearms, the upper rims stand away")
 -- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
 -- their widest part: a little narrower, so the rims end within the arm's outline)
@@ -348,6 +349,7 @@ local PAD_DROP = 0.9     -- (at most this share of the upper arm's length)
 local PAD_LIFT = 0       -- (the arm box's top on the arm's top; -0.06 to 0.02 in cycles 1-6)
 local PAD_SHIFT = 0      -- (the share of the outer overhang moved toward the body; 1 in cycles 3-4, 0.5 in 5)
 local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer face, with PAD_SHIFT)
+local SLEEVE = 0.98      -- (the cloth sleeve under the pads, this share of the upper arm)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
@@ -813,8 +815,22 @@ local function giveArmor(player, character)
 		for _, side in { "Left", "Right" } do
 			local arm = character:FindFirstChild(side .. "UpperArm")
 			if arm then
-				attachGear(character, arm, side == "Left" and "gear_padl" or "gear_padr", arm.CFrame, arm.Size.X, "X",
+				local on = attachGear(character, arm, side == "Left" and "gear_padl" or "gear_padr", arm.CFrame, arm.Size.X, "X",
 					rarity.Color, armorSkin, { pad = true, arm = arm, side = side })
+				-- (2026-12-14, Lemp on the wrapped pads: "front looks good, on the back there is still a small gap on each
+				-- armour": the avatar's own dark shirt on the back of the upper arm, between chest piece, pad and bracer)
+				-- the upper arm hidden and a plain cloth sleeve in the chest piece's middle tone in its place
+				-- (art/tripo/sleeve_colour.py), SLEEVE of the arm so the wrapped pad (its own margin off the arm) stays over
+				-- it (pad cycle 4, before the wrap: an arm-sized sleeve hid the pads that lay inside the arm)
+				local cloth = on and SleeveColours[string.lower(armorSkin.Id)]
+				if cloth then
+					local sleeve = newPart({ Name = "HeroWeapon", Size = arm.Size * SLEEVE, CFrame = arm.CFrame, Color = cloth,
+						Material = Enum.Material.SmoothPlastic })   -- (Fabric read near black from behind)
+					sleeve:SetAttribute("Sleeve", true)
+					weld(character, arm, sleeve)
+					arm:SetAttribute("ArmourHidden", arm:GetAttribute("ArmourHidden") or arm.Transparency)
+					arm.Transparency = 1
+				end
 			end
 		end
 	end
@@ -892,7 +908,7 @@ local function giveWeapon(player, character)
 		end
 	end
 	-- (a torso hidden under body armour shows again; giveArmor hides it again if armour is still worn)
-	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm" } do
+	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm" } do
 		local part = character:FindFirstChild(name)
 		if part and part:GetAttribute("ArmourHidden") then
 			part.Transparency = part:GetAttribute("ArmourHidden")
@@ -1447,9 +1463,9 @@ ABILITIES.BeastHunter = {
 			return p
 		end
 		local fur = Color3.fromRGB(120, 120, 130)
-		local body = wp({ Name = "Body", Size = Vector3.new(1.4, 1.4, 3), Color = fur, Material = Enum.Material.Fabric })
+		local body = wp({ Name = "Body", Size = Vector3.new(1.4, 1.4, 3), Color = fur, Material = Enum.Material.SmoothPlastic })   -- (Fabric read near black from behind)
 		local head = wp({ Name = "Head", Size = Vector3.new(1.1, 1.1, 1.3), Color = Color3.fromRGB(135, 135, 145),
-			Material = Enum.Material.Fabric })
+			Material = Enum.Material.SmoothPlastic })   -- (Fabric read near black from behind)
 		wolf.PrimaryPart = body
 		-- legs, ears, snout, tail and glowing eyes (offsets from the body)
 		local extras = {}

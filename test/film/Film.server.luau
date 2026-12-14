@@ -211,7 +211,8 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 						part:Destroy()
 					end
 				end
-				for _, part in { torso, lower, character:FindFirstChild("LeftLowerArm"), character:FindFirstChild("RightLowerArm") } do
+				for _, part in { torso, lower, character:FindFirstChild("LeftLowerArm"), character:FindFirstChild("RightLowerArm"),
+					character:FindFirstChild("LeftUpperArm"), character:FindFirstChild("RightUpperArm") } do
 					if part:GetAttribute("ArmourHidden") then
 						part.Transparency = part:GetAttribute("ArmourHidden")
 						part:SetAttribute("ArmourHidden", nil)

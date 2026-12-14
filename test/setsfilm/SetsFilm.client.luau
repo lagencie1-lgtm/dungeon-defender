@@ -72,7 +72,7 @@ local function measure(character, set, avatar)
 		-- (pad cycle 1: the split Rimewarden chest piece's tall collar reached into the head zone; body gear carries
 		-- its own fit attribute and is left out)
 		if p.Name == "HeroWeapon" and p:IsA("BasePart") and not (p:GetAttribute("ArmourFit") or p:GetAttribute("PadFit")
-			or p:GetAttribute("BracerFit")) then
+			or p:GetAttribute("BracerFit") or p:GetAttribute("Sleeve")) then
 			local rel = top:PointToObjectSpace(p.Position)
 			-- (pieces on the head only: near its axis and above its middle)
 			if math.abs(rel.X) < head.Size.X * 1.5 and math.abs(rel.Z) < head.Size.Z * 1.5 and rel.Y > -head.Size.Y * 0.6 then
@@ -127,6 +127,59 @@ end
 -- (gear fit cycles, 2026-12-13) body armour replaces the torso (HeroService attachGear): the torso hidden, the
 -- armour's waist over the tops of the legs, its shoulders over 3/8 of each arm (HeroService ARMOUR_REACH),
 -- its shoulders to its lower edge at least the torso's shoulders to hips
+-- (2026-12-14, Lemp on the wrapped pads: "on the back there is still a small gap on each armour", the dark shirt
+-- between the back plate and the pads) rays from behind across the upper back and both upper arms, the shoulders'
+-- top down to 0.6 of the torso: a ray that meets a visible body part (the shirt) before any armour is a gap.
+-- Hidden body parts and the scenery are left out; the head and accessories (hair) count as covered. Gear is not queryable
+-- (CanQuery false), so it is switched on here, on this client only, for the check.
+local function backGap(character)
+	local ut = character:FindFirstChild("UpperTorso")
+	local arm = character:FindFirstChild("RightUpperArm")
+	if not (ut and arm) then
+		return 0, 0
+	end
+	local was = {}
+	for _, p in character:GetDescendants() do
+		if p:IsA("BasePart") then
+			was[p] = p.CanQuery
+			p.CanQuery = true
+		end
+	end
+	-- (only the character's visible parts: the hidden torso and arms are passed through, the scenery left out)
+	local visible = {}
+	for p in was do
+		if p.Transparency < 0.99 then
+			table.insert(visible, p)
+		end
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = visible
+	local tc = ut.CFrame
+	local halfW = ut.Size.X / 2 + arm.Size.X * 0.95
+	local top = ut.Size.Y / 2 + 0.05
+	local gaps, total = 0, 0
+	for i = 0, 23 do
+		for j = 0, 9 do
+			local x = -halfW + 2 * halfW * (i + 0.5) / 24
+			local y = top - ut.Size.Y * 0.6 * (j + 0.5) / 10
+			local origin = (tc * CFrame.new(x, y, 0)).Position - tc.LookVector * 4
+			local hit = workspace:Raycast(origin, tc.LookVector * 8, params)
+			if hit then
+				total += 1
+				local part = hit.Instance
+				if part.Name ~= "HeroWeapon" and part.Name ~= "Head" and not part:FindFirstAncestorOfClass("Accessory") then
+					gaps += 1
+				end
+			end
+		end
+	end
+	for p, q in was do
+		p.CanQuery = q
+	end
+	return gaps, total
+end
+
 local armourFailures = 0
 local function measureArmour(character, set, avatar)
 	local fit
@@ -185,8 +238,20 @@ local function measureArmour(character, set, avatar)
 			end
 		end
 		padOk = allOn and nArms == 2 and lo.X >= 0.98 and lo.Z >= 0.98 and hiIn <= 1.1 and hiOut <= 1.6
-		padText = string.format("inside %.2fx%.2f outside %.2f %s on %d arms (%d parts)", lo.X, lo.Z, hiOut,
-			allOn and "welded" or "NOT ON ARM", nArms, pads)
+		-- (Lemp: "a small gap on the back of each armour") a cloth sleeve on each upper arm, the arm itself hidden
+		local sleeves = 0
+		for _, p in character:GetChildren() do
+			if p.Name == "HeroWeapon" and p:GetAttribute("Sleeve") then
+				sleeves += 1
+			end
+		end
+		for _, name in { "LeftUpperArm", "RightUpperArm" } do
+			local arm = character:FindFirstChild(name)
+			padOk = padOk and arm ~= nil and arm.Transparency >= 0.99
+		end
+		padOk = padOk and sleeves == 2
+		padText = string.format("inside %.2fx%.2f outside %.2f %s on %d arms (%d parts) sleeves %d", lo.X, lo.Z, hiOut,
+			allOn and "welded" or "NOT ON ARM", nArms, pads, sleeves)
 	end
 	bracerOk = bracerOk and padOk
 	bracerText = bracerText .. " pads " .. padText
@@ -197,6 +262,12 @@ local function measureArmour(character, set, avatar)
 		end
 	end
 	ok = ok and bracerOk
+	local gaps, rays = 0, 0
+	if pads > 0 then
+		gaps, rays = backGap(character)
+		ok = ok and gaps == 0
+		bracerText = bracerText .. string.format(" back gaps %d of %d", gaps, rays)
+	end
 	if not ok then
 		armourFailures += 1
 	end
@@ -257,6 +328,9 @@ local function shoot(set, avatar)
 	hold(CFrame.lookAt(tc.Position + tc.LookVector * 6 + tc.UpVector * 1.2 + tc.RightVector * 1.5, tc.Position - tc.UpVector * 0.3), 1.2)
 	mark("set " .. id .. " " .. avatar .. " back")
 	hold(CFrame.lookAt(tc.Position - tc.LookVector * 6 + tc.UpVector * 1.2 - tc.RightVector * 2, tc.Position - tc.UpVector * 0.3), 1.2)
+	-- (Lemp: "on the back there is still a small gap") close behind the shoulders, a little above them
+	mark("set " .. id .. " " .. avatar .. " backclose")
+	hold(CFrame.lookAt(tc.Position - tc.LookVector * 3.6 + tc.UpVector * 1.0, tc.Position + tc.UpVector * 0.35), 1.2)
 	-- (2026-12-14, bracers) close on the forearms: from the front-right, a little above, aimed between the two lower arms
 	local la, ra = character:FindFirstChild("LeftLowerArm"), character:FindFirstChild("RightLowerArm")
 	if la and ra then

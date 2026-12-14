@@ -14,6 +14,9 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SETS = os.path.join(ROOT, "art", "tripo", "sets")
 CHEST = ("tunic", "chestplate", "mail")
+# (pad cycle 4: 0.85, read as a dark box; with the wrapped pads, Lemp 2026-12-14: "on the back there is still a small
+# gap on each armour", the dark shirt between chest, pad and bracer: the plain middle tone)
+SHADE = 1.0
 
 out, swatches = {}, []
 for s in sorted(os.listdir(SETS)):
@@ -32,8 +35,10 @@ for s in sorted(os.listdir(SETS)):
         px = px[np.any(px.astype(int) != bg, axis=1)]
     l = px @ np.array([0.299, 0.587, 0.114])
     # (first try, the darker half's median: near black on 5 sets, it would read as the same gap) the middle band
-    band = px[(l >= np.percentile(l, 30)) & (l <= np.percentile(l, 70))]
-    c = np.median(band, axis=0) * 0.85
+    # (with the wrapped pads, fit56: the 30-70 % band on Fabric came out near black from behind; the chest's main,
+    # brighter tone, 50-85 %, on SmoothPlastic)
+    band = px[(l >= np.percentile(l, 50)) & (l <= np.percentile(l, 85))]
+    c = np.median(band, axis=0) * SHADE
     out[s] = c
     swatches.append((s, kind, c))
     print(s, kind, "sleeve rgb", c.astype(int).tolist())

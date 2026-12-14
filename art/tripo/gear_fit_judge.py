@@ -73,7 +73,7 @@ def sheets(film, sets_wanted):
     print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|arms|attack)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")
@@ -82,7 +82,7 @@ def sheets(film, sets_wanted):
     for s, avatars in shots.items():
         if sets_wanted and s not in sets_wanted:
             continue
-        views = [v for v in ("full", "close", "face", "side", "body", "back", "arms", "attack") if any(v in a for a in avatars.values())]
+        views = [v for v in ("full", "close", "face", "side", "body", "back", "backclose", "arms", "attack") if any(v in a for a in avatars.values())]
         cw, chh = 260, 214
         sheet = Image.new("RGB", (cw * len(views), chh * len(avatars)), (200, 200, 200))
         for r, (a, vs) in enumerate(avatars.items()):

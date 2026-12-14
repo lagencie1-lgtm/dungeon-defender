@@ -331,6 +331,9 @@ local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and 
 -- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
 -- their widest part: a little narrower, so the rims end within the arm's outline)
 local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
+-- (bracer cycle 11: Riftkeeper 8 five rounds running, "the guards flare away near the wrists" - its model is wider at
+-- the wrist end)
+local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -410,7 +413,9 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		box, fitted = look:GetBoundingBox()
 		stretch(box, a.X * outer / fitted.X, a.Y * BRACER_LENGTH / fitted.Y, a.Z * outer / fitted.Z)
 		box, fitted = look:GetBoundingBox()
-		look:PivotTo(arm.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * box:ToObjectSpace(look:GetPivot()))
+		-- (BRACER_FLIP: a model wider at its wrist end turned end over end, wide end at the elbow like a vambrace)
+		local flip = BRACER_FLIP[key] and CFrame.Angles(0, 0, math.pi) or CFrame.new()
+		look:PivotTo(arm.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * flip * box:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)
 		look:SetAttribute("BracerFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
 	elseif cavity and minWidth.body then

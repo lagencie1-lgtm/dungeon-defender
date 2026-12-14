@@ -97,8 +97,14 @@ def sheets(film, sets_wanted):
 def judge(path, runs=5):
     res = []
     for _ in range(runs):
-        m, text = P.codex_text(ASK, [path], P.JUDGE_MODEL)
-        j = P.parse_json(text)
+        for tries in range(3):   # (bracer cycle 10: one answer came back as broken JSON; ask again)
+            m, text = P.codex_text(ASK, [path], P.JUDGE_MODEL)
+            try:
+                j = P.parse_json(text)
+                break
+            except ValueError:
+                if tries == 2:
+                    raise
         j["model"] = m
         res.append(j)
     return res

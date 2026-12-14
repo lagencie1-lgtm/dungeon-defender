@@ -23,7 +23,7 @@ WEAPON = {"sword_long": (4.6, 1.25), "sword_great": (6.6, 1.95), "sword_twin": (
 # the gem for everything else: (relative height, side: -1 front -Y, +1 back +Y)
 GEM = {"sword_twin": (0.44, -1), "wrench": (0.86, -1), "hat_wizard": (0.4, -1), "helm": (0.66, -1), "hood": (0.75, -1), "crown": (0.3, -1),
        "goggles": (0.5, -1), "chestplate": (0.62, -1), "tunic": (0.62, -1), "mail": (0.62, -1), "quiver": (0.86, -1),
-       "pack": (0.55, 1)}
+       "pack": (0.55, 1), "bracer": (0.62, -1)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=os.path.abspath(src))

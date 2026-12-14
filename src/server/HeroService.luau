@@ -414,7 +414,14 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local kx = math.max(1, head.X * HEAD_ROOM / w)
 		local kz = math.max(1, head.Z * HEAD_ROOM / d)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
-		stretch(shell, kx, 1, kz)
+		-- (cycle 8, preview judge "a strip of the head shows below the rim"): a helm stretched down from its ceiling
+		-- until its rim (helm_centre.py, the lowest height its back and side walls stand) is 1.12 head heights below it,
+		-- at most MAX_STRETCH
+		local ky = 1
+		if modelName == "gear_helm" and cavity.rim then
+			ky = math.clamp(head.Y * 1.12 / ((cavity.centre.Y - cavity.rim) * fitted.Y), 1, MAX_STRETCH)
+		end
+		stretch(shell, kx, ky, kz)
 		-- the shell's inner ceiling on the top of the head (a hair's breadth above it)
 		look:PivotTo(minWidth.top * CFrame.new(0, 0.02 * head.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the inside as a share of the head, width and depth)

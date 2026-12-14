@@ -150,7 +150,7 @@ local function measureArmour(character, set, avatar)
 		end
 	end
 	-- (2026-12-14, shoulder pads) a set with pad models wears one on each upper arm, welded to it (it moves with the
-	-- arm): 1.1-1.5 of the arm's width and 0.9-1.5 of its depth, its top 0-0.25 of the arm's length over the arm's top
+	-- arm): its inside 1.0-1.15 of the arm's width and depth, its outside at most 1.65 of the arm's width
 	local pads, padOk, padText = 0, true, "none"
 	for _, p in character:GetChildren() do
 		local f = p.Name == "HeroWeapon" and p:GetAttribute("PadFit")
@@ -158,8 +158,8 @@ local function measureArmour(character, set, avatar)
 			local w = p:FindFirstChildOfClass("WeldConstraint")
 			local onArm = w and w.Part0 and w.Part0.Name:match("UpperArm$") ~= nil
 			pads += 1
-			padOk = padOk and onArm and f.X >= 1.1 and f.X <= 1.5 and f.Z >= 0.9 and f.Z <= 1.5 and f.Y >= 0 and f.Y <= 0.25
-			padText = string.format("%.2fx%.2f top %.2f %s (%d parts)", f.X, f.Z, f.Y, onArm and "on arm" or "NOT ON ARM", pads)
+			padOk = padOk and onArm and f.X >= 1.0 and f.X <= 1.15 and f.Z >= 1.0 and f.Z <= 1.15 and f.Y <= 1.65
+			padText = string.format("inside %.2fx%.2f outside %.2f %s (%d parts)", f.X, f.Z, f.Y, onArm and "on arm" or "NOT ON ARM", pads)
 		end
 	end
 	bracerOk = bracerOk and padOk

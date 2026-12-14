@@ -327,6 +327,7 @@ local HEAD_ROOM = 1.06     -- (a helm's inside: this times the head's width and 
 local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; beyond, it grows whole)
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
 local BracerCentres = require(ReplicatedStorage.Shared.BracerCentres)
+local PadCentres = require(ReplicatedStorage.Shared.PadCentres)
 local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and depth, the forearm hidden; 1.08 in bracer cycle 5: judge 8-10, "a little wider than the forearms, the upper rims stand away")
 -- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
 -- their widest part: a little narrower, so the rims end within the arm's outline)
@@ -335,13 +336,12 @@ local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone =
 -- the wrist end)
 -- (2026-12-14, Lemp: "the shoulder pads are still off the model") a set's armour cut in three (art/tripo/armour_split.py):
 -- the chest piece fits the torso only (ARMOUR_TORSO times its width), each shoulder pad sits on its UpperArm like a
--- cap and moves with it: PAD_WIDTH times the arm's width (its inner edge on the arm's inner side, the rest out over
--- the arm), PAD_DEPTH times its depth, at most PAD_DROP of the arm's length, its top PAD_LIFT of the arm over it
+-- cap round it and moves with it (PadCentres: its inside, art/tripo/pad_centre.py)
 local ARMOUR_TORSO = 1.06
-local PAD_WIDTH = 1.3
-local PAD_DEPTH = 1.2
-local PAD_DROP = 0.7
-local PAD_LIFT = 0.1
+local PAD_ROOM = 1.04   -- (its inside over the arm)
+local PAD_MAX = 1.6     -- (its outside at most this times the arm's width and depth; 1.9 in the first preview: Cinderforge, Lanternwood, Moonstone pads stood out like wings)
+local PAD_DROP = 0.9    -- (at most this share of the upper arm's length)
+local PAD_LIFT = 0.02   -- (its inner ceiling this share of the arm over the arm's top)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
@@ -406,18 +406,26 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		end
 	end
 	if typeof(minWidth) == "table" and minWidth.pad then
+		-- (pad preview: sized by its outside, the blocky arm came out through the pad) a cap round the arm: its
+		-- measured inside (art/tripo/pad_centre.py) PAD_ROOM times the arm's width and depth, its inner ceiling on the
+		-- arm's top, its inside's middle over the arm's middle; no more than PAD_MAX times the arm's width and depth
+		-- outside, no taller than PAD_DROP of the arm
 		local arm = minWidth.arm
 		local a = arm.Size
-		local out = minWidth.side == "Left" and -1 or 1   -- (outwards, in the arm's x: the left arm is on -x)
-		look:ScaleTo(look:GetScale() * a.X * PAD_WIDTH / fitted.X)
+		local c = PadCentres[key]
+		if not c then
+			look:Destroy()
+			return false   -- (a pad not measured yet)
+		end
+		look:ScaleTo(look:GetScale() * math.clamp(a.X * PAD_ROOM / (c.w * fitted.X), 0.2, a.X * PAD_MAX / fitted.X))
 		box, fitted = look:GetBoundingBox()
-		stretch(box, 1, math.min(1, a.Y * PAD_DROP / fitted.Y), math.clamp(a.Z * PAD_DEPTH / fitted.Z, 0.6, 2))
-		box, fitted = look:GetBoundingBox()
-		local x = out * (fitted.X - a.X) / 2   -- (its inner edge on the arm's inner side)
-		local y = a.Y / 2 + PAD_LIFT * a.Y - fitted.Y / 2
-		look:PivotTo(arm.CFrame * CFrame.new(x, y, 0) * box:ToObjectSpace(look:GetPivot()))
-		-- (for the sets film's checks: its width over the arm's, its top over the arm's top in arm lengths, its depth)
-		look:SetAttribute("PadFit", Vector3.new(fitted.X / a.X, (y + fitted.Y / 2 - a.Y / 2) / a.Y, fitted.Z / a.Z))
+		local kz = math.clamp(a.Z * PAD_ROOM / (c.d * fitted.Z), 0.6, a.Z * PAD_MAX / fitted.Z)
+		local ky = math.min(1, a.Y * PAD_DROP / fitted.Y)
+		local shell = box * CFrame.new(c.centre.X * fitted.X, c.centre.Y * fitted.Y, c.centre.Z * fitted.Z)
+		stretch(shell, 1, ky, kz)
+		look:PivotTo(arm.CFrame * CFrame.new(0, a.Y / 2 + PAD_LIFT * a.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
+		-- (for the sets film's checks: its inside over the arm, width and depth, and its outside width over the arm's)
+		look:SetAttribute("PadFit", Vector3.new(c.w * fitted.X / a.X, fitted.X / a.X, c.d * fitted.Z * kz / a.Z))
 	elseif cavity and minWidth.bracer then
 		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
 		-- a helm round the head (until bracer cycle 4: its measured inside, bracer_centre.py, round the arm)

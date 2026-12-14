@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 6,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 5,
+  "fixes": [
+   "From 0.03 to 0.07 s, rotate the right shoulder about 25\u00b0 toward the enemy and extend the right elbow about 30\u00b0. Lower the grip from chin to chest height and tilt the staff at the right wrist until the glowing head points straight down the shot line at 0.07 s.",
+   "At 0.03 s, bend both knees about 15\u00b0 and start a short lead-foot step. Plant it by 0.07 s, shift the hips forward over the lead leg, and pitch the torso about 10\u00b0 toward the enemy. From 0.07 to 0.10 s, bring the left shoulder forward about 25\u00b0, extend the left elbow about 30\u00b0, and tip the left wrist back about 20\u00b0 so the palm visibly pushes after the staff.",
+   "From 0.17 to 0.50 s, bend the right elbow back about 25\u00b0 and ease the staff into its waist-high diagonal guard. Lower the left upper arm about 30\u00b0 and bring the hips back over both feet. Ease the final 10\u00b0 of staff rotation into the guard by 0.50 s to remove the late upward flick."
+  ]
+ },
+ "castLeft": {
+  "readability": 3,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.07 s, swing the left shoulder 35\u00b0 forward toward the enemy and open the left elbow about 55\u00b0, leaving a slight bend. Extend the wrist about 20\u00b0 so the palm faces the enemy and clears the chest silhouette in the phone view.",
+   "From 0.03 to 0.07 s, swing the right upper arm about 30\u00b0 back and roll the right forearm about 35\u00b0 to sweep the staff butt low and back, with the crystal high behind the shoulder line. Carry that diagonal a little farther through 0.17 s, then ease the staff upright by 0.40 s.",
+   "At 0.07 s, plant the left foot a short step toward the enemy, bend the left knee about 20\u00b0 more, and pitch the hips and chest about 10\u00b0 forward. Let the hips travel over the planted foot through 0.17 s, then ease the weight back and soften the left elbow through 0.40 s."
+  ]
+ },
+ "raise": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "Move the crouch now seen at 0.07 s to 0.03 s. Flex both knees about 25\u00b0 and the hips about 15\u00b0, with both feet planted. By the 0.07 s hit, drive the pelvis up and straighten the knees about 20\u00b0 so the whole body powers the lift.",
+   "At 0.07 s, raise both upper arms another 45\u201360\u00b0 and open the elbows about 25\u00b0 so both hands clear the hat in the phone view. Use forearm rotation to bring the staff nearly horizontal above the head, then tip the crystal end up about 40\u00b0 by 0.17 s and hold that diagonal.",
+   "From 0.60 to 0.80 s, lower the staff-side upper arm in stages, about 30\u00b0 by 0.70 s and another 20\u00b0 by 0.80 s. Rotate the forearm about 35\u00b0 toward the upright carry during the descent to remove the sideways staff sweep at 0.70 s. Ease the free elbow down and add about 8\u00b0 of knee bend as the mage settles."
+  ]
+ },
+ "slam": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 5,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, hit the two-handed wind-up. Raise the staff-side shoulder about 35\u00b0, bring the free shoulder up and across the chest about 30\u00b0, and close the free hand on the shaft above the staff hand. Lean the chest back about 15\u00b0 so the staff clears the hat in the phone view.",
+   "At 0.10 s, plant the staff butt on the ground ahead of the lead toe at the meteor landing point. Shift the hips toward the lead foot, bend the lead knee about 20\u00b0 deeper, and hinge the torso forward about 25\u00b0. Drive both elbows down together and keep both hands fixed on the shaft.",
+   "From 0.17 to 0.27 s, keep the staff butt planted and hinge the torso another 10\u00b0 forward, letting the elbows flex about 10\u00b0 as the body follows through. Start easing the hips back and straightening the knees by 0.40 s. Release the upper hand around 0.60 s and settle the staff upright by 0.70 s."
+  ]
+ }
+}

@@ -1292,6 +1292,100 @@ step("rebirth and ascension", function()
 	log("ascension points", player:GetAttribute("AscensionPoints"), "rebirths", player:GetAttribute("Rebirths"))
 end)
 
+-- hero moves (src/shared/HeroMoves.luau), checked as numbers (6A: joints under 110 degrees, limbs turn the short way,
+-- sword contact within 0.07 s of the press because the server hits at once). Shoulders may reach 180 (arm overhead).
+step("hero moves: joint limits, short way, contact time", function()
+	local HeroMoves = require(game:GetService("ReplicatedStorage").Shared.HeroMoves)
+	local JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist", "RHip", "RKnee",
+		"LHip", "LKnee" }
+	local problems = {}
+	for name, clip in HeroMoves.Clips do
+		local last = {}
+		-- (a keyframed clip, Tracks: each joint's keys checked in their own order, in the same key format)
+		local list = clip.Keys or {}
+		if clip.Tracks then
+			list = {}
+			for j, keys in clip.Tracks do
+				if table.find(JOINTS, j) then
+					for _, k in keys do
+						table.insert(list, { t = k[1], [j] = { k[2], k[3], k[4] } })
+					end
+				end
+			end
+			assert(type(clip.ContactAt) == "number", name .. ": a keyframed clip names its hit time (ContactAt)")
+			-- a keyed step (LStep / RStep: forward, right, up studs): a short step that never goes under the ground and
+			-- comes back home by the end of the move (the ready stance stands on the plant)
+			for _, field in { "LStep", "RStep" } do
+				local keys = clip.Tracks[field]
+				if keys then
+					for i, k in keys do
+						if math.abs(k[2] or 0) > 1.5 or math.abs(k[3] or 0) > 0.8 or (k[4] or 0) < 0 or (k[4] or 0) > 0.5 then
+							table.insert(problems, string.format("%s %s key %d steps too far (%s, %s, %s)", name, field, i,
+								tostring(k[2]), tostring(k[3]), tostring(k[4])))
+						end
+					end
+					local e = keys[#keys]
+					if math.abs(e[2] or 0) + math.abs(e[3] or 0) + math.abs(e[4] or 0) > 1e-3 or e[1] > (clip.Length or 0) - 0.05 then
+						table.insert(problems, string.format("%s %s does not come home before the move ends", name, field))
+					end
+				end
+			end
+		end
+		for i, key in list do
+			if not key.hold then
+				for _, j in JOINTS do
+					if clip.Tracks and not key[j] then
+						continue -- (each track key holds one joint)
+					end
+					local v = key[j] or { 0, 0, 0 }
+					local p = last[j] or { 0, 0, 0 }
+					for axis = 1, 3 do
+						local spin = j == "Root" and axis == 2 and name == "spin"
+						if not spin then
+							local limit = j:find("Shoulder") and 180 or 110
+							if math.abs(v[axis] or 0) > limit then
+								table.insert(problems, string.format("%s key %d %s axis %d is %d (over %d)", name, i, j, axis, v[axis], limit))
+							end
+							-- (a shoulder may swing forward from behind the back to overhead, -35 to 170 in the leap: the
+							-- keys blend as numbers, so the arm passes in front, never flips over the back)
+							local most = (j:find("Shoulder") and axis == 1) and 215 or 180
+							if math.abs((v[axis] or 0) - (p[axis] or 0)) > most then
+								table.insert(problems, string.format("%s key %d %s axis %d turns the long way", name, i, j, axis))
+							end
+						end
+					end
+					last[j] = v
+				end
+			end
+		end
+	end
+	for hero, moves in HeroMoves.Moves do
+		-- (melee only: a spell or an arrow leaves the hand later and flies)
+		if (hero == "Swordmaster" or hero == "Engineer") and type(moves.AttackReadyAt) == "table" then
+			for _, name in moves.AttackReadyAt do
+				local keys = HeroMoves.Clips[name].Keys or {}
+				local at = HeroMoves.Clips[name].ContactAt
+				if at and at > (HeroMoves.Clips[name].ContactBy or 0.07) + 1e-6 then
+					table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, at,
+						HeroMoves.Clips[name].ContactBy or 0.07))
+				end
+				-- (a clip may set ContactBy: the Swordmaster's finisher chop lands at 0.10 s so its overhead wind-up
+				-- shows, Lemp 2026-12-13; every other hit stays within 0.07)
+				local limit = HeroMoves.Clips[name].ContactBy or 0.07
+				for i, key in keys do
+					if key.hold and keys[i - 1] and keys[i - 1].t > limit + 1e-6 then
+						table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, keys[i - 1].t, limit))
+					end
+					if key.hold then
+						break
+					end
+				end
+			end
+		end
+	end
+	assert(#problems == 0, table.concat(problems, "; "))
+end)
+
 step("quests", function()
 	local q = DataService.Get(player).Quests
 	for _, quest in q.List do

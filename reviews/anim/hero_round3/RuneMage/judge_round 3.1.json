@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 25\u00b0 and bend the elbow another 20\u00b0 to load the glowing head above and behind the right shoulder. By 0.07 s, drive the shoulder forward about 20\u00b0 and open the elbow about 35\u00b0. Pitch the right wrist up about 15\u00b0 from the current pose so the staff already points straight at the enemy when the shot fires.",
+   "From 0.03 to 0.07 s, turn the hips about 15\u00b0 toward the enemy, plant the lead foot about half a shoe length farther forward, and bend the lead knee another 15\u00b0 as the pelvis moves over it. From 0.07 to 0.10 s, open the left elbow about 25\u00b0 and extend the wrist about 30\u00b0 to show a raised palm pushing the spell just after the staff thrust.",
+   "At 0.17 s, keep the lead knee loaded and the staff aimed. By 0.27 s, soften the right elbow by about 15\u00b0 and lower the left upper arm about 20\u00b0. Ease the hips back over both feet and rotate the staff head up another 20\u00b0 into the recovery diagonal between 0.40 and 0.50 s so the last two frames show a gradual settle."
+  ]
+ },
+ "castLeft": {
+  "readability": 4,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.07 s, drive the left upper arm about 30\u00b0 forward at the shoulder and straighten the elbow about 45\u00b0. Bend the wrist back about 20\u00b0 so the palm faces the enemy and the hand clears the hat and torso in the phone view.",
+   "From 0.03 to 0.07 s, sweep the right upper arm about 25\u00b0 back and rotate the forearm about 55\u00b0 so the staff butt travels low behind the right hip and the crystal points forward past the shoulder. Carry that diagonal through 0.17 s.",
+   "At 0.07 s, plant the left foot about half a boot length forward and turn the hips about 15\u00b0 into the cast. Through 0.17 s, load the planted leg with about 15\u00b0 more knee bend and 10\u00b0 more forward torso lean. Ease the hips, knee, and right shoulder back to guard by 0.60 s to remove the second staff swing around 0.50 s."
+  ]
+ },
+ "raise": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 3,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, bend both knees about 20\u00b0 deeper, drop the hips with both feet planted, and hinge the torso forward about 12\u00b0. Lower the staff-side hand to hip height and pitch the shaft about 40\u00b0 toward horizontal to match the low wind-up.",
+   "At 0.07 s, extend both knees about 15\u00b0, lift both upper arms about 40\u00b0 higher, and open the elbows about 15\u00b0 so both hands clear the hat. Rotate the staff-side forearm and wrist about 70\u00b0 together to carry the crystal across and above the head. By 0.17 s, tip the crystal end another 30\u00b0 upward and outward so it stays visible beside the hat from the phone camera.",
+   "Through 0.50 s, keep both hands overhead and soften the elbows by about 5\u00b0 during the hold. From 0.50 to 0.80 s, lower the shoulders and elbows progressively, add about 8\u00b0 of knee bend to absorb the return, and ease the staff into its upright idle angle without the forward pitch at 0.60 s."
+  ]
+ },
+ "slam": {
+  "readability": 4,
+  "weight": 5,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, lift both upper arms about 40\u00b0 and bend the elbows to roughly 90\u00b0. Grip the shaft with both hands, one above the other, and cant it about 30\u00b0 off vertical with the glowing head above and clear of the hat in the phone view.",
+   "At 0.07 s, plant the staff butt on the ground a half-step ahead, in the direction of the meteor target. Hinge the torso forward about 35\u00b0, add about 20\u00b0 of bend to the lead knee, and drive both elbows down together while keeping the glowing head up and the shaft within 15\u00b0 of vertical.",
+   "By 0.17 s, deepen the waist hinge another 10\u00b0 and let the shaft lean forward another 15\u00b0 around its planted butt. From 0.27 to 0.60 s, ease the hips and knees back to standing and bring the staff upright. Lower the free arm about 40\u00b0 as it releases near 0.50 s to smooth out the abrupt rise."
+  ]
+ }
+}

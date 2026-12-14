@@ -331,7 +331,13 @@ local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this mu
 local HOOD_DROP = 1.04     -- (a hood: its ceiling to its collar, this many head heights: the collar on the shoulders)
 local ARMOUR_REACH = 0.75   -- (shoulder to shoulder: the torso and this share of both arms' widths)
 -- (a helm's rim this many head heights under its ceiling, instead of 1.12; squeezed to it, at most to 0.75)
-local HELM_RIM_DROP = { gear_helm_riftkeeper = 0.9 }   -- (cycle 12: 1.0 still "the rim nearly touches the shoulder")
+-- (Riftkeeper, cycle 12: 1.0 still "the rim nearly touches the shoulder"; cycle 13: 0.9 "a strip of the head shows
+-- below the rim"; Hearthwatch, cycle 13: "a small gap between the helmet and the collar")
+local HELM_RIM_DROP = { gear_helm_riftkeeper = 0.95, gear_helm_hearthwatch = 1.18 }
+local ARMOUR_REACH_OF = { gear_tunic_lanternwood = 0.65 }
+-- (a crown's inside as a share of its outer width, where its measured ring is much wider than CROWN_INNER: the Moonstone
+-- crown's band "overhangs narrower heads" in cycles 12-13 at 0.85; ring 0.946)
+local CROWN_INNER_OF = { gear_crown_moonstone = 0.9 }
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -387,7 +393,11 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- (armour cycle 1, blind judge 8-9: "shoulder plates sit wide on slimmer avatars") the shoulders end over the
 		-- middle of the arms: stretched OR squeezed sideways to that (0.75 to ARMOUR_STRETCH); the waist follows
 		-- (and at least so wide that its waist covers half the hips: the Riftkeeper armour's narrow waist, fit17)
-		local kx = math.clamp(math.max(body.reach / fitted.X, 0.5 * body.hips / (cavity.waist * fitted.X)), 0.75, ARMOUR_STRETCH)
+		-- (cycles 12-13, judge 9: the Lanternwood armour's broad pauldrons "overhang the shoulders on the wide body":
+		-- its shoulders end over 0.65 of the arms, not ARMOUR_REACH)
+		local share = ARMOUR_REACH_OF[key]
+		local reach = share and body.torso.X + (body.reach - body.torso.X) * share / ARMOUR_REACH or body.reach
+		local kx = math.clamp(math.max(reach / fitted.X, 0.5 * body.hips / (cavity.waist * fitted.X)), 0.75, ARMOUR_STRETCH)
 		local kz = math.max(1, body.torso.Z * 1.08 / fitted.Z)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
 		stretch(shell, kx, 1, kz)
@@ -428,7 +438,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
 		-- (the hood: its back wall HEAD_ROOM/2 head depths behind the head's middle; the face goes forward into the opening)
 		-- (cycle 12, judge 9: "the hood sits loose behind the head": 1.06 -> 1.04, the film's floor)
-		local back = openFront and math.max(0, head.Z * 1.04 / 2 - cavity.back * fitted.Z) or 0
+		local back = openFront and math.max(0, head.Z * 1.045 / 2 - cavity.back * fitted.Z) or 0
 		if openFront then
 			d = 2 * cavity.back * fitted.Z + 2 * back
 		end
@@ -460,6 +470,13 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local ring = headwear and typeof(minWidth) == "Vector3" and HelmCentres[key]
 		if ring then
 			center = center * CFrame.new(-ring.centre.X * fitted.X, 0, -ring.centre.Z * fitted.Z)
+			-- (cycles 12-13, judge 9: "the crown band overhangs the head in side views": sized by its width, a crown
+			-- whose ring is deeper than wide stuck out front and back) its ring squeezed front to back to the head's
+			-- depth and 6 % (never stretched, at most to 0.8)
+			if minWidth.Y > 0 and ring.d > 0 then
+				local kz = math.clamp(minWidth.Y * 1.06 / (ring.d * fitted.Z), 0.8, 1)
+				stretch(box, 1, 1, kz)
+			end
 		end
 		look:PivotTo(center * box:ToObjectSpace(look:GetPivot()))
 	end
@@ -648,7 +665,8 @@ local function giveArmor(player, character)
 		local seat = -CROWN_DROP * h
 		-- (not by the measured inner ring's width: tried 2026-12-14, the preview judge saw the head cut through the
 		-- band of a crown whose ring narrows at its bottom; CROWN_INNER scored better)
-		local crownWidth = helmet.onHair and math.clamp(hairAcross(character, head, top, seat) / CROWN_INNER * 1.03,
+		local inner = CROWN_INNER_OF["gear_crown_" .. string.lower(helmSkin and helmSkin.Id or "")] or CROWN_INNER
+		local crownWidth = helmet.onHair and math.clamp(hairAcross(character, head, top, seat) / inner * 1.03,
 			head.Size.X * helmet.width, head.Size.X * 1.7)
 		worn = attachGear(character, head, helmet.model, function(fitted)
 			-- a crown: its bottom edge into the top of the hair; a helm or hood: over the head
@@ -659,7 +677,8 @@ local function giveArmor(player, character)
 			return top * CFrame.new(0, (helmet.height / 2 - helmet.bottom) * h, 0)
 		end, helmet.height * h, "Y", rarity.Color, helmSkin,
 			-- (helm, hood: fitted by their measured inside round this head; crown: at least this wide)
-			helmet.onHair and Vector3.new(crownWidth, 0, 0) or { top = top, head = head.Size })
+			-- (crown: Y carries the head's depth, for its band's depth; scale uses X and Z only)
+			helmet.onHair and Vector3.new(crownWidth, head.Size.Z, 0) or { top = top, head = head.Size })
 	end
 	local armorSkin = GearLooks.Worn(player, "ArmorSkins", "ArmorSkin")
 	base, rarity = wornGear(player, "Armor", armorSkin)

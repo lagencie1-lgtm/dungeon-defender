@@ -38,12 +38,13 @@ camera view (full body, close, straight at the face, from the side, the body fro
 character, as a player would see it on a phone: placed on the right body part, centred, facing the way the body faces,
 the right size for that body part, covering what it should, nothing floating in the air or sunk into the body, no face
 or head poking out through a helmet, no gaps, the same good fit on every avatar.
-Pieces: "head" (the helmet, hood or crown), "armor" (the chest/body armor), "weapon" (the held weapon).
+Pieces: "head" (the helmet, hood or crown), "armor" (the chest/body armor), "weapon" (the held weapon),
+"bracers" (the guards round both forearms; null if the character wears none).
 Score each 0-10 (10 = fits perfectly on every avatar and view, like gear made for this character; 5 = clearly wrong
 in some views; 0 = not wearable). Ignore the art style, the colours and the background. List only real fit flaws;
 an empty list for a piece that has none.
-Answer in JSON only: {"head": n, "armor": n, "weapon": n, "head_flaws": ["short"], "armor_flaws": ["short"],
-"weapon_flaws": ["short"]}"""
+Answer in JSON only: {"head": n, "armor": n, "weapon": n, "bracers": n or null, "head_flaws": ["short"],
+"armor_flaws": ["short"], "weapon_flaws": ["short"], "bracers_flaws": ["short"]}"""
 
 
 def frame(clip, t, path, crop=SCREEN):
@@ -112,7 +113,8 @@ if __name__ == "__main__":
         if m:
             (achecks if m.group(1) else checks).setdefault(m.group(2), []).append(m.group(4))
     lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')})\n",
-             "| set | head checks | armor checks | head | armor | weapon | head flaws | armor flaws |", "|---|---|---|---|---|---|---|---|"]
+             "| set | head checks | armor checks | head | armor | weapon | bracers | head flaws | armor flaws | bracer flaws |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     allres = {}
     paths = sheets(film, wanted + (["Calibration"] if wanted else []))
     order = list(paths.items())
@@ -133,15 +135,17 @@ if __name__ == "__main__":
         ao = achecks.get(s, [])
         acs = "%d/%d" % (ao.count("PASS"), len(ao))
         def verdict(k, nums_ok=True):
-            v = sorted(x.get(k, 0) for x in r)
+            v = sorted(x.get(k) or 0 for x in r)
+            if k == "bracers" and not any(x.get(k) for x in r):
+                return "-"   # (2026-12-14: a set without bracers yet)
             med = statistics.median(v)
             nfl = statistics.median(len(x.get(k + "_flaws", [])) for x in r)
             good = cal_med is not None and med >= cal_med and nfl == 0 and nums_ok
             return f"{v} med {med} {'PASS' if good else 'fail'}"
         sc = {"head": verdict("head", ok.count("FAIL") == 0), "armor": verdict("armor", ao.count("FAIL") == 0),
-              "weapon": verdict("weapon")}
+              "weapon": verdict("weapon"), "bracers": verdict("bracers", ao.count("FAIL") == 0)}
         fl = lambda k: "; ".join(sorted({f for x in r for f in x.get(k + "_flaws", [])}))[:300]
-        lines.append(f"| {s} | {cs} | {acs} | {sc['head']} | {sc['armor']} | {sc['weapon']} | {fl('head')} | {fl('armor')} |")
+        lines.append(f"| {s} | {cs} | {acs} | {sc['head']} | {sc['armor']} | {sc['weapon']} | {sc['bracers']} | {fl('head')} | {fl('armor')} | {fl('bracers')} |")
         print("JUDGE", s, cs, acs, json.dumps(sc), "model", r[0]["model"], flush=True)
     allres["Calibration"] = cal
     with open(os.path.join(OUT, "cycles.md"), "a", encoding="utf-8") as f:

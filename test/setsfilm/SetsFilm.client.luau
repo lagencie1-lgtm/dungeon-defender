@@ -138,12 +138,24 @@ local function measureArmour(character, set, avatar)
 	-- arms' middles, the waist at least 0.45 of the hips (cycle 7: 7 rounds, the judge never named the waist; Riftkeeper's
 	-- narrow waist 0.48 reads fine)
 	local ok = fit ~= nil and hidden and fit.X >= 0.45 and fit.Y >= 0.95 and fit.Y <= 1.15 and fit.Z >= 1.0
+	-- (2026-12-14, bracers) a set with a bracer model wears one on each forearm: its inside 1.04-1.25 of the arm's width
+	-- and depth, 0.6-0.85 of its length (HeroService BRACER_ROOM, BRACER_LENGTH)
+	local count, bracerOk, bracerText = 0, true, "none"
+	for _, p in character:GetChildren() do
+		local b = p.Name == "HeroWeapon" and p:GetAttribute("BracerFit")
+		if b then
+			count += 1   -- (parts: a bracer model is its painted part and its glow part)
+			bracerOk = bracerOk and b.X >= 1.04 and b.X <= 1.25 and b.Z >= 1.04 and b.Z <= 1.25 and b.Y >= 0.6 and b.Y <= 0.85
+			bracerText = string.format("%.2fx%.2f len %.2f (%d parts)", b.X, b.Z, b.Y, count)
+		end
+	end
+	ok = ok and bracerOk
 	if not ok then
 		armourFailures += 1
 	end
-	mark(string.format("armourfit %s %s waist %s reach %s height %s torso %s %s", set.Id, avatar,
+	mark(string.format("armourfit %s %s waist %s reach %s height %s torso %s bracers %s %s", set.Id, avatar,
 		fit and string.format("%.2f", fit.X) or "-", fit and string.format("%.2f", fit.Y) or "-",
-		fit and string.format("%.2f", fit.Z) or "-", hidden and "hidden" or "SHOWN", ok and "PASS" or "FAIL"))
+		fit and string.format("%.2f", fit.Z) or "-", hidden and "hidden" or "SHOWN", bracerText, ok and "PASS" or "FAIL"))
 end
 
 -- (gear fit judge calibration, coordinator 2026-12-14) after each avatar's sets, the same shots of known-perfect

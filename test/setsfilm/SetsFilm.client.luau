@@ -238,6 +238,18 @@ local function shoot(set, avatar)
 		mark("set " .. id .. " " .. avatar .. " arms")
 		hold(CFrame.lookAt(m + tc.LookVector * 3.4 + tc.RightVector * 1.3 + tc.UpVector * 0.4, m - tc.UpVector * 0.15), 1.2)
 	end
+	-- (2026-12-14, shoulder pads) the right arm raised forward like an attack, from the front-right: the pad and the
+	-- bracer must go with the arm (the shoulder joint turned on this client only, then put back)
+	local ra2 = character:FindFirstChild("RightUpperArm")
+	local joint = ra2 and ra2:FindFirstChild("RightShoulder")
+	if joint then
+		local c0 = joint.C0
+		joint.C0 = c0 * CFrame.Angles(math.rad(90), 0, 0)
+		task.wait(0.3)
+		mark("set " .. id .. " " .. avatar .. " attack")
+		hold(CFrame.lookAt(tc.Position + tc.LookVector * 5.5 + tc.RightVector * 3 + tc.UpVector * 1.2, tc.Position + tc.UpVector * 0.4), 1.2)
+		joint.C0 = c0
+	end
 end
 
 for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do

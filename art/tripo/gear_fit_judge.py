@@ -34,7 +34,7 @@ SCREEN = (0.30, 0.43, 0.70, 0.76)
 
 ASK = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13 year
 olds on phones. Each row is a different player avatar (different head size, hair, body), each column a different
-camera view (full body, close, straight at the face, from the side, the body from the front, from behind, close on the forearms). Judge ONLY how well each worn piece FITS the
+camera view (full body, close, straight at the face, from the side, the body from the front, from behind, close on the forearms, the right arm raised forward like an attack). Judge ONLY how well each worn piece FITS the
 character, as a player would see it on a phone: placed on the right body part, centred, facing the way the body faces,
 the right size for that body part, covering what it should, nothing floating in the air or sunk into the body, no face
 or head poking out through a helmet, no gaps, the same good fit on every avatar.
@@ -73,7 +73,7 @@ def sheets(film, sets_wanted):
     print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|arms)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|arms|attack)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")
@@ -82,7 +82,7 @@ def sheets(film, sets_wanted):
     for s, avatars in shots.items():
         if sets_wanted and s not in sets_wanted:
             continue
-        views = [v for v in ("full", "close", "face", "side", "body", "back", "arms") if any(v in a for a in avatars.values())]
+        views = [v for v in ("full", "close", "face", "side", "body", "back", "arms", "attack") if any(v in a for a in avatars.values())]
         cw, chh = 260, 214
         sheet = Image.new("RGB", (cw * len(views), chh * len(avatars)), (200, 200, 200))
         for r, (a, vs) in enumerate(avatars.items()):

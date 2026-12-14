@@ -34,7 +34,7 @@ SCREEN = (0.30, 0.43, 0.70, 0.76)
 
 ASK = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13 year
 olds on phones. Each row is a different player avatar (different head size, hair, body), each column a different
-camera view (full body, close, straight at the face, from the side, the body from the front, from behind). Judge ONLY how well each worn piece FITS the
+camera view (full body, close, straight at the face, from the side, the body from the front, from behind, close on the forearms). Judge ONLY how well each worn piece FITS the
 character, as a player would see it on a phone: placed on the right body part, centred, facing the way the body faces,
 the right size for that body part, covering what it should, nothing floating in the air or sunk into the body, no face
 or head poking out through a helmet, no gaps, the same good fit on every avatar.
@@ -70,7 +70,7 @@ def sheets(film, sets_wanted):
     print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|arms)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")
@@ -79,7 +79,7 @@ def sheets(film, sets_wanted):
     for s, avatars in shots.items():
         if sets_wanted and s not in sets_wanted:
             continue
-        views = [v for v in ("full", "close", "face", "side", "body", "back") if any(v in a for a in avatars.values())]
+        views = [v for v in ("full", "close", "face", "side", "body", "back", "arms") if any(v in a for a in avatars.values())]
         cw, chh = 260, 214
         sheet = Image.new("RGB", (cw * len(views), chh * len(avatars)), (200, 200, 200))
         for r, (a, vs) in enumerate(avatars.items()):
@@ -128,7 +128,11 @@ if __name__ == "__main__":
     lines.insert(1, f"Calibration (known-perfect gear, head + armour, 5 runs): {cal_scores} median {cal_med}; "
                     f"pass = median >= calibration median, no fit flaw in the median run, number checks all pass. "
                     f"Calibration flaws named: {'; '.join(sorted({f for x in cal or [] for k in ('head', 'armor') for f in x.get(k + '_flaws', [])}))[:300]}\n")
-    print("CALIBRATION", cal_scores, "median", cal_med, flush=True)
+    # (2026-12-14) bracers against the calibration's own box sleeves
+    cal_b = sorted(x.get("bracers") or 0 for x in cal) if cal else []
+    cal_bmed = statistics.median(cal_b) if cal_b else None
+    lines.insert(2, f"Calibration bracers (box sleeves, 5 runs): {cal_b} median {cal_bmed}\n")
+    print("CALIBRATION", cal_scores, "median", cal_med, "bracers", cal_b, flush=True)
     for s, r in allres.items():
         ok = checks.get(s, [])
         cs = "%d/%d" % (ok.count("PASS"), len(ok))
@@ -140,7 +144,8 @@ if __name__ == "__main__":
                 return "-"   # (2026-12-14: a set without bracers yet)
             med = statistics.median(v)
             nfl = statistics.median(len(x.get(k + "_flaws", [])) for x in r)
-            good = cal_med is not None and med >= cal_med and nfl == 0 and nums_ok
+            bar = cal_bmed if k == "bracers" else cal_med
+            good = bar is not None and med >= bar and nfl == 0 and nums_ok
             return f"{v} med {med} {'PASS' if good else 'fail'}"
         sc = {"head": verdict("head", ok.count("FAIL") == 0), "armor": verdict("armor", ao.count("FAIL") == 0),
               "weapon": verdict("weapon"), "bracers": verdict("bracers", ao.count("FAIL") == 0)}

@@ -206,7 +206,8 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			if head and torso and lower then
 				for _, part in character:GetChildren() do
 					local w = part:IsA("BasePart") and part.Name == "HeroWeapon" and part:FindFirstChildOfClass("WeldConstraint")
-					if w and (w.Part0 == head or w.Part0 == torso or w.Part0 == lower) then
+					local arm = w and w.Part0.Name:match("LowerArm$")
+					if w and (w.Part0 == head or w.Part0 == torso or w.Part0 == lower or arm) then
 						part:Destroy()
 					end
 				end
@@ -271,6 +272,23 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 				attach(piece(Vector3.new(ts.X * 1.03, ts.Y * 1.0, ts.Z * 1.12), torso.CFrame, nil, Color3.fromRGB(120, 125, 135)), torso)
 				local ls = lower.Size
 				attach(piece(Vector3.new(ls.X * 1.04, ls.Y * 0.9, ls.Z * 1.14), lower.CFrame, nil, Color3.fromRGB(110, 80, 55)), lower)
+				-- (2026-12-14, bracers) a sleeve of 4 plates round each forearm, its inside 1.08 x the arm, 0.72 of its
+				-- length, ending a hair above the wrist (as HeroService BRACER_ROOM, BRACER_LENGTH)
+				for _, name in { "LeftLowerArm", "RightLowerArm" } do
+					local arm = character:FindFirstChild(name)
+					if arm then
+						local a = arm.Size
+						local bw, bd, bt, len = a.X * 1.08, a.Z * 1.08, 0.12 * a.X, a.Y * 0.72
+						local cy = -a.Y / 2 + len / 2 + 0.03 * a.Y
+						local function sleeve(size, x, z)
+							attach(piece(size, arm.CFrame * CFrame.new(x, cy, z), nil, Color3.fromRGB(135, 140, 150)), arm)
+						end
+						for _, side in { -1, 1 } do
+							sleeve(Vector3.new(bt, len, bd + 2 * bt), side * (bw + bt) / 2, 0)
+							sleeve(Vector3.new(bw, len, bt), 0, side * (bd + bt) / 2)
+						end
+					end
+				end
 			end
 		else
 			-- (the calibration gear off again: an avatar change keeps the character, fit16 filmed the next avatars'

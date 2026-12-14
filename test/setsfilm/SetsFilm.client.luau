@@ -210,6 +210,13 @@ local function shoot(set, avatar)
 	hold(CFrame.lookAt(tc.Position + tc.LookVector * 6 + tc.UpVector * 1.2 + tc.RightVector * 1.5, tc.Position - tc.UpVector * 0.3), 1.2)
 	mark("set " .. id .. " " .. avatar .. " back")
 	hold(CFrame.lookAt(tc.Position - tc.LookVector * 6 + tc.UpVector * 1.2 - tc.RightVector * 2, tc.Position - tc.UpVector * 0.3), 1.2)
+	-- (2026-12-14, bracers) close on the forearms: from the front-right, a little above, aimed between the two lower arms
+	local la, ra = character:FindFirstChild("LeftLowerArm"), character:FindFirstChild("RightLowerArm")
+	if la and ra then
+		local m = (la.Position + ra.Position) / 2
+		mark("set " .. id .. " " .. avatar .. " arms")
+		hold(CFrame.lookAt(m + tc.LookVector * 4.2 + tc.RightVector * 1.6 + tc.UpVector * 0.9, m), 1.2)
+	end
 end
 
 for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do

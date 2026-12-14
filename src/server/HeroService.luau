@@ -327,8 +327,8 @@ local HEAD_ROOM = 1.06     -- (a helm's inside: this times the head's width and 
 local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; beyond, it grows whole)
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
 local BracerCentres = require(ReplicatedStorage.Shared.BracerCentres)
-local BRACER_LENGTH = 0.8   -- (a bracer: this share of the forearm's length, from just above the wrist; 0.72 until bracer cycle 3: a short wide band read as "wider than the forearm")
-local BRACER_ROOM = 1.0     -- (its inside: this times the forearm's width and depth; bracer cycle 1, judge 7-9 at 1.08: "cuffs wider than the forearms, gaps at the wrists")
+local BRACER_OUTER = 1.08   -- (bracer cycle 5: its OUTSIDE, this times the forearm's width and depth; the forearm hidden)
+local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
 local HOOD_DROP = 1.04     -- (a hood: its ceiling to its collar, this many head heights: the collar on the shoulders)
@@ -392,23 +392,23 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 	end
 	if cavity and minWidth.bracer then
 		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
-		-- a helm round the head: BRACER_LENGTH of the LowerArm long, its measured inside (bracer_centre.py) made
-		-- BRACER_ROOM times the arm's width and depth by stretching (0.8 to 1.6), its lower end just above the wrist
+		-- a helm round the head (until bracer cycle 4: its measured inside, bracer_centre.py, round the arm)
 		local arm = minWidth.arm
 		local a = arm.Size
-		-- (fit28: sized by its length first, the Roblox forearm - nearly as thick as it is long - came out 0.6-0.9 of the
-		-- arm inside, the arm through the bracer: now sized by its inside width, then its length and depth stretched)
-		look:ScaleTo(look:GetScale() * a.X * BRACER_ROOM / (cavity.w * fitted.X))
+		-- (bracer cycles 1-4, judge 7-9 at every inside room from 1.08 down to 1.0: "the cuffs are wider than the
+		-- forearms, gaps at the openings" - the Tripo tube's walls are thick, round the blocky forearm a barrel.) Now
+		-- like the armour: the bracer REPLACES the forearm, which is hidden under it (giveArmor): the whole forearm long,
+		-- its outside BRACER_OUTER times the arm's width and depth, so no gap and no arm can show.
+		local kx = math.clamp(a.X * BRACER_OUTER / fitted.X, 0.3, 3)
+		local kz = math.clamp(a.Z * BRACER_OUTER / fitted.Z, 0.3, 3)
+		local k = math.min(kx, kz)   -- (uniform as far as it goes, then the other axis stretched)
+		look:ScaleTo(look:GetScale() * k)
 		box, fitted = look:GetBoundingBox()
-		local w, d = cavity.w * fitted.X, cavity.d * fitted.Z
-		local ky = math.clamp(a.Y * BRACER_LENGTH / fitted.Y, 0.3, 1.6)   -- (fit29: 0.5 left 0.85-1.07 of the forearm)
-		local kz = math.clamp(a.Z * BRACER_ROOM / d, 0.8, 2.4)
-		local shell = box * CFrame.new(cavity.centre.X * fitted.X, 0, cavity.centre.Z * fitted.Z)
-		stretch(shell, 1, ky, kz)
-		local len = fitted.Y * ky
-		look:PivotTo(arm.CFrame * CFrame.new(0, -a.Y / 2 + len / 2 + 0.03 * a.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
-		-- (for the sets film's checks: the inside over the arm, width and depth, and the length over the arm's)
-		look:SetAttribute("BracerFit", Vector3.new(w / a.X, len / a.Y, d * kz / a.Z))
+		stretch(box, a.X * BRACER_OUTER / fitted.X, a.Y * BRACER_LENGTH / fitted.Y, a.Z * BRACER_OUTER / fitted.Z)
+		box, fitted = look:GetBoundingBox()
+		look:PivotTo(arm.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * box:ToObjectSpace(look:GetPivot()))
+		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)
+		look:SetAttribute("BracerFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
 	elseif cavity and minWidth.body then
 		-- (gear fit cycles, 2026-12-13) Body armour, made for a person (tall, narrow, a waist) on the Roblox torso
 		-- (a wide short box): it REPLACES the torso, which is hidden under it (giveArmor), so nothing can poke out.
@@ -751,8 +751,12 @@ local function giveArmor(player, character)
 		for _, side in { "Left", "Right" } do
 			local arm = character:FindFirstChild(side .. "LowerArm")
 			if arm then
-				attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color, armorSkin,
+				local on = attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color, armorSkin,
 					{ bracer = true, arm = arm })
+				if on then   -- (the bracer replaces the forearm, as the armour the torso)
+					arm:SetAttribute("ArmourHidden", arm:GetAttribute("ArmourHidden") or arm.Transparency)
+					arm.Transparency = 1
+				end
 			end
 		end
 	end
@@ -815,7 +819,7 @@ local function giveWeapon(player, character)
 		end
 	end
 	-- (a torso hidden under body armour shows again; giveArmor hides it again if armour is still worn)
-	for _, name in { "UpperTorso", "LowerTorso" } do
+	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm" } do
 		local part = character:FindFirstChild(name)
 		if part and part:GetAttribute("ArmourHidden") then
 			part.Transparency = part:GetAttribute("ArmourHidden")

@@ -138,15 +138,21 @@ local function measureArmour(character, set, avatar)
 	-- arms' middles, the waist at least 0.45 of the hips (cycle 7: 7 rounds, the judge never named the waist; Riftkeeper's
 	-- narrow waist 0.48 reads fine)
 	local ok = fit ~= nil and hidden and fit.X >= 0.45 and fit.Y >= 0.95 and fit.Y <= 1.15 and fit.Z >= 1.0
-	-- (2026-12-14, bracers) a set with a bracer model wears one on each forearm: its inside 0.98-1.12 of the arm's width
-	-- and depth, 0.6-0.85 of its length (HeroService BRACER_ROOM, BRACER_LENGTH)
+	-- (2026-12-14, bracers) a set with a bracer model wears one on each forearm: (bracer cycle 5: it replaces the forearm) its outside 1.0-1.15 of the arm's width
+	-- and depth, 0.95-1.05 of its length, the forearm hidden (HeroService BRACER_OUTER, BRACER_LENGTH)
 	local count, bracerOk, bracerText = 0, true, "none"
 	for _, p in character:GetChildren() do
 		local b = p.Name == "HeroWeapon" and p:GetAttribute("BracerFit")
 		if b then
 			count += 1   -- (parts: a bracer model is its painted part and its glow part)
-			bracerOk = bracerOk and b.X >= 0.98 and b.X <= 1.12 and b.Z >= 0.98 and b.Z <= 1.12 and b.Y >= 0.6 and b.Y <= 0.85
+			bracerOk = bracerOk and b.X >= 1.0 and b.X <= 1.15 and b.Z >= 1.0 and b.Z <= 1.15 and b.Y >= 0.95 and b.Y <= 1.05
 			bracerText = string.format("%.2fx%.2f len %.2f (%d parts)", b.X, b.Z, b.Y, count)
+		end
+	end
+	if count > 0 then   -- (bracer cycle 5: the forearms hidden under the bracers)
+		for _, name in { "LeftLowerArm", "RightLowerArm" } do
+			local arm = character:FindFirstChild(name)
+			bracerOk = bracerOk and arm ~= nil and arm.Transparency >= 0.99
 		end
 	end
 	ok = ok and bracerOk

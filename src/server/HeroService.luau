@@ -340,6 +340,11 @@ local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone =
 local ARMOUR_TORSO = 1.06
 local PAD_ROOM = 1.04   -- (its inside over the arm)
 local PAD_MAX = 1.6     -- (its outside at most this times the arm's width and depth; 1.9 in the first preview: Cinderforge, Lanternwood, Moonstone pads stood out like wings)
+-- (pad preview: these sets' pauldrons are broad flared plates; at 1.6 they still stood out wide)
+local PAD_MAX_OF = {}
+for _, set in { "cinderforge", "lanternwood", "moonstone" } do
+	PAD_MAX_OF["gear_padl_" .. set], PAD_MAX_OF["gear_padr_" .. set] = 1.4, 1.4
+end
 local PAD_DROP = 0.9    -- (at most this share of the upper arm's length)
 local PAD_LIFT = 0.02   -- (its inner ceiling this share of the arm over the arm's top)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
@@ -417,9 +422,10 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			look:Destroy()
 			return false   -- (a pad not measured yet)
 		end
-		look:ScaleTo(look:GetScale() * math.clamp(a.X * PAD_ROOM / (c.w * fitted.X), 0.2, a.X * PAD_MAX / fitted.X))
+		local most = PAD_MAX_OF[key] or PAD_MAX
+		look:ScaleTo(look:GetScale() * math.clamp(a.X * PAD_ROOM / (c.w * fitted.X), 0.2, a.X * most / fitted.X))
 		box, fitted = look:GetBoundingBox()
-		local kz = math.clamp(a.Z * PAD_ROOM / (c.d * fitted.Z), 0.6, a.Z * PAD_MAX / fitted.Z)
+		local kz = math.clamp(a.Z * PAD_ROOM / (c.d * fitted.Z), 0.6, a.Z * most / fitted.Z)
 		local ky = math.min(1, a.Y * PAD_DROP / fitted.Y)
 		local shell = box * CFrame.new(c.centre.X * fitted.X, c.centre.Y * fitted.Y, c.centre.Z * fitted.Z)
 		stretch(shell, 1, ky, kz)

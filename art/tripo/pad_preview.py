@@ -180,10 +180,11 @@ def pad(s, side, arm):
     lo, hi = bounds(obs)
     size = hi - lo
     A = Vector((1, 1, 1.17))   # (the arm: Blender x, y, z)
-    k = min(max(A.x * 1.04 / (w * size.x), 0.2), A.x * 1.6 / size.x)
+    most = 1.4 if s in ("Cinderforge", "Lanternwood", "Moonstone") else 1.6   # (HeroService PAD_MAX_OF, PAD_MAX)
+    k = min(max(A.x * 1.04 / (w * size.x), 0.2), A.x * most / size.x)
     sx, sy, sz = size.x * k, size.y * k, size.z * k
     ky = min(1, A.z * 0.9 / sz)
-    kz = min(max(A.y * 1.04 / (d * sy), 0.6), A.y * 1.6 / sy)
+    kz = min(max(A.y * 1.04 / (d * sy), 0.6), A.y * most / sy)
     sy, sz = sy * kz, sz * ky
     # where its inside's middle and ceiling go: over the arm's middle, on the arm's top
     p = arm.location

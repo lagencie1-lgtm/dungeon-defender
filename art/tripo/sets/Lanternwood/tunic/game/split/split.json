@@ -6,8 +6,8 @@
  "top": 2.1,
  "height": 2.1,
  "faces": {
-  "torso": 18070,
-  "pad_l": 915,
-  "pad_r": 936
+  "torso": 18775,
+  "pad_l": 1023,
+  "pad_r": 1059
  }
 }

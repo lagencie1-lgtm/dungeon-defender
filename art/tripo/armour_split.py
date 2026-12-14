@@ -64,6 +64,13 @@ for path in sorted(glob.glob(os.path.join(HERE, "sets", "*", "*", "game", "final
             bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
             bm = bmesh.new()
             bm.from_mesh(o.data)
+            # (the preview showed ragged edges where whole faces were taken: first cut the mesh along the three planes
+            # of the cut, so every piece ends on a straight line; the UVs are cut with it)
+            from mathutils import Vector
+            for co, no in (((cx + half * PAD_OUT, 0, 0), (1, 0, 0)), ((cx - half * PAD_OUT, 0, 0), (1, 0, 0)),
+                           ((0, 0, zcut), (0, 0, 1))):
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector(co),
+                                       plane_no=Vector(no))
             gone = [f for f in bm.faces if not keep(f.calc_center_median())]
             bmesh.ops.delete(bm, geom=gone, context="FACES")
             bm.to_mesh(o.data)

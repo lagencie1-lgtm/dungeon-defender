@@ -14,6 +14,7 @@ Writes src/shared/HelmCentres.luau, all as fractions of the model's box size fro
 Run: blender -b -P art/tripo/helm_centre.py
 """
 import glob
+import math
 import os
 
 import bpy
@@ -128,6 +129,41 @@ for name, kind, path in jobs:
             cy = pocket + depth / 2 - 0.02 * size.y
             walls["front"] = walls["back"] = depth / 2
             print("POCKET", name, "wall %.3f" % ((pocket - lo.y) / size.y), "centre moved to %.3f" % ((cy - lo.y) / size.y))
+    if not solid and kind == "helm" and walls["left"] and walls["right"] and walls["front"] and walls["back"]:
+        # (cycle 8, preview judge: the remade Cinderforge helm 5/10, "head clips above the visor": its dome slopes down
+        # in front, and the head's flat top reaches out to its edge) the ceiling is the LOWEST inner ceiling over a ring
+        # round the middle, 0.7 of the way to the inner walls (rays straight up; a hit below the probe height, a visor
+        # rim, does not count)
+        probe = ceiling - size.z * 0.3
+        low = ceiling
+        for k in range(8):
+            a = k * 3.14159 / 4
+            rx = (walls["right"] if math.cos(a) > 0 else walls["left"]) * 0.7 * math.cos(a)
+            ry = (walls["back"] if math.sin(a) > 0 else walls["front"]) * 0.7 * math.sin(a)
+            h = tree.ray_cast(Vector((cx + rx, cy + ry, probe)), Vector((0, 0, 1)), size.z)
+            if h[0] and h[0].z < low:
+                low = h[0].z
+        if low < ceiling:
+            print("RING CEILING", name, "%.3f -> %.3f" % ((ceiling - mid.z) / size.z, (low - mid.z) / size.z))
+            ceiling = low
+    # (cycle 8b: with the ring ceiling the helm sits higher and "a strip of the head shows below the rim at the
+    # sides and back") the rim: the lowest height where the back, left and right walls all still stand, rays from
+    # outside in, stepping down from the probe; HeroService stretches the helm down to the head's bottom from it
+    rim = None
+    if kind == "helm" and walls["left"] and walls["right"] and walls["back"]:
+        probe = ceiling - size.z * 0.3
+        z = probe
+        while z > lo.z:
+            ok = True
+            for d, wall in ((Vector((1, 0, 0)), walls["right"]), (Vector((-1, 0, 0)), walls["left"]), (Vector((0, 1, 0)), walls["back"])):
+                c = Vector((cx, cy, z))
+                h = tree.ray_cast(c + d * max(size.x, size.y) * 2, -d, max(size.x, size.y) * 4)
+                if not h[0] or (h[0] - c).length > wall * 1.25:
+                    ok = False
+            if not ok:
+                break
+            rim = z
+            z -= size.z * 0.01
     inner_w = (walls["left"] or 0) + (walls["right"] or 0) if walls["left"] and walls["right"] else None
     inner_d = (walls["front"] or 0) + (walls["back"] or 0) if walls["front"] and walls["back"] else None
     # Roblox axes: x = x, y = z, z = y (front is -z in Roblox and -y here; cycle 1 had z = -y: the Cinderforge helm
@@ -135,9 +171,10 @@ for name, kind, path in jobs:
     r = dict(name=name, cx=-(cx - mid.x) / size.x, cz=(cy - mid.y) / size.y, ceiling=(ceiling - mid.z) / size.z,
              w=(inner_w / size.x) if inner_w else 0, d=(inner_d / size.y) if inner_d else 0,
              back=(walls["back"] / size.y) if walls["back"] else 0, front=(walls["front"] / size.y) if walls["front"] else 0,
-             size=tuple(size))
+             size=tuple(size), rim=((rim - mid.z) / size.z) if rim is not None else -0.5)
     rows.append(r)
     print("SOLID" if solid else "HOLLOW", end=" ")
+    print("rim %+.3f" % r["rim"], end=" ")
     print("CENTRE %-30s cx %+.3f cz %+.3f ceiling %+.3f inner w %.3f d %.3f front %.3f back %.3f size %.2f %.2f %.2f"
           % (name, r["cx"], r["cz"], r["ceiling"], r["w"], r["d"], r["front"], r["back"], *size))
 
@@ -145,10 +182,11 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write("-- Where the head goes inside each headwear model (art/tripo/helm_centre.py, Blender rays; do not edit).\n"
             "-- Fractions of the model's box size, from the box middle, Roblox axes (x right, y up, z back):\n"
             "-- centre = the shell's middle (x, z) and its inner ceiling (y); w, d = the inner width and depth (0: open);\n"
-            "-- front, back = from the middle to the inner front and back wall (0: open).\n"
+            "-- front, back = from the middle to the inner front and back wall (0: open); rim = the lowest height its back and\n"
+            "-- side walls still stand (y).\n"
             "return {\n")
     for r in rows:
-        f.write("\t%s = { centre = Vector3.new(%.3f, %.3f, %.3f), w = %.3f, d = %.3f, front = %.3f, back = %.3f },\n"
-                % (r["name"], r["cx"], r["ceiling"], r["cz"], r["w"], r["d"], r["front"], r["back"]))
+        f.write("\t%s = { centre = Vector3.new(%.3f, %.3f, %.3f), w = %.3f, d = %.3f, front = %.3f, back = %.3f, rim = %.3f },\n"
+                % (r["name"], r["cx"], r["ceiling"], r["cz"], r["w"], r["d"], r["front"], r["back"], r["rim"]))
     f.write("}\n")
 print("wrote", OUT, len(rows))

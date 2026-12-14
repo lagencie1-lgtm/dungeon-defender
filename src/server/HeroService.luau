@@ -327,7 +327,7 @@ local HEAD_ROOM = 1.06     -- (a helm's inside: this times the head's width and 
 local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; beyond, it grows whole)
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
-local ARMOUR_STRETCH = 1.4 -- (body armour is stretched sideways at most this much)
+local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -492,7 +492,9 @@ local function hairHidden(player)
 	if base == "Helm" or base == "Hood" then
 		return true
 	elseif base == "Crown" then
-		return false
+		-- (gear fit cycle 7, Lemp's 10/10 rule: on hair a crown always read "perched high" or "hair through the band",
+		-- 6 rounds, judge 4-7; Roblox games hide the hair under headwear) a crown hides the hair too and sits on the head
+		return true
 	end
 	return player:GetAttribute("HeroId") == "RuneMage"
 end
@@ -567,14 +569,8 @@ end
 -- a ring: it rests where the hair is as wide as it is. This measures the hair (and head) across at a height above the
 -- head's top: rays from outside in, 8 directions, onto the hair and the head only; the widest across.
 local function hairAcross(character, head, top, y)
+	-- (cycle 7: the hair is hidden under a crown now; the head alone)
 	local list = { head }
-	for _, accessory in character:GetChildren() do
-		local handle = accessory:IsA("Accessory") and accessory:FindFirstChild("Handle")
-		if handle and handle:IsA("BasePart") and handle.Transparency < 1
-			and (accessory.AccessoryType == Enum.AccessoryType.Hair or handle:FindFirstChild("HairAttachment")) then
-			table.insert(list, handle)
-		end
-	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
 	params.FilterDescendantsInstances = list
@@ -593,7 +589,7 @@ local function hairAcross(character, head, top, y)
 	end
 	return across
 end
-local CROWN_SEAT = 0.55    -- (a crown's lower edge: this share of the way up the hair above the head's top)
+local CROWN_DROP = 0.18    -- (a crown's lower edge: this share of the head's height under its top; the hair is hidden)
 local CROWN_INNER = 0.8    -- (a crown's inside: this share of its outer width)
 
 local function giveArmor(player, character)
@@ -609,7 +605,7 @@ local function giveArmor(player, character)
 		local h = head.Size.Y
 		-- (a crown: as wide as the hair where it rests, its inside 3 % wider; at least the head's width; by its width
 		-- only: the Suncrest crown is shallow, sized by its depth it grew twice too big, helm cycle 5)
-		local seat = hair * CROWN_SEAT
+		local seat = -CROWN_DROP * h
 		local crownWidth = helmet.onHair and math.clamp(hairAcross(character, head, top, seat) / CROWN_INNER * 1.03,
 			head.Size.X * helmet.width, head.Size.X * 1.7)
 		worn = attachGear(character, head, helmet.model, function(fitted)

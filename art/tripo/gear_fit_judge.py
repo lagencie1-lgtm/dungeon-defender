@@ -3,7 +3,7 @@ We need all skins and models to be 10/10"). For each faction set: one sheet of t
 avatar (rows) from every view (columns), cut from a sets film (scripts/film.ps1 -Project test/setsfilm.project.json).
 Codex (pipeline.JUDGE_MODEL, medium) scores how each piece FITS the body, 0-10, 3 runs; it is not told which round,
 set or change it sees. A piece is done (10/10) when the film's number checks pass on every avatar AND the judge gives
-it 9.5+ in 3 of 3 runs. Scores go to reviews/gear_fit/cycles.md.
+it a median of 9.5+ over 5 runs with no run under 9 (cycle 7: the same code scored +-2 between runs, coordinator). Scores go to reviews/gear_fit/cycles.md.
 Run: python art/tripo/gear_fit_judge.py <film name, e.g. helmfit6-phonehq> <cycle label> [set ...]
 """
 import json
@@ -75,7 +75,7 @@ def sheets(film, sets_wanted):
     return out
 
 
-def judge(path, runs=3):
+def judge(path, runs=5):
     res = []
     for _ in range(runs):
         m, text = P.codex_text(ASK, [path], P.JUDGE_MODEL)
@@ -100,6 +100,11 @@ if __name__ == "__main__":
         r = judge(path)
         allres[s] = r
         sc = {k: [x.get(k, 0) for x in r] for k in ("head", "armor", "weapon")}
+        def verdict(v):
+            v = sorted(v)
+            med = v[len(v) // 2]
+            return f"{v} med {med} {'PASS' if med >= 9.5 and v[0] >= 9 else 'fail'}"
+        sc = {k: verdict(v) for k, v in sc.items()}
         ok = checks.get(s, [])
         cs = "%d/%d" % (ok.count("PASS"), len(ok))
         ao = achecks.get(s, [])

@@ -336,7 +336,7 @@ local ARMOUR_REACH = 0.75   -- (shoulder to shoulder: the torso and this share o
 -- (cycle 14: 0.95 "a neck gap below the rim"; Hearthwatch 1.18 "the faceguard over the collar", 8: back to 1.12)
 local HELM_RIM_DROP = { gear_helm_riftkeeper = 0.98 }
 -- (a helm's inside, instead of HEAD_ROOM)
-local HELM_ROOM_OF = { gear_helm_riftkeeper = 1.04 }
+local HELM_ROOM_OF = { gear_helm_riftkeeper = 1.045 }
 local ARMOUR_REACH_OF = { gear_tunic_lanternwood = 0.65 }
 -- (a crown's inside as a share of its outer width, where its measured ring is much wider than CROWN_INNER: the Moonstone
 -- crown's band "overhangs narrower heads" in cycles 12-13 at 0.85; ring 0.946)

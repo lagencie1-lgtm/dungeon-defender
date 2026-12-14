@@ -215,7 +215,7 @@ local function shoot(set, avatar)
 	if la and ra then
 		local m = (la.Position + ra.Position) / 2
 		mark("set " .. id .. " " .. avatar .. " arms")
-		hold(CFrame.lookAt(m + tc.LookVector * 4.2 + tc.RightVector * 1.6 + tc.UpVector * 0.9, m), 1.2)
+		hold(CFrame.lookAt(m + tc.LookVector * 3.4 + tc.RightVector * 1.3 + tc.UpVector * 0.4, m - tc.UpVector * 0.15), 1.2)
 	end
 end
 

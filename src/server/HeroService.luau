@@ -396,16 +396,19 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- BRACER_ROOM times the arm's width and depth by stretching (0.8 to 1.6), its lower end just above the wrist
 		local arm = minWidth.arm
 		local a = arm.Size
-		look:ScaleTo(look:GetScale() * a.Y * BRACER_LENGTH / fitted.Y)
+		-- (fit28: sized by its length first, the Roblox forearm - nearly as thick as it is long - came out 0.6-0.9 of the
+		-- arm inside, the arm through the bracer: now sized by its inside width, then its length and depth stretched)
+		look:ScaleTo(look:GetScale() * a.X * BRACER_ROOM / (cavity.w * fitted.X))
 		box, fitted = look:GetBoundingBox()
 		local w, d = cavity.w * fitted.X, cavity.d * fitted.Z
-		local kx = math.clamp(a.X * BRACER_ROOM / w, 0.8, 1.6)
-		local kz = math.clamp(a.Z * BRACER_ROOM / d, 0.8, 1.6)
+		local ky = math.clamp(a.Y * BRACER_LENGTH / fitted.Y, 0.3, 1.6)   -- (fit29: 0.5 left 0.85-1.07 of the forearm)
+		local kz = math.clamp(a.Z * BRACER_ROOM / d, 0.8, 2.4)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, 0, cavity.centre.Z * fitted.Z)
-		stretch(shell, kx, 1, kz)
-		look:PivotTo(arm.CFrame * CFrame.new(0, -a.Y / 2 + fitted.Y / 2 + 0.03 * a.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
+		stretch(shell, 1, ky, kz)
+		local len = fitted.Y * ky
+		look:PivotTo(arm.CFrame * CFrame.new(0, -a.Y / 2 + len / 2 + 0.03 * a.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the inside over the arm, width and depth, and the length over the arm's)
-		look:SetAttribute("BracerFit", Vector3.new(w * kx / a.X, fitted.Y / a.Y, d * kz / a.Z))
+		look:SetAttribute("BracerFit", Vector3.new(w / a.X, len / a.Y, d * kz / a.Z))
 	elseif cavity and minWidth.body then
 		-- (gear fit cycles, 2026-12-13) Body armour, made for a person (tall, narrow, a waist) on the Roblox torso
 		-- (a wide short box): it REPLACES the torso, which is hidden under it (giveArmor), so nothing can poke out.

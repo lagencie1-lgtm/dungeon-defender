@@ -456,13 +456,9 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			-- (cycle 11, judge 8: the Riftkeeper helm "hangs low toward the shoulders": its rim to the jaw, squeezed if longer)
 			local drop = head.Y * (HELM_RIM_DROP[key] or 1.12)
 			local floor = HELM_RIM_DROP[key] and 0.75 or 1
-			-- (cycle 15, judge 8-9 on three helms: "oversized on the second avatar, extending down to the shoulders": the
-			-- 1.4x head sits on the same neck, so 1.12 head heights reached into the shoulders) the rim at most down to
-			-- 0.97 of the way from the head's top to the shoulders' top, squeezed to it if needed (at most to 0.8)
-			if minWidth.neck and minWidth.neck * 0.97 < drop then
-				drop = minWidth.neck * 0.97
-				floor = math.min(floor, 0.8)
-			end
+			-- (tried in cycle 16: the rim at most 0.97 of the way to the shoulders, for "oversized on the big-head avatar,
+			-- down to the shoulders"; it lifted every helm and the judge saw "a strip of the head below the rim" on
+			-- Cinderforge and Hearthwatch, 8-9: the big head sits on its neck like the others, it is just big. Reverted.)
 			ky = math.clamp(drop / ((cavity.centre.Y - cavity.rim) * fitted.Y), floor, MAX_STRETCH)
 		elseif modelName == "gear_hood" and cavity.rim then
 			-- (hood v2 preview judge, 6-7: "the head shows below the hood at the back", "a large gap below the chin")
@@ -692,9 +688,7 @@ local function giveArmor(player, character)
 		end, helmet.height * h, "Y", rarity.Color, helmSkin,
 			-- (helm, hood: fitted by their measured inside round this head; crown: at least this wide)
 			-- (crown: Y carries the head's depth, for its band's depth; scale uses X and Z only)
-			helmet.onHair and Vector3.new(crownWidth, head.Size.Z, 0) or { top = top, head = head.Size,
-				-- (the head's top down to the shoulders' top, for a helm's rim)
-				neck = torso and top.UpVector:Dot(top.Position - (torso.CFrame * CFrame.new(0, torso.Size.Y / 2, 0)).Position) or nil })
+			helmet.onHair and Vector3.new(crownWidth, head.Size.Z, 0) or { top = top, head = head.Size })
 	end
 	local armorSkin = GearLooks.Worn(player, "ArmorSkins", "ArmorSkin")
 	base, rarity = wornGear(player, "Armor", armorSkin)

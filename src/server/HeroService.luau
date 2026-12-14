@@ -326,6 +326,9 @@ local HelmCentres = require(ReplicatedStorage.Shared.HelmCentres)
 local HEAD_ROOM = 1.06     -- (a helm's inside: this times the head's width and depth)
 local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; beyond, it grows whole)
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
+local BracerCentres = require(ReplicatedStorage.Shared.BracerCentres)
+local BRACER_LENGTH = 0.72  -- (a bracer: this share of the forearm's length, from just above the wrist)
+local BRACER_ROOM = 1.08    -- (its inside: this times the forearm's width and depth)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
 local HOOD_DROP = 1.04     -- (a hood: its ceiling to its collar, this many head heights: the collar on the shoulders)
@@ -361,7 +364,12 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 	local scale = fit / size[axis or "Y"]
 	-- (headwear, 2026-12-13) at least this wide AND this deep (minWidth: a Vector3, X and Z used)
 	local key = own and (modelName .. "_" .. string.lower(skin.Id)) or modelName
-	local cavity = typeof(minWidth) == "table" and (minWidth.body and ArmorCentres[key] or HelmCentres[key])
+	local cavity = typeof(minWidth) == "table"
+		and (minWidth.body and ArmorCentres[key] or minWidth.bracer and BracerCentres[key] or HelmCentres[key])
+	if typeof(minWidth) == "table" and minWidth.bracer and not cavity then
+		look:Destroy()
+		return false   -- (a bracer not measured yet: art/tripo/bracer_centre.py)
+	end
 	if typeof(minWidth) == "Vector3" then
 		scale = math.max(scale, minWidth.X / size.X, minWidth.Z / size.Z)
 	end
@@ -382,7 +390,23 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			end
 		end
 	end
-	if cavity and minWidth.body then
+	if cavity and minWidth.bracer then
+		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
+		-- a helm round the head: BRACER_LENGTH of the LowerArm long, its measured inside (bracer_centre.py) made
+		-- BRACER_ROOM times the arm's width and depth by stretching (0.8 to 1.6), its lower end just above the wrist
+		local arm = minWidth.arm
+		local a = arm.Size
+		look:ScaleTo(look:GetScale() * a.Y * BRACER_LENGTH / fitted.Y)
+		box, fitted = look:GetBoundingBox()
+		local w, d = cavity.w * fitted.X, cavity.d * fitted.Z
+		local kx = math.clamp(a.X * BRACER_ROOM / w, 0.8, 1.6)
+		local kz = math.clamp(a.Z * BRACER_ROOM / d, 0.8, 1.6)
+		local shell = box * CFrame.new(cavity.centre.X * fitted.X, 0, cavity.centre.Z * fitted.Z)
+		stretch(shell, kx, 1, kz)
+		look:PivotTo(arm.CFrame * CFrame.new(0, -a.Y / 2 + fitted.Y / 2 + 0.03 * a.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
+		-- (for the sets film's checks: the inside over the arm, width and depth, and the length over the arm's)
+		look:SetAttribute("BracerFit", Vector3.new(w * kx / a.X, fitted.Y / a.Y, d * kz / a.Z))
+	elseif cavity and minWidth.body then
 		-- (gear fit cycles, 2026-12-13) Body armour, made for a person (tall, narrow, a waist) on the Roblox torso
 		-- (a wide short box): it REPLACES the torso, which is hidden under it (giveArmor), so nothing can poke out.
 		-- Its shoulders (art/tripo/armor_centre.py) sit on the top of UpperTorso, and it is grown until it reaches
@@ -517,6 +541,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 				part:SetAttribute("HeadwearInner", look:GetAttribute("HeadwearInner"))
 			end
 			part:SetAttribute("ArmourFit", look:GetAttribute("ArmourFit"))
+			part:SetAttribute("BracerFit", look:GetAttribute("BracerFit"))
 			weld(character, limb, part)
 		end
 	end
@@ -714,6 +739,17 @@ local function giveArmor(player, character)
 			for _, part in { torso, lowerTorso } do
 				part:SetAttribute("ArmourHidden", part:GetAttribute("ArmourHidden") or part.Transparency)
 				part.Transparency = 1
+			end
+		end
+	end
+
+	-- (2026-12-14) a faction set's armour brings its bracers, one on each forearm (the same model, its gem forward)
+	if armorSkin and armorSkin.PaintTint and armorSkin.Id and rarity then
+		for _, side in { "Left", "Right" } do
+			local arm = character:FindFirstChild(side .. "LowerArm")
+			if arm then
+				attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color, armorSkin,
+					{ bracer = true, arm = arm })
 			end
 		end
 	end

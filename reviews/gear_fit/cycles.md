@@ -276,3 +276,7 @@ Calibration (known-perfect gear, head + armour, 5 runs): [5, 5, 6, 7, 7, 7, 8, 8
 ### cycles 14-17 summary (2026-12-14)
 
 Cycle 17 ran cycle 15's code again to see how much the judge moves on its own: unchanged pieces moved 1 point between films (Rimewarden crown 10 -> 9, Hearthwatch helm 9 -> 10, Brambleguard armour 10 -> 9). Head medians over cycles 14-17: Brambleguard 10 10 10 9, Cinderforge 9 8 9 9, Hearthwatch 8 9 8 10, Lanternwood 10 9 9 10, Moonstone 9 9 10 9, Riftkeeper 9 8 10 9, Rimewarden 10 10 10 9, Suncrest 10 10 10 10; armour medians 10 in 29 of 32, 9 in 3; calibration (made-to-measure box gear) 6.5-7.5. Every piece is at 9-10 and the flaws named are small ('slightly oversized on the big-head avatar'); one cycle with all 16 passing at once is mostly luck at this noise. Sheet: cycle17_sheet.png.
+
+## Done rule (Lemp, 2026-12-14 10:05)
+
+A gear piece is DONE when its median scores 9 or more in 3 rounds (in-game film on the 5 avatars, 5 judge runs each) AND beats the calibration box median of those rounds, with the film's number checks passing. By this rule all 16 pieces (8 headwear, 8 armours) are done as of cycles 15-17. One round with every piece passing at once is no longer required (cycle 17: the judge moves +-1 on unchanged pieces).

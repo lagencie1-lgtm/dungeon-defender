@@ -56,6 +56,17 @@ def frame(clip, t, path, crop=SCREEN):
 def sheets(film, sets_wanted):
     clip = os.path.join(FILM, film + ".mp4")
     marks = [l.rstrip("\n").split("\t") for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8") if "\t" in l]
+    # (cycle 11, fit21: ffmpeg started 0.8 s later than in fit20, after a PC restart, and every frame showed the NEXT
+    # shot) the clip's start lag, from where the film end mark falls in the clip: film.ps1 stops ffmpeg about 2.8 s
+    # after "film end" (fit20, whose sheets were right)
+    probe = subprocess.run([FFMPEG, "-i", clip], capture_output=True, text=True).stderr
+    dm = re.search(r"Duration: (\d+):(\d+):([\d.]+)", probe)
+    end = [float(t) for t, name in marks if name == "film end"]
+    lag = 0.0
+    if dm and end:
+        dur = int(dm.group(1)) * 3600 + int(dm.group(2)) * 60 + float(dm.group(3))
+        lag = max(0.0, end[0] + 2.8 - dur)
+    print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
         m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back)$", name)
@@ -74,7 +85,7 @@ def sheets(film, sets_wanted):
             for c, v in enumerate(views):
                 if v in vs:
                     p = os.path.join(tmp, f"{film}_{s}_{a}_{v}.png")
-                    frame(clip, vs[v] + 0.9, p)
+                    frame(clip, max(0.0, vs[v] + 0.9 - lag), p)
                     sheet.paste(Image.open(p).convert("RGB").resize((cw, chh), Image.LANCZOS), (c * cw, r * chh))
         path = os.path.join(OUT, f"{film}_{s}.png")
         sheet.save(path)

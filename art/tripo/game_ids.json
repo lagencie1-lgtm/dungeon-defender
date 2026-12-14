@@ -590,5 +590,37 @@
  "gear_crown_suncrest_v1": {
   "paint": "108282787979736",
   "model": "82862372467821"
+ },
+ "gear_hood_brambleguard": {
+  "paint": "90946672779036",
+  "model": "113039998497018"
+ },
+ "gear_helm_cinderforge": {
+  "paint": "94849832124861",
+  "model": "113380381853123"
+ },
+ "gear_crown_rimewarden": {
+  "paint": "102270346432043",
+  "model": "122851682708408"
+ },
+ "gear_helm_riftkeeper": {
+  "paint": "111368094150836",
+  "model": "132182515171194"
+ },
+ "gear_helm_hearthwatch": {
+  "paint": "113464617540265",
+  "model": "93279657884735"
+ },
+ "gear_hood_lanternwood": {
+  "paint": "133759397428021",
+  "model": "76660583357986"
+ },
+ "gear_crown_moonstone": {
+  "paint": "128541148169536",
+  "model": "134208168883177"
+ },
+ "gear_crown_suncrest": {
+  "paint": "130357564203718",
+  "model": "124029073622722"
  }
 }

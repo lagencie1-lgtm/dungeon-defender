@@ -169,5 +169,5 @@ if __name__ == "__main__":
         if os.path.getsize(os.path.join(OUT, "cycles.md")) == 0 if os.path.exists(os.path.join(OUT, "cycles.md")) else True:
             pass
         f.write("\n".join(lines) + "\n")
-    json.dump(allres, open(os.path.join(OUT, f"{label}.json"), "w"), indent=1)
+    json.dump(allres, open(os.path.join(OUT, re.sub(r'[<>:"/\\|?*]', "_", label) + ".json"), "w"), indent=1)
     print("WROTE", os.path.join(OUT, "cycles.md"))

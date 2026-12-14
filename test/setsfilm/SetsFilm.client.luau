@@ -69,7 +69,10 @@ local function measure(character, set, avatar)
 	local lo, hi = Vector3.one * 1e9, -Vector3.one * 1e9
 	local any = false
 	for _, p in character:GetChildren() do
-		if p.Name == "HeroWeapon" and p:IsA("BasePart") then
+		-- (pad cycle 1: the split Rimewarden chest piece's tall collar reached into the head zone; body gear carries
+		-- its own fit attribute and is left out)
+		if p.Name == "HeroWeapon" and p:IsA("BasePart") and not (p:GetAttribute("ArmourFit") or p:GetAttribute("PadFit")
+			or p:GetAttribute("BracerFit")) then
 			local rel = top:PointToObjectSpace(p.Position)
 			-- (pieces on the head only: near its axis and above its middle)
 			if math.abs(rel.X) < head.Size.X * 1.5 and math.abs(rel.Z) < head.Size.Z * 1.5 and rel.Y > -head.Size.Y * 0.6 then
@@ -150,17 +153,31 @@ local function measureArmour(character, set, avatar)
 		end
 	end
 	-- (2026-12-14, shoulder pads) a set with pad models wears one on each upper arm, welded to it (it moves with the
-	-- arm): its inside 1.0-1.15 of the arm's width and depth, its outside at most 1.65 of the arm's width
+	-- arm), on both arms, its outside at most 1.3 of the arm's width (pad cycle 1)
+	-- (pad cycle 1: the numbers of the tightest pad, and how many arms wear one)
 	local pads, padOk, padText = 0, true, "none"
+	local lo, hiOut, arms, allOn = Vector3.one * 9, 0, {}, true
 	for _, p in character:GetChildren() do
 		local f = p.Name == "HeroWeapon" and p:GetAttribute("PadFit")
 		if f then
 			local w = p:FindFirstChildOfClass("WeldConstraint")
 			local onArm = w and w.Part0 and w.Part0.Name:match("UpperArm$") ~= nil
+			if onArm then
+				arms[w.Part0.Name] = true
+			end
+			allOn = allOn and onArm
 			pads += 1
-			padOk = padOk and onArm and f.X >= 1.0 and f.X <= 1.15 and f.Z >= 1.0 and f.Z <= 1.15 and f.Y <= 1.65
-			padText = string.format("inside %.2fx%.2f outside %.2f %s (%d parts)", f.X, f.Z, f.Y, onArm and "on arm" or "NOT ON ARM", pads)
+			lo = lo:Min(f)
+			hiOut = math.max(hiOut, f.Y)
 		end
+	end
+	if pads > 0 then
+		local nArms = (arms.LeftUpperArm and 1 or 0) + (arms.RightUpperArm and 1 or 0)
+		-- (pad cycle 1, judge: pads past the arm leave gaps under their outer edges at outside 1.13-1.6) the outside
+		-- at most 1.3 arm widths (cycle 6: 1.15, still 'past the arms' at 1.25); the inside may sit into the arm (its inner walls hidden in it)
+		padOk = allOn and nArms == 2 and hiOut <= 1.15
+		padText = string.format("inside %.2fx%.2f outside %.2f %s on %d arms (%d parts)", lo.X, lo.Z, hiOut,
+			allOn and "welded" or "NOT ON ARM", nArms, pads)
 	end
 	bracerOk = bracerOk and padOk
 	bracerText = bracerText .. " pads " .. padText
@@ -243,12 +260,16 @@ local function shoot(set, avatar)
 	local ra2 = character:FindFirstChild("RightUpperArm")
 	local joint = ra2 and ra2:FindFirstChild("RightShoulder")
 	if joint then
-		local c0 = joint.C0
-		joint.C0 = c0 * CFrame.Angles(math.rad(90), 0, 0)
+		-- (C0 is read only here on the upgraded avatar joints: the pose goes in the joint's Transform after the
+		-- animator each frame, which a Motor6D and an AnimationConstraint both have)
+		local raise = CFrame.Angles(math.rad(90), 0, 0)
+		local pose = game:GetService("RunService").PreSimulation:Connect(function()
+			joint.Transform = raise
+		end)
 		task.wait(0.3)
 		mark("set " .. id .. " " .. avatar .. " attack")
 		hold(CFrame.lookAt(tc.Position + tc.LookVector * 5.5 + tc.RightVector * 3 + tc.UpVector * 1.2, tc.Position + tc.UpVector * 0.4), 1.2)
-		joint.C0 = c0
+		pose:Disconnect()
 	end
 end
 

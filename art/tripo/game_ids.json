@@ -193,7 +193,7 @@
  },
  "gear_tunic_brambleguard": {
   "model": "90644231454929",
-  "paint": "121188901503427"
+  "paint": "126793202701920"
  },
  "gear_staff_cinderforge": {
   "paint": "120586328747930",
@@ -297,7 +297,7 @@
  },
  "gear_mail_hearthwatch": {
   "model": "107713144489663",
-  "paint": "80992388673994"
+  "paint": "126040514273165"
  },
  "gear_bow_lanternwood": {
   "paint": "114105626967654",
@@ -345,7 +345,7 @@
  },
  "gear_tunic_lanternwood": {
   "model": "72414322440604",
-  "paint": "98166420531824"
+  "paint": "138293467029688"
  },
  "gear_wrench_moonstone": {
   "paint": "109238082943759",
@@ -608,8 +608,8 @@
   "model": "132182515171194"
  },
  "gear_helm_hearthwatch": {
-  "paint": "113464617540265",
-  "model": "93279657884735"
+  "model": "93279657884735",
+  "paint": "108131344908374"
  },
  "gear_hood_lanternwood": {
   "paint": "133759397428021",
@@ -660,11 +660,11 @@
   "model": "86648126764354"
  },
  "gear_padl_brambleguard": {
-  "paint": "134850331631992",
+  "paint": "126793202701920",
   "model": "112629788809894"
  },
  "gear_padr_brambleguard": {
-  "paint": "134850331631992",
+  "paint": "126793202701920",
   "model": "130758396366075"
  },
  "gear_chestplate_cinderforge_v1": {
@@ -684,11 +684,11 @@
   "model": "112572949944224"
  },
  "gear_padl_hearthwatch": {
-  "paint": "139181942841703",
+  "paint": "126040514273165",
   "model": "83805690857300"
  },
  "gear_padr_hearthwatch": {
-  "paint": "139181942841703",
+  "paint": "126040514273165",
   "model": "71167521752598"
  },
  "gear_tunic_lanternwood_v1": {
@@ -696,11 +696,11 @@
   "model": "132771812236105"
  },
  "gear_padl_lanternwood": {
-  "paint": "117350277702332",
+  "paint": "138293467029688",
   "model": "89557803107193"
  },
  "gear_padr_lanternwood": {
-  "paint": "117350277702332",
+  "paint": "138293467029688",
   "model": "73126876093613"
  },
  "gear_mail_moonstone_v1": {
@@ -850,5 +850,65 @@
  "gear_hood_brambleguard_backplain": {
   "paint": "90946672779036",
   "model": "113039998497018"
+ },
+ "gear_tunic_brambleguard_round1": {
+  "model": "90644231454929",
+  "paint": "121188901503427"
+ },
+ "gear_mail_hearthwatch_round1": {
+  "model": "107713144489663",
+  "paint": "80992388673994"
+ },
+ "gear_padl_brambleguard_round1": {
+  "paint": "134850331631992",
+  "model": "112629788809894"
+ },
+ "gear_padr_brambleguard_round1": {
+  "paint": "134850331631992",
+  "model": "130758396366075"
+ },
+ "gear_padl_hearthwatch_round1": {
+  "paint": "139181942841703",
+  "model": "83805690857300"
+ },
+ "gear_padr_hearthwatch_round1": {
+  "paint": "139181942841703",
+  "model": "71167521752598"
+ },
+ "gear_helm_hearthwatch_backplain": {
+  "paint": "113464617540265",
+  "model": "93279657884735"
+ },
+ "gear_tunic_brambleguard_black": {
+  "model": "90644231454929",
+  "paint": "80092692155042"
+ },
+ "gear_mail_hearthwatch_black": {
+  "model": "107713144489663",
+  "paint": "113601875867331"
+ },
+ "gear_tunic_lanternwood_round1": {
+  "model": "72414322440604",
+  "paint": "98166420531824"
+ },
+ "gear_tunic_lanternwood_black": {
+  "model": "72414322440604",
+  "paint": "98166420531824"
+ },
+ "gear_padl_lanternwood_round1": {
+  "paint": "117350277702332",
+  "model": "89557803107193"
+ },
+ "gear_padl_lanternwood_black": {
+  "paint": "117350277702332",
+  "model": "89557803107193"
+ },
+ "gear_padr_lanternwood_round1": {
+  "paint": "117350277702332",
+  "model": "73126876093613"
+ },
+ "gear_padr_lanternwood_black": {
+  "paint": "117350277702332",
+  "model": "73126876093613"
  }
 }

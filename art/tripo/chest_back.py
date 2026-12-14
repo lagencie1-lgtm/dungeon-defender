@@ -48,16 +48,40 @@ LOOK = {
 PIECE = None   # (a piece other than the chest piece: the 3rd argument, e.g. "hood")
 
 
+FULL = (
+    # (back round 2, 2026-12-14: Brambleguard 7, Hearthwatch 8: "some shoulder pads and arm guards look like smooth blocks
+    # from behind"; the pads were cut from the chest model and share its paint, so the pad backs are painted on the
+    # whole chest model with its pads (final_full.fbx), starting from the repainted chest paint)
+    " The piece includes its two shoulder pads at the top left and right: give their backs real design too (layered "
+    "plates or leather lames with trim bands along each edge, rivets or stitching, a small set motif), not smooth blocks."
+)
+
+
 HOOD = {
     # (back round 1: Brambleguard's hood hangs over the upper back as one plain green dome, over the new back paint)
     "Brambleguard": "a moss-green woodland ranger hood with aged brass trims and oak-leaf motifs; from behind it covers "
                     "the head and the upper back, so give its back stitched panel seams, a leaf-shaped point, an oak-leaf "
                     "trim along its edge and a small brass leaf clasp",
+    # (back round 2: Hearthwatch's helm back hangs over the upper back as one broad smooth red plate)
+    "Hearthwatch": "a brick-red and worn-bronze guard's helm with a crest and flame motifs; from behind its neck guard "
+                   "covers the upper back, so give its back overlapping lames with bronze trim bands, rivets along the "
+                   "edges, a raised spine ridge running down from the crest and a small flame emblem",
 }
 
 
+# (a piece whose model faces another way: its back's azimuth; Hearthwatch's helm faces azimuth -45, so 90 painted its side)
+BACK_OF = {("Hearthwatch", "helm"): 140}
+
+
+def back_az(s):
+    return BACK_OF.get((s, PIECE), BACK_AZ)
+
+
+SUB, SRC = "back", "final.fbx"   # (PIECE "full": the chest piece WITH its shoulder pads, final_full.fbx, in back_full/)
+
+
 def where(s):
-    for k in ((PIECE,) if PIECE else KINDS):
+    for k in ((PIECE,) if PIECE and PIECE != "full" else KINDS):
         g = os.path.join(HERE, "sets", s, k, "game")
         if os.path.exists(os.path.join(g, "final.fbx")):
             return g, k
@@ -77,15 +101,15 @@ def render(fbx, out, az):
 
 def views(s):
     g, _ = where(s)
-    b = os.path.join(g, "back")
+    b = os.path.join(g, SUB)
     os.makedirs(b, exist_ok=True)
     if not os.path.exists(os.path.join(b, "model.fbx")):
-        shutil.copy(os.path.join(g, "final.fbx"), os.path.join(b, "model.fbx"))
+        shutil.copy(os.path.join(g, SRC), os.path.join(b, "model.fbx"))
         # (the live paint: final_paint.png where the piece has one (the hood), else the Tripo paint the chest uses)
         live = os.path.join(g, "final_paint.png")
         shutil.copy(live if os.path.exists(live) else os.path.join(g, "tripo_paint_1024.png"), os.path.join(b, "model_paint.png"))
-    render(os.path.join(b, "model.fbx"), os.path.join(b, "back.png"), BACK_AZ)
-    render(os.path.join(b, "model.fbx"), os.path.join(b, "front.png"), -90)
+    render(os.path.join(b, "model.fbx"), os.path.join(b, "back.png"), back_az(s))
+    render(os.path.join(b, "model.fbx"), os.path.join(b, "front.png"), back_az(s) - 180)
     for n in ("back.png", "front.png"):
         white(os.path.join(b, n))
     print("VIEWS", s, b)
@@ -101,9 +125,9 @@ def white(path):
 
 def paint(s):
     g, kind = where(s)
-    b = os.path.join(g, "back")
+    b = os.path.join(g, SUB)
     prompt = (
-        f"Image 1 is the BACK of a game armour piece ({kind}): {HOOD.get(s) if kind == 'hood' else LOOK.get(s, 'the armour in image 2')}, rendered "
+        f"Image 1 is the BACK of a game armour piece ({kind}): {HOOD.get(s) if PIECE and PIECE != 'full' else LOOK.get(s, 'the armour in image 2')}, rendered "
         "from straight behind on a white background. Image 2 is the same piece from the FRONT. The back is a plain, "
         "smeared area; repaint image 1 so the back looks as designed and detailed as the front.\n"
         "- Keep the silhouette EXACTLY: the same outline, size and position on the canvas, nothing added outside it, "
@@ -115,6 +139,7 @@ def paint(s):
         "version of the set's emblem between the shoulders, the belt continuing round the back. Fill the broad middle "
         "of the back too (overlapping plates, a spine ridge or a central panel with its own trim), not only the edges; "
         "as much design as the front shows.\n"
+        + (FULL if PIECE == "full" else "") + "\n"
         "- Readable at phone size: a few clear shapes, strong value contrast between panels and trims; no tiny noise.\n"
         "- No text, no logos, no characters, no body showing, no background objects, no shadow on the ground.\n"
         f"Save the result as {os.path.join(b, 'back_painted.png')}."
@@ -128,12 +153,12 @@ def paint(s):
 
 def project(s):
     g, _ = where(s)
-    b = os.path.join(g, "back")
+    b = os.path.join(g, SUB)
     # (the painting at the render's size, so the outline boxes line up)
     im = Image.open(os.path.join(b, "back_painted.png")).convert("RGB")
     if im.size != (SIZE, SIZE):
         im.resize((SIZE, SIZE), Image.LANCZOS).save(os.path.join(b, "back_painted.png"))
-    json.dump([{"image": "back_painted.png", "azimuth": BACK_AZ, "elevation": EL}], open(os.path.join(b, "views.json"), "w"))
+    json.dump([{"image": "back_painted.png", "azimuth": back_az(s), "elevation": EL}], open(os.path.join(b, "views.json"), "w"))
     out = blender(os.path.join(ROOT, "art", "blender", "project_paint.py"), "--", os.path.join(b, "model.fbx"),
                   os.path.join(b, "model_paint.png"), os.path.join(b, "views.json"), os.path.join(b, "out_paint.png"), "1024")
     print([l for l in out.splitlines() if "PROJECTED" in l or "WROTE" in l.upper()])
@@ -141,13 +166,13 @@ def project(s):
 
 def check(s):
     g, _ = where(s)
-    b = os.path.join(g, "back")
+    b = os.path.join(g, SUB)
     t = os.path.join(b, "after")
     os.makedirs(t, exist_ok=True)
     shutil.copy(os.path.join(b, "model.fbx"), os.path.join(t, "model.fbx"))
     shutil.copy(os.path.join(b, "out_paint.png"), os.path.join(t, "model_paint.png"))
-    render(os.path.join(t, "model.fbx"), os.path.join(b, "after_back.png"), BACK_AZ)
-    render(os.path.join(t, "model.fbx"), os.path.join(b, "after_front.png"), -90)
+    render(os.path.join(t, "model.fbx"), os.path.join(b, "after_back.png"), back_az(s))
+    render(os.path.join(t, "model.fbx"), os.path.join(b, "after_front.png"), back_az(s) - 180)
     for n in ("after_back.png", "after_front.png"):
         white(os.path.join(b, n))
     names = [("front.png", "front (before)"), ("back.png", "back before"), ("back_painted.png", "the painting"),
@@ -166,6 +191,8 @@ if __name__ == "__main__":
     s = sys.argv[1]
     step = sys.argv[2] if len(sys.argv) > 2 else "all"
     PIECE = sys.argv[3] if len(sys.argv) > 3 else None
+    if PIECE == "full":
+        SUB, SRC = "back_full", "final_full.fbx"
     for name, fn in (("views", views), ("paint", paint), ("project", project), ("check", check)):
         if step in (name, "all"):
             fn(s)

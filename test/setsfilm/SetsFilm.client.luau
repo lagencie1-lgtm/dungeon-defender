@@ -239,18 +239,22 @@ local function measureArmour(character, set, avatar)
 		end
 		padOk = allOn and nArms == 2 and lo.X >= 0.98 and lo.Z >= 0.98 and hiIn <= 1.1 and hiOut <= 1.6
 		-- (Lemp: "a small gap on the back of each armour") a cloth sleeve on each upper arm, the arm itself hidden
+		-- (21:49, Lemp: the plain sleeve "just a square": the set's arm guard on each upper arm instead)
 		local sleeves = 0
+		local guarded = {}
 		for _, p in character:GetChildren() do
-			if p.Name == "HeroWeapon" and p:GetAttribute("Sleeve") then
-				sleeves += 1
+			local w = p.Name == "HeroWeapon" and p:FindFirstChildOfClass("WeldConstraint")
+			if w and w.Part0 and (p:GetAttribute("Sleeve") or (p:GetAttribute("BracerFit") and w.Part0.Name:match("UpperArm$"))) then
+				guarded[w.Part0.Name] = true
 			end
 		end
+		sleeves = (guarded.LeftUpperArm and 1 or 0) + (guarded.RightUpperArm and 1 or 0)
 		for _, name in { "LeftUpperArm", "RightUpperArm" } do
 			local arm = character:FindFirstChild(name)
 			padOk = padOk and arm ~= nil and arm.Transparency >= 0.99
 		end
 		padOk = padOk and sleeves == 2
-		padText = string.format("inside %.2fx%.2f outside %.2f %s on %d arms (%d parts) sleeves %d", lo.X, lo.Z, hiOut,
+		padText = string.format("inside %.2fx%.2f outside %.2f %s on %d arms (%d parts) upper arms covered %d", lo.X, lo.Z, hiOut,
 			allOn and "welded" or "NOT ON ARM", nArms, pads, sleeves)
 	end
 	bracerOk = bracerOk and padOk

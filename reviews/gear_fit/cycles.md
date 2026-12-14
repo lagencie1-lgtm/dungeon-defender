@@ -682,3 +682,9 @@ shirt on the back and inner side of the upper arm, between the back plate, the w
   "backclose" behind the shoulders. Sheet: reviews/gear_fit/pads_back_sheet.png (front, back, back close).
 - Judge, pad cycle 9: shoulders 6-9 (Riftkeeper median 9), box 4-5; head and chest 9-10 except Hearthwatch chest 9 fail
   (one 8) and Moonstone head 9 fail; same pad wording as cycles 1-8 ("outer edges stand away from the upper arms").
+
+### Upper arm, 21:49 (fit58): the set's arm guard instead of the plain sleeve
+Lemp: "the front looks very nice but the back looks like just a square in the same colour" (the plain sleeve). Each
+upper arm now wears the set's own painted bracer model as an upper-arm guard under the pad (HeroService, the plain
+sleeve only for a set without one). fit58: both upper arms covered, 0 shirt hits from behind on all 8 sets x 5
+avatars, all checks PASS. Sheet: reviews/gear_fit/pads_back_guards.png (before back, now back, now front).

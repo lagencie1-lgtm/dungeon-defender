@@ -822,8 +822,16 @@ local function giveArmor(player, character)
 				-- the upper arm hidden and a plain cloth sleeve in the chest piece's middle tone in its place
 				-- (art/tripo/sleeve_colour.py), SLEEVE of the arm so the wrapped pad (its own margin off the arm) stays over
 				-- it (pad cycle 4, before the wrap: an arm-sized sleeve hid the pads that lay inside the arm)
-				local cloth = on and SleeveColours[string.lower(armorSkin.Id)]
-				if cloth then
+				-- (21:49, Lemp: "the front looks very nice but the back looks like just a square in the same colour") the set's
+				-- own painted arm guard round the upper arm instead, as an upper-arm guard under the pad; the plain sleeve
+				-- only for a set without a bracer model
+				local guard = on and attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color,
+					armorSkin, { bracer = true, arm = arm })
+				local cloth = on and not guard and SleeveColours[string.lower(armorSkin.Id)]
+				if guard then
+					arm:SetAttribute("ArmourHidden", arm:GetAttribute("ArmourHidden") or arm.Transparency)
+					arm.Transparency = 1
+				elseif cloth then
 					local sleeve = newPart({ Name = "HeroWeapon", Size = arm.Size * SLEEVE, CFrame = arm.CFrame, Color = cloth,
 						Material = Enum.Material.SmoothPlastic })   -- (Fabric read near black from behind)
 					sleeve:SetAttribute("Sleeve", true)

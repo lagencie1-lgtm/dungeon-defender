@@ -352,6 +352,14 @@ Art.Models = {
 	plaza_lighthouse = "139935586647676",   -- (Harbour Bazaar redo 2026-12-13: try 1 mv35r3, 6.5, Lemp's pick B; was 118114937185171)
 	plaza_stall = "77685929681825",   -- (Harbour Bazaar redo 2026-12-13: try 1 mv35r3, 6.5, Lemp's pick B; the 12 stalls)
 	plaza_ship = "130640861163753",   -- (Harbour Bazaar 2026-12-11: Tripo, art/plaza/plaza_ids.json, below the judge bar on Lemp's pick)
+	gear_bracer_brambleguard = "83282431715038",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_cinderforge = "104460632406568",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_rimewarden = "128557632476008",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_riftkeeper = "96734391773086",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_hearthwatch = "73284855081903",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_lanternwood = "98575703055692",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_moonstone = "78633941569150",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
+	gear_bracer_suncrest = "89211240978067",   -- (2026-12-14: the 2.8k Tripo bracer, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -696,6 +704,14 @@ Art.Textures = {
 	paint_plaza_stall_purple = "138182761218699",   -- (the stall with a purple awning, art/plaza/stall_colours.py)
 	paint_plaza_stall_rose = "103873167259603",   -- (the stall with a rose awning, art/plaza/stall_colours.py)
 	paint_plaza_ship = "111170981203146",   -- (Harbour Bazaar 2026-12-11: its paint)
+	paint_gear_bracer_brambleguard = "124586161397942",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_cinderforge = "113459463895527",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_rimewarden = "114630925846055",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_riftkeeper = "71496106528806",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_hearthwatch = "118689170933958",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_lanternwood = "126776713618043",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_moonstone = "87753729991504",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
+	paint_gear_bracer_suncrest = "76073655050578",   -- (2026-12-14: the 2.8k Tripo bracer's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

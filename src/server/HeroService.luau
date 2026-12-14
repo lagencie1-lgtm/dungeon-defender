@@ -328,6 +328,9 @@ local MAX_STRETCH = 1.25   -- (a helm is stretched sideways at most this much; b
 local ArmorCentres = require(ReplicatedStorage.Shared.ArmorCentres)
 local BracerCentres = require(ReplicatedStorage.Shared.BracerCentres)
 local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and depth, the forearm hidden; 1.08 in bracer cycle 5: judge 8-10, "a little wider than the forearms, the upper rims stand away")
+-- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
+-- their widest part: a little narrower, so the rims end within the arm's outline)
+local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93 }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -399,12 +402,13 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- forearms, gaps at the openings" - the Tripo tube's walls are thick, round the blocky forearm a barrel.) Now
 		-- like the armour: the bracer REPLACES the forearm, which is hidden under it (giveArmor): the whole forearm long,
 		-- its outside BRACER_OUTER times the arm's width and depth, so no gap and no arm can show.
-		local kx = math.clamp(a.X * BRACER_OUTER / fitted.X, 0.3, 3)
-		local kz = math.clamp(a.Z * BRACER_OUTER / fitted.Z, 0.3, 3)
+		local outer = BRACER_OUTER_OF[key] or BRACER_OUTER
+		local kx = math.clamp(a.X * outer / fitted.X, 0.3, 3)
+		local kz = math.clamp(a.Z * outer / fitted.Z, 0.3, 3)
 		local k = math.min(kx, kz)   -- (uniform as far as it goes, then the other axis stretched)
 		look:ScaleTo(look:GetScale() * k)
 		box, fitted = look:GetBoundingBox()
-		stretch(box, a.X * BRACER_OUTER / fitted.X, a.Y * BRACER_LENGTH / fitted.Y, a.Z * BRACER_OUTER / fitted.Z)
+		stretch(box, a.X * outer / fitted.X, a.Y * BRACER_LENGTH / fitted.Y, a.Z * outer / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		look:PivotTo(arm.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * box:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)

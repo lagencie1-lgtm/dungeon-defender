@@ -194,6 +194,82 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			for i = math.max(1, #pets - 2), #pets do
 				pcall(Remotes.EquipPet.OnServerInvoke, player, pets[i].id or pets[i].Id)
 			end
+		elseif arg == "calibration" then
+			-- (gear fit judge calibration, coordinator 2026-12-14) known-perfect gear: the set's helm and armour taken
+			-- off and a helm and armour built from parts round THIS avatar's own head and torso boxes (a great helm of
+			-- blocks 5 % off the head with a face opening; a breastplate and a belt over the torso). The judge's scores for
+			-- these set the bar the real gear is held to. The weapon stays.
+			local character = player.Character
+			local head = character and character:FindFirstChild("Head")
+			local torso = character and character:FindFirstChild("UpperTorso")
+			local lower = character and character:FindFirstChild("LowerTorso")
+			if head and torso and lower then
+				for _, part in character:GetChildren() do
+					local w = part:IsA("BasePart") and part.Name == "HeroWeapon" and part:FindFirstChildOfClass("WeldConstraint")
+					if w and (w.Part0 == head or w.Part0 == torso or w.Part0 == lower) then
+						part:Destroy()
+					end
+				end
+				for _, part in { torso, lower } do
+					if part:GetAttribute("ArmourHidden") then
+						part.Transparency = part:GetAttribute("ArmourHidden")
+						part:SetAttribute("ArmourHidden", nil)
+					end
+				end
+				for _, acc in character:GetChildren() do
+					local handle = acc:IsA("Accessory") and acc:FindFirstChild("Handle")
+					if handle and (handle:FindFirstChild("HairAttachment") or handle:FindFirstChild("HatAttachment")) then
+						handle.Transparency = 1
+					end
+				end
+				local function piece(size, cf, shape, color)
+					local p = Instance.new("Part")
+					p.Shape = shape or Enum.PartType.Block
+					p.Size = size
+					p.CFrame = cf
+					p.Material = Enum.Material.Metal
+					p.Color = color or Color3.fromRGB(150, 155, 165)
+					p.CanCollide, p.CanQuery, p.CanTouch, p.Massless, p.Anchored = false, false, false, true, true
+					p.Parent = workspace
+					return p
+				end
+				local function attach(p, limb)
+					p.Anchored = false
+					p.Name = "CalibrationGear"
+					local w = Instance.new("WeldConstraint")
+					w.Part0, w.Part1, w.Parent = limb, p, p
+					p.Parent = character
+				end
+				-- the helm: a great helm of blocks round the head's box, 5 % off it: a top plate a hair above the head,
+				-- side and back walls down to the jaw, a brow band and cheek guards round a face opening (fit15: a CSG
+				-- cylinder came out twice the head's height; blocks are exact)
+				local hs, hc = head.Size, head.CFrame
+				local g, t = 0.05 * hs.X, 0.08 * hs.X
+				local W, D = hs.X + 2 * g, hs.Z + 2 * g     -- the inside
+				local top = hs.Y / 2 + g
+				local bottom = -hs.Y / 2 + 0.02 * hs.Y
+				local wall = top - bottom
+				local metal = Color3.fromRGB(150, 155, 165)
+				local function plate(size, x, y, z)
+					attach(piece(size, hc * CFrame.new(x, y, z), nil, metal), head)
+				end
+				plate(Vector3.new(W + 2 * t, t, D + 2 * t), 0, top + t / 2, 0)
+				for _, side in { -1, 1 } do
+					plate(Vector3.new(t, wall, D + 2 * t), side * (W + t) / 2, (top + bottom) / 2, 0)
+				end
+				plate(Vector3.new(W, wall, t), 0, (top + bottom) / 2, (D + t) / 2)
+				local brow = 0.3 * hs.Y
+				plate(Vector3.new(W, brow, t), 0, top - brow / 2, -(D + t) / 2)
+				local cheek = 0.18 * W
+				for _, side in { -1, 1 } do
+					plate(Vector3.new(cheek, wall - brow, t), side * (W - cheek) / 2, (bottom + top - brow) / 2, -(D + t) / 2)
+				end
+				-- the armour: a breastplate over the upper torso and a belt over the lower, a little bigger all round
+				local ts = torso.Size
+				attach(piece(Vector3.new(ts.X * 1.08, ts.Y * 1.02, ts.Z * 1.25), torso.CFrame), torso)
+				local ls = lower.Size
+				attach(piece(Vector3.new(ls.X * 1.1, ls.Y * 0.9, ls.Z * 1.3), lower.CFrame, nil, Color3.fromRGB(110, 80, 55)), lower)
+			end
 		else
 			for _, field in { "Sword", "ArmorSkin", "HelmSkin" } do
 				player:SetAttribute("Equipped" .. field, arg)

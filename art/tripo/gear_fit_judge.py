@@ -4,11 +4,17 @@ avatar (rows) from every view (columns), cut from a sets film (scripts/film.ps1 
 Codex (pipeline.JUDGE_MODEL, medium) scores how each piece FITS the body, 0-10, 3 runs; it is not told which round,
 set or change it sees. A piece is done (10/10) when the film's number checks pass on every avatar AND the judge gives
 it a median of 9.5+ over 5 runs with no run under 9 (cycle 7: the same code scored +-2 between runs, coordinator). Scores go to reviews/gear_fit/cycles.md.
+Calibration (coordinator 2026-12-14: the reviewer gives clearly fine weapons 9, so 9.5 was no fair bar): the film also
+shoots known-perfect gear built round each avatar (set "Calibration", Film.server), judged blind in the same runs as
+the sets. A piece PASSES when its median is at least the calibration median (its head and armour scores together)
+AND the reviewer names no fit flaw for it (the median run lists none), with the film's number checks passing too.
 Run: python art/tripo/gear_fit_judge.py <film name, e.g. helmfit6-phonehq> <cycle label> [set ...]
 """
 import json
 import os
+import random
 import re
+import statistics
 import subprocess
 import sys
 import time
@@ -34,7 +40,8 @@ the right size for that body part, covering what it should, nothing floating in 
 or head poking out through a helmet, no gaps, the same good fit on every avatar.
 Pieces: "head" (the helmet, hood or crown), "armor" (the chest/body armor), "weapon" (the held weapon).
 Score each 0-10 (10 = fits perfectly on every avatar and view, like gear made for this character; 5 = clearly wrong
-in some views; 0 = not wearable). Ignore the art style, the colours and the background.
+in some views; 0 = not wearable). Ignore the art style, the colours and the background. List only real fit flaws;
+an empty list for a piece that has none.
 Answer in JSON only: {"head": n, "armor": n, "weapon": n, "head_flaws": ["short"], "armor_flaws": ["short"],
 "weapon_flaws": ["short"]}"""
 
@@ -96,22 +103,36 @@ if __name__ == "__main__":
     lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')})\n",
              "| set | head checks | armor checks | head | armor | weapon | head flaws | armor flaws |", "|---|---|---|---|---|---|---|---|"]
     allres = {}
-    for s, path in sheets(film, wanted).items():
-        r = judge(path)
-        allres[s] = r
-        sc = {k: [x.get(k, 0) for x in r] for k in ("head", "armor", "weapon")}
-        def verdict(v):
-            v = sorted(v)
-            med = v[len(v) // 2]
-            return f"{v} med {med} {'PASS' if med >= 9.5 and v[0] >= 9 else 'fail'}"
-        sc = {k: verdict(v) for k, v in sc.items()}
+    paths = sheets(film, wanted + (["Calibration"] if wanted else []))
+    order = list(paths.items())
+    for _ in range(5):   # (blind: the calibration sheet comes in among the sets, in a new order each run)
+        random.shuffle(order)
+        for s, path in order:
+            allres.setdefault(s, []).extend(judge(path, 1))
+    cal = allres.pop("Calibration", None)
+    cal_scores = sorted(x.get(k, 0) for x in cal for k in ("head", "armor")) if cal else []
+    cal_med = statistics.median(cal_scores) if cal else None
+    lines.insert(1, f"Calibration (known-perfect gear, head + armour, 5 runs): {cal_scores} median {cal_med}; "
+                    f"pass = median >= calibration median, no fit flaw in the median run, number checks all pass. "
+                    f"Calibration flaws named: {'; '.join(sorted({f for x in cal or [] for k in ('head', 'armor') for f in x.get(k + '_flaws', [])}))[:300]}\n")
+    print("CALIBRATION", cal_scores, "median", cal_med, flush=True)
+    for s, r in allres.items():
         ok = checks.get(s, [])
         cs = "%d/%d" % (ok.count("PASS"), len(ok))
         ao = achecks.get(s, [])
         acs = "%d/%d" % (ao.count("PASS"), len(ao))
+        def verdict(k, nums_ok=True):
+            v = sorted(x.get(k, 0) for x in r)
+            med = statistics.median(v)
+            nfl = statistics.median(len(x.get(k + "_flaws", [])) for x in r)
+            good = cal_med is not None and med >= cal_med and nfl == 0 and nums_ok
+            return f"{v} med {med} {'PASS' if good else 'fail'}"
+        sc = {"head": verdict("head", ok.count("FAIL") == 0), "armor": verdict("armor", ao.count("FAIL") == 0),
+              "weapon": verdict("weapon")}
         fl = lambda k: "; ".join(sorted({f for x in r for f in x.get(k + "_flaws", [])}))[:300]
         lines.append(f"| {s} | {cs} | {acs} | {sc['head']} | {sc['armor']} | {sc['weapon']} | {fl('head')} | {fl('armor')} |")
         print("JUDGE", s, cs, acs, json.dumps(sc), "model", r[0]["model"], flush=True)
+    allres["Calibration"] = cal
     with open(os.path.join(OUT, "cycles.md"), "a", encoding="utf-8") as f:
         if os.path.getsize(os.path.join(OUT, "cycles.md")) == 0 if os.path.exists(os.path.join(OUT, "cycles.md")) else True:
             pass

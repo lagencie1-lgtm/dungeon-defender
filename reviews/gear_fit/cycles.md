@@ -79,3 +79,35 @@ A piece is done when every film fit check passes on every avatar AND the blind j
 | Lanternwood | 5/5 | 4/5 | [6, 7, 7, 8, 8] med 7 fail | [8, 8, 8, 9, 9] med 8 fail | [9, 9, 9, 9, 9] med 9 fail | Hair appears to poke above the hood in side views; Hair protrudes above the hood in several side views; The hood sits loosely around smaller heads; The hood sits looser around smaller faces; The hood sits looser around the cheeks on smaller heads.; The hood sits low over one eye in some angled views | Shoulder edges sit slightly proud on narrower avatars; Shoulder pieces sit slightly wide on slimmer avatars; The lower armor flares away from the waist on slimmer avatars.; The shoulder edges sit slightly proud on narrower avatars.; The shoulder edges sit slightly proud on slimmer avatars. |
 | Moonstone | 5/5 | 5/5 | [7, 8, 8, 8, 8] med 8 fail | [8, 8, 8, 8, 8] med 8 fail | [9, 9, 9, 9, 9] med 9 fail | Crown sits slightly high on some heads; Small gap above the temple in side views; The crown rim overhangs slightly on some heads in profile.; The crown sits high and looks slightly loose in profile on several avatars.; The crown sits slightly high on some heads, with a small gap visible from the sid | Lower edge flares away from the waist on slimmer avatars; Rear collar stands away from the neck; The collar and shoulder edges stand away from the body in some side and rear views.; The collar gaps around the neck and the shoulder edges overhang on slimmer avatars.; The lower back plate flares away  |
 | Suncrest | 5/5 | 5/5 | [8, 8, 8, 8, 9] med 8 fail | [8, 8, 8, 9, 9] med 8 fail | [9, 9, 9, 9, 9] med 9 fail | Crown base slightly overhangs some heads in profile; Crown sits a little high on some heads in side view.; Hair overlaps the crown rim on some avatars in side views.; The crown sits a little high on some heads, with the gap most visible from the side.; The crown sits slightly high on some heads, wit | Shoulder plates protrude slightly on slimmer avatars.; Shoulder plates sit slightly away from the narrower torsos; Shoulder plates sit slightly away from the upper arms in some views.; The shoulder guards sit slightly away from the upper arms on slimmer avatars.; The shoulder plates flare slightly a |
+
+## Judge calibration (2026-12-14, coordinator's rule)
+
+The reviewer gave clearly fine weapons 9 in every run, so a 9.5 median was not a fair bar. From now on every judge run
+also scores 2 known-perfect pieces, judged blind and shuffled in among the real ones:
+- preview judge (art/tripo/headwear_preview_judge.py): a round helm shell built on the preview head with a face opening,
+  and a crown band seated on it (headwear_preview.py `calhelm`, `calcrown`);
+- in-game judge (art/tripo/gear_fit_judge.py): on every film avatar, a helm cut (CSG) round that avatar's own head and
+  a breastplate and belt over its torso (test/film Film.server "Showcase calibration", the film's "Calibration" set).
+A piece PASSES when its median over 5 runs is at least the calibration median AND the reviewer names no fit flaw for
+it (the median run lists none), on all 5 avatars, with the film's number checks passing too. The prompt now asks for
+an empty flaw list when there is none (before, it always found something).
+
+### preview_cal1 (6 remade or refit headwear pieces, blocky head)
+
+Calibration [9, 10, 10, 10, 10, 10, 10, 10, 10, 10], median 10, no flaws named.
+
+| piece | scores | median | verdict | flaws |
+|---|---|---|---|---|
+| Riftkeeper helm v2b (crystal crest back) | 10 10 10 10 10 | 10 | PASS | none |
+| Cinderforge helm v2 | 10 10 10 10 10 | 10 | PASS | none |
+| Hearthwatch helm (refit) | 10 10 10 10 10 | 10 | PASS | none |
+| Moonstone crown v2 | 8 8 8 9 10 | 8 | fail | the back of the head shows through the band (its oval band dips at the back) |
+| Rimewarden crown v2 | 9 9 10 10 10 | 10 | PASS | (two runs: band overhangs slightly at the back) |
+| Suncrest crown v2 | 10 10 10 10 10 | 10 | PASS | none |
+
+### preview_cal2 (tried: crowns sized by their measured inner ring, and centred on it)
+
+All three crowns got worse (8, 9, 8: the head cut through the bands at the front and back): the ring narrows at its
+bottom, so a crown sized by the measured ring came out too small. Sizing went back to CROWN_INNER (0.8); the centring
+on the measured ring stays (it moves the crown at most 4 % of its depth). The Moonstone crown is repainted with a round,
+level, unbroken band (headwear_v2.py `crown_ring`; v2a kept in _v2a/).

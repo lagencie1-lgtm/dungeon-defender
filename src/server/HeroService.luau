@@ -431,6 +431,12 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		if type(center) == "function" then
 			center = center(fitted)
 		end
+		-- (crown, preview judge 2026-12-14: "the back of the head clips through the band": the Moonstone crown's
+		-- front ornaments put its ring 4 % forward of its box middle) a crown's measured inner ring over the head's middle
+		local ring = headwear and typeof(minWidth) == "Vector3" and HelmCentres[key]
+		if ring then
+			center = center * CFrame.new(-ring.centre.X * fitted.X, 0, -ring.centre.Z * fitted.Z)
+		end
 		look:PivotTo(center * box:ToObjectSpace(look:GetPivot()))
 	end
 	-- (headwear: how far its front is turned from the face, in degrees; the sets film checks it stays under 10)
@@ -613,6 +619,8 @@ local function giveArmor(player, character)
 		-- (a crown: as wide as the hair where it rests, its inside 3 % wider; at least the head's width; by its width
 		-- only: the Suncrest crown is shallow, sized by its depth it grew twice too big, helm cycle 5)
 		local seat = -CROWN_DROP * h
+		-- (not by the measured inner ring's width: tried 2026-12-14, the preview judge saw the head cut through the
+		-- band of a crown whose ring narrows at its bottom; CROWN_INNER scored better)
 		local crownWidth = helmet.onHair and math.clamp(hairAcross(character, head, top, seat) / CROWN_INNER * 1.03,
 			head.Size.X * helmet.width, head.Size.X * 1.7)
 		worn = attachGear(character, head, helmet.model, function(fitted)

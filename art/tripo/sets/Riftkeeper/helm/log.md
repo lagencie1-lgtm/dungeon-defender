@@ -4,3 +4,6 @@
 - 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol
 - 2026-12-14 v2 Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 out of credits), task 01a271db-34cf-7603-81ef-cb3b6716da5a
 - 2026-12-14 01:16 renders tripo: 19768 tris
+- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol (helm_crest)
+- 2026-12-14 v2b (crystal crest back, coordinator) Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 insufficient_balance), task 01a27203-ee69-7780-afc3-be027d05d26b; v2a kept in _v2a/
+- 2026-12-14 01:49 renders tripo: 19494 tris

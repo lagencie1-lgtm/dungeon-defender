@@ -1,0 +1,149 @@
+{
+ "label": "preview_cal1",
+ "model": "gpt-6.2-sol",
+ "calibration": {
+  "scores": [
+   9,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "median": 10.0,
+  "items": {
+   "calhelm.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   },
+   "calcrown.png": {
+    "scores": [
+     9,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   }
+  }
+ },
+ "pieces": [
+  {
+   "png": "Riftkeeper_helm_preview_cal1.png",
+   "scores": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": []
+  },
+  {
+   "png": "Cinderforge_helm_preview_cal1.png",
+   "scores": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": []
+  },
+  {
+   "png": "Hearthwatch_helm_preview_cal1.png",
+   "scores": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": []
+  },
+  {
+   "png": "Moonstone_crown_preview_cal1.png",
+   "scores": [
+    8,
+    8,
+    8,
+    9,
+    10
+   ],
+   "median": 8,
+   "flawless_median": false,
+   "passed": false,
+   "old_rule": false,
+   "flaws": [
+    "The back of the crown slightly overhangs the head.",
+    "The back of the head clips through the lower crown band.",
+    "The head clips through the lower center of the crown band at the back.",
+    "The head sticks through the crown\u2019s lower rim at the back."
+   ]
+  },
+  {
+   "png": "Rimewarden_crown_preview_cal1.png",
+   "scores": [
+    9,
+    9,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": [
+    "The band overhangs slightly at the back.",
+    "The lower band extends slightly past the sides of the head."
+   ]
+  },
+  {
+   "png": "Suncrest_crown_preview_cal1.png",
+   "scores": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": []
+  }
+ ]
+}

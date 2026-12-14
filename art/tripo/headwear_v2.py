@@ -21,6 +21,22 @@ a chunky toy figure's big, slightly squarish head: the shell a little wider and 
 jaw line. Remove the plume, crest, feathers, spikes or crystals that stick up or out from the shell (keep any of
 that look as low relief or painted motif on the shell instead); nothing hanging below the rim, no scarf, no cape.
 Show it empty, upright as if worn by an invisible hero, front three-quarter view.""",
+    # coordinator 2026-12-14: the v2 Riftkeeper helm lost its purple crystals and read as a plain dome.
+    "helm_crest": """the SAME helmet as picture 1 (same design, visor, trim, gem, colours and motif), changed only so it
+fits a chunky toy figure's big, slightly squarish head: the shell a little wider and deeper and a little rounder-boxy
+(like a classic great helm, generous rounded corners, NOT a box or a chest), its lower rim level all round at the jaw
+line. KEEP its signature crest of big purple crystals, rebuilt as one chunky solid cluster of 3 to 5 thick faceted
+crystals growing straight up out of the top centre of the shell (tallest in the middle, about half the shell's
+height, all joined to the shell at a broad base, nothing thin, nothing leaning out past the shell's sides). No plume,
+no feathers, nothing hanging below the rim, no scarf, no cape. Show it empty, upright as if worn by an invisible hero,
+front three-quarter view.""",
+    # (preview judge 2026-12-14: the Moonstone v2 crown's oval band dipped at the back, the head showed through it)
+    "crown_ring": """the SAME crown as picture 1 (same points, gems, trim, colours and motif, still clearly a proud crown
+with tall points at the front), changed only so it can sit on a chunky toy figure's bald, slightly squarish head: the
+band ROUND seen from above (a circle, not an oval), one complete unbroken ring the SAME height all the way round,
+front, sides and back (no dip, notch, gap or opening anywhere in it, its bottom edge perfectly level), and a small
+soft velvet cap in the set's colour filling the inside of the band (it covers the top of the head). Nothing hanging
+down, nothing thin. Show it empty, upright as if worn by an invisible hero, front three-quarter view.""",
     "crown": """the SAME crown as picture 1 (same points, gems, trim, colours and motif, still clearly a proud crown with
 tall points), changed only so it can sit on a chunky toy figure's bald, slightly squarish head: the band a little
 wider and level all round, and a small soft velvet cap in the set's colour filling the inside of the band and showing
@@ -38,7 +54,7 @@ above, plain white background, no ground, no shadow, no text, a bold silhouette 
 Save the image as hero.png in the current folder. Reply only with the file path."""
 
 
-def paint(piece):
+def paint(piece, shape=None):
     s, kind = piece.split("/")
     d = os.path.join(HERE, "sets", s, kind)
     old = os.path.join(d, "_v1")
@@ -48,14 +64,20 @@ def paint(piece):
             if f != "_v1":
                 src = os.path.join(d, f)
                 (shutil.copytree if os.path.isdir(src) else shutil.copy2)(src, os.path.join(old, f))
+    if shape:  # a later round: keep the current version as _v2a/
+        prev = os.path.join(d, "_v2a")
+        os.makedirs(prev, exist_ok=True)
+        for f in ("hero.png", "tripo.glb", "final_phone360.png", "tripo_phone360.png"):
+            if os.path.exists(os.path.join(d, f)):
+                shutil.copy2(os.path.join(d, f), os.path.join(prev, f))
     refs = [os.path.join(old, "hero.png"), os.path.join(HERE, "sets", s, "sheet.png")]
-    model = P.codex_image(PAINT.format(set=s, kind=kind, shape=SHAPE[kind]), refs, os.path.join(d, "hero.png"), d)
+    model = P.codex_image(PAINT.format(set=s, kind=kind, shape=SHAPE[shape or kind]), refs, os.path.join(d, "hero.png"), d)
     with open(os.path.join(d, "log.md"), "a", encoding="utf-8") as f:
-        f.write(f"- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by {model}\n")
+        f.write(f"- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by {model}{' (' + shape + ')' if shape else ''}\n")
     print("painted", piece, model)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "paint":
         for p in sys.argv[2:]:
-            paint(p)
+            paint(*p.split(":"))  # Set/kind or Set/kind:shape

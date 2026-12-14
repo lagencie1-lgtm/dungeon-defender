@@ -144,19 +144,20 @@ local function measureArmour(character, set, avatar)
 		fit and string.format("%.2f", fit.Z) or "-", hidden and "hidden" or "SHOWN", ok and "PASS" or "FAIL"))
 end
 
-for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do
-ask("Avatar", avatar)
-await("AvatarReady", 30)
-task.wait(2)
-for _, set in GearLooks.Sets do
-	ask("Showcase", set.Id)
+-- (gear fit judge calibration, coordinator 2026-12-14) after each avatar's sets, the same shots of known-perfect
+-- gear built round that avatar (Film.server "Showcase calibration"), marked as the set "Calibration"
+local function shoot(set, avatar)
+	local id = set and set.Id or "Calibration"
+	ask("Showcase", set and set.Id or "calibration")
 	await("ShowcaseReady", 15)
 	task.wait(2.5) -- (the set's models stream in)
 	local character = player.Character or player.CharacterAdded:Wait()
 	local root = character:WaitForChild("HumanoidRootPart")
 	local head = character:WaitForChild("Head")
-	measure(character, set, avatar)
-	measureArmour(character, set, avatar)
+	if set then
+		measure(character, set, avatar)
+		measureArmour(character, set, avatar)
+	end
 	-- (from the open side: the first of 8 directions with nothing in the way for 10 studs, turning the hero to it)
 	local params = RaycastParams.new()
 	params.FilterDescendantsInstances = { character }
@@ -171,9 +172,9 @@ for _, set in GearLooks.Sets do
 	root.CFrame = CFrame.lookAt(root.Position, root.Position + dir)
 	task.wait(0.5)
 	local side = Vector3.new(-dir.Z, 0, dir.X)
-	mark("set " .. set.Id .. " " .. avatar .. " full")
+	mark("set " .. id .. " " .. avatar .. " full")
 	hold(CFrame.lookAt(root.Position + dir * 8 + Vector3.new(0, 2, 0), root.Position + Vector3.new(0, 0.6, 0)), 1.5)
-	mark("set " .. set.Id .. " " .. avatar .. " close")
+	mark("set " .. id .. " " .. avatar .. " close")
 	local h = head.Position
 	-- (framed on the top of the head, so a crown on tall hair stays in the picture; the same camera distance for every
 	-- avatar, so the 1.4x head shows bigger on the sheet: PR 33 review, the scaled distance made it look the same)
@@ -182,18 +183,27 @@ for _, set in GearLooks.Sets do
 	-- (PR 33 round 2) straight at the face and from the side, from the HEAD's own frame (not the body's): shows whether
 	-- the headwear sits square on the head
 	local hc = head.CFrame
-	mark("set " .. set.Id .. " " .. avatar .. " face")
+	mark("set " .. id .. " " .. avatar .. " face")
 	hold(CFrame.lookAt(hc.Position + hc.LookVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
-	mark("set " .. set.Id .. " " .. avatar .. " side")
+	mark("set " .. id .. " " .. avatar .. " side")
 	hold(CFrame.lookAt(hc.Position + hc.RightVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
 	-- (the armour: the body straight from the front, a little from above, and from behind-left)
 	local torso = character:FindFirstChild("UpperTorso") or root
 	local tc = torso.CFrame
-	mark("set " .. set.Id .. " " .. avatar .. " body")
+	mark("set " .. id .. " " .. avatar .. " body")
 	hold(CFrame.lookAt(tc.Position + tc.LookVector * 6 + tc.UpVector * 1.2 + tc.RightVector * 1.5, tc.Position - tc.UpVector * 0.3), 1.2)
-	mark("set " .. set.Id .. " " .. avatar .. " back")
+	mark("set " .. id .. " " .. avatar .. " back")
 	hold(CFrame.lookAt(tc.Position - tc.LookVector * 6 + tc.UpVector * 1.2 - tc.RightVector * 2, tc.Position - tc.UpVector * 0.3), 1.2)
 end
+
+for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do
+	ask("Avatar", avatar)
+	await("AvatarReady", 30)
+	task.wait(2)
+	for _, set in GearLooks.Sets do
+		shoot(set, avatar)
+	end
+	shoot(nil, avatar)
 end
 mark(string.format("helm fit %d failures %s", failures, failures == 0 and "PASS" or "FAIL"))
 mark(string.format("armour fit %d failures %s", armourFailures, armourFailures == 0 and "PASS" or "FAIL"))

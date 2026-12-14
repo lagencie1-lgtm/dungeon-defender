@@ -176,15 +176,15 @@ def pad(s, side, arm):
     cx, cy, cz, w, d = PADS["gear_pad%s_%s" % (side, s.lower())]
     g = os.path.join(HERE, "sets", s, "pad" + side, "game")
     a = os.path.join(HERE, "sets", s, [k for k in ("chestplate", "mail", "tunic") if os.path.isdir(os.path.join(HERE, "sets", s, k))][0], "game")
-    obs = load(os.path.join(g, "final.fbx"), os.path.join(a, "tripo_paint_1024.png"))
+    obs = load(os.path.join(g, os.environ.get("PAD_FILE", "final.fbx")), os.path.join(a, "tripo_paint_1024.png"))
     lo, hi = bounds(obs)
     size = hi - lo
     A = Vector((1, 1, 1.17))   # (the arm: Blender x, y, z)
-    most = 1.4 if s in ("Cinderforge", "Lanternwood", "Moonstone") else 1.6   # (HeroService PAD_MAX_OF, PAD_MAX)
-    k = min(max(A.x * 1.04 / (w * size.x), 0.2), A.x * most / size.x)
+    most, room = 3.0, 1.0   # (HeroService PAD_MAX, PAD_ROOM, pad cycle 7: the wrapped pads, their arm box 1:1)
+    k = min(max(A.x * room / (w * size.x), 0.2), A.x * most / size.x)
     sx, sy, sz = size.x * k, size.y * k, size.z * k
-    ky = min(1, A.z * 0.9 / sz)
-    kz = min(max(A.y * 1.04 / (d * sy), 0.6), A.y * most / sy)
+    ky = min(min(max(A.z * 0.5 / sz, 1), 1.5), A.z * 0.9 / sz)   # (PAD_COVER 0.5, PAD_DROP 0.9)
+    kz = min(max(A.y * room / (d * sy), 0.6), A.y * most / sy)
     sy, sz = sy * kz, sz * ky
     # where its inside's middle and ceiling go: over the arm's middle, on the arm's top
     p = arm.location
@@ -193,7 +193,7 @@ def pad(s, side, arm):
     fx = (ix - lo.x) / size.x
     fy = (iy - lo.y) / size.y
     fz = 0.5 + cy
-    top = p.z + A.z / 2 + 0.02 * A.z
+    top = p.z + A.z / 2   # (PAD_LIFT 0)
     x0 = p.x - fx * sx
     y0 = p.y - fy * sy
     z0 = top - fz * sz
@@ -213,7 +213,7 @@ def bracer(s, arm):
     return obs
 
 
-def render(path, az, el=18):
+def render(path, az, el=18, centre=None, scale=6.6):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 16
@@ -234,9 +234,9 @@ def render(path, az, el=18):
         scene.collection.objects.link(cam)
         scene.camera = cam
         cam.data.type = "ORTHO"
-        cam.data.ortho_scale = 6.6
     cam = scene.camera
-    c = Vector((0, 0, 3.1))
+    cam.data.ortho_scale = scale
+    c = centre or Vector((0, 0, 3.1))
     a, e = math.radians(az), math.radians(el)
     cam.location = c + Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * 20
     cam.rotation_euler = (c - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -255,6 +255,22 @@ def raise_arm(parts, gear):
 
 
 os.makedirs(TMP, exist_ok=True)
+if os.environ.get("PAD_CLOSE"):
+    # (pad cycle 7: the right shoulder up close, from the front and from the front-right, for the pad files named in
+    # PAD_FILE; files <set>_<tag>_<view>.png)
+    for s, kind in SETS:
+        for view, az in (("front", -90), ("angle", -125)):
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            parts = body()
+            armour(s, kind, True)
+            pad(s, "r", parts["RightUpperArm"])
+            bracer(s, parts["RightLowerArm"])
+            for n in ("UpperTorso", "LowerTorso"):
+                parts[n].hide_render = True
+            p = os.path.join(TMP, "%s_%s_%s.png" % (s, os.environ["PAD_CLOSE"], view))
+            render(p, az, 8, centre=Vector((-1.3, 0, 4.0)), scale=2.4)
+            print("SHOT", s, view, flush=True)
+    sys.exit(0)
 shots = []
 for s, kind in SETS:
     for view in ("before", "after", "back", "attack"):

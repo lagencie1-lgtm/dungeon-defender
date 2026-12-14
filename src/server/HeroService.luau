@@ -338,20 +338,17 @@ local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone =
 -- the chest piece fits the torso only (ARMOUR_TORSO times its width), each shoulder pad sits on its UpperArm like a
 -- cap round it and moves with it (PadCentres: its inside, art/tripo/pad_centre.py)
 local ARMOUR_TORSO = 1.06
-local PAD_ROOM = 1.04   -- (its inside over the arm)
--- (pad cycle 1, judge 6-8 on every set: "the pads extend past the upper arms, leaving visible gaps beneath their
--- outer edges"; outside 1.13-1.6 then) its outside at most this times the arm's width and depth (1.9 in the first
--- preview, 1.6 and 1.4 for the broad plates in cycle 1)
-local PAD_MAX = 1.12   -- (cycles 2-5: 1.25, judge 6-8 "past the upper arms")
+-- (pad cycle 7: the pads wrapped round the blocky arm in Blender, art/tripo/pad_wrap.py, after six rounds of fit
+-- numbers at 7-8: most of each cut pad lay inside the arm, only plate tips came out through its sides. PadCentres is
+-- now the arm box each pad was wrapped round, fitted to the arm 1:1; the wrap keeps its own margin off the arm)
+local PAD_ROOM = 1.0     -- (its arm box over the arm; 1.04 in cycles 1-6)
+local PAD_MAX = 3        -- (no outside cap: the wrap set the outside; 1.6 to 1.12 in cycles 1-6)
 local PAD_MAX_OF = {}
-local PAD_DROP = 0.9    -- (at most this share of the upper arm's length)
--- (its inner ceiling this share of the arm over the arm's top; cycle 1 0.02: "pads sit high, gaps above the arms")
-local PAD_LIFT = -0.04   -- (cycle 3: -0.06)
+local PAD_DROP = 0.9     -- (at most this share of the upper arm's length)
+local PAD_LIFT = 0       -- (the arm box's top on the arm's top; -0.06 to 0.02 in cycles 1-6)
 local PAD_SHIFT = 0      -- (the share of the outer overhang moved toward the body; 1 in cycles 3-4, 0.5 in 5)
--- (pad cycle 4: a cloth sleeve in the chest's colour on the hidden upper arm read as a plain dark box and hid the
--- pads, 4 of 5 judges saw no pads on Brambleguard; dropped)
+local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer face, with PAD_SHIFT)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
-local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer face)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
@@ -432,7 +429,8 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		look:ScaleTo(look:GetScale() * math.clamp(a.X * PAD_ROOM / (c.w * fitted.X), math.min(0.2, kxMost), kxMost))
 		box, fitted = look:GetBoundingBox()
 		local kzMost = a.Z * most / fitted.Z
-		local kz = math.clamp(a.Z * PAD_ROOM / (c.d * fitted.Z), math.min(0.6, kzMost), kzMost)
+		-- (cycle 7: the 0.6 floor here held the wrapped pads' arm box at 1.6-1.9 of the arm's depth, "gaps front and back")
+		local kz = math.clamp(a.Z * PAD_ROOM / (c.d * fitted.Z), math.min(0.2, kzMost), kzMost)
 		-- (cycle 4: the avatar's own shirt between pad and bracer read as a gap) at least PAD_COVER of the arm long
 		local ky = math.clamp(a.Y * PAD_COVER / fitted.Y, 1, 1.5)
 		ky = math.min(ky, a.Y * PAD_DROP / fitted.Y)

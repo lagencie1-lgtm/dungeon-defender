@@ -661,11 +661,11 @@
  },
  "gear_padl_brambleguard": {
   "paint": "134850331631992",
-  "model": "136031341397837"
+  "model": "112629788809894"
  },
  "gear_padr_brambleguard": {
   "paint": "134850331631992",
-  "model": "135372736812056"
+  "model": "130758396366075"
  },
  "gear_chestplate_cinderforge_v1": {
   "paint": "125642909555777",
@@ -673,11 +673,11 @@
  },
  "gear_padl_cinderforge": {
   "paint": "125642909555777",
-  "model": "115012708565707"
+  "model": "132879129187891"
  },
  "gear_padr_cinderforge": {
   "paint": "125642909555777",
-  "model": "83783795062226"
+  "model": "98822862711074"
  },
  "gear_mail_hearthwatch_v1": {
   "paint": "139181942841703",
@@ -685,11 +685,11 @@
  },
  "gear_padl_hearthwatch": {
   "paint": "139181942841703",
-  "model": "124737779348733"
+  "model": "83805690857300"
  },
  "gear_padr_hearthwatch": {
   "paint": "139181942841703",
-  "model": "132779223307468"
+  "model": "71167521752598"
  },
  "gear_tunic_lanternwood_v1": {
   "paint": "117350277702332",
@@ -697,11 +697,11 @@
  },
  "gear_padl_lanternwood": {
   "paint": "117350277702332",
-  "model": "71781780065081"
+  "model": "89557803107193"
  },
  "gear_padr_lanternwood": {
   "paint": "117350277702332",
-  "model": "82480226396482"
+  "model": "73126876093613"
  },
  "gear_mail_moonstone_v1": {
   "paint": "136476984137151",
@@ -709,11 +709,11 @@
  },
  "gear_padl_moonstone": {
   "paint": "136476984137151",
-  "model": "120055223023341"
+  "model": "110160517372137"
  },
  "gear_padr_moonstone": {
   "paint": "136476984137151",
-  "model": "106718071492738"
+  "model": "82759920547478"
  },
  "gear_chestplate_riftkeeper_v1": {
   "paint": "127240915440380",
@@ -721,11 +721,11 @@
  },
  "gear_padl_riftkeeper": {
   "paint": "127240915440380",
-  "model": "98641730835092"
+  "model": "109853636885971"
  },
  "gear_padr_riftkeeper": {
   "paint": "127240915440380",
-  "model": "81340956284447"
+  "model": "91566574963313"
  },
  "gear_mail_rimewarden_v1": {
   "paint": "100086152938997",
@@ -733,11 +733,11 @@
  },
  "gear_padl_rimewarden": {
   "paint": "100086152938997",
-  "model": "106642728468394"
+  "model": "81965625937463"
  },
  "gear_padr_rimewarden": {
   "paint": "100086152938997",
-  "model": "92530758255863"
+  "model": "108720497335905"
  },
  "gear_chestplate_suncrest_v1": {
   "paint": "101621372002674",
@@ -745,9 +745,73 @@
  },
  "gear_padl_suncrest": {
   "paint": "101621372002674",
-  "model": "80665796187066"
+  "model": "108232815220684"
  },
  "gear_padr_suncrest": {
+  "paint": "101621372002674",
+  "model": "116732262302079"
+ },
+ "gear_padl_brambleguard_cut": {
+  "paint": "134850331631992",
+  "model": "136031341397837"
+ },
+ "gear_padr_brambleguard_cut": {
+  "paint": "134850331631992",
+  "model": "135372736812056"
+ },
+ "gear_padl_cinderforge_cut": {
+  "paint": "125642909555777",
+  "model": "115012708565707"
+ },
+ "gear_padr_cinderforge_cut": {
+  "paint": "125642909555777",
+  "model": "83783795062226"
+ },
+ "gear_padl_hearthwatch_cut": {
+  "paint": "139181942841703",
+  "model": "124737779348733"
+ },
+ "gear_padr_hearthwatch_cut": {
+  "paint": "139181942841703",
+  "model": "132779223307468"
+ },
+ "gear_padl_lanternwood_cut": {
+  "paint": "117350277702332",
+  "model": "71781780065081"
+ },
+ "gear_padr_lanternwood_cut": {
+  "paint": "117350277702332",
+  "model": "82480226396482"
+ },
+ "gear_padl_moonstone_cut": {
+  "paint": "136476984137151",
+  "model": "120055223023341"
+ },
+ "gear_padr_moonstone_cut": {
+  "paint": "136476984137151",
+  "model": "106718071492738"
+ },
+ "gear_padl_riftkeeper_cut": {
+  "paint": "127240915440380",
+  "model": "98641730835092"
+ },
+ "gear_padr_riftkeeper_cut": {
+  "paint": "127240915440380",
+  "model": "81340956284447"
+ },
+ "gear_padl_rimewarden_cut": {
+  "paint": "100086152938997",
+  "model": "106642728468394"
+ },
+ "gear_padr_rimewarden_cut": {
+  "paint": "100086152938997",
+  "model": "92530758255863"
+ },
+ "gear_padl_suncrest_cut": {
+  "paint": "101621372002674",
+  "model": "80665796187066"
+ },
+ "gear_padr_suncrest_cut": {
   "paint": "101621372002674",
   "model": "82704310009846"
  }

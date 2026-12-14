@@ -174,8 +174,17 @@ local function measureArmour(character, set, avatar)
 	if pads > 0 then
 		local nArms = (arms.LeftUpperArm and 1 or 0) + (arms.RightUpperArm and 1 or 0)
 		-- (pad cycle 1, judge: pads past the arm leave gaps under their outer edges at outside 1.13-1.6) the outside
-		-- at most 1.3 arm widths (cycle 6: 1.15, still 'past the arms' at 1.25); the inside may sit into the arm (its inner walls hidden in it)
-		padOk = allOn and nArms == 2 and hiOut <= 1.15
+		-- at most 1.15 by cycle 6; (cycle 7, the pads wrapped round the arm in Blender) the arm box each was wrapped round
+		-- at least the arm, the outside at most 1.6
+		-- (cycle 7: depth 1.6-1.9 passed and the judge saw gaps: the arm box at most 1.1 of the arm too)
+		local hiIn = 0
+		for _, p in character:GetChildren() do
+			local f = p.Name == "HeroWeapon" and p:GetAttribute("PadFit")
+			if f then
+				hiIn = math.max(hiIn, f.X, f.Z)
+			end
+		end
+		padOk = allOn and nArms == 2 and lo.X >= 0.98 and lo.Z >= 0.98 and hiIn <= 1.1 and hiOut <= 1.6
 		padText = string.format("inside %.2fx%.2f outside %.2f %s on %d arms (%d parts)", lo.X, lo.Z, hiOut,
 			allOn and "welded" or "NOT ON ARM", nArms, pads)
 	end

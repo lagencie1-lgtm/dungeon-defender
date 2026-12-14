@@ -188,7 +188,9 @@ local function shoot(set, avatar)
 	mark("set " .. id .. " " .. avatar .. " face")
 	hold(CFrame.lookAt(hc.Position + hc.LookVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
 	mark("set " .. id .. " " .. avatar .. " side")
-	hold(CFrame.lookAt(hc.Position + hc.RightVector * 4.2 * s + hc.UpVector * 0.4 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
+	-- (cycle 12: from a little above, a brown lamp roof stood right behind the head and the judge read it as "hair
+	-- sticking out above the helmet" (Cinderforge 10 -> 7, same helm); from a little below, the sky and treetops are behind)
+	hold(CFrame.lookAt(hc.Position + hc.RightVector * 4.2 * s - hc.UpVector * 0.35 * s, hc.Position + hc.UpVector * 0.25 * s), 1.2)
 	-- (the armour: the body straight from the front, a little from above, and from behind-left)
 	local torso = character:FindFirstChild("UpperTorso") or root
 	local tc = torso.CFrame

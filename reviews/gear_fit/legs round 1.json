@@ -1,0 +1,396 @@
+{
+ "Lanternwood": [
+  {
+   "legs": 8,
+   "legs_flaws": [],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "back views read as smooth plain brown on the legs, so it is hard to tell the guards apart from the trousers (rows 2 and 5 most)",
+    "gap at the knee between the thigh guard and the shin guard in the stride view on some avatars",
+    "shin guards stop high above the shoes, so a strip of plain leg shows at the ankle in the front close-ups"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "back view on some avatars (rows 2, 5) shows smooth plain leg with little visible guard detail, back coverage unclear",
+    "guards blend with leg colour so thigh/shin pieces are hard to tell apart at phone size",
+    "slight bulky/wide look at the knees in the front close-up on rows 1 and 3"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "back of the legs reads as flat plain brown with little guard detail on some avatars (rows 2, 4, 5), so it is unclear whether the back is covered",
+    "guard colour nearly matches the body armour and trousers, so the guard edges are hard to see at phone size",
+    "the shins in the stride view look slightly bulky near the shoe tops"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "back view reads as flat smooth orange with little guard shape, so the back of the legs looks almost bare",
+    "in the front leg close-ups the shin guards look a bit bulky and rough round the ankles on some avatars",
+    "in the attack view on rows 2-4 the legs are hard to tell apart from the body armour"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "thigh and shin guards look painted flat onto the legs in the close views, with little depth or edge",
+    "at the back the knee join between thigh and shin guard is hard to see, so it may leave a small gap",
+    "in the stride view the shin guard edge clips into the shoe top on the bent leg"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "the guards look like flat painted trousers in places, so in the close front views the thigh and shin plates do not stand out clearly from each other",
+    "in the stride view the bent knee shows a small seam where the thigh and shin guards meet"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "at phone size the thigh and shin guards blend into one orange shape, so the knee joint is hard to read in the stride view",
+    "the back of the thighs looks flatter and less clearly guarded than the front in the from-behind view"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "leg guards look thin and close to the leg in the close front and back views, more like patterned trousers than separate guards",
+    "small gap with darker leg showing at the knee and ankle in the stride views on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "thigh and shin guards look like flat panels at the knee in the stride view, with a small step where they meet",
+    "at phone size the back view shows little difference between the guard and the trouser underneath, so it is hard to tell the back is covered"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the leg guards look like a flat painted trouser texture, so the separate thigh and shin pieces are hard to make out on a phone",
+    "in the stride view the front leg's guard looks like a boxy block and does not follow the bent knee closely",
+    "a thin gap shows at the ankle above the shoes in the close front and back leg views"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "legs look thin and plain in the full-body view on some avatars (rows 3 and 5), so the guards hardly stand out from trousers",
+    "in the stride view the guards look like a flat painted pattern hugging the leg, with no clear thigh and shin pieces",
+    "small gap at the ankle above the shoes in the front and back close views on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "guards read as a flat patterned skin, so thigh and shin plates are hard to tell apart at phone size",
+    "small gap or seam visible at the knee in the side stride view"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "thigh and shin guards sit tight like painted trousers, with little visible depth at the front",
+    "slight seam/step at the knee between thigh and shin guard in the stride view on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the leg guards sit tight like a painted wrap, with no armour-plate shape, so the legs look thin under the bulky body armour",
+    "the knee/shin edge is hard to make out in the stride view, so the thigh and shin pieces blend into one strip"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Suncrest": [
+  {
+   "legs": 4,
+   "legs_flaws": [
+    "back view: the guards don't wrap round the legs, so plain leg shows from behind on all 5 avatars",
+    "stride side view: the legs look mostly plain, and the guards barely show on the moving legs",
+    "front close-up: on avatars 2 and 4 the guard pattern is faint or patchy on the thighs, so it looks like printed trousers instead of armour pieces"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 4,
+   "legs_flaws": [
+    "back view: plain tan legs with no guard pattern on all 5 avatars, so the guards seem to cover only the front",
+    "stride view from the side: legs look plain and unguarded, so the guards don't read as wrapping round the legs",
+    "front guards look like flat surface pattern with almost no guard shape, so they barely read as separate thigh and shin pieces",
+    "row 5 back view: plain trouser band visible under the body armour above the legs"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 4,
+   "legs_flaws": [
+    "back of the legs shows plain tan trousers with no guard on every avatar",
+    "stride side view shows mostly plain legs; the guards are hard to see or missing on the back and side",
+    "front leg pattern reads like painted trousers, not separate thigh and shin guards"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 4,
+   "legs_flaws": [
+    "back of both legs looks plain tan with no guard pattern on every avatar, so the guards seem to cover only the front",
+    "in the side stride view the legs look bare, with no visible thigh or shin guard shape on every avatar",
+    "the guards sit flat on the legs like a painted skin, with no armour edges or thickness, so it is hard to tell where they stop on the shins"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 4,
+   "legs_flaws": [
+    "back of legs looks like plain trousers on every avatar; no guard pattern or plates show from behind",
+    "in the side stride view the legs look plain, with no visible guard shapes on the thighs or shins",
+    "thigh and shin guards blend into the leg colour, so from the front they read as patterned trousers rather than separate guards",
+    "the back of the thigh is bare under the body armour hem on avatar 5"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Brambleguard": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the leg guards look like baggy patterned trousers, not separate thigh and shin guards; on a phone you can't tell they are armour pieces",
+    "the shin pieces sit wide and boxy round the lower leg in the close front and back views",
+    "in the stride view the guard surface blends into one blob, so the knee line between thigh and shin is hard to see"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "at phone size the thigh and shin guards blend into each other and the body armour, so they read as patterned trousers rather than separate guards"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "guards read as patterned trousers more than distinct thigh and shin plates in the close front and back views",
+    "lower shin edge sits right on the shoes, leaving a slightly uneven bottom edge in the stride views",
+    "the legs look boxy and over-wide from behind on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "guards look bulky and baggy around the shins in the close front views, more like loose trousers than fitted plates",
+    "edges at the knee and ankle are hard to read on a phone, so thigh and shin guards blend into one shapeless tube",
+    "in the stride view the forward leg's guard looks slightly wider than the leg at the knee bend"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin guards blur into one lumpy gold sleeve, so separate guard pieces are hard to read on a phone",
+    "guards look slightly too bulky at the knee and hip in the stride view",
+    "small view: the shin-to-shoe edge is not crisp, so the lower rim looks uneven on some avatars"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Rimewarden": [
+  {
+   "legs": 6,
+   "legs_flaws": [
+    "back view: legs read as flat grey-blue cloth with thin bands, little visible guard shape from behind",
+    "last avatar back view: mostly plain light trouser showing on thighs and shins",
+    "gap of plain leg at the knee between thigh and shin guards in front and stride views",
+    "stride view: guards look like flat striped wraps, not solid plates that bend with the knee"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "leg guards read as flat blue-and-grey striped trousers rather than solid thigh and shin plates in the close front and stride views",
+    "back view on avatar 5 looks pale and plain, with little guard shape visible behind the thighs",
+    "the guards hug the legs so tightly that they barely stand out, so the fit looks like a painted pattern instead of armour"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the knee gap between the thigh and shin guards shows as plain blue bands in the stride view, so the legs look striped on most avatars",
+    "the back of the lower legs on avatar 5 looks flat grey and thin, with little guard shape",
+    "on the wider avatar 5 the shin guards sit slightly loose and blocky around the ankles"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the guards read as flat blue stripes on the legs, with little visible thickness",
+    "back leg view on avatar 5: the legs look plain light grey with no clear guard pieces",
+    "front close view: the thigh guards blend into the chain-mail skirt, so where the thigh ends is unclear"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "back view on avatar 5: the legs look like plain light trousers, with no clear guard shape",
+    "the back of the guards looks flat and painted on next to the front",
+    "at the knee bend, the gap between the thigh and shin guards shows a lighter trouser band in the stride view"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Moonstone": [
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "in the stride view the guards look flat and blend into the legs, so they read more like printed trousers than armour pieces",
+    "a thin band of plain colour shows at the knee joint between the thigh and shin guards on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the guard pattern blurs into a flat blue-grey in the stride view and looks like plain trousers on every avatar",
+    "the edges of the thigh and shin guards don't show clearly at the knee, so the pieces read as a single sleeve rather than separate guards",
+    "the back view of the legs is darker and less defined than the front"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "in the side stride view the guards look flat, almost like plain blue trousers; they are hard to tell apart as armour",
+    "the back of the legs is dull grey-blue and looks like painted cloth more than a guard",
+    "the knee joint between thigh and shin guards looks thin and unclear when the knee bends"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "guards read as flat patterned trousers rather than separate armour pieces in the close front and back views",
+    "slight gap/plain band at the knee visible in the mid-stride side view on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "leg guards look like flat painted panels hugging the leg rather than separate guard pieces, especially in the stride view",
+    "the line between thigh and shin guard at the knee is unclear from behind on rows 3-4",
+    "the guards are hard to make out at phone size in the full-body view on rows 4-5"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Cinderforge": [
+  {
+   "legs": 6,
+   "legs_flaws": [
+    "back view of thighs and shins looks plain brown on every avatar, like bare trousers, with no guard detail",
+    "stride view: guards are hard to make out on the bent legs and read as plain brown legs",
+    "front shin guards stop above the shoes, leaving a small gap at the ankles"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "back of legs looks plain and flat in the close back view, which reads like bare trousers rather than guards",
+    "in the back view the shin guards barely show, so the line between thigh and shin cover is hard to see",
+    "on the last avatar the front of the shins looks thinner and less covered than on the others"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 6,
+   "legs_flaws": [
+    "back view: the legs look plain and smooth, with no guard detail on any avatar, so the backs of the guards are hard to tell apart from bare trousers",
+    "stride view: the guards look thin and patchy on the swinging legs, and the plain leg shows through near the knees",
+    "small dark gaps near the knees and ankles in the back view on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 6,
+   "legs_flaws": [
+    "back view: thighs and shins look like plain brown trousers with no visible guard plates on all 5 avatars",
+    "back of the legs reads as bare cloth with only a thin band at the knee, unlike the plated front",
+    "front shin guards stop above the shoes, leaving a small plain gap at the ankle on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 6,
+   "legs_flaws": [
+    "from behind, the thighs and shins look plain and smooth like brown trousers; the front's armour detail is missing on every avatar",
+    "back of the knees look bare or plain between the thigh and shin pieces in the back view",
+    "in the stride view the guards on the back leg are dark and hard to read"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Calibration": [
+  {
+   "legs": 9,
+   "legs_flaws": [],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "the plain grey guards look like the body's own trousers, so you can't see where the guard starts in any view",
+    "in the stride view the legs barely bend, so the fit while the knees bend can't be confirmed"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "model": "claude"
+  },
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "model": "claude"
+  },
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "model": "claude"
+  }
+ ]
+}

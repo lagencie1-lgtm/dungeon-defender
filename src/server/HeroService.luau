@@ -332,7 +332,8 @@ local SleeveColours = require(ReplicatedStorage.Shared.SleeveColours)
 local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and depth, the forearm hidden; 1.08 in bracer cycle 5: judge 8-10, "a little wider than the forearms, the upper rims stand away")
 -- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
 -- their widest part: a little narrower, so the rims end within the arm's outline)
-local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
+local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93,
+	gear_greave_rimewarden = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
 -- (bracer cycle 11: Riftkeeper 8 five rounds running, "the guards flare away near the wrists" - its model is wider at
 -- the wrist end)
 -- (2026-12-14, Lemp: "the shoulder pads are still off the model") a set's armour cut in three (art/tripo/armour_split.py):
@@ -352,6 +353,7 @@ local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer 
 local SLEEVE = 0.98      -- (the cloth sleeve under the pads, this share of the upper arm)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
+local SHIN_BELOW = 0.06   -- (a shin guard: this share of the lower leg further down, over the shoe's top)
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -462,11 +464,15 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local k = math.min(kx, kz)   -- (uniform as far as it goes, then the other axis stretched)
 		look:ScaleTo(look:GetScale() * k)
 		box, fitted = look:GetBoundingBox()
-		stretch(box, a.X * outer / fitted.X, a.Y * BRACER_LENGTH / fitted.Y, a.Z * outer / fitted.Z)
+		-- (2026-12-15, leg round 1, judge: "a thin band above the shoes") a shin guard reaches this share further down,
+		-- over the top of the shoe
+		local below = minWidth.below or 0
+		stretch(box, a.X * outer / fitted.X, a.Y * (BRACER_LENGTH + below) / fitted.Y, a.Z * outer / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		-- (BRACER_FLIP: a model wider at its wrist end turned end over end, wide end at the elbow like a vambrace)
 		local flip = BRACER_FLIP[key] and CFrame.Angles(0, 0, math.pi) or CFrame.new()
-		look:PivotTo(arm.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * flip * box:ToObjectSpace(look:GetPivot()))
+		local dy = below > 0 and -(fitted.Y - a.Y) / 2 or (fitted.Y - a.Y) / 2
+		look:PivotTo(arm.CFrame * CFrame.new(0, dy, 0) * flip * box:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)
 		look:SetAttribute("BracerFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
 	elseif cavity and minWidth.body then
@@ -867,7 +873,7 @@ local function giveArmor(player, character)
 				local leg = character:FindFirstChild(side .. piece[1])
 				local function wear(model)
 					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
-						{ bracer = true, arm = leg })
+						{ bracer = true, arm = leg, below = piece[1] == "LowerLeg" and SHIN_BELOW or 0 })
 				end
 				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm;
 				-- 2026-12-15, Lemp: "can you do something similar within claude models" while Codex is out: a set without

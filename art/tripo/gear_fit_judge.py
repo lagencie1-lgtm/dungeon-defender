@@ -164,10 +164,17 @@ if __name__ == "__main__":
     allres = {}
     paths = sheets(film, wanted + (["Calibration"] if wanted else []))
     order = list(paths.items())
-    for _ in range(5):   # (blind: the calibration sheet comes in among the sets, in a new order each run)
-        random.shuffle(order)
-        for s, path in order:
-            allres.setdefault(s, []).extend(judge(path, 1))
+    if CLAUDE_JUDGE:   # (independent claude -p runs: 5 at a time)
+        from concurrent.futures import ThreadPoolExecutor
+        jobs = [(s, path) for _ in range(5) for s, path in random.sample(order, len(order))]
+        with ThreadPoolExecutor(5) as pool:
+            for (s, _p), res in zip(jobs, pool.map(lambda j: judge(j[1], 1), jobs)):
+                allres.setdefault(s, []).extend(res)
+    else:
+        for _ in range(5):   # (blind: the calibration sheet comes in among the sets, in a new order each run)
+            random.shuffle(order)
+            for s, path in order:
+                allres.setdefault(s, []).extend(judge(path, 1))
     cal = allres.pop("Calibration", None)
     if LEGS:
         cal_l = sorted(x.get("legs") or 0 for x in cal) if cal else []

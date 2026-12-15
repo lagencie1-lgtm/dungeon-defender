@@ -58,7 +58,7 @@ year olds on phones. Each row is a different player avatar (different body), eac
 body, close on the legs from the front, close on the legs from behind, mid-stride from the side with one leg forward
 and the knees bent, the right arm raised forward like an attack). Judge ONLY the LEG GUARDS (the thigh guards and shin guards round both legs) and how well they
 FIT, as a player would see it on a phone: on the right leg part, centred round it, the right size, covering the legs
-so no plain trousers or bare leg show between or around them (the feet and shoes may show), nothing floating or sunk
+so no plain trousers or bare leg show between or around them (the feet and the avatar's own shoes are not part of the guards and may show: a dark or black shoe top under the shin guard is the shoe, not a gap), nothing floating or sunk
 into the body, front and back both covered, going with the legs when they swing, no clipping through each other or
 the body armour when the legs bend, the same good fit on every avatar.
 Score 0-10 (10 = fits perfectly on every avatar and view, like gear made for this character; 5 = clearly wrong in some

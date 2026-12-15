@@ -356,10 +356,10 @@ local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 -- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
 -- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
 -- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
-local SHIN_BELOW = 0.14   -- (round 2: 0.06)
+local SHIN_BELOW = 0.06   -- (round 3 at 0.14: it came out through the heel; the "band" was the avatar's own black shoe top)
 local SHIN_OUTER = 1.03
-local THIGH_BELOW = 0.06
-local THIGH_OUTER = 1.1
+local THIGH_BELOW = 0.04
+local THIGH_OUTER = 1.04   -- (round 3 at 1.1: "a dark band / step at the knee")
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)

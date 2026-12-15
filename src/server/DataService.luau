@@ -640,17 +640,29 @@ local function claimDaily(player)
 		p.DailyStreak = 0 -- missed a day, streak starts over
 	end
 	p.DailyStreak += 1
-	local reward = Config.DailyRewards[math.min(p.DailyStreak, #Config.DailyRewards)]
+	local day = Config.CalendarDay(p.DailyStreak)
+	local gift = Config.DailyCalendar[day]
+	local reward = gift.Gems or 0
 	if player:GetAttribute("PassVIP") then
 		reward = math.floor(reward * 1.5) -- VIP bonus
 	end
 	p.Gems += reward
-	local gold = Config.DailyGold[math.min(p.DailyStreak, #Config.DailyRewards)] or 0
+	local gold = gift.Gold or 0
 	p.Gold += gold
+	-- the Day 30 cape, the first time only (after that day 30 is gems and gold)
+	local skin
+	if gift.Skin then
+		p.Owned.Skins = p.Owned.Skins or {}
+		if not p.Owned.Skins[gift.Skin] then
+			p.Owned.Skins[gift.Skin] = true
+			skin = gift.Skin
+			player:SetAttribute("OwnedSkins", HttpService:JSONEncode(p.Owned.Skins)) -- (as StoreService shows it)
+		end
+	end
 	p.DailyLast = now
 	publish(player)
 	task.spawn(save, player)
-	return true, reward, gold
+	return true, reward, gold, skin
 end
 
 function DataService.Start()

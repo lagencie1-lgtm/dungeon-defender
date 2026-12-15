@@ -181,6 +181,9 @@ end
 heroButton.Activated:Connect(toggle)
 heroButton.Press.Event:Connect(toggle)
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen)
+	end
 	if name == "Heroes" and not panel.Visible then
 		toggle()
 	end

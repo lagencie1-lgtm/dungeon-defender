@@ -105,6 +105,22 @@ Gamepad.OnBack(function()
 end)
 Gamepad.Hint(menuButton or dock, Enum.KeyCode.DPadUp, UDim2.new(1, -4, 0, 2))
 
+-- the Menu button's own dot (phones): on while any dock button has its dot on
+local dots = {}
+local menuDot = menuButton and make("Frame", { Name = "Dot", Size = UDim2.fromOffset(18, 18), Position = UDim2.new(1, -12, 0, -6),
+	BackgroundColor3 = Color3.fromRGB(255, 60, 60), Visible = false, ZIndex = 3, Parent = menuButton },
+	{ corner(9), make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5 }) })
+local function refreshMenuDot()
+	if not menuDot then
+		return
+	end
+	local any = false
+	for _, d in dots do
+		any = any or d.Visible
+	end
+	menuDot.Visible = any
+end
+
 -- adds a button. Returns the button and a red dot to show "something new"
 function Menu.Add(name, icon, order, color)
 	local b = make("TextButton", {
@@ -129,6 +145,10 @@ function Menu.Add(name, icon, order, color)
 		{ corner(8), make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5 }) })
 	-- the test build presses menu buttons through this (scripts can't click)
 	make("BindableEvent", { Name = "Press", Parent = b })
+	-- phones: the closed dock's dots show on the Menu button, so "something to claim" is seen without opening it
+	-- (Lemp 2026-12-15: the rewards didn't show that there was something to get)
+	table.insert(dots, dot)
+	dot:GetPropertyChangedSignal("Visible"):Connect(refreshMenuDot)
 	local scale = make("UIScale", { Parent = b })
 	b.MouseEnter:Connect(function()
 		scale.Scale = 1.08

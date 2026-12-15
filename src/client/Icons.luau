@@ -123,6 +123,13 @@ DRAW.Gold = function(box, c) -- a coin
 	ring(box, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.46, 0.46), c:Lerp(Color3.new(0, 0, 0), 0.35), 2)
 end
 
+DRAW.Check = function(box, c) -- a tick: a short and a long bar
+	frame(box, { Position = UDim2.fromScale(0.3, 0.62), Size = UDim2.fromScale(0.34, 0.14), AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = 45, BackgroundColor3 = c }, ROUND)
+	frame(box, { Position = UDim2.fromScale(0.58, 0.48), Size = UDim2.fromScale(0.62, 0.14), AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = -50, BackgroundColor3 = c }, ROUND)
+end
+
 DRAW.Lock = function(box, c) -- a padlock
 	frame(box, { Position = UDim2.fromScale(0.25, 0.44), Size = UDim2.fromScale(0.5, 0.42), BackgroundColor3 = c }, SOFT)
 	local clip = frame(box, { Position = UDim2.fromScale(0.3, 0.12), Size = UDim2.fromScale(0.4, 0.34), BackgroundTransparency = 1,

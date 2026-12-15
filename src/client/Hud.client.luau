@@ -1095,99 +1095,276 @@ shopPanel:GetPropertyChangedSignal("Visible"):Connect(function()
 end)
 
 -------------------------------------------------------------------------------
--- daily reward
+-- Rewards: the 30-day login calendar on the left, today's quests and their bonus chest on the right
+-- (Lemp 2026-12-15: low daily gems, a bigger chest every 7 days in a row, a big one on day 30, and the daily
+-- login and the daily quests visible together with what you have to do)
 -------------------------------------------------------------------------------
+-- (text: 11 px on the smallest phone, whose screen scale is 0.58, so 19 on touch; device pass rule "Text")
+local T_SMALL, T_MED = isTouch and 19 or 13, isTouch and 21 or 15
+local CAL_COLS, CAL_ROWS = 10, 3
+local CELL_W, CELL_H, CELL_GAP = 50, isTouch and 72 or 64, 5
+local CAL_W = CAL_COLS * CELL_W + (CAL_COLS - 1) * CELL_GAP -- 545
+local SIDE_W = 280
+local QROW = isTouch and 80 or 66
+local TOP = isTouch and 8 + PANEL_TAP + 6 or 52
 local dailyPanel = make("Frame", {
-	Size = UDim2.fromOffset(640, 290),
+	Size = UDim2.fromOffset(16 + CAL_W + 14 + SIDE_W + 16, TOP + 32 + Config.QuestsPerDay * QROW + (isTouch and 74 or 64) + 20),
 	Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
 	Visible = false,
+	Active = true, -- (taps on the board stay on the board)
 	ZIndex = 20,
 	Parent = root,
 }, { corner(18), stroke(Ui.GOLD, 3) })
-label({ Size = UDim2.new(1, -80, 0, 36), Position = UDim2.fromOffset(16, 10), Text = "Daily reward",
+label({ Size = UDim2.fromOffset(200, 36), Position = UDim2.fromOffset(16, 10), Text = "Rewards",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
+local streakLabel = label({ Size = UDim2.fromOffset(380, T_SMALL + 2), Position = UDim2.fromOffset(150, 18), Text = "",
+	TextSize = T_SMALL, TextScaled = false,
+	Font = Enum.Font.GothamBold, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
 local dailyClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = dailyPanel })
--- (touch: under the bigger close button, PANEL_TAP)
-local dayRow = make("Frame", { Size = UDim2.new(1, -32, 0, 118), Position = UDim2.fromOffset(16, isTouch and 8 + PANEL_TAP + 8 or 56),
-	BackgroundTransparency = 1, ZIndex = 21, Parent = dailyPanel },
-	{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6),
-		HorizontalAlignment = Enum.HorizontalAlignment.Center }) })
+
+-- the calendar: 30 small days, the 7th/14th/21st/28th and the 30th drawn as chests
+local calendar = make("Frame", { Size = UDim2.fromOffset(CAL_W, CAL_ROWS * CELL_H + (CAL_ROWS - 1) * CELL_GAP),
+	Position = UDim2.fromOffset(16, TOP), BackgroundTransparency = 1, ZIndex = 21, Parent = dailyPanel },
+	{ make("UIGridLayout", { CellSize = UDim2.fromOffset(CELL_W, CELL_H), CellPadding = UDim2.fromOffset(CELL_GAP, CELL_GAP),
+		FillDirectionMaxCells = CAL_COLS, SortOrder = Enum.SortOrder.LayoutOrder }) })
 local dayBoxes = {}
-for day, reward in Config.DailyRewards do
-	local box = make("Frame", { Size = UDim2.fromOffset(78, 118), BackgroundColor3 = Ui.PANEL, LayoutOrder = day,
-		ZIndex = 22, Parent = dayRow }, { corner(10), stroke() })
-	label({ Size = UDim2.new(1, -6, 0, 18), Position = UDim2.fromOffset(3, 5), Text = "Day " .. day, ZIndex = 23, Parent = box })
-	-- a gem pile that grows with the reward
-	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(58, 58), Position = UDim2.new(0.5, 0, 0, 26),
+for day, gift in Config.DailyCalendar do
+	local box = make("Frame", { Name = "Day" .. day, BackgroundColor3 = Ui.PANEL, LayoutOrder = day, ZIndex = 22, Parent = calendar },
+		{ corner(8), stroke() })
+	-- (the day's number on top, the gems at the bottom: "Day" is in the title line, so the numbers stay big)
+	label({ Size = UDim2.new(1, -4, 0, T_SMALL), Position = UDim2.fromOffset(2, 2), Text = tostring(day), TextSize = T_SMALL,
+		TextScaled = false, Font = Enum.Font.GothamBold, ZIndex = 23, Parent = box })
+	local pic = CELL_H - 2 * T_SMALL - 8
+	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(pic, pic), Position = UDim2.new(0.5, 0, 0, T_SMALL + 3),
 		AnchorPoint = Vector2.new(0.5, 0), BackgroundTransparency = 1, ZIndex = 23, Parent = box })
-	Ui.rewardPicture(pictureSlot, { Kind = "Gems", Amount = reward }, nil, 23)
-	label({ Size = UDim2.new(1, -6, 0, Config.DailyGold[day] and 16 or 24), Position = UDim2.fromOffset(3, Config.DailyGold[day] and 84 or 88),
-		Text = "x" .. tostring(reward), TextColor3 = Ui.GEM, ZIndex = 24, Parent = box })
-	if Config.DailyGold[day] then
-		label({ Size = UDim2.new(1, -6, 0, 14), Position = UDim2.fromOffset(3, 101), Text = "+" .. Config.DailyGold[day] .. " gold",
-			TextColor3 = Ui.GOLD, ZIndex = 24, Parent = box })
+	if gift.Skin then
+		Ui.rewardPicture(pictureSlot, { Kind = "Skin", Id = gift.Skin }, Store.Skins[gift.Skin], 23)
+	else
+		-- (a chest on the big days, a few gems on the small ones)
+		Ui.rewardPicture(pictureSlot, { Kind = "Gems", Amount = gift.Big and 999 or gift.Gems }, nil, 23)
 	end
-	dayBoxes[day] = box
+	label({ Size = UDim2.new(1, -4, 0, T_SMALL), Position = UDim2.new(0, 2, 1, -T_SMALL - 2), Text = tostring(gift.Gems),
+		TextSize = T_SMALL, TextScaled = false, TextColor3 = Ui.GEM, ZIndex = 24, Parent = box })
+	local check = make("Frame", { Name = "Done", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(20, 40, 25),
+		BackgroundTransparency = 0.35, Visible = false, ZIndex = 25, Parent = box }, { corner(8) })
+	Icons.Draw(check, "Check", Color3.fromRGB(130, 230, 130), { Size = UDim2.fromOffset(26, 26), Position = UDim2.new(0.5, -13, 0.5, -13) })
+	dayBoxes[day] = { box = box, done = check }
 end
-local claimButton = button({ Size = UDim2.fromOffset(260, isTouch and PANEL_TAP or 54), Position = UDim2.new(0.5, 0, 1, -18), AnchorPoint = Vector2.new(0.5, 1),
-	BackgroundColor3 = Color3.fromRGB(60, 140, 60), Text = "Claim", ZIndex = 21, Parent = dailyPanel })
+
+-- under the calendar: what today brings, the next chest, and the claim button
+local calBottom = TOP + calendar.Size.Y.Offset
+local todayLabel = label({ Size = UDim2.fromOffset(CAL_W - 250, 2 * T_MED + 4), Position = UDim2.fromOffset(16, calBottom + 8), Text = "",
+	TextSize = T_MED, TextScaled = false, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Ui.GOLD, ZIndex = 21, Parent = dailyPanel })
+local nextLabel = label({ Size = UDim2.fromOffset(CAL_W - 250, 2 * T_SMALL + 4), Position = UDim2.fromOffset(16, calBottom + 12 + 2 * T_MED),
+	Text = "", Font = Enum.Font.GothamBold, TextSize = T_SMALL, TextScaled = false, TextWrapped = true, TextColor3 = Ui.TEXT_DIM,
+	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 21, Parent = dailyPanel })
+local claimButton = button({ Size = UDim2.fromOffset(234, isTouch and PANEL_TAP or 54), Position = UDim2.fromOffset(16 + CAL_W, calBottom + 10),
+	AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Color3.fromRGB(60, 140, 60), Text = "Claim", ZIndex = 21, Parent = dailyPanel })
+
+-- the right side: today's quests (the tasks) and the bonus chest for finishing all of them
+local side = make("Frame", { Size = UDim2.new(0, SIDE_W, 1, -TOP - 14), Position = UDim2.new(1, -16, 0, TOP), AnchorPoint = Vector2.new(1, 0),
+	BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = dailyPanel }, { corner(12) })
+label({ Size = UDim2.new(1, -16, 0, T_MED + 2), Position = UDim2.fromOffset(8, 5), Text = "Today's quests", TextSize = T_MED,
+	TextScaled = false, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = side })
+local questRows = {}
+for i = 1, Config.QuestsPerDay do
+	local row = make("Frame", { Size = UDim2.new(1, -12, 0, QROW - 6), Position = UDim2.fromOffset(6, 32 + (i - 1) * QROW),
+		BackgroundColor3 = Ui.DARK, ZIndex = 22, Parent = side }, { corner(8) })
+	local text = label({ Size = UDim2.new(1, -96, 0, 2 * T_SMALL + 2), Position = UDim2.fromOffset(8, 3), Text = "", TextSize = T_SMALL,
+		TextScaled = false, TextWrapped = true, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 23, Parent = row })
+	local reward = label({ Size = UDim2.new(1, -96, 0, T_SMALL), Position = UDim2.fromOffset(8, 5 + 2 * T_SMALL), Text = "", TextSize = T_SMALL,
+		TextScaled = false, Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
+	local barBack = make("Frame", { Size = UDim2.new(1, -96, 0, 6), Position = UDim2.new(0, 8, 1, -9),
+		BackgroundColor3 = Color3.fromRGB(50, 45, 60), ZIndex = 23, Parent = row }, { corner(3) })
+	local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(120, 220, 120), ZIndex = 24,
+		Parent = barBack }, { corner(3) })
+	local claim = button({ Size = UDim2.fromOffset(80, isTouch and 48 or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+		Text = "", TextSize = T_MED, ZIndex = 23, Parent = row })
+	questRows[i] = { text = text, reward = reward, bar = bar, claim = claim }
+end
+local bonusRow = make("Frame", { Size = UDim2.new(1, -12, 0, isTouch and 68 or 58), Position = UDim2.fromOffset(6, 32 + Config.QuestsPerDay * QROW),
+	BackgroundColor3 = Color3.fromRGB(70, 52, 26), ZIndex = 22, Parent = side }, { corner(8), stroke(Ui.GOLD, 1.5) })
+label({ Size = UDim2.new(1, -96, 0, 2 * T_SMALL + 2), Position = UDim2.fromOffset(8, 3), Text = "Bonus chest: finish all 3",
+	TextSize = T_SMALL, TextScaled = false, TextWrapped = true, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 23, Parent = bonusRow })
+label({ Size = UDim2.new(1, -96, 0, T_SMALL), Position = UDim2.fromOffset(8, 5 + 2 * T_SMALL),
+	Text = Config.QuestBonus.Gems .. " gems, " .. Config.QuestBonus.Gold .. " gold", TextSize = T_SMALL, TextScaled = false,
+	Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = bonusRow })
+local bonusClaim = button({ Size = UDim2.fromOffset(80, isTouch and 48 or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+	Text = "", TextSize = T_MED, ZIndex = 23, Parent = bonusRow })
+
+local questList, questBonus = {}, "Locked"
+local GREEN, GREY = Color3.fromRGB(60, 140, 60), Color3.fromRGB(70, 70, 80)
+local function showQuests()
+	for i, r in questRows do
+		local quest = questList[i]
+		local info = quest and Config.FindById(Config.Quests, quest.Id)
+		r.text.Parent.Visible = info ~= nil
+		if info then
+			r.text.Text = string.format(info.Text, info.Goal)
+			r.reward.Text = info.Gems .. " gems, " .. info.Gold .. " gold"
+			r.bar.Size = UDim2.fromScale(math.clamp(quest.Progress / info.Goal, 0, 1), 1)
+			if quest.Claimed then
+				r.claim.Text, r.claim.BackgroundColor3 = "Done", GREY
+			elseif quest.Progress >= info.Goal then
+				r.claim.Text, r.claim.BackgroundColor3 = "Claim!", GREEN
+			else
+				r.claim.Text, r.claim.BackgroundColor3 = quest.Progress .. "/" .. info.Goal, GREY
+			end
+		end
+	end
+	if questBonus == "Claimed" then
+		bonusClaim.Text, bonusClaim.BackgroundColor3 = "Done", GREY
+	elseif questBonus == "Ready" then
+		bonusClaim.Text, bonusClaim.BackgroundColor3 = "Claim!", GREEN
+	else
+		local claimed = 0
+		for _, quest in questList do
+			claimed += quest.Claimed and 1 or 0
+		end
+		bonusClaim.Text, bonusClaim.BackgroundColor3 = claimed .. "/" .. #questList, GREY
+	end
+end
+Remotes.Quests.OnClientEvent:Connect(function(list, bonus)
+	questList, questBonus = list or {}, bonus or "Locked"
+	showQuests()
+end)
+for i, r in questRows do
+	r.claim.Activated:Connect(function()
+		local ok, gold, gems = Remotes.ClaimQuest:InvokeServer(i)
+		if ok then
+			Ui.playSound("Coin")
+			showMessage("+" .. gems .. " gems, +" .. gold .. " gold", Ui.GOLD)
+		end
+	end)
+end
+bonusClaim.Activated:Connect(function()
+	local ok, gold, gems = Remotes.ClaimQuestBonus:InvokeServer()
+	if ok then
+		Ui.playSound("Coin")
+		showBanner("QUEST BONUS", "+" .. gems .. " gems and " .. gold .. " gold", Ui.GOLD)
+	elseif gold then
+		showMessage(gold, Ui.BAD)
+	end
+end)
 
 local function dailyReady()
 	return os.time() >= (player:GetAttribute("DailyNextAt") or 0)
 end
 
-local function refreshDaily()
+-- the day the calendar is on: the one you can claim now, or the last one you claimed
+local function calendarState()
 	local streak = player:GetAttribute("DailyStreak") or 0
+	local nextAt = player:GetAttribute("DailyNextAt") or 0
 	local ready = dailyReady()
-	local today = ready and math.min(streak + 1, #Config.DailyRewards) or math.min(streak, #Config.DailyRewards)
-	for day, box in dayBoxes do
-		local s = box:FindFirstChildOfClass("UIStroke")
-		if day == today then
-			box.BackgroundColor3 = Color3.fromRGB(110, 80, 30)
-			s.Color = Ui.GOLD
-		elseif day < today then
-			box.BackgroundColor3 = Color3.fromRGB(40, 70, 45)
-			s.Color = Color3.fromRGB(90, 160, 90)
-		else
-			box.BackgroundColor3 = Ui.PANEL
-			s.Color = Color3.fromRGB(200, 160, 80)
-		end
+	-- (missed more than DailyStreakHours: the calendar starts over at day 1)
+	local broken = ready and streak > 0 and os.time() > nextAt + (Config.DailyStreakHours - Config.DailyCooldownHours) * 3600
+	if broken then
+		streak = 0
 	end
-	if ready then
-		claimButton.Text = "Claim!"
-		claimButton.BackgroundColor3 = Color3.fromRGB(60, 140, 60)
-	else
-		local left = math.max(0, (player:GetAttribute("DailyNextAt") or 0) - os.time())
-		claimButton.Text = string.format("Come back in %dh %dm", left // 3600, (left % 3600) // 60)
-		claimButton.BackgroundColor3 = Color3.fromRGB(70, 70, 80)
+	local doneInRound = streak > 0 and Config.CalendarDay(streak) or 0
+	if ready and doneInRound == #Config.DailyCalendar then
+		doneInRound = 0 -- (day 30 done: a new round starts)
 	end
-	dailyDot.Visible = ready
+	return ready, doneInRound, broken
 end
 
-dailyButton.Press.Event:Connect(function()
+local function refreshDaily()
+	local ready, done, broken = calendarState()
+	local today = ready and done + 1 or done
+	for day, d in dayBoxes do
+		local s = d.box:FindFirstChildOfClass("UIStroke")
+		local gift = Config.DailyCalendar[day]
+		d.done.Visible = day <= done
+		if day == today and ready then
+			d.box.BackgroundColor3 = Color3.fromRGB(110, 80, 30)
+			s.Color, s.Thickness = Ui.GOLD, 3
+		elseif gift.Big then
+			d.box.BackgroundColor3 = Color3.fromRGB(70, 52, 26)
+			s.Color, s.Thickness = Color3.fromRGB(230, 180, 80), 2
+		else
+			d.box.BackgroundColor3 = Ui.PANEL
+			s.Color, s.Thickness = Color3.fromRGB(150, 120, 70), 1
+		end
+	end
+	-- today's gift in words, and the next chest as the goal to come back for
+	local shownDay = math.max(today, 1)
+	local gift = Config.DailyCalendar[shownDay]
+	local words = gift.Gems .. " gems" .. (gift.Gold and (", " .. gift.Gold .. " gold") or "")
+	if gift.Skin and not (Store.Skins[gift.Skin] and (player:GetAttribute("OwnedSkins") or ""):find('"' .. gift.Skin .. '"')) then
+		words ..= " and a cape"
+	end
+	todayLabel.Text = (ready and "Today, day " or "Claimed day ") .. shownDay .. ": " .. words
+	local nextBig
+	for day = shownDay + 1, #Config.DailyCalendar do
+		if Config.DailyCalendar[day].Big then
+			nextBig = day
+			break
+		end
+	end
+	if nextBig then
+		local big = Config.DailyCalendar[nextBig]
+		nextLabel.Text = string.format("Next chest: day %d%s, %d more day%s in a row", nextBig, big.Skin and " with a cape" or "",
+			nextBig - shownDay, nextBig - shownDay == 1 and "" or "s")
+	else
+		nextLabel.Text = "Day 30 done! The calendar starts again tomorrow."
+	end
+	streakLabel.Text = broken and "Missed a day: the calendar starts again" or ("Day " .. done .. " of 30")
+	if ready then
+		claimButton.Text = "Claim!"
+		claimButton.BackgroundColor3 = GREEN
+	else
+		local left = math.max(0, (player:GetAttribute("DailyNextAt") or 0) - os.time())
+		claimButton.Text = string.format("Next in %dh %dm", left // 3600, (left % 3600) // 60)
+		claimButton.BackgroundColor3 = GREY
+	end
+	dailyDot.Visible = ready or (player:GetAttribute("QuestsReady") or 0) > 0
+end
+player:GetAttributeChangedSignal("QuestsReady"):Connect(refreshDaily)
+player:GetAttributeChangedSignal("DailyNextAt"):Connect(refreshDaily)
+
+local function openDaily()
 	dailyPanel.Visible = true
+	Ui.pop(dailyPanel, 0.9)
 	refreshDaily()
-end)
+	task.spawn(function()
+		local list, bonus = Remotes.GetQuests:InvokeServer()
+		questList, questBonus = list or {}, bonus or "Locked"
+		showQuests()
+	end)
+end
+-- (the side menu says "Rewards": calendar and quest bonus in one screen)
+local dailyCaption = dailyButton:FindFirstChild("Caption")
+if dailyCaption then
+	dailyCaption.Text = "Rewards"
+end
+
+dailyButton.Press.Event:Connect(openDaily)
 shopButton.Press.Event:Connect(function()
 	openShop()
 end)
 dailyButton.Activated:Connect(function()
-	dailyPanel.Visible = not dailyPanel.Visible
-	refreshDaily()
+	if dailyPanel.Visible then
+		dailyPanel.Visible = false
+	else
+		openDaily()
+	end
 end)
 dailyClose.Activated:Connect(function()
 	dailyPanel.Visible = false
 end)
 claimButton.Activated:Connect(function()
-	local ok, result, gold = Remotes.ClaimDaily:InvokeServer()
+	local ok, result, gold, skin = Remotes.ClaimDaily:InvokeServer()
 	if ok then
-		showBanner("+" .. result .. " GEMS" .. ((gold or 0) > 0 and (" and " .. gold .. " GOLD") or ""),
-			"Daily reward claimed. Come back tomorrow!", Ui.GEM)
+		local subtitle = skin and ("The " .. Store.Skins[skin].Name .. " is yours! Wear it in Looks.")
+			or "Come back tomorrow for the next day!"
+		showBanner("+" .. result .. " GEMS" .. ((gold or 0) > 0 and (" and " .. gold .. " GOLD") or ""), subtitle, Ui.GEM)
 		Ui.playSound("Coin")
-		dailyPanel.Visible = false
 	else
 		showMessage(result or "Not yet", Ui.BAD)
 	end
@@ -1198,6 +1375,21 @@ task.spawn(function()
 	while true do
 		task.wait(30)
 		refreshDaily()
+	end
+end)
+-- the Rewards screen opens by itself once per visit when today's gift waits, so the calendar and today's quests
+-- are seen right away (Lemp 2026-12-15). Never during the tutorial, a run, or over another screen.
+task.spawn(function()
+	task.wait(4)
+	for _ = 1, 30 do
+		local inLobby = GameState:GetAttribute("State") == "Lobby"
+		if player:GetAttribute("TutorialDone") == true and inLobby and ReplicatedStorage:GetAttribute("IsPlaza") ~= true then
+			if dailyReady() and not Ui.anyPanelOpen() then
+				openDaily()
+			end
+			return
+		end
+		task.wait(2)
 	end
 end)
 
@@ -2508,11 +2700,13 @@ end)
 
 -- stalls in the Outpost open these screens
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen: Lemp 2026-12-15, the chest opened over the Shop)
+	end
 	if name == "Shop" then
 		openShop()
 	elseif name == "Daily" then
-		dailyPanel.Visible = true
-		refreshDaily()
+		openDaily()
 	elseif name == "Maps" then
 		mapPanel.Visible = true
 	end

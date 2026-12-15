@@ -661,6 +661,9 @@ lobbyClose.Activated:Connect(function()
 	lobby.Visible = false
 end)
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen)
+	end
 	if name == "Trade" and not lobby.Visible and not window.Visible then
 		toggleLobby()
 	elseif name == "Stall" and not window.Visible then

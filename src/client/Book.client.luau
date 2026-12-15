@@ -233,6 +233,9 @@ closeButton.Activated:Connect(function()
 	panel.Visible = false
 end)
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen)
+	end
 	if name == "Book" and not panel.Visible then
 		toggle()
 	end

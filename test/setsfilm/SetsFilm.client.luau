@@ -386,9 +386,9 @@ local function shoot(set, avatar)
 	if ll and rl and lu then
 		local m = (ll.Position + rl.Position) / 2 + (lu.Position - ll.Position) * 0.5
 		mark("set " .. id .. " " .. avatar .. " legs")
-		hold(CFrame.lookAt(m + tc.LookVector * 4.6 + tc.RightVector * 1.4 + tc.UpVector * 0.8, m), 1.2)
+		hold(CFrame.lookAt(m + tc.LookVector * 3.6 + tc.RightVector * 1.1 + tc.UpVector * 0.5, m), 1.2)
 		mark("set " .. id .. " " .. avatar .. " legsback")
-		hold(CFrame.lookAt(m - tc.LookVector * 4.6 - tc.RightVector * 1.4 + tc.UpVector * 0.8, m), 1.2)
+		hold(CFrame.lookAt(m - tc.LookVector * 3.6 - tc.RightVector * 1.1 + tc.UpVector * 0.5, m), 1.2)
 		local joints = {}
 		for _, j in { { "RightUpperLeg", "RightHip", 35 }, { "LeftUpperLeg", "LeftHip", -30 }, { "RightLowerLeg", "RightKnee", -45 },
 			{ "LeftLowerLeg", "LeftKnee", -25 } } do
@@ -405,16 +405,21 @@ local function shoot(set, avatar)
 		end)
 		task.wait(0.3)
 		mark("set " .. id .. " " .. avatar .. " walk")
-		hold(CFrame.lookAt(m + tc.RightVector * 5 + tc.LookVector * 1.5 + tc.UpVector * 0.9, m), 1.2)
+		hold(CFrame.lookAt(m - tc.RightVector * 4.4 + tc.LookVector * 1.2 + tc.UpVector * 0.4, m), 1.2)   -- (legs2: from the right the sword hid the legs)
 		stride:Disconnect()
 	end
 end
 
+-- (2026-12-15) a shorter film of only these sets (nil: all 8), e.g. { Brambleguard = true } while one set is new
+local ONLY_SETS = nil
 for _, avatar in { "own", "bighead", "longhair", "bald", "widebody" } do
 	ask("Avatar", avatar)
 	await("AvatarReady", 30)
 	task.wait(2)
 	for _, set in GearLooks.Sets do
+		if ONLY_SETS and not ONLY_SETS[set.Id] then
+			continue
+		end
 		shoot(set, avatar)
 	end
 	shoot(nil, avatar)

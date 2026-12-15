@@ -337,6 +337,14 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 					end
 				end
 			end
+			-- (2026-12-15: a film of one set showed it again after the calibration: the same value changed nothing, the
+			-- calibration had taken the gear off; cleared first, so the gear is put on again)
+			for _, field in { "Sword", "ArmorSkin", "HelmSkin" } do
+				if player:GetAttribute("Equipped" .. field) == arg then
+					player:SetAttribute("Equipped" .. field, nil)
+				end
+			end
+			task.wait(0.3)
 			for _, field in { "Sword", "ArmorSkin", "HelmSkin" } do
 				player:SetAttribute("Equipped" .. field, arg)
 			end

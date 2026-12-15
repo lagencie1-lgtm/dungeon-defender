@@ -350,16 +350,8 @@ for i, towerType in Config.TowerOrder do
 end
 -- a defender only some maps need (Config.TowerOnMap: the Hex Lantern) has its card on those maps only; with seven
 -- cards a phone's bar shrinks to the width of six, so it still fits between the thumbstick and the jump button
-local barScale = make("UIScale", { Parent = towerBar })
-local function cardsForMap()
-	local mapId = GameState:GetAttribute("Map") or "CursedForest"
-	local shown = 0
-	for towerType, t in towerButtons do
-		t.button.Visible = Config.TowerOnMap(towerType, mapId)
-		shown += t.button.Visible and 1 or 0
-	end
-	barScale.Scale = (isTouch and shown > 6) and 6 / shown or 1
-end
+-- (refreshTop sets both; no new local here: this chunk is at Luau's 200-locals limit)
+make("UIScale", { Name = "CardFit", Parent = towerBar })
 
 local function isUnlocked(towerType)
 	local info = Config.Towers[towerType]
@@ -1630,7 +1622,14 @@ local function refreshTop()
 		endText.Text = "You made it to wave " .. wave .. " · " .. kills .. " goblins bonked"
 	end
 
-	cardsForMap()
+	do
+		local mapId, shown = GameState:GetAttribute("Map") or "CursedForest", 0
+		for towerType, t in towerButtons do
+			t.button.Visible = Config.TowerOnMap(towerType, mapId)
+			shown += t.button.Visible and 1 or 0
+		end
+		towerBar.CardFit.Scale = (isTouch and shown > 6) and 6 / shown or 1
+	end
 	for towerType, t in towerButtons do
 		local unlocked = isUnlocked(towerType)
 		t.lock.Visible = not unlocked

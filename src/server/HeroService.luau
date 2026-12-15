@@ -869,8 +869,10 @@ local function giveArmor(player, character)
 					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
 						{ bracer = true, arm = leg })
 				end
-				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm)
-				if leg and (wear(piece[2]) or piece[2] == "gear_cuisse" and wear("gear_greave")) then
+				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm;
+				-- 2026-12-15, Lemp: "can you do something similar within claude models" while Codex is out: a set without
+				-- leg pieces wears its arm guard, already painted all round, on both leg parts)
+				if leg and (wear(piece[2]) or piece[2] == "gear_cuisse" and wear("gear_greave") or wear("gear_bracer")) then
 					leg:SetAttribute("ArmourHidden", leg:GetAttribute("ArmourHidden") or leg.Transparency)
 					leg.Transparency = 1
 				end

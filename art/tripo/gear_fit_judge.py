@@ -52,11 +52,11 @@ Answer in JSON only: {"head": n, "armor": n, "weapon": n, "bracers": n or null, 
 
 # (2026-12-15, leg guards) the leg rounds: only the leg shots, only the leg guards judged
 LEGS = os.environ.get("FIT_LEGS") == "1"
-LEG_VIEWS = ("full", "legs", "legsback", "walk")
+LEG_VIEWS = ("full", "legs", "legsback", "walk", "attack")
 ASK_LEGS = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13
 year olds on phones. Each row is a different player avatar (different body), each column a different camera view (full
 body, close on the legs from the front, close on the legs from behind, mid-stride from the side with one leg forward
-and the knees bent). Judge ONLY the LEG GUARDS (the thigh guards and shin guards round both legs) and how well they
+and the knees bent, the right arm raised forward like an attack). Judge ONLY the LEG GUARDS (the thigh guards and shin guards round both legs) and how well they
 FIT, as a player would see it on a phone: on the right leg part, centred round it, the right size, covering the legs
 so no plain trousers or bare leg show between or around them (the feet and shoes may show), nothing floating or sunk
 into the body, front and back both covered, going with the legs when they swing, no clipping through each other or
@@ -115,11 +115,30 @@ def sheets(film, sets_wanted):
     return out
 
 
+# (2026-12-15, Codex at its usage limit until Dec 20; Lemp: "can you do something similar within claude models")
+# FIT_JUDGE=claude: a fresh `claude -p` per run, told only the rules and the sheet's path (blind as the Codex judge)
+CLAUDE_JUDGE = os.environ.get("FIT_JUDGE") == "claude"
+
+
+def claude_text(ask, path):
+    import shutil
+    exe = shutil.which("claude") or "claude"
+    prompt = ask + "\n\nThe pictures are in one sheet image: " + os.path.abspath(path).replace("\\", "/") + \
+        " (read it with the Read tool). Answer with the JSON only."
+    for _ in range(3):
+        r = subprocess.run([exe, "-p", "--allowedTools", "Read", "--output-format", "text"], input=prompt,
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=900)
+        if r.stdout.strip():
+            return "claude", r.stdout
+    raise SystemExit("claude judge gave no answer: " + (r.stderr or "")[-300:])
+
+
 def judge(path, runs=5):
     res = []
     for _ in range(runs):
         for tries in range(3):   # (bracer cycle 10: one answer came back as broken JSON; ask again)
-            m, text = P.codex_text(ASK_LEGS if LEGS else ASK, [path], P.JUDGE_MODEL)
+            m, text = claude_text(ASK_LEGS if LEGS else ASK, path) if CLAUDE_JUDGE else \
+                P.codex_text(ASK_LEGS if LEGS else ASK, [path], P.JUDGE_MODEL)
             try:
                 j = P.parse_json(text)
                 break
@@ -153,7 +172,7 @@ if __name__ == "__main__":
     if LEGS:
         cal_l = sorted(x.get("legs") or 0 for x in cal) if cal else []
         bar = statistics.median(cal_l) if cal_l else None
-        lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')}) leg guards\n",
+        lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')}) leg guards, judge: {'Claude (claude -p, blind)' if CLAUDE_JUDGE else P.JUDGE_MODEL}\n",
                  f"Calibration (box leg sleeves, 5 runs): {cal_l} median {bar}; pass = median >= 9 and >= the box, "
                  f"no fit flaw in the median run, number checks all pass. Box flaws: "
                  f"{'; '.join(sorted({f for x in cal or [] for f in x.get('legs_flaws', [])}))[:300]}\n",

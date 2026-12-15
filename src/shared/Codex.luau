@@ -55,6 +55,10 @@ local function gearSource(item)
 		return "Your first Rebirth (a hero at the level cap, Heroes screen)"
 	elseif item.Free then
 		return "Free for everyone"
+	elseif item.ComingSoon then
+		return "Comes with the full set (Shop > Skins > Outfits, " .. GearLooks.SetRobux .. " Robux)"
+	elseif item.SetPiece then
+		return "Wardrobe, " .. item.Price .. " gems or " .. item.Robux .. " Robux"
 	elseif (item.Price or 0) > 0 then
 		return "Wardrobe > Weapons, " .. item.Price .. " gems"
 	end
@@ -129,7 +133,8 @@ function Codex.Entries(groupId, owned, ownedSkins)
 					end
 				end
 			end
-			entry.Source = (entry.Source or "?") .. " · " .. entry.Total .. " pieces" -- (its colours show in the wardrobe)
+			entry.Source = "Wardrobe piece by piece (gems or Robux), or the full set for " .. GearLooks.SetRobux
+				.. " Robux · " .. entry.Total .. " pieces" -- (its colours show in the wardrobe)
 			table.insert(entries, entry)
 		end
 		-- the special weapons (not the Classic one everybody starts with)

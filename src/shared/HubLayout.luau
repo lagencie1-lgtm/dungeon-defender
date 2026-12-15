@@ -45,7 +45,12 @@ HubLayout.Showcase = {
 	{ Tower = "StormObelisk", At = Vector3.new(26, 0, -36) },
 	{ Tower = "Ballista", At = Vector3.new(36, 0, -34) },
 }
-HubLayout.Trophies = Vector3.new(48, 0, -30)
+-- the trophy board stands right of the Beacon Tower, facing the spawn (Lemp 2026-12-15: it was hidden behind the
+-- shop). From the spawn its edges sit between the tower (x 12.9 seen at this depth) and the Storm Obelisk (x 25.3),
+-- and every player walking to a map pad faces it from about 25 studs. test/hublayout checks the sight line.
+HubLayout.Trophies = Vector3.new(19, 0, -44)
+HubLayout.TrophySize = Vector2.new(12, 9) -- width, height in studs
+HubLayout.TrophyLift = 3 -- studs from the ground to the board's lower edge
 -- the training knight beside the forge, off the plaza's edge: try new gear on it before the next run
 HubLayout.Dummy = Vector3.new(-28, 0, -1)
 

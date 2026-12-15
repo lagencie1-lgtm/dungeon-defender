@@ -6,7 +6,7 @@
 return {
 	gear_helm = { centre = Vector3.new(0.042, 0.101, -0.085), w = 0.714, d = 0.695, front = 0.348, back = 0.348, rim = -0.399 },
 	gear_helm_cinderforge = { centre = Vector3.new(-0.008, 0.308, 0.022), w = 0.777, d = 0.772, front = 0.386, back = 0.386, rim = -0.500 },
-	gear_helm_hearthwatch = { centre = Vector3.new(-0.080, 0.215, -0.115), w = 0.676, d = 0.644, front = 0.322, back = 0.322, rim = -0.265 },
+	gear_helm_hearthwatch = { centre = Vector3.new(-0.082, 0.158, -0.117), w = 0.691, d = 0.663, front = 0.332, back = 0.331, rim = -0.402 },
 	gear_helm_riftkeeper = { centre = Vector3.new(0.004, 0.093, 0.030), w = 0.727, d = 0.819, front = 0.410, back = 0.410, rim = -0.437 },
 	gear_hood = { centre = Vector3.new(-0.004, 0.125, -0.020), w = 0.481, d = 0.000, front = 0.000, back = 0.249, rim = -0.500 },
 	gear_hood_brambleguard = { centre = Vector3.new(-0.001, 0.404, 0.043), w = 0.727, d = 0.000, front = 0.000, back = 0.255, rim = -0.500 },

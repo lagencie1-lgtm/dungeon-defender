@@ -608,8 +608,8 @@
   "model": "132182515171194"
  },
  "gear_helm_hearthwatch": {
-  "model": "93279657884735",
-  "paint": "109313299031343"
+  "paint": "109313299031343",
+  "model": "99757635292156"
  },
  "gear_hood_lanternwood": {
   "paint": "133759397428021",
@@ -930,5 +930,9 @@
  "gear_padr_hearthwatch_pass1": {
   "paint": "126040514273165",
   "model": "71167521752598"
+ },
+ "gear_helm_hearthwatch_longscarf": {
+  "model": "93279657884735",
+  "paint": "109313299031343"
  }
 }

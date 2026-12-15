@@ -392,6 +392,17 @@ if isTouch then
 		root:GetPropertyChangedSignal("AbsoluteSize"):Connect(keepBelowMenu)
 		root:GetPropertyChangedSignal("AbsolutePosition"):Connect(keepBelowMenu)
 		keepBelowMenu()
+		-- the open menu grid grows down over this panel (Lemp's phone, 2026-12-15: "Swordmaster Lv 1" sat on top of
+		-- the Shop and Daily buttons). The grid is what the player looks at then, so the panel steps aside until the
+		-- menu closes.
+		local dock = menuGui and menuGui:FindFirstChild("Dock", true)
+		if dock then
+			local function followDock()
+				heroPanel.Visible = not dock.Visible
+			end
+			dock:GetPropertyChangedSignal("Visible"):Connect(followDock)
+			followDock()
+		end
 	end)
 end
 if not isTouch then

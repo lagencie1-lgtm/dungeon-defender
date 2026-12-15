@@ -1,0 +1,64 @@
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+waiting for the Studio lock: maps session round 9 film 2026-12-10T12:20:48+01:00
+Building project 'htd-film-phonehq-maptour'
+Built project to htd-film-phonehq-maptour.rbxl
+[MAPTOUR] 1796902294151 ok CursedForest first spot at -6, -8: free, 4 studs from the spawn, 6 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1796902294151 ok CursedForest Keep Hill: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1796902294153 ok CursedForest North Bank: top 5.00..5.00 (wanted 5)
+[MAPTOUR] 1796902294154 ok CursedForest South Bank: top 5.00..5.00 (wanted 5)
+[MAPTOUR] 1796902294155 ok CursedForest Portal Rise: top 4.02..4.06 (wanted 4)
+[MAPTOUR] 1796902294155 ok CursedForest Witchwater: 26 of 26 spots are liquid, surface -1.29..-1.09 (Water 26)
+[MAPTOUR] 1796902294155 ok CursedForest placement: 44 things in 11 sets, 0 stand alone 
+[MAPTOUR] 1796902294172 ok CursedForest outline: the lane keeps 18 studs from it, 1334 spots of rise checked, least room under the camera's line 1.8 at 10, -80 (19 out, ground 16.0)
+[MAPTOUR] 1796902294173 ok CursedForest lane: ground 0.00..4.00, biggest step 0.80 per 2 studs, furthest from the plan 1.38
+[MAPTOUR] 1796902294261 ok CursedForest beside the lane (8.5 to 18 studs): 47% of the ground takes a defender, room for about 103
+[MAPTOUR] 1796902294261 CursedForest field: A bush is in the way 0%, A column is in the way 0%, A tree is in the way 3%, A wall is in the way 6%, Can't build on the path 14%, Can't build on water 1%, Mushrooms are in the way 0%, The bridge is in the way 1%, The standing stones are in the way 1%, The tower is in the way 0%, The well is in the way 0%, Too bumpy here 6%, Too close to another defender 1%, Too close to the edge 49%, Too close to the portal 1%, Too close to the water 1%, Too rocky here 1%, ok 17%
+[MAPTOUR] 1796902305101 CursedForest budget: 1234 parts, 590 mesh parts
+[MAPTOUR] 1796902306616 start CursedForest camera looks to bearing 40 hero faces bearing 40 at -9, 7.013649940490723, -9
+[MAPTOUR] 1796902306616 sky CursedForest MapSky loaded
+[MAPTOUR] 1796902339632 ok MagmaFortress first spot at 9, 2: free, 9 studs from the spawn, 8 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1796902339633 ok MagmaFortress Heart Bastion: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1796902339633 ok MagmaFortress Gate Yard: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1796902339634 ok MagmaFortress Portal Keep: top 3.86..3.99 (wanted 4)
+[MAPTOUR] 1796902339634 ok MagmaFortress Furnace Run: 6 of 6 spots are liquid, surface -1.83..-1.22 (CrackedLava 6)
+[MAPTOUR] 1796902339635 ok MagmaFortress Lava River: 32 of 34 spots are liquid, surface -1.87..-1.16 (dry at 25, -23 (-1.3) 1, CrackedLava 32, Salt 2, dry at -73, -10 (-1.2) 1)
+[MAPTOUR] 1796902339635 ok MagmaFortress placement: 13 things in 5 sets, 0 stand alone 
+[MAPTOUR] 1796902339650 ok MagmaFortress outline: the lane keeps 16 studs from it, 1482 spots of rise checked, least room under the camera's line 2.2 at -2, 96 (20 out, ground 16.4)
+[MAPTOUR] 1796902339651 ok MagmaFortress lane: ground 0.00..3.40, biggest step 1.05 per 2 studs, furthest from the plan 1.25
+[MAPTOUR] 1796902339769 ok MagmaFortress beside the lane (8.5 to 18 studs): 54% of the ground takes a defender, room for about 178
+[MAPTOUR] 1796902339769 MagmaFortress field: A fire is in the way 0%, A wall is in the way 7%, Can't build on the path 21%, The bridge is in the way 1%, The furnace is in the way 1%, The gate is in the way 0%, Too bumpy here 5%, Too close to another defender 1%, Too close to the edge 29%, Too close to the lava 1%, Too close to the portal 1%, Too rocky here 7%, ok 25%
+[MAPTOUR] 1796902350599 MagmaFortress budget: 1321 parts, 506 mesh parts
+[MAPTOUR] 1796902352115 start MagmaFortress camera looks to bearing 157 hero faces bearing 157 at 17, 7.013649940490723, -3
+[MAPTOUR] 1796902352115 sky MagmaFortress MapSky loaded
+[MAPTOUR] 1796902387831 FAIL CrystalCaves first spot at 66, -20: Too rocky here, 14 studs from the spawn, 0 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1796902387832 ok CrystalCaves West Terrace: top 4.00..4.00 (wanted 4)
+[MAPTOUR] 1796902387833 ok CrystalCaves East Terrace: top 4.00..4.00 (wanted 4)
+[MAPTOUR] 1796902387834 ok CrystalCaves Portal Ledge top is the lane's
+[MAPTOUR] 1796902387835 ok CrystalCaves West Canal: 24 of 24 spots are liquid, surface -1.41..-1.09 (Water 24)
+[MAPTOUR] 1796902387835 ok CrystalCaves Deep Canal: 24 of 24 spots are liquid, surface -1.35..-1.09 (Water 24)
+[MAPTOUR] 1796902387835 ok CrystalCaves Hall Stream: 14 of 14 spots are liquid, surface -1.40..-1.09 (Water 14)
+[MAPTOUR] 1796902387835 ok CrystalCaves placement: 32 things in 9 sets, 0 stand alone 
+[MAPTOUR] 1796902387850 ok CrystalCaves outline: the lane keeps 13 studs from it, 1565 spots of rise checked, least room under the camera's line 1.4 at 98, -76 (18 out, ground 16.3)
+[MAPTOUR] 1796902387851 ok CrystalCaves lane: ground 0.00..3.85, biggest step 0.81 per 2 studs, furthest from the plan 1.15
+[MAPTOUR] 1796902387992 FAIL CrystalCaves beside the lane (8.5 to 18 studs): 7% of the ground takes a defender, room for about 28
+[MAPTOUR] 1796902387992 CrystalCaves field: A column is in the way 0%, A mine cart is in the way 0%, A wall is in the way 8%, Can't build on the path 30%, Can't build on water 7%, Crystals are in the way 2%, The bridge is in the way 2%, The gate is in the way 0%, The hoist is in the way 0%, Too bumpy here 0%, Too close to another defender 1%, Too close to the edge 12%, Too close to the portal 1%, Too close to the water 1%, Too rocky here 25%, ok 9%
+[MAPTOUR] 1796902398829 CrystalCaves budget: 1371 parts, 541 mesh parts
+[MAPTOUR] 1796902400347 start CrystalCaves camera looks to bearing -180 hero faces bearing -180 at 79, 3.0136501789093018, -20
+[MAPTOUR] 1796902400347 sky CrystalCaves MapSky loaded
+[MAPTOUR] 1796902426628 DONE FAIL 2 failures
+errors: 0
+sheet C:\Projekte\dungeon-defender-maps\reviews\maps\img\beauty13-CursedForest-sheet.jpg ['hero', 'plan', 'overview', 'lane1', 'lane2', 'lane3', 'lane4', 'lane5', 'lane6', 'lane7', 'yard', 'bridge']
+sheet C:\Projekte\dungeon-defender-maps\reviews\maps\img\beauty13-MagmaFortress-sheet.jpg ['hero', 'plan', 'overview', 'lane1', 'lane2', 'lane3', 'lane4', 'lane5', 'lane6', 'lane7', 'forge', 'gatewest', 'gateeast']
+sheet C:\Projekte\dungeon-defender-maps\reviews\maps\img\beauty13-CrystalCaves-sheet.jpg ['hero', 'plan', 'overview', 'lane1', 'lane2', 'lane3', 'lane4', 'lane5', 'lane6', 'lane7']

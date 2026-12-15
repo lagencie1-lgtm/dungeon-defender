@@ -1,0 +1,54 @@
+[
+ {
+  "png": "Cinderforge_helm_v2rim2.png",
+  "scores": [
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "A small gap is visible under the front rim.",
+   "Slight gap beneath the front rim",
+   "Slight overhang at the sides"
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Riftkeeper_helm_v2rim2.png",
+  "scores": [
+   8,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Chin guard projects slightly forward in profile.",
+   "Front grille sits slightly low.",
+   "Front visor hangs slightly low over the face.",
+   "Lower front rim extends slightly past the chin.",
+   "Shell looks slightly tall for the head"
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Hearthwatch_helm_v2rim2.png",
+  "scores": [
+   9,
+   9,
+   9,
+   10,
+   10
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [],
+  "model": "gpt-6.2-sol"
+ }
+]

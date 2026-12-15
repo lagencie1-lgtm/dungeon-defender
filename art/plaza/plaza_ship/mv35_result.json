@@ -1,0 +1,27 @@
+{
+ "id": "plaza_ship",
+ "label": "mv35",
+ "tris": 18466,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 6.3,
+   "paint": 6.0,
+   "fit": 7.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At phone size, the gangplank is visible, but its crest blends into the deck and the fore sail hides part of the landing. Give the ramp a darker edge and a bright threshold, then shift the nearest crate to leave a clear path onto the deck.",
+  "The sails lose the concept's swept silhouette. They look bulky from the bow and stern, and the main yard bends around the cloth. Straighten the yard, taper the sail edges, and pull the lower corners into distinct points that stay readable through the turntable.",
+  "The deck reads as a broad orange slab, and the backs of the sails drop much of the stripe pattern. Paint a few broad plank seams and warm edge highlights, then carry the cream stripes and patch shapes onto the reverse faces so the ship keeps its identity from across the lake.",
+  "At phone size, the orange gangplank blends into the deck and the rail opening loses definition. Darken the threshold and give the two entry posts pale gold caps so players can spot where to board.",
+  "The sails stack into a single lump in the bow-on views, and the main yard has a lumpy bend in the gameplay view. Rebuild the yard as a clean tapered spar, then narrow and lower the smaller sail enough to preserve a visible step between the two silhouettes.",
+  "The cream canvas goes gray in shadow, and the gold trim has mottled shading that looks muddy at phone size. Repaint both with broad, warm value shapes and reserve crisp highlights for the sail seams, rail caps, and lantern frame."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

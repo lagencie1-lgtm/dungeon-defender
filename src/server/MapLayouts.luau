@@ -168,7 +168,9 @@ MapLayouts.Magma = {
 		-- the furnace's slag run: from the end of its trough down the middle of the court into the river (listed first: the river's
 		-- own passes then lay their banks over its end, and its second cut opens it into the river). It splits
 		-- the court into a west half that watches the x = 40 lane and an east half that watches the x = 80 lane
-		{ Name = "Furnace Run", Width = 5, Joins = true, Points = { v(60, 0, -37), v(60, 0, -18) } },
+		-- (from -37 to -41, map beauty 2026-12-09: the Tripo forge's mouth sits there, and the blind judge read a gap
+		-- between it and the run as "slag that stops at a stubby doorstep")
+		{ Name = "Furnace Run", Width = 5, Joins = true, Points = { v(60, 0, -41), v(60, 0, -18) } },
 		-- the lava river cuts the whole fortress in two: four bridges
 		{ Name = "Lava River", Width = 11, Points = { v(-132, 0, -14), v(-85, 0, -10), v(-60, 0, -12), v(-35, 0, -18), v(-10, 0, -16),
 			v(14, 0, -24), v(40, 0, -22), v(60, 0, -16), v(80, 0, -18), v(132, 0, -12) } },

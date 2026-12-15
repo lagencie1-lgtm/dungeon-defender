@@ -1,0 +1,27 @@
+{
+ "id": "forest_outcrop",
+ "label": "mv35b",
+ "tris": 11836,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 5.7,
+   "paint": 5.7,
+   "fit": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The rear and side views read as two upright boulders with matching moss caps. Lower one rear shoulder, offset the rocks in depth, and expose a low ledge to give grouped outcrops a stepped silhouette from the overview.",
+  "The root reads as a thick orange ribbon, with a second broad strip that competes with the main S-curve at phone size. Taper the main root into the base, narrow the secondary branch where it forks, and paint a few long grain strokes along the bends.",
+  "The pale moss and softly shaded rock flatten together under the warm light. Paint olive shadows beneath the moss overhangs, cooler slate tones on the recessed rock faces, and a few crisp warm highlights on the broadest planes.",
+  "From the side and rear, the two tall boulders read as an upright wall with a nearly level moss rim. Lower and offset one boulder, cut a sloping shoulder into the other, and carry the low stones farther around the base so grouped outcrops form a stepped edge with visible gaps.",
+  "At the battle angle, the thick second root competes with the main S-curve, while the crown ends in a blunt orange lump from behind. Thin the second root into a tapered offshoot and carry the main root over the crest into a rock seam.",
+  "The pale yellow moss and peach root compete for attention, and the soft gray shading blurs the rock planes at phone size. Paint broad olive shadows into the moss, deepen the bark to warm umber, and use a few crisp, sunlit stone faces to bring back the concept\u2019s golden-afternoon contrast."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

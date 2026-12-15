@@ -1,0 +1,27 @@
+{
+ "id": "cave_geode",
+ "label": "mv35",
+ "tris": 11648,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the game camera, the bulky near foot crowds the opening and makes the arch read like a pile of rocks. Trim the inner edge of that foot, pull back the lowest hanging crystals, and aim the opening more toward the gameplay camera.",
+  "The main cyan crystal has a blunt tip and rounded shoulders, losing the spear-like silhouette of the concept. Recut it with a sharp off-center point and long, flat facets that hold up through the turntable.",
+  "Cloudy blue patches muddy the crystal faces, and peach highlights spill across the purple rock. Repaint in broad, clean value blocks that follow the facets, keeping the brightest cyan on the crown crystal and warm accents on a few upward-facing rock planes and the lantern.",
+  "At the game camera angle, the near foot swallows much of the opening and makes the arch read like a crystal pile. Pull that foot back and widen the inner span until the opening stays clear at actual phone size.",
+  "The crown crystal has lost the concept's spear point, and the side views flatten the crown into a stack of boulders. Cut sharper crystal facets and stagger the crown rocks in depth so the spire stands clear from both sides.",
+  "Cloudy colour transitions soften the crystal facets, and broad peach highlights compete with the lantern. Paint each crystal face as a clean cyan or deep-blue value plane, and reserve the strongest warm highlight for the lamp and nearby timber."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

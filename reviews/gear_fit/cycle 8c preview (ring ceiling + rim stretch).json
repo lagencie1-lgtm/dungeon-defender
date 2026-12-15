@@ -1,0 +1,59 @@
+[
+ {
+  "png": "Cinderforge_helm_v2rim.png",
+  "scores": [
+   9,
+   9,
+   10,
+   10,
+   10
+  ],
+  "median": 10,
+  "passed": true,
+  "flaws": [
+   "Lower rim sits slightly close to the shoulders.",
+   "Rear lower rim sits slightly above the shoulders."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Riftkeeper_helm_v2rim.png",
+  "scores": [
+   8,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Chin guard sits slightly low.",
+   "Lower front rim sits slightly too low",
+   "Lower rim looks slightly bulky from the side",
+   "Lower rim overhangs slightly at the sides",
+   "Slight overhang at the sides and back"
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Hearthwatch_helm_v2rim.png",
+  "scores": [
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "median": 8,
+  "passed": false,
+  "flaws": [
+   "A strip of the head peeks out below the helmet rim at the side and back.",
+   "A thin strip of head shows below the helmet rim at the side and back.",
+   "A thin strip of head shows below the helmet rim in the side and back views.",
+   "A thin strip of the head peeks out below the helmet rim in the side and back views.",
+   "A thin strip of the head shows below the helmet rim at the side and back."
+  ],
+  "model": "gpt-6.2-sol"
+ }
+]

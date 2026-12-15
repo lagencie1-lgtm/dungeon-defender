@@ -185,6 +185,11 @@ local function sendInventory(player)
 	end
 end
 
+-- sends the backpack again (after a trade, TradeService)
+function ItemService.Refresh(player)
+	sendInventory(player)
+end
+
 -- adds an item to the backpack. A full backpack salvages it into scrap.
 local function addItem(player, item)
 	local profile = DataService.Get(player)

@@ -2,3 +2,18 @@
 - 2026-12-06 18:45 Tripo hd v3.5 task 01a24c70-d077-788d-bc7a-48e6ead8d613 model 01a24c72-6127-7a61-8a16-6eb441617e03
 - 2026-12-06 18:50 renders tripo: 19838 tris
 - 2026-12-07 04:28 post tripo: 19838 tris, judge ['gpt-6.2-astra']: {'tripo': {'phone': 6.7, 'framing': 8.3, 'shape': 7.0, 'colour': 7.3}, 'live': {'phone': 2.0, 'framing': 5.3, 'shape': 2.0, 'colour': 3.0}}, keep=True
+- 2026-12-13 10:05 imported game/tripo_plain.glb on tripo2 (task 01a26edd-135e-7ac8-8c4e-ed5e83107693, free) but tripo2 has no credits (insufficient_balance) for segmenting
+- 2026-12-13 10:05 Tripo segment_model balanced on the original archer model 01a24c72-6127-7a61-8a16-6eb441617e03, account: tripo1 (Studio/MCP), task 01a26edd-65de-71df-901a-6ff5d0b02a40 model 01a26ede-6385-7b5d-a3e1-aab87ca7589f -> seg_balanced.glb (21 pieces)
+- 2026-12-13 10:20 archer_split.py: the 4K-painted archer split by the segment map into Head 6013, Body 8264, ArmL 1322, ArmR 1517, Bow 1654, Quiver 4362 tris (cuts capped) -> game/split/split.fbx
+- 2026-12-13 11:15 post split: 23132 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 5.7, 'framing': 7.0, 'shape': 6.7, 'colour': 6.0}, 'live': {'phone': 2.0, 'framing': 4.7, 'shape': 2.0, 'colour': 4.0}}, keep=True
+- 2026-12-13 11:15 pose judge split [gpt-6.2-sol]: {'reads_as_drawing': 3, 'clean_parts': 5, 'flaws': ['Open string hand reaches away from the bow', 'Bow stays beside the face instead of pointing toward the target', 'An extra-looking hand is visible near the middle of the bow', 'Raised arms show rough seams at the sleeves']}
+- 2026-12-13 10:40 archer_split round 2: welded the UV-seam split (one connected skin), small label islands join their surroundings, the original shading normals copied onto every part (round 1's judge: 'jagged gaps and dark triangles'); 1 patch per part
+- 2026-12-13 11:19 post split: 20194 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.3, 'framing': 7.3, 'shape': 7.0, 'colour': 7.0}, 'live': {'phone': 2.3, 'framing': 5.7, 'shape': 2.0, 'colour': 4.0}}, keep=True
+- 2026-12-13 11:19 pose judge split [gpt-6.2-sol]: {'reads_as_drawing': 3, 'clean_parts': 6, 'flaws': ['String hand opens away from the bowstring instead of pulling it back', 'Bow stays beside the face instead of reaching toward the target', 'Bow grip shows an extra set of fingers above the raised hand']}
+- 2026-12-13 10:55 archer_split round 3: the skin-coloured fist round the bow grip (110 tris) moved from Bow to ArmL; drawn-pose preview also from above his side
+- 2026-12-13 11:22 post split: 20222 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 7.7, 'shape': 7.7, 'colour': 7.0}, 'live': {'phone': 2.0, 'framing': 5.0, 'shape': 2.0, 'colour': 3.7}}, keep=True
+- 2026-12-13 11:22 pose judge split [gpt-6.2-sol]: {'reads_as_drawing': 3, 'clean_parts': 4, 'flaws': ['The bow stays low and overlaps his face.', 'The string hand sticks out in front with an open palm.', 'The string looks straight and misses the drawing hand.', 'A visible gap opens under the bow-side sleeve.', 'Jagged mesh shows behind the bow grip.']}
+- 2026-12-13 14:40 grip judge [gpt-6.2-sol]: new 30.7 vs old 25.7 of 40, grip {'new': 6.7, 'old': 6.7}, new wins 2/3
+- 2026-12-13 14:51 grip judge [gpt-6.2-sol]: new 34.0 vs old 25.3 of 40, grip {'new': 8.0, 'old': 6.3}, new wins 3/3
+- 2026-12-13 14:52 grip judge [gpt-6.2-sol]: new 32.3 vs old 25.7 of 40, grip {'new': 7.3, 'old': 6.0}, new wins 3/3
+- 2026-12-13 14:56 grip judge grip vs gripA [gpt-6.2-sol]: new 34.7 vs old 32.0 of 40, grip {'new': 8.3, 'old': 6.7}, new wins 3/3

@@ -1,0 +1,27 @@
+{
+ "id": "cave_timbers",
+ "label": "mv35t",
+ "tris": 7596,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The rails flare into broad purple planks at the front. Rebuild them as two straight, slim rails and expose more of the wooden sleepers so the tracks read clearly at phone size.",
+  "The tall, rounded rock stack gives the portal a freestanding boulder silhouette. Broaden the rock shoulders, flatten the rear, and taper the side rocks into the cave wall while keeping the timber frame clear.",
+  "Large pink and yellow patches wash out the rock facets, and the tunnel floor looks muddy. Paint cleaner purple facet tones, reserve warm highlights for surfaces near the lantern, and simplify the tunnel floor into deep violet shadow.",
+  "The rails read as two purple planks and swell toward the camera. Replace them with narrow, constant-width tracks, give each a crisp metal edge, and leave the orange sleepers clearly visible between them.",
+  "The rear and side views read as a freestanding stack of similarly sized boulders. Build the surround around two or three larger angular masses, vary the side silhouettes, and taper the outer rock into the cave wall so the entrance feels carved into it.",
+  "Broad pink and blue patches blur the rock facets, while the lantern barely glows at phone size. Paint highlights along selected facet edges, keep the tunnel recess a clean deep violet, and add a compact amber glow to the lantern and nearby timber."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

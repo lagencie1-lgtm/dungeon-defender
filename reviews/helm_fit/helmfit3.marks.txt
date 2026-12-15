@@ -1,0 +1,141 @@
+-12.6	server ready
+-0.1	film start
+-0.1	Avatar
+1.4	avatar own applied true  head 1.1978399753570557, 1.2024002075195312, 1.1994956731796265 accessories [Pal Hair]
+3.5	Showcase
+8.1	fit Brambleguard own Hood head 1.20x1.20 piece 2.42x2.56 bottom -1.58 top 0.98 hair 0.00 PASS
+8.6	set Brambleguard own full
+10.1	set Brambleguard own close
+11.7	Showcase
+16.2	fit Cinderforge own Helm head 1.20x1.20 piece 1.51x1.76 bottom -1.02 top 0.73 hair 0.00 PASS
+16.7	set Cinderforge own full
+18.2	set Cinderforge own close
+19.8	Showcase
+24.4	fit Rimewarden own Crown head 1.20x1.20 piece 1.63x1.25 bottom -0.13 top 1.13 hair 0.31 PASS
+24.9	set Rimewarden own full
+26.4	set Rimewarden own close
+28.0	Showcase
+32.7	fit Riftkeeper own Helm head 1.20x1.20 piece 1.45x1.76 bottom -1.02 top 0.73 hair 0.00 PASS
+33.2	set Riftkeeper own full
+34.7	set Riftkeeper own close
+36.3	Showcase
+40.9	fit Hearthwatch own Helm head 1.20x1.20 piece 1.43x1.84 bottom -1.07 top 0.78 hair 0.00 PASS
+41.4	set Hearthwatch own full
+42.9	set Hearthwatch own close
+44.5	Showcase
+49.1	fit Lanternwood own Hood head 1.20x1.20 piece 1.84x1.90 bottom -1.25 top 0.65 hair 0.00 PASS
+49.6	set Lanternwood own full
+51.1	set Lanternwood own close
+52.7	Showcase
+57.3	fit Moonstone own Crown head 1.20x1.20 piece 1.30x0.96 bottom -0.02 top 0.94 hair 0.31 PASS
+57.8	set Moonstone own full
+59.4	set Moonstone own close
+60.9	Showcase
+65.5	fit Suncrest own Crown head 1.20x1.20 piece 1.34x0.96 bottom -0.02 top 0.94 hair 0.31 PASS
+66.1	set Suncrest own full
+67.6	set Suncrest own close
+69.1	Avatar
+70.7	avatar bighead applied true  head 1.676975965499878, 1.68336021900177, 1.6792938709259033 accessories [Pal Hair]
+72.8	Showcase
+77.3	fit Brambleguard bighead Hood head 1.68x1.68 piece 3.39x3.59 bottom -2.22 top 1.37 hair 0.00 PASS
+77.9	set Brambleguard bighead full
+79.4	set Brambleguard bighead close
+80.9	Showcase
+85.6	fit Cinderforge bighead Helm head 1.68x1.68 piece 2.11x2.46 bottom -1.43 top 1.03 hair 0.00 PASS
+86.1	set Cinderforge bighead full
+87.6	set Cinderforge bighead close
+89.2	Showcase
+93.8	fit Rimewarden bighead Crown head 1.68x1.68 piece 2.28x1.75 bottom -0.18 top 1.58 hair 0.44 PASS
+94.3	set Rimewarden bighead full
+95.8	set Rimewarden bighead close
+97.4	Showcase
+102.0	fit Riftkeeper bighead Helm head 1.68x1.68 piece 2.03x2.46 bottom -1.43 top 1.02 hair 0.00 PASS
+102.5	set Riftkeeper bighead full
+104.0	set Riftkeeper bighead close
+105.5	Showcase
+110.1	fit Hearthwatch bighead Helm head 1.68x1.68 piece 2.00x2.58 bottom -1.49 top 1.09 hair 0.00 PASS
+110.6	set Hearthwatch bighead full
+112.2	set Hearthwatch bighead close
+113.7	Showcase
+118.3	fit Lanternwood bighead Hood head 1.68x1.68 piece 2.57x2.66 bottom -1.75 top 0.91 hair 0.00 PASS
+118.8	set Lanternwood bighead full
+120.4	set Lanternwood bighead close
+121.9	Showcase
+126.6	fit Moonstone bighead Crown head 1.68x1.68 piece 1.82x1.35 bottom -0.03 top 1.31 hair 0.44 PASS
+127.1	set Moonstone bighead full
+128.6	set Moonstone bighead close
+130.2	Showcase
+134.9	fit Suncrest bighead Crown head 1.68x1.68 piece 1.88x1.35 bottom -0.03 top 1.31 hair 0.44 PASS
+135.4	set Suncrest bighead full
+136.9	set Suncrest bighead close
+138.5	Avatar
+140.3	avatar longhair applied true  head 1.1978399753570557, 1.2024002075195312, 1.1994956731796265 accessories [Ultra-Fabulous Hair]
+142.4	Showcase
+147.0	fit Brambleguard longhair Hood head 1.20x1.20 piece 2.42x2.56 bottom -1.58 top 0.98 hair 0.00 PASS
+147.5	set Brambleguard longhair full
+149.1	set Brambleguard longhair close
+150.7	Showcase
+155.2	fit Cinderforge longhair Helm head 1.20x1.20 piece 1.51x1.76 bottom -1.02 top 0.73 hair 0.00 PASS
+155.7	set Cinderforge longhair full
+157.2	set Cinderforge longhair close
+158.8	Showcase
+163.3	fit Rimewarden longhair Crown head 1.20x1.20 piece 1.63x1.25 bottom 0.29 top 1.54 hair 0.73 PASS
+163.8	set Rimewarden longhair full
+165.4	set Rimewarden longhair close
+166.9	Showcase
+171.5	fit Riftkeeper longhair Helm head 1.20x1.20 piece 1.45x1.76 bottom -1.02 top 0.73 hair 0.00 PASS
+172.0	set Riftkeeper longhair full
+173.6	set Riftkeeper longhair close
+175.1	Showcase
+179.7	fit Hearthwatch longhair Helm head 1.20x1.20 piece 1.43x1.84 bottom -1.07 top 0.78 hair 0.00 PASS
+180.2	set Hearthwatch longhair full
+181.8	set Hearthwatch longhair close
+183.3	Showcase
+187.9	fit Lanternwood longhair Hood head 1.20x1.20 piece 1.84x1.90 bottom -1.25 top 0.65 hair 0.00 PASS
+188.4	set Lanternwood longhair full
+190.0	set Lanternwood longhair close
+191.5	Showcase
+196.1	fit Moonstone longhair Crown head 1.20x1.20 piece 1.30x0.96 bottom 0.39 top 1.35 hair 0.73 PASS
+196.6	set Moonstone longhair full
+198.2	set Moonstone longhair close
+199.7	Showcase
+204.3	fit Suncrest longhair Crown head 1.20x1.20 piece 1.34x0.96 bottom 0.39 top 1.35 hair 0.73 PASS
+204.8	set Suncrest longhair full
+206.4	set Suncrest longhair close
+207.9	Avatar
+209.4	avatar bald applied true  head 1.1978399753570557, 1.2024002075195312, 1.1994956731796265 accessories []
+211.5	Showcase
+216.1	fit Brambleguard bald Hood head 1.20x1.20 piece 2.42x2.56 bottom -1.58 top 0.98 hair 0.00 PASS
+216.6	set Brambleguard bald full
+218.2	set Brambleguard bald close
+219.7	Showcase
+224.3	fit Cinderforge bald Helm head 1.20x1.20 piece 1.51x1.76 bottom -1.02 top 0.73 hair 0.00 PASS
+224.8	set Cinderforge bald full
+226.4	set Cinderforge bald close
+227.9	Showcase
+232.5	fit Rimewarden bald Crown head 1.20x1.20 piece 1.63x1.25 bottom -0.44 top 0.81 hair 0.00 PASS
+233.0	set Rimewarden bald full
+234.6	set Rimewarden bald close
+236.1	Showcase
+240.8	fit Riftkeeper bald Helm head 1.20x1.20 piece 1.45x1.76 bottom -1.02 top 0.73 hair 0.00 PASS
+241.3	set Riftkeeper bald full
+242.8	set Riftkeeper bald close
+244.4	Showcase
+249.0	fit Hearthwatch bald Helm head 1.20x1.20 piece 1.43x1.84 bottom -1.07 top 0.78 hair 0.00 PASS
+249.6	set Hearthwatch bald full
+251.1	set Hearthwatch bald close
+252.7	Showcase
+257.3	fit Lanternwood bald Hood head 1.20x1.20 piece 1.84x1.90 bottom -1.25 top 0.65 hair 0.00 PASS
+257.8	set Lanternwood bald full
+259.4	set Lanternwood bald close
+260.9	Showcase
+265.5	fit Moonstone bald Crown head 1.20x1.20 piece 1.30x0.96 bottom -0.34 top 0.63 hair 0.00 PASS
+266.0	set Moonstone bald full
+267.6	set Moonstone bald close
+269.1	Showcase
+273.8	fit Suncrest bald Crown head 1.20x1.20 piece 1.34x0.96 bottom -0.34 top 0.63 hair 0.00 PASS
+274.3	set Suncrest bald full
+275.8	set Suncrest bald close
+277.4	helm fit 0 failures PASS
+277.4	film end
+278.4	Done

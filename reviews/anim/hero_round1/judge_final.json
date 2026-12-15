@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 25\u00b0 and bring the right elbow about 15\u00b0 forward. Set the wrist so the blade angles up and outward, with the tip clear of the head in the phone view.",
+   "At 0.07 s, plant the left foot about half a foot-length farther forward and bend the left knee another 25\u00b0. Turn the pelvis about 20\u00b0 toward the lead leg and carry the right elbow across the chest so the blade reaches contact on a clear downward diagonal.",
+   "From 0.17 to 0.27 s, carry the right hand another 15\u00b0 down and across toward the left hip as the chest turns another 10\u00b0 with the cut. From 0.27 to 0.50 s, ease the chest back and raise the blade into guard, spreading the lift across the interval so the sword is already rising before 0.40 s."
+  ]
+ },
+ "slashLeft": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 5,
+  "settle": 6,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, carry the right fist across to the left hip and angle the blade about 35\u00b0 down and out so the tip clears the legs in the phone view. Coil the pelvis about 15\u00b0 left, step the right foot half a shoe length diagonally forward-right, and add about 20\u00b0 of bend to the right knee as the foot plants by 0.07 s.",
+   "At 0.07 s, rotate the pelvis about 25\u00b0 back to the right from the wind-up and shift weight over the planted right foot. Keep the right fist in front of the ribs and lower the sword tip about 30\u00b0 from its current pose so the blade reads as a rising diagonal. Hold that line through 0.10 s.",
+   "At 0.17 s, bring the right upper arm about 20\u00b0 forward and 15\u00b0 outward so the high finish clears the head on the phone camera. From 0.27 to 0.50 s, lower the shoulder about 25\u00b0, fold the elbow about 20\u00b0, and gradually straighten the right knee about 15\u00b0 as the sword returns to guard."
+  ]
+ },
+ "chop": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, raise the sword-side upper arm about 20\u00b0 and bend its elbow about 25\u00b0 more to bring the hilt above and slightly behind the crown. Bring the free shoulder inward about 30\u00b0 and bend that elbow about 35\u00b0 to plant the second hand below the first. Keep both hands on the hilt through recovery.",
+   "At 0.07 s, plant the lead foot about half a boot length farther forward, bend the lead knee about 30\u00b0 more, and extend the rear knee about 15\u00b0. Shift the pelvis down and toward the lead foot, and pitch the torso forward about 15\u00b0 so the body drops into contact with the sword.",
+   "At 0.07\u20130.10 s, hold the contact blade nearly horizontal to remove the upward drift. From there to 0.27 s, rotate both shoulders down about 30\u00b0 and let the wrists tip the blade another 15\u00b0 toward the ground in front of the lead knee. From 0.40 to 0.70 s, ease the knees and torso upright while bending both elbows about 25\u00b0 to draw the hilt back into guard."
+  ]
+ }
+}

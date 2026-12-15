@@ -1,0 +1,27 @@
+{
+ "id": "cave_stalagmites",
+ "label": "i35",
+ "tris": 9828,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 6.0,
+   "paint": 5.3,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The side and rear views collapse into a rounded mound. Carve a shallow saddle between the two tall spires and sharpen a few ridges at their bases so the cluster keeps a distinct silhouette through the turntable.",
+  "The warm caps and lilac bands dissolve into cloudy patches, especially on the rear. Repaint them as broad, clean planes that follow the rock facets, and remove the stray peach blotches on the flanks.",
+  "At phone size, the cyan crystals read as tiny pebbles tucked into creases. Move one pair onto the front ledge, widen their brightest facets, and stagger their tips so the crystal accent survives when the props are massed along the wall.",
+  "The side and rear views collapse into two rounded cones on a swollen base. Cut stepped shoulders into the rear faces, sharpen the base into a few broad ledges, and offset one short spire so it breaks the outline from the side.",
+  "The lavender strata dissolve into muddy violet and peach patches around the back. Carry the main bands around each spire as broad, angular strokes that follow the rock planes, with crisp edges on the lit faces.",
+  "The cyan crystals are nearly swallowed by the rocks at the phone camera angle. Move both clusters onto exposed ledges, enlarge the lead crystal in each cluster, and give it one clean bright cyan face that reads against the dark violet base."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

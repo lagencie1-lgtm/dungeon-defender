@@ -1,0 +1,9 @@
+{
+  "name": "htd-autotest-decal",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "DecalIds": { "$path": "decal/DecalIds.server.luau" }
+    }
+  }
+}

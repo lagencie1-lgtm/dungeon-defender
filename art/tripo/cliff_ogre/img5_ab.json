@@ -1,0 +1,38 @@
+{
+ "id": "cliff_ogre",
+ "new": "img5",
+ "old": "mv35",
+ "complaint": "The Cliff Ogre's club is too short",
+ "scores": {
+  "new": {
+   "phone": 9.0,
+   "shape": 9.0,
+   "style": 9.0,
+   "fix": 8.3
+  },
+  "old": {
+   "phone": 7.0,
+   "shape": 7.7,
+   "style": 8.3,
+   "fix": 5.0
+  }
+ },
+ "totals": {
+  "new": 35.3,
+  "old": 28.0
+ },
+ "new_wins": "3/3",
+ "keep": true,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "A: The knobby club looks stubby and sits close to the leg. The orange fur and club blend together at phone size.",
+  "B: The club reads clearly against the gap beside the body, but it still ends above the lowest foot and could look longer on a giant.",
+  "A: The club hangs almost to toe level and has a clear gap from the body, but the smooth head looks a little like a wooden paddle.",
+  "B: The knotted head reads as a club, but it looks short next to the ogre and ends well above the toes. The mottled skin makes the face and limbs harder to read at phone size.",
+  "A: The short exposed handle and bulky head make the club look stubby. Its orange-brown color blends with the costume at phone size.",
+  "B: The club reads as longer right away. Its rounded head and narrow handle give it a slight bowling-pin shape."
+ ],
+ "kit": "KIT img5 tris 19366 texture (4096, 4096) scale 9.197 size (6.692, 9.197, 9.0)"
+}

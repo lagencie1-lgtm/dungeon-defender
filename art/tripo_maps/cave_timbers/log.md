@@ -1,0 +1,6 @@
+- 2026-12-08 23:21 hero painting by gpt-6.2-sol (medium)
+- 2026-12-08 23:24 views sheet by gpt-6.2-sol (medium)
+- 2026-12-08 23:26 Tripo account 1: HD v3.5, face_limit 8000, texture standard; task 01a257c3-a765-70ee-b662-53079ae010a9
+- 2026-12-08 23:30 model 01a257c5-77fd-766a-9546-53efe16e14b1 downloaded (mv35_tripo.glb)
+- 2026-12-09 00:21 post mv35: 7596 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 3.0, 'shape': 6.0, 'paint': 6.0, 'fit': 5.0}}, keep=False
+- 2026-12-09 00:42 post mv35t: 7596 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 7.7, 'shape': 6.0, 'paint': 6.0, 'fit': 6.7}}, keep=False

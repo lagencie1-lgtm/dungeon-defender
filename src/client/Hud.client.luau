@@ -43,6 +43,9 @@ local LIST_TOP = 56 + PANEL_TAP + 8 -- the shop list starts under the tab bar
 local gui = make("ScreenGui", {
 	Name = "RealmGuardiansHud",
 	ResetOnSpawn = false,
+	-- (above the side menu, 1: on phones the Menu button and the wallet covered the Shop's and the map table's
+	-- titles, device pass 2026-12-12. The Shop shows its own gem count.)
+	DisplayOrder = 2,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	Parent = player:WaitForChild("PlayerGui"),
 })
@@ -113,14 +116,14 @@ local portalText = label({ Size = UDim2.fromScale(1, 0.85), Position = UDim2.fro
 -- phones: a compact stack in the top-right corner, off the lane (it sat over the middle of the map before)
 local controls = make("Frame", {
 	Name = "WaveControls",
-	Size = isTouch and UDim2.fromOffset(160, HUD_TAP * 2 + 6) or UDim2.fromOffset(330, 44),
+	Size = isTouch and UDim2.fromOffset(160, HUD_TAP * 2 + 12) or UDim2.fromOffset(330, 44),
 	-- (phones: left of the ability column, which reaches up the right edge; PC and controller: under the run bar)
 	Position = isTouch and UDim2.new(1, -118, 0, 8) or UDim2.new(1, -10, 0, 86),
 	AnchorPoint = Vector2.new(1, 0),
 	BackgroundTransparency = 1,
 	Parent = root,
 }, { make("UIListLayout", { FillDirection = isTouch and Enum.FillDirection.Vertical or Enum.FillDirection.Horizontal,
-	Padding = UDim.new(0, isTouch and 6 or 10),
+	Padding = UDim.new(0, 10), -- (touch: 6 read as one stuck-together block on the iPhone SE)
 	HorizontalAlignment = Enum.HorizontalAlignment.Right }) })
 local startButton = button({ Name = "StartWave", Size = UDim2.fromOffset(isTouch and 140 or 200, isTouch and HUD_TAP or 44), BackgroundColor3 = Color3.fromRGB(160, 60, 40),
 	Text = isTouch and "Start wave" or "Start wave now", LayoutOrder = 1, Parent = controls })
@@ -134,8 +137,10 @@ local function difficultyName()
 end
 
 -- difficulty picker, only before the first wave
+-- (touch: 64 tall buttons, 37 px on the smallest phone; 56 was 32 px)
+local DIFF_TAP = isTouch and 64 or 56
 local diffPanel = make("Frame", {
-	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, 92),
+	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, DIFF_TAP + 36),
 	Position = UDim2.new(0.5, 0, 0, 132),
 	AnchorPoint = Vector2.new(0.5, 0),
 	BackgroundColor3 = Ui.DARK,
@@ -146,7 +151,7 @@ label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 4), Tex
 	Parent = diffPanel })
 local diffButtons = {}
 for i, diff in Config.Difficulties do
-	local b = button({ Size = UDim2.fromOffset(148, 56), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
+	local b = button({ Size = UDim2.fromOffset(148, DIFF_TAP), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
 		Text = "", BackgroundColor3 = Ui.PANEL, Parent = diffPanel })
 	label({ Size = UDim2.new(1, -10, 0, 26), Position = UDim2.fromOffset(5, 4), Text = diff.Name,
 		TextColor3 = diff.Color, Parent = b })
@@ -301,16 +306,20 @@ end)
 -------------------------------------------------------------------------------
 -- defender buttons (bottom middle)
 -------------------------------------------------------------------------------
-local BUTTON_W = isTouch and 98 or 112
+-- (touch: six cards fit between the thumbstick and the jump button on the iPhone SE and the old iPad; fitTaps
+-- below centres the bar in the room between them, device pass 2026-12-12)
+local BUTTON_W = isTouch and 90 or 112
+local BAR_GAP = isTouch and 6 or 8
 local towerBar = make("Frame", {
 	Name = "TowerBar",
-	Size = UDim2.fromOffset(#Config.TowerOrder * (BUTTON_W + 8), 100),
-	-- (touch: 24 to the right, so the left card stays off the thumbstick on a 667-wide iPhone)
-	Position = UDim2.new(0.5, isTouch and 24 or 0, 1, isTouch and -14 or -10),
+	Size = UDim2.fromOffset(#Config.TowerOrder * (BUTTON_W + BAR_GAP), 100),
+	Position = UDim2.new(0.5, 0, 1, isTouch and -14 or -10),
 	AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundTransparency = 1,
 	Parent = root,
-}, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
+}, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, BAR_GAP),
+	-- (in Config.TowerOrder, as the 1-6 keys: without it the cards came out by name, Ballista first)
+	SortOrder = Enum.SortOrder.LayoutOrder,
 	HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Bottom }) })
 
 local owned = { Swords = {}, Titles = {}, Towers = {} }
@@ -323,7 +332,8 @@ for i, towerType in Config.TowerOrder do
 	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
 	local nameLabel = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
 	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
-		Text = info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp",
+		-- (touch: the mana price alone, at a readable size; "160 mana · 4 bp" shrank to 6 px on a phone)
+		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
 	if not isTouch then
 		label({ Name = "KeyHint", Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -18, 0, -8), Text = tostring(i),
@@ -409,6 +419,17 @@ if isTouch then
 		root:GetPropertyChangedSignal("AbsoluteSize"):Connect(keepBelowMenu)
 		root:GetPropertyChangedSignal("AbsolutePosition"):Connect(keepBelowMenu)
 		keepBelowMenu()
+		-- the open menu grid grows down over this panel (Lemp's phone, 2026-12-15: "Swordmaster Lv 1" sat on top of
+		-- the Shop and Daily buttons). The grid is what the player looks at then, so the panel steps aside until the
+		-- menu closes.
+		local dock = menuGui and menuGui:FindFirstChild("Dock", true)
+		if dock then
+			local function followDock()
+				heroPanel.Visible = not dock.Visible
+			end
+			dock:GetPropertyChangedSignal("Visible"):Connect(followDock)
+			followDock()
+		end
 	end)
 end
 if not isTouch then
@@ -541,7 +562,7 @@ local infoPanel = make("Frame", {
 	Name = "TowerInfo",
 	Size = UDim2.fromOffset(240, 100 + MASTERY_ROW + INFO_BUTTON * 2),
 	-- (touch: under the wave buttons and 170 from the right edge, clear of Roblox's jump button on every phone)
-	Position = isTouch and UDim2.new(1, -170, 0, 8 + HUD_TAP * 2 + 6 + 8) or UDim2.new(1, -44, 0.5, 0), -- (room for the B badge on its corner: "Circle" on a PlayStation is 72 wide)
+	Position = isTouch and UDim2.new(1, -170, 0, 8 + HUD_TAP * 2 + 12 + 8) or UDim2.new(1, -44, 0.5, 0), -- (room for the B badge on its corner: "Circle" on a PlayStation is 72 wide)
 	AnchorPoint = isTouch and Vector2.new(1, 0) or Vector2.new(1, 0.5),
 	BackgroundColor3 = Ui.DARK,
 	BackgroundTransparency = 0.1,
@@ -635,8 +656,12 @@ local eventLabel = label({ Size = UDim2.fromOffset(760, 24), Position = UDim2.ne
 local mapButton = button({ Name = "PickMap", Size = UDim2.fromOffset(260, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
 	Text = "Map and difficulty", LayoutOrder = 2, Parent = lobbyBar })
 
+-- the modes: a grid of two columns beside the maps, each as tall as a map card (rows 36 high were 21 px on a phone)
+local MODE_COLUMNS = 2
+local MODE_ROWS = math.ceil(#Config.Modes / MODE_COLUMNS)
+local MAP_LIST_H = math.max(#Config.MapOrder * 92, 32 + MODE_ROWS * 92)
 local mapPanel = make("Frame", {
-	Size = UDim2.fromOffset(900, 56 + math.max(#Config.MapOrder * 92, 32 + #Config.Modes * 42) + 120),
+	Size = UDim2.fromOffset(900, 56 + MAP_LIST_H + 120),
 	Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
@@ -646,7 +671,7 @@ local mapPanel = make("Frame", {
 }, { corner(18), stroke(Color3.fromRGB(255, 160, 80), 3) })
 label({ Size = UDim2.new(1, -80, 0, 36), Position = UDim2.fromOffset(16, 10), Text = "Choose a map",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = mapPanel })
-local mapClose = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+local mapClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = mapPanel })
 for i, mapId in Config.MapOrder do
 	local info = Config.Maps[mapId]
@@ -675,9 +700,10 @@ for i, mapId in Config.MapOrder do
 		local weapon = Items.WeaponTypes[reward.Item]
 		local function showReward()
 			local first = not player:GetAttribute("BossFirst_" .. bossName)
-			statsLine.Text = string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique",
-				first and "first win takes it" or string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0,
-					reward.Meter))
+			local meter = string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0, reward.Meter)
+			-- (touch: short, so it stays readable; the long line shrank to 6 px on a phone)
+			statsLine.Text = isTouch and string.format("Boss: %s · %s", weapon.Name, first and "first win" or meter)
+				or string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique", first and "first win takes it" or meter)
 			statsLine.TextColor3 = Items.Rarities[reward.Rarity].Color
 		end
 		showReward()
@@ -695,13 +721,16 @@ label({ Size = UDim2.fromOffset(434, 28), Position = UDim2.fromOffset(450, MODES
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = mapPanel })
 local modeButtons = {}
 for i, mode in Config.Modes do
-	local b = button({ Size = UDim2.fromOffset(434, 36), Position = UDim2.fromOffset(450, MODES_TOP + 32 + (i - 1) * 42), Text = "",
-		BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapPanel })
-	label({ Size = UDim2.new(0.42, -10, 1, -10), Position = UDim2.fromOffset(10, 5), Text = mode.Name,
+	local column, row = (i - 1) % MODE_COLUMNS, (i - 1) // MODE_COLUMNS
+	local b = button({ Size = UDim2.fromOffset(213, 86), Position = UDim2.fromOffset(450 + column * 221, MODES_TOP + 32 + row * 92),
+		Text = "", BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapPanel })
+	label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 6), Text = (mode.Name:gsub("^Challenge: ", "")),
 		TextColor3 = mode.Challenge and Color3.fromRGB(255, 160, 90) or Color3.new(1, 1, 1),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
-	label({ Size = UDim2.new(0.58, -10, 1, -12), Position = UDim2.new(0.42, 0, 0, 6), Text = mode.Text,
-		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
+	-- (fixed size, two lines: scaled text shrank the long ones to 6-8 px on a phone)
+	label({ Size = UDim2.new(1, -16, 0, 46), Position = UDim2.fromOffset(8, 34), Text = mode.Short or mode.Text, TextWrapped = true,
+		TextScaled = false, TextSize = 20, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22, Parent = b })
 	b.Activated:Connect(function()
 		Remotes.PickMode:FireServer(mode.Id)
 	end)
@@ -710,7 +739,7 @@ end
 -- difficulty lives here too, so it never covers the game
 diffPanel.Parent = mapPanel
 diffPanel.AnchorPoint = Vector2.zero
-diffPanel.Position = UDim2.fromOffset(16, 56 + math.max(#Config.MapOrder * 92, 32 + #Config.Modes * 42) + 6)
+diffPanel.Position = UDim2.fromOffset(16, 56 + MAP_LIST_H + 6)
 diffPanel.BackgroundTransparency = 1
 diffPanel.Visible = true
 
@@ -731,7 +760,18 @@ end)
 mapClose.Activated:Connect(function()
 	mapPanel.Visible = false
 end)
+-- the Trading Plaza (its own place): no runs here, so the hub bar's one button takes you home through the gate
+local function inPlaza()
+	return ReplicatedStorage:GetAttribute("IsPlaza") == true
+end
 runButton.Activated:Connect(function()
+	if inPlaza() then
+		local ok, why = Remotes.TradeAction:InvokeServer("GoGame")
+		if not ok and why then
+			runButton.Text = tostring(why)
+		end
+		return
+	end
 	Remotes.StartRun:FireServer()
 end)
 
@@ -744,8 +784,25 @@ local goalLabel = label({ Name = "NextGoal", Size = UDim2.fromOffset(440, 18), P
 -- a small dark-wood chip behind it, so the line reads over bright signs and sky
 goalLabel.TextScaled = false
 goalLabel.TextSize = 15 -- (touch: fitTaps below)
-goalLabel.AutomaticSize = Enum.AutomaticSize.X
+-- (its width from the words, measured: with AutomaticSize the iPhone SE and the old iPad reported the line as cut
+-- off, device pass 2026-12-12)
 goalLabel.Size = UDim2.fromOffset(0, 22)
+local function fitGoal()
+	local words = game:GetService("TextService"):GetTextSize(goalLabel.Text, goalLabel.TextSize, goalLabel.Font,
+		Vector2.new(4000, 4000))
+	-- (the measure can run before the font has loaded and come out short: the Plaza's line, which never changes,
+	-- stayed cut at "...or tap" in every tour view, 2026-12-13; so the drawn text's own width counts too)
+	local wide = math.max(words.X, goalLabel.TextBounds.X)
+	goalLabel.Size = UDim2.fromOffset(math.ceil(wide) + 26, goalLabel.TextSize + 7)
+end
+goalLabel:GetPropertyChangedSignal("Text"):Connect(fitGoal)
+goalLabel:GetPropertyChangedSignal("TextBounds"):Connect(fitGoal)
+goalLabel:GetPropertyChangedSignal("TextFits"):Connect(function()
+	if not goalLabel.TextFits then
+		fitGoal()
+	end
+end)
+goalLabel:GetPropertyChangedSignal("TextSize"):Connect(fitGoal)
 goalLabel.BackgroundColor3 = Color3.fromRGB(58, 38, 24)
 goalLabel.BackgroundTransparency = 0.12
 make("UICorner", { CornerRadius = UDim.new(0, 8), Parent = goalLabel })
@@ -758,6 +815,9 @@ make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyS
 
 local function nextGoal()
 	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
+	if inPlaza() then
+		return "Next: claim a stall or tap Trade"
+	end
 	local hint = player:GetAttribute("TutorialHint")
 	if hint then
 		return "Next: " .. hint
@@ -833,7 +893,7 @@ local endText = label({ Size = UDim2.new(1, -20, 0, 24), Position = UDim2.fromOf
 	Font = Enum.Font.Gotham, ZIndex = 11, Parent = endPanel })
 local endGems = label({ Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOffset(10, 148), Text = "",
 	TextColor3 = Ui.GEM, ZIndex = 11, Parent = endPanel })
-local playAgainButton = button({ Size = UDim2.fromOffset(240, 54), Position = UDim2.new(0.5, 0, 1, -18),
+local playAgainButton = button({ Size = UDim2.fromOffset(240, isTouch and 76 or 54), Position = UDim2.new(0.5, 0, 1, isTouch and -10 or -18),
 	AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Color3.fromRGB(100, 60, 170), Text = "Back to the Outpost", ZIndex = 11,
 	Parent = endPanel })
 
@@ -1039,6 +1099,7 @@ end
 
 for i, tab in TABS do
 	local b = button({ Size = UDim2.new(1 / #TABS, -7, 1, 0), Name = tab.Id, Text = tab.Name, LayoutOrder = i, ZIndex = 22, Parent = tabBar })
+	Ui.evenText(b, 22) -- (scaled text drew "Defenders" at half the size of the short tab words)
 	local function selectTab()
 		shopTab = tab.Id
 		list.CanvasPosition = Vector2.zero
@@ -1072,98 +1133,276 @@ shopPanel:GetPropertyChangedSignal("Visible"):Connect(function()
 end)
 
 -------------------------------------------------------------------------------
--- daily reward
+-- Rewards: the 30-day login calendar on the left, today's quests and their bonus chest on the right
+-- (Lemp 2026-12-15: low daily gems, a bigger chest every 7 days in a row, a big one on day 30, and the daily
+-- login and the daily quests visible together with what you have to do)
 -------------------------------------------------------------------------------
+-- (text: 11 px on the smallest phone, whose screen scale is 0.58, so 19 on touch; device pass rule "Text")
+local T_SMALL, T_MED = isTouch and 19 or 13, isTouch and 21 or 15
+local CAL_COLS, CAL_ROWS = 10, 3
+local CELL_W, CELL_H, CELL_GAP = 50, isTouch and 72 or 64, 5
+local CAL_W = CAL_COLS * CELL_W + (CAL_COLS - 1) * CELL_GAP -- 545
+local SIDE_W = 280
+local QROW = isTouch and 80 or 66
+local TOP = isTouch and 8 + PANEL_TAP + 6 or 52
 local dailyPanel = make("Frame", {
-	Size = UDim2.fromOffset(640, 290),
+	Size = UDim2.fromOffset(16 + CAL_W + 14 + SIDE_W + 16, TOP + 32 + Config.QuestsPerDay * QROW + (isTouch and 74 or 64) + 20),
 	Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
 	Visible = false,
+	Active = true, -- (taps on the board stay on the board)
 	ZIndex = 20,
 	Parent = root,
 }, { corner(18), stroke(Ui.GOLD, 3) })
-label({ Size = UDim2.new(1, -80, 0, 36), Position = UDim2.fromOffset(16, 10), Text = "Daily reward",
+label({ Size = UDim2.fromOffset(200, 36), Position = UDim2.fromOffset(16, 10), Text = "Rewards",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
-local dailyClose = button({ Size = UDim2.fromOffset(44, 44), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
+local streakLabel = label({ Size = UDim2.fromOffset(380, T_SMALL + 2), Position = UDim2.fromOffset(150, 18), Text = "",
+	TextSize = T_SMALL, TextScaled = false,
+	Font = Enum.Font.GothamBold, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
+local dailyClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = dailyPanel })
-local dayRow = make("Frame", { Size = UDim2.new(1, -32, 0, 118), Position = UDim2.fromOffset(16, 56),
-	BackgroundTransparency = 1, ZIndex = 21, Parent = dailyPanel },
-	{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6),
-		HorizontalAlignment = Enum.HorizontalAlignment.Center }) })
+
+-- the calendar: 30 small days, the 7th/14th/21st/28th and the 30th drawn as chests
+local calendar = make("Frame", { Size = UDim2.fromOffset(CAL_W, CAL_ROWS * CELL_H + (CAL_ROWS - 1) * CELL_GAP),
+	Position = UDim2.fromOffset(16, TOP), BackgroundTransparency = 1, ZIndex = 21, Parent = dailyPanel },
+	{ make("UIGridLayout", { CellSize = UDim2.fromOffset(CELL_W, CELL_H), CellPadding = UDim2.fromOffset(CELL_GAP, CELL_GAP),
+		FillDirectionMaxCells = CAL_COLS, SortOrder = Enum.SortOrder.LayoutOrder }) })
 local dayBoxes = {}
-for day, reward in Config.DailyRewards do
-	local box = make("Frame", { Size = UDim2.fromOffset(78, 118), BackgroundColor3 = Ui.PANEL, LayoutOrder = day,
-		ZIndex = 22, Parent = dayRow }, { corner(10), stroke() })
-	label({ Size = UDim2.new(1, -6, 0, 18), Position = UDim2.fromOffset(3, 5), Text = "Day " .. day, ZIndex = 23, Parent = box })
-	-- a gem pile that grows with the reward
-	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(58, 58), Position = UDim2.new(0.5, 0, 0, 26),
+for day, gift in Config.DailyCalendar do
+	local box = make("Frame", { Name = "Day" .. day, BackgroundColor3 = Ui.PANEL, LayoutOrder = day, ZIndex = 22, Parent = calendar },
+		{ corner(8), stroke() })
+	-- (the day's number on top, the gems at the bottom: "Day" is in the title line, so the numbers stay big)
+	label({ Size = UDim2.new(1, -4, 0, T_SMALL), Position = UDim2.fromOffset(2, 2), Text = tostring(day), TextSize = T_SMALL,
+		TextScaled = false, Font = Enum.Font.GothamBold, ZIndex = 23, Parent = box })
+	local pic = CELL_H - 2 * T_SMALL - 8
+	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(pic, pic), Position = UDim2.new(0.5, 0, 0, T_SMALL + 3),
 		AnchorPoint = Vector2.new(0.5, 0), BackgroundTransparency = 1, ZIndex = 23, Parent = box })
-	Ui.rewardPicture(pictureSlot, { Kind = "Gems", Amount = reward }, nil, 23)
-	label({ Size = UDim2.new(1, -6, 0, Config.DailyGold[day] and 16 or 24), Position = UDim2.fromOffset(3, Config.DailyGold[day] and 84 or 88),
-		Text = "x" .. tostring(reward), TextColor3 = Ui.GEM, ZIndex = 24, Parent = box })
-	if Config.DailyGold[day] then
-		label({ Size = UDim2.new(1, -6, 0, 14), Position = UDim2.fromOffset(3, 101), Text = "+" .. Config.DailyGold[day] .. " gold",
-			TextColor3 = Ui.GOLD, ZIndex = 24, Parent = box })
+	if gift.Skin then
+		Ui.rewardPicture(pictureSlot, { Kind = "Skin", Id = gift.Skin }, Store.Skins[gift.Skin], 23)
+	else
+		-- (a chest on the big days, a few gems on the small ones)
+		Ui.rewardPicture(pictureSlot, { Kind = "Gems", Amount = gift.Big and 999 or gift.Gems }, nil, 23)
 	end
-	dayBoxes[day] = box
+	label({ Size = UDim2.new(1, -4, 0, T_SMALL), Position = UDim2.new(0, 2, 1, -T_SMALL - 2), Text = tostring(gift.Gems),
+		TextSize = T_SMALL, TextScaled = false, TextColor3 = Ui.GEM, ZIndex = 24, Parent = box })
+	local check = make("Frame", { Name = "Done", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(20, 40, 25),
+		BackgroundTransparency = 0.35, Visible = false, ZIndex = 25, Parent = box }, { corner(8) })
+	Icons.Draw(check, "Check", Color3.fromRGB(130, 230, 130), { Size = UDim2.fromOffset(26, 26), Position = UDim2.new(0.5, -13, 0.5, -13) })
+	dayBoxes[day] = { box = box, done = check }
 end
-local claimButton = button({ Size = UDim2.fromOffset(260, 54), Position = UDim2.new(0.5, 0, 1, -18), AnchorPoint = Vector2.new(0.5, 1),
-	BackgroundColor3 = Color3.fromRGB(60, 140, 60), Text = "Claim", ZIndex = 21, Parent = dailyPanel })
+
+-- under the calendar: what today brings, the next chest, and the claim button
+local calBottom = TOP + calendar.Size.Y.Offset
+local todayLabel = label({ Size = UDim2.fromOffset(CAL_W - 250, 2 * T_MED + 4), Position = UDim2.fromOffset(16, calBottom + 8), Text = "",
+	TextSize = T_MED, TextScaled = false, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Ui.GOLD, ZIndex = 21, Parent = dailyPanel })
+local nextLabel = label({ Size = UDim2.fromOffset(CAL_W - 250, 2 * T_SMALL + 4), Position = UDim2.fromOffset(16, calBottom + 12 + 2 * T_MED),
+	Text = "", Font = Enum.Font.GothamBold, TextSize = T_SMALL, TextScaled = false, TextWrapped = true, TextColor3 = Ui.TEXT_DIM,
+	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 21, Parent = dailyPanel })
+local claimButton = button({ Size = UDim2.fromOffset(234, isTouch and PANEL_TAP or 54), Position = UDim2.fromOffset(16 + CAL_W, calBottom + 10),
+	AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Color3.fromRGB(60, 140, 60), Text = "Claim", ZIndex = 21, Parent = dailyPanel })
+
+-- the right side: today's quests (the tasks) and the bonus chest for finishing all of them
+local side = make("Frame", { Size = UDim2.new(0, SIDE_W, 1, -TOP - 14), Position = UDim2.new(1, -16, 0, TOP), AnchorPoint = Vector2.new(1, 0),
+	BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = dailyPanel }, { corner(12) })
+label({ Size = UDim2.new(1, -16, 0, T_MED + 2), Position = UDim2.fromOffset(8, 5), Text = "Today's quests", TextSize = T_MED,
+	TextScaled = false, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = side })
+local questRows = {}
+for i = 1, Config.QuestsPerDay do
+	local row = make("Frame", { Size = UDim2.new(1, -12, 0, QROW - 6), Position = UDim2.fromOffset(6, 32 + (i - 1) * QROW),
+		BackgroundColor3 = Ui.DARK, ZIndex = 22, Parent = side }, { corner(8) })
+	local text = label({ Size = UDim2.new(1, -96, 0, 2 * T_SMALL + 2), Position = UDim2.fromOffset(8, 3), Text = "", TextSize = T_SMALL,
+		TextScaled = false, TextWrapped = true, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 23, Parent = row })
+	local reward = label({ Size = UDim2.new(1, -96, 0, T_SMALL), Position = UDim2.fromOffset(8, 5 + 2 * T_SMALL), Text = "", TextSize = T_SMALL,
+		TextScaled = false, Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
+	local barBack = make("Frame", { Size = UDim2.new(1, -96, 0, 6), Position = UDim2.new(0, 8, 1, -9),
+		BackgroundColor3 = Color3.fromRGB(50, 45, 60), ZIndex = 23, Parent = row }, { corner(3) })
+	local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(120, 220, 120), ZIndex = 24,
+		Parent = barBack }, { corner(3) })
+	local claim = button({ Size = UDim2.fromOffset(80, isTouch and 48 or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+		Text = "", TextSize = T_MED, ZIndex = 23, Parent = row })
+	questRows[i] = { text = text, reward = reward, bar = bar, claim = claim }
+end
+local bonusRow = make("Frame", { Size = UDim2.new(1, -12, 0, isTouch and 68 or 58), Position = UDim2.fromOffset(6, 32 + Config.QuestsPerDay * QROW),
+	BackgroundColor3 = Color3.fromRGB(70, 52, 26), ZIndex = 22, Parent = side }, { corner(8), stroke(Ui.GOLD, 1.5) })
+label({ Size = UDim2.new(1, -96, 0, 2 * T_SMALL + 2), Position = UDim2.fromOffset(8, 3), Text = "Bonus chest: finish all 3",
+	TextSize = T_SMALL, TextScaled = false, TextWrapped = true, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 23, Parent = bonusRow })
+label({ Size = UDim2.new(1, -96, 0, T_SMALL), Position = UDim2.fromOffset(8, 5 + 2 * T_SMALL),
+	Text = Config.QuestBonus.Gems .. " gems, " .. Config.QuestBonus.Gold .. " gold", TextSize = T_SMALL, TextScaled = false,
+	Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = bonusRow })
+local bonusClaim = button({ Size = UDim2.fromOffset(80, isTouch and 48 or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+	Text = "", TextSize = T_MED, ZIndex = 23, Parent = bonusRow })
+
+local questList, questBonus = {}, "Locked"
+local GREEN, GREY = Color3.fromRGB(60, 140, 60), Color3.fromRGB(70, 70, 80)
+local function showQuests()
+	for i, r in questRows do
+		local quest = questList[i]
+		local info = quest and Config.FindById(Config.Quests, quest.Id)
+		r.text.Parent.Visible = info ~= nil
+		if info then
+			r.text.Text = string.format(info.Text, info.Goal)
+			r.reward.Text = info.Gems .. " gems, " .. info.Gold .. " gold"
+			r.bar.Size = UDim2.fromScale(math.clamp(quest.Progress / info.Goal, 0, 1), 1)
+			if quest.Claimed then
+				r.claim.Text, r.claim.BackgroundColor3 = "Done", GREY
+			elseif quest.Progress >= info.Goal then
+				r.claim.Text, r.claim.BackgroundColor3 = "Claim!", GREEN
+			else
+				r.claim.Text, r.claim.BackgroundColor3 = quest.Progress .. "/" .. info.Goal, GREY
+			end
+		end
+	end
+	if questBonus == "Claimed" then
+		bonusClaim.Text, bonusClaim.BackgroundColor3 = "Done", GREY
+	elseif questBonus == "Ready" then
+		bonusClaim.Text, bonusClaim.BackgroundColor3 = "Claim!", GREEN
+	else
+		local claimed = 0
+		for _, quest in questList do
+			claimed += quest.Claimed and 1 or 0
+		end
+		bonusClaim.Text, bonusClaim.BackgroundColor3 = claimed .. "/" .. #questList, GREY
+	end
+end
+Remotes.Quests.OnClientEvent:Connect(function(list, bonus)
+	questList, questBonus = list or {}, bonus or "Locked"
+	showQuests()
+end)
+for i, r in questRows do
+	r.claim.Activated:Connect(function()
+		local ok, gold, gems = Remotes.ClaimQuest:InvokeServer(i)
+		if ok then
+			Ui.playSound("Coin")
+			showMessage("+" .. gems .. " gems, +" .. gold .. " gold", Ui.GOLD)
+		end
+	end)
+end
+bonusClaim.Activated:Connect(function()
+	local ok, gold, gems = Remotes.ClaimQuestBonus:InvokeServer()
+	if ok then
+		Ui.playSound("Coin")
+		showBanner("QUEST BONUS", "+" .. gems .. " gems and " .. gold .. " gold", Ui.GOLD)
+	elseif gold then
+		showMessage(gold, Ui.BAD)
+	end
+end)
 
 local function dailyReady()
 	return os.time() >= (player:GetAttribute("DailyNextAt") or 0)
 end
 
-local function refreshDaily()
+-- the day the calendar is on: the one you can claim now, or the last one you claimed
+local function calendarState()
 	local streak = player:GetAttribute("DailyStreak") or 0
+	local nextAt = player:GetAttribute("DailyNextAt") or 0
 	local ready = dailyReady()
-	local today = ready and math.min(streak + 1, #Config.DailyRewards) or math.min(streak, #Config.DailyRewards)
-	for day, box in dayBoxes do
-		local s = box:FindFirstChildOfClass("UIStroke")
-		if day == today then
-			box.BackgroundColor3 = Color3.fromRGB(110, 80, 30)
-			s.Color = Ui.GOLD
-		elseif day < today then
-			box.BackgroundColor3 = Color3.fromRGB(40, 70, 45)
-			s.Color = Color3.fromRGB(90, 160, 90)
-		else
-			box.BackgroundColor3 = Ui.PANEL
-			s.Color = Color3.fromRGB(200, 160, 80)
-		end
+	-- (missed more than DailyStreakHours: the calendar starts over at day 1)
+	local broken = ready and streak > 0 and os.time() > nextAt + (Config.DailyStreakHours - Config.DailyCooldownHours) * 3600
+	if broken then
+		streak = 0
 	end
-	if ready then
-		claimButton.Text = "Claim!"
-		claimButton.BackgroundColor3 = Color3.fromRGB(60, 140, 60)
-	else
-		local left = math.max(0, (player:GetAttribute("DailyNextAt") or 0) - os.time())
-		claimButton.Text = string.format("Come back in %dh %dm", left // 3600, (left % 3600) // 60)
-		claimButton.BackgroundColor3 = Color3.fromRGB(70, 70, 80)
+	local doneInRound = streak > 0 and Config.CalendarDay(streak) or 0
+	if ready and doneInRound == #Config.DailyCalendar then
+		doneInRound = 0 -- (day 30 done: a new round starts)
 	end
-	dailyDot.Visible = ready
+	return ready, doneInRound, broken
 end
 
-dailyButton.Press.Event:Connect(function()
+local function refreshDaily()
+	local ready, done, broken = calendarState()
+	local today = ready and done + 1 or done
+	for day, d in dayBoxes do
+		local s = d.box:FindFirstChildOfClass("UIStroke")
+		local gift = Config.DailyCalendar[day]
+		d.done.Visible = day <= done
+		if day == today and ready then
+			d.box.BackgroundColor3 = Color3.fromRGB(110, 80, 30)
+			s.Color, s.Thickness = Ui.GOLD, 3
+		elseif gift.Big then
+			d.box.BackgroundColor3 = Color3.fromRGB(70, 52, 26)
+			s.Color, s.Thickness = Color3.fromRGB(230, 180, 80), 2
+		else
+			d.box.BackgroundColor3 = Ui.PANEL
+			s.Color, s.Thickness = Color3.fromRGB(150, 120, 70), 1
+		end
+	end
+	-- today's gift in words, and the next chest as the goal to come back for
+	local shownDay = math.max(today, 1)
+	local gift = Config.DailyCalendar[shownDay]
+	local words = gift.Gems .. " gems" .. (gift.Gold and (", " .. gift.Gold .. " gold") or "")
+	if gift.Skin and not (Store.Skins[gift.Skin] and (player:GetAttribute("OwnedSkins") or ""):find('"' .. gift.Skin .. '"')) then
+		words ..= " and a cape"
+	end
+	todayLabel.Text = (ready and "Today, day " or "Claimed day ") .. shownDay .. ": " .. words
+	local nextBig
+	for day = shownDay + 1, #Config.DailyCalendar do
+		if Config.DailyCalendar[day].Big then
+			nextBig = day
+			break
+		end
+	end
+	if nextBig then
+		local big = Config.DailyCalendar[nextBig]
+		nextLabel.Text = string.format("Next chest: day %d%s, %d more day%s in a row", nextBig, big.Skin and " with a cape" or "",
+			nextBig - shownDay, nextBig - shownDay == 1 and "" or "s")
+	else
+		nextLabel.Text = "Day 30 done! The calendar starts again tomorrow."
+	end
+	streakLabel.Text = broken and "Missed a day: the calendar starts again" or ("Day " .. done .. " of 30")
+	if ready then
+		claimButton.Text = "Claim!"
+		claimButton.BackgroundColor3 = GREEN
+	else
+		local left = math.max(0, (player:GetAttribute("DailyNextAt") or 0) - os.time())
+		claimButton.Text = string.format("Next in %dh %dm", left // 3600, (left % 3600) // 60)
+		claimButton.BackgroundColor3 = GREY
+	end
+	dailyDot.Visible = ready or (player:GetAttribute("QuestsReady") or 0) > 0
+end
+player:GetAttributeChangedSignal("QuestsReady"):Connect(refreshDaily)
+player:GetAttributeChangedSignal("DailyNextAt"):Connect(refreshDaily)
+
+local function openDaily()
 	dailyPanel.Visible = true
+	Ui.pop(dailyPanel, 0.9)
 	refreshDaily()
-end)
+	task.spawn(function()
+		local list, bonus = Remotes.GetQuests:InvokeServer()
+		questList, questBonus = list or {}, bonus or "Locked"
+		showQuests()
+	end)
+end
+-- (the side menu says "Rewards": calendar and quest bonus in one screen)
+local dailyCaption = dailyButton:FindFirstChild("Caption")
+if dailyCaption then
+	dailyCaption.Text = "Rewards"
+end
+
+dailyButton.Press.Event:Connect(openDaily)
 shopButton.Press.Event:Connect(function()
 	openShop()
 end)
 dailyButton.Activated:Connect(function()
-	dailyPanel.Visible = not dailyPanel.Visible
-	refreshDaily()
+	if dailyPanel.Visible then
+		dailyPanel.Visible = false
+	else
+		openDaily()
+	end
 end)
 dailyClose.Activated:Connect(function()
 	dailyPanel.Visible = false
 end)
 claimButton.Activated:Connect(function()
-	local ok, result, gold = Remotes.ClaimDaily:InvokeServer()
+	local ok, result, gold, skin = Remotes.ClaimDaily:InvokeServer()
 	if ok then
-		showBanner("+" .. result .. " GEMS" .. ((gold or 0) > 0 and (" and " .. gold .. " GOLD") or ""),
-			"Daily reward claimed. Come back tomorrow!", Ui.GEM)
+		local subtitle = skin and ("The " .. Store.Skins[skin].Name .. " is yours! Wear it in Looks.")
+			or "Come back tomorrow for the next day!"
+		showBanner("+" .. result .. " GEMS" .. ((gold or 0) > 0 and (" and " .. gold .. " GOLD") or ""), subtitle, Ui.GEM)
 		Ui.playSound("Coin")
-		dailyPanel.Visible = false
 	else
 		showMessage(result or "Not yet", Ui.BAD)
 	end
@@ -1174,6 +1413,21 @@ task.spawn(function()
 	while true do
 		task.wait(30)
 		refreshDaily()
+	end
+end)
+-- the Rewards screen opens by itself once per visit when today's gift waits, so the calendar and today's quests
+-- are seen right away (Lemp 2026-12-15). Never during the tutorial, a run, or over another screen.
+task.spawn(function()
+	task.wait(4)
+	for _ = 1, 30 do
+		local inLobby = GameState:GetAttribute("State") == "Lobby"
+		if player:GetAttribute("TutorialDone") == true and inLobby and ReplicatedStorage:GetAttribute("IsPlaza") ~= true then
+			if dailyReady() and not Ui.anyPanelOpen() then
+				openDaily()
+			end
+			return
+		end
+		task.wait(2)
 	end
 end)
 
@@ -1272,7 +1526,10 @@ local function refreshTop()
 	local inLobby = s == "Lobby"
 	local loading = GameState:GetAttribute("LoadingRun") == true
 	lobbyBar.Visible = inLobby
-	runButton.Text = loading and "Preparing battlefield…" or "Start run"
+	local plaza = inPlaza()
+	mapButton.Visible = not plaza
+	runButton.Text = plaza and "Back to Outpost" or loading and "Preparing battlefield…" or "Start run"
+	runButton.Size = UDim2.fromOffset(plaza and 300 or 240, isTouch and 76 or 60)
 	runButton.Interactable = not loading
 	mapButton.Interactable = not loading
 	if isTouch then
@@ -1284,7 +1541,7 @@ local function refreshTop()
 		abilityHolder.Visible = not inLobby
 	end
 	-- the weekly twist is announced when a run starts; on a phone its line only covered the hub
-	eventLabel.Visible = inLobby and not isTouch
+	eventLabel.Visible = inLobby and not isTouch and not plaza
 	goalLabel.Text = nextGoal()
 	local showGoal = goalLabel.Text ~= ""
 	-- phones in a run: the chip sits over the road ahead (a wall 30 studs down the road was hidden), so it shows
@@ -1297,14 +1554,25 @@ local function refreshTop()
 		end
 		showGoal = os.clock() < goalHideAt
 	end
-	goalLabel.Visible = showGoal
+	-- (phones: one thing at a time at the bottom: the line hides while a defender's panel is open, it lay on its
+	-- Target button)
+	goalLabel.Visible = showGoal and not (isTouch and not inLobby and infoPanel.Visible)
 	goalScale.Scale = player:GetAttribute("TutorialHint") and 1.35 or 1
 	-- (in a run on PC and controller: at the top, just left of the run bar in the corner; under it the chip lay on the
 	-- road ahead)
 	goalLabel.AnchorPoint = (inLobby or isTouch) and Vector2.new(0.5, 0) or Vector2.new(1, 0)
 	goalLabel.Position = inLobby and UDim2.new(0.5, 0, 0, 8)
 		or (isTouch and UDim2.new(0.5, 0, 0, 60) or UDim2.new(1, -10 - 600 - 10, 0, 8))
-	towerBar.Visible = not inLobby
+	-- phones in a run: the tutorial line sits just above the defender cards, where its next tap is, and leaves the
+	-- road ahead clear (up top it covered 14-18% of it, device pass 2026-12-12)
+	if isTouch and not inLobby then
+		goalLabel.AnchorPoint = Vector2.new(0.5, 1)
+		goalLabel.Position = UDim2.new(towerBar.Position.X.Scale, towerBar.Position.X.Offset, 1, -14 - 100 - 10)
+	end
+	-- (small phones: a picked defender's panel reaches down to the cards and lay on Storm Obelisk and Ballista; the
+	-- cards step aside while it is open, one thing at a time)
+	local smallPhone = isTouch and math.min(workspace.CurrentCamera.ViewportSize.X, workspace.CurrentCamera.ViewportSize.Y) <= 500
+	towerBar.Visible = not inLobby and not (smallPhone and infoPanel.Visible)
 	top.Visible = not inLobby
 	portalBack.Visible = not inLobby
 	startButton.Visible = s == "Break"
@@ -1313,11 +1581,14 @@ local function refreshTop()
 	speedButton.Text = isTouch and (speed .. "x speed") or ("Speed " .. speed .. "x")
 	if inLobby then
 		local mapInfo = Config.Maps[mapId] or Config.Maps.CursedForest
-		waveLabel.Text = "The Outpost"
+		waveLabel.Text = inPlaza() and "Trading Plaza" or "The Outpost"
 		local modeInfo = Config.FindById(Config.Modes, GameState:GetAttribute("Mode") or "Campaign")
 		stateLabel.Text = mapInfo.Name .. " · " .. difficultyName()
 			.. (modeInfo and modeInfo.Id ~= "Campaign" and (" · " .. modeInfo.Name) or "")
 			.. (mapId == Config.RiftMap() and " · Rift map: double drops" or "")
+		if inPlaza() then
+			stateLabel.Text = "Trade, show your stall, meet players"
+		end
 
 		mapButton.Text = mapInfo.Name .. " · " .. difficultyName()
 	elseif s == "Break" then
@@ -1396,6 +1667,8 @@ local function queueTop()
 end
 GameState.AttributeChanged:Connect(queueTop)
 player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
+ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
+infoPanel:GetPropertyChangedSignal("Visible"):Connect(refreshTop) -- (the goal line hides under it on phones)
 refreshTop()
 
 -- combo fades after a moment without kills
@@ -2287,6 +2560,11 @@ Gamepad.Panel(shopPanel, { closeButton = shopClose, default = function()
 end })
 Gamepad.Panel(dailyPanel, { default = claimButton, closeButton = dailyClose })
 Gamepad.Panel(mapPanel, { closeButton = mapClose })
+-- on touch, Roblox's thumbstick and jump button hide while a big screen is open: its rows reach the bottom corners
+-- (the old iPad's Shop rows lay under the jump button, device pass 2026-12-12)
+for _, p in { shopPanel, dailyPanel, mapPanel } do
+	Ui.hideTouchControlsWhileOpen(p)
+end
 Gamepad.Panel(endPanel, { default = playAgainButton, closable = false })
 Gamepad.Panel(infoPanel, { default = function()
 	return branchButtons[1].Visible and branchButtons[1] or upgradeButton
@@ -2466,11 +2744,13 @@ end)
 
 -- stalls in the Outpost open these screens
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen: Lemp 2026-12-15, the chest opened over the Shop)
+	end
 	if name == "Shop" then
 		openShop()
 	elseif name == "Daily" then
-		dailyPanel.Visible = true
-		refreshDaily()
+		openDaily()
 	elseif name == "Maps" then
 		mapPanel.Visible = true
 	end
@@ -2487,7 +2767,7 @@ if isTouch then
 		end
 		startButton.Size = UDim2.fromOffset(140, tap(66))
 		speedButton.Size = UDim2.fromOffset(88, tap(64))
-		controls.Size = UDim2.fromOffset(160, startButton.Size.Y.Offset + speedButton.Size.Y.Offset + 6)
+		controls.Size = UDim2.fromOffset(160, startButton.Size.Y.Offset + speedButton.Size.Y.Offset + 10)
 		for _, b in { attackButton, whirlButton, leapButton } do
 			local size = tap(72)
 			b.Size = UDim2.fromOffset(size, size)
@@ -2505,7 +2785,14 @@ if isTouch then
 			infoPanel.Position = UDim2.new(1, -160, 1, -130)
 		end
 		goalLabel.TextSize = math.max(15, math.ceil(11 / scale))
-		goalLabel.Size = UDim2.fromOffset(0, goalLabel.TextSize + 7)
+		fitGoal()
+		-- the defender cards in the middle of the room between the thumbstick's resting place (bottom-left, a quarter
+		-- of the width up to 220 px) and Roblox's jump button (bottom-right; 70 px on a small screen, else 120)
+		local x0 = math.min(viewport.X * 0.25, 220)
+		local jump = small and 70 or 120
+		local x1 = viewport.X - (jump * 1.5 - 10)
+		local rootMiddle = root.AbsolutePosition.X + root.AbsoluteSize.X / 2
+		towerBar.Position = UDim2.new(0.5, math.floor(((x0 + x1) / 2 - rootMiddle) / scale), 1, -14)
 	end
 	if hudScale then
 		hudScale:GetPropertyChangedSignal("Scale"):Connect(fitTaps)

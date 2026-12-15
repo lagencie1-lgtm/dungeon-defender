@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 6,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 5,
+  "fixes": [
+   "At 0.00\u20130.03 s, pull the right upper arm back about 20\u00b0 and bend the right elbow another 20\u00b0 to load the staff beside the head. By 0.07 s, drive the right shoulder forward and open the elbow about 35\u00b0. Turn the right forearm toward the target so the glowing head points straight down the shot line at contact.",
+   "By 0.07 s, plant the left foot about half a foot-length forward and bend the left knee another 15\u00b0. Shift the hips over that foot, rotate the right hip forward about 10\u00b0, and lean the torso forward about 10\u00b0 so the step drives the thrust.",
+   "From 0.10\u20130.17 s, open the left elbow about 25\u00b0 and tilt the left palm up about 45\u00b0 to finish the push beside the shaft, clear of the glowing head in the phone view. From 0.27\u20130.50 s, ease the left shoulder down and lower the right shoulder about 20\u00b0 while bending the right elbow back about 15\u00b0, settling the staff diagonally across the waist."
+  ]
+ },
+ "castLeft": {
+  "readability": 3,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, turn the hips about 10\u00b0 away from the enemy and bend the lead knee another 15\u00b0. By 0.07 s, plant the lead foot a short step forward, drive the hips over it, and lean the chest about 10\u00b0 toward the enemy. Drive the left shoulder forward about 25\u00b0 and open the left elbow about 45\u00b0 so the palm clears the torso and faces the enemy at the instant of the shot.",
+   "From 0.03 to 0.07 s, sweep the right upper arm about 25\u00b0 back and open the right elbow about 20\u00b0. Roll the right forearm about 35\u00b0 so the staff butt trails low behind the right hip and the crystal points diagonally forward above the shoulder. Keep the shaft clear of the casting arm in the phone view.",
+   "Hold the reach through 0.10 s. At 0.17 s, let the chest carry about 5\u00b0 farther forward and lower the left upper arm about 15\u00b0, keeping the lead knee bent. From 0.17 to 0.40 s, ease the hips back over both feet, soften the left elbow by about 30\u00b0, and bring the staff upright as the right shoulder comes forward."
+  ]
+ },
+ "raise": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 3,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, bend both knees about 25\u00b0 deeper and hinge the hips about 15\u00b0 forward with the feet planted. Rotate the staff-side forearm and wrist about 60\u00b0 to lay the shaft across the front of the thighs, with the crystal outside the far knee.",
+   "At 0.07 s, straighten both knees about 20\u00b0 and bring the hips back over the feet. Lift both upper arms about 40\u00b0 from the current pose and open the elbows about 25\u00b0 so both hands clear the hat. Roll the staff-side forearm about 55\u00b0 to put the shaft nearly horizontal above the hat on the frost burst.",
+   "From 0.10 to 0.17 s, lift both shoulders another 10\u00b0 and rotate the staff about 35\u00b0 farther upward into a diagonal, then hold through 0.50 s with both hands clear of the hat. From 0.60 to 0.80 s, lower both upper arms about 65\u00b0 and rotate the staff toward vertical beside the lead hip, easing the elbows and wrist into the final pose."
+  ]
+ },
+ "slam": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, lean the torso back 15\u00b0 at the hips and raise both upper arms about 40\u00b0. Bend the off-hand elbow another 25\u00b0 to grip higher on the shaft, with the crystal above and behind the hat so the diagonal reads from the phone camera.",
+   "Move the ground plant from 0.27 s to 0.07\u20130.10 s. Hinge forward about 30\u00b0 at the hips, bend the lead knee another 20\u00b0, and drive both shoulders forward and down about 25\u00b0. Rotate the shaft to within 15\u00b0 of vertical and land its butt ahead of the lead foot with both hands still gripping.",
+   "After contact, keep the staff butt planted and hinge the hips another 10\u00b0 forward by 0.17 s, letting the elbows flex about 15\u00b0 to absorb the impact. From 0.27 to 0.70 s, gradually straighten the hips and knees, then release the off hand into the upright one-handed hold."
+  ]
+ }
+}

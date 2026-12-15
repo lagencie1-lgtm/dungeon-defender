@@ -1,0 +1,38 @@
+{
+ "id": "thunder_roc",
+ "new": "beast",
+ "old": "img3",
+ "complaint": "The Thunder Roc is too bird-like",
+ "scores": {
+  "new": {
+   "phone": 8.3,
+   "shape": 8.7,
+   "style": 9.0,
+   "fix": 9.0
+  },
+  "old": {
+   "phone": 8.3,
+   "shape": 8.7,
+   "style": 9.0,
+   "fix": 3.0
+  }
+ },
+ "totals": {
+  "new": 35.0,
+  "old": 29.0
+ },
+ "new_wins": "3/3",
+ "keep": true,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "A: The white ruff, hooked beak, and fully feathered wings make it look like an armored eagle. The small lightning marks are easy to miss on a phone.",
+  "B: The gold trim, crystal crest, and lightning compete for attention around the face. The bat wings and horns may make some players read it as a dragon first.",
+  "A: The horns, crystal crest, and raised wing claws crowd the face at phone size. The bat-like wings could make it read as a dragon first.",
+  "B: The white head, hooked beak, feathered wings, and talons still read as a giant eagle in armor. The small lightning marks are easy to miss at phone size.",
+  "A: The horns and raised wing claws crowd the outline around the head. The bat-like wings make it feel more monstrous, though they also make it look a little like a dragon.",
+  "B: The white head, hooked beak, and broad feathered wings make it read as an armored eagle at a glance. The small lightning marks are easy to miss on a phone."
+ ],
+ "kit": "KIT beast tris 19420 texture (4096, 4096) scale 17.2411 size (8.543, 17.241, 14.0)"
+}

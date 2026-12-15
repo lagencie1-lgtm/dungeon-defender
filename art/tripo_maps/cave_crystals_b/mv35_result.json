@@ -1,0 +1,33 @@
+{
+ "id": "cave_crystals_b",
+ "label": "mv35",
+ "tris": 5940,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.0,
+   "paint": 7.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 4.0,
+   "shape": 3.0,
+   "paint": 2.0,
+   "fit": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At 67.5\u201390\u00b0, the broad purple crystal hides most of the blue cluster and the silhouette collapses into one lump. Swing the purple crystal outward and offset a blue shard until the two tips are clearly separated at those angles.",
+  "At 247.5\u2013292.5\u00b0, the large blue crystal has a chalky cap with a ragged edge that cuts across its facets. Confine the pale highlight to one bevel and carry the cyan through the adjacent faces.",
+  "The thick, bright purple base makes each cluster look like a collectible on a pedestal. Flatten the outer rim and paint the lower rock faces a darker cave-stone violet so repeated clusters blend into the wall foot and canal banks.",
+  "The pale caps on the blue crystals look like chalk, especially from 247.5\u00b0 to 292.5\u00b0. Carry cyan up through the tips and reserve near-white for thin highlights along the brightest facet edges.",
+  "At 67.5\u00b0 to 90\u00b0, the large purple crystal swallows the smaller shards and turns the cluster into a single lump. Shorten it slightly and fan one small blue shard outward until a clear notch survives at phone size.",
+  "The broad purple base looks like a display plinth and will form a row of obvious pedestals when massed. Lower it, break the rim into a few uneven rock shelves, and paint it in cave-wall tones with a little reflected canal light."
+ ],
+ "keep": true,
+ "replaces": "the code crystal cluster"
+}

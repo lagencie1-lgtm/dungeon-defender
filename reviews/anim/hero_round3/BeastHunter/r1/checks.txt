@@ -1,0 +1,5 @@
+shoot: foot slide 0.073 studs (FAIL, limit 0.02)
+shoot: string hand off the string at full draw by 0.261 (FAIL, limit 0.25)
+shoot: bow grip at release forward 0.71 up 0.34 right -0.79
+cast: foot slide 0.029 studs (FAIL, limit 0.02)
+raise: foot slide 0.000 studs (PASS, limit 0.02)

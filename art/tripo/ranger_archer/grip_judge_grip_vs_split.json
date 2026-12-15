@@ -1,0 +1,86 @@
+{
+ "runs": [
+  {
+   "model": "gpt-6.2-sol",
+   "new": {
+    "grip": 7,
+    "draw": 8,
+    "clean": 9,
+    "look": 8
+   },
+   "old": {
+    "grip": 5,
+    "draw": 2,
+    "clean": 9,
+    "look": 8
+   },
+   "better": "new",
+   "flaws_new": [
+    "The bow looks almost straight from the front, so the middle grip is hard to distinguish.",
+    "The string is faint at phone size."
+   ],
+   "flaws_old": [
+    "The bow hand looks too low on the bow in the shot pose.",
+    "The open string hand is visibly separated from the string."
+   ]
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "new": {
+    "grip": 8,
+    "draw": 8,
+    "clean": 9,
+    "look": 8
+   },
+   "old": {
+    "grip": 4,
+    "draw": 3,
+    "clean": 8,
+    "look": 8
+   },
+   "better": "new",
+   "flaws_new": [
+    "Bow looks nearly straight at rest",
+    "String is faint at phone size"
+   ],
+   "flaws_old": [
+    "Raised hand looks like it grips the upper limb",
+    "Open string hand reads as a gesture"
+   ]
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "new": {
+    "grip": 7,
+    "draw": 8,
+    "clean": 9,
+    "look": 8
+   },
+   "old": {
+    "grip": 9,
+    "draw": 3,
+    "clean": 9,
+    "look": 9
+   },
+   "better": "new",
+   "flaws_new": [
+    "Bow looks nearly straight from the front at rest",
+    "Drawn string is hard to see from the front"
+   ],
+   "flaws_old": [
+    "String hand stays open and misses the string",
+    "Shot looks like a raised bow with no pull"
+   ]
+  }
+ ],
+ "total_of_40": {
+  "new": 32.3,
+  "old": 25.7
+ },
+ "grip_of_10": {
+  "new": 7.3,
+  "old": 6.0
+ },
+ "new_wins": 3,
+ "keep": true
+}

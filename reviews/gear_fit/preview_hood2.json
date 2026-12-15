@@ -1,0 +1,94 @@
+{
+ "label": "preview_hood2",
+ "model": "gpt-6.2-sol",
+ "calibration": {
+  "scores": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "median": 10.0,
+  "items": {
+   "calhelm.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   },
+   "calcrown.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   }
+  }
+ },
+ "pieces": [
+  {
+   "png": "Brambleguard_hood_preview_hood2.png",
+   "scores": [
+    6,
+    6,
+    6,
+    7,
+    8
+   ],
+   "median": 6,
+   "flawless_median": false,
+   "passed": false,
+   "old_rule": false,
+   "flaws": [
+    "The blocky head protrudes below the hood at the sides and back.",
+    "The face sits high in the opening, leaving a large gap below the chin.",
+    "The hood leaves the lower sides and back of the blocky head exposed.",
+    "The lower corners of the head show beneath the hood at the back.",
+    "The lower corners of the head stick out beneath the hood at the sides and back.",
+    "The lower rear corners of the head stick out below the hood."
+   ]
+  },
+  {
+   "png": "Lanternwood_hood_preview_hood2.png",
+   "scores": [
+    6,
+    7,
+    7,
+    7,
+    8
+   ],
+   "median": 7,
+   "flawless_median": false,
+   "passed": false,
+   "old_rule": false,
+   "flaws": [
+    "Hood opening is oversized, leaving the face recessed and a large gap below the chin.",
+    "The face sits deep inside the hood, leaving a large gap below the chin.",
+    "The hood is oversized around the face, leaving a large gap below the chin.",
+    "The hood looks oversized, with the face opening extending well below the chin.",
+    "The hood opening is oversized, leaving the face recessed and exposing the upper torso below the chin."
+   ]
+  }
+ ]
+}

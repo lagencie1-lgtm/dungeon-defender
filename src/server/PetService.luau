@@ -14,6 +14,7 @@ local DataService = require(script.Parent.DataService)
 local Effects = require(script.Parent.Effects)
 local ArtService = require(script.Parent.ArtService)
 local StoreService = require(script.Parent.StoreService)
+local BookService = require(script.Parent.BookService)
 
 local PetService = {}
 
@@ -141,9 +142,15 @@ end
 local function send(player)
 	local profile = DataService.Get(player)
 	if profile then
+		BookService.Scan(player) -- (every pet change passes here: the Collection Book stamps new forms)
 		Remotes.Pets:FireClient(player, profile.Pets or {}, profile.EquippedPet,
 			teamIds(profile, PetService.SlotsOf(player)), indexOf(profile), PetService.SlotsOf(player), profile.PetDust or 0)
 	end
+end
+
+-- sends the pet bag again (after a trade, TradeService)
+function PetService.Refresh(player)
+	send(player)
 end
 
 -------------------------------------------------------------------------------
@@ -298,6 +305,7 @@ local function placeFollower(player, pet, slot)
 	model:SetAttribute("PetKind", pet.kind)
 	model:SetAttribute("PetTier", select(2, Config.PetTierOf(pet))) -- 2 = Rainbow: PetShine.client.luau turns its colour
 	model:SetAttribute("PetScale", pet.evolved and 1.6 or 1)
+	model:SetAttribute("PetStarlit", pet.starlit == true) -- the faint star shimmer (PetShine.client.luau)
 	model:SetAttribute("PetSlot", slot) -- 1 = lead; where it walks (PetFollow.client.luau)
 	CollectionService:AddTag(model, "PetFollower")
 	model.Parent = workspace
@@ -332,8 +340,8 @@ end
 
 -- puts a new pet in the bag (hatched or bought with Dust): the Pet Index pays for a new kind, a free team place
 -- takes it at once. Returns the pet and what the Index paid.
-local function addPet(player, profile, kind)
-	local pet = newPet(kind)
+local function addPet(player, profile, kind, fields)
+	local pet = newPet(kind, fields)
 	local index = indexOf(profile)
 	local isNew = not index[kind]
 	table.insert(profile.Pets, pet)
@@ -397,9 +405,14 @@ local function hatch(player, eggId)
 			break
 		end
 	end
-	local pet, indexGold, indexGems = addPet(player, profile, kind)
+	-- the Collection Book's ultra-rare form: the same exact chance on every hatch (Config.StarlitChance)
+	local starlit = rng:NextNumber() < Config.StarlitChance
+	local pet, indexGold, indexGems = addPet(player, profile, kind, starlit and { starlit = true } or nil)
 	local info = Config.Pets[kind]
-	if info.Rarity >= 5 then
+	if starlit then
+		Remotes.Notify:FireAllClients(string.format("%s hatched a STARLIT %s! (1 in %d)", player.DisplayName, info.Name,
+			math.floor(1 / Config.StarlitChance + 0.5)), Color3.fromRGB(170, 200, 255))
+	elseif info.Rarity >= 5 then
 		-- a big moment for the whole server
 		local chance = 0
 		for _, c in egg.Chances do
@@ -512,7 +525,8 @@ local function fuseOnce(profile, slots, kind, tier)
 	local ids = teamIds(profile, slots)
 	local group = {}
 	for _, pet in profile.Pets or {} do
-		if pet.kind == kind and select(2, Config.PetTierOf(pet)) == tier then
+		-- (Starlit pets never go into a fuse: each one stays a rare collectible)
+		if pet.kind == kind and select(2, Config.PetTierOf(pet)) == tier and not pet.starlit then
 			table.insert(group, pet)
 		end
 	end

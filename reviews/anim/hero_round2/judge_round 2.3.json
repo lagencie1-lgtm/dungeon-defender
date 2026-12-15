@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 25\u00b0 and bend the right elbow about 20\u00b0 more. Bring the sword hand just outside and above the right shoulder, with the blade angled up about 45\u00b0 and the tip clear of the head in the phone view.",
+   "At 0.07 s, plant the left foot about half a shoe length farther forward, bend the left knee about 25\u00b0 more, and turn the pelvis about 20\u00b0 into the cut. Drive the right hand across the chest and aim the blade 15\u201325\u00b0 below horizontal so contact reads before the blade drops to the left hip.",
+   "From 0.10 to 0.17 s, let the right shoulder turn another 10\u00b0 and lower the sword hand to the left hip, finishing with the blade about 40\u00b0 below horizontal. By 0.27 s, start bending the right elbow back toward guard and straightening the left knee by about 15\u00b0, easing the blade upright through 0.40\u20130.50 s."
+  ]
+ },
+ "slashLeft": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, tuck the sword hand against the hero\u2019s left hip and angle the blade about 30\u00b0 down from horizontal. At 0.06\u20130.07 s, open the sword elbow about 25\u00b0 and bring the blade to a 30\u201340\u00b0 upward diagonal across the chest. Let the hand reach the hero\u2019s right side at 0.10 s so the phone camera gets a distinct contact pose before the high finish.",
+   "From 0.03 to 0.10 s, plant the lead foot about half a boot length farther into the lunge, bend that knee another 20\u00b0, and turn the pelvis about 20\u00b0 into the cut. Let the chest follow the pelvis so the weight visibly shifts onto the lead leg.",
+   "From 0.10 to 0.17 s, keep the sword hand outside the right shoulder and let the elbow soften about 15\u00b0. By 0.27 s, lower the upper arm another 20\u00b0 while keeping the blade angled out from the head, then ease the wrist and knees back to guard through 0.40\u20130.50 s."
+  ]
+ },
+ "chop": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lock the off hand onto the hilt below the sword hand and keep both grips through 0.70 s. Raise both upper arms about 25\u00b0 and bend both elbows another 20\u00b0 to put the hilt above and just behind the crown, with the blade clear of the head in the phone view.",
+   "At 0.07 s, plant the lead foot farther forward, bend the lead knee about 25\u00b0 more, and pitch the pelvis and chest forward about 15\u00b0. By 0.10 s, extend both elbows about 25\u00b0 and bring the hilt down in front of the sternum, with the blade pointing straight ahead at contact.",
+   "From 0.10 to 0.27 s, lower both upper arms another 15\u00b0 and rotate the blade tip down about 30\u00b0 in the same forward plane so the low finish stays visible on the phone. Keep the lead foot planted and ease the lead knee and hips about 20\u00b0 toward standing from 0.40 to 0.70 s, finishing in a two-handed diagonal guard."
+  ]
+ }
+}

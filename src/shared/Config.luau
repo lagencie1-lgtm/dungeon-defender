@@ -24,6 +24,14 @@ Config.MapSize = Vector2.new(240, 180) -- ground size (X, Z)
 Config.OutpostCenter = Vector3.new(0, 0, 1600) -- the hub, far from the battlefield (its own terrain and hills)
 -- which hub: "Keep" (the Watch Keep, 2026-11-22, layout in HubLayout.luau) or "Meadow" (the old open meadow)
 Config.HubVersion = "Keep"
+-- The Trading Plaza (Lemp 2026-12-10, card: "Plaza place plus trade anywhere"): its own place in this game, same
+-- code, up to 24 players, no runs (server/Plaza.luau). Made 2026-12-10 in Studio (Asset Manager). 0 = hides the Plaza button.
+-- MainPlaceId = the game's start place (0 = look it up at run time).
+Config.PlazaPlaceId = 96475754054201
+Config.MainPlaceId = 125515071632433
+-- the Plaza's look: "Keep" = the Outpost's Keep (until the bazaar models are uploaded), "Bazaar" = its own lantern
+-- bazaar with 12 trade stalls (shared/PlazaLayout.luau, Lemp's card 2026-12-10)
+Config.PlazaVersion = "Bazaar"
 
 -- the camera at a run's start (src/client/RunCamera.client.luau): degrees down, studs from the hero, and how far above
 -- the hero it aims (raised, the hero sits lower on the screen and more of what is ahead shows). Was 42, 20.5, 0;
@@ -107,15 +115,18 @@ end
 
 
 -------------------------------------------------------------------------------
--- Modes: the normal 10 waves, Endless, or a challenge with a twist
+-- Modes: the normal 10 waves, Endless, or a challenge with a twist (Short: the map table's card, two lines on a phone)
 -------------------------------------------------------------------------------
 Config.Modes = {
 	{ Id = "Campaign", Name = "Campaign", Text = "10 waves and a boss" },
-	{ Id = "Endless", Name = "Endless", Text = "Waves never stop. How far can you get? Best wave goes on the leaderboard" },
+	{ Id = "Endless", Name = "Endless", Text = "Waves never stop. How far can you get? Best wave goes on the leaderboard",
+		Short = "Waves never stop. Beat your best" },
 	{ Id = "RangersOnly", Name = "Challenge: Rangers Only", Text = "You can only build Rangers", Challenge = true },
-	{ Id = "Pacifist", Name = "Challenge: Hands Off", Text = "Your hero can't attack. Defenders only", Challenge = true },
+	{ Id = "Pacifist", Name = "Challenge: Hands Off", Text = "Your hero can't attack. Defenders only", Challenge = true,
+		Short = "Your hero can't attack" },
 	{ Id = "GlassPortal", Name = "Challenge: Glass Portal", Text = "The portal has only 10 health", Challenge = true, PortalHealth = 10 },
 	{ Id = "BossRush", Name = "Boss Rush", Text = "Bosses back to back. Win for a big chest (Epic or better)", BossRush = true,
+		Short = "Bosses back to back, big chest",
 		Waves = {
 			{ Title = "The King returns", { Enemy = "GoblinKing", Count = 1, Gap = 1 }, { Enemy = "Brute", Count = 4, Gap = 1.5 } },
 			{ Title = "Rock and roll", { Enemy = "MoltenGolem", Count = 1, Gap = 1 }, { Enemy = "ObsidianKnight", Count = 4, Gap = 1.5 } },
@@ -241,7 +252,8 @@ end
 function Config.PetNameOf(pet)
 	local tier = Config.PetTierOf(pet)
 	local info = Config.Pets[pet.kind]
-	return (tier.Name ~= "" and (tier.Name .. " ") or "") .. (info and info.Name or tostring(pet.kind))
+	return (pet.starlit and "Starlit " or "") .. (tier.Name ~= "" and (tier.Name .. " ") or "")
+		.. (info and info.Name or tostring(pet.kind))
 end
 -- the pet's bonus in percent: +10% per level, x2 evolved, x the tier's Bonus
 function Config.PetBonusValue(pet)
@@ -256,7 +268,15 @@ function Config.PetDustOf(pet)
 	local info = Config.Pets[pet.kind]
 	local _, tier = Config.PetTierOf(pet)
 	return (Config.PetDust[info and info.Rarity or 1] or 1) * Config.PetFuseCount ^ tier
+		* (pet.starlit and Config.StarlitDustTimes or 1)
 end
+
+-- Starlit (the Collection Book's ultra-rare form, Lemp 2026-12-10 "ultra rares"): any hatch has this exact chance
+-- to come out Starlit, on top of the egg's odds (shown on every egg). A Starlit pet looks different (a faint
+-- star shimmer, PetShine) but is NOT stronger: power stays earned, so a paid hatch never buys strength.
+-- Starlit pets are never used up by fusing (Fuse all skips them) and recycle for StarlitDustTimes the Dust.
+Config.StarlitChance = 1 / 400
+Config.StarlitDustTimes = 40
 
 -- Pet team: up to three pets walk with the hero. Slot 2 and 3 open with the level of your best hero.
 -- The first pet is the LEAD: full bonus, and it does its move in a fight. Helpers give half their bonus.
@@ -901,7 +921,8 @@ Config.Heroes = {
 		Role = "Area damage from range, slows groups",
 		Abilities = { F = "Bolt", E = "Nova", R = "Meteor" },
 		Help = "F: magic bolt at the closest goblin  E: frost nova that slows everything near you  R: meteor on the biggest group",
-		Bolt = { Damage = 14, Range = 34, Cooldown = 0.6 },
+		-- Origin: where the bolt leaves, the staff's head in the cast pose (studs forward, right, up from the root)
+		Bolt = { Damage = 14, Range = 34, Cooldown = 0.6, Origin = { Forward = 5.8, Right = 1.8, Up = 1.4 } },
 		Nova = { Damage = 18, Radius = 18, Slow = 0.4, SlowTime = 3, Cooldown = 9 },
 		Meteor = { Damage = 80, Radius = 12, Range = 50, Cooldown = 12 },
 	},
@@ -921,7 +942,8 @@ Config.Heroes.BeastHunter = {
 	Role = "Fast single-target damage, nets and a wolf friend",
 	Abilities = { F = "Shot", E = "Net", R = "Wolf" },
 	Help = "F: quick bow shot at the most dangerous goblin  E: net that holds a group in place  R: call a wolf that bites for 15s",
-	Shot = { Damage = 11, Range = 38, Cooldown = 0.35 },
+	-- Origin: where the arrow leaves, the bow in the drawn pose (studs forward, right, up from the root)
+	Shot = { Damage = 11, Range = 38, Cooldown = 0.35, Origin = { Forward = 2.4, Right = -0.7, Up = 0.55 } },
 	Net = { Radius = 9, Range = 40, Time = 2.5, Cooldown = 10 },
 	Wolf = { Damage = 16, Range = 14, Every = 0.6, Time = 15, Cooldown = 20 },
 }
@@ -954,10 +976,29 @@ Config.Titles = {
 	{ Id = "Uprising", Name = "Goblin Uprising Survivor", Price = 0, SeasonOnly = true },
 }
 
--- daily reward: day 1, 2, 3 ... of your streak (after the last day it stays at the last one)
-Config.DailyRewards = { 20, 30, 40, 50, 60, 80, 150 }
+-- The 30-day login calendar (Lemp 2026-12-15: the old 7-day reward gave about 430 gems a week, enough to buy the
+-- whole shop in no time). A small gift every day, a bigger chest on every 7th day in a row and a big one on day 30.
+-- About 520 gems over 30 days (the old one gave about 1,840): the calendar is a reason to come back, not the main
+-- way to earn gems (a Normal win is about 70). After day 30 it starts again at day 1; the Day 30 cape comes once.
+-- Day = { Gems, Gold, Skin }. Big = drawn as a chest on the calendar.
+Config.DailyCalendar = {}
+for day = 1, 30 do
+	Config.DailyCalendar[day] = day % 2 == 1 and { Gems = 5 } or { Gems = 5, Gold = 150 }
+end
+Config.DailyCalendar[7] = { Gems = 25, Gold = 500, Big = true }
+Config.DailyCalendar[14] = { Gems = 40, Gold = 800, Big = true }
+Config.DailyCalendar[21] = { Gems = 60, Gold = 1200, Big = true }
+Config.DailyCalendar[28] = { Gems = 80, Gold = 1500, Big = true }
+Config.DailyCalendar[30] = { Gems = 200, Gold = 2500, Skin = "CapeLoyal", Big = true }
 Config.DailyCooldownHours = 20 -- how long until you can claim again
-Config.DailyStreakHours = 48 -- miss it longer than this and the streak resets
+Config.DailyStreakHours = 48 -- miss it longer than this and the calendar starts over at day 1 (7 days IN A ROW)
+-- finish all of today's daily quests: one more chest on top (shown in the Rewards screen under the quests)
+Config.QuestBonus = { Gems = 10, Gold = 400 }
+
+-- which calendar day a streak count is on (1-30, then round again)
+function Config.CalendarDay(streak)
+	return (math.max(streak, 1) - 1) % #Config.DailyCalendar + 1
+end
 
 -- A loot hunt you can follow (research report, priority three): each boss shows the one reward it carries.
 -- The first win against it gives that reward for sure. After that every boss kill fills a meter (Fill by
@@ -971,9 +1012,6 @@ Config.BossRewards = {
 	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
-
--- gold on top of the gems on some days of the streak (day 7 is the big one)
-Config.DailyGold = { [3] = 300, [5] = 500, [7] = 1500 }
 
 -- Reasons to come back (Lemp 2026-11-23: "increase the player return rate"). All of it is earned by playing.
 Config.ComeBack = {

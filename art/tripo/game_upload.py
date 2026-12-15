@@ -74,8 +74,20 @@ def manifest():
             parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
             out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
                         "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
+    # Codex model round 2026-12-13 (Lemp: "upload them and publish"): the Ranger archer in parts (bow_grip.py option B,
+    # one paint for all six painted parts) and the three monsters that won their blind A/B (not in a map yet)
+    a = os.path.join(HERE, "ranger_archer", "game", "split")
+    out.append({"name": "ranger_archer", "fbx": os.path.join(a, "grip.fbx"), "paint": os.path.join(a, "split_paint_1024.png"),
+                "keys": ["paint_ranger_archer_" + p for p in ("head", "body", "arml", "armr", "quiver", "bow")]})
+    for n, lab in (("thunder_roc", "beast"), ("cliff_ogre", "img5"), ("crypt_skeleton", "img5")):
+        g = os.path.join(HERE, n, "game")
+        out.append({"name": n, "fbx": os.path.join(g, lab + ".fbx"), "paint": os.path.join(g, lab + "_paint_1024.png"),
+                    "keys": ["paint_" + n]})
     return out
 
+
+# the Dec 13 monsters: uploaded, but no map spawns them yet (Map 4 Stormspire Cliffs / Map 5 Sunken Crypt)
+UNWIRED = {"thunder_roc", "cliff_ogre", "crypt_skeleton"}
 
 KEY = None
 UNIVERSE = None
@@ -191,9 +203,12 @@ def wire():
         rec = ids.get(e["name"])
         if not rec or not rec.get("model") or not rec.get("paint"):
             continue
-        set_in("Art.Models", e["name"], rec["model"], "(2026-12-08: the Tripo model, art/tripo/game_ids.json)")
+        if e["name"] in UNWIRED:
+            continue   # (uploaded, ids in game_ids.json; no map has them yet, so phones don't load them)
+        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-08"
+        set_in("Art.Models", e["name"], rec["model"], "(%s: the Tripo model, art/tripo/game_ids.json)" % day)
         for k in e["keys"]:
-            set_in("Art.Textures", k, rec["paint"], "(2026-12-08: the Tripo model's paint)")
+            set_in("Art.Textures", k, rec["paint"], "(%s: the Tripo model's paint)" % day)
     # the kit looks' other part paints (_gold, _props, _silver, the Ranger's _roof...) have no part on a Tripo look:
     # drop them, so ArtService doesn't load paints nobody wears
     import re

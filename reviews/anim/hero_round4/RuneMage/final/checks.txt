@@ -1,0 +1,6 @@
+cast: foot slide 0.003 studs (PASS, limit 0.02)
+cast: staff tip at 0.07 s forward 6.03 up 1.44 right 1.82
+castLeft: foot slide 0.000 studs (PASS, limit 0.02)
+castLeft: staff tip at 0.07 s forward -2.55 up 1.22 right 1.67
+raise: foot slide 0.001 studs (PASS, limit 0.02)
+slam: foot slide 0.001 studs (PASS, limit 0.02)

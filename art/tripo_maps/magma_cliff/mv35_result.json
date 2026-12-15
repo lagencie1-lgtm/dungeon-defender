@@ -1,0 +1,27 @@
+{
+ "id": "magma_cliff",
+ "label": "mv35",
+ "tris": 11742,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 6.0,
+   "paint": 5.0,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The three terraces read clearly from the battle camera, but the end view looks like a regular staircase and the rear becomes a slab. Break up the long rear edge with two offset basalt columns of different heights and sharpen the terrace corners to match the concept.",
+  "The broad salmon tops and soft burgundy gradients make the stone look waxy. Darken the main faces toward plum, paint in a few broad angular planes, and keep the warm highlights thin along the upper edges.",
+  "The lava cracks read as rusty grooves in the phone render, and the rear angles lose the volcanic cue entirely. Give the main fissures a narrow yellow-orange core, keep the surrounding glow tight, and wrap one short branch around a side face so it reads in the overview.",
+  "The terraces read clearly from the front, but the end views stack into a regular staircase and the back becomes a broad slab. Offset a few column shoulders, vary the ledge widths, and cut two deep seams into the rear wall so the silhouette holds up in the overview.",
+  "The broad salmon caps and soft burgundy gradients make the basalt look waxy. Break up each cap with a few large, crisp planes in muted mauve and warm ochre, then add narrow warm highlights along selected chipped edges.",
+  "Both lava fissures sit on one face, and their cores turn muddy in the phone view. Paint a narrow yellow-orange core inside each dark seam, keep the warm spill tight, and carry one short branch around a shoulder so rotated copies still read as volcanic."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

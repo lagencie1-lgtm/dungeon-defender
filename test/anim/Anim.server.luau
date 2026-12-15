@@ -81,6 +81,13 @@ cue.OnServerEvent:Connect(function(player, step, arg, arg2)
 				EnemyService.Damage(e, 99999, player, true, false, r and r.Position)
 			end
 		end
+	elseif step == "Hero" then
+		-- (test/heropose: play as this hero; a hero locked behind wins is opened by giving the wins)
+		local profile = require(Server.DataService).Get(player)
+		if profile then
+			profile.Wins = math.max(profile.Wins or 0, 99)
+		end
+		print("[ANIM] hero", arg, "opened") -- (HeroPose then picks it through the remote)
 	elseif step == "Done" then
 		pcall(function()
 			game:GetService("StudioTestService"):EndTest("anim done")

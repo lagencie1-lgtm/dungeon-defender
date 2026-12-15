@@ -2,10 +2,10 @@
 #   powershell -ExecutionPolicy Bypass -File scripts/film.ps1 -Name before -Mode phone
 # Mode: phone (iPhone 13, graphics 1), phonehq (iPhone 13, graphics 8), pc. Output: tools/film/<Name>-<Mode>.mp4
 # and .marks.txt (each line: seconds into the clip, mark name). Closes that Studio afterwards.
-param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300, [int]$Fps = 20, [string]$Skin = "")   # (Fps: 60 for the shot clips, 2026-11-27)
+param([string]$Name = "take", [string]$Mode = "phone", [int]$Limit = 300, [int]$Fps = 20, [string]$Skin = "", [string]$Project = "test\film.project.json")   # (Fps: 60 for the shot clips, 2026-11-27)
 $ErrorActionPreference = "Stop"
 # one Studio run at a time on this PC (shared with the pets thread): tools\studio.lock, stale after 25 minutes
-$lockFile = Join-Path (Split-Path $PSScriptRoot -Parent) "tools\studio.lock"
+$lockFile = "C:\Projekte\dungeon-defender\tools\studio.lock"   # (the one shared lock, also from a worktree, as in autotest.sh)
 while ((Test-Path $lockFile) -and ((Get-Date) - (Get-Item $lockFile).LastWriteTime).TotalMinutes -lt 25) {
     Write-Output "waiting for the Studio lock: $(Get-Content $lockFile -Raw)"
     Start-Sleep 60
@@ -25,7 +25,7 @@ New-Item -ItemType Directory -Force $outDir | Out-Null
 Copy-Item (Join-Path $root "test\film\HTD_Film.plugin.lua") "$env:LOCALAPPDATA\Roblox\Plugins\HTD_Film.lua" -Force
 
 $place = Join-Path $root "tools\htd-film-$Mode.rbxl"
-$proj = Join-Path $root "test\film.project.json"
+$proj = Join-Path $root $Project
 if ($Skin) {
     # (-Skin <theme>: the film owns and equips every tower skin of that theme; Film.server reads ReplicatedStorage.FilmSkin)
     $j = Get-Content $proj -Raw | ConvertFrom-Json

@@ -1,0 +1,27 @@
+{
+ "id": "plaza_ship",
+ "label": "mv35r3",
+ "tris": 18142,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "shape": 6.0,
+   "paint": 5.7,
+   "fit": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the gameplay camera, the sails turn nearly edge-on and their dark backs dominate. Rotate both sail assemblies so the broad red-and-cream faces read from the plaza approach, keeping the gangplank aligned with the dock.",
+  "The ship-side rail appears to run across the top of the gangplank, making the entrance look blocked. Cut a full-width opening in the rail, frame it with chunky gold-capped posts, and bring the ramp flush with the deck.",
+  "Heavy brown shadows muddy the cloth, and the deck reads as a flat orange slab. Lighten the sail shadows toward warm red, carry the cream stripes onto the reverse faces, and paint a few broad plank seams the phone camera can pick up.",
+  "From the game camera, the two sails crowd together and their dark backs dominate. Shorten and lower the bow sail, open a visible gap between the sails, and carry the cream stripes onto both faces so the ship reads at 360 px.",
+  "The far side has a plank panel that looks like a second gangplank pressed into the hull. Replace it with continuous curved hull planking and carry the gold rail across it so the ship holds up in a full orbit.",
+  "The gold trim, deck, and cabin windows blur into the same dull orange-brown. Repaint them with bright honey-gold edges, broad warm deck planks, and luminous amber window centers, using clean brush shapes that survive at phone size."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

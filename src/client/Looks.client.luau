@@ -283,6 +283,9 @@ panel:GetPropertyChangedSignal("Visible"):Connect(function()
 	end
 end)
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen)
+	end
 	if name == "Looks" and not panel.Visible then
 		open()
 	elseif name == "Codex" then

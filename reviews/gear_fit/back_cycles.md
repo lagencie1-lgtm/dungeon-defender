@@ -88,3 +88,33 @@ Calibration (the plain backs, fit58-phonehq): [5, 5, 5, 5, 5, 6, 6, 6, 6, 6] med
 | Cinderforge | [9, 9, 9, 9, 10] | 9 | PASS | Rear shoulder pads have broad, mostly plain surfaces compared with the front.; The broad rear shoulder-pad surfaces have fewer panel and trim details than the front.; The rear shoulder pads have broad, smooth faces with less detail than the front.; The rear shoulder pads have broad, smooth faces wit |
 | Brambleguard | [8, 9, 9, 9, 9] | 9 | PASS | A small patch of the avatar’s body shows between the left shoulder pad and the backplate on some avatars.; The center back panel has fewer decorative details than the front.; The center back panel has fewer distinct details than the front and reads a little flat at phone scale.; The center back pane |
 | Riftkeeper | [10, 10, 10, 10, 10] | 10 | PASS |  |
+
+## back round 7 (no change, confirm) (fit65-phonehq, 2026-12-15 01:58, judge gpt-6.2-sol)
+
+Calibration (the plain backs, fit58-phonehq): [5, 5, 5, 5, 5, 5, 5, 6, 6, 6] median 5.0
+
+| set | back scores | median | verdict | flaws |
+|---|---|---|---|---|
+| Brambleguard | [8, 8, 9, 9, 9] | 9 | PASS | The broad mid-back panel has soft folds but fewer crisp seams and plate edges than the front.; The broad panel above the belt has softer detail and fewer defined edges than the front chest plate.; The central back panel and lower flap have less surface detail than the front.; The central back panel  |
+| Riftkeeper | [10, 10, 10, 10, 10] | 10 | PASS |  |
+| Rimewarden | [9, 10, 10, 10, 10] | 10 | PASS | The rear arm guards have broad, smooth faces with less detail than the fronts. |
+| Suncrest | [9, 9, 9, 9, 9] | 9 | PASS | The backs of the arm guards are mostly smooth bands, with less detail than the fronts.; The rear shoulder pads and arm guards have broader plain areas and less detailing than the front.; The rear shoulder pads and arm guards have broader, plainer surfaces than their front faces.; The rear shoulder p |
+| Moonstone | [9, 10, 10, 10, 10] | 10 | PASS | A small strip of the avatar’s waist shows beneath the backplate on some avatars. |
+| Cinderforge | [9, 9, 9, 10, 10] | 9 | PASS | Rear shoulder plates have less surface detail than the fronts.; The rear shoulder pads have broad, mostly plain faces with less panel and seam detail than the front.; The rear shoulder pads have broad, smooth faces with less panel detail than the front. |
+| Lanternwood | [8, 8, 8, 9, 9] | 8 | fail | The broad rear shoulder panels have trim but little surface detail compared with the front.; The center back has soft, bunched-looking folds where the front has crisp plate edges.; The lower back panel has fewer defined plate edges and seams than the front.; The lower back plate has fewer defined ed |
+| Hearthwatch | [8, 8, 8, 8, 9] | 8 | fail | On the second avatar, a mostly plain flap covers much of the upper-back plate detail.; The second avatar has a broad, mostly plain patch across the upper back where the other avatars show layered plates.; The second avatar has a broad, mostly plain upper-back panel that hides much of the layered pla |
+
+## back round 8 (no change, confirm) (fit66-phonehq, 2026-12-15 02:19, judge gpt-6.2-sol)
+
+Calibration (the plain backs, fit58-phonehq): [5, 5, 5, 5, 5, 5, 5, 5, 5, 5] median 5.0
+
+| set | back scores | median | verdict | flaws |
+|---|---|---|---|---|
+| Lanternwood | [8, 8, 9, 9, 10] | 9 | PASS | The back plate’s raised details look softer and less defined than the front’s.; The center of the backplate has softer sculpting and less defined panel edges than the front.; The central backplate has softer, less distinct plate edges than the front.; The rear shoulder pads have broad, smooth faces  |
+| Hearthwatch | [8, 8, 9, 9, 9] | 9 | PASS | Rear shoulder pads look flatter and less defined than their front faces.; The backs of the shoulder pads look plain beside the detailed arm guards.; The broad upper-back panel has less visible detail than the front chest piece.; The broad upper-back panel has little surface detail compared with the  |
+| Suncrest | [8, 9, 9, 9, 9] | 9 | PASS | Rear shoulder pads and arm guards have broader plain areas and less panel detail than the front.; The backs of the shoulder pads and arm guards have broad, mostly plain panels with less detail than the front.; The rear faces of the shoulder pads and arm guards have broad, mostly plain panels.; The r |
+| Moonstone | [10, 10, 10, 10, 10] | 10 | PASS |  |
+| Riftkeeper | [8, 8, 9, 10, 10] | 9 | PASS | A broad, smooth area between the shoulders lacks the plate detail of the front.; A small patch of the avatar’s clothing shows below the backplate on some avatars.; The upper back between the shoulder pads has a broad, smooth area with little plate detail. |
+| Cinderforge | [9, 9, 9, 9, 9] | 9 | PASS | Rear shoulder pads and arm guards have simpler detailing than their front faces.; Rear shoulder pads have broad, smooth faces with less detailing than the front.; The rear shoulder pads have broad smooth sections with less plate detail than the front.; The rear shoulder pads have broad, mostly plain |
+| Rimewarden | [9, 10, 10, 10, 10] | 10 | PASS | The rear arm guards have broader, plainer surfaces than the front. |
+| Brambleguard | [8, 8, 8, 9, 9] | 8 | fail | The broad back panel has less defined plate detail than the front.; The broad center panel on the upper back has less definition and detail than the front chest plate.; The center back panel has soft folds and fewer distinct armor details than the front.; The center back plate is less detailed than  |

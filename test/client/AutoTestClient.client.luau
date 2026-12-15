@@ -145,6 +145,20 @@ local previewOk, previewError = pcall(function()
 	assert(shop.AbsoluteSize.X <= screen.X and shop.AbsoluteSize.Y <= screen.Y, "shop preview layout exceeds the screen")
 	assert(figure:FindFirstChild("HeroBoot") and figure:FindFirstChild("HeroAmulet")
 		and figure:FindFirstChild("HeroWeapon"), "outfit preview is missing gear")
+	-- Try on: the outfit on the player's own hero, full screen (Lemp 2026-12-15)
+	local fullView = assert(shop.LookDisplay:FindFirstChild("FullView"), "no Try on button")
+	assert(fullView.Visible and fullView.Text == "Try on", "outfit button says " .. fullView.Text)
+	fullView.Press:Fire()
+	local viewer = assert(gui:FindFirstChild("LookViewer" .. shop.Name), "no full view").LookViewer
+	local worn = assert(waitFor(function()
+		local m = viewer.BigPreview:FindFirstChildOfClass("Model")
+		return m and m:GetAttribute("TryOn") and m
+	end), "Try on did not show the player's hero")
+	assert(worn:FindFirstChildOfClass("Humanoid") and worn:FindFirstChild("HeroWeapon"), "the try-on hero has no gear")
+	assert(viewer.AbsoluteSize.X >= workspace.CurrentCamera.ViewportSize.X * 0.95, "full view is not full screen")
+	assert(viewer.Back.AbsoluteSize.Y >= 36 and viewer.ViewerAction.AbsoluteSize.Y >= 36, "full view buttons too small")
+	viewer.Back.Press:Fire()
+	assert(not viewer.Visible and not viewer.BigPreview:FindFirstChildOfClass("Model"), "Back left the full view open")
 	shop.Visible = false
 	assert(waitFor(function() return not viewport:FindFirstChildOfClass("Model") end), "closed shop kept the preview")
 	-- the gear looks live in the Wardrobe on the Looks button now

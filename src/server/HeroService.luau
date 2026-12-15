@@ -1103,8 +1103,9 @@ local function giveWeapon(player, character)
 end
 
 -- The shop uses the same attachments and finishes on its display figure.
-function HeroService.RenderAppearance(model)
-	giveWeapon(model, model)
+-- `owner` = whose looks to read (a player, or any Instance carrying the same attributes: the shop's try-on)
+function HeroService.RenderAppearance(model, owner)
+	giveWeapon(owner or model, model)
 	for _, part in model:GetChildren() do
 		rainbowParts[part] = nil
 	end

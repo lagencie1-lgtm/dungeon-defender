@@ -234,6 +234,10 @@ local function grantPass(player, key)
 end
 
 local function checkPasses(player)
+	local profile = DataService.Get(player)
+	if profile and profile.DevPassesOff then
+		return -- the developer is looking at the shop as a new player (see SetPassesOff)
+	end
 	for key, pass in Store.GamePasses do
 		if pass.Id ~= 0 then
 			local ok, owns = pcall(function()
@@ -244,6 +248,27 @@ local function checkPasses(player)
 			end
 		end
 	end
+end
+
+-- Roblox counts the account that made a game pass as owning it, so on Lemp's own account every pass showed
+-- "Owned" (2026-12-15: "everything here is unlocked from start"). Real players don't get them. The developer
+-- panel switch turns the passes off for the developer, to see and play the game as a new player; it is saved, so
+-- it stays off after rejoining, until switched back on.
+function StoreService.SetPassesOff(player, off)
+	local profile = DataService.Get(player)
+	if not profile then
+		return false
+	end
+	profile.DevPassesOff = off or nil
+	if off then
+		for key in Store.GamePasses do
+			player:SetAttribute("Pass" .. key, nil)
+		end
+	else
+		checkPasses(player)
+	end
+	publish(player)
+	return true
 end
 
 function StoreService.HasPass(player, key)

@@ -1,0 +1,33 @@
+{
+ "id": "cave_crystals",
+ "label": "mv35",
+ "tris": 5966,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.0,
+   "paint": 7.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 3.7,
+   "shape": 3.3,
+   "paint": 2.0,
+   "fit": 3.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The silhouette closes up from the sides and rear, where the mid-height crystals overlap into one block. Tilt one secondary spear outward and shorten its neighbor to open a clear notch at phone size.",
+  "The broad cyan faces look cloudy, and the pale tips lose their edges. Paint each main face as a distinct value plane, with deeper blue on the shadow faces and narrow highlights on the brightest bevels.",
+  "The bulky purple base reads like a display plinth when clusters repeat. Lower the front lip, break the perimeter into uneven dark slabs, and keep the violet color strongest where the crystals meet the rock.",
+  "At 90\u00b0, the smaller crystals stack behind the central spire and the cluster loses its fan shape. Swing one medium shard outward on the narrow side until its tip clears the spire at phone size.",
+  "Cloudy streaks soften the boundaries of the large cyan facets. Repaint each face with a controlled base-to-tip gradient and reserve pale accents for the tip and a few exposed edges.",
+  "The tall cyan spire and broad purple base will repeat conspicuously in wall and canal clumps. Make a low, wide variant with two offset tips and a shallower rock base, then mix it with the tall cluster."
+ ],
+ "keep": true,
+ "replaces": "the code crystal cluster"
+}

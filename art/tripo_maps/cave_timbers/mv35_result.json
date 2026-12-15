@@ -1,0 +1,27 @@
+{
+ "id": "cave_timbers",
+ "label": "mv35",
+ "tris": 7596,
+ "scores": {
+  "tripo": {
+   "phone": 3.0,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 5.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The gameplay camera sees a boulder pile. The doorway and lantern are hidden, so the enemy entrance is unreadable. Rotate the prop toward the camera while keeping the tracks aligned with the enemy path, then verify that both posts, the lantern, and the dark opening read at 360 px.",
+  "The rails look like wide purple planks, and the solid front sleeper makes the track look like a pallet. Use two narrow beveled metal rails over separate timber sleepers with visible gaps, keeping the rail highlights broad enough to read on a phone.",
+  "The rocks have soft blue and pink blotches that blur their planes and make the portal look detached from the cave wall. Paint distinct violet rock faces with controlled blue edge accents, and match the outer rocks to the adjacent cave wall so the timber frame looks built into it.",
+  "From the gameplay camera, the rock back hides the tunnel opening and lantern. Rotate the prop toward the camera while keeping the rails aligned with the enemy approach, then check at 360 px that the dark opening and amber lintel read together.",
+  "The oversized rock cap crowds the timber frame, and the wide rails look like planks. Recess the rear boulders into the cave wall, trim the rock above the lintel, and narrow both rails so the cross ties read clearly.",
+  "Broad blue and pink patches wash across the rock faces and blur the facets. Repaint with a violet base, crisp highlights along selected upper edges, and restrained blue on the shadow-facing planes. Keep the warmest accent on the lantern."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

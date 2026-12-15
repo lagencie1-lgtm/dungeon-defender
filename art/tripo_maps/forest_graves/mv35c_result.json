@@ -1,0 +1,27 @@
+{
+ "id": "forest_graves",
+ "label": "mv35c",
+ "tris": 5842,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 6.0,
+   "paint": 5.3,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the phone camera, the tallest fence post lines up behind the central cross and reads as a second cross. Shift the post sideways and lower its cap until the stone cross has a clear outline.",
+  "The thick copper-brown rails and oversized finials make the iron fence read as timber, especially from the back. Slim the posts and rails, shrink the finials, and paint the iron charcoal with restrained warm edge highlights.",
+  "The broad peach stone faces and near-uniform yellow moss flatten together in sunlight. Paint cool lavender-gray into the recessed stone, reserve warm cream for chipped edges, and break up the moss with deeper olive pockets and a few bright tips.",
+  "At the game camera angle, the extra tall fence post lines up behind the cross and crowds the clearest grave marker. Remove that post, lower the gate arch slightly, and open a visible gap between the cross and the pointed stone.",
+  "The fence reads as varnished wood and the gravestones look like smooth peach clay. Paint the iron in cool charcoal-browns with restrained warm edge wear, and give the stone muted gray-violet faces with broad golden highlights along chipped edges.",
+  "The thick oval base and blanket of yellow-green leaves make the cluster look like a freestanding display piece. Flatten and feather the base into the chapel yard, break up the foliage with patches of exposed soil, and keep the brightest moss around the grave shoulders."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

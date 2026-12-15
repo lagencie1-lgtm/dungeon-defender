@@ -1,0 +1,54 @@
+[
+ {
+  "png": "Cinderforge_helm_v2ring.png",
+  "scores": [
+   9,
+   9,
+   9,
+   10,
+   10
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Riftkeeper_helm_v2ring.png",
+  "scores": [
+   7,
+   8,
+   8,
+   8,
+   8
+  ],
+  "median": 8,
+  "passed": false,
+  "flaws": [
+   "A strip of the head shows below the helmet at the sides and back.",
+   "A strip of the head shows below the helmet rim at the sides and back.",
+   "A strip of the head sticks out below the helmet at the sides and back.",
+   "Head protrudes below the helmet rim at the sides and back."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Hearthwatch_helm_v2ring.png",
+  "scores": [
+   7,
+   8,
+   8,
+   8,
+   8
+  ],
+  "median": 8,
+  "passed": false,
+  "flaws": [
+   "A thin strip of the head peeks out below the helmet at the side and back.",
+   "A thin strip of the head shows below the helmet rim at the side and back.",
+   "Head peeks out below the helmet at the side and back",
+   "Head shows below the helmet rim at the sides and back."
+  ],
+  "model": "gpt-6.2-sol"
+ }
+]

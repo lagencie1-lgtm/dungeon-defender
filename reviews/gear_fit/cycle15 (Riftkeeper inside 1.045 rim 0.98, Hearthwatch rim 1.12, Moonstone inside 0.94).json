@@ -1,0 +1,514 @@
+{
+ "Cinderforge": [
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The second avatar's helmet looks oversized and sits low against the shoulders."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks oversized on the second avatar, especially from the front."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet is oversized on the second avatar, extending down to the shoulders."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet sits close against the shoulders on some avatars."
+   ],
+   "armor_flaws": [
+    "The shoulder plates overhang the upper arms slightly on the widest avatar."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks slightly oversized on the second avatar."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Brambleguard": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The hood opening sits tighter under the chin on some avatars."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Moonstone": [
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "The crown band sits slightly above the scalp in some side views."
+   ],
+   "armor_flaws": [
+    "The collar stands slightly away from the back of the neck."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 6,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "The helmet sits too high, leaving most of the head exposed from the side and back."
+   ],
+   "armor_flaws": [
+    "The collar and shoulder edges stand away from the body on some avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "The crown band slightly overhangs the back of some heads in side views."
+   ],
+   "armor_flaws": [
+    "The collar stands slightly away from the back of the neck."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The crown sits slightly high and overhangs the back of some heads in side views."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks oversized on the second avatar, especially from the front."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks slightly oversized on the second avatar."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks oversized on some avatars, with the chin guard extending down to the collar."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks slightly oversized on the second avatar."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet sits bulky around several avatars\u2019 heads, with the lower rim extending close to the shoulders in side views."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "Helmet looks oversized on some avatars, especially from the side."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet shell looks slightly oversized on the smaller avatars in side views."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks oversized on some avatars, especially in profile where its lower rim projects past the neck."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet looks oversized on some avatars, with the lower rim crowding the neck in side views."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Rimewarden": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "The crown sits high and looks too narrow on some heads, leaving the sides of the head wider than its rim."
+   ],
+   "armor_flaws": [
+    "The shoulder plates jut past the shoulders on some avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The crown rim overhangs slightly at the back in some side views."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Suncrest": [
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "The crown looks undersized on some avatars and sits higher on their heads."
+   ],
+   "armor_flaws": [
+    "The shoulder plates jut out slightly on the narrower avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Lanternwood": [
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "The hood sits a little loose around some faces."
+   ],
+   "armor_flaws": [
+    "The shoulder plates sit slightly away from the upper arms on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The hood sits slightly wide around some heads, especially from behind."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [
+    "The hood sits a little far back from the head on some avatars in profile."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Calibration": [
+  {
+   "head": 5,
+   "armor": 7,
+   "weapon": 10,
+   "head_flaws": [
+    "Helmet sits high and looks oversized from the side",
+    "Face protrudes past the helmet rim on some avatars"
+   ],
+   "armor_flaws": [
+    "Chest armor overhangs the sides and waist on slimmer avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 6,
+   "armor": 7,
+   "weapon": 10,
+   "head_flaws": [
+    "Helmet sits high and extends well behind the head in side views.",
+    "The face opening fits unevenly across avatars."
+   ],
+   "armor_flaws": [
+    "Chest plate overhangs the sides of narrower torsos."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 5,
+   "armor": 6,
+   "weapon": 10,
+   "head_flaws": [
+    "Helmet sits high above the head and extends too far behind it",
+    "Face protrudes past the helmet rim on some avatars"
+   ],
+   "armor_flaws": [
+    "Chest shell is too wide on slimmer avatars",
+    "Lower edge sticks out from the waist in side and rear views"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 8,
+   "weapon": 10,
+   "head_flaws": [
+    "Helmet looks oversized from the side and back, especially on the smaller heads."
+   ],
+   "armor_flaws": [
+    "Chest armor overhangs the sides of the torso on narrower avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 8,
+   "weapon": 10,
+   "head_flaws": [
+    "The helmet sticks out noticeably past the head in side views.",
+    "The face opening sits unevenly around the face across avatars."
+   ],
+   "armor_flaws": [
+    "The chest plate extends past the shoulders on narrower avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+- 2026-12-11 09:27 hero painting by gpt-6.2-sol (medium)
+- 2026-12-11 09:33 views sheet by gpt-6.2-sol (medium)
+- 2026-12-11 09:36 Tripo account 1 (tripo; tripo2 has insufficient balance): HD v3.5, 4 views, face_limit 19000, texture standard; task 01a2643e-b25b-7ebc-87ae-f6061cbd6cdc
+- 2026-12-11 09:39 model downloaded, account: tripo (Studio/MCP), task 01a2643e-b25b-7ebc-87ae-f6061cbd6cdc model 01a26440-19d7-7919-9870-15aa033abd58 -> mv35_tripo.glb
+- 2026-12-11 09:42 post mv35: 18466 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.7, 'shape': 6.3, 'paint': 6.0, 'fit': 7.7}}, keep=False
+- 2026-12-11 09:45 views sheet by gpt-6.2-sol (medium) (note: straight clean tapered yard spars; sails with crisp tapered edges and pointed lower corners, the small fore sail clearly smaller and lower than the main sail; the cream and teal stripes show on BOTH faces of each sail; the deck has broad plank seams; warm cream canvas, never grey; the boarding gap in the rail has two posts with pale gold caps and a clear path with no crate in it)
+- 2026-12-11 09:45 views round 2 (teal sails by mistake, not sent to Tripo; round 1 in v1/)
+- 2026-12-13 11:02 rejudge mv35: judge ['gpt-6.2-sol'] medium, 3 runs: {'phone': 7.0, 'shape': 6.7, 'paint': 6.0, 'fit': 8.0} avg 6.92
+- 2026-12-13 11:05 views sheet by gpt-6.2-sol (medium) (note: the sails are warm cream with RED stripes (never teal), straight clean tapered yard spars, sails with crisp edges, the small fore sail clearly smaller and lower than the main sail; the main deck is a wide OPEN flat plank deck with broad plank seams: NO barrels, crates or cargo anywhere near the top of the gangplank or the boarding gap, keep the whole middle of the deck empty so a player standing there sees across it; at most two small barrels tucked against the stern deck wall; the boarding gap in the rail has two posts with pale gold caps)
+- 2026-12-13 11:06 round 3 (no cargo at the gangplank top): Tripo account 2 (tripo2) insufficient_balance; account 1 (tripo): HD v3.5, 4 views, face_limit 19000, texture standard; task 01a26ede-17cd-7727-91fb-108c8b4fdd18
+- 2026-12-13 11:11 round 3 model downloaded, account: tripo (Studio/MCP), task 01a26ede-17cd-7727-91fb-108c8b4fdd18 model 01a26edf-8fa1-7b79-85a4-8199dd294619 -> mv35r3_tripo.glb
+- 2026-12-13 11:13 post mv35r3: 18142 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 5.0, 'shape': 6.0, 'paint': 6.0, 'fit': 6.0}}, keep=False
+- 2026-12-13 11:15 views sheet by gpt-6.2-sol (medium) (try 2: the round-1 sheet repainted without cargo at the gangplank top, ivory canvas, honey trim)
+- 2026-12-13 11:15 try 2 (round-1 sheet without cargo): Tripo account 1 (tripo; tripo2 insufficient_balance): HD v3.5, 4 views, face_limit 19000, texture standard; task 01a26ee6-db74-7baa-84f2-abd32ddff6e5
+- 2026-12-13 11:16 note: these Tripo exports face the other way (the phone view showed the back), so post again with TRIPO_TURN=90
+- 2026-12-13 11:18 post mv35r3: 18142 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.0, 'shape': 6.0, 'paint': 5.7, 'fit': 6.7}}, keep=False
+- 2026-12-13 11:19 try 2 model downloaded, account: tripo (Studio/MCP), task 01a26ee6-db74-7baa-84f2-abd32ddff6e5 model 01a26ee8-3861-737b-82a1-15416b67024e -> mv35r4_tripo.glb
+- 2026-12-13 11:21 post mv35r4: 18300 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 6.0, 'shape': 5.0, 'paint': 6.0, 'fit': 6.3}}, keep=False

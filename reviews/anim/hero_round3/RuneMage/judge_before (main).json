@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 3,
+  "weight": 3,
+  "arc": 2,
+  "settle": 4,
+  "match": 2,
+  "fixes": [
+   "At 0.03 s, keep the glowing head above and behind the right shoulder with the elbow bent. By 0.07 s, open the right elbow about 40\u201350\u00b0 and rotate the right forearm and wrist so the glowing end leads, with the shaft within about 10\u00b0 of the line to the enemy. From the phone camera, the glowing head should be visible beyond the fist.",
+   "At 0.03 s, turn the hips about 10\u00b0 away from the enemy. By 0.07 s, unwind toward the enemy, take a short step with the left foot, bend the left knee another 15\u201320\u00b0, and lean the torso forward about 10\u00b0. Keep the right foot planted through contact.",
+   "From 0.07 to 0.17 s, keep the staff on target while the left shoulder reaches forward about 25\u00b0 and the wrist extends about 20\u00b0 to show the palm pushing after the shot. From 0.17 to 0.40 s, ease the hips back and lower the staff into a diagonal guard. Hold that guard through 0.50 s to remove the second dip."
+  ]
+ },
+ "castLeft": {
+  "readability": 4,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.07 s, drive the left shoulder 25\u201330\u00b0 forward toward the enemy and extend the left elbow about 45\u00b0 from its current bend. Tilt the wrist back 15\u201320\u00b0 so the palm faces the enemy and clears the hat and torso in the phone view.",
+   "From 0.03 to 0.07 s, plant the left foot about half a foot-length forward, bend the left knee another 15\u201320\u00b0, and pitch the hips and chest about 10\u00b0 into the step. Pull the right upper arm 25\u201330\u00b0 behind the torso and roll the right forearm about 30\u00b0 so the staff butt trails low behind the right hip and the crystal points forward above shoulder height.",
+   "At 0.10 s, hold the planted stance and let the left shoulder carry another 5\u201310\u00b0 forward. From 0.10 to 0.17 s, lower the left arm about 15\u00b0 into follow-through, then gradually bend the elbow and bring the staff upright by 0.40 s. Ease the hips back over both feet and remove the extra staff dip at 0.50\u20130.60 s."
+  ]
+ },
+ "raise": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 4,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.00\u20130.03 s, drop the pelvis about 0.2 studs, bend both knees another 25\u00b0, and hinge the chest 15\u00b0 forward at the hips. Keep the feet planted and roll the staff-hand forearm about 35\u00b0 inward to lay the shaft across the thighs.",
+   "At 0.07 s, straighten both knees about 20\u00b0 and lift both upper arms another 45\u00b0 at the shoulders so both hands clear the head in the phone view. Rotate the staff-hand forearm about 60\u00b0 to bring the shaft nearly horizontal above the hat, with the crystal toward the free-hand side. Make this the frost burst pose.",
+   "From 0.10\u20130.27 s, keep both hands overhead and rotate the staff-hand forearm about 45\u00b0 to bring the crystal up into a diagonal. Hold through 0.50 s, then ease both shoulders down about 65\u00b0 across 0.60\u20130.80 s as the staff returns to vertical. Let the knees soften about 10\u00b0 before settling."
+  ]
+ },
+ "slam": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, bring the free hand onto the upper shaft. Rotate the left shoulder about 35\u00b0 forward and 25\u00b0 inward, then bend the left elbow about 30\u00b0 more to close the grip. Keep the right hand lower on the shaft and raise both hands above the hat so the two-handed wind-up reads on the phone.",
+   "By 0.07 s, plant the staff butt on the ground in front of the lead foot. Pitch the hips about 20\u00b0 forward, bend the lead knee about 25\u00b0 more, and drive both shoulders down and forward about 35\u00b0. Keep both hands on the shaft and the crystal above the grip so the staff reads as a single diagonal pointing to the impact spot.",
+   "From 0.07 to 0.17 s, keep the staff butt planted and hinge the torso another 10\u00b0 forward as the elbows soften. From 0.27 to 0.60 s, ease the hips and knees back up, straighten the staff to vertical, and release the upper hand near the end. Spread the rise across those frames to remove the held crouch and sudden stand-up."
+  ]
+ }
+}

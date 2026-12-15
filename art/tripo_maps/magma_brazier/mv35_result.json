@@ -1,0 +1,33 @@
+{
+ "id": "magma_brazier",
+ "label": "mv35",
+ "tris": 3936,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.0,
+   "paint": 7.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 5.0,
+   "shape": 5.0,
+   "paint": 3.7,
+   "fit": 4.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The flame collapses to a needle at 135 and 315 degrees. Give it a low-poly core with a rounded cross-section and offset flame tongues so it keeps a clear silhouette through a full turn.",
+  "The bowl, coals, and pedestal merge into one orange-red mass at phone size. Darken the bowl to soot-stained bronze, cool the pedestal toward deep brick red, and reserve pale yellow for the hottest coals and flame core.",
+  "The front rune is the only bold dwarven detail, so the back and sides go generic. Add one broad, angular relief to the back and stamp a simple chisel mark into each side brace so repeated braziers keep their identity along the road.",
+  "The flame collapses to a needle at 135\u00b0 and 315\u00b0. Give it a low-poly core with triangular cross-section and offset the tips so it keeps a broad base from every approach.",
+  "The bowl, bands, and pedestal all sit in the same hot red-orange range. Paint the bowl and bands dark iron, keep the pedestal muted red stone, and reserve yellow-orange for the coals and flame.",
+  "The thick pedestal and large front diamond make it read like a shrine when repeated along the road. Narrow the pedestal, reduce the diamond to a shallow stamp, and keep the bowl wide so it leads the silhouette."
+ ],
+ "keep": true,
+ "replaces": "the code fire brazier"
+}

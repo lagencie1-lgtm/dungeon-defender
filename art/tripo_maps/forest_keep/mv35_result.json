@@ -1,0 +1,27 @@
+{
+ "id": "forest_keep",
+ "label": "mv35",
+ "tris": 11932,
+ "scores": {
+  "tripo": {
+   "phone": 5.3,
+   "shape": 4.3,
+   "paint": 5.0,
+   "fit": 5.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "A fused roof-and-foliage lump reads as a second turret in several views. Remove the stray roof geometry and restore one tall, tapered terracotta spire with clear space between its eaves and the oak canopy.",
+  "The keep reads as a green mound from the game camera. Lower the foreground canopy, expose more warm stone on the tower, and give the main arch one broad violet glow that survives at phone size above the treeline.",
+  "Yellow-green paint bleeds across stone, roof tiles, and leaves, flattening the materials. Repaint with clean boundaries, warm sandstone, deeper green canopy shadows, and broad, deliberate highlight strokes.",
+  "From several side angles, a false second roof melts into the canopy and breaks the keep\u2019s silhouette. Remove the extra roof geometry, rebuild one crisp spire, and open a visible gap between its eaves and the nearest treetop.",
+  "At the game\u2019s camera angle, the arches collapse into a dark notch and the violet glow disappears. Enlarge the main arch, give it a clean stone rim, and paint a broad violet glow on the recessed interior wall so it reads above the treeline.",
+  "Blotchy yellow-green paint makes the canopy, ivy, and hill run together. Repaint the trees in broad leaf clusters with golden tops and cool green undersides, then simplify the ivy into distinct trails that leave clear planes of warm stone exposed."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

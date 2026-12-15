@@ -433,6 +433,102 @@ step("equip baby dragon", function()
 	require(Server.PetService).Equip(player, "testdragon") -- and on the server, so the runs below have a pet
 end)
 
+-- Trading (Lemp 2026-12-10, shared/Trade.luau): a trade moves every thing exactly once, a replay after a crash
+-- never copies or loses anything, and the scam guards hold. Works on stand-in saves, not the player's own.
+step("trade: atomic swap, replay, guards", function()
+	local Trade = require(game:GetService("ReplicatedStorage").Shared.Trade)
+	local function save()
+		return { Pets = {}, Items = {}, Owned = { Skins = {}, Titles = { None = true } }, Equipped = { Title = "None",
+			Skins = {} }, Gear = {}, Wins = 3 }
+	end
+	local a, b = save(), save()
+	table.insert(a.Pets, { id = "tA1", kind = "Phoenix", level = 7, xp = 3, tier = 1, starlit = true })
+	table.insert(a.Pets, { id = "tA2", kind = "Slimey", level = 1, xp = 0 })
+	table.insert(b.Items, { id = "tB1", slot = "Weapon", base = "Longsword", rarity = 5, ilvl = 20, stats = { Power = 9 },
+		plus = 2, name = "Test Blade" })
+	a.Owned.Skins.CapeRed = true
+	a.Equipped.Skins.Cape = "CapeRed"
+	-- guards: team pets, worn gear, free and pass looks can't be offered
+	a.PetTeam = { "tA2" }
+	assert(not Trade.CanOffer(a, { Kind = "Pet", Id = "tA2" }), "a team pet could be offered")
+	a.PetTeam = {}
+	b.Gear = { Weapon = "tB1" }
+	assert(not Trade.CanOffer(b, { Kind = "Item", Id = "tB1" }), "worn gear could be offered")
+	b.Gear = {}
+	assert(not Trade.CanOffer(a, { Kind = "Look", Slot = "Titles", Id = "None" }), "the free title could be offered")
+	a.Owned.Skins.CapeVIP = true
+	assert(not Trade.CanOffer(a, { Kind = "Look", Slot = "Skins", Id = "CapeVIP" }), "the VIP pass cape could be offered")
+	assert(Trade.Clean({ Kind = "Gems", Id = "x" }) == nil, "gems could be offered")
+	-- the swap: Starlit Golden Phoenix + Red Cape for a +2 Legendary blade
+	local giveA = { { Kind = "Pet", Id = "tA1" }, { Kind = "Look", Slot = "Skins", Id = "CapeRed" } }
+	local giveB = { { Kind = "Item", Id = "tB1" } }
+	for _, asset in giveA do
+		assert(Trade.CanOffer(a, asset), "can't offer " .. Trade.Key(asset))
+	end
+	local snapsA, snapsB = {}, {}
+	for _, asset in giveA do
+		table.insert(snapsA, Trade.Snapshot(a, asset))
+	end
+	for _, asset in giveB do
+		table.insert(snapsB, Trade.Snapshot(b, asset))
+	end
+	assert(Trade.CanReceive(b, snapsA, giveB) and Trade.CanReceive(a, snapsB, giveA), "can't receive")
+	assert(Trade.ApplySide(a, "T1", giveA, snapsB), "side A didn't apply")
+	-- (the server "dies" here: B's save never got the trade. B joins again and replays its side from the ledger)
+	assert(Trade.ApplySide(b, "T1", giveB, snapsA), "side B didn't replay")
+	assert(not Trade.ApplySide(b, "T1", giveB, snapsA), "a second replay applied again")
+	assert(not Trade.ApplySide(a, "T1", giveA, snapsB), "a second apply applied again")
+	local function count(list, id)
+		local n = 0
+		for _, x in list do
+			if x.id == id then
+				n += 1
+			end
+		end
+		return n
+	end
+	assert(count(a.Pets, "tA1") == 0 and count(b.Pets, "tA1") == 1, "the Phoenix is not on exactly one side")
+	assert(count(b.Items, "tB1") == 0 and count(a.Items, "tB1") == 1, "the blade is not on exactly one side")
+	assert(b.Pets[1].starlit == true and b.Pets[1].tier == 1 and b.Pets[1].level == 7, "the Phoenix lost its form or level")
+	assert(a.Owned.Skins.CapeRed == nil and b.Owned.Skins.CapeRed == true, "the cape is not on exactly one side")
+	assert(a.Equipped.Skins.Cape == nil, "the giver still wears the traded cape")
+	assert(not Trade.CanReceive(b, { Trade.Snapshot(b, { Kind = "Look", Slot = "Skins", Id = "CapeRed" }) }, {}),
+		"a look could be received twice")
+	-- a full pet bag can't take more pets
+	local full = save()
+	for i = 1, Config.PetBagSize do
+		table.insert(full.Pets, { id = "f" .. i, kind = "Slimey", level = 1, xp = 0 })
+	end
+	assert(not Trade.CanReceive(full, { { Kind = "Pet", Id = "x", Data = { id = "x", kind = "Slimey" } } }, {}),
+		"a full pet bag took a pet")
+	-- value hint: a Starlit Golden Phoenix is worth far more than one Slimey
+	assert(Trade.Balance(Trade.Value(snapsA[1]), Trade.Value(Trade.Snapshot(a, { Kind = "Pet", Id = "tA2" })))
+		== "YouGiveMore", "the value hint can't see a lopsided trade")
+	log("trade guards and replay OK")
+end)
+
+-- the Collection Book: every pet has a page, numbers are unique and never move, forms get stamped
+step("collection book", function()
+	local Collection = require(game:GetService("ReplicatedStorage").Shared.Collection)
+	for kind in Config.Pets do
+		assert(Collection.ByKey["Pet:" .. kind], kind .. " has no page in the Collection Book (add it at the END of CreatureOrder)")
+	end
+	local seen = {}
+	for _, entry in Collection.Entries do
+		local n = entry.Section .. Collection.NumberText(entry)
+		assert(not seen[n], "two pages share " .. n)
+		seen[n] = true
+	end
+	assert(Collection.ByKey["Pet:Slimey"].Number == 1 and Collection.ByKey["Pet:VoidDrake"].Number == 12,
+		"creature numbers moved (players use them)")
+	local book = { Pets = { { id = "s1", kind = "Glowbug", tier = 2, starlit = true } } }
+	local new = Collection.Scan(book)
+	assert(#new == 2 and book.Book["Pet:Glowbug"].s and book.Book["Pet:Glowbug"].r, "a Starlit Rainbow didn't stamp both forms")
+	assert(#Collection.Scan(book) == 0, "a form was stamped twice")
+	assert(Config.StarlitChance > 0 and Config.StarlitChance <= 0.01, "the Starlit chance is off")
+	log("book pages", #Collection.Entries, "stamps", Collection.Count(book.Book))
+end)
+
 -- three pets walk with the hero: the lead and two helpers (slots opened for the test)
 step("pet team", function()
 	local PetService = require(Server.PetService)
@@ -1309,6 +1405,100 @@ step("rebirth and ascension", function()
 	hero.Level = Config.HeroMaxLevel
 	HeroService.AddXp(player, Config.AscensionXp * 2 + 5)
 	log("ascension points", player:GetAttribute("AscensionPoints"), "rebirths", player:GetAttribute("Rebirths"))
+end)
+
+-- hero moves (src/shared/HeroMoves.luau), checked as numbers (6A: joints under 110 degrees, limbs turn the short way,
+-- sword contact within 0.07 s of the press because the server hits at once). Shoulders may reach 180 (arm overhead).
+step("hero moves: joint limits, short way, contact time", function()
+	local HeroMoves = require(game:GetService("ReplicatedStorage").Shared.HeroMoves)
+	local JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist", "RHip", "RKnee",
+		"LHip", "LKnee" }
+	local problems = {}
+	for name, clip in HeroMoves.Clips do
+		local last = {}
+		-- (a keyframed clip, Tracks: each joint's keys checked in their own order, in the same key format)
+		local list = clip.Keys or {}
+		if clip.Tracks then
+			list = {}
+			for j, keys in clip.Tracks do
+				if table.find(JOINTS, j) then
+					for _, k in keys do
+						table.insert(list, { t = k[1], [j] = { k[2], k[3], k[4] } })
+					end
+				end
+			end
+			assert(type(clip.ContactAt) == "number", name .. ": a keyframed clip names its hit time (ContactAt)")
+			-- a keyed step (LStep / RStep: forward, right, up studs): a short step that never goes under the ground and
+			-- comes back home by the end of the move (the ready stance stands on the plant)
+			for _, field in { "LStep", "RStep" } do
+				local keys = clip.Tracks[field]
+				if keys then
+					for i, k in keys do
+						if math.abs(k[2] or 0) > 1.5 or math.abs(k[3] or 0) > 0.8 or (k[4] or 0) < 0 or (k[4] or 0) > 0.5 then
+							table.insert(problems, string.format("%s %s key %d steps too far (%s, %s, %s)", name, field, i,
+								tostring(k[2]), tostring(k[3]), tostring(k[4])))
+						end
+					end
+					local e = keys[#keys]
+					if math.abs(e[2] or 0) + math.abs(e[3] or 0) + math.abs(e[4] or 0) > 1e-3 or e[1] > (clip.Length or 0) - 0.05 then
+						table.insert(problems, string.format("%s %s does not come home before the move ends", name, field))
+					end
+				end
+			end
+		end
+		for i, key in list do
+			if not key.hold then
+				for _, j in JOINTS do
+					if clip.Tracks and not key[j] then
+						continue -- (each track key holds one joint)
+					end
+					local v = key[j] or { 0, 0, 0 }
+					local p = last[j] or { 0, 0, 0 }
+					for axis = 1, 3 do
+						local spin = j == "Root" and axis == 2 and name == "spin"
+						if not spin then
+							local limit = j:find("Shoulder") and 180 or 110
+							if math.abs(v[axis] or 0) > limit then
+								table.insert(problems, string.format("%s key %d %s axis %d is %d (over %d)", name, i, j, axis, v[axis], limit))
+							end
+							-- (a shoulder may swing forward from behind the back to overhead, -35 to 170 in the leap: the
+							-- keys blend as numbers, so the arm passes in front, never flips over the back)
+							local most = (j:find("Shoulder") and axis == 1) and 215 or 180
+							if math.abs((v[axis] or 0) - (p[axis] or 0)) > most then
+								table.insert(problems, string.format("%s key %d %s axis %d turns the long way", name, i, j, axis))
+							end
+						end
+					end
+					last[j] = v
+				end
+			end
+		end
+	end
+	for hero, moves in HeroMoves.Moves do
+		-- (melee only: a spell or an arrow leaves the hand later and flies)
+		if (hero == "Swordmaster" or hero == "Engineer") and type(moves.AttackReadyAt) == "table" then
+			for _, name in moves.AttackReadyAt do
+				local keys = HeroMoves.Clips[name].Keys or {}
+				local at = HeroMoves.Clips[name].ContactAt
+				if at and at > (HeroMoves.Clips[name].ContactBy or 0.07) + 1e-6 then
+					table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, at,
+						HeroMoves.Clips[name].ContactBy or 0.07))
+				end
+				-- (a clip may set ContactBy: the Swordmaster's finisher chop lands at 0.10 s so its overhead wind-up
+				-- shows, Lemp 2026-12-13; every other hit stays within 0.07)
+				local limit = HeroMoves.Clips[name].ContactBy or 0.07
+				for i, key in keys do
+					if key.hold and keys[i - 1] and keys[i - 1].t > limit + 1e-6 then
+						table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, keys[i - 1].t, limit))
+					end
+					if key.hold then
+						break
+					end
+				end
+			end
+		end
+	end
+	assert(#problems == 0, table.concat(problems, "; "))
 end)
 
 step("quests", function()

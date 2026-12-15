@@ -14,16 +14,20 @@ GearLooks.Slots = {
 }
 
 local rgb = Color3.fromRGB
+-- HelmScale (2026-12-13, coordinator: "make the Rimewarden and Brambleguard helms read bigger"): a set's own helm model
+-- is fitted to the head by its HEIGHT like the base model. The Brambleguard hood carries a shoulder cape and the
+-- Rimewarden crown tall ice spikes, so their part on the head came out small (crown width/height 1.31 against the base
+-- crown's 1.68; hood depth/height 0.57 against 0.80). Their own model is worn this much bigger.
 GearLooks.Sets = {
 	{ Id = "Brambleguard", Name = "Brambleguard", Finish = "Moss green and aged brass", Color = rgb(171, 222, 108), PaintTint = rgb(147, 194, 108),
 		Leather = rgb(68, 97, 57), Metal = rgb(162, 130, 72), Armor = "Tunic", Helm = "Hood",
-		Jewel = Enum.PartType.Ball, BootCuff = 0.28 },
+		Jewel = Enum.PartType.Ball, BootCuff = 0.28, HelmScale = 1.35 },
 	{ Id = "Cinderforge", Name = "Cinderforge", Finish = "Ember orange and hammered copper", Color = rgb(246, 150, 70), PaintTint = rgb(209, 133, 102),
 		Leather = rgb(88, 56, 47), Metal = rgb(180, 114, 69), Armor = "Chestplate", Helm = "Helm",
 		Jewel = Enum.PartType.Block, BootCuff = 0.42 },
 	{ Id = "Rimewarden", Name = "Rimewarden", Finish = "Ice blue and silver", Color = rgb(150, 227, 247), PaintTint = rgb(139, 191, 225),
 		Leather = rgb(63, 87, 111), Metal = rgb(161, 188, 196), Armor = "Mail", Helm = "Crown",
-		Jewel = Enum.PartType.Block, BootCuff = 0.36 },
+		Jewel = Enum.PartType.Block, BootCuff = 0.36, HelmScale = 1.3 },
 	{ Id = "Riftkeeper", Name = "Riftkeeper", Finish = "Amethyst and pale iron", Color = rgb(199, 160, 245), PaintTint = rgb(162, 132, 211),
 		Leather = rgb(81, 64, 112), Metal = rgb(169, 152, 197), Armor = "Chestplate", Helm = "Helm",
 		Jewel = Enum.PartType.Ball, BootCuff = 0.32 },

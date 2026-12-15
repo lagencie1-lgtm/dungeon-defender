@@ -73,6 +73,10 @@ Store.Skins = {
 	CapeVIP = { Target = "Cape", Name = "VIP Cape", Tier = "Rare", Price = 0, NotForSale = true,
 		Source = "Comes with the VIP pass (Shop > Robux)",
 		Primary = Color3.fromRGB(255, 200, 40), Accent = Color3.fromRGB(255, 255, 255) },
+	-- day 30 of the login calendar (Config.DailyCalendar): only earned by coming back 30 days in a row
+	CapeLoyal = { Target = "Cape", Name = "Loyal Guardian Cape", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = "Day 30 of the Rewards calendar",
+		Primary = Color3.fromRGB(120, 40, 150), Accent = Color3.fromRGB(255, 210, 90) },
 	-- season 1 rewards
 	CapeGoblin = { Target = "Cape", Name = "Goblin Hunter Cape", Tier = "Rare", Price = 0, NotForSale = true,
 		Primary = Color3.fromRGB(90, 160, 60), Accent = Color3.fromRGB(255, 60, 60) },

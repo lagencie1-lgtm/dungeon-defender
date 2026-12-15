@@ -1,0 +1,27 @@
+{
+ "id": "plaza_lighthouse",
+ "label": "mv35r2",
+ "tris": 11642,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "shape": 6.3,
+   "paint": 5.7,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At phone size, the lantern reads as dull amber glass, so the lighthouse loses its focal point. Paint a broad yellow-white glow across the center of the panes and keep the bronze uprights dark enough to read against it.",
+  "The tower turns into a plain cone from the back and loses the concept\u2019s asymmetry at the base. Restore the two squat barrels beside the door and add a second arched window one course higher, wrapping it toward the blank side.",
+  "The stone looks gray-pink and repetitive, which dulls the prop in a sunny harbor. Shift it toward warm sandstone, paint broad honey-colored highlights on the ledge and doorstep, and reserve the darkest browns for deep joints and recesses.",
+  "From the phone camera, the broad dome and brass rail overpower the dull amber glass. Paint a pale yellow center and a darker amber rim on each pane so the beacon reads as lit from every approach.",
+  "The tower loses its crafted character across the rear half of the turntable. Add a second, smaller arched window higher on the boardwalk-facing side and give its sill enough projection to read in profile.",
+  "The chalky pink-gray stone and dark mortar make the tower feel drab for a sunny harbor. Repaint the masonry in warm honey limestone with creamy top edges and softer ochre joints, concentrating the strongest contrast around the doorway and balcony."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

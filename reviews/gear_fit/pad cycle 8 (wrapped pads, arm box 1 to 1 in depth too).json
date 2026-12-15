@@ -1,0 +1,787 @@
+{
+ "Brambleguard": [
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [
+    "The hood opening sits a little wider around the face on some avatars."
+   ],
+   "armor_flaws": [
+    "The lower edge flares slightly away from the waist in side views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings look slightly loose on slimmer arms."
+   ],
+   "shoulders_flaws": [
+    "Some pads sit too far out, leaving visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 8,
+   "shoulders": 7,
+   "head_flaws": [
+    "The hood sits slightly loose behind the head on some avatars."
+   ],
+   "armor_flaws": [
+    "The lower edge flares slightly away from the waist in side views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Some bracer edges lift away from the forearms in close views."
+   ],
+   "shoulders_flaws": [
+    "Some caps sit outward from the upper arms, leaving a visible gap beneath the outer edge."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The outer plates sit slightly away from the forearms in close-up."
+   ],
+   "shoulders_flaws": [
+    "The caps sit slightly outboard on some avatars, leaving a small gap above the upper arm."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "In some front and angled views, the pads sit slightly outboard, leaving visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 7,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The guards stand away from the forearms along their outer edges."
+   ],
+   "shoulders_flaws": [
+    "The pads sit wide on some avatars, leaving visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [
+    "The helmet sits slightly high on some avatars, leaving a gap above the collar."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges sit slightly away from the upper arms, most visibly in the raised-arm pose."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "On the bottom-row avatar, the pads sit wide and leave visible gaps above the outer upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges sit slightly off the upper arms on some avatars, leaving visible gaps from the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The raised-arm view shows a gap between the right shoulder pad and the upper arm."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges flare away from the upper arms, leaving visible gaps in front and angled views."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Lanternwood": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges of the pads stand away from the upper arms on some avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 6,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "On some avatars, the pads sit too far out, leaving visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [
+    "The hood leaves a small gap around the cheeks on narrower heads."
+   ],
+   "armor_flaws": [
+    "The lower front edge stands slightly away from the waist in side views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The top rims sit slightly loose on slimmer forearms."
+   ],
+   "shoulders_flaws": [
+    "Some pads extend beyond the upper arms and leave visible gaps underneath, especially on the bottom avatar."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "On the second and fifth avatars, the pads flare past the upper arms and leave visible gaps beneath their outer edges."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 6,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Some pads sit too far out, leaving visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps show under the pads above the upper arms in some front views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [
+    "The lower side edges stand slightly away from the torso in the rear view."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings look slightly wide on the slimmer avatars."
+   ],
+   "shoulders_flaws": [
+    "On the slimmer avatars, the pads sit wide enough to leave visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps are visible beneath the outer edges of the pads in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The pads sit outward from the upper arms, leaving visible gaps on some avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps show beneath the pads at the outer upper arms in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Moonstone": [
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [
+    "The crown sits high and looks too narrow on the wider heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps show between the outer edges of the pads and the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Some close views show a small gap between the pads and the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [
+    "The crown sits high and looks too narrow on the taller, wider heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Some outer pad edges stand away from the upper arms, leaving visible gaps from the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [
+    "The crown sits high and looks narrow against the wider heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Visible gaps under the pads make them look raised off the upper arms in some front and attack views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [
+    "The crown sits slightly high on some heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Some views show small gaps between the pads and the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Rimewarden": [
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges sit away from the upper arms on slimmer avatars, leaving visible gaps from the side and rear."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps show between the pads and upper arms in some rear views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps show under the outer edges of the pads in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [
+    "The crown sits high on some heads, with slight gaps along the sides of the band."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs sit slightly loose around slimmer forearms."
+   ],
+   "shoulders_flaws": [
+    "The pads overhang narrower shoulders, leaving visible gaps above the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [
+    "The crown sits slightly high on some heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges lift away from the upper arms, leaving small visible gaps."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Cinderforge": [
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The outer edges of the pads stand slightly away from the upper arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 9,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The pads overhang the upper arms more on the broadest avatar."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 9,
+   "bracers": 10,
+   "shoulders": 9,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [
+    "The hilt sits slightly low in the right hand in the forearm close-up."
+   ],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The lower edges of the pads stand slightly away from the upper arms in the front close-ups."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 7,
+   "head_flaws": [
+    "The helmet sits slightly high on the smallest avatar."
+   ],
+   "armor_flaws": [
+    "The chestplate extends slightly past the sides of the narrowest torso."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The raised wrist shows a small gap at the cuff."
+   ],
+   "shoulders_flaws": [
+    "The pads overhang the upper arms, especially on the last avatar.",
+    "The raised-arm view shows a gap beneath the right pad."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "shoulders": 9,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The right cuff looks loose around the wrist in the raised-arm view, especially on the last avatar."
+   ],
+   "shoulders_flaws": [
+    "The pads on the last avatar overhang the upper arms in the front close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Suncrest": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps under the outer edges of the pads in rear views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "Small gaps are visible beneath the inner edges of the pads from behind."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The right wrist opening looks slightly oversized with the arm raised."
+   ],
+   "shoulders_flaws": [
+    "The outer edges of the pads sit slightly off the upper arms in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "shoulders": 8,
+   "head_flaws": [
+    "The crown sits slightly high on some heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings look slightly loose in the forearm close-up."
+   ],
+   "shoulders_flaws": [
+    "The lower edges of the pads stand away from the upper arms, especially in the rear view."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "shoulders": 8,
+   "head_flaws": [
+    "The crown sits high and looks narrow on the wider heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "shoulders_flaws": [
+    "The caps sit slightly out from the upper arms, leaving a visible gap at their lower edges."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Calibration": [
+  {
+   "head": 7,
+   "armor": 7,
+   "weapon": 9,
+   "bracers": 7,
+   "shoulders": 4,
+   "head_flaws": [
+    "The helmet fits loosely around smaller faces, leaving wide gaps along the sides of the face opening."
+   ],
+   "armor_flaws": [
+    "The chest plate extends past the torso on narrower avatars, leaving visible gaps near the arm openings."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The guards flare away from the wrists in close views, especially on thinner arms."
+   ],
+   "shoulders_flaws": [
+    "Both pads overhang the upper arms with visible gaps underneath.",
+    "The raised-arm view makes the right pad look detached from the shoulder."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 7,
+   "weapon": 10,
+   "bracers": 6,
+   "shoulders": 4,
+   "head_flaws": [
+    "Helmet sits slightly high on some heads"
+   ],
+   "armor_flaws": [
+    "Chest plate projects past the torso on slimmer avatars",
+    "Wide gaps at the arm openings"
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Guards are wider than the forearms and stand away from them in close views"
+   ],
+   "shoulders_flaws": [
+    "Pads overhang the upper arms with visible gaps underneath",
+    "Pads sit beside the shoulders on some avatars"
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 7,
+   "weapon": 10,
+   "bracers": 6,
+   "shoulders": 4,
+   "head_flaws": [
+    "The helmet sits wide around the smaller heads, leaving extra space beside the face."
+   ],
+   "armor_flaws": [
+    "The side edges stand away from narrower torsos, leaving gaps below the arms."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The guards look oversized on slimmer forearms and flare away from the wrists."
+   ],
+   "shoulders_flaws": [
+    "The pads project sideways with visible gaps above the upper arms, especially on narrower avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 8,
+   "weapon": 10,
+   "bracers": 8,
+   "shoulders": 5,
+   "head_flaws": [],
+   "armor_flaws": [
+    "Chest plate stands away from the torso near the arm openings."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Some guards project past the sides of the forearms near the wrists."
+   ],
+   "shoulders_flaws": [
+    "Pads extend past the upper arms, leaving visible gaps beneath them on several avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 6,
+   "weapon": 10,
+   "bracers": 6,
+   "shoulders": 4,
+   "head_flaws": [
+    "The helmet sits high around smaller heads, leaving extra space above the face."
+   ],
+   "armor_flaws": [
+    "The chest plate extends past the torso and leaves gaps at the sides on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The guards look oversized on slimmer forearms and leave visible gaps along their edges."
+   ],
+   "shoulders_flaws": [
+    "The pads project past the upper arms, leaving visible gaps beneath them in several views."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ]
+}

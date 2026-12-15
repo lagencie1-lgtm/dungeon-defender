@@ -1,0 +1,27 @@
+{
+ "id": "forest_rocks_a",
+ "label": "mv35",
+ "tris": 5848,
+ "scores": {
+  "tripo": {
+   "phone": 5.3,
+   "shape": 5.3,
+   "paint": 4.7,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The game camera reads one big boulder with a lump behind it. Rotate the cluster toward the 135\u00b0 turntable view and shift the smallest rock outward so all three stones read at phone size.",
+  "The moss hangs in swollen scallops, and the ferns collapse into spikes from the side. Break the moss edge into flatter, irregular patches and rebuild the ferns with fewer, broader leaves that hold their shape in profile.",
+  "The moss is blotchy mustard and the stone faces blur together. Repaint with olive shadow masses, selective golden highlights, and crisp warm-lit stone planes so the cluster stays legible against forest foliage and cliff faces.",
+  "At the gameplay angle, the tall boulder hides most of the other two, so the cluster reads as one lump. Rotate the placement so all three rocks show, then move the smallest rock forward until its silhouette holds up at phone size.",
+  "The moss hangs in swollen fingers and the ferns collapse into spikes from several sides. Rebuild the moss as low, overlapping mats that follow the rock planes, and give the ferns a few broad, curved fronds with clean tips.",
+  "Blurry yellow-green patches flatten the moss and the mauve stone looks muddy. Paint larger, deliberate color planes with golden moss tops, olive undersides, and warm sunlit stone faces over cool violet shadows."
+ ],
+ "keep": false,
+ "replaces": "the terrain's rock lumps"
+}

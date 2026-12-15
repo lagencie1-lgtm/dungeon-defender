@@ -10,3 +10,12 @@
 - 2026-12-07 16:37 Tripo rig biped (tripo spec), account: tripo1 (Studio/MCP), task 01a25121-be8a-71ec-869e-06c6e087a130 model 01a25122-1689-7c7b-9404-8b61e8e00c25 -> mv35_rigged.glb
 - monster judge mv35 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 8.7, 'shape': 7.0, 'style': 6.3}
 - monster judge t2m ['gpt-6.2-sol']: {'phone': 6.0, 'framing': 7.3, 'shape': 4.7, 'style': 5.0}
+- 2026-12-13 11:09 hero painting by gpt-6.2-sol
+- 2026-12-13 11:12 views sheet by gpt-6.2-sol
+- 2026-12-13 11:15 hero painting by gpt-6.2-sol
+- 2026-12-13 10:10 round 5 (coordinator: "Cliff Ogre club short"): hero + views by gpt-6.2-sol with a longer club (round5a/): the club still ended at the knee. Brief again: the club's head RESTS ON THE GROUND; hero by gpt-6.2-sol (hero_r5b.png): it does
+- 2026-12-13 10:17 Tripo hd v3.5 single image from hero_r5b.png, account: tripo1 (tripo2 has no credits), task 01a26ee8-5c0a-756e-9799-6745b53a6eb3
+- 2026-12-13 11:18 views sheet by gpt-6.2-sol (note: the long club's knobbly head rests on the ground beside the right foot in every panel)
+- 2026-12-13 10:20 model 01a26ee9-bb43-764b-94cb-a6f24edbbc64; Tripo rig biped (tripo spec), account: tripo1, task 01a26eea-f35a-7a67-befd-ed20fd56ed5c
+- 2026-12-13 11:22 A/B img5 vs mv35 [gpt-6.2-sol]: {'new': 35.3, 'old': 28.0}, new wins 3/3, keep=True
+- 2026-12-13 10:22 rigged (model 01a26eeb-1586-7a94-96ac-26ca2aec0d44) -> img5_rigged.glb

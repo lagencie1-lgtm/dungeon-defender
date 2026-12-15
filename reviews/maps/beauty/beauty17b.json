@@ -1,0 +1,81 @@
+{
+ "MagmaFortress": {
+  "mean": {
+   "ground": 4.5,
+   "landmarks": 4.5,
+   "edges": 3.0,
+   "foliage_props": 4.0,
+   "light": 4.0,
+   "colour": 5.0,
+   "readability": 5.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 5,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 5,
+     "overall": 4
+    },
+    "weakest": "Edges. Picture 3 makes the fortress look like a playset on a bare slab surrounded by scattered crystals and lava patches.",
+    "flaws": [
+     "Picture 3, along the top and right edges: broad stretches of rock and isolated lava patches give the perimeter no convincing cliff profile or sense of a world beyond it.",
+     "Pictures 2 and 5, to the right of the road: large brown surfaces rely on the same mottled texture, and the pale cobbles end in a hard seam.",
+     "Pictures 1 and 4, around the center walls: the flat gray coping and repeated brickwork make the fortress look assembled from stock wall pieces.",
+     "Pictures 1 and 5, along the build strips and portal approach: bright crystals, orange flames, and purple and gold figures compete at the same scale. On a phone, their silhouettes run together.",
+     "Picture 3, across the inner lanes and outer rim: the road stays nearly the same brightness through each turn, while distant crystals look as saturated as foreground ones. The lighting gives little sense of depth."
+    ],
+    "fixes": [
+     "Build a continuous basalt cliff rim with two or three stepped silhouettes behind it. Run the existing lava patches into a visible ravine at the map edge so they read as part of the same terrain.",
+     "Paint the road shoulders with a narrow band of broken cobbles and compacted ash. Add broad patches of cracked basalt to the bare ground in pictures 2 and 5, and keep the walkable road pale and continuous.",
+     "Give the portal approach one silhouette players can recognize from across the map. Frame the portal with a tall, split basalt arch with cooled lava seams, then repeat its angled stonework on the gate and wall caps.",
+     "Concentrate crystal clusters at fissures and wall bases. Dim the small fire props beside build pads and leave a strip of dark ground behind defender positions so figures have room to read.",
+     "Use cool overhead light to reveal the basalt faces, amber bounce near lava, and a thin layer of haze behind the outer cliffs. Let the portal cast a distinct violet pool across the final bend."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 5,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, along the top and right edges: the playable area ends in broad, dark rock slopes. The repeated red outcrops give little sense of a volcanic landscape continuing beyond the arena.",
+     "Picture 3, in the center: the two square enclosures have nearly identical silhouettes. Neither gives Magma Fortress a recognizable landmark at phone scale.",
+     "Picture 2, across the right half: the broad dirt shoulder has a repetitive mottled texture. The pale cobbles meet it at an abrupt seam that makes the lane look laid on top of the terrain.",
+     "Picture 4, around the central wall corner: the road, wall caps, and nearby units have similarly bright highlights. The turn has little shadow to separate those layers.",
+     "Picture 5, along the left edge of the road: glossy purple and orange figures compete with the lava and bright rock. Their silhouettes are hard to sort into enemies and defenders at a glance."
+    ],
+    "fixes": [
+     "Build a layered crater rim around the arena with large, uneven basalt silhouettes, a few distant lava falls, and a hazy far ridge visible from the lane.",
+     "Give the fortress one signature silhouette near the portal approach: a split basalt arch with iron braces and a lava channel at its base. Step down the surrounding walls so the arch reads from the overview.",
+     "Paint the cobbles in broad, irregular patches of soot and worn stone. Break up the road edge with half-buried stones, packed ash, and small banks of clinker where the road meets the slope.",
+     "Use a cool directional fill to shape the walls, add contact shadows at their bases, and confine the strongest orange bounce to surfaces close to lava.",
+     "Group crystals and rubble around fissures and wall bases. Keep the inside of bends clear, darken roadside accents, and reserve the strongest color accents for units and the portal."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty17b-MagmaFortress-hero.jpg",
+   "beauty17b-MagmaFortress-lane1.jpg",
+   "beauty17b-MagmaFortress-overview.jpg",
+   "beauty17b-MagmaFortress-lane4.jpg",
+   "beauty17b-MagmaFortress-lane7.jpg"
+  ]
+ }
+}

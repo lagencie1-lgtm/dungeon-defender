@@ -1,0 +1,27 @@
+{
+ "id": "forest_graves",
+ "label": "i35",
+ "tris": 9748,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "shape": 5.0,
+   "paint": 5.3,
+   "fit": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the gameplay camera, the right headstone turns edge-on and merges with a fence post, so the cluster reads as two graves. Rotate that stone toward the camera and move it forward until its pointed top has a clear silhouette.",
+  "The fence reads as melted wood, especially from behind where the lower rail disappears into a tall moss bank. Rebuild it with slimmer iron uprights, a distinct lower rail and clean openings, then lower the moss behind it.",
+  "The yellow-green paint smears across grass, stone and iron, flattening the materials at phone size. Paint broad olive shadow masses on the ground, confine bright moss to ledges and stone bases, and add two small violet flower clusters near the front.",
+  "At the gameplay angle, the right headstone turns edge-on and merges with a fence post, so only two graves read clearly. Turn its pointed face toward the camera and move it forward until its outline clears the post at phone size.",
+  "The side and rear views expose a rounded bank of turf that swallows the lower fence. Lower the bank, carry the posts down to the ground, and give the rails and pickets crisp edges and clean openings.",
+  "The ochre fence reads like wood, and the smeared yellow-green turf flattens the base. Paint the iron charcoal-brown with thin warm edge highlights, group the moss into distinct light and dark patches, and restore two small clusters of violet flowers along the front edge."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

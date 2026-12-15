@@ -1,0 +1,24 @@
+{
+ "id": "plaza_board",
+ "label": "mv35",
+ "scores": {
+  "phone": 6.0,
+  "shape": 7.0,
+  "paint": 6.0,
+  "fit": 7.3
+ },
+ "avg": 6.58,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "From the gameplay camera, the oversized front eave crowds the notices and makes the roof the first read. Shorten the overhang and lower the top two notices so all three read as separate shapes at 360 px.",
+  "The roof paint has cloudy pink patches, and the parchment goes gray under the eave. Repaint the shingles with broad, directional violet strokes and give the notices a warm ivory center with a clean lit edge.",
+  "The bell reads as a soft gold lump at phone size, and its hanger merges with the bracket from the side. Open a visible gap around the hanging loop and sharpen the flared rim and clapper silhouette.",
+  "From the gameplay camera, the roof overhang crowds the notices and the board reads like a tiny shelter. Pull the front eave back and lower the two upper notices so all three read at 360 px.",
+  "The post and roof cap swallow most of the bell from the left, while the end-on views collapse into a single upright. Extend the bell bracket just enough for the bell to break the silhouette in both front three-quarter views.",
+  "The roof washes out to pink, and the parchment goes gray under the eave. Paint broader violet planes with crisp lavender edges, warm the parchment to cream, and confine the darkest shading to the pins and paper folds."
+ ]
+}

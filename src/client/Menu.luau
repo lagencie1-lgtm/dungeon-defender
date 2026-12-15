@@ -59,6 +59,9 @@ if isTouch then
 	dock:GetPropertyChangedSignal("Visible"):Connect(function()
 		menuButton.Text = dock.Visible and "Close" or "Menu"
 	end)
+	-- the open dock's lower rows reach the thumbstick's resting place: the thumbstick and jump button hide while it
+	-- is open, so a tap there opens a screen and never walks the hero (device pass 2026-12-12)
+	Ui.hideTouchControlsWhileOpen(dock)
 end
 
 -- controllers: d-pad up puts the highlight on the first menu button (and opens the dock on a phone with a
@@ -102,6 +105,22 @@ Gamepad.OnBack(function()
 end)
 Gamepad.Hint(menuButton or dock, Enum.KeyCode.DPadUp, UDim2.new(1, -4, 0, 2))
 
+-- the Menu button's own dot (phones): on while any dock button has its dot on
+local dots = {}
+local menuDot = menuButton and make("Frame", { Name = "Dot", Size = UDim2.fromOffset(18, 18), Position = UDim2.new(1, -12, 0, -6),
+	BackgroundColor3 = Color3.fromRGB(255, 60, 60), Visible = false, ZIndex = 3, Parent = menuButton },
+	{ corner(9), make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5 }) })
+local function refreshMenuDot()
+	if not menuDot then
+		return
+	end
+	local any = false
+	for _, d in dots do
+		any = any or d.Visible
+	end
+	menuDot.Visible = any
+end
+
 -- adds a button. Returns the button and a red dot to show "something new"
 function Menu.Add(name, icon, order, color)
 	local b = make("TextButton", {
@@ -126,6 +145,10 @@ function Menu.Add(name, icon, order, color)
 		{ corner(8), make("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5 }) })
 	-- the test build presses menu buttons through this (scripts can't click)
 	make("BindableEvent", { Name = "Press", Parent = b })
+	-- phones: the closed dock's dots show on the Menu button, so "something to claim" is seen without opening it
+	-- (Lemp 2026-12-15: the rewards didn't show that there was something to get)
+	table.insert(dots, dot)
+	dot:GetPropertyChangedSignal("Visible"):Connect(refreshMenuDot)
 	local scale = make("UIScale", { Parent = b })
 	b.MouseEnter:Connect(function()
 		scale.Scale = 1.08
@@ -133,6 +156,32 @@ function Menu.Add(name, icon, order, color)
 	b.MouseLeave:Connect(function()
 		scale.Scale = 1
 	end)
+	if isTouch then
+		-- (the phone dock is a 4-wide grid: it grows a row when a 9th, 13th... button joins)
+		local count = 0
+		for _, child in dock:GetChildren() do
+			if child:IsA("GuiButton") then
+				count += 1
+			end
+		end
+		local rows = math.max(2, math.ceil(count / 4))
+		dock.Size = UDim2.fromOffset(4 * SIZE + 40, rows * SIZE + (rows - 1) * 8 + 16)
+	else
+		-- PC/console: one column holds 8 buttons inside a 720-high layout; from the 9th on it becomes two columns
+		local count = 0
+		for _, child in dock:GetChildren() do
+			if child:IsA("GuiButton") then
+				count += 1
+			end
+		end
+		local list = dock:FindFirstChildOfClass("UIListLayout")
+		if count > 8 and list then
+			list:Destroy()
+			make("UIGridLayout", { CellSize = UDim2.fromOffset(SIZE, SIZE), CellPadding = UDim2.fromOffset(8, 8),
+				FillDirectionMaxCells = 2, SortOrder = Enum.SortOrder.LayoutOrder, Parent = dock })
+			dock.Size = UDim2.fromOffset(2 * SIZE + 24, 0)
+		end
+	end
 	b.Activated:Connect(function()
 		if menuButton then
 			dock.Visible = false

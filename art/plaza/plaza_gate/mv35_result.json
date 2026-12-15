@@ -1,0 +1,27 @@
+{
+ "id": "plaza_gate",
+ "label": "mv35",
+ "tris": 11608,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "shape": 7.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From the gameplay camera, the left door fills too much of the opening and the right door reads as a sliver. Swing both leaves farther back against the towers and check at 360 px that the path reads as one continuous gap.",
+  "The arch is too deep front to back. From above it reads as a broad slab that competes with the two roofs. Shorten its depth and give the keystone a clearer taper to recover the concept's wedge-built curve.",
+  "The paint loses its focal points at phone size. The windows are pale, the ivy is muddy olive, and the stone faces blend together. Paint brighter amber window centers, separate the ivy into clean green light and shadow shapes, and concentrate warm highlights on the upper stone bevels.",
+  "From the gameplay camera, the broad left door and near tower squeeze the opening into a sliver. Swing both doors closer to the tower walls and widen the clear span until the exit reads at 360 px.",
+  "The stone looks uniformly peach, the ivy goes muddy olive, and the windows lose the concept\u2019s warm glow. Paint crisp honey highlights on upper stone edges, cooler shadows under the eaves and arch, and a bright amber core in each window.",
+  "The oversized center stone flattens the crown into a broad slab, while the side and rear views expose repetitive brick courses. Narrow the keystone into a distinct wedge, carry the arch seams over the top, and vary a few tower blocks along the outer edges."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

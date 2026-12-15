@@ -1,0 +1,3 @@
+MEASURE slashRight footslide 0.367 footlift 0.055 tipspeedpeak 0.0 at 0.000 contact -1.000
+MEASURE slashLeft footslide 0.357 footlift 0.042 tipspeedpeak 0.0 at 0.000 contact -1.000
+MEASURE chop footslide 0.431 footlift 0.047 tipspeedpeak 0.0 at 0.000 contact -1.000

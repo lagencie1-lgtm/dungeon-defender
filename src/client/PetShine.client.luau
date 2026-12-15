@@ -19,7 +19,33 @@ local function hueAt(t)
 	return hues[i + 1]:Lerp(hues[(i + 1) % #hues + 1], f)
 end
 
+-- Starlit pets (Collection Book ultra-rare, Config.StarlitChance): a few faint pale-blue motes drift up from the
+-- pet, about two a second, each under a second long. Small enough that you notice it only next to a normal pet.
+local function starlit(model)
+	local body = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
+	if not body or body:FindFirstChild("StarlitMotes") then
+		return
+	end
+	local motes = Instance.new("ParticleEmitter")
+	motes.Name = "StarlitMotes"
+	motes.Rate = 2
+	motes.Lifetime = NumberRange.new(0.7, 1.1)
+	motes.Speed = NumberRange.new(0.4, 0.8)
+	motes.SpreadAngle = Vector2.new(60, 60)
+	motes.EmissionDirection = Enum.NormalId.Top
+	motes.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, 0.14),
+		NumberSequenceKeypoint.new(1, 0) })
+	motes.Transparency = NumberSequence.new(0.25)
+	motes.Color = ColorSequence.new(Color3.fromRGB(205, 225, 255), Color3.fromRGB(150, 180, 255))
+	motes.LightEmission = 0.6
+	motes.LockedToPart = false
+	motes.Parent = body
+end
+
 local function watch(model)
+	if model:GetAttribute("PetStarlit") == true then
+		starlit(model)
+	end
 	if model:GetAttribute("PetTier") ~= 2 then
 		return
 	end

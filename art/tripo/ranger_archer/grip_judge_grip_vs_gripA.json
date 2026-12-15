@@ -1,0 +1,87 @@
+{
+ "new": "grip",
+ "old": "gripA",
+ "runs": [
+  {
+   "model": "gpt-6.2-sol",
+   "new": {
+    "grip": 9,
+    "draw": 8,
+    "clean": 10,
+    "look": 9
+   },
+   "old": {
+    "grip": 7,
+    "draw": 8,
+    "clean": 10,
+    "look": 8
+   },
+   "better": "new",
+   "flaws_new": [
+    "The thin string is hard to follow to the pulling hand."
+   ],
+   "flaws_old": [
+    "The bow looks like a straight stick from the front at rest, hiding the middle grip.",
+    "The thin string is hard to follow to the pulling hand."
+   ]
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "new": {
+    "grip": 8,
+    "draw": 8,
+    "clean": 9,
+    "look": 9
+   },
+   "old": {
+    "grip": 7,
+    "draw": 8,
+    "clean": 9,
+    "look": 8
+   },
+   "better": "new",
+   "flaws_new": [
+    "Side view hides the grip at rest",
+    "Drawn string is faint at phone size"
+   ],
+   "flaws_old": [
+    "Bow looks like a straight stick from the front at rest",
+    "Drawn string is faint at phone size"
+   ]
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "new": {
+    "grip": 8,
+    "draw": 8,
+    "clean": 9,
+    "look": 9
+   },
+   "old": {
+    "grip": 6,
+    "draw": 8,
+    "clean": 9,
+    "look": 8
+   },
+   "better": "new",
+   "flaws_new": [
+    "The closed grip is hard to see from the side.",
+    "The string is hard to follow from the front."
+   ],
+   "flaws_old": [
+    "At rest, the bow looks like a straight stick.",
+    "The string is hard to follow from the front."
+   ]
+  }
+ ],
+ "total_of_40": {
+  "new": 34.7,
+  "old": 32.0
+ },
+ "grip_of_10": {
+  "new": 8.3,
+  "old": 6.7
+ },
+ "new_wins": 3,
+ "keep": true
+}

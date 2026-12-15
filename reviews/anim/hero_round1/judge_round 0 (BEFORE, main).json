@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, rotate the chest about 15\u00b0 toward the sword side and lift the right elbow about 20\u00b0 outward from the ribs. Keep the fist just outside the right temple and the blade above the right shoulder so both clear the hair silhouette on the phone camera.",
+   "At 0.07 s, plant the left foot farther into the lunge, bend the left knee about 20\u00b0 more, and turn the pelvis about 25\u00b0 into the cut. Bring the right upper arm about 25\u00b0 across the chest and angle the blade about 25\u00b0 below horizontal so it reads clearly outside the torso at contact.",
+   "From 0.10 to 0.27 s, carry the right fist down to the outside of the left hip and pitch the blade another 20\u00b0 downward. From 0.27 to 0.50 s, ease the pelvis about 20\u00b0 back toward center and soften the left knee as the right elbow bends about 25\u00b0 to bring the sword into guard."
+  ]
+ },
+ "slashLeft": {
+  "readability": 4,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.00 s, load the backhand at the left hip. Rotate the pelvis about 15\u00b0 left and the chest another 15\u00b0 left, bend both knees about 20\u00b0, and bring the sword hand across to the left hip with the blade pointing diagonally down and clear of the legs in the phone view.",
+   "From 0.03 to 0.07 s, plant the right foot half a foot-length forward and to the right, bend the right knee another 15\u00b0, and turn the pelvis about 30\u00b0 right. Sweep the sword hand from the left hip across the ribs to the right, opening the right elbow about 25\u00b0. At 0.07 s, keep the blade 35\u201345\u00b0 above horizontal and clear of the head in the phone view.",
+   "Keep the contact pose through 0.10 s, then finish the sweep by 0.17 s. Carry the chest another 10\u00b0 right and lift the right upper arm about 15\u00b0, with the blade angled up and out. From 0.17 to 0.50 s, ease the chest back toward center, straighten the right knee about 15\u00b0, and bend the right elbow about 25\u00b0 into an upright guard."
+  ]
+ },
+ "chop": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, lift both upper arms about 25\u00b0 and bring the free forearm inward about 35\u00b0 so both hands close around the hilt above and just behind the head. Angle the blade about 30\u00b0 back from vertical so it clears the hair silhouette on the phone camera.",
+   "At 0.07 s, pitch the pelvis and chest forward about 15\u00b0, flex the lead hip about 20\u00b0 and the lead knee about 30\u00b0, and keep the rear foot planted. Drive both hands forward and down together, opening the elbows about 25\u00b0 so the blade points nearly straight out in front at contact. By 0.17 s, lower the hands toward the lead knee and carry the blade another 35\u201345\u00b0 down along the same plane.",
+   "From 0.27 to 0.60 s, ease out of the lunge over the full interval. Extend the lead knee about 30\u00b0 and bring the chest back about 15\u00b0 toward upright while bending both elbows about 20\u00b0 to draw the hilt in. Keep both hands on the hilt and ease the blade into a 40\u201345\u00b0 upward guard, then hold that angle through 0.70 s."
+  ]
+ }
+}

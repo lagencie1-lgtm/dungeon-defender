@@ -1,0 +1,27 @@
+{
+ "id": "plaza_lighthouse",
+ "label": "mv35",
+ "tris": 11796,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "shape": 6.0,
+   "paint": 5.7,
+   "fit": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At the game camera angle, the dome dominates and the dull amber panes read like painted panels. Trim the roof overhang slightly and paint a broad yellow-white glow across each pane, with a thin orange rim and dark mullions that stay legible on a phone.",
+  "The stone-filled rear doorway looks like an unfinished duplicate of the front entrance. Replace the rear arch and steps with continuous masonry and move the two small windows onto opposite flanks so players see a clear architectural feature as they walk around the tower.",
+  "The stone, roof and rail sit in the same muted orange range, making the landmark look muddy. Paint the masonry warm cream with cool lavender shadows, then give the brass a deeper base tone and crisp gold edge highlights so the lantern assembly stands out against the turquoise lake.",
+  "The lantern reads as dull amber glass at phone size. Paint a pale yellow core fading to saturated amber at the edges, and darken the mullions so the beacon pops from the boardwalk.",
+  "The blank arch on the back looks like an unfinished second entrance, and the two lit windows nearly vanish from the game camera. Remove the rear arch and rotate the windows around the tower so at least one reads clearly above the door from the boardwalk.",
+  "The stone, roof, and railing blend into one peach-orange mass. Paint the masonry in warm cream with cool violet-brown recesses, and give the brass roof and rail distinct golden edge highlights."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "plaza_lighthouse",
+ "label": "mv35r4",
+ "tris": 11802,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 6.7,
+   "paint": 5.7,
+   "fit": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The lantern reads as dull yellow glass at the gameplay angle. Give the panes a creamy gold center and amber edges, and darken the mullions so the beacon reads even in full sun.",
+  "The roof, rail, and balcony merge into one squat cap at the high camera angle. Raise the roof slightly to expose a taller band of glass, and open the gap under the rail so the crown stays readable as players circle it.",
+  "The masonry looks waxy and uniformly orange, with pale edge highlights that wash out the stonework. Paint broad honey and cream planes into selected blocks, reserve deep amber for the joints and overhangs, and keep the brightest highlights on a few sun-facing corners.",
+  "The lantern reads as dull olive glass at phone size. Paint a bright honey-yellow core with amber edges, and keep the bronze mullions dark enough to frame it.",
+  "The steep game camera makes the dome visually crowd out the beacon. Reduce the dome height slightly and raise the glazed band so the lighthouse silhouette stays distinct from the boardwalk.",
+  "The stone looks smooth and waxy, with nearly identical highlights on every course. Paint a few broad, angular planes per block, vary neighboring blocks within a warm sandstone palette, and reserve the brightest edge accents for the balcony and door arch."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

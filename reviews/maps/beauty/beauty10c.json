@@ -1,0 +1,81 @@
+{
+ "MagmaFortress": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 4.0,
+   "edges": 3.0,
+   "foliage_props": 4.0,
+   "light": 4.0,
+   "colour": 5.0,
+   "readability": 4.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, around the perimeter: a near-continuous ring of similar red crystals and dark rock makes the fortress feel boxed into an arena, with little sense of a volcanic landscape continuing beyond it.",
+     "Picture 5, at the portal bend: the portal is cropped to a sliver above the lane, and its magenta competes with the purple enemies. The destination has no clear silhouette from the approach.",
+     "Picture 2, along the first lane: the pale cobbles end abruptly against a broad expanse of mottled brown ground. The seam makes the road look laid on top of the terrain.",
+     "Picture 4, at the bend in the fortress wall: the lava, crystals and orange-yellow units all hit similar bright values. The front unit is easy to spot, but its silhouette and role are hard to parse at phone size.",
+     "Picture 1, across the channel from spawn: the low walls, square platforms and scattered glowing props crowd together at similar heights. There is no strong architectural silhouette to anchor the view."
+    ],
+    "fixes": [
+     "Break the crystal ring in the overview with terraces of dark basalt and two deep ravines. Put larger, simpler ridgelines beyond the ravines and soften them with ash haze to extend the world past the playfield.",
+     "Give the portal a tall split-basalt arch with a cool violet core and a dark rim. Angle the final stretch so the full arch is visible on approach and leave the ground around it quiet.",
+     "Edge the road with irregular curb stones, ash banks and half-buried cobbles. Keep the walking surface pale and even in value so the route holds together on a phone.",
+     "Cool the shadows and concentrate the strongest orange bounce along the lava banks. Dim crystals beside bends and reserve the brightest highlights for enemy heads and defender silhouettes.",
+     "Build one oversized fortress gatehouse opposite spawn, with a stepped basalt profile and a pair of tall iron supports. Cluster nearby props against its base and clear the space in front so the silhouette reads from spawn."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, along the top and right rim: the arena feels boxed in by a ring of similarly sized red outcrops against a dark wall. The cavern has little visible depth beyond the playfield.",
+     "Picture 5, at the portal approach: repeated brick piers and a cropped magenta shape leave the destination without a recognizable architectural silhouette.",
+     "Picture 2, on the right half: the broad brown ground reads as one mottled surface, and the pale cobbles end abruptly against it.",
+     "Picture 1, across the far lane: lava, crystals and units share the same bright orange-red values. The whole distance stays equally warm and bright, flattening the cavern and swallowing silhouettes.",
+     "Picture 4, around the central bend: a foreground wall hides part of the road, and the crowded gold and orange figures are hard to sort into enemies and defenders at phone size."
+    ],
+    "fixes": [
+     "Build two or three distinct tiers beyond the arena rim. Break the repeated outcrops into a few large basalt silhouettes and reveal deeper cavern walls through gaps, with progressively softer values and haze.",
+     "Frame the portal in a tall split-basalt arch with a clear opening and a restrained violet glow. Give the entry gate a broad, squat silhouette so the two ends are easy to tell apart in the overview.",
+     "Repaint the lane shoulders with chipped curb stones, ash gathered at wall bases and patches of dark volcanic gravel. Use a few large ground shapes that survive at phone size and keep the cobbled road continuous.",
+     "Use cool ambient light across the playable floor and confine strong orange light to the edges of lava channels. Darken crystals behind the lane and reserve the brightest highlights for a few focal points.",
+     "Lower the wall at the central bend, clear props from its inside corner and place defender pads visibly off the cobbles. Keep enemy silhouettes centered on the lighter road so direction of travel reads at a glance."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty10c-MagmaFortress-hero.jpg",
+   "beauty10c-MagmaFortress-lane1.jpg",
+   "beauty10c-MagmaFortress-overview.jpg",
+   "beauty10c-MagmaFortress-lane4.jpg",
+   "beauty10c-MagmaFortress-lane7.jpg"
+  ]
+ }
+}

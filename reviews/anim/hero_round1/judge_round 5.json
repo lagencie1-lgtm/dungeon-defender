@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 20\u00b0 and open the right elbow about 15\u00b0. Rotate the forearm about 20\u00b0 so the blade angles up and clears the hair in the phone view. Turn the chest about 15\u00b0 to the right over a right knee bent about 15\u00b0 to load the cut.",
+   "At 0.07 s, plant the left foot about half a boot length forward and bend the left knee another 20\u00b0. Turn the pelvis about 20\u00b0 toward the lead leg, let the chest follow about 15\u00b0, and open the right elbow about 20\u00b0 so the blade crosses in front of the ribs on a shallow downward diagonal. Hold that contact pose through 0.10 s.",
+   "At 0.17 s, bring the right upper arm another 20\u00b0 across the chest and lower the hand to the left hip, leaving the blade tip outside the lead knee. By 0.27 s, raise the right upper arm about 15\u00b0, flex the elbow about 25\u00b0, and straighten the lead knee about 10\u00b0. Ease the remaining lift into the upright guard from 0.40 to 0.50 s."
+  ]
+ },
+ "slashLeft": {
+  "readability": 5,
+  "weight": 3,
+  "arc": 5,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lower the sword hand to the left hip and flex both knees about 15\u00b0. By 0.07 s, plant the right foot half a foot-length forward and to the right, bend the right knee another 15\u00b0, and turn the pelvis 20\u00b0 toward the planted foot.",
+   "At 0.07 s, bring the right upper arm about 25\u00b0 inward from its wide finish and keep the hand in front of the sternum. Aim the blade about 35\u00b0 above horizontal across the body and check that the full blade clears the head silhouette in the phone view. Hold this contact pose through 0.10 s.",
+   "From 0.10 to 0.17 s, open the right shoulder about 30\u00b0 outward and extend the elbow about 20\u00b0 to finish high on the right. From 0.17 to 0.40 s, lower the upper arm about 25\u00b0 and ease the pelvis and front knee back toward guard so the whole body settles with the sword."
+  ]
+ },
+ "chop": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 5,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, lift the sword-side upper arm another 20\u00b0 and bring the free upper arm inward about 35\u00b0. Close the free hand around the lower hilt and keep both hands attached through recovery. Tilt the blade about 25\u00b0 back from vertical so it clears the head silhouette on the phone camera.",
+   "At 0.07 s, shift the pelvis toward the lead foot, deepen the lead knee bend by about 30\u00b0, and hinge the torso forward 15\u00b0 at the hips. Raise the joined hands from thigh height to lower chest height and aim the blade nearly horizontal straight ahead. Hold that contact pose through the impact freeze.",
+   "By 0.27 s, lower both upper arms about 25\u00b0 from contact and rotate the blade tip down another 40\u00b0 in the same forward plane. From 0.40 to 0.70 s, ease the lead knee and hip back toward guard as the elbows fold about 25\u00b0, spreading the blade rise across the recovery so it moves less between 0.50 and 0.60 s."
+  ]
+ }
+}

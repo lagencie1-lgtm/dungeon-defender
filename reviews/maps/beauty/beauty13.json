@@ -1,0 +1,160 @@
+{
+ "MagmaFortress": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 4.0,
+   "edges": 3.0,
+   "foliage_props": 4.0,
+   "light": 4.0,
+   "colour": 5.0,
+   "readability": 4.5,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 5,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, around the top and right perimeter, the terrain falls away into broad red patches and isolated crystal spikes. The fortress looks like a small board in a lava pit, with little sense of a cavern continuing beyond it.",
+     "Picture 1, at spawn, the timber roofs and square stone walls could belong to any medieval map. The lava channel has a stronger silhouette than the fortress itself.",
+     "Pictures 2 and 5, along the right side of the lane, pale cobbles meet a wide expanse of repetitive dark rock at a hard seam. The road looks laid over the terrain instead of built into it.",
+     "Picture 3, along the road and across the outer slopes, similar glowing crystals recur at similar sizes. The scattered highlights break up the route and leave the larger rock formations with little identity.",
+     "Pictures 4 and 5, at the bend and portal approach, orange and purple figures compete with equally bright scenery. On a phone, the lane is easy to find, but moving monsters and placed defenders take longer to distinguish."
+    ],
+    "fixes": [
+     "Frame the perimeter with overlapping basalt cliffs, distant lava falls and a cavern ceiling that fades into haze. Use the overview to check that the backdrop reads as continuous beyond the playfield.",
+     "Give the spawn and portal a shared fortress design in black basalt and forged iron. Build the portal into a tall split arch over a lava trench so it has a recognisable silhouette from both the approach and the overview.",
+     "Repaint the cobbles in broader value groups and blend their edges into the volcanic ground with cracked curbs, ash and basalt rubble. Keep the centre of the road consistently lighter through bends and junctions.",
+     "Concentrate the brightest crystals at a few fissures and vary each cluster with a dominant spire, smaller shards and dark rubble. Leave clear stretches beside the road for defender silhouettes.",
+     "Use cool directional light on the lane and restrict strong orange bounce to lava-facing surfaces. Tone down scenery highlights behind the fight and give monsters and defenders distinct silhouettes that hold up at phone scale."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3: The perimeter reads as a dark ring of rock and lava. There is no sense of distance or of a larger volcanic world beyond the arena.",
+     "Pictures 2 and 5: The bright cobbles eat into the silhouettes of yellow and orange units, while purple figures stand out whether they are enemies or defenders.",
+     "Pictures 1 and 3: The fortress identity gets lost among repeating walls, timber roofs and hairpin turns. The gate and portal have little visual weight from above.",
+     "Pictures 2 and 4: The road, gray masonry and red cracked ground meet in hard seams. Broad patches of repeated texture make the surfaces look stamped.",
+     "Pictures 3 and 5: Red crystal clusters repeat around the perimeter and near the portal at similar sizes and brightness, flattening the depth and pulling attention off the route."
+    ],
+    "fixes": [
+     "Build three layers beyond the playable rim with near black-basalt cliffs, a mid-distance lava gorge and a far caldera wall fading into smoky violet. Leave quiet stretches between the bright lava breaks.",
+     "Give the lane a continuous pale-gray value and a dark curb, soften blown-out pools of light, and use distinct ground footprints for defenders so kids can tell stationed units from moving enemies at phone size.",
+     "Make the route endpoints readable from the overview. Give the entry a chunky split-basalt gate and frame the portal in a tall broken arch silhouetted against darker rock.",
+     "Hand-paint broad patches of ash, soot and cooled lava into the ground. Add chipped paving and ash-filled seams where the road meets the rock, keeping the center strip clear.",
+     "Concentrate crystals around a few fissures, vary their silhouettes and heights, and leave open rock between clusters. Tone down decorative glow near the lane so units and the portal keep the strongest accents."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty13-MagmaFortress-hero.jpg",
+   "beauty13-MagmaFortress-lane1.jpg",
+   "beauty13-MagmaFortress-overview.jpg",
+   "beauty13-MagmaFortress-lane4.jpg",
+   "beauty13-MagmaFortress-lane7.jpg"
+  ]
+ },
+ "CursedForest": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 5.5,
+   "edges": 3.0,
+   "foliage_props": 4.5,
+   "light": 3.5,
+   "colour": 3.5,
+   "readability": 4.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 6,
+     "edges": 3,
+     "foliage_props": 5,
+     "light": 4,
+     "colour": 4,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, lower-left perimeter: the dense forest drops into a broad, nearly featureless green apron. The overhead view exposes the edge of the set.",
+     "Picture 4, right foreground: a bright canopy and crossing branches eat into the lane view. The yellow-green monster on the road and the orange figure beside it take too long to pick out on a phone.",
+     "Picture 2, lower-left bend: the smooth orange-brown road meets the grass in a wide, dark blur, while the pale masonry ends abruptly. The surfaces feel airbrushed rather than worn by traffic.",
+     "Pictures 1 and 3, across the forest: repeated lime-yellow crowns, orange trunks and pale stone all compete for attention. The brightest foliage pulls the eye away from the lane even in the overview.",
+     "Picture 5, portal approach: the pale arch, repeated bright-green plants and magenta glow compete in a tight space. The gateway has little visual buildup, and the portal's colour spills across most of the approach."
+    ],
+    "fixes": [
+     "Break up the exposed green perimeter with uneven terrain, dark understory and staggered tree groups. Fade the farthest trees into cool mist to give the overview a convincing sense of depth.",
+     "Clear the phone camera's sightlines along the road. Move the overhanging canopy at the mid-fight bend, keep lane dressing below monster height and give defender pads a consistent stone rim so stationary defenders read separately from enemies.",
+     "Repaint the lane with a continuous warm midtone and broad patches of packed earth. Add embedded stones at crossings and broken stone-to-grass transitions, keeping the road centre quiet enough for combat.",
+     "Push most foliage toward cooler, darker greens and group the bright leaves around a few landmarks. Use broad cool shadows and selective warm light on the road to separate it from the forest floor.",
+     "Give the portal gate a distinctive silhouette with a split keystone and roots gripping the piers. Darken the surrounding masonry and confine the strongest magenta glow to the opening so it reads as the lane's destination."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 3,
+     "colour": 3,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "colour",
+    "flaws": [
+     "Picture 4, at the lane bend: lime leaves, yellow-orange figures and purple props all compete for attention. At phone size, the figures are hard to pick out from the scenery.",
+     "Picture 3, along the lower edge: the forest gives way to a broad, smooth green apron. The change in texture makes the playable area look like a diorama sitting on a bare base.",
+     "Pictures 2 and 4, along the road shoulders: the smooth reddish dirt meets bright, repetitive gray masonry in hard seams. The blocks and dirt feel like separate surfaces placed side by side.",
+     "Pictures 1 and 2, around the spawn tower and lane walls: foliage, timber and stone all catch similarly bright highlights. The forest has little sense of canopy shade or depth.",
+     "Picture 5, at the portal approach: the gray arch and repeated stonework have a generic silhouette. The pink glow is doing most of the work of making the destination recognizable."
+    ],
+    "fixes": [
+     "Shift the canopy toward deep olive and cool teal, keep the road a pale warm clay, and save the brightest yellow-orange and violet for units and the portal. Darken and simplify the ground immediately behind the units.",
+     "Replace the bare green perimeter with uneven forest banks, staggered trunks and a cooler, softer treeline behind them. Let a few gaps show distant canopy so the forest reads as a place beyond the arena.",
+     "Paint worn footpaths into the road and taper its edges into leaf litter, exposed roots and partly buried stones. Keep the center of the route broad and low-detail so it reads on a phone.",
+     "Give the lane one clear direction of warm light through the canopy. Use broad pools of cool shade and soft contact shadows beneath the towers and walls to anchor them to the ground.",
+     "Rebuild the portal arch around two massive, crooked roots gripping a broken stone lintel. Clear the small props from its approach and keep the opening bold enough to recognize in the overview."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty13-CursedForest-hero.jpg",
+   "beauty13-CursedForest-lane1.jpg",
+   "beauty13-CursedForest-overview.jpg",
+   "beauty13-CursedForest-lane4.jpg",
+   "beauty13-CursedForest-lane7.jpg"
+  ]
+ }
+}

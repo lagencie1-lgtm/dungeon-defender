@@ -17,16 +17,29 @@ $out = Join-Path $root "tools\publish-build.rbxlx"
 if ($LASTEXITCODE -ne 0) { throw "rojo build failed" }
 & "$PSScriptRoot\check-terrain-packs.ps1" -PlaceFile $out
 
-$url = "https://apis.roblox.com/universes/v1/$($settings.universeId)/places/$($settings.placeId)/versions?versionType=Published"
-# Roblox sometimes answers "server is busy": try again a few times
-for ($try = 1; $try -le 6; $try++) {
-    try {
-        $result = Invoke-RestMethod -Method Post -Uri $url -InFile $out -ContentType "application/xml" -Headers @{ "x-api-key" = $key }
-        Write-Output "Published version $($result.versionNumber)"
-        exit 0
-    } catch {
-        Write-Output "Try $try failed: $($_.ErrorDetails.Message)"
-        if ($try -lt 6) { Start-Sleep -Seconds (30 * $try) }
-    }
+# the game's place first, then the Trading Plaza (same build: the code sees which place it runs in, server/Plaza.luau).
+# The Plaza's id: "plazaPlaceId" in publish.json, else Config.PlazaPlaceId in src/shared/Config.luau.
+$places = @($settings.placeId)
+$plaza = $settings.plazaPlaceId
+if (-not $plaza) {
+    $line = Select-String -Path (Join-Path $root "src\shared\Config.luau") -Pattern '^Config\.PlazaPlaceId = (\d+)' | Select-Object -First 1
+    if ($line) { $plaza = [int64]$line.Matches[0].Groups[1].Value }
 }
-throw "Publishing failed"
+if ($plaza -and $plaza -ne 0) { $places += $plaza }
+foreach ($placeId in $places) {
+    $url = "https://apis.roblox.com/universes/v1/$($settings.universeId)/places/$placeId/versions?versionType=Published"
+    $done = $false
+    # Roblox sometimes answers "server is busy": try again a few times
+    for ($try = 1; $try -le 6 -and -not $done; $try++) {
+        try {
+            $result = Invoke-RestMethod -Method Post -Uri $url -InFile $out -ContentType "application/xml" -Headers @{ "x-api-key" = $key }
+            Write-Output "Place $placeId published version $($result.versionNumber)"
+            $done = $true
+        } catch {
+            Write-Output "Place $placeId try $try failed: $($_.ErrorDetails.Message)"
+            if ($try -lt 6) { Start-Sleep -Seconds (30 * $try) }
+        }
+    }
+    if (-not $done) { throw "Publishing place $placeId failed" }
+}
+exit 0

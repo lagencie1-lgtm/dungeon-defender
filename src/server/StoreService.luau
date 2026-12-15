@@ -37,6 +37,11 @@ local function publish(player)
 	player:SetAttribute("BoostPetXpUntil", boosts.PetXp or 0)
 end
 
+-- shows the owned/equipped skins again (after a trade, TradeService)
+function StoreService.Refresh(player)
+	publish(player)
+end
+
 -- the skin a player wears for a target ("Ranger", "Cape"...), or nil
 function StoreService.SkinFor(player, target)
 	local profile = DataService.Get(player)

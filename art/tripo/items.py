@@ -96,16 +96,19 @@ for id, what, brief, rig, h in [
      "biped", 3.5),
     ("cliff_ogre", "Cliff Ogre, a slow heavy club-wielding giant",
      "A huge hulking ogre with grey-blue skin, a big belly, tiny head with an underbite and two tusks, a fur and "
-     "leather loincloth, iron arm bands. In its right hand a LONG KNOTTED WOODEN CLUB (plain brown timber, no metal, "
-     "no gems), almost as long as its leg, with a thick uneven knobbly end, hanging down outside the right leg. " + POSE,
+     "leather loincloth, iron arm bands. In its right hand a VERY LONG KNOTTED WOODEN CLUB (plain brown timber, no metal, "
+     "no gems), so LONG that its thick knobbly head RESTS ON THE GROUND beside its right foot (the club is longer than the ogre's whole leg, from fist to floor), with a thick uneven knobbly end, hanging down outside the right leg. " + POSE,
      "biped", 9.0),
-    ("thunder_roc", "Thunder Roc, the giant storm-bird boss of the Stormspire Cliffs",
-     "An enormous majestic adult storm eagle, a fearsome BOSS wearing storm-iron armour plates over its shoulders and chest feathers: very broad powerful shoulders, a deep proud chest, "
-     "dark blue and white feathers, a big heavy hooked golden beak, huge thick heavy golden talons, a fierce frowning brow, "
-     "a tall jagged storm crest of crackling storm-violet lightning feathers on its head, glowing electric-blue eyes, long wings with "
-     "small crackling lightning bolts at the wing tips. Not cute, not a chick: a giant imposing raptor with a SMALL head and "
-     "modest crest compared to a big deep chest, long broad wings spread LEVEL and wide (not upturned fans), the "
-     "beak nearly closed with a heavy hook, a stern frowning brow. " + WINGS, "avian", 14.0),
+    ("thunder_roc", "Thunder Roc, the giant storm monster boss of the Stormspire Cliffs",
+     # (2026-12-13, round 5: the eagle boss read as "just a big bird": a storm BEAST that only has a raptor's outline)
+     "A huge fantasy STORM BEAST boss, clearly a monster and not a real bird: a heavy armoured head like a horned "
+     "dragon-griffin with a short thick golden hooked beak, two big curved storm-iron horns and a jagged crest of "
+     "glowing violet lightning crystals; a massive deep chest and shoulders covered in dark slate-blue storm-iron "
+     "armour plates with glowing electric-blue rune cracks; feathers only as dark storm-cloud tufts at the neck; big "
+     "wings whose bony arms end in claws, the wing membranes made of dark thunder-cloud with crackling lightning veins "
+     "(not feathered); two thick clawed legs with heavy golden talons; a "
+     "short armoured tail ending in a lightning-crystal club; glowing electric-blue eyes under a fierce brow. Imposing, "
+     "chunky, kid-friendly menace. " + WINGS, "avian", 14.0),
     ("phantom", "Phantom, an invisible ghost of the Sunken Crypt (only special towers reveal it)",
      "A floating hooded ghost with a tattered pale teal-white cloak whose hem ends in three thin curling wisps that "
      "taper to sharp points (no legs, no blunt lobes), two glowing "
@@ -124,8 +127,8 @@ for id, what, brief, rig, h in [
     ("crypt_skeleton", "Crypt Skeleton, a skeleton warrior that gets back up once",
      "A chunky cartoon skeleton warrior, ivory bones, a cracked round skull with glowing green eye sockets, a dented "
      "rusty iron helmet, a torn dark-green tabard, a small round wooden shield strapped flat across its upper BACK, "
-     "and in its RIGHT HAND a short BROAD RUSTY SWORD (clearly visible, chunky blade) held pointing down beside its "
-     "shin. " + POSE, "biped", 5.0),
+     "and in its RIGHT HAND a BIG BROAD RUSTY SWORD (clearly visible, a chunky blade as long as its leg, wide "
+     "crossguard) held pointing down beside its leg, the tip just above the ground. " + POSE, "biped", 5.0),
     ("tomb_spider", "Tomb Spider, a big spider that webs towers",
      "A big low wide tomb spider, eight THICK legs, four on each side clearly spread out wide with staggered knees "
      "and feet, a low flat body (not tall) in cold dark slate-grey with dark purple only as small accents, a bone-white skull-like pattern on its abdomen, a cluster of glowing cold teal-green eyes, small fangs, fuzzy tufts on its legs. Standing on all eight legs "
@@ -205,9 +208,10 @@ SETS = [  # (Id, Finish from GearLooks, motif, helm kind, armour kind)
 ]
 SET_PIECES = ["sword_long", "sword_great", "sword_twin", "staff", "bow", "wrench"]
 GEAR_H = {"sword_long": 4.6, "sword_great": 6.6, "sword_twin": 3.4, "staff": 6.2, "bow": 4.6, "wrench": 3.4,
-          "helm": 1.8, "hood": 1.5, "crown": 0.75, "chestplate": 2.1, "tunic": 2.1, "mail": 2.3}
+          "helm": 1.8, "hood": 1.5, "crown": 0.75, "chestplate": 2.1, "tunic": 2.1, "mail": 2.3, "bracer": 0.8}
 for name, finish, motif, helm, armour in SETS:
-    for kind in SET_PIECES + [helm, armour]:
+    # (2026-12-14: + bracer, the set's forearm guard, art/tripo/armguards.py)
+    for kind in SET_PIECES + [helm, armour, "bracer"]:
         add(f"sets/{name}/{kind}", group="set", kind="gear", set=name, piece=kind, finish=finish, motif=motif,
             what=f"the {kind.replace('_', ' ')} of the {name} gear set ({finish}; {motif})", height=GEAR_H[kind],
             new=True)

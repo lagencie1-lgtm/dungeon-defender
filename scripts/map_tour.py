@@ -20,9 +20,15 @@ import time
 from ctypes import wintypes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = os.path.join(ROOT, "tools", "studio.lock")
+# the one shared Studio lock lives in the main checkout (worktrees take it too)
+LOCK = os.path.join("C:/Projekte/dungeon-defender", "tools", "studio.lock")
 OUT = os.path.join(ROOT, "reviews", "maps")
 NAME = "htd-film-pc-maptour" if "--pc" in sys.argv else "htd-film-phonehq-maptour"
+# --tour plazatour: the Trading Plaza tour (test/plazatour.project.json, stills in reviews/plaza)
+TOUR = sys.argv[sys.argv.index("--tour") + 1] if "--tour" in sys.argv else "maptour"
+if TOUR != "maptour":
+    OUT = os.path.join(ROOT, "reviews", TOUR.replace("tour", ""))
+    NAME = NAME.replace("maptour", TOUR)
 
 
 def arg(flag, default=None):
@@ -43,6 +49,29 @@ def window_title(part):
 
     user32.EnumWindows(each, 0)
     return found[0] if found else None
+
+
+def bring_front(part):
+    """Studio only draws its 3D view while it is the foreground window (2026-12-09: with another window in front the
+    whole take was one frozen frame). Windows lets a background process raise a window only after a key event, so a
+    bare Alt press and release goes first. Only for a PC nobody is using (--front)."""
+    user32 = ctypes.windll.user32
+    hits = []
+
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
+    def each(hwnd, _):
+        buf = ctypes.create_unicode_buffer(400)
+        user32.GetWindowTextW(hwnd, buf, 400)
+        if part in buf.value and user32.IsWindowVisible(hwnd):
+            hits.append(hwnd)
+        return True
+
+    user32.EnumWindows(each, 0)
+    if hits:
+        user32.keybd_event(0x12, 0, 0, 0)
+        user32.keybd_event(0x12, 0, 2, 0)
+        user32.ShowWindow(hits[0], 9)
+        user32.SetForegroundWindow(hits[0])
 
 
 def crop_view(im):
@@ -122,7 +151,7 @@ def main():
         os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
         work = os.path.join(ROOT, "tools", "maptour")
         os.makedirs(work, exist_ok=True)
-        project = os.path.join(ROOT, "test", "maptour.project.json")
+        project = os.path.join(ROOT, "test", TOUR + ".project.json")
         if src_root != ROOT:
             # the other copy's game code with this checkout's tour scripts
             shutil.copytree(os.path.join(ROOT, "test", "maptour"), os.path.join(src_root, "test", "maptour"), dirs_exist_ok=True)
@@ -172,6 +201,10 @@ def main():
             print("\n".join(l[-240:] for l in read().splitlines() if "rror" in l or "FILM" in l)[-3000:])
             raise SystemExit("the tour never started")
         title = window_title(NAME)
+        if "--front" in sys.argv:
+            bring_front(NAME)
+        # the mouse off the window: in the phone emulator it shows as a white touch dot over the view
+        ctypes.windll.user32.SetCursorPos(0, 0)
         clip = os.path.join(work, take + ".mp4")
         ffmpeg = glob.glob(os.path.join(ROOT, "tools", "ffmpeg", "*", "bin", "ffmpeg.exe"))[0]
         start_ms = int(time.time() * 1000)

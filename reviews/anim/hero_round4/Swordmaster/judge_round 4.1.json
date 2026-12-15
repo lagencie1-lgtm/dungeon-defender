@@ -1,0 +1,38 @@
+{
+ "slashRight": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 25\u00b0 and bend the right elbow another 20\u00b0. Roll the forearm about 20\u00b0 so the blade angles up over the right shoulder and the tip clears the hair silhouette on the phone camera.",
+   "At 0.07 s, plant the left foot about half a shoe length forward, bend the left knee another 20\u00b0, and turn the hips about 20\u00b0 toward the hero's left. Let the chest follow the hips and carry the right fist across the front of the ribs, with the blade pointing diagonally down and out past the left side.",
+   "From 0.10 to 0.17 s, bring the right upper arm another 15\u00b0 down and across the chest so the fist finishes beside the left hip. By 0.27 s, start unwinding the chest about 15\u00b0 toward guard and lifting the blade so the upright pose at 0.50 s feels like the end of a continuous recovery."
+  ]
+ },
+ "slashLeft": {
+  "readability": 6,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, coil the pelvis about 15\u00b0 toward the hero's left and add about 20\u00b0 of bend to the right knee. From 0.03 to 0.07 s, plant the right foot half a foot-length farther out to the hero's right and turn the pelvis about 25\u00b0 back toward that foot so the lunge drives the cut.",
+   "At 0.05\u20130.06 s, add a contact pose between the low wind-up and the high finish. Bring the right upper arm about 20\u00b0 forward and open the right elbow about 25\u00b0 so the fist clears the chest. Angle the right wrist so the blade points diagonally up at roughly 35\u00b0 in the front view, with the tip clear of the head in the phone view.",
+   "From 0.10 to 0.27 s, soften the raised sword arm by lowering the right upper arm about 25\u00b0 and bending the elbow another 20\u00b0. Keep the right knee bent through 0.17 s, then ease it about 15\u00b0 straighter by 0.40 s as the sword returns to guard."
+  ]
+ },
+ "chop": {
+  "readability": 6,
+  "weight": 5,
+  "arc": 5,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03\u20130.07 s, raise both upper arms about 20\u00b0 and bend both elbows another 20\u201325\u00b0. Bring the off hand onto the hilt below the lead hand and carry both hands just behind the crown, with the blade angled back about 30\u00b0 from vertical.",
+   "At 0.10 s, drive the pelvis forward over the lead foot and down. Bend the lead knee another 25\u00b0, extend the rear knee about 15\u00b0, and pitch the chest forward about 15\u00b0. Bring both elbows forward together so the blade points straight ahead at contact, roughly level, before continuing downward.",
+   "At 0.17\u20130.27 s, lower both hands in front of the lead thigh and pitch the blade about 35\u201345\u00b0 below horizontal so the tip stays visible in the phone view. From 0.27\u20130.60 s, ease the lead knee toward extension by about 20\u00b0 and lift the hilt gradually into a two-handed diagonal guard, with no sudden wrist turn."
+  ]
+ }
+}

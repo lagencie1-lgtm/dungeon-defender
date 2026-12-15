@@ -1,0 +1,7 @@
+{
+ "id": "ranger_archer",
+ "label": "split",
+ "tris": 20222,
+ "kit": "split.fbx: Head, Body, ArmL, ArmR, Bow, Quiver",
+ "live": true
+}

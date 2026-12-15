@@ -337,9 +337,18 @@ function Keep.Build(hub, c, ctx)
 
 	-- the trophy board (MapBuilder.UpdateTrophies writes onto TrophyWall.Board.Text)
 	local trophyAt = c + HubLayout.Trophies
-	local wall = ctx.part({ Name = "TrophyWall", Size = Vector3.new(14, 10, 0.6),
-		CFrame = CFrame.lookAt(trophyAt + Vector3.new(0, 6, 0), flat(c) + Vector3.new(0, 6, 0)), Color = WOOD,
-		Material = Enum.Material.WoodPlanks, Parent = hub })
+	local boardSize = HubLayout.TrophySize
+	local boardMid = trophyAt + Vector3.new(0, HubLayout.TrophyLift + boardSize.Y / 2, 0)
+	local boardCf = CFrame.lookAt(boardMid, Vector3.new(spawnAt.X, boardMid.Y, spawnAt.Z))
+	local wall = ctx.part({ Name = "TrophyWall", Size = Vector3.new(boardSize.X, boardSize.Y, 0.6), CFrame = boardCf,
+		Color = WOOD, Material = Enum.Material.WoodPlanks, Parent = hub })
+	-- two posts carry it, so it never floats
+	local postHeight = HubLayout.TrophyLift + boardSize.Y + 0.6
+	for _, side in { -1, 1 } do
+		local post = boardCf * CFrame.new(side * (boardSize.X / 2 + 0.4), trophyAt.Y + postHeight / 2 - boardMid.Y, 0)
+		ctx.part({ Name = "TrophyPost", Size = Vector3.new(0.8, postHeight, 0.8), CFrame = post, Color = WOOD,
+			Material = Enum.Material.Wood, Parent = hub })
+	end
 	local surface = Instance.new("SurfaceGui")
 	surface.Name = "Board"
 	surface.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud

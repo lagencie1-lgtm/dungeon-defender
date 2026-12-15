@@ -24,8 +24,8 @@ while player:GetAttribute("TutorialDone") == nil and waited < 20 do
 	task.wait(0.5)
 	waited += 0.5
 end
-if player:GetAttribute("TutorialDone") ~= false then
-	return
+if player:GetAttribute("TutorialDone") ~= false or ReplicatedStorage:GetAttribute("IsPlaza") == true then
+	return -- (the Trading Plaza has no runs: the first run's steps wait for the Outpost)
 end
 
 local Gamepad = Ui.Gamepad

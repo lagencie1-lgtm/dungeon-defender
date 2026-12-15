@@ -1,0 +1,27 @@
+{
+ "id": "plaza_counter",
+ "label": "mv35",
+ "tris": 7540,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 7.0,
+   "paint": 5.7,
+   "fit": 7.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "At the game camera angle, the scale blends into the orange countertop and the pans read like shallow plates. Brighten the brass toward yellow, darken the pan interiors, and open up the gaps between the pans and the center post.",
+  "The end-on silhouette is a heavy stack of stone and timber, with the scale partly hidden behind the posts. Taper the stone feet inward and lower the rope-wrapped post tops slightly so more of the scale stays visible as players walk around it.",
+  "The broad wood faces look airbrushed, and the dark seams under the counter read as smudges. Paint a few broad grain strokes that follow each board, add crisp wear to selected edges, and keep the deepest shadows tight to the joints.",
+  "At the game camera angle, the far pan blends into the countertop and the near pan overlaps the stem. Widen the beam slightly, lift both pans clear of the deck, and darken their interiors so the balance reads at phone size.",
+  "The counter reads as a solid chest from the end views, and the tall corner posts crowd the scale. Lower the post caps and recess the wood between the end supports so the top, posts, and stone footing read as distinct shapes.",
+  "The gold reads as pale orange, the stone as beige, and the wood has broad, muddy shading. Give the scale crisp yellow-gold rim strokes over amber shadows, cool the stone shadows, and paint a few long grain strokes that follow individual boards."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

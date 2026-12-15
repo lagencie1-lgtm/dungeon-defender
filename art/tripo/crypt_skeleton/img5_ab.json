@@ -1,0 +1,38 @@
+{
+ "id": "crypt_skeleton",
+ "new": "img5",
+ "old": "mv35",
+ "complaint": "The Crypt Skeleton has no sword (it is too small to see)",
+ "scores": {
+  "new": {
+   "phone": 9.0,
+   "shape": 9.0,
+   "style": 9.0,
+   "fix": 10.0
+  },
+  "old": {
+   "phone": 7.3,
+   "shape": 7.7,
+   "style": 9.0,
+   "fix": 5.3
+  }
+ },
+ "totals": {
+  "new": 37.0,
+  "old": 29.3
+ },
+ "new_wins": "3/3",
+ "keep": true,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "A: The shield is nearly edge-on and looks like a narrow metal strip.",
+  "B: The short, downward-pointing blade reads more like a dagger and is easy to miss at a glance.",
+  "A: The short, lowered blade can read as a dagger at phone size. Its rusty color blends into the hilt, and the helmet hides part of the face.",
+  "B: The shield is nearly edge-on, so it can read as a strip of metal behind the shoulder.",
+  "A: The rusty blade and guard are close in color, so the guard can blend into the blade at phone size.",
+  "B: The short, downward-pointing blade sits close to the leg and can read as a dagger at a glance."
+ ],
+ "kit": "KIT img5 tris 19624 texture (4096, 4096) scale 5.0 size (2.267, 3.999, 5.0)"
+}

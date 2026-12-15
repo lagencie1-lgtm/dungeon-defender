@@ -1,0 +1,33 @@
+{
+ "id": "cave_lantern",
+ "label": "mv35",
+ "tris": 3818,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.7,
+   "paint": 7.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 5.3,
+   "shape": 3.3,
+   "paint": 4.0,
+   "fit": 4.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "One side of the lantern reads as a dark blank panel. Give it the same amber glass and broad painted highlight as the other sides, with the frame kept dark.",
+  "The orange timber competes with the lantern for attention. Shift the wood toward warm brown, soften the brightest bevels, and reserve pale gold for the glass.",
+  "The bulky magenta rock pile will look repetitive along the road and reads more like candy than cave stone. Tuck two or three muted violet rocks around the post and add a single small angular crystal shard.",
+  "One lantern pane reads like a solid plum panel in the rear three-quarter views. Give all four panes a warm amber center with darker glass at the edges so the light reads from either direction along the road.",
+  "The vivid orange timber and pink rocks compete with the flame. Shift the wood toward warm chestnut and the rocks toward muted violet, reserving the brightest yellows for the lantern.",
+  "The rock pile is bulky for a prop repeated along a narrow road. Sink the smaller stones into the cave floor and keep two or three larger shapes tight to the post so the lane edge stays clear on phones."
+ ],
+ "keep": true,
+ "replaces": "the thin lamp posts"
+}

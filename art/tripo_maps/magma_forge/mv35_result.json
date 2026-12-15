@@ -1,0 +1,33 @@
+{
+ "id": "magma_forge",
+ "label": "mv35",
+ "tris": 11854,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 8.0,
+   "paint": 7.7,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 4.0,
+   "shape": 3.0,
+   "paint": 3.3,
+   "fit": 4.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The slag stops at a stubby doorstep, so the forge has no visible connection to the river. Extend the molten spill into a recessed stone channel that joins the map's slag run.",
+  "The pale, flat disk inside the chimney reads as a plug from the game camera. Recess it into a dark flue and paint a thin ember glow along the inner wall.",
+  "The rear and left views fall back to generic brick walls. Add a broad, dark iron cleanout hatch above the rear steps and a pair of chunky stone vents on the left wall, sized to read on a phone.",
+  "The slag run reads as a glowing doorstep. Extend it into a broad stone-lined channel that visibly carries molten slag from the furnace mouth to the river.",
+  "The gold chimney rim and braces compete with the fire at phone size. Repaint the upper trim in darker, soot-stained bronze and reserve the brightest yellow for the fire and fresh slag.",
+  "From behind, the forge reads as a generic brick tower with steps that lead into a wall. Replace the steps with a projecting iron cleanout hatch and a chunky stone frame that breaks the rear silhouette."
+ ],
+ "keep": true,
+ "replaces": "the code furnace"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "plaza_lantern",
+ "label": "mv35",
+ "tris": 5968,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 5.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The hollow crown reads as an open barrel from the game camera. Fill it with a solid, slightly irregular end-grain cap with two bold growth rings and a few deep splits.",
+  "The lantern and hook disappear behind the post or merge with it in several turns. Extend the hook just enough to open a clear gap at the gameplay angle, then rotate the placed posts so the lantern projects toward the water and stays visible from the boardwalk camera.",
+  "The glass looks cloudy yellow-green beside the brass, so the lit lantern loses its focal point at phone size. Paint a broad pale-gold center with amber edges and deepen the bronze around the panes to keep the glow readable in daylight.",
+  "The post reads as a hollow barrel from the gameplay camera. Cap it flush with an irregular end-grain face and paint two broad growth rings so it reads as a solid timber.",
+  "The lantern disappears behind the post around 90\u00b0 and merges with the rope around 270\u00b0. Extend the bracket slightly, raise the lantern clear of the rope, and rotate boardwalk placements so the gameplay camera sees a gap between the lamp and post.",
+  "The cloudy yellow glass and orange-brown metal blend into the timber at phone size. Paint a clean pale-gold center in each pane, deepen the bronze frame, and cool the iron bracket so all three materials stay distinct in daylight."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

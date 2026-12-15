@@ -1,0 +1,24 @@
+{
+ "id": "plaza_crates",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.7,
+  "shape": 6.0,
+  "paint": 6.0,
+  "fit": 7.0
+ },
+ "avg": 6.67,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "The barrels look unfinished as the pile rotates. The upright barrel reads as an open tub, and the back of the sideways barrel looks like a smooth cap. Give both visible ends recessed plank heads with broad seams and a clearly defined wooden rim.",
+  "From the side and rear, the pile collapses into a tall crate stack with a barrel stuck to it. Shift the sideways barrel outward and angle it away from the stack to give the pile a wider base and a clearer stepped silhouette.",
+  "The broad orange faces look airbrushed, and the brown metal corners blend into the wood. Paint a few broad grain strokes and chipped edges into the timber, then cool the iron and sharpen its bevel highlights so the materials separate at phone size.",
+  "The stack reads as a narrow tower from the game camera. Lower the top crate slightly and move the sideways barrel and rope outward to recover the concept's broad, stepped silhouette and keep each piece readable at phone size.",
+  "The sideways barrel's rear end looks like a rounded plug in the turntable. Give it a flat, recessed plank head with a continuous stave rim, then check the silhouette and shading from 180\u00b0 through 270\u00b0.",
+  "The wood reads as smooth orange and the iron as soft brown. Paint a few broad grain strokes and sharper golden edge highlights on the wood, then cool and darken the iron faces and give their bevels a thin highlight."
+ ]
+}

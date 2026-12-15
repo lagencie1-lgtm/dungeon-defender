@@ -1,42 +1,42 @@
 {
  "iphone_se": [
-  6,
-  "Run screen clear: the run bar sits in Roblox's top band; every button big enough; Pets and Backpack small print still hard"
+  7,
+  "Every screen opens, fits and is tappable; Heroes, Maps and Season fixed; card and trade-item text still about 7 px, trade item names cut"
  ],
  "iphone_new": [
   7,
-  "Roomy and clean, the road ahead is free in a run; only the Pets panel's small print stays tiny"
+  "Roomy, road ahead clear in a run; same small print on hero and pet cards, trade item names cut"
  ],
  "android_old": [
-  6,
-  "Smallest screen (280 px under Roblox's bar): all taps 36-44 px now, but panels are dense and captions tiny"
+  7,
+  "Smallest screen, yet no tap, thumb or road problems left; panels dense, the defender card touches the defender bar and Jump"
  ],
  "android_new": [
-  6,
-  "Studio's S25 Ultra preset is as small as the A06 (685x338): same as the cheap Android"
+  7,
+  "Studio's S25 Ultra preset is as small as the A06: same result as the cheap Android"
  ],
  "ipad_old": [
   8,
-  "Readable, nothing cut, thumbs free; panels leave the lobby buttons peeking out below"
+  "Readable and roomy, goal line fits, nothing on the thumbs; only trade item names cut"
  ],
  "ipad_pro": [
   8,
-  "Big and clear; the HUD stops growing at 1.3x so there is a lot of empty screen"
+  "Big and clear; the HUD stops growing at 1.3x so there is empty screen; trade item names cut"
  ],
  "xbox_1080": [
   7,
-  "Inside the TV-safe frame, the road ahead free (bar in the corner), badges on every action; panel text small from the sofa"
+  "All checks pass except trade names; gamepad test passes on a rerun (one flaky round); captions small from the sofa"
  ],
  "xbox_4k": [
   7,
   "Same as the Xbox at 1080 with PlayStation button names; a real 4K screen could not be emulated"
  ],
  "tv_touch": [
-  6,
-  "Works, but on a big touch TV the HUD is small in the corners (it stops at 1.3x)"
+  7,
+  "Works with touch, nothing cut; on a big TV the HUD is small in the corners (stops at 1.3x)"
  ],
  "pc_laptop": [
-  7,
-  "Clean at 1365x768 with the road ahead free; ability names sit under their icons, item descriptions are small"
+  8,
+  "Clean at 1365x768, road ahead free, Plaza clean; only trade item names cut"
  ]
 }

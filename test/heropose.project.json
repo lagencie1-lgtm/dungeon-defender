@@ -1,0 +1,22 @@
+{
+  "name": "htd-heropose",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "../src/shared" },
+      "AnimCue": { "$className": "RemoteEvent" },
+      "HeroPoseTest": { "$className": "Folder", "$attributes": { "Hold": 1.6 } }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "../src/server" },
+      "AnimServer": { "$path": "anim/Anim.server.luau" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "../src/client" },
+        "HeroPoseClient": { "$path": "heropose/HeroPose.client.luau" }
+      }
+    },
+    "MaterialService": { "$path": "../src/materials" }
+  }
+}

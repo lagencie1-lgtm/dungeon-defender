@@ -1,0 +1,27 @@
+{
+ "id": "forest_rocks_b",
+ "label": "mv35",
+ "tris": 5846,
+ "scores": {
+  "tripo": {
+   "phone": 5.7,
+   "shape": 6.3,
+   "paint": 5.7,
+   "fit": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The phone camera shows the plain back and hides the orange mushrooms and ivy. Rotate the prop toward the mushroom-facing three-quarter view and tune the yaw in-game until the caps read as separate shapes at 360 px.",
+  "The back and narrow side views lose the concept's strong slab-over-boulders silhouette. Pull one base boulder outward, sharpen the main slab's shoulder, and deepen the notch where they meet so the forms stay distinct around the turntable.",
+  "The stone looks dusty pink and the moss reads as jagged yellow sheets. Paint broad warm peach light planes and cooler violet shadow planes, then group the moss into rounded olive clumps with selective gold highlights.",
+  "The game camera shows the plain back and hides the orange mushrooms and ivy, the prop's most distinctive details. Rotate the default placement about 180 degrees to face the camera with the side shown in frame 08.",
+  "From the side, the two base rocks merge into the slab and the silhouette reads as one lumpy mass. Stagger the base rocks in depth and cut a broad notch into one shoulder so the profile has a distinct step.",
+  "The stone's patchy pink shading softens the fracture, and the moss reads as mustard-colored sheets with jagged edges. Paint three broad stone values, keep the darkest accents inside the main crack, and regroup the moss into rounded olive clumps with gold tips."
+ ],
+ "keep": false,
+ "replaces": "the terrain's rock lumps"
+}

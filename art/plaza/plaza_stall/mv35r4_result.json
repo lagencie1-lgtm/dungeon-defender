@@ -1,0 +1,27 @@
+{
+ "id": "plaza_stall",
+ "label": "mv35r4",
+ "tris": 11386,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "shape": 5.7,
+   "paint": 6.3,
+   "fit": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The game camera shows the plain roof edge and two rails across the counter opening, so the stall reads like a rack and displayed items will be easy to miss. Put the scalloped valance and a broad, unobstructed display counter on the boardwalk-facing side. Keep the two shelves behind the goods.",
+  "The tall, steep canopy dominates the phone view, and the turntable shows competing counter shapes on opposite sides. Lower the high roof posts, soften the pitch, and give the stall one continuous stone base with a single projecting sales counter. Tuck the stacked crates tight against one side.",
+  "Cream highlights wash out the timber edges, while the shelf undersides and lantern fall into gray-brown shadow. Paint broader honey-colored wood planes with sparse grain, use warm umber under the shelves, and give the lantern a clear amber center that holds up at phone size.",
+  "The phone view favors the rail side and hides the scalloped valance, the stall's most distinctive shape. Rotate the boardwalk placement so the lantern and scallops face the game camera at a three-quarter angle.",
+  "The skinny rails, shelves, and inner crate overlap into a busy grid that makes the display bay hard to read. Drop the upper rail, move the inner crate into the side stack, and leave one broad, clear surface for featured items.",
+  "The wood reads as nearly uniform orange, and the cream canvas picks up a muddy green cast. Paint broader warm highlights on the counter and post edges, deepen the timber joints, and keep the cream stripes warm ivory in shadow."
+ ],
+ "keep": false,
+ "replaces": "nothing (new)"
+}

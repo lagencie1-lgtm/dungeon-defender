@@ -1,0 +1,13 @@
+{
+ "set": "Brambleguard",
+ "kind": "tunic",
+ "half": 0.5503,
+ "zcut": 0.588,
+ "top": 2.1,
+ "height": 2.1,
+ "faces": {
+  "torso": 17180,
+  "pad_l": 1656,
+  "pad_r": 1407
+ }
+}

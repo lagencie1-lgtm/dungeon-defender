@@ -8,6 +8,8 @@ local Art = require(ReplicatedStorage.Shared.Art)
 local ServerStorage = game:GetService("ServerStorage")
 
 local ArtService = {}
+-- the archer's bow string (art/tripo/ranger_archer/bow_grip.py: the colour of the string in his paint)
+local STRING_COLOUR = Color3.fromRGB(160, 81, 5)
 
 -- the loaded Blender models, ready to clone: ServerStorage.ArtModels.<name> (a Model of MeshParts,
 -- one per colour; each part is named c_R_G_B by the Blender pipeline and coloured from that name)
@@ -88,6 +90,13 @@ function ArtService.Start()
 							part.Reflectance = 0
 							-- no shadow from the hood over his own face (it went black in the hood's shade); the face is painted
 							part.CastShadow = false
+							-- (the archer in parts, art/tripo/ranger_archer/bow_grip.py) marker parts only mark points for
+							-- ArcherLife (bow grip, string tips, string hand); the bow's string is one plain colour
+							if part.Name == "Grip" or part.Name == "TipTop" or part.Name == "TipBottom" or part.Name == "HandR" then
+								part.Transparency = 1
+							elseif part.Name == "String" then
+								part.Color = STRING_COLOUR
+							end
 						end
 						-- painted parts: "Body" wears paint_<model> (or paint_<model>_body), any other painted part its own
 						-- texture paint_<model>_<part> (tower kit "Skin_roof" -> _roof; picture bodies "ArmL" -> _arml)

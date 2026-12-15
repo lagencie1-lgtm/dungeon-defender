@@ -206,14 +206,17 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 			if head and torso and lower then
 				for _, part in character:GetChildren() do
 					local w = part:IsA("BasePart") and part.Name == "HeroWeapon" and part:FindFirstChildOfClass("WeldConstraint")
-					local arm = w and (w.Part0.Name:match("LowerArm$") or w.Part0.Name:match("UpperArm$"))
+					local arm = w and (w.Part0.Name:match("LowerArm$") or w.Part0.Name:match("UpperArm$")
+						or w.Part0.Name:match("UpperLeg$") or w.Part0.Name:match("LowerLeg$"))
 					if w and (w.Part0 == head or w.Part0 == torso or w.Part0 == lower or arm) then
 						part:Destroy()
 					end
 				end
 				for _, part in { torso, lower, character:FindFirstChild("LeftLowerArm"), character:FindFirstChild("RightLowerArm"),
-					character:FindFirstChild("LeftUpperArm"), character:FindFirstChild("RightUpperArm") } do
-					if part:GetAttribute("ArmourHidden") then
+					character:FindFirstChild("LeftUpperArm"), character:FindFirstChild("RightUpperArm"),
+					character:FindFirstChild("LeftUpperLeg"), character:FindFirstChild("RightUpperLeg"),
+					character:FindFirstChild("LeftLowerLeg"), character:FindFirstChild("RightLowerLeg") } do
+					if part and part:GetAttribute("ArmourHidden") then
 						part.Transparency = part:GetAttribute("ArmourHidden")
 						part:SetAttribute("ArmourHidden", nil)
 					end
@@ -300,6 +303,22 @@ cue.OnServerEvent:Connect(function(sender, step, arg)
 						local cy = -a.Y / 2 + len / 2 + 0.03 * a.Y
 						local function sleeve(size, x, z)
 							attach(piece(size, arm.CFrame * CFrame.new(x, cy, z), nil, Color3.fromRGB(135, 140, 150)), arm)
+						end
+						for _, side in { -1, 1 } do
+							sleeve(Vector3.new(bt, len, bd + 2 * bt), side * (bw + bt) / 2, 0)
+							sleeve(Vector3.new(bw, len, bt), 0, side * (bd + bt) / 2)
+						end
+					end
+				end
+				-- (2026-12-15, leg guards) a sleeve of 4 plates round each thigh and shin, its inside 1.04 x the leg,
+				-- 0.9 of its length (the leg guards' box)
+				for _, name in { "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" } do
+					local leg = character:FindFirstChild(name)
+					if leg then
+						local a = leg.Size
+						local bw, bd, bt, len = a.X * 1.04, a.Z * 1.04, 0.1 * a.X, a.Y * 0.9
+						local function sleeve(size, x, z)
+							attach(piece(size, leg.CFrame * CFrame.new(x, 0, z), nil, Color3.fromRGB(130, 135, 145)), leg)
 						end
 						for _, side in { -1, 1 } do
 							sleeve(Vector3.new(bt, len, bd + 2 * bt), side * (bw + bt) / 2, 0)

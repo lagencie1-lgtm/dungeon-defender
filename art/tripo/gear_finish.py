@@ -23,7 +23,7 @@ WEAPON = {"sword_long": (4.6, 1.25), "sword_great": (6.6, 1.95), "sword_twin": (
 # the gem for everything else: (relative height, side: -1 front -Y, +1 back +Y)
 GEM = {"sword_twin": (0.44, -1), "wrench": (0.86, -1), "hat_wizard": (0.4, -1), "helm": (0.66, -1), "hood": (0.75, -1), "crown": (0.3, -1),
        "goggles": (0.5, -1), "chestplate": (0.62, -1), "tunic": (0.62, -1), "mail": (0.62, -1), "quiver": (0.86, -1),
-       "pack": (0.55, 1), "bracer": (0.62, -1)}
+       "pack": (0.55, 1), "bracer": (0.62, -1), "greave": (0.62, -1), "cuisse": (0.55, -1)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=os.path.abspath(src))
@@ -180,7 +180,7 @@ elif kind == "bow":
 white = painted_white() if kind in GEM and kind not in WEAPON else None
 if white:
     glows.append(white)
-elif kind in GEM and kind != "bracer":   # (a silver bracer whose gem is not painted white: no glow, not a blob)
+elif kind in GEM and kind not in ("bracer", "greave", "cuisse"):   # (a silver bracer whose gem is not painted white: no glow, not a blob)
     rel, side = GEM[kind]
     p = None
     # (a jaw or crown can be open at the centre line: try nearby heights, then the other side)
@@ -201,7 +201,7 @@ elif kind in GEM and kind != "bracer":   # (a silver bracer whose gem is not pai
 # (after the glow is found on the full mesh) light pieces worn twice per hero (bracers: 2 per hero, 4 heroes on a
 # phone) are collapsed to about this many triangles. The kit splits the mesh at every UV seam: welded first, the
 # collapse keeps the UVs per corner and the 1024 paint fits as before (unwelded, the seams pull open: dark cracks).
-TRIS = {"bracer": 2800}
+TRIS = {"bracer": 2800, "greave": 2800, "cuisse": 2800}
 if kind in TRIS:
     import bmesh
     n = sum(len(p.vertices) - 2 for p in body.data.polygons)

@@ -265,6 +265,27 @@ local function measureArmour(character, set, avatar)
 			bracerOk = bracerOk and arm ~= nil and arm.Transparency >= 0.99
 		end
 	end
+	-- (2026-12-15, leg guards) a set with leg guard models wears one on each of the 4 leg parts (thigh and shin),
+	-- welded to it, the leg part hidden under it (its outside inside the bracer ranges above)
+	local legParts, legsHidden = {}, true
+	for _, p in character:GetChildren() do
+		local w = p.Name == "HeroWeapon" and p:GetAttribute("BracerFit") and p:FindFirstChildOfClass("WeldConstraint")
+		if w and w.Part0 and w.Part0.Name:match("Leg$") then
+			legParts[w.Part0.Name] = true
+		end
+	end
+	local nLegs = 0
+	for _, name in { "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" } do
+		if legParts[name] then
+			nLegs += 1
+			local leg = character:FindFirstChild(name)
+			legsHidden = legsHidden and leg ~= nil and leg.Transparency >= 0.99
+		end
+	end
+	if nLegs > 0 then
+		bracerOk = bracerOk and nLegs == 4 and legsHidden
+	end
+	bracerText = bracerText .. string.format(" legs %d of 4 %s", nLegs, legsHidden and "hidden" or "SHOWN")
 	ok = ok and bracerOk
 	local gaps, rays = 0, 0
 	if pads > 0 then
@@ -357,6 +378,35 @@ local function shoot(set, avatar)
 		mark("set " .. id .. " " .. avatar .. " attack")
 		hold(CFrame.lookAt(tc.Position + tc.LookVector * 5.5 + tc.RightVector * 3 + tc.UpVector * 1.2, tc.Position + tc.UpVector * 0.4), 1.2)
 		pose:Disconnect()
+	end
+	-- (2026-12-15, leg guards) the legs: close from the front, close from behind, and mid-stride from the side (hips and
+	-- knees turned on this client only, as the attack pose), the guards must go with the legs and not part at the knee
+	local ll, rl = character:FindFirstChild("LeftLowerLeg"), character:FindFirstChild("RightLowerLeg")
+	local lu = character:FindFirstChild("LeftUpperLeg")
+	if ll and rl and lu then
+		local m = (ll.Position + rl.Position) / 2 + (lu.Position - ll.Position) * 0.5
+		mark("set " .. id .. " " .. avatar .. " legs")
+		hold(CFrame.lookAt(m + tc.LookVector * 4.6 + tc.RightVector * 1.4 + tc.UpVector * 0.8, m), 1.2)
+		mark("set " .. id .. " " .. avatar .. " legsback")
+		hold(CFrame.lookAt(m - tc.LookVector * 4.6 - tc.RightVector * 1.4 + tc.UpVector * 0.8, m), 1.2)
+		local joints = {}
+		for _, j in { { "RightUpperLeg", "RightHip", 35 }, { "LeftUpperLeg", "LeftHip", -30 }, { "RightLowerLeg", "RightKnee", -45 },
+			{ "LeftLowerLeg", "LeftKnee", -25 } } do
+			local part = character:FindFirstChild(j[1])
+			local jt = part and part:FindFirstChild(j[2])
+			if jt then
+				table.insert(joints, { jt, CFrame.Angles(math.rad(j[3]), 0, 0) })
+			end
+		end
+		local stride = game:GetService("RunService").PreSimulation:Connect(function()
+			for _, j in joints do
+				j[1].Transform = j[2]
+			end
+		end)
+		task.wait(0.3)
+		mark("set " .. id .. " " .. avatar .. " walk")
+		hold(CFrame.lookAt(m + tc.RightVector * 5 + tc.LookVector * 1.5 + tc.UpVector * 0.9, m), 1.2)
+		stride:Disconnect()
 	end
 end
 

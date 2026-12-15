@@ -858,6 +858,22 @@ local function giveArmor(player, character)
 		end
 	end
 
+	-- (2026-12-15, Lemp: "do we also have leg plates?") a faction set's armour brings its leg guards: the thigh guard
+	-- (cuisse) round each UpperLeg and the greave round each LowerLeg, fitted and hidden like the bracers
+	-- (art/tripo/legguards.py; measured insides in BracerCentres)
+	if armorSkin and armorSkin.PaintTint and armorSkin.Id and rarity then
+		for _, side in { "Left", "Right" } do
+			for _, piece in { { "UpperLeg", "gear_cuisse" }, { "LowerLeg", "gear_greave" } } do
+				local leg = character:FindFirstChild(side .. piece[1])
+				if leg and attachGear(character, leg, piece[2], leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
+					{ bracer = true, arm = leg }) then
+					leg:SetAttribute("ArmourHidden", leg:GetAttribute("ArmourHidden") or leg.Transparency)
+					leg.Transparency = 1
+				end
+			end
+		end
+	end
+
 	local bootSkin = GearLooks.Worn(player, "BootSkins", "BootSkin")
 	if bootSkin then
 		for _, side in { "Left", "Right" } do
@@ -916,7 +932,8 @@ local function giveWeapon(player, character)
 		end
 	end
 	-- (a torso hidden under body armour shows again; giveArmor hides it again if armour is still worn)
-	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm" } do
+	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm",
+		"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" } do
 		local part = character:FindFirstChild(name)
 		if part and part:GetAttribute("ArmourHidden") then
 			part.Transparency = part:GetAttribute("ArmourHidden")

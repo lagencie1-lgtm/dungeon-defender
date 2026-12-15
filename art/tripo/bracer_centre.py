@@ -18,9 +18,12 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "src", "shared", "BracerCentres.luau")
 
 rows = []
-for path in sorted(glob.glob(os.path.join(HERE, "sets", "*", "bracer", "game", "final.fbx"))):
+# (2026-12-15) the leg guards too (legguards.py): greave round LowerLeg, cuisse round UpperLeg, fitted like bracers
+paths = [p for k in ("bracer", "greave", "cuisse")
+         for p in sorted(glob.glob(os.path.join(HERE, "sets", "*", k, "game", "final.fbx")))]
+for path in paths:
     s = path.split(os.sep)[-4]
-    name = "gear_bracer_" + s.lower()
+    name = "gear_%s_%s" % (path.split(os.sep)[-3], s.lower())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=path)
     verts, polys = [], []

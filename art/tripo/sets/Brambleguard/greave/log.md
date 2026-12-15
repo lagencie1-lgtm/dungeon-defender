@@ -1,0 +1,2 @@
+- 2026-12-15 greave painting by gpt-6.2-sol (effort medium)
+- 2026-12-15 Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 insufficient_balance), task 01a27933-d72a-71c3-b4b4-d72bc9804c14

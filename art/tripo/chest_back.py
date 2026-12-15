@@ -57,15 +57,26 @@ FULL = (
 )
 
 
-HOOD = {
+HOOD = {   # (the look of a piece other than the chest piece, by (set, piece))
     # (back round 1: Brambleguard's hood hangs over the upper back as one plain green dome, over the new back paint)
-    "Brambleguard": "a moss-green woodland ranger hood with aged brass trims and oak-leaf motifs; from behind it covers "
+    ("Brambleguard", "hood"): "a moss-green woodland ranger hood with aged brass trims and oak-leaf motifs; from behind it covers "
                     "the head and the upper back, so give its back stitched panel seams, a leaf-shaped point, an oak-leaf "
                     "trim along its edge and a small brass leaf clasp",
     # (back round 2: Hearthwatch's helm back hangs over the upper back as one broad smooth red plate)
-    "Hearthwatch": "a brick-red and worn-bronze guard's helm with a crest and flame motifs; from behind its neck guard "
+    ("Hearthwatch", "helm"): "a brick-red and worn-bronze guard's helm with a crest and flame motifs; from behind its neck guard "
                    "covers the upper back, so give its back overlapping lames with bronze trim bands, rivets along the "
-                   "edges, a raised spine ridge running down from the crest and a small flame emblem",
+                   "edges, a raised spine ridge running down from the crest and a small flame emblem; the red cloth scarf "
+                   "under the helm drapes over the upper back on some avatars (back round 5: 'a broad, mostly plain "
+                   "area across the upper back'), so give the scarf a bronze-trimmed hem, deep folds and a stitched "
+                   "flame emblem too",
+    # (back round 4, 2026-12-15: Brambleguard and Hearthwatch 8, "the backs of the arm guards are mostly plain between
+    # their trim bands"; the guards are worn on the lower AND upper arms, so their backs face the camera from behind)
+    ("Hearthwatch", "bracer"): "a brick-red and worn-bronze guard's arm guard with bronze trim bands and a flame "
+                               "emblem on its front; give its back two riveted bronze straps with small buckles, a raised "
+                               "central ridge, overlapping plate edges and a small flame mark, as designed as the front",
+    ("Brambleguard", "bracer"): "a moss-green woodland ranger's leather arm guard with brass trims and an oak-leaf "
+                                "emblem on its front; give its back crossed leather laces through brass eyelets, stitched "
+                                "panel seams, a thorny vine trim and a small oak leaf, as designed as the front",
 }
 
 
@@ -127,7 +138,7 @@ def paint(s):
     g, kind = where(s)
     b = os.path.join(g, SUB)
     prompt = (
-        f"Image 1 is the BACK of a game armour piece ({kind}): {HOOD.get(s) if PIECE and PIECE != 'full' else LOOK.get(s, 'the armour in image 2')}, rendered "
+        f"Image 1 is the BACK of a game armour piece ({kind}): {HOOD.get((s, PIECE)) if PIECE and PIECE != 'full' else LOOK.get(s, 'the armour in image 2')}, rendered "
         "from straight behind on a white background. Image 2 is the same piece from the FRONT. The back is a plain, "
         "smeared area; repaint image 1 so the back looks as designed and detailed as the front.\n"
         "- Keep the silhouette EXACTLY: the same outline, size and position on the canvas, nothing added outside it, "

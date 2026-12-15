@@ -3,3 +3,5 @@
 - chest back repaint: Codex gpt-6.2-sol (medium) painted back/back_painted.png
 - chest back repaint: Codex gpt-6.2-sol (medium) painted back/back_painted.png
 - chest back repaint: Codex gpt-6.2-sol (medium) painted back/back_painted.png
+- chest back repaint: Codex gpt-6.2-sol (medium) painted back/back_painted.png
+- chest back repaint: Codex gpt-6.2-sol (medium) painted back/back_painted.png

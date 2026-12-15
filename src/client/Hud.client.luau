@@ -334,7 +334,7 @@ for i, towerType in Config.TowerOrder do
 		-- (touch: the mana price alone, at a readable size; "160 mana · 4 bp" shrank to 6 px on a phone)
 		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
-	if not isTouch then
+	if not isTouch and i <= 5 then -- (keys 1-5 build: NUMBER_KEYS; the cards after them had a number no key pressed)
 		label({ Name = "KeyHint", Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -18, 0, -8), Text = tostring(i),
 			BackgroundTransparency = 0, BackgroundColor3 = Color3.fromRGB(90, 70, 130), ZIndex = 3, Parent = b }, {})
 	end
@@ -347,6 +347,18 @@ for i, towerType in Config.TowerOrder do
 	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
 		Text = unlockMap and unlockMap.Name or "", TextColor3 = Ui.GOLD, ZIndex = 5, Parent = lock })
 	towerButtons[towerType] = { button = b, cost = cost, lock = lock }
+end
+-- a defender only some maps need (Config.TowerOnMap: the Hex Lantern) has its card on those maps only; with seven
+-- cards a phone's bar shrinks to the width of six, so it still fits between the thumbstick and the jump button
+local barScale = make("UIScale", { Parent = towerBar })
+local function cardsForMap()
+	local mapId = GameState:GetAttribute("Map") or "CursedForest"
+	local shown = 0
+	for towerType, t in towerButtons do
+		t.button.Visible = Config.TowerOnMap(towerType, mapId)
+		shown += t.button.Visible and 1 or 0
+	end
+	barScale.Scale = (isTouch and shown > 6) and 6 / shown or 1
 end
 
 local function isUnlocked(towerType)
@@ -1618,6 +1630,7 @@ local function refreshTop()
 		endText.Text = "You made it to wave " .. wave .. " · " .. kills .. " goblins bonked"
 	end
 
+	cardsForMap()
 	for towerType, t in towerButtons do
 		local unlocked = isUnlocked(towerType)
 		t.lock.Visible = not unlocked
@@ -1955,7 +1968,7 @@ local function startPlacing(towerType)
 		Color = Color3.fromRGB(120, 255, 120), Transparency = 0.25 })
 	ghost.PrimaryPart = body
 	-- The translucent floor disc shows the full range without an outline pass or 40 edge parts.
-	local range = math.max(info.Levels[1].Range or 0, 1)
+	local range = math.max(info.Levels[1].Range or info.Levels[1].Reveal or 0, 1)
 	local disc = makeDisc(range, Color3.fromRGB(120, 255, 120))
 	disc.Name = "Range"
 	disc.Transparency = info.OnPath and 1 or 0.85
@@ -2132,6 +2145,10 @@ local function refreshInfo()
 		infoStats.Text = "Health " .. health .. "/" .. (selected:GetAttribute("MaxHealth") or stats.Health)
 			.. (branch and (" · " .. branch.Text) or " · Rebuild it for mana when it breaks")
 	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
+	elseif stats.Reveal then
+		-- the Hex Lantern shoots nothing: what its light does
+		infoStats.Text = "Light " .. stats.Reveal .. " · shows veiled monsters · they take +"
+			.. math.floor((stats.Hex - 1) * 100 + 0.5) .. "% damage"
 	elseif os.clock() < targetHelpUntil then
 		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
 	else
@@ -2600,7 +2617,13 @@ Gamepad.Bind("TowerStep", { Enum.KeyCode.DPadLeft, Enum.KeyCode.DPadRight }, fun
 		return false
 	end
 	local step = keyCode == Enum.KeyCode.DPadRight and 1 or -1
-	padIndex = (padIndex - 1 + step) % #Config.TowerOrder + 1
+	-- (over the cards this map shows: Config.TowerOnMap)
+	for _ = 1, #Config.TowerOrder do
+		padIndex = (padIndex - 1 + step) % #Config.TowerOrder + 1
+		if towerButtons[Config.TowerOrder[padIndex]].button.Visible then
+			break
+		end
+	end
 	showPadCards()
 	local towerType = Config.TowerOrder[padIndex]
 	Ui.pop(towerButtons[towerType].button, 1.06)

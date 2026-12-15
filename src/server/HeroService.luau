@@ -1194,7 +1194,7 @@ local function melee(player, root, damage, range, targets, color, knock)
 	Sound.Play("Swing", root.Position)
 	local hits = 0
 	for _, e in EnemyService.InRange(front, range * 0.6, true) do
-		Effects.Particles(e.position + Vector3.new(0, e.stats.Size * 0.6, 0), { Texture = "Sparks", Color = color, Count = 8,
+		Effects.Particles(EnemyService.Aim(e, 0.6), { Texture = "Sparks", Color = color, Count = 8,
 			Size = 0.8, Speed = 14, Life = 0.35 })
 		hit(player, e, damage, knock or (targets >= 5 and Config.Knockback.CrowdHit or Config.Knockback.Hit))
 		hits += 1
@@ -1272,7 +1272,7 @@ local ABILITIES = {
 			if not target then
 				return
 			end
-			local to = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
+			local to = EnemyService.Aim(target, 0.6)
 			player:SetAttribute("AimAt", to) -- (the hero turns to it: HeroAnim)
 			if not ready(player, "AttackReadyAt", info.Cooldown) then
 				return
@@ -1421,7 +1421,7 @@ ABILITIES.BeastHunter = {
 		if not target then
 			return
 		end
-		local to = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
+		local to = EnemyService.Aim(target, 0.6)
 		player:SetAttribute("AimAt", to) -- (the hero turns to it: HeroAnim)
 		if not ready(player, "AttackReadyAt", info.Cooldown) then
 			return

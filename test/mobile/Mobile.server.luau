@@ -39,7 +39,7 @@ end
 
 waitFor(function() return State.Get("State") == "Lobby" and player.Character ~= nil end, 45)
 check("Outpost")
-for _, mapId in { "MagmaFortress", "CursedForest", "CrystalCaves" } do
+for _, mapId in { "MagmaFortress", "CursedForest", "CrystalCaves", "StormspireCliffs", "SunkenCrypt" } do
 	State.Set("Map", mapId)
 	GameService.StartRun()
 	-- the map's designed layout is on the ground after terrain generation: its first raised floor stands at its

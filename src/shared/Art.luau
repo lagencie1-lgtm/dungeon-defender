@@ -81,6 +81,9 @@ Art.Icons = {
 
 -- 3D models built in Blender (art/blender), uploaded by scripts/upload_models.py
 Art.Models = {
+	thunder_roc = "105234951457736",   -- (2026-12-15: maps 4 and 5 spawn it; uploaded 2026-12-13, art/tripo/game_ids.json)
+	cliff_ogre = "85272294876007",   -- (2026-12-15: maps 4 and 5 spawn it; uploaded 2026-12-13, art/tripo/game_ids.json)
+	crypt_skeleton = "75635099696237",   -- (2026-12-15: maps 4 and 5 spawn it; uploaded 2026-12-13, art/tripo/game_ids.json)
 	mastery_veteran = "70455776065669",
 	mastery_champion = "106674959266852",
 	tree_oak_c = "78710002294429",
@@ -381,6 +384,9 @@ Art.Models = {
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
 -- sky boxes, terrain looks and the baked paint of the Blender models (paint_<model name>)
 Art.Textures = {
+	paint_thunder_roc = "99744462002034",   -- (2026-12-15: maps 4 and 5 spawn it; uploaded 2026-12-13, art/tripo/game_ids.json)
+	paint_cliff_ogre = "106419570027523",   -- (2026-12-15: maps 4 and 5 spawn it; uploaded 2026-12-13, art/tripo/game_ids.json)
+	paint_crypt_skeleton = "100680599502102",   -- (2026-12-15: maps 4 and 5 spawn it; uploaded 2026-12-13, art/tripo/game_ids.json)
 	paint_tree_oak_c = "116294176570091",
 	paint_tree_oak_b = "86071845727299",
 	paint_mapkit_hoist_crystal = "122151576601702",

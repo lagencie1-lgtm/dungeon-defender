@@ -134,12 +134,35 @@ local BUILDERS = {
 		end
 		return Vector3.new(0, 3, 0), nil, nil
 	end,
+	-- only until its painted model is uploaded (art/tripo: the Hex Lantern, not uploaded yet): a stone post with a
+	-- lantern of sea-green glass on a hook. Its light is the gameplay (EnemyService.Revealers), so the glow stays small
+	HexLantern = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(4.4, 0.9, 4.4), CFrame = at * CFrame.new(0, 0.45, 0),
+			Color = Color3.fromRGB(88, 92, 96), Material = Enum.Material.Slate })
+		newPart(model, { Name = "Post", Size = Vector3.new(1.1, 6.6, 1.1), CFrame = at * CFrame.new(0, 4.2, 0),
+			Color = Color3.fromRGB(70, 62, 58), Material = Enum.Material.WoodPlanks })
+		newPart(model, { Name = "Arm", Size = Vector3.new(0.5, 0.5, 2.4), CFrame = at * CFrame.new(0, 7.2, -1.1),
+			Color = Color3.fromRGB(60, 56, 54), Material = Enum.Material.Metal })
+		local cage = newPart(model, { Name = "Cage", Size = Vector3.new(1.5, 1.9, 1.5), CFrame = at * CFrame.new(0, 5.9, -2.1),
+			Color = Color3.fromRGB(52, 50, 48), Material = Enum.Material.Metal, Transparency = 0.35 })
+		local glass = newPart(model, { Name = "Glass", Size = Vector3.new(1.15, 1.45, 1.15), CFrame = at * CFrame.new(0, 5.9, -2.1),
+			Color = color, Material = Enum.Material.Neon, CanCollide = false, Transparency = 0.15 })
+		newPart(model, { Name = "Cap", Size = Vector3.new(1.8, 0.35, 1.8), CFrame = at * CFrame.new(0, 7, -2.1),
+			Color = Color3.fromRGB(52, 50, 48), Material = Enum.Material.Metal })
+		local light = Instance.new("PointLight")
+		light.Color = color
+		light.Range = 12
+		light.Brightness = 1.2
+		light.Parent = glass
+		return Vector3.new(0, 5.9, -2.1), cage, nil
+	end,
 }
 
 -- the Blender-built look of a defender, scaled to its height, standing on `at`.
 -- Returns true when the model was used (otherwise the part-built look is used).
 -- heights and shot origins of the hand-built models (art/blender/towers_hand.py prints each HEIGHT)
-local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65 }
+local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65,
+	HexLantern = 8 }
 local MODEL_NAME = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
 	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade_l1" }
 local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector3.new(0, 4.6, -3.2), FrostCrystal = Vector3.new(0, 6.6, 0),
@@ -720,6 +743,9 @@ function TowerService.Place(player, towerType, position)
 	if State.Get("Mode") == "RangersOnly" and towerType ~= "Ranger" then
 		return false, "Challenge: Rangers only!"
 	end
+	if not Config.TowerOnMap(towerType, State.Get("Map")) then
+		return false, "The " .. info.DisplayName .. " isn't needed on this map"
+	end
 	if info.UnlockMap then
 		local profile = DataService.Get(player)
 		if not Config.TowerUnlocked(towerType, profile and profile.Cleared, profile and profile.Owned.Towers) then
@@ -798,7 +824,7 @@ function TowerService.Place(player, towerType, position)
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	model:SetAttribute("TowerType", towerType)
 	model:SetAttribute("Level", 1)
-	model:SetAttribute("Range", info.Levels[1].Range)
+	model:SetAttribute("Range", info.Levels[1].Range or info.Levels[1].Reveal)
 	model:SetAttribute("Spent", info.Cost)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
@@ -834,6 +860,7 @@ function TowerService.Place(player, towerType, position)
 	if info.OnPath then
 		TowerService.AddWall(model, towers[model], spot)
 	end
+	TowerService.SetLight(model, towers[model])
 	freePlayers(model)
 	setMasteryMark(model, towers[model])
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
@@ -876,7 +903,9 @@ function TowerService.Upgrade(_player, model, branchId)
 	t.level += 1
 	t.spent += nextLevel.Cost
 	model:SetAttribute("Level", t.level)
-	model:SetAttribute("Range", Config.TowerStats(t.type, t.level, t.branch).Range)
+	local levelStats = Config.TowerStats(t.type, t.level, t.branch)
+	model:SetAttribute("Range", levelStats.Range or levelStats.Reveal)
+	TowerService.SetLight(model, t)
 	model:SetAttribute("Spent", t.spent)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	setLevelLabel(model, t.level)
@@ -991,6 +1020,7 @@ function TowerService.Sell(_player, model)
 	if t.wall then
 		EnemyService.Blockers[t.wall.Key] = nil
 	end
+	EnemyService.Revealers[model] = nil
 	towers[model] = nil
 	model:Destroy()
 	return true, refund
@@ -1077,6 +1107,7 @@ function TowerService.Clear()
 	end
 	table.clear(towers)
 	table.clear(EnemyService.Blockers)
+	table.clear(EnemyService.Revealers)
 	for _, tur in turrets do
 		tur.model:Destroy()
 	end
@@ -1204,7 +1235,7 @@ local function runTurrets(now)
 			if target then
 				tur.nextShot = now + tur.info.Cooldown
 				local from = tur.position + Vector3.new(0, 3.4, 0)
-				local to = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
+				local to = EnemyService.Aim(target, 0.6)
 				tur.head.CFrame = CFrame.lookAt(from, Vector3.new(to.X, from.Y, to.Z))
 				Effects.Bolt(from, to, Color3.fromRGB(255, 200, 90), 0.25, 0.1)
 				local command = tur.owner.Parent and (tur.owner:GetAttribute("BonusCommand") or 0) / 100 or 0
@@ -1214,19 +1245,27 @@ local function runTurrets(now)
 	end
 end
 
+-- a Hex Lantern's light (Config.Towers.HexLantern): its Reveal radius and Hex, for EnemyService (nil for the rest)
+function TowerService.SetLight(model, t)
+	local stats = Config.TowerStats(t.type, t.level, t.branch)
+	if stats and stats.Reveal then
+		EnemyService.Revealers[model] = { Position = t.position, Radius = stats.Reveal, Hex = stats.Hex }
+	end
+end
+
 local function shoot(t, now, model)
-	if now < t.nextShot then
-		return
+	if now < t.nextShot or EnemyService.Revealers[model] then
+		return -- (a lantern shines, it never shoots)
 	end
 	local stats = boosted(t)
-	local targets = EnemyService.TowerTargets(t.position, stats.Range)
+	local targets = EnemyService.TowerTargets(t.position, stats.Range, t.type)
 	if #targets == 0 then
 		return
 	end
 	t.nextShot = now + stats.Cooldown
 	-- (the Target button: called `first` from before there was a choice)
 	local first = pick(model, targets)
-	local hitAt = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
+	local hitAt = EnemyService.Aim(first, 0.6)
 
 	if t.type == "Ranger" then
 		faceTarget(t, first.position)
@@ -1281,7 +1320,7 @@ local function shoot(t, now, model)
 			task.delay((i - 1) * stats.Cooldown / #muzzles, function()
 				local aim = hitAt
 				if i > 1 and first.position then
-					aim = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
+					aim = EnemyService.Aim(first, 0.6)
 				end
 				-- (2026-11-27, shot polish: the client turns the barrel, squashes, recoils and flies a fireball, TowerLife;
 				-- the blast and the damage land when the fireball arrives)
@@ -1294,7 +1333,7 @@ local function shoot(t, now, model)
 					Effects.Particles(aim, { Texture = "Fire", Color = Color3.fromRGB(255, 190, 80), Color2 = Color3.fromRGB(255, 70, 20),
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
-					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
+					for _, e in EnemyService.TowerTargets(aim, stats.Radius, t.type) do
 						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
@@ -1315,12 +1354,12 @@ local function shoot(t, now, model)
 			if #shardsAt >= (shot.Shards or 0) then
 				break
 			end
-			table.insert(shardsAt, e.position + Vector3.new(0, e.stats.Size * 0.6, 0))
+			table.insert(shardsAt, EnemyService.Aim(e, 0.6))
 		end
 		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range, shardsAt)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
-			for _, e in EnemyService.TowerTargets(t.position, stats.Range) do
+			for _, e in EnemyService.TowerTargets(t.position, stats.Range, t.type) do
 				local flat = Vector3.new(e.position.X - t.position.X, 0, e.position.Z - t.position.Z)
 				task.delay(Config.FrostArrive(flat.Magnitude, stats.Range), function()
 					if e.dead or not e.health or e.health <= 0 then
@@ -1343,7 +1382,7 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			local current = first
 			if not current.health or current.health <= 0 or current.dead then
-				local left = EnemyService.TowerTargets(t.position, stats.Range)
+				local left = EnemyService.TowerTargets(t.position, stats.Range, t.type)
 				current = #left > 0 and pick(model, left) or nil
 			end
 			if not current then
@@ -1355,12 +1394,12 @@ local function shoot(t, now, model)
 			local from = t.muzzle
 			for _ = 1, stats.Chains do
 				hit[current] = true
-				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
+				local to = EnemyService.Aim(current, 0.6)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
 				EnemyService.Damage(current, stats.Damage, nil, true, nil, from, t)
 				from = to
 				local nextOne = nil
-				for _, e in EnemyService.TowerTargets(current.position, 14) do
+				for _, e in EnemyService.TowerTargets(current.position, 14, t.type) do
 					if not hit[e] then
 						nextOne = e
 						break
@@ -1385,7 +1424,7 @@ local function shoot(t, now, model)
 		local shot = Config.TowerShots.Ballista
 		for i, from in muzzles do
 			task.delay((i - 1) * 0.25, function()
-				local aim = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
+				local aim = EnemyService.Aim(target, 0.6)
 				local travel = math.max((aim - from).Magnitude / shot.Speed, shot.MinFlight or 0)
 				Remotes.CombatFx:FireAllClients("TowerShot", from, model, "Ballista", i, aim, shot.WindUp, travel)
 				task.delay(shot.WindUp + travel, function()
@@ -1656,6 +1695,7 @@ function TowerService.Start()
 		for model, t in towers do
 			if not model.Parent then
 				towers[model] = nil
+				EnemyService.Revealers[model] = nil
 				if t.wall then
 					EnemyService.Blockers[t.wall.Key] = nil
 				end

@@ -14,6 +14,9 @@ HubLayout.Pads = {
 	{ Map = "CursedForest", At = Vector3.new(-14, 0, -19) },
 	{ Map = "MagmaFortress", At = Vector3.new(0, 0, -17) },
 	{ Map = "CrystalCaves", At = Vector3.new(14, 0, -19) },
+	-- maps 4 and 5 (2026-12-15): the arc goes on outwards, a little further back
+	{ Map = "StormspireCliffs", At = Vector3.new(-25, 0, -23) },
+	{ Map = "SunkenCrypt", At = Vector3.new(25, 0, -23) },
 }
 HubLayout.PadRadius = 4.5
 HubLayout.PadCountdown = 4 -- seconds standing on a pad before the run starts
@@ -65,12 +68,12 @@ HubLayout.Keepers = {
 -- degrees, Height in studs. The keep should feel lived in, with no stretch of bare lawn in the spawn view.
 HubLayout.Dressing = {
 	-- the forge works: coal, a weapon rack, a quench barrel
-	{ Model = "keep_coal", At = Vector3.new(-28, 0, -24), Height = 2.2 },
+	{ Model = "keep_coal", At = Vector3.new(-33, 0, -26), Height = 2.2 }, -- (moved out of the map 4 pad, 2026-12-15)
 	{ Model = "keep_rack", At = Vector3.new(-45, 0, -4), Turn = 90, Height = 3.4 },
 	{ Model = "keep_barrel", At = Vector3.new(-47, 0, -25), Height = 3 },
 	-- the shop's stock waits in crates and barrels
-	{ Model = "keep_crate", At = Vector3.new(29, 0, -24), Turn = 20, Height = 2.6 },
-	{ Model = "keep_crate", At = Vector3.new(31.5, 0, -26), Turn = -10, Height = 2.2 },
+	{ Model = "keep_crate", At = Vector3.new(33, 0, -25), Turn = 20, Height = 2.6 }, -- (moved out of the map 5 pad)
+	{ Model = "keep_crate", At = Vector3.new(35.5, 0, -27), Turn = -10, Height = 2.2 },
 	{ Model = "keep_barrel", At = Vector3.new(46, 0, -6), Height = 3 },
 	-- the well in the middle of the plaza (water for the keep, a meeting point)
 	{ Model = "keep_well", At = Vector3.new(46, 0, 35), Height = 6.5 }, -- (in the corner: off every line from the spawn)

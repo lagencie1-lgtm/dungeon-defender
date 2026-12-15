@@ -468,6 +468,59 @@ Config.Enemies = {
 		Health = 4, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
 		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
 	},
+	-- Stormspire Cliffs (map 4): cliff goblins, ogres that shrug off arrows, Thunder Rocs that fly over walls.
+	-- Flying = rides Config.Flying.Height over the road: walls on the path don't stop it and the Flame Cannon can't
+	-- reach it (Config.Flying.GroundOnly); everything else, heroes too, hits it as usual.
+	CliffGoblin = {
+		DisplayName = "Cliff Goblin", Look = "Goblin", DropChance = 0.018,
+		Health = 30, Speed = 11, Damage = 1, Gold = 3, Xp = 2, Gems = 1, GemChance = 0.03,
+		Color = Color3.fromRGB(120, 150, 200), Size = 2.6,
+	},
+	CliffOgre = {
+		DisplayName = "Cliff Ogre", Model = "cliff_ogre", Armor = 4, DropChance = 0.09,
+		Health = 220, Speed = 5.5, Damage = 5, Gold = 16, Xp = 9, Gems = 2, GemChance = 0.35,
+		Color = Color3.fromRGB(150, 140, 120), Size = 4.6,
+	},
+	ThunderRoc = {
+		DisplayName = "Thunder Roc", Model = "thunder_roc", Flying = true, DropChance = 0.04,
+		Health = 70, Speed = 12, Damage = 2, Gold = 8, Xp = 4, Gems = 1, GemChance = 0.1,
+		Color = Color3.fromRGB(110, 140, 220), Size = 3.2,
+	},
+	-- the map's boss: a Roc twice the size. Two jobs (BossService): lightning bolts at the nearest defenders, a ring
+	-- shows where each lands and a hero standing in it blocks it (Throw, from the start), and young Rocs that join
+	-- the flight (Summon). It flies, so walls on the path never hold it.
+	StormRoc = {
+		DisplayName = "Storm Roc", Model = "thunder_roc", Flying = true, Boss = true, DropChance = 0,
+		Throw = { Below = 1.01, First = 5, Every = 11, Rocks = 2, Range = 50, Windup = 1.2, Fly = 0.5, Radius = 5,
+			Stun = 5, BlockDamage = 15, Say = "The Storm Roc calls lightning on your %s! Stand in the circle to block it",
+			Short = "Lightning incoming: stand in the circle!", Color = Color3.fromRGB(150, 200, 255) },
+		Summon = { Every = 14, Enemy = "ThunderRoc", Count = 2 },
+		Health = 3200, Speed = 4.5, Damage = 100, Gold = 320, Xp = 160, Gems = 60, GemChance = 1,
+		Color = Color3.fromRGB(90, 110, 200), Size = 7,
+	},
+	-- Sunken Crypt (map 5): skeletons, and Veiled ones defenders can't see until a Hex Lantern lights them up
+	-- (Veil: see-through and skipped by every defender outside a lantern's light; heroes always see the shimmer and
+	-- can hit them; a hit shows them for Config.Veil.HitShow seconds)
+	CryptSkeleton = {
+		DisplayName = "Crypt Skeleton", Model = "crypt_skeleton", DropChance = 0.02,
+		Health = 40, Speed = 10, Damage = 1, Gold = 4, Xp = 2, Gems = 1, GemChance = 0.04,
+		Color = Color3.fromRGB(210, 205, 185), Size = 2.8,
+	},
+	VeiledSkeleton = {
+		DisplayName = "Veiled Skeleton", Model = "crypt_skeleton", Veil = true, DropChance = 0.04,
+		Health = 55, Speed = 10, Damage = 2, Gold = 7, Xp = 3, Gems = 1, GemChance = 0.08,
+		Color = Color3.fromRGB(150, 230, 220), Size = 2.8,
+	},
+	-- the crypt's boss: a skeleton king. Two jobs: his charge at a defender that heroes break (Charge, the Goblin
+	-- King's rules), and Veiled Skeletons he raises round him (Summon), so a lantern near his road matters
+	BoneKing = {
+		DisplayName = "Bone King", Model = "crypt_skeleton", Boss = true, DropChance = 0,
+		Charge = { First = 7, Every = 15, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
+		Summon = { Every = 9, Enemy = "VeiledSkeleton", Count = 3 },
+		Phase2 = "The Bone King is angry! More of his veiled guard rise",
+		Health = 3400, Speed = 4, Damage = 100, Gold = 340, Xp = 170, Gems = 65, GemChance = 1,
+		Color = Color3.fromRGB(230, 220, 190), Size = 7,
+	},
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
 	-- falls. Hit it to see what a weapon does (the King's Cleaver cracks its armor) before the next run.
 	TrainingKnight = {
@@ -556,6 +609,38 @@ local CaveWaves = {
 		{ Enemy = "CrystalBrute", Count = 5, Gap = 1.5 } },
 }
 
+local StormWaves = {
+	{ Title = "Windy with a chance of goblins", { Enemy = "CliffGoblin", Count = 12, Gap = 0.9 } },
+	{ Title = "Birds aren't real (these are)", { Enemy = "CliffGoblin", Count = 10, Gap = 0.8 }, { Enemy = "ThunderRoc", Count = 4, Gap = 1.6 } },
+	{ Title = "Ogre-whelming", { Enemy = "CliffOgre", Count = 3, Gap = 3 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.6 } },
+	{ Title = "Look up", { Enemy = "ThunderRoc", Count = 10, Gap = 1 }, { Enemy = "LootGoblin", Count = 1, Gap = 1 } },
+	{ Title = "Rush hour on the cliff road", { Enemy = "Runner", Count = 16, Gap = 0.4 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.5 } },
+	{ Title = "Heavy weather", { Enemy = "CliffOgre", Count = 6, Gap = 2 }, { Enemy = "ThunderRoc", Count = 8, Gap = 0.9 } },
+	{ Title = "Flock party", { Enemy = "ThunderRoc", Count = 16, Gap = 0.6 }, { Enemy = "CliffGoblin", Count = 20, Gap = 0.4 },
+		{ Enemy = "LootGoblin", Count = 1, Gap = 1 } },
+	{ Title = "Ogre and out", { Enemy = "CliffOgre", Count = 10, Gap = 1.5 }, { Enemy = "Runner", Count = 14, Gap = 0.4 } },
+	{ Title = "The whole storm", { Enemy = "CliffGoblin", Count = 25, Gap = 0.35 }, { Enemy = "ThunderRoc", Count = 14, Gap = 0.6 },
+		{ Enemy = "CliffOgre", Count = 6, Gap = 1.4 } },
+	{ Title = "FINAL BOSS: the Storm Roc", { Enemy = "CliffGoblin", Count = 10, Gap = 0.5 }, { Enemy = "StormRoc", Count = 1, Gap = 2 },
+		{ Enemy = "CliffOgre", Count = 5, Gap = 1.5 } },
+}
+
+local CryptWaves = {
+	{ Title = "Bone appetit", { Enemy = "CryptSkeleton", Count = 14, Gap = 0.9 } },
+	{ Title = "Did that one just vanish", { Enemy = "CryptSkeleton", Count = 10, Gap = 0.8 }, { Enemy = "VeiledSkeleton", Count = 5, Gap = 1.4 } },
+	{ Title = "Skele-ton of them", { Enemy = "CryptSkeleton", Count = 24, Gap = 0.45 } },
+	{ Title = "Now you see them", { Enemy = "VeiledSkeleton", Count = 12, Gap = 0.9 }, { Enemy = "LootGoblin", Count = 1, Gap = 1 } },
+	{ Title = "Shadows in the crypt", { Enemy = "Shade", Count = 12, Gap = 0.9 }, { Enemy = "CryptSkeleton", Count = 16, Gap = 0.5 } },
+	{ Title = "Rattle and roll", { Enemy = "CliffOgre", Count = 4, Gap = 2.5 }, { Enemy = "VeiledSkeleton", Count = 14, Gap = 0.7 } },
+	{ Title = "Lights out", { Enemy = "VeiledSkeleton", Count = 22, Gap = 0.5 }, { Enemy = "Gloomling", Count = 25, Gap = 0.25 },
+		{ Enemy = "LootGoblin", Count = 1, Gap = 1 } },
+	{ Title = "No bones about it", { Enemy = "CryptSkeleton", Count = 30, Gap = 0.3 }, { Enemy = "CliffOgre", Count = 6, Gap = 1.6 } },
+	{ Title = "The crypt empties", { Enemy = "VeiledSkeleton", Count = 26, Gap = 0.4 }, { Enemy = "CryptSkeleton", Count = 26, Gap = 0.3 },
+		{ Enemy = "Shade", Count = 12, Gap = 0.6 } },
+	{ Title = "FINAL BOSS: the Bone King", { Enemy = "CryptSkeleton", Count = 12, Gap = 0.5 }, { Enemy = "BoneKing", Count = 1, Gap = 2 },
+		{ Enemy = "VeiledSkeleton", Count = 8, Gap = 1 } },
+}
+
 -------------------------------------------------------------------------------
 -- Maps. Each has its own path, waves, look and spawn point.
 -- Health / Gems / ItemLevel make harder maps more rewarding.
@@ -589,7 +674,43 @@ Config.Maps.CrystalCaves = {
 	Waves = CaveWaves, SpawnPoint = Vector3.new(80, 0, -20),
 	Health = 1.35, Gems = 1.6, ItemLevel = 10, Color = Color3.fromRGB(130, 210, 255),
 }
-Config.MapOrder = { "CursedForest", "MagmaFortress", "CrystalCaves" }
+-- Map 4 and 5 (2026-12-15): their own layouts and rules on the painted ground and building kit of an earlier map
+-- (Look: "Forest", "Magma" or "Crystal"; Theme names the layout, outline and light). Their own kits wait for Codex.
+-- Stormspire Cliffs: a cliff road that zig-zags past three walled terraces; Thunder Rocs fly over walls
+Config.Maps.StormspireCliffs = {
+	Name = "Stormspire Cliffs", Description = "Ogres shrug off arrows, Thunder Rocs fly over walls. Fire can't reach the sky",
+	Theme = "Storm", Look = "Forest",
+	Path = {
+		Vector3.new(-100, 0, -62), Vector3.new(-40, 0, -62), Vector3.new(-40, 0, -20), Vector3.new(-84, 0, -20),
+		Vector3.new(-84, 0, 40), Vector3.new(-20, 0, 40), Vector3.new(-20, 0, 4), Vector3.new(30, 0, 4),
+		Vector3.new(30, 0, 56), Vector3.new(80, 0, 56), Vector3.new(80, 0, -40), Vector3.new(106, 0, -40),
+	},
+	Waves = StormWaves, SpawnPoint = Vector3.new(-52, 0, 0),
+	Health = 1.5, Gems = 1.8, ItemLevel = 14, Color = Color3.fromRGB(140, 175, 235),
+}
+-- Sunken Crypt: the road spirals in to the portal in the middle; Veiled Skeletons need a Hex Lantern's light
+Config.Maps.SunkenCrypt = {
+	Name = "Sunken Crypt", Description = "The road spirals in to the portal. Veiled skeletons: build a Hex Lantern to see them",
+	Theme = "Crypt", Look = "Crystal",
+	Path = {
+		Vector3.new(-108, 0, -70), Vector3.new(88, 0, -70), Vector3.new(88, 0, 60), Vector3.new(-76, 0, 60),
+		Vector3.new(-76, 0, -30), Vector3.new(48, 0, -30), Vector3.new(48, 0, 20), Vector3.new(-16, 0, 20),
+	},
+	Waves = CryptWaves, SpawnPoint = Vector3.new(-8, 0, -45),
+	Health = 1.7, Gems = 2, ItemLevel = 18, Color = Color3.fromRGB(110, 220, 200),
+}
+Config.MapOrder = { "CursedForest", "MagmaFortress", "CrystalCaves", "StormspireCliffs", "SunkenCrypt" }
+
+-- the painted ground, kit and sky family a map is built from ("Forest", "Magma", "Crystal")
+function Config.LookOf(map)
+	return map and (map.Look or map.Theme) or "Forest"
+end
+
+-- flyers (Config.Enemies Flying): how high they ride over the road, and the defenders that can't reach them
+Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true } }
+-- Veiled monsters (Config.Enemies Veil): defenders skip them outside a Hex Lantern's light; how see-through they
+-- are hidden and shown, and how long a hero's hit shows one to everyone
+Config.Veil = { Hidden = 0.82, HitShow = 1.5 }
 
 -- switch every map-related setting to another map (server and screens both call this)
 function Config.SetMap(mapId)
@@ -655,6 +776,20 @@ Config.Towers = {
 			{ Cost = 240, Damage = 28, Range = 26, Cooldown = 1.0, Chains = 6 },
 		},
 	},
+	-- the detector (maps with Veiled monsters only, Config.Towers.HexLantern.Maps): no shot of its own. Its light
+	-- (Reveal, studs) shows Veiled monsters to every defender, and Hexes every monster in it: they take Hex x damage
+	HexLantern = {
+		DisplayName = "Hex Lantern",
+		Description = "Shows veiled monsters to your defenders",
+		Cost = 70,
+		Maps = { SunkenCrypt = true },
+		Color = Color3.fromRGB(120, 240, 210),
+		Levels = {
+			{ Reveal = 22, Hex = 1.1 },
+			{ Cost = 80, Reveal = 27, Hex = 1.15 },
+			{ Cost = 140, Reveal = 32, Hex = 1.25 },
+		},
+	},
 	Ballista = {
 		DisplayName = "Ballista",
 		Description = "Huge damage, slow. Boss killer",
@@ -680,7 +815,7 @@ Config.TargetModes = {
 		Flying = "Shoots flyers first, then the first goblin",
 	},
 	Default = { Ballista = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
-	None = { FrostCrystal = true, Barricade = true }, -- (the Barricade blocks, it never aims)
+	None = { FrostCrystal = true, Barricade = true, HexLantern = true }, -- (the Barricade blocks, the Lantern shows; they never aim)
 }
 
 -- How a defender's shot moves (Lemp 2026-11-27: the shooting animations need polish; src/client/TowerLife.client.luau).
@@ -811,17 +946,22 @@ end
 
 -- Build Points: every defender uses some, each map has a limit for the whole team
 Config.BuildLimit = 30
-Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2 }
+Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2, HexLantern = 2 }
 -- more players = tougher goblins (+35% health for each extra player)
 Config.HealthPerExtraPlayer = 0.35
 
 -- which painted icon belongs to which defender / hero (src/shared/Art.luau)
 Config.TowerIcons = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
-	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade" }
+	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern" }
 Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunter", RuneMage = "hero_mage",
 	Engineer = "hero_engineer" }
 
-Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade" }
+Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade", "HexLantern" }
+-- is this defender on this map's build bar? (the Hex Lantern only where Veiled monsters come)
+function Config.TowerOnMap(towerType, mapId)
+	local info = Config.Towers[towerType]
+	return info ~= nil and (not info.Maps or info.Maps[mapId] == true)
+end
 
 -- can this player build the tower? cleared = profile.Cleared ([mapId][difficultyId] = true), ownedTowers =
 -- profile.Owned.Towers (towers bought with gems before 2026-11-30 stay unlocked). Server and client both ask this.

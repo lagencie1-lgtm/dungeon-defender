@@ -353,7 +353,13 @@ local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer 
 local SLEEVE = 0.98      -- (the cloth sleeve under the pads, this share of the upper arm)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
-local SHIN_BELOW = 0.06   -- (a shin guard: this share of the lower leg further down, over the shoe's top)
+-- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
+-- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
+-- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
+local SHIN_BELOW = 0.14   -- (round 2: 0.06)
+local SHIN_OUTER = 1.03
+local THIGH_BELOW = 0.06
+local THIGH_OUTER = 1.1
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -458,7 +464,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- forearms, gaps at the openings" - the Tripo tube's walls are thick, round the blocky forearm a barrel.) Now
 		-- like the armour: the bracer REPLACES the forearm, which is hidden under it (giveArmor): the whole forearm long,
 		-- its outside BRACER_OUTER times the arm's width and depth, so no gap and no arm can show.
-		local outer = BRACER_OUTER_OF[key] or BRACER_OUTER
+		local outer = (minWidth.outer or 1) * (BRACER_OUTER_OF[key] or BRACER_OUTER)
 		local kx = math.clamp(a.X * outer / fitted.X, 0.3, 3)
 		local kz = math.clamp(a.Z * outer / fitted.Z, 0.3, 3)
 		local k = math.min(kx, kz)   -- (uniform as far as it goes, then the other axis stretched)
@@ -873,7 +879,8 @@ local function giveArmor(player, character)
 				local leg = character:FindFirstChild(side .. piece[1])
 				local function wear(model)
 					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
-						{ bracer = true, arm = leg, below = piece[1] == "LowerLeg" and SHIN_BELOW or 0 })
+						{ bracer = true, arm = leg, below = piece[1] == "LowerLeg" and SHIN_BELOW or THIGH_BELOW,
+							outer = piece[1] == "LowerLeg" and SHIN_OUTER or THIGH_OUTER })
 				end
 				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm;
 				-- 2026-12-15, Lemp: "can you do something similar within claude models" while Codex is out: a set without

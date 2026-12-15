@@ -201,7 +201,7 @@ local function measureArmour(character, set, avatar)
 		local b = p.Name == "HeroWeapon" and p:GetAttribute("BracerFit")
 		if b then
 			count += 1   -- (parts: a bracer model is its painted part and its glow part)
-			bracerOk = bracerOk and b.X >= 0.9 and b.X <= 1.12 and b.Z >= 0.9 and b.Z <= 1.12 and b.Y >= 0.95 and b.Y <= 1.08
+			bracerOk = bracerOk and b.X >= 0.9 and b.X <= 1.12 and b.Z >= 0.9 and b.Z <= 1.12 and b.Y >= 0.95 and b.Y <= 1.16
 			bracerText = string.format("%.2fx%.2f len %.2f (%d parts)", b.X, b.Z, b.Y, count)
 		end
 	end

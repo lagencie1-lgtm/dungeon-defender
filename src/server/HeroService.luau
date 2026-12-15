@@ -943,16 +943,24 @@ local function giveWeapon(player, character)
 	local head = character:FindFirstChild("Head")
 	local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
 	local up = grip * CFrame.Angles(-math.pi / 2, 0, 0) -- a model's "up" pointing forward out of the fist
+	-- the bow is held in the LEFT hand (the right hand draws the string), across the fist so the arm can hold it upright
+	-- towards the target; HeroMoves.Hold tips the wrist so it hangs upright at rest. Before, it was in the right hand,
+	-- the hand the draw pulls back to the cheek (2026-12-13).
+	local bowHand = character:FindFirstChild("LeftHand") or hand
+	local bowGrip = bowHand.CFrame * CFrame.new(0, -bowHand.Size.Y / 2, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
 	local headScale = head and head.Size.Y / 1.2 or 1
 	local function hat(model, height, lift)
 		if not helmetWorn and head then
 			attachGear(character, head, model, head.CFrame * CFrame.new(0, lift * headScale, 0), height * headScale, "Y", accessoryColor)
 		end
 	end
-	if heroId == "RuneMage" and attachGear(character, hand, "gear_staff", grip * CFrame.new(0, 1.4, 0), 6.2, "Y", color, skin) then
+	-- (the staff goes through the fist across it, like the sword, so it can point where the spell goes; HeroMoves.Hold
+	-- tips the wrist so it stands upright at rest. Before, it ran along the forearm and pointed back at the mage in
+	-- every cast, 2026-12-13)
+	if heroId == "RuneMage" and attachGear(character, hand, "gear_staff", up * CFrame.new(0, 1.4, 0), 6.2, "Y", color, skin) then
 		hat("gear_hat_wizard", 2.0, 1.22)
 		return
-	elseif heroId == "BeastHunter" and attachGear(character, hand, "gear_bow", grip * CFrame.new(0, 0, -0.25), 4.6, "Y", color, skin) then
+	elseif heroId == "BeastHunter" and attachGear(character, bowHand, "gear_bow", bowGrip, 4.6, "Y", color, skin) then
 		-- (no hood for now: the hood model sits badly on the head; it comes back when it is rebuilt)
 		if torso then
 			attachGear(character, torso, "gear_quiver", torso.CFrame * CFrame.new(0.35, 0.5, 0.75) * CFrame.Angles(0, 0, math.rad(-20)),
@@ -1170,6 +1178,15 @@ local function ready(player, attr, cooldown)
 	return true
 end
 
+-- where a shot leaves: the bow or the staff's head, held out towards `to` (Origin: studs forward towards the
+-- target, to the right of that, and up from the root; matched to HeroAnim's aimed arm, see HeroPose GEAR lines)
+local function gearOrigin(root, to, o)
+	local flat = Vector3.new(to.X - root.Position.X, 0, to.Z - root.Position.Z)
+	local forward = flat.Magnitude > 0.5 and flat.Unit or root.CFrame.LookVector
+	local right = forward:Cross(Vector3.yAxis)
+	return root.Position + forward * o.Forward + right * o.Right + Vector3.new(0, o.Up, 0)
+end
+
 -- melee hit in front of the hero (sword or wrench)
 local function melee(player, root, damage, range, targets, color, knock)
 	local front = root.Position + root.CFrame.LookVector * (range * 0.5)
@@ -1252,11 +1269,15 @@ local ABILITIES = {
 			local info = Config.Heroes.RuneMage.Bolt
 			player:SetAttribute("AttackCooldown", info.Cooldown)
 			local target = targetNear(root.Position, info.Range)
-			if not target or not ready(player, "AttackReadyAt", info.Cooldown) then
+			if not target then
 				return
 			end
 			local to = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
-			local from = root.Position + root.CFrame.RightVector * 1.2 + Vector3.new(0, 3, 0)
+			player:SetAttribute("AimAt", to) -- (the hero turns to it: HeroAnim)
+			if not ready(player, "AttackReadyAt", info.Cooldown) then
+				return
+			end
+			local from = gearOrigin(root, to, info.Origin)
 			Effects.Particles(from, { Color = Color3.fromRGB(200, 150, 255), Count = 6, Size = 0.8, Speed = 5, Life = 0.3 })
 			Sound.Play("Zap", root.Position)
 			Effects.Projectile(from, to, Color3.fromRGB(190, 140, 255), 1.1, math.clamp((to - from).Magnitude / 90, 0.1, 0.35), function()
@@ -1397,12 +1418,17 @@ ABILITIES.BeastHunter = {
 		local info = Config.Heroes.BeastHunter.Shot
 		player:SetAttribute("AttackCooldown", info.Cooldown)
 		local target = targetNear(root.Position, info.Range)
-		if not target or not ready(player, "AttackReadyAt", info.Cooldown) then
+		if not target then
 			return
 		end
 		local to = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
-		Effects.Projectile(root.Position + Vector3.new(0, 1.5, 0), to, Color3.fromRGB(240, 230, 180), 0.45,
-			math.clamp((to - root.Position).Magnitude / 140, 0.08, 0.25), function()
+		player:SetAttribute("AimAt", to) -- (the hero turns to it: HeroAnim)
+		if not ready(player, "AttackReadyAt", info.Cooldown) then
+			return
+		end
+		local from = gearOrigin(root, to, info.Origin)
+		Effects.Projectile(from, to, Color3.fromRGB(240, 230, 180), 0.45,
+			math.clamp((to - from).Magnitude / 140, 0.08, 0.25), function()
 				hit(player, target, info.Damage)
 			end)
 	end,

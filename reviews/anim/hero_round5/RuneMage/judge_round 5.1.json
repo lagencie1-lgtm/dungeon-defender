@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 6,
+  "weight": 4,
+  "arc": 5,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, rotate the right upper arm about 20\u00b0 back and tilt the staff about 25\u00b0 behind the right shoulder. By 0.07 s, drive the right shoulder forward and open the elbow about 30\u00b0. Lower the grip from chin to chest height and align the shaft with the shot so the glowing head leads the thrust on the phone camera.",
+   "From 0.03 to 0.07 s, plant the rear foot and take a short step toward the enemy. Bend the lead knee about 20\u00b0 more and tip the pelvis and chest forward about 10\u00b0 over that knee. From 0.07 to 0.10 s, open the left elbow about 25\u00b0 and extend the wrist about 20\u00b0 so the free palm pushes forward just above the shaft.",
+   "Keep the staff aimed through 0.17 s. By 0.27 s, bend the right elbow about 20\u00b0 to draw the grip back toward the ribs while keeping the staff head in front of the hero. Through 0.50 s, ease the staff into its resting diagonal, lower the left arm about 30\u00b0, and straighten the lead knee gradually."
+  ]
+ },
+ "castLeft": {
+  "readability": 4,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.03 s, pull the left elbow about 20\u00b0 back to load the thrust. By 0.07 s, drive the left shoulder about 30\u00b0 toward the enemy, open the elbow to within 10\u201315\u00b0 of straight, and bend the wrist back about 25\u00b0 to show a raised palm clear of the torso in the phone view.",
+   "At 0.07 s, pull the right upper arm about 25\u00b0 back and rotate the forearm about 35\u00b0 so the staff butt sweeps low behind the right hip and the crystal points forward past the shoulder. Keep the staff behind the casting arm through 0.17 s, then ease it upright by 0.27 s.",
+   "By 0.07 s, plant the left foot half a foot-length forward, rotate the pelvis about 15\u00b0 into the cast, and flex the left knee about 20\u00b0. At 0.10\u20130.17 s, let the chest travel another 10\u00b0 forward over the planted foot as the casting hand drops slightly. Ease the hips and knees back to ready by 0.27 s."
+  ]
+ },
+ "raise": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, bend both knees about 20\u00b0 more and hinge forward about 12\u00b0 at the hips. Drop the pelvis between the heels with both feet planted, then drive the rise from the legs so both hands clear the head by 0.07 s.",
+   "At 0.07 s, lift both upper arms about 40\u00b0 from the current pose and open the elbows about 20\u00b0. Roll the staff-side forearm to bring the shaft nearly horizontal above the hat, then tip the crystal end about 35\u00b0 upward and outward by 0.10 s. Keep the free hand above the hat brim through the hold.",
+   "From 0.60 to 0.80 s, lower the upper arms in a continuous arc. At 0.70 s, keep the staff-side upper arm about 20\u00b0 higher and rotate the forearm about 45\u00b0 toward the upright idle grip so the shaft stays outside the shoulder. Add a soft 8\u00b0 knee bend as the arms settle."
+  ]
+ },
+ "slam": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, lean the torso back about 15\u00b0 and raise the free-side shoulder another 30\u201340\u00b0 so the free hand grips the shaft above the staff hand. Tilt the staff head about 35\u00b0 back from vertical to give the wind-up a clear diagonal on the phone camera.",
+   "At 0.07\u20130.10 s, where the staff is currently still rising, hinge the torso forward 25\u201330\u00b0 at the hips and bend the lead knee another 15\u201320\u00b0. Drive both hands forward and down together, planting the staff butt on the ground in front of the lead foot by 0.10 s.",
+   "At 0.17 s, keep the staff butt planted and hinge the torso another 10\u00b0 forward, letting the crystal tip forward about 10\u00b0 around the contact point. From 0.27 s, ease the hips and lead knee back toward standing, then release the upper hand as the staff returns upright around 0.70 s."
+  ]
+ }
+}

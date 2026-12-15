@@ -16,6 +16,7 @@ local LootService = require(script.Parent.LootService)
 local ItemService = require(script.Parent.ItemService)
 local Effects = require(script.Parent.Effects)
 local MapBuilder = require(script.Parent.MapBuilder)
+local ArtService = require(script.Parent.ArtService)
 local QuestService = require(script.Parent.QuestService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
@@ -461,15 +462,31 @@ function GameService.ToOutpost()
 end
 
 -- the training knight by the forge (HubLayout.Dummy): try new gear on it in the Outpost
+local trainingKnightCall = 0
 function GameService.PlaceTrainingKnight()
 	-- (not in the Trading Plaza: its spot there is a trade counter, and nobody fights in the Plaza)
 	if not HubLayout.Dummy or ReplicatedStorage:GetAttribute("IsPlaza") == true then
 		return
 	end
-	local at = Config.OutpostCenter + HubLayout.Dummy
-	at = Vector3.new(at.X, (Ground.At(at.X, at.Z)), at.Z)
-	-- it faces the plaza, where the heroes come from
-	EnemyService.SpawnDummy(at, (Config.OutpostCenter - at) * Vector3.new(1, 0, 1))
+	-- (the first Outpost of a server is built while the 3D models still load in the background: a knight spawned
+	-- then kept the block stand-in for the whole visit, a beige box with red eyes beside the forge on the live
+	-- phone, 2026-12-15. So it waits for its painted model first, up to 30 s, and only the newest wait spawns.)
+	trainingKnightCall += 1
+	local myCall = trainingKnightCall
+	task.spawn(function()
+		local stats = Config.Enemies.TrainingKnight
+		local model = stats.Model or ("enemy_" .. string.lower(stats.Look or "Goblin"))
+		if not ArtService.WaitModel(model .. "_rigged", 30) then
+			ArtService.WaitModel(model, 5)
+		end
+		if myCall ~= trainingKnightCall or State.Get("State") ~= "Lobby" then
+			return -- a run started (or the Outpost was rebuilt) while it waited
+		end
+		local at = Config.OutpostCenter + HubLayout.Dummy
+		at = Vector3.new(at.X, (Ground.At(at.X, at.Z)), at.Z)
+		-- it faces the plaza, where the heroes come from
+		EnemyService.SpawnDummy(at, (Config.OutpostCenter - at) * Vector3.new(1, 0, 1))
+	end)
 end
 
 -- a new run on the chosen map

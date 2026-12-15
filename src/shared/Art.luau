@@ -376,6 +376,7 @@ Art.Models = {
 	gear_padr_moonstone = "82759920547478",   -- (2026-12-14: the pad wrapped round the arm, art/tripo/pad_wrap.py; the cut pad was 106718071492738)
 	gear_padl_suncrest = "108232815220684",   -- (2026-12-14: the pad wrapped round the arm, art/tripo/pad_wrap.py; the cut pad was 80665796187066)
 	gear_padr_suncrest = "116732262302079",   -- (2026-12-14: the pad wrapped round the arm, art/tripo/pad_wrap.py; the cut pad was 82704310009846)
+	gear_greave_brambleguard = "113908364551197",   -- (2026-12-15: the 2.8k Tripo greave, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -744,6 +745,7 @@ Art.Textures = {
 	paint_gear_padr_moonstone = "136476984137151",   -- (2026-12-14: the shoulder pads split off (armour_split.py)'s paint)
 	paint_gear_padl_suncrest = "101621372002674",   -- (2026-12-14: the shoulder pads split off (armour_split.py)'s paint)
 	paint_gear_padr_suncrest = "101621372002674",   -- (2026-12-14: the shoulder pads split off (armour_split.py)'s paint)
+	paint_gear_greave_brambleguard = "100547463394904",   -- (2026-12-15: the greave, its back from its side view)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

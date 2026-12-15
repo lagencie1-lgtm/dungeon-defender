@@ -1,2 +1,5 @@
 - 2026-12-15 greave painting by gpt-6.2-sol (effort medium)
 - 2026-12-15 Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 insufficient_balance), task 01a27933-d72a-71c3-b4b4-d72bc9804c14
+- 2026-12-15 10:25 model 01a2793b-ed6c-7af1-aa0d-812af43f4d93 -> tripo.glb (account: tripo1)
+- 2026-12-15 11:28 renders tripo: 19484 tris
+- 2026-12-15 back: the side view (az 180) projected onto the back (chest_back.py project; no Codex: usage limit), final_paint.png; old paint final_paint_plainback.png

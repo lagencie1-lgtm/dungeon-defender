@@ -865,8 +865,12 @@ local function giveArmor(player, character)
 		for _, side in { "Left", "Right" } do
 			for _, piece in { { "UpperLeg", "gear_cuisse" }, { "LowerLeg", "gear_greave" } } do
 				local leg = character:FindFirstChild(side .. piece[1])
-				if leg and attachGear(character, leg, piece[2], leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
-					{ bracer = true, arm = leg }) then
+				local function wear(model)
+					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
+						{ bracer = true, arm = leg })
+				end
+				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm)
+				if leg and (wear(piece[2]) or piece[2] == "gear_cuisse" and wear("gear_greave")) then
 					leg:SetAttribute("ArmourHidden", leg:GetAttribute("ArmourHidden") or leg.Transparency)
 					leg.Transparency = 1
 				end

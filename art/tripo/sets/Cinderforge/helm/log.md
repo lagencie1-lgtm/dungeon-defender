@@ -1,2 +1,6 @@
 - 2026-12-07 10:52 Tripo hd v3.5 single image (cut from the Codex set sheet), account: tripo1 (Studio/MCP), task 01a24fe7-b194-718c-ba9b-2d885433eb6e model 01a24fe9-52ae-766d-96c6-83ae39df7c5c
 - 2026-12-07 11:28 renders tripo: 19416 tris
+- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol
+- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol
+- 2026-12-14 v2 Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 out of credits), task 01a271db-134a-7a1e-923a-bebdc3c3be68
+- 2026-12-14 01:14 renders tripo: 19884 tris

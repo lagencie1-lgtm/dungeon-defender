@@ -1,0 +1,96 @@
+{
+ "label": "preview_hood1",
+ "model": "gpt-6.2-sol",
+ "calibration": {
+  "scores": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "median": 10.0,
+  "items": {
+   "calhelm.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   },
+   "calcrown.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   }
+  }
+ },
+ "pieces": [
+  {
+   "png": "Brambleguard_hood_preview_hood1.png",
+   "scores": [
+    6,
+    6,
+    6,
+    7,
+    8
+   ],
+   "median": 6,
+   "flawless_median": false,
+   "passed": false,
+   "old_rule": false,
+   "flaws": [
+    "Hood sits low and covers much of the upper face.",
+    "The face opening looks off-center from the front.",
+    "The face sits deep inside the hood opening, and the rim partly obscures it.",
+    "The head clips through the lower edge of the face opening.",
+    "The hood extends well past the back of the head.",
+    "The hood hangs too low over the face.",
+    "The hood looks oversized and hangs low over the face opening.",
+    "The lower edge crowds the face opening."
+   ]
+  },
+  {
+   "png": "Lanternwood_hood_preview_hood1.png",
+   "scores": [
+    5,
+    6,
+    6,
+    6,
+    6
+   ],
+   "median": 6,
+   "flawless_median": false,
+   "passed": false,
+   "old_rule": false,
+   "flaws": [
+    "The face opening sits too low, leaving a gap below the chin.",
+    "The face sits off-center in the front opening.",
+    "The head clips through the hood near the top in the side and back views.",
+    "The head clips through the hood near the top, visible from the side and back.",
+    "The head pokes through the hood near the top, visible from the side and back."
+   ]
+  }
+ ]
+}

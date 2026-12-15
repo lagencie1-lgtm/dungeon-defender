@@ -1,2 +1,9 @@
 - 2026-12-07 11:11 Tripo hd v3.5 single image (cut from the Codex set sheet), account: tripo1 (Studio/MCP), task 01a24ff8-7797-74c2-9410-bb81667a2c59 model 01a24ff9-df90-7306-9125-a941ae82ce74
 - 2026-12-07 13:29 renders tripo: 19354 tris
+- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol
+- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol
+- 2026-12-14 v2 Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 out of credits), task 01a271db-16b8-75a8-928d-3ca2cb1cd72f
+- 2026-12-14 01:15 renders tripo: 19544 tris
+- 2026-12-14 v2 painting (blocky-head fit remake, old piece in _v1/) by gpt-6.2-sol (crown_ring)
+- 2026-12-14 v2b (round level unbroken band: preview judge saw the head through the v2a band's back dip) Tripo hd v3.5 single image, face_limit 20000, account: tripo1 (tripo2 insufficient_balance), task 01a27210-9fab-73a2-ba7e-30b8986acac4; v2a kept in _v2a/
+- 2026-12-14 02:05 renders tripo: 19844 tris

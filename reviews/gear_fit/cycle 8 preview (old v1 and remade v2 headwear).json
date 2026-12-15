@@ -1,0 +1,201 @@
+[
+ {
+  "png": "Cinderforge_helm_v1.png",
+  "scores": [
+   4,
+   4,
+   5,
+   5,
+   6
+  ],
+  "median": 5,
+  "passed": false,
+  "flaws": [
+   "Head clips through the helmet across the brow and around the sides to the back.",
+   "Head clips through the helmet across the forehead, sides, and back.",
+   "Head protrudes through the helmet above the visor and around the back.",
+   "Head protrudes through the helmet around the top rim in all three views.",
+   "Top of the head clips through the helmet across the front and sides."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Cinderforge_helm_v2.png",
+  "scores": [
+   5,
+   5,
+   5,
+   6,
+   6
+  ],
+  "median": 5,
+  "passed": false,
+  "flaws": [
+   "Head clips through the helmet above the visor and near the back of the crown.",
+   "Head clips through the helmet above the visor and near the back.",
+   "Head clips through the helmet above the visor and near the rear of the dome.",
+   "The head pokes through the helmet near the top in all three views.",
+   "The top of the head clips through the helmet in all three views."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Moonstone_crown_v1.png",
+  "scores": [
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "median": 8,
+  "passed": false,
+  "flaws": [
+   "Rear band sits slightly low",
+   "The band sits slightly lower at the back.",
+   "The band sits slightly lower toward the back in the side view.",
+   "The crown flares past both sides of the head.",
+   "The crown sits slightly lower at the back.",
+   "The crown tilts slightly, with the back rim sitting lower."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Moonstone_crown_v2.png",
+  "scores": [
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Rear band has a center gap that exposes the head.",
+   "Rear gap in the band exposes the head",
+   "Rear opening exposes a small patch of scalp",
+   "Slight overhang at the sides",
+   "The crown band sits slightly low at the temples."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Riftkeeper_helm_v1.png",
+  "scores": [
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "median": 8,
+  "passed": false,
+  "flaws": [
+   "A strip of the head shows below the helmet at the sides and back.",
+   "Small gap at the lower side",
+   "Small gap below the visor at the side",
+   "Small sliver of the head peeks out below the helmet at the side",
+   "The lower front rim hangs below the chin.",
+   "Visor sits slightly low at the chin"
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Riftkeeper_helm_v2.png",
+  "scores": [
+   8,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "A small dark sliver shows below the front guard.",
+   "Front grille hangs slightly below the chin.",
+   "Front rim extends slightly below the chin",
+   "Front rim hangs slightly below the chin.",
+   "Sits slightly low at the front"
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Rimewarden_crown_v1.png",
+  "scores": [
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Back rim dips slightly at the sides",
+   "Crown band slightly overhangs the sides of the head.",
+   "Rear rim dips slightly below the top of the head.",
+   "Rear rim sits slightly lower at the sides.",
+   "Rear rim sits slightly lower than the front."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Rimewarden_crown_v2.png",
+  "scores": [
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Band looks slightly wide at the sides.",
+   "Slight overhang at the sides",
+   "The crown band protrudes slightly past the sides of the head.",
+   "The crown's rim sits slightly too wide."
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Suncrest_crown_v1.png",
+  "scores": [
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Front band dips slightly lower than the back",
+   "Front band sits slightly lower than the back",
+   "Front rim sits slightly lower than the back",
+   "Front rim sits slightly lower than the back.",
+   "Lower rim dips slightly at the front in profile"
+  ],
+  "model": "gpt-6.2-sol"
+ },
+ {
+  "png": "Suncrest_crown_v2.png",
+  "scores": [
+   9,
+   9,
+   9,
+   10,
+   10
+  ],
+  "median": 9,
+  "passed": false,
+  "flaws": [
+   "Rim overhangs the head slightly",
+   "Rim slightly overhangs the sides.",
+   "The band overhangs the sides slightly."
+  ],
+  "model": "gpt-6.2-sol"
+ }
+]

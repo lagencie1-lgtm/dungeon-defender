@@ -23,7 +23,7 @@ WEAPON = {"sword_long": (4.6, 1.25), "sword_great": (6.6, 1.95), "sword_twin": (
 # the gem for everything else: (relative height, side: -1 front -Y, +1 back +Y)
 GEM = {"sword_twin": (0.44, -1), "wrench": (0.86, -1), "hat_wizard": (0.4, -1), "helm": (0.66, -1), "hood": (0.75, -1), "crown": (0.3, -1),
        "goggles": (0.5, -1), "chestplate": (0.62, -1), "tunic": (0.62, -1), "mail": (0.62, -1), "quiver": (0.86, -1),
-       "pack": (0.55, 1)}
+       "pack": (0.55, 1), "bracer": (0.62, -1)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=os.path.abspath(src))
@@ -180,7 +180,7 @@ elif kind == "bow":
 white = painted_white() if kind in GEM and kind not in WEAPON else None
 if white:
     glows.append(white)
-elif kind in GEM:
+elif kind in GEM and kind != "bracer":   # (a silver bracer whose gem is not painted white: no glow, not a blob)
     rel, side = GEM[kind]
     p = None
     # (a jaw or crown can be open at the centre line: try nearby heights, then the other side)
@@ -198,6 +198,27 @@ elif kind in GEM:
         glows.append(lib.sphere("Gem", r, (p.x, p.y + side * r * 0.35, p.z), (1, 1, 1), segments=10))
     else:
         print("GEM MISSED", kind)
+# (after the glow is found on the full mesh) light pieces worn twice per hero (bracers: 2 per hero, 4 heroes on a
+# phone) are collapsed to about this many triangles. The kit splits the mesh at every UV seam: welded first, the
+# collapse keeps the UVs per corner and the 1024 paint fits as before (unwelded, the seams pull open: dark cracks).
+TRIS = {"bracer": 2800}
+if kind in TRIS:
+    import bmesh
+    n = sum(len(p.vertices) - 2 for p in body.data.polygons)
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bm.to_mesh(body.data)
+    bm.free()
+    bpy.context.view_layer.objects.active = body
+    m = body.modifiers.new("dec", "DECIMATE")
+    m.ratio = TRIS[kind] / n
+    bpy.ops.object.modifier_apply(modifier=m.name)
+    if body.data.has_custom_normals:
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    for poly in body.data.polygons:
+        poly.use_smooth = True
+    print("TRIS", n, "->", sum(len(p.vertices) - 2 for p in body.data.polygons))
 for g in glows:
     lib._paint(g, (1, 1, 1))
 if glows:

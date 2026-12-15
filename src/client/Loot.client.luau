@@ -700,6 +700,9 @@ end
 bagButton.Activated:Connect(openBag)
 bagButton.Press.Event:Connect(openBag)
 Remotes.OpenPanel.OnClientEvent:Connect(function(name)
+	if Ui.anyPanelOpen() then
+		return -- (a station never opens over another screen)
+	end
 	if name == "Backpack" and not panel.Visible then
 		openBag()
 	end

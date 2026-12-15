@@ -209,19 +209,29 @@ end
 -- Full-screen panels on touch (Looks, Pets): Roblox's thumbstick and jump button hide while one is open, because
 -- the panel's rows reach into both bottom corners and a tap there must press the row, not walk or jump the hero
 -- (device pass "Thumbs"). They come back when the last such panel closes.
+-- On every device the Outpost's station prompts (the tap/click/X buttons over the Rewards chest, the Shop...) also
+-- hide while a panel is open: Lemp 2026-12-15, the Rewards chest's prompt sat behind the open Shop and a tap on the
+-- Shop opened the chest over it. Ui.anyPanelOpen() lets a screen that a station opens wait its turn.
 local touchHolders = {}
 function Ui.hideTouchControlsWhileOpen(panel)
-	if not Ui.isTouch then
-		return
-	end
 	local GuiService = game:GetService("GuiService")
+	local Prompts = game:GetService("ProximityPromptService")
 	local function update()
 		touchHolders[panel] = panel.Visible and panel.Parent ~= nil or nil
-		GuiService.TouchControlsEnabled = next(touchHolders) == nil
+		local open = next(touchHolders) ~= nil
+		if Ui.isTouch then
+			GuiService.TouchControlsEnabled = not open
+		end
+		Prompts.Enabled = not open
 	end
 	panel:GetPropertyChangedSignal("Visible"):Connect(update)
 	panel.AncestryChanged:Connect(update)
 	update()
+end
+
+-- true while any big screen (or the phone's open menu) is showing
+function Ui.anyPanelOpen()
+	return next(touchHolders) ~= nil
 end
 
 -- Phones: a tall panel (made for a 600+ high layout) was shrunk to fit the phone's height, so its buttons came out

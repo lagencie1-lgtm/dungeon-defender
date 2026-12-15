@@ -976,10 +976,29 @@ Config.Titles = {
 	{ Id = "Uprising", Name = "Goblin Uprising Survivor", Price = 0, SeasonOnly = true },
 }
 
--- daily reward: day 1, 2, 3 ... of your streak (after the last day it stays at the last one)
-Config.DailyRewards = { 20, 30, 40, 50, 60, 80, 150 }
+-- The 30-day login calendar (Lemp 2026-12-15: the old 7-day reward gave about 430 gems a week, enough to buy the
+-- whole shop in no time). A small gift every day, a bigger chest on every 7th day in a row and a big one on day 30.
+-- About 520 gems over 30 days (the old one gave about 1,840): the calendar is a reason to come back, not the main
+-- way to earn gems (a Normal win is about 70). After day 30 it starts again at day 1; the Day 30 cape comes once.
+-- Day = { Gems, Gold, Skin }. Big = drawn as a chest on the calendar.
+Config.DailyCalendar = {}
+for day = 1, 30 do
+	Config.DailyCalendar[day] = day % 2 == 1 and { Gems = 5 } or { Gems = 5, Gold = 150 }
+end
+Config.DailyCalendar[7] = { Gems = 25, Gold = 500, Big = true }
+Config.DailyCalendar[14] = { Gems = 40, Gold = 800, Big = true }
+Config.DailyCalendar[21] = { Gems = 60, Gold = 1200, Big = true }
+Config.DailyCalendar[28] = { Gems = 80, Gold = 1500, Big = true }
+Config.DailyCalendar[30] = { Gems = 200, Gold = 2500, Skin = "CapeLoyal", Big = true }
 Config.DailyCooldownHours = 20 -- how long until you can claim again
-Config.DailyStreakHours = 48 -- miss it longer than this and the streak resets
+Config.DailyStreakHours = 48 -- miss it longer than this and the calendar starts over at day 1 (7 days IN A ROW)
+-- finish all of today's daily quests: one more chest on top (shown in the Rewards screen under the quests)
+Config.QuestBonus = { Gems = 10, Gold = 400 }
+
+-- which calendar day a streak count is on (1-30, then round again)
+function Config.CalendarDay(streak)
+	return (math.max(streak, 1) - 1) % #Config.DailyCalendar + 1
+end
 
 -- A loot hunt you can follow (research report, priority three): each boss shows the one reward it carries.
 -- The first win against it gives that reward for sure. After that every boss kill fills a meter (Fill by
@@ -993,9 +1012,6 @@ Config.BossRewards = {
 	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
-
--- gold on top of the gems on some days of the streak (day 7 is the big one)
-Config.DailyGold = { [3] = 300, [5] = 500, [7] = 1500 }
 
 -- Reasons to come back (Lemp 2026-11-23: "increase the player return rate"). All of it is earned by playing.
 Config.ComeBack = {

@@ -25,6 +25,7 @@ local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local HubLayout = require(ReplicatedStorage.Shared.HubLayout)
 local Ground = require(ReplicatedStorage.Shared.Ground)
+local ArtService = require(script.Parent.ArtService)
 local DataStoreService = game:GetService("DataStoreService")
 
 -- the global Endless leaderboard (only works in the real game or with API access on)
@@ -466,8 +467,20 @@ function GameService.PlaceTrainingKnight()
 	end
 	local at = Config.OutpostCenter + HubLayout.Dummy
 	at = Vector3.new(at.X, (Ground.At(at.X, at.Z)), at.Z)
-	-- it faces the plaza, where the heroes come from
-	EnemyService.SpawnDummy(at, (Config.OutpostCenter - at) * Vector3.new(1, 0, 1))
+	-- it faces the plaza, where the heroes come from. It waits for its model first: placed before the model had
+	-- loaded it kept the block fallback for the whole session (2026-12-16, Lemp's phone: "a weird looking thing")
+	task.spawn(function()
+		ArtService.WaitModel(Config.Enemies.TrainingKnight.Model or "enemy_knight", 20)
+		if State.Get("State") ~= "Lobby" then
+			return
+		end
+		for _, e in EnemyService.GetActive() do
+			if e.stats.Dummy then
+				return -- (already standing)
+			end
+		end
+		EnemyService.SpawnDummy(at, (Config.OutpostCenter - at) * Vector3.new(1, 0, 1))
+	end)
 end
 
 -- a new run on the chosen map

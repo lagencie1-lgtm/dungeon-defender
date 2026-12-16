@@ -734,12 +734,19 @@ step("training knight and the cleaver's crack", function()
 		task.wait(0.5)
 	end
 	local knight = nil
-	for _, e in EnemyService.GetActive() do
-		if e.stats.Dummy then
-			knight = e
+	for _ = 1, 50 do -- (it waits for its model, up to 20 s, before it stands)
+		for _, e in EnemyService.GetActive() do
+			if e.stats.Dummy then
+				knight = e
+			end
 		end
+		if knight then
+			break
+		end
+		task.wait(0.5)
 	end
 	assert(knight, "no training knight in the Outpost")
+	log("training knight look:", knight.model:GetAttribute("Mesh") and "its model" or "the block fallback")
 	assert(EnemyService.Count() == 0, "the training knight counts as an enemy of the run")
 	local before = knight.health
 	EnemyService.Damage(knight, 10, player, false, false)

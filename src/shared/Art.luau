@@ -332,6 +332,7 @@ Art.Models = {
 	tower_storm_l1_scrapworks = "135245487124125",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_storm_l2_scrapworks = "128332959753150",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_storm_l3_scrapworks = "87101642963321",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	hub_training_dummy = "99649754151446",   -- (2026-12-16: the Training Knight, Tripo account 1 text-to-model, art/tripo/training_dummy)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -651,6 +652,7 @@ Art.Textures = {
 	paint_tower_storm_l1_scrapworks = "138534779090872",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_storm_l2_scrapworks = "94361056523256",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_storm_l3_scrapworks = "106689342336915",   -- (2026-12-08: the Tripo model's paint)
+	paint_hub_training_dummy = "123157333795096",   -- (2026-12-16: the Training Knight's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

@@ -216,3 +216,18 @@ ORDER = [k for k in ITEMS if k.startswith("tower_") and "lantern" not in k] + ["
     [k for k in ITEMS if "lantern" in k] + [k for k in ITEMS if k.startswith("pet_")] + \
     [k for k in ITEMS if k.startswith("gear_")] + \
     [k for k in ITEMS if ITEMS[k]["group"] == "monster"]
+
+# --- the Outpost's training dummy (Lemp 2026-12-16: "next to the smithy is a weird looking thing, give it a tripo
+# model"): the Training Knight (Config.Enemies.TrainingKnight) wore the Obsidian Knight tinted tan. Its own prop now:
+# a practice dummy the forge's armour hangs on. Static, no rig (it never walks) ---
+add("training_dummy", group="hub", kind="prop", what="the Training Knight, a wooden practice dummy in the hub "
+    "beside the blacksmith's forge, which players hit to try out new weapons",
+    brief="A sturdy wooden practice dummy for sword training: a thick round dark-wood post standing on a heavy "
+          "cross-shaped wooden foot with iron brackets; a plump burlap sack body stuffed with straw (a few straw tufts "
+          "poking out at the seams, tied with rope at the waist); two short thick wooden arm beams sticking out "
+          "straight to the sides, the left one holding a small round wooden shield with a red and cream target ring "
+          "painted on it; it wears a dented old iron knight's bucket helmet with a visor slit and a battered iron "
+          "breastplate held by leather straps, a few hammered dents and rivets. A sack-cloth head under the helmet. "
+          "Friendly and a bit comical, clearly a training dummy, not a monster: no eyes, no face, no glow. Warm "
+          "browns, straw yellow, worn grey iron, a touch of red. Standing upright, facing the viewer.",
+    height=6.0, new=True, style_refs=[os.path.join(REF, "goblin.png"), os.path.join(REF, "tower_ranger_l2.png")])

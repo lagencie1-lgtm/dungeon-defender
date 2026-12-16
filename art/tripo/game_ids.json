@@ -574,5 +574,9 @@
  "tower_storm_l3_frostfall": {
   "paint": "90062972560278",
   "model": "125808258463235"
+ },
+ "hub_training_dummy": {
+  "paint": "123157333795096",
+  "model": "99649754151446"
  }
 }

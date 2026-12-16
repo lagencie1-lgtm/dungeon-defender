@@ -74,6 +74,11 @@ def manifest():
             parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
             out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
                         "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
+    # hub props (Lemp 2026-12-16): the Training Knight by the forge (Config.Enemies.TrainingKnight Model)
+    g = os.path.join(HERE, "training_dummy", "game")
+    if os.path.exists(os.path.join(g, "t2m.fbx")):
+        out.append({"name": "hub_training_dummy", "fbx": os.path.join(g, "t2m.fbx"),
+                    "paint": os.path.join(g, "t2m_paint.png"), "keys": ["paint_hub_training_dummy"]})
     return out
 
 

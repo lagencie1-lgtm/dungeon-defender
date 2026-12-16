@@ -190,6 +190,14 @@ DRAW.Book = function(box, c) -- an open book (stand-in until the painted icon "b
 end
 
 -- draws an icon into a square box inside `parent`, keeping it square
+DRAW.Guild = function(box, c) -- a shield: square top, rounded point below, a darker band across (stand-in until a painted "guild" icon)
+	frame(box, { Position = UDim2.fromScale(0.2, 0.14), Size = UDim2.fromScale(0.6, 0.42), BackgroundColor3 = c }, UDim.new(0.08, 0))
+	local point = frame(box, { Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.43, 0.43), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = c, Rotation = 45 }, UDim.new(0.12, 0))
+	point.ZIndex = box.ZIndex
+	frame(box, { Position = UDim2.fromScale(0.2, 0.3), Size = UDim2.fromScale(0.6, 0.1), BackgroundColor3 = c:Lerp(Color3.new(0, 0, 0), 0.4) })
+end
+
 function Icons.Draw(parent, name, color, props)
 	local box = Instance.new("Frame")
 	box.Name = "Icon"

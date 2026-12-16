@@ -1329,4 +1329,70 @@ function Config.FindById(list, id)
 	return nil
 end
 
+-------------------------------------------------------------------------------
+-- Guilds (2026-12-16, GuildService + Guild.client): join or make a guild, 3 weekly guild quests, one shared
+-- weekly goal with 5 reward steps, a guild board in the Outpost. Names are picked from word lists (no typing:
+-- safe for kids, works on a controller, nothing to filter). Rewards are earned only; nothing here is sold.
+-------------------------------------------------------------------------------
+Config.Guild = {
+	MaxMembers = 20,
+	CreateGold = 500, -- making a guild costs earned gold (stops throwaway guilds), joining is free
+	CreateWins = 1, -- map wins needed before making a guild (anyone can join one)
+	ClaimMin = 50, -- your own guild points this week before you can open the weekly chests (no join-and-grab)
+	FriendBonus = 1.5, -- points x1.5 while a guildmate plays in the same server (play together)
+	ActionCooldown = 2, -- seconds between join/leave/make presses
+	FlushSeconds = 60, -- how often a server writes its guild points and reads its guilds back
+	-- guild points from playing (QuestService kinds), for each player in the run
+	Points = { Waves = 1, Win = 5, WinHard = 5, Boss = 10 },
+	-- the shared weekly goal (guild points). Each step pays every member who has ClaimMin points this week.
+	-- A step reached last week can still be opened this week (never lost to a reset).
+	Steps = {
+		{ At = 400, Gold = 600, Gems = 10 },
+		{ At = 1500, Gold = 1200, Gems = 20, Scrolls = 1 },
+		{ At = 4000, Gold = 2500, Gems = 30, Scrolls = 2 },
+		{ At = 9000, Gold = 4000, Gems = 50, Scrolls = 3 },
+		{ At = 16000, Gold = 6000, Gems = 80, Scrolls = 5 },
+	},
+	-- weekly guild quests: the same 3 for every guild each week (Monday, like the weekly event); a done quest
+	-- pays you gold and puts its Points into the guild's goal
+	QuestsPerWeek = 3,
+	Quests = {
+		{ Id = "Waves", Text = "Clear %d waves", Goal = 150, Points = 120, Gold = 600 },
+		{ Id = "Kills", Text = "Defeat %d enemies", Goal = 2500, Points = 120, Gold = 600 },
+		{ Id = "Win", Text = "Win %d runs", Goal = 8, Points = 150, Gold = 800 },
+		{ Id = "WinHard", Text = "Win %d runs on Hard or Insane", Goal = 3, Points = 180, Gold = 900 },
+		{ Id = "Boss", Text = "Defeat %d bosses", Goal = 6, Points = 150, Gold = 800 },
+		{ Id = "LootGoblin", Text = "Catch %d Loot Goblins", Goal = 8, Points = 120, Gold = 600 },
+		{ Id = "Build", Text = "Build %d defenders", Goal = 150, Points = 100, Gold = 500 },
+		{ Id = "Upgrade", Text = "Upgrade gear %d times", Goal = 15, Points = 100, Gold = 500 },
+	},
+	-- the name: first + second + third word ("Brave Wolves of Emberfall"), about 9,000 names
+	Words1 = { "Brave", "Mighty", "Swift", "Golden", "Silver", "Iron", "Wild", "Lucky", "Clever", "Bold", "Shiny", "Stormy",
+		"Frosty", "Fiery", "Mossy", "Starry", "Royal", "Sneaky", "Jolly", "Thunder", "Crystal", "Amber", "Shadow", "Sunny" },
+	Words2 = { "Wolves", "Dragons", "Goblins", "Knights", "Rangers", "Owls", "Foxes", "Bears", "Griffins", "Wizards",
+		"Badgers", "Lions", "Ravens", "Turtles", "Hammers", "Shields", "Lanterns", "Arrows", "Golems", "Sparks", "Acorns",
+		"Comets", "Tigers", "Otters" },
+	Words3 = { "of the Keep", "of Emberfall", "of the Forest", "of the Caves", "of the Cliffs", "of the Crypt", "of the Harbour",
+		"of the North", "of the Dawn", "of the Moon", "of the Stars", "of the Hills", "of the River", "of the Storm",
+		"of the Oak", "of the Gate" },
+	-- the crest: an emblem (Icons drawn shapes) on a coloured shield
+	Emblems = { "Heroes", "Pets", "Season", "Gem", "Summon", "Book", "Quests", "HexLantern" },
+	Colours = { Color3.fromRGB(196, 64, 52), Color3.fromRGB(52, 110, 196), Color3.fromRGB(60, 150, 70), Color3.fromRGB(200, 150, 40),
+		Color3.fromRGB(130, 70, 170), Color3.fromRGB(40, 150, 150), Color3.fromRGB(210, 110, 40), Color3.fromRGB(90, 90, 100) },
+	-- the code friends type to join across servers: 6 letters, no 0/O/1/I mix-ups
+	CodeLetters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+	CodeLength = 6,
+}
+-- the guild week: counted from a Monday (00:00 UTC), the same week as Config.WeeklyEvent
+function Config.GuildWeek(now)
+	return ((now or os.time()) - 4 * 86400) // (7 * 86400)
+end
+function Config.GuildName(n1, n2, n3)
+	local g = Config.Guild
+	if not (g.Words1[n1] and g.Words2[n2] and g.Words3[n3]) then
+		return nil
+	end
+	return g.Words1[n1] .. " " .. g.Words2[n2] .. " " .. g.Words3[n3]
+end
+
 return Config

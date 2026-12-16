@@ -1499,17 +1499,13 @@ local function shoot(t, now, model)
 			local from = t.muzzle
 			for _ = 1, stats.Chains do
 				struck[current] = true
-				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
-				hit[current] = true
 				local to = EnemyService.Aim(current, 0.6)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
 				hit(t, current, stats.Damage, true, from)
 				from = to
 				local nextOne = nil
-				for _, e in EnemyService.TowerTargets(current.position, 14) do
-					if not struck[e] then
 				for _, e in EnemyService.TowerTargets(current.position, 14, t.type) do
-					if not hit[e] then
+					if not struck[e] then
 						nextOne = e
 						break
 					end

@@ -9,6 +9,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local Items = require(ReplicatedStorage.Shared.Items)
+local Loot = require(ReplicatedStorage.Shared.Loot)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local EnemyService = require(script.Parent.EnemyService)
 local TowerService = require(script.Parent.TowerService)
@@ -210,23 +211,154 @@ local function damageFor(player, base)
 end
 
 local nextQuake = {} -- [player] = when the Cinder Maul can shake the ground again
+local perkClock = {} -- [player] = { [perk kind] = when it can fire again, Hits = hit count }
 Players.PlayerRemoving:Connect(function(player)
 	nextQuake[player] = nil
+	perkClock[player] = nil
 end)
+
+-- the named Legendaries the player wears (ItemService sets "Perks" = "Bramblehide:1,Magmaw:0"): { { perk, awaken } }
+local perkCache = {} -- [text] = parsed list
+local function perksOf(player)
+	local text = player:GetAttribute("Perks") or ""
+	if text == "" then
+		return nil
+	end
+	local list = perkCache[text]
+	if not list then
+		list = {}
+		for id, awaken in string.gmatch(text, "(%w+):(%d+)") do
+			local named = Loot.Named[id]
+			if named then
+				table.insert(list, { perk = named.Perk, awaken = tonumber(awaken) or 0, color = named.Color })
+			end
+		end
+		perkCache[text] = list
+	end
+	return list
+end
+
+-- the others near an enemy (not the enemy itself, never a boss's ward)
+local function around(enemy, radius)
+	local list = {}
+	for _, e in EnemyService.InRange(enemy.position, radius) do
+		if e ~= enemy and not e.stats.Ward and not e.dead then
+			table.insert(list, e)
+		end
+	end
+	return list
+end
+
+-- 6A: every effect is small and short, on the enemies, never over the hero; numbers grow with awakening
+local function splash(player, enemy, radius, damage, color)
+	Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), radius, color, 0.3)
+	if enemy.stats.Dummy then
+		return
+	end
+	for _, e in around(enemy, radius) do
+		EnemyService.Damage(e, damage, player, true, false, enemy.position)
+	end
+end
+
+local function firePerks(player, enemy, damage, crit, wasAlive)
+	local list = perksOf(player)
+	if not list then
+		return
+	end
+	local clocks = perkClock[player] or { Hits = 0 }
+	perkClock[player] = clocks
+	clocks.Hits += 1
+	local killed = wasAlive and enemy.dead and not enemy.stats.Dummy
+	local top = enemy.position + Vector3.new(0, enemy.stats.Size * 0.6, 0)
+	for _, entry in list do
+		local perk, awaken, color = entry.perk, entry.awaken, entry.color
+		local function v(key)
+			return Loot.PerkValue(perk, key, awaken)
+		end
+		local kind = perk.Kind
+		if kind == "Root" then
+			if Clock.now >= (clocks.Root or 0) and not enemy.dead and not enemy.stats.Boss and not enemy.stats.Ward then
+				clocks.Root = Clock.now + v("Every")
+				EnemyService.Freeze(enemy, v("Time"))
+				Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), enemy.stats.Size * 0.9, color, 0.35)
+			end
+		elseif kind == "Leech" then
+			if killed then
+				local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+				local root = rootOf(player)
+				if humanoid and humanoid.Health > 0 and root then
+					humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + humanoid.MaxHealth * v("Heal"))
+					Effects.Particles(root.Position + Vector3.new(0, -1.5, 0), { Texture = "Sparkle", Color = color, Count = 4,
+						Size = 0.5, Speed = 3, Life = 0.4 })
+				end
+			end
+		elseif kind == "Burst" then
+			if killed then
+				splash(player, enemy, v("Radius"), damage * v("Share"), color)
+			end
+		elseif kind == "Burn" then
+			if not enemy.dead and not enemy.stats.Dummy then
+				EnemyService.Burn(enemy, damage * v("Share"), v("Time"), player)
+			end
+		elseif kind == "Pulse" then
+			if Clock.now >= (clocks.Pulse or 0) then
+				clocks.Pulse = Clock.now + v("Every")
+				splash(player, enemy, v("Radius"), damage * v("Share"), color)
+			end
+		elseif kind == "Blast" then
+			if crit then
+				Effects.Burst(top, v("Radius") * 0.4, color, 0.25)
+				splash(player, enemy, v("Radius"), damage * v("Share"), color)
+			end
+		elseif kind == "Chill" then
+			if not enemy.dead and not enemy.stats.Ward then
+				EnemyService.Slow(enemy, v("Slow"), v("Time"))
+				Effects.Particles(top, { Texture = "Sparkle", Color = color, Count = 3, Size = 0.5, Speed = 4, Life = 0.3 })
+			end
+		elseif kind == "Echo" then
+			if clocks.Hits % v("Count") == 0 then
+				task.delay(0.25, function()
+					if not enemy.dead then
+						Effects.Particles(enemy.position + Vector3.new(0, enemy.stats.Size * 0.6, 0), { Texture = "Sparks",
+							Color = color, Count = 6, Size = 0.7, Speed = 10, Life = 0.3 })
+						EnemyService.Damage(enemy, damage * v("Share"), player, true, false, enemy.position)
+					end
+				end)
+			end
+		elseif kind == "Chain" then
+			if clocks.Hits % v("Count") == 0 then
+				local from = top
+				local jumped = 0
+				for _, e in around(enemy, 12) do
+					if jumped >= v("Targets") then
+						break
+					end
+					jumped += 1
+					local to = e.position + Vector3.new(0, e.stats.Size * 0.6, 0)
+					Effects.Lightning(from, to, color)
+					EnemyService.Damage(e, damage * v("Share"), player, true, false, enemy.position)
+					from = to
+				end
+			end
+		end
+	end
+end
 
 local function hit(player, enemy, base, knock)
 	-- the bosses' weapons (any hero holding one). The King's Cleaver: an armored enemy it hits is cracked for a moment
 	local weapon = Items.WeaponTypes[player:GetAttribute("WeaponType") or ""]
+	-- (an awakened boss weapon's effect is stronger: shared/Loot.BossWeaponValue)
+	local awaken = player:GetAttribute("WeaponAwaken") or 0
 	if weapon and weapon.ArmorBreak and enemy.stats.Armor then
 		if not (enemy.crackedUntil and Clock.now < enemy.crackedUntil) then
 			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Armor cracked", Color3.fromRGB(255, 205, 90), 0.9)
 		end
-		enemy.crackedUntil = Clock.now + weapon.ArmorBreak
+		enemy.crackedUntil = Clock.now + Loot.BossWeaponValue(weapon, "ArmorBreak", awaken)
 	end
 	-- the Cinder Maul (the Molten Golem's): now and then a hit shakes the ground and slows the enemies around it
 	local quake = weapon and weapon.Quake
 	if quake and Clock.now >= (nextQuake[player] or 0) then
-		nextQuake[player] = Clock.now + quake.Every
+		nextQuake[player] = Clock.now + Loot.BossWeaponValue(weapon, "QuakeEvery", awaken)
 		Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), quake.Radius, Color3.fromRGB(255, 150, 70), 0.3)
 		if enemy.stats.Dummy then
 			-- (the training knight stands still anyway: a word shows what the quake does)
@@ -234,7 +366,7 @@ local function hit(player, enemy, base, knock)
 		else
 			for _, e in EnemyService.InRange(enemy.position, quake.Radius) do
 				if not e.stats.Ward then
-					EnemyService.Slow(e, quake.Slow, quake.Time)
+					EnemyService.Slow(e, Loot.BossWeaponValue(weapon, "QuakeSlow", awaken), quake.Time)
 				end
 			end
 		end
@@ -246,16 +378,19 @@ local function hit(player, enemy, base, knock)
 			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Marked", Color3.fromRGB(200, 150, 255), 0.8)
 		end
 		enemy.markedUntil = Clock.now + mark.Time
-		enemy.markBonus = mark.Bonus
+		enemy.markBonus = Loot.BossWeaponValue(weapon, "MarkBonus", awaken)
 	end
 	local damage, crit = damageFor(player, base)
 	if not enemy.stats.Dummy then
 		Telemetry.First(player, "FirstHeroHit")
 	end
 	local root = rootOf(player)
+	local wasAlive = not enemy.dead
 	EnemyService.Damage(enemy, damage, player, true, crit, root and root.Position)
 	EnemyService.HitStop(enemy, crit and 0.11 or 0.06)
 	EnemyService.Knockback(enemy, knock or Config.Knockback.Hit)
+	-- the named Legendaries' effects (shared/Loot)
+	firePerks(player, enemy, damage, crit, wasAlive)
 end
 
 -- the boss slam: hurts heroes standing in the circle

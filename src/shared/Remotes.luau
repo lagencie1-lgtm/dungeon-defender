@@ -14,7 +14,7 @@ local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "Sel
 	"EquipGear", "UpgradeGear", "SalvageGear", "GetInventory", "SelectHero", "SpendPoint", "ResetPoints",
 	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason",
 	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust",
-	"TradeAction", "ClaimBook", "ClaimQuestBonus" }
+	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll" }
 
 local Remotes = {}
 

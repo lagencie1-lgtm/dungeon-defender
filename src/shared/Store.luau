@@ -163,14 +163,25 @@ local defenderSet = {
 	Ranger = "Brambleguard", FlameCannon = "Cinderforge", FrostCrystal = "Rimewarden",
 	StormObelisk = "Riftkeeper", Ballista = "Cinderforge",
 }
+-- the 8 gear sets are sold (Lemp 2026-12-15, prices in GearLooks.SetPrices): each piece for Robux or gems in the
+-- Wardrobe, the full set for Robux only (Shop > Skins > Outfits). The set's matching defender and pet looks come
+-- with the full set, or once a player owns all five pieces of it (DataService.CompleteSets).
+-- Developer product ids (made through Open Cloud with scripts/devproducts.py; 0 = not made yet, shows "Robux: soon"):
+-- "Look<slot><set>" for a single piece, "Set<set>" for the full set.
+Store.GearLookProducts = {}
+local PIECE_NAMES = { Swords = "weapons", ArmorSkins = "armor", HelmSkins = "helm", BootSkins = "boots", AmuletSkins = "amulet" }
+Store.SetSkins = {} -- [set id] = { the Store.Skins ids that come with the full set }
 local function addMatchingLook(set, target, name)
 	local id = set.Id .. target
-	Store.Skins[id] = { Target = target, Name = set.Name .. " " .. name, Price = 0, Free = true,
+	Store.Skins[id] = { Target = target, Name = set.Name .. " " .. name, Price = 0, NotForSale = true,
+		Source = "Comes with the " .. set.Name .. " set (Shop > Skins > Outfits, or all five pieces in the Wardrobe)",
 		Primary = set.PaintTint, Accent = set.Color, TintStrength = 0.65, Description = set.Finish }
 	table.insert(Store.SkinOrder, id)
+	table.insert(Store.SetSkins[set.Id], id)
 end
 local petSets = { Brambleguard = true, Cinderforge = true, Rimewarden = true, Riftkeeper = true }
 for _, set in GearLooks.Sets do
+	Store.SetSkins[set.Id] = {}
 	for _, target in Config.TowerOrder do
 		if defenderSet[target] == set.Id then
 			addMatchingLook(set, target, Config.Towers[target].DisplayName)
@@ -180,9 +191,19 @@ for _, set in GearLooks.Sets do
 		addMatchingLook(set, "Pet", "Pet")
 	end
 	local id = set.Id .. "Outfit"
-	Store.Skins[id] = { Target = "Outfit", Outfit = set.Id, Name = set.Name, Price = 0, Free = true,
+	Store.Skins[id] = { Target = "Outfit", Outfit = set.Id, Name = set.Name, Price = 0, Robux = GearLooks.SetRobux,
+		Product = "Set" .. set.Id, GearSet = set.Id, Tier = "Legendary",
+		Source = "Shop > Skins > Outfits, " .. GearLooks.SetRobux .. " Robux (or all five pieces in the Wardrobe)",
 		Primary = set.PaintTint, Accent = set.Color, Description = set.Finish }
 	table.insert(Store.SkinOrder, id)
+	table.insert(Store.SetSkins[set.Id], id)
+	Store.Products["Set" .. set.Id] = { Id = Store.GearLookProducts["Set" .. set.Id] or 0,
+		Name = set.Name .. " full set", Price = GearLooks.SetRobux, GearSet = set.Id }
+	for _, slot in GearLooks.Slots do
+		local item = GearLooks.Find(slot.Id, set.Id)
+		Store.Products[item.Product] = { Id = Store.GearLookProducts[item.Product] or 0,
+			Name = item.Name .. " " .. PIECE_NAMES[slot.Id], Price = item.Robux, Look = { Kind = slot.Id, Id = set.Id } }
+	end
 end
 Store.Skins.OriginalOutfit = { Target = "Outfit", Outfit = "Original", Name = "Original gear", Price = 0, Free = true,
 	Primary = Color3.fromRGB(201, 194, 179), Description = "Restore the default look of all five slots" }

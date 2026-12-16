@@ -50,6 +50,23 @@ Answer in JSON only: {"head": n, "armor": n, "weapon": n, "bracers": n or null, 
 "shoulders_flaws": ["short"]}"""
 
 
+# (2026-12-15, leg guards) the leg rounds: only the leg shots, only the leg guards judged
+LEGS = os.environ.get("FIT_LEGS") == "1"
+LEG_VIEWS = ("full", "legs", "legsback", "walk", "attack")
+ASK_LEGS = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13
+year olds on phones. Each row is a different player avatar (different body), each column a different camera view (full
+body, close on the legs from the front, close on the legs from behind, mid-stride from the side with one leg forward
+and the knees bent, the right arm raised forward like an attack). Judge ONLY the LEG GUARDS (the thigh guards and shin guards round both legs) and how well they
+FIT, as a player would see it on a phone: on the right leg part, centred round it, the right size, covering the legs
+so no plain trousers or bare leg show between or around them (the feet and the avatar's own shoes are not part of the guards and may show: a dark or black shoe top under the shin guard is the shoe, not a gap), nothing floating or sunk
+into the body, front and back both covered, going with the legs when they swing, no clipping through each other or
+the body armour when the legs bend, the same good fit on every avatar.
+Score 0-10 (10 = fits perfectly on every avatar and view, like gear made for this character; 5 = clearly wrong in some
+views; 0 = not wearable; null if the character wears no leg guards). Ignore the art style, the colours and the
+background. List only real fit flaws; an empty list if there are none.
+Answer in JSON only: {"legs": n or null, "legs_flaws": ["short"]}"""
+
+
 def frame(clip, t, path, crop=SCREEN):
     x0, y0, x1, y1 = crop
     vf = "crop=iw*%.3f:ih*%.3f:iw*%.3f:ih*%.3f" % (x1 - x0, y1 - y0, x0, y0)
@@ -73,7 +90,7 @@ def sheets(film, sets_wanted):
     print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack|legs|legsback|walk)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")
@@ -82,7 +99,8 @@ def sheets(film, sets_wanted):
     for s, avatars in shots.items():
         if sets_wanted and s not in sets_wanted:
             continue
-        views = [v for v in ("full", "close", "face", "side", "body", "back", "backclose", "arms", "attack") if any(v in a for a in avatars.values())]
+        views = [v for v in (LEG_VIEWS if LEGS else ("full", "close", "face", "side", "body", "back", "backclose", "arms",
+                 "attack")) if any(v in a for a in avatars.values())]
         cw, chh = 260, 214
         sheet = Image.new("RGB", (cw * len(views), chh * len(avatars)), (200, 200, 200))
         for r, (a, vs) in enumerate(avatars.items()):
@@ -97,11 +115,30 @@ def sheets(film, sets_wanted):
     return out
 
 
+# (2026-12-15, Codex at its usage limit until Dec 20; Lemp: "can you do something similar within claude models")
+# FIT_JUDGE=claude: a fresh `claude -p` per run, told only the rules and the sheet's path (blind as the Codex judge)
+CLAUDE_JUDGE = os.environ.get("FIT_JUDGE") == "claude"
+
+
+def claude_text(ask, path):
+    import shutil
+    exe = shutil.which("claude") or "claude"
+    prompt = ask + "\n\nThe pictures are in one sheet image: " + os.path.abspath(path).replace("\\", "/") + \
+        " (read it with the Read tool). Answer with the JSON only."
+    for _ in range(3):
+        r = subprocess.run([exe, "-p", "--allowedTools", "Read", "--output-format", "text"], input=prompt,
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=900)
+        if r.stdout.strip():
+            return "claude", r.stdout
+    raise SystemExit("claude judge gave no answer: " + (r.stderr or "")[-300:])
+
+
 def judge(path, runs=5):
     res = []
     for _ in range(runs):
         for tries in range(3):   # (bracer cycle 10: one answer came back as broken JSON; ask again)
-            m, text = P.codex_text(ASK, [path], P.JUDGE_MODEL)
+            m, text = claude_text(ASK_LEGS if LEGS else ASK, path) if CLAUDE_JUDGE else \
+                P.codex_text(ASK_LEGS if LEGS else ASK, [path], P.JUDGE_MODEL)
             try:
                 j = P.parse_json(text)
                 break
@@ -127,11 +164,41 @@ if __name__ == "__main__":
     allres = {}
     paths = sheets(film, wanted + (["Calibration"] if wanted else []))
     order = list(paths.items())
-    for _ in range(5):   # (blind: the calibration sheet comes in among the sets, in a new order each run)
-        random.shuffle(order)
-        for s, path in order:
-            allres.setdefault(s, []).extend(judge(path, 1))
+    if CLAUDE_JUDGE:   # (independent claude -p runs: 5 at a time)
+        from concurrent.futures import ThreadPoolExecutor
+        jobs = [(s, path) for _ in range(5) for s, path in random.sample(order, len(order))]
+        with ThreadPoolExecutor(5) as pool:
+            for (s, _p), res in zip(jobs, pool.map(lambda j: judge(j[1], 1), jobs)):
+                allres.setdefault(s, []).extend(res)
+    else:
+        for _ in range(5):   # (blind: the calibration sheet comes in among the sets, in a new order each run)
+            random.shuffle(order)
+            for s, path in order:
+                allres.setdefault(s, []).extend(judge(path, 1))
     cal = allres.pop("Calibration", None)
+    if LEGS:
+        cal_l = sorted(x.get("legs") or 0 for x in cal) if cal else []
+        bar = statistics.median(cal_l) if cal_l else None
+        lines = [f"\n## {label} ({film}, {time.strftime('%Y-%m-%d %H:%M')}) leg guards, judge: {'Claude (claude -p, blind)' if CLAUDE_JUDGE else P.JUDGE_MODEL}\n",
+                 f"Calibration (box leg sleeves, 5 runs): {cal_l} median {bar}; pass = median >= 9 and >= the box, "
+                 f"no fit flaw in the median run, number checks all pass. Box flaws: "
+                 f"{'; '.join(sorted({f for x in cal or [] for f in x.get('legs_flaws', [])}))[:300]}\n",
+                 "| set | armour+leg checks | legs | leg flaws |", "|---|---|---|---|"]
+        print("CALIBRATION legs", cal_l, "median", bar, flush=True)
+        for s, r in allres.items():
+            ao = achecks.get(s, [])
+            v = sorted(x.get("legs") or 0 for x in r)
+            med = statistics.median(v)
+            nfl = statistics.median(len(x.get("legs_flaws", [])) for x in r)
+            good = bar is not None and med >= max(9, bar) and nfl == 0 and ao.count("FAIL") == 0
+            fl = "; ".join(sorted({f for x in r for f in x.get("legs_flaws", [])}))[:400]
+            lines.append(f"| {s} | {ao.count('PASS')}/{len(ao)} | {v} med {med} {'PASS' if good else 'fail'} | {fl} |")
+            print("JUDGE", s, v, "med", med, "PASS" if good else "fail", fl, "model", r[0]["model"], flush=True)
+        allres["Calibration"] = cal
+        with open(os.path.join(OUT, "cycles.md"), "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        json.dump(allres, open(os.path.join(OUT, re.sub(r'[<>:"/\\|?*]', "_", label) + ".json"), "w"), indent=1)
+        sys.exit(0)
     cal_scores = sorted(x.get(k, 0) for x in cal for k in ("head", "armor")) if cal else []
     cal_med = statistics.median(cal_scores) if cal else None
     lines.insert(1, f"Calibration (known-perfect gear, head + armour, 5 runs): {cal_scores} median {cal_med}; "

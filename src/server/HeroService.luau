@@ -332,7 +332,8 @@ local SleeveColours = require(ReplicatedStorage.Shared.SleeveColours)
 local BRACER_OUTER = 1.0    -- (its OUTSIDE, this times the forearm's width and depth, the forearm hidden; 1.08 in bracer cycle 5: judge 8-10, "a little wider than the forearms, the upper rims stand away")
 -- (bracer cycle 7, judge 8 three rounds running: "the rims flare away from the forearms" - these two models' rims are
 -- their widest part: a little narrower, so the rims end within the arm's outline)
-local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
+local BRACER_OUTER_OF = { gear_bracer_rimewarden = 0.93, gear_bracer_moonstone = 0.93, gear_bracer_riftkeeper = 0.93,
+	gear_greave_rimewarden = 0.93 }   -- (Riftkeeper from cycle 10: 8 four rounds running, "flares at the wrists")
 -- (bracer cycle 11: Riftkeeper 8 five rounds running, "the guards flare away near the wrists" - its model is wider at
 -- the wrist end)
 -- (2026-12-14, Lemp: "the shoulder pads are still off the model") a set's armour cut in three (art/tripo/armour_split.py):
@@ -352,6 +353,13 @@ local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer 
 local SLEEVE = 0.98      -- (the cloth sleeve under the pads, this share of the upper arm)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
 local BRACER_FLIP = { gear_bracer_riftkeeper = true }
+-- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
+-- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
+-- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
+local SHIN_BELOW = 0.06   -- (round 3 at 0.14: it came out through the heel; the "band" was the avatar's own black shoe top)
+local SHIN_OUTER = 1.03
+local THIGH_BELOW = 0.04
+local THIGH_OUTER = 1.04   -- (round 3 at 1.1: "a dark band / step at the knee")
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -456,17 +464,21 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- forearms, gaps at the openings" - the Tripo tube's walls are thick, round the blocky forearm a barrel.) Now
 		-- like the armour: the bracer REPLACES the forearm, which is hidden under it (giveArmor): the whole forearm long,
 		-- its outside BRACER_OUTER times the arm's width and depth, so no gap and no arm can show.
-		local outer = BRACER_OUTER_OF[key] or BRACER_OUTER
+		local outer = (minWidth.outer or 1) * (BRACER_OUTER_OF[key] or BRACER_OUTER)
 		local kx = math.clamp(a.X * outer / fitted.X, 0.3, 3)
 		local kz = math.clamp(a.Z * outer / fitted.Z, 0.3, 3)
 		local k = math.min(kx, kz)   -- (uniform as far as it goes, then the other axis stretched)
 		look:ScaleTo(look:GetScale() * k)
 		box, fitted = look:GetBoundingBox()
-		stretch(box, a.X * outer / fitted.X, a.Y * BRACER_LENGTH / fitted.Y, a.Z * outer / fitted.Z)
+		-- (2026-12-15, leg round 1, judge: "a thin band above the shoes") a shin guard reaches this share further down,
+		-- over the top of the shoe
+		local below = minWidth.below or 0
+		stretch(box, a.X * outer / fitted.X, a.Y * (BRACER_LENGTH + below) / fitted.Y, a.Z * outer / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		-- (BRACER_FLIP: a model wider at its wrist end turned end over end, wide end at the elbow like a vambrace)
 		local flip = BRACER_FLIP[key] and CFrame.Angles(0, 0, math.pi) or CFrame.new()
-		look:PivotTo(arm.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * flip * box:ToObjectSpace(look:GetPivot()))
+		local dy = below > 0 and -(fitted.Y - a.Y) / 2 or (fitted.Y - a.Y) / 2
+		look:PivotTo(arm.CFrame * CFrame.new(0, dy, 0) * flip * box:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)
 		look:SetAttribute("BracerFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
 	elseif cavity and minWidth.body then
@@ -858,6 +870,29 @@ local function giveArmor(player, character)
 		end
 	end
 
+	-- (2026-12-15, Lemp: "do we also have leg plates?") a faction set's armour brings its leg guards: the thigh guard
+	-- (cuisse) round each UpperLeg and the greave round each LowerLeg, fitted and hidden like the bracers
+	-- (art/tripo/legguards.py; measured insides in BracerCentres)
+	if armorSkin and armorSkin.PaintTint and armorSkin.Id and rarity then
+		for _, side in { "Left", "Right" } do
+			for _, piece in { { "UpperLeg", "gear_cuisse" }, { "LowerLeg", "gear_greave" } } do
+				local leg = character:FindFirstChild(side .. piece[1])
+				local function wear(model)
+					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
+						{ bracer = true, arm = leg, below = piece[1] == "LowerLeg" and SHIN_BELOW or THIGH_BELOW,
+							outer = piece[1] == "LowerLeg" and SHIN_OUTER or THIGH_OUTER })
+				end
+				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm;
+				-- 2026-12-15, Lemp: "can you do something similar within claude models" while Codex is out: a set without
+				-- leg pieces wears its arm guard, already painted all round, on both leg parts)
+				if leg and (wear(piece[2]) or piece[2] == "gear_cuisse" and wear("gear_greave") or wear("gear_bracer")) then
+					leg:SetAttribute("ArmourHidden", leg:GetAttribute("ArmourHidden") or leg.Transparency)
+					leg.Transparency = 1
+				end
+			end
+		end
+	end
+
 	local bootSkin = GearLooks.Worn(player, "BootSkins", "BootSkin")
 	if bootSkin then
 		for _, side in { "Left", "Right" } do
@@ -916,7 +951,8 @@ local function giveWeapon(player, character)
 		end
 	end
 	-- (a torso hidden under body armour shows again; giveArmor hides it again if armour is still worn)
-	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm" } do
+	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm",
+		"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" } do
 		local part = character:FindFirstChild(name)
 		if part and part:GetAttribute("ArmourHidden") then
 			part.Transparency = part:GetAttribute("ArmourHidden")
@@ -1067,8 +1103,9 @@ local function giveWeapon(player, character)
 end
 
 -- The shop uses the same attachments and finishes on its display figure.
-function HeroService.RenderAppearance(model)
-	giveWeapon(model, model)
+-- `owner` = whose looks to read (a player, or any Instance carrying the same attributes: the shop's try-on)
+function HeroService.RenderAppearance(model, owner)
+	giveWeapon(owner or model, model)
 	for _, part in model:GetChildren() do
 		rainbowParts[part] = nil
 	end

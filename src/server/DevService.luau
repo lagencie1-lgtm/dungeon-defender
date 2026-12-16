@@ -15,6 +15,7 @@ local DataService = require(script.Parent.DataService)
 local HeroService = require(script.Parent.HeroService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
+local StoreService = require(script.Parent.StoreService)
 local State = require(script.Parent.State)
 local TowerService = require(script.Parent.TowerService)
 
@@ -56,6 +57,8 @@ DevService.Grants = {
 	{ Id = "ResetSave", Text = "Reset my save (press twice)" }, -- "ResetSaveConfirm" is the second press
 	{ Id = "PetDust", Text = "+500 Pet Dust" },
 	{ Id = "FivePets", Text = "+5 Slimey (to test fusing)" },
+	-- Roblox gives the pass maker every pass: this shows the shop and the game as a player who bought none
+	{ Id = "PassesOff", Text = "My passes off/on (see the shop as a new player)" },
 }
 
 local function grant(player, id)
@@ -98,6 +101,12 @@ local function grant(player, id)
 		if not ok then
 			return false, why
 		end
+	elseif id == "PassesOff" then
+		local off = not profile.DevPassesOff
+		StoreService.SetPassesOff(player, off)
+		print(("[DEV] %s turned their passes %s"):format(player.Name, off and "off" or "on"))
+		task.spawn(DataService.Save, player)
+		return true, off and "Passes off: you see the shop like a new player" or "Passes on again"
 	elseif id == "TowerKills" then
 		for _, towerType in Config.TowerOrder do
 			TowerService.AddKills(player, towerType, 250)

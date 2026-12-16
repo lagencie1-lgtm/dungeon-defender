@@ -217,6 +217,23 @@ function Gamepad.Focus()
 	end
 end
 
+-- (2026-12-15, gamepad test "Pets dock": the Pets screen rebuilds its list when the server's answer comes in, the
+-- highlighted button was destroyed with it and the highlight was gone, so a controller player was stuck with no
+-- highlight in an open screen) the highlight lost while a screen is open: put back into that screen
+local refocusing = false
+GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
+	if GuiService.SelectedObject ~= nil or refocusing or not Gamepad.active or not open[#open] then
+		return
+	end
+	refocusing = true
+	task.defer(function()
+		refocusing = false
+		if GuiService.SelectedObject == nil and Gamepad.active and open[#open] then
+			Gamepad.Focus()
+		end
+	end)
+end)
+
 local function remove(entry)
 	local index = table.find(open, entry)
 	if index then

@@ -37,7 +37,7 @@ Store.Products = {
 	BoostPetXp = { Id = 0, Name = "Pet Trainer (30 min)", Price = 79, Boost = "PetXp", Minutes = 30,
 		Text = "Your pets learn twice as fast" },
 	SeasonPass = { Id = 3733004863, Name = "Season Pass", Price = 199, SeasonPass = true, -- (Lemp 2026-12-16: 199 a month, was 399 once)
-		Text = "Paid rewards of this month's season (skins, gems). Bought in its last 7 days: next season too" },
+		Text = "This month's paid rewards (skins, gems). Every reward up to your level right away" },
 	StarterPack = { Id = 3733004864, Name = "Starter Pack", Price = 99, Gems = 300, Skin = "CapeHero", Once = true,
 		Text = "300 gems + the Hero cape. Only once!" },
 }
@@ -220,8 +220,8 @@ Store.Skins.OriginalOutfit = { Target = "Outfit", Outfit = "Original", Name = "O
 table.insert(Store.SkinOrder, "OriginalOutfit")
 -------------------------------------------------------------------------------
 -- Seasons (battle pass): one per calendar month (UTC). Season 1 = December 2026, Season 2 = January 2027...
--- Free track for everyone, paid track with the Season Pass (bought again each month; a pass bought in the last
--- 7 days of a season also opens the next one, so a late buy is never wasted). A new month starts a new track:
+-- Free track for everyone, paid track with the Season Pass (bought again each month, for that month only). Season
+-- xp gathers with or without the pass: buying it hands over every paid reward up to the level already reached. A new month starts a new track:
 -- every reward you reached but did not claim is handed over at your first visit of the new season (SeasonService),
 -- so nothing is lost. The screens show the end date as a plain date, never a ticking countdown (6A: no pressure).
 -- Pass XP: waves cleared, wins and claimed quests.
@@ -234,7 +234,6 @@ Store.Season = {
 	XpPerWave = 10,
 	XpPerWin = 60,
 	XpPerQuest = 50,
-	PassCarryDays = 7, -- a pass bought this close to the end also opens the next season
 	FirstYear = 2026, FirstMonth = 12, -- the month of Season 1
 }
 -- the look of each season after the first, in turn (colour sets on the existing capes, Ranger and defenders: no new

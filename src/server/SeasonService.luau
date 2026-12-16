@@ -32,13 +32,10 @@ local function seasonOf(profile, player)
 				handed += 1
 			end
 		end
-		local carried = s.PassNext == now.Id
-		s = nil
-		profile.Season = { Id = now.Id, Xp = 0, Level = 0, Paid = carried, Free = {}, PaidClaimed = {} }
+		profile.Season = { Id = now.Id, Xp = 0, Level = 0, Paid = false, Free = {}, PaidClaimed = {} }
 		if player then
 			pendingNotes[player] = now.Name .. " has started!"
 				.. (handed > 0 and (" Your " .. handed .. " unclaimed rewards from last season were added") or "")
-				.. (carried and ". Your Season Pass carried over" or "")
 		end
 	end
 	s = profile.Season
@@ -101,15 +98,22 @@ function SeasonService.AddXpAll(amount)
 	end
 end
 
--- the Season Pass was bought. A pass bought in the last days of a season (or while this season's pass is already
--- active) also opens the next season, so it is never wasted.
-function SeasonService.UnlockPaid(profile)
-	local s = seasonOf(profile)
-	local now = Store.SeasonNow()
-	if s.Paid or now.EndsAt - os.time() < S.PassCarryDays * 86400 then
-		s.PassNext = now.Id + 1
-	end
+-- the Season Pass was bought: it opens this month's paid track only (Lemp 2026-12-16: never the next month too).
+-- Season xp gathers for everyone, pass or not, so every paid reward up to the level the player already stands on
+-- is handed over right away; the rest come as the levels are reached.
+function SeasonService.UnlockPaid(profile, player)
+	local s = seasonOf(profile, player)
 	s.Paid = true
+	for level = 1, math.min(s.Level, S.Levels) do
+		local _, paid = Store.SeasonReward(level, s.Id)
+		if paid and not s.PaidClaimed[tostring(level)] then
+			s.PaidClaimed[tostring(level)] = true
+			give(player, profile, paid, true)
+		end
+	end
+	if player then
+		task.defer(publish, player)
+	end
 end
 
 -- quiet = a handover at the season change (no save or screen update per reward; the caller does it once)

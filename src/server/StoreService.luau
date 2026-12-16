@@ -324,7 +324,7 @@ local function processReceipt(receipt)
 		end
 	end
 	if product.SeasonPass then
-		SeasonService.UnlockPaid(profile)
+		SeasonService.UnlockPaid(profile, player)
 	end
 	if key == "StarterPack" then
 		profile.StarterBought = true

@@ -739,6 +739,10 @@ local function toggle()
 		message.TextColor3 = Ui.TEXT_DIM
 		Ui.pop(panel, 0.85)
 		refresh()
+		-- (refresh rebuilds the pet list: a controller highlight that sat on an old button comes back into the screen)
+		if panel.Visible then
+			Ui.Gamepad.Focus()
+		end
 	else
 		reveal.Visible = false
 	end

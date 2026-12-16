@@ -74,6 +74,25 @@ def manifest():
             parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
             out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
                         "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
+    # summoned units' own looks (Lemp 2026-12-16 "upload them now"): art/tripo/units/<Unit>/<level look>, made like the
+    # skins; "<level look>_<unit id lower>" (Units.LookName), the same parts as the level look
+    d = os.path.join(HERE, "units")
+    for u in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        for t in sorted(os.listdir(os.path.join(d, u))):
+            g = os.path.join(d, u, t, "game")
+            pj = os.path.join(g, "final_parts.json")
+            if t.startswith("_") or not os.path.exists(pj):
+                continue
+            n = "%s_%s" % (t, u.lower())
+            parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
+            out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
+                        "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
+    # the Rare and Epic units' rarity banners (art/blender/mastery_banner.py, painted with prop_paint): one paint on the
+    # cloth and pole, the silver fittings are a flat colour
+    for tier in ("rare", "epic"):
+        n = "unit_banner_" + tier
+        out.append({"name": n, "fbx": os.path.join(ROOT, "art", "models", n + ".fbx"),
+                    "paint": os.path.join(ROOT, "art", "models", n + "_paint.png"), "keys": ["paint_" + n]})
     # Codex model round 2026-12-13 (Lemp: "upload them and publish"): the Ranger archer in parts (bow_grip.py option B,
     # one paint for all six painted parts) and the three monsters that won their blind A/B (not in a map yet)
     a = os.path.join(HERE, "ranger_archer", "game", "split")
@@ -205,8 +224,10 @@ def wire():
             continue
         if e["name"] in UNWIRED:
             continue   # (uploaded, ids in game_ids.json; no map has them yet, so phones don't load them)
-        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-08"
-        set_in("Art.Models", e["name"], rec["model"], "(%s: the Tripo model, art/tripo/game_ids.json)" % day)
+        unit = e["name"].startswith("unit_banner") or os.sep + "units" + os.sep in e["fbx"]
+        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-16" if unit else "2026-12-08"
+        what = "the unit look, Tripo model" if unit else "the Tripo model"
+        set_in("Art.Models", e["name"], rec["model"], "(%s: %s, art/tripo/game_ids.json)" % (day, what))
         for k in e["keys"]:
             set_in("Art.Textures", k, rec["paint"], "(%s: the Tripo model's paint)" % day)
     # the kit looks' other part paints (_gold, _props, _silver, the Ranger's _roof...) have no part on a Tripo look:

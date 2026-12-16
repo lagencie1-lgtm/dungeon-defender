@@ -174,7 +174,7 @@ end
 -------------------------------------------------------------------------------
 local function pityBar(parent, y, text, count, goal, color)
 	fixed(label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, y), Text = text, TextColor3 = color,
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = parent }))
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = parent }), 24)
 	local bar = make("Frame", { Size = UDim2.new(1, -20, 0, 10), Position = UDim2.fromOffset(10, y + 30), BackgroundColor3 = Color3.fromRGB(30, 22, 16),
 		ZIndex = 33, Parent = parent }, { corner(5) })
 	make("Frame", { Size = UDim2.fromScale(math.clamp(count / goal, 0, 1), 1), BackgroundColor3 = color, ZIndex = 34, Parent = bar }, { corner(5) })
@@ -199,7 +199,7 @@ local function showBanner(banner)
 	local odds = Units.Odds(banner.Id, nextPity)
 	local left = make("Frame", { Size = UDim2.new(0, 430, 1, 0), BackgroundColor3 = Ui.PANEL, ZIndex = 32, Parent = body },
 		{ corner(12), stroke(banner.Color, 2) })
-	-- (the banner's name is on its tab, and "(more often)" marks its featured units in the odds list: on a phone the
+	-- (the banner's name is on its tab, and its featured units' rows are lit in the odds list: on a phone the
 	-- card has room for the odds, the pity bars and two rows of buttons only)
 	-- the rarities of the next summon in two lines (they change when a pity summon is next)
 	local parts = {}
@@ -209,18 +209,19 @@ local function showBanner(banner)
 			table.insert(parts, Items.Rarities[r.Rarity].Name .. " " .. Units.Percent(p))
 		end
 	end
-	for line = 1, 2 do
-		local two = { parts[line * 2 - 1], parts[line * 2] }
-		fixed(label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, 8 + (line - 1) * 30),
-			Text = table.concat(two, "  ·  "), TextColor3 = line == 1 and Color3.new(1, 1, 1) or banner.Color,
-			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = left }), 20)
+	-- (phone pass 2: two per line at 20 was still small on an iPhone SE; now a 2 x 2 grid at 24, "Legendary 5.20%"
+	-- fits a half)
+	for i, part in parts do
+		fixed(label({ Size = UDim2.new(0.5, -10, 0, 28), Position = UDim2.new(((i - 1) % 2) * 0.5, 10, 0, 6 + math.floor((i - 1) / 2) * 30),
+			Text = part, TextColor3 = i <= 2 and Color3.new(1, 1, 1) or banner.Color,
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = left }), 24)
 	end
 	-- the pity counts: shared by every banner, free summons count too
 	local legendLeft = Units.PityLegend - pity.Legend
 	local mythicLeft = Units.PityMythic - pity.Mythic
-	pityBar(left, 70, nextPity == "Legend" and "Next summon: sure Legendary or better"
+	pityBar(left, 70, nextPity == "Legend" and "Next: sure Legendary or better"
 		or ("Sure Legendary in " .. legendLeft .. " summons"), pity.Legend, Units.PityLegend - 1, rarityColor(5))
-	pityBar(left, 114, nextPity == "Mythic" and "Next summon: sure Mythic"
+	pityBar(left, 114, nextPity == "Mythic" and "Next: sure Mythic"
 		or ("Sure Mythic in " .. mythicLeft .. " summons"), pity.Mythic, Units.PityMythic - 1, rarityColor(6))
 	-- the buttons: Scrolls first (free), then gems; gems only where paid random items are allowed
 	local scrolls = state and state.Scrolls or 0
@@ -259,8 +260,9 @@ local function showBanner(banner)
 		BorderSizePixel = 0, ScrollBarThickness = 6, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
 		ZIndex = 32, Parent = body }, { corner(12), make("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }),
 		make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 12) }) })
-	label({ Size = UDim2.new(1, 0, 0, 26), Text = "Exact odds of your next summon", LayoutOrder = 0, TextXAlignment = Enum.TextXAlignment.Left,
-		ZIndex = 33, Parent = right })
+	fixed(label({ Size = UDim2.new(1, 0, 0, #banner.Featured > 0 and 52 or 26), Text = #banner.Featured > 0 and "Exact odds of your next summon (lit = more often)"
+		or "Exact odds of your next summon", LayoutOrder = 0, TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 33, Parent = right }))
 	local featured = {}
 	for _, id in banner.Featured do
 		featured[id] = true
@@ -281,10 +283,17 @@ local function showBanner(banner)
 		local unit = Units.ById[entry[1]]
 		local row = make("Frame", { Size = UDim2.new(1, 0, 0, 44), BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 33, Parent = right })
 		unitTile(row, unit, 40, 34, { Position = UDim2.fromOffset(0, 2) })
-		label({ Size = UDim2.new(1, -150, 0, 26), Position = UDim2.fromOffset(48, 9), Text = unit.Name .. (featured[unit.Id] and "  (more often)" or ""),
-			TextColor3 = rarityColor(unit.Rarity), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = row })
-		label({ Size = UDim2.fromOffset(96, 26), Position = UDim2.new(1, -96, 0, 9), Text = entry[2] > 0 and Units.Percent(entry[2]) or "0%",
-			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 34, Parent = row })
+		-- (a featured unit's row is lit and its percent is bigger than its plain neighbours'; the header says what the
+		-- lit rows mean, so the name keeps the whole width at 22)
+		if featured[unit.Id] then
+			row.BackgroundTransparency = 0.82
+			row.BackgroundColor3 = banner.Color
+			corner(8).Parent = row
+		end
+		fixed(label({ Size = UDim2.new(1, -150, 0, 26), Position = UDim2.fromOffset(48, 9), Text = unit.Name,
+			TextColor3 = rarityColor(unit.Rarity), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = row }))
+		fixed(label({ Size = UDim2.fromOffset(96, 26), Position = UDim2.new(1, -96, 0, 9), Text = entry[2] > 0 and Units.Percent(entry[2]) or "0%",
+			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 34, Parent = row }))
 	end
 end
 

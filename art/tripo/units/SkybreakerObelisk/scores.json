@@ -1,0 +1,56 @@
+{
+ "tower_storm_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 8.0,
+    "framing": 6.7,
+    "shape": 7.3,
+    "colour": 7.0
+   },
+   "total": 29.0,
+   "flaws": [
+    "The tower sits low in the phone render, with a large empty area above it. Raise it in frame and zoom in slightly while keeping the entire base visible.",
+    "The side views make the upper stone look bulbous, and the braces crowd the silhouette. Flatten the upper side planes, restore a steadier taper toward the crown, and tuck the braces closer to the stone.",
+    "The crown reads as dusty pink and the bands as orange brass. Add a crisp pink-white highlight across the crown, shift the claw and band highlights toward ivory-gold, and cool the stone shadows toward midnight violet."
+   ]
+  }
+ },
+ "tower_storm_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 8.0,
+    "framing": 7.0,
+    "shape": 7.7,
+    "colour": 6.7
+   },
+   "total": 29.4,
+   "flaws": [
+    "The tower fills only about two-thirds of the phone render\u2019s height, with a large gap above the orb. Tighten the camera crop and shift the aim slightly down so the tower fills about 80% of the frame with the orb and stone base fully visible.",
+    "At 90\u00b0 and 270\u00b0, the claws overlap into one spike and the lightning bolt disappears. Give the claws more depth so both tips separate in profile, and add a broad zigzag inlay to each side panel.",
+    "The trim reads as cream stone and the orb looks dusty pink. Paint warmer gold into the trim\u2019s recessed faces, sharpen the pale bevel highlights, and give the orb a pink-white hotspot that holds up at phone scale."
+   ]
+  }
+ },
+ "tower_storm_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.3,
+    "framing": 7.0,
+    "shape": 6.0,
+    "colour": 7.0
+   },
+   "total": 26.3,
+   "flaws": [
+    "Both pink bands cross the front panel and slice the lightning bolt into fragments. End the bands at gold clasps on the front ribs and keep the full zigzag exposed.",
+    "The rounded, flared body reads as a cone in the game camera. Flatten the main faces, sharpen the corner ribs, and tighten the flare above the plinth to recover the obelisk silhouette.",
+    "The orb reads as mottled pink stone, while the claws and trim look tan. Simplify the orb to broad hot-pink shapes around a tight pink-white core and brighten the upper gold bevels to ivory."
+   ]
+  }
+ }
+}

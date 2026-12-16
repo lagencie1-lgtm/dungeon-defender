@@ -1,0 +1,3 @@
+- skin TitanBallista: views sheet by gpt-6.2-sol (medium) from tower_ballista_l2/views_sheet.png
+- 2026-12-10 17:47 TitanBallista tower_ballista_l2 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260cf-04a7-7522-b4df-a976f98770b6 model 01a260d2-19d2-74a1-8b2e-ca94113275f8 -> tripo.glb
+- game-ready: KIT tripo tris 19380 texture (4096, 4096) scale 8.1239 size (8.124, 6.357, 7.75); MUZZLE Vector3.new(0.00, 6.17, -3.92) TOP [-0.3, 7.75, -0.75] HEIGHT 7.75; 19380 tris

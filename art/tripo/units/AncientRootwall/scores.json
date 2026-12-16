@@ -1,0 +1,74 @@
+{
+ "tower_barricade_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 7.3,
+    "shape": 7.7,
+    "colour": 6.0
+   },
+   "total": 28.0,
+   "flaws": [
+    "At the game angle, the steep diagonal and overlapping posts make the wall look narrower than it is. Rotate it 10\u201315 degrees toward broadside and check that all three rails still read at 360 px.",
+    "The oversized, nearly identical lashings dominate the turntable and make the posts look interchangeable. Slim the wraps by about a quarter and exaggerate the height difference between the central and outer posts.",
+    "The bark reads as chalky grey, and the rose veins look like raised cords. Paint most of the vein relief into the bark texture, add a restrained magenta glow, and warm the gold edging so it stands out against the pale wood."
+   ]
+  }
+ },
+ "tower_barricade_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 8.0,
+    "framing": 7.0,
+    "shape": 7.0,
+    "colour": 6.3
+   },
+   "total": 28.3,
+   "flaws": [
+    "The steep three-quarter view compresses the wall and makes the exposed log ends compete with the shield. Rotate the model 10\u201315 degrees toward the camera so the wide barricade silhouette reads faster on a phone.",
+    "The tall front posts and stacked logs leave dark slots at their joins, making the wall look loosely assembled. Extend the log ends behind the posts and tighten the gaps so the barricade reads as one solid structure through the turntable.",
+    "The bark reads dusty mauve, the bands look beige, and the veins look like glossy cords. Shift the bark toward cool silver-grey, add crisp white-gold highlights to the bands, and paint a thin luminous rose core into the veins with less surface gloss."
+   ]
+  }
+ },
+ "tower_barricade_thorn": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.7,
+    "framing": 7.0,
+    "shape": 7.0,
+    "colour": 6.7
+   },
+   "total": 28.4,
+   "flaws": [
+    "From the game camera, the oversized front thorns merge into a red band and hide most of the shield. Shorten them by about 15% and taper their shoulders so the tips separate and the gold shield rim reads between them.",
+    "The phone render leaves a large pocket of dead space above the wall, and the steep diagonal makes it look narrower and deeper than the concept. Bring the preview camera closer to a front three-quarter angle and recenter the full silhouette with even breathing room.",
+    "The bark reads as chalky gray, the gold bands look creamy, and the blossoms fade into the posts. Paint broader silver-gray grain strokes with cool shadows, warm the recessed edges of the bands, and give the blossoms saturated pink petals with distinct pale centers."
+   ]
+  }
+ },
+ "tower_barricade_root": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.3,
+    "framing": 6.7,
+    "shape": 7.0,
+    "colour": 7.0
+   },
+   "total": 28.0,
+   "flaws": [
+    "The blossom canopy reads as a jagged pink lump from the game camera. Group it into three rounded masses, keep a clear gap around the trunk, and paint a few large five-petal flowers with warm centers on top.",
+    "The roots crowd the shield and break into a fringe of thin tips at the base. Pull the two main braids outward to expose the shield rim and merge the smallest tips into a few broad, grounded toes.",
+    "The bark reads as chalky stone and the magenta veins look flat. Paint longer grain that follows each twist, deepen the cool grey in the overlaps, and give the main veins a narrow bright rose core."
+   ]
+  }
+ }
+}

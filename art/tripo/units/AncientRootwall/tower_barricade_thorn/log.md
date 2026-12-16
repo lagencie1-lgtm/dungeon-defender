@@ -1,0 +1,3 @@
+- skin AncientRootwall: views sheet by gpt-6.2-sol (medium) from C:\Projekte\dungeon-defender-units\art\models/tower_barricade_thorn_views.png
+- 2026-12-10 18:20 AncientRootwall tower_barricade_thorn Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260f5-5469-7a77-b610-ba675cbc080b model 01a260f7-2e5f-71d9-9167-b0e1c92cd525 -> tripo.glb
+- game-ready: KIT tripo tris 19496 texture (4096, 4096) scale 10.4681 size (4.159, 10.468, 6.11); MUZZLE Vector3.new(0.00, 5.50, 0.00) TOP [2.19, 6.11, -0.04] HEIGHT 6.11; 19496 tris

@@ -16,6 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pipeline  # noqa: E402
 
+# skins/<Theme>/ by default; SKIN_DIR=units: the summoned units' own looks, units/<UnitId>/ (unit_looks.py)
+SKIN_DIR = os.environ.get("SKIN_DIR", "skins")
+
 # (live LEVEL_LOOKS height, TowerShots kind, cut, part, env) - the cuts the live towers use (art/tripo/README.md)
 SPEC = {
     "tower_ranger_l1": (11.36, "Ranger", None, None, {}), "tower_ranger_l2": (14.11, "Ranger", None, None, {}),
@@ -37,7 +40,7 @@ SPEC = {
 
 
 def build(theme, t):
-    d = os.path.join(HERE, "skins", theme, t)
+    d = os.path.join(HERE, SKIN_DIR, theme, t)
     glb = os.path.join(d, "tripo.glb")
     if not os.path.exists(glb):
         return t, "no glb yet"
@@ -74,12 +77,12 @@ def build(theme, t):
 def sheet(theme):
     """per tower: skins/<Theme>/<tower>/set_sheet.png (painting | model | moving part red, muzzle blue); per theme:
     skins/<Theme>/overview.png, every model's phone render in one grid"""
-    rows = [t for t in SPEC if os.path.exists(os.path.join(HERE, "skins", theme, t, "final_phone360.png"))]
+    rows = [t for t in SPEC if os.path.exists(os.path.join(HERE, SKIN_DIR, theme, t, "final_phone360.png"))]
     W = 360
     grid = Image.new("RGB", (W * 5, W * ((len(rows) + 4) // 5)), "#D8D8D8")
     gd = ImageDraw.Draw(grid)
     for i, t in enumerate(rows):
-        d = os.path.join(HERE, "skins", theme, t)
+        d = os.path.join(HERE, SKIN_DIR, theme, t)
         m = Image.open(os.path.join(d, "final_phone360.png")).convert("RGBA").resize((W, W))
         bg = Image.new("RGBA", (W, W), "#D8D8D8")
         bg.alpha_composite(m)
@@ -95,7 +98,7 @@ def sheet(theme):
         x, y = (i % 5) * W, (i // 5) * W
         grid.paste(model, (x, y))
         gd.text((x + 8, y + 8), t.replace("tower_", ""), fill="black")
-    out = os.path.join(HERE, "skins", theme, "overview.png")
+    out = os.path.join(HERE, SKIN_DIR, theme, "overview.png")
     grid.save(out)
     print(out)
 

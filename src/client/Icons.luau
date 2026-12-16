@@ -89,6 +89,18 @@ DRAW.Pets = function(box, c) -- a paw print
 	end
 end
 
+DRAW.Summon = function(box, c) -- a hanging banner on a pole, its tail cut in two points
+	frame(box, { Position = UDim2.fromScale(0.16, 0.12), Size = UDim2.fromScale(0.68, 0.08), BackgroundColor3 = c }, SOFT)
+	frame(box, { Position = UDim2.fromScale(0.26, 0.2), Size = UDim2.fromScale(0.48, 0.5), BackgroundColor3 = c })
+	for _, x in { 0.26, 0.5 } do
+		local tail = frame(box, { Position = UDim2.fromScale(x + 0.12, 0.7), Size = UDim2.fromScale(0.17, 0.17),
+			AnchorPoint = Vector2.new(0.5, 0.5), Rotation = 45, BackgroundColor3 = c })
+		tail.ZIndex = box.ZIndex
+	end
+	frame(box, { Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.16, 0.16), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = c:Lerp(Color3.new(0, 0, 0), 0.55) }, ROUND)
+end
+
 DRAW.Season = function(box, c) -- a trophy cup
 	frame(box, { Position = UDim2.fromScale(0.26, 0.14), Size = UDim2.fromScale(0.48, 0.42), BackgroundColor3 = c }, UDim.new(0.45, 0))
 	frame(box, { Position = UDim2.fromScale(0.26, 0.14), Size = UDim2.fromScale(0.48, 0.18), BackgroundColor3 = c })

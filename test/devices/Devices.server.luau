@@ -34,7 +34,7 @@ end)
 local total, steps = 0, 0
 local function step(name)
 	probe:SetAttribute("Step", name)
-	local ok = pcall(waitFor, function() return answered[name] ~= nil end, 60, name)
+	local ok = pcall(waitFor, function() return answered[name] ~= nil end, 60 + (probe:GetAttribute("HoldLong") or 0), name)
 	steps += 1
 	if not ok or answered[name] < 0 then
 		print("[DEVICES] step", name, "FAILED")
@@ -61,6 +61,27 @@ local ok, err = pcall(function()
 		end
 		return
 	end
+	-- the Summon screen (shared/Units): a banner tab, My defenders, a 10-summon result; the Volley Ranger stays on the
+	-- Ranger's build card for the run below.
+	local DataService = require(Server.DataService)
+	local UnitService = require(Server.UnitService)
+	local profile = DataService.Get(player)
+	profile.Scrolls = 12
+	UnitService.Publish(player)
+	Remotes.OpenPanel:FireClient(player, "Summon", "Ember")
+	step("Summon")
+	local volley = UnitService.Give(player, "VolleyRanger")
+	UnitService.Give(player, "KeenRanger")
+	UnitService.Give(player, "RimeCrystal")
+	UnitService.SetSquad(player, "Ranger", volley.id)
+	Remotes.OpenPanel:FireClient(player, "Summon", "Mine")
+	step("Units")
+	local okTen, ten = UnitService.Summon(player, "Hall", 10, "Scrolls")
+	assert(okTen, "ten summons: " .. tostring(ten))
+	Remotes.OpenPanel:FireClient(player, "Summon", "Hall", ten)
+	task.wait(1.2) -- (the ten pop in 0.8 s)
+	step("SummonTen")
+	step("Clear-Summon")
 	-- things to show in the screens: five of a pet (the Fuse card), Pet Dust, gear in the backpack, a season level
 	pcall(function()
 		local PetService = require(Server.PetService)

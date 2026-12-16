@@ -8,6 +8,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local Units = require(ReplicatedStorage.Shared.Units)
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Store = require(ReplicatedStorage.Shared.Store)
@@ -60,6 +61,13 @@ local function defaultProfile()
 		NamedFound = {}, -- [namedId] = true: the Legends book (shared/Loot), kept even if the item is salvaged
 		Hunt = {}, -- ["Map/Difficulty"] = won runs there since its named Legendary last dropped
 		DryRuns = 0, -- won runs in a row without an upgrade (the bad-luck shield, shared/Loot)
+		-- summonable defenders (shared/Units, UnitService): copies, the build card each one sits on, the shared pity,
+		-- free summons (Scrolls: from map wins, never sold; new and old saves start with Units.WelcomeScrolls) and Crests
+		Units = {},
+		Squad = {},
+		UnitPity = { Legend = 0, Mythic = 0 },
+		Scrolls = Units.WelcomeScrolls,
+		Crests = 0,
 	}
 end
 

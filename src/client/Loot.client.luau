@@ -1102,7 +1102,8 @@ local function reveal(item, kept, title)
 	chestName.Text = ""
 	chestStats.Text = ""
 	-- first the open chest, then the item pops out of it
-	chestPicture.Image = Art.Image("chest_open") or ""
+	-- (a raid chest has its own painting once uploaded, docs/raid.md; the boss chest's until then)
+	chestPicture.Image = (type(title) == "string" and string.find(title, "^RAID") and Art.Image("chest_raid")) or Art.Image("chest_open") or ""
 	chestSlot.BackgroundColor3 = Ui.PANEL
 	chestSlot:FindFirstChildOfClass("UIStroke").Color = Ui.GOLD
 	chestPanel:FindFirstChildOfClass("UIStroke").Color = Ui.GOLD

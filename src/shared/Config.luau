@@ -494,9 +494,9 @@ Config.Enemies = {
 		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
 	},
 	-- the raid boss's Seals (RaidService, shared/Raid Seals): like the anchor, only hero hits count, defenders can't
-	-- aim at them. Their own stone model is on the raid art list; until then the anchor's look in the raid's colour.
+	-- aim at them. Their own stone (OwnModel, art/tripo/items.py raid_seal) shows once uploaded; until then the anchor's look.
 	RaidSeal = {
-		DisplayName = "Raid Seal", Look = "Shade", Ward = true, DropChance = 0,
+		DisplayName = "Raid Seal", Look = "Shade", OwnModel = "raid_seal", Ward = true, DropChance = 0,
 		Health = 6, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
 		Color = Color3.fromRGB(255, 205, 90), Size = 2.8,
 	},

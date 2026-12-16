@@ -2,6 +2,8 @@
 
   python scripts/map_tour.py <name> [--root <folder>] [--only CursedForest] [--limit 420]
 
+--mood: the mood take (light, haze, sky and air): no HUD, the window maximised, views vista, vista2, wide and
+three lane views per map.
 <name> labels the take (cycle1, before ...). Output: reviews/maps/img/<name>-<Map>-<view>.jpg, one sheet per map
 (<name>-<Map>-sheet.jpg), the test's own lines in reviews/maps/<name>.log.txt.
 --root builds the place from another copy of the repo (a clean export of an older commit for "before" pictures);
@@ -23,7 +25,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the one shared Studio lock lives in the main checkout (worktrees take it too)
 LOCK = os.path.join("C:/Projekte/dungeon-defender", "tools", "studio.lock")
 OUT = os.path.join(ROOT, "reviews", "maps")
-NAME = "htd-film-pc-maptour" if "--pc" in sys.argv else "htd-film-phonehq-maptour"
+# (the phone simulator draws an iPhone 13 at 604 x 280 pixels whatever the window's size: too coarse to judge light
+# and small specks, so the mood take films the plain Studio view and cuts it to the phone's 19.5:9)
+PC = "--pc" in sys.argv or "--mood" in sys.argv
+NAME = ("htd-film-pc-hq-maptour" if "--mood" in sys.argv else "htd-film-pc-maptour") if PC else "htd-film-phonehq-maptour"
 # --tour plazatour: the Trading Plaza tour (test/plazatour.project.json, stills in reviews/plaza)
 TOUR = sys.argv[sys.argv.index("--tour") + 1] if "--tour" in sys.argv else "maptour"
 if TOUR != "maptour":
@@ -70,7 +75,7 @@ def bring_front(part):
     if hits:
         user32.keybd_event(0x12, 0, 0, 0)
         user32.keybd_event(0x12, 0, 2, 0)
-        user32.ShowWindow(hits[0], 9)
+        user32.ShowWindow(hits[0], 3 if "--mood" in sys.argv else 9)   # (mood takes: maximised, bigger stills)
         user32.SetForegroundWindow(hits[0])
 
 
@@ -80,7 +85,13 @@ def crop_view(im):
     import numpy as np
     a = np.asarray(im).astype(int)
     h, w = a.shape[:2]
-    if "--pc" in sys.argv:
+    if VIEWBOX:
+        # (mood takes: the 3D view found from the film itself, cut to the phone's 19.5:9)
+        view = im.crop(VIEWBOX)
+        tall = round(view.width * 9 / 19.5)
+        top = (view.height - tall) // 2
+        return view.crop((0, top, view.width, top + tall))
+    if PC:
         # the viewport is the big area left of the Explorer: between the toolbar and the status bar
         return im.crop((2, int(h * 0.125), int(w * 0.792), int(h * 0.948)))
     # the simulated phone has a black rim (darker than Studio's own dark grey) on every map: its outline is the
@@ -96,8 +107,36 @@ def crop_view(im):
     return im.crop((int(cols[0]) + rim, int(rows[0]) + top + rim, int(cols[-1]) + 1 - rim, int(rows[-1]) + top + 1 - rim))
 
 
+VIEWBOX = None
+
+
+def find_view(ffmpeg, clip, times):
+    """Studio's panels stand still and the 3D view does not: the box of the pixels that change between views is the
+    3D view, whatever panels are open (the fixed fractions cut into the Toolbox once the window was maximised)."""
+    import numpy as np
+    from PIL import Image
+    frames = []
+    raw = os.path.join(ROOT, "tools", "maptour", "probe.png")
+    for t in times:
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-ss", f"{max(0, t):.2f}", "-i", clip, "-frames:v", "1", raw])
+        if os.path.exists(raw):
+            frames.append(np.asarray(Image.open(raw).convert("L")).astype(int))
+            os.remove(raw)
+    if len(frames) < 2:
+        return None
+    moved = np.zeros(frames[0].shape, bool)
+    for a, b in zip(frames, frames[1:]):
+        moved |= abs(a - b) > 12
+    cols = np.where(moved.mean(axis=0) > 0.3)[0]
+    rows = np.where(moved.mean(axis=1) > 0.3)[0]
+    if len(cols) == 0 or len(rows) == 0:
+        return None
+    return (int(cols[0]) + 2, int(rows[0]) + 2, int(cols[-1]) - 1, int(rows[-1]) - 1)
+
+
 def cut_stills(take, clip, lines, start_ms):
     """one still per "shot" mark, cut to the game view, and a sheet per map"""
+    global VIEWBOX
     from PIL import Image
     ffmpeg = glob.glob(os.path.join(ROOT, "tools", "ffmpeg", "*", "bin", "ffmpeg.exe"))[0]
     shots = {}
@@ -105,6 +144,10 @@ def cut_stills(take, clip, lines, start_ms):
         m = re.match(r"\[MAPTOUR\] (\d+) shot (\S+) (\S+)", l)
         if m:
             shots.setdefault(m.group(2), []).append((m.group(3), (int(m.group(1)) - start_ms) / 1000.0))
+    if "--mood" in sys.argv:
+        every = [t for views in shots.values() for _, t in views]
+        VIEWBOX = find_view(ffmpeg, clip, every[:: max(1, len(every) // 8)])
+        print("3D view", VIEWBOX)
     for map_id, views in shots.items():
         ims, names = [], []
         for view, t in views:
@@ -157,12 +200,18 @@ def main():
             shutil.copytree(os.path.join(ROOT, "test", "maptour"), os.path.join(src_root, "test", "maptour"), dirs_exist_ok=True)
             shutil.copy(project, os.path.join(src_root, "test", "maptour.project.json"))
             project = os.path.join(src_root, "test", "maptour.project.json")
+        attrs = {}
         if only:
+            attrs["TourOnly"] = only
+        if "--mood" in sys.argv:
+            attrs["TourMood"] = True
+        if attrs:
+            import json
             text = open(project, encoding="utf-8").read().replace(
-                '"ReplicatedStorage": {', '"ReplicatedStorage": { "$attributes": { "TourOnly": "%s" },' % only, 1)
+                '"ReplicatedStorage": {', '"ReplicatedStorage": { "$attributes": %s,' % json.dumps(attrs), 1)
             project = os.path.join(os.path.dirname(project), "maptour-only.project.json")
             open(project, "w", encoding="utf-8").write(text)
-        if "--pc" in sys.argv:
+        if PC:
             text = open(project, encoding="utf-8").read().replace("htd-film-phonehq-maptour", NAME)
             project = os.path.join(os.path.dirname(project), "maptour-pc.project.json")
             open(project, "w", encoding="utf-8").write(text)

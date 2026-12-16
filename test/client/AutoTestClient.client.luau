@@ -634,5 +634,7 @@ task.spawn(function()
 	end
 	tour("MagmaFortress", "magma", true)
 	tour("CrystalCaves", "crystal", false)
+	tour("StormspireCliffs", "storm", false)
+	tour("SunkenCrypt", "crypt", false)
 	tour("CursedForest", "forest", false)
 end)

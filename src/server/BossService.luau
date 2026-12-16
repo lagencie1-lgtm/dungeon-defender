@@ -189,7 +189,7 @@ local function endCharge(enemy, target, broken, by)
 		return
 	end
 	local at = target:GetPivot().Position
-	Effects.Projectile(enemy.position + Vector3.new(0, enemy.stats.Size * 0.6, 0), at + Vector3.new(0, 2, 0), TELL, 2, 0.35)
+	Effects.Projectile(EnemyService.Aim(enemy, 0.6), at + Vector3.new(0, 2, 0), TELL, 2, 0.35)
 	task.delay(0.35, function()
 		if not target.Parent then
 			return
@@ -286,12 +286,12 @@ local function landRock(e, target, at, list)
 	if #blockers > 0 then
 		local who = blockers[1]
 		who.humanoid:TakeDamage(throw.BlockDamage)
-		Effects.Shockwave(at, throw.Radius * 0.6, HEAT)
+		Effects.Shockwave(at, throw.Radius * 0.6, throw.Color or HEAT)
 		Effects.Text(at + Vector3.new(0, 7, 0), "Blocked", GOOD, 1)
 		Sound.Play("Land", at)
 		return true
 	end
-	Effects.Shockwave(at, throw.Radius, HEAT)
+	Effects.Shockwave(at, throw.Radius, throw.Color or HEAT)
 	Sound.Play("Explosion", at)
 	if target.Parent then
 		TowerService.Jam(target, throw.Stun)
@@ -321,7 +321,7 @@ local function runThrow(e, now)
 		e.nextThrow = now + throw.Every
 		for i, target in t.targets do
 			local at = target:GetPivot().Position
-			Effects.Projectile(e.position + Vector3.new(0, e.stats.Size * 0.9, 0), at + Vector3.new(0, 1, 0), HEAT, 1.6, throw.Fly)
+			Effects.Projectile(EnemyService.Aim(e, 0.9), at + Vector3.new(0, 1, 0), throw.Color or HEAT, 1.6, throw.Fly)
 			local run = runToken
 			task.delay(throw.Fly, function()
 				-- (a rock already in the air still lands if the Golem falls, but not after the run is over)
@@ -347,15 +347,16 @@ local function runThrow(e, now)
 		for i, target in targets do
 			local list = {}
 			local at = target:GetPivot().Position
-			beadRing(list, at, throw.Radius, HEAT)
-			diamond(list, target, HEAT)
+			beadRing(list, at, throw.Radius, throw.Color or HEAT)
+			diamond(list, target, throw.Color or HEAT)
 			lists[i] = list
 			table.insert(names, towerName(target))
 			-- (the ring stays until the rock lands)
 		end
 		e.throw = { releaseAt = now + throw.Windup, targets = targets, lists = lists }
-		say("throw", string.format("The Golem throws magma at your %s! Stand in the circle to block it",
-			table.concat(names, " and ")), "Magma incoming: stand in the circle!", HEAT)
+		-- (the Storm Roc's lightning uses the same job with its own words and colour: Throw.Say / Short / Color)
+		say("throw", string.format(throw.Say or "The Golem throws magma at your %s! Stand in the circle to block it",
+			table.concat(names, " and ")), throw.Short or "Magma incoming: stand in the circle!", throw.Color or HEAT)
 		return 0
 	end
 	return 1

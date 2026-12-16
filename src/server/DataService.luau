@@ -75,7 +75,8 @@ end
 local TOWER_GEM_PRICES = { StormObelisk = 60, Ballista = 100 }
 
 -- each map's final boss (Config.Maps waves): beating it shows the player has fought through that map
-local BOSS_MAPS = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves" }
+local BOSS_MAPS = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves",
+	StormRoc = "StormspireCliffs", BoneKing = "SunkenCrypt" }
 
 -- fill in anything an older save is missing
 local function fixUp(data)

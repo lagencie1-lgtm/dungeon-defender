@@ -203,7 +203,7 @@ function Keep.Build(hub, c, ctx)
 			return
 		end
 		shownMap = mapId
-		local theme = Config.Maps[mapId] and Config.Maps[mapId].Theme
+		local theme = Config.Maps[mapId] and Config.LookOf(Config.Maps[mapId])
 		task.spawn(function()
 			local image = theme and ArtService.Image(SKY[theme], 30)
 			if image and shownMap == mapId then
@@ -229,7 +229,7 @@ function Keep.Build(hub, c, ctx)
 		ring(ctx, hub, "PadRing_" .. info.Map, at + Vector3.new(0, 0.12, 0), HubLayout.PadRadius + 0.6, CREAM, 1)
 		-- a low sign behind the pad: the map's name, below the portal so it never hides it
 		-- an upright sign on two posts behind the pad: the map's painted sky as its picture, and its name
-		local skyName = ({ Forest = "sky_forest_side", Magma = "sky_magma_side", Crystal = "sky_crystal_side" })[map.Theme]
+		local skyName = ({ Forest = "sky_forest_side", Magma = "sky_magma_side", Crystal = "sky_crystal_side" })[Config.LookOf(map)]
 		local board = sign(ctx, hub, "PadSign_" .. info.Map, at + Vector3.new(0, 4.4, -HubLayout.PadRadius - 1.2), spawnAt,
 			map.Name, skyName, map.Color, 12.5, 3.4, 72)
 		for _, side in { -1, 1 } do

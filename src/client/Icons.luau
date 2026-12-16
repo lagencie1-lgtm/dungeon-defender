@@ -142,6 +142,17 @@ DRAW.Check = function(box, c) -- a tick: a short and a long bar
 		Rotation = -50, BackgroundColor3 = c }, ROUND)
 end
 
+DRAW.HexLantern = function(box, c) -- a hanging lantern: hook ring, cap, glowing glass, base (until its painting, Dec 20+)
+	local dark = Color3.fromRGB(60, 58, 56)
+	ring(box, UDim2.fromScale(0.5, 0.12), UDim2.fromScale(0.2, 0.16), dark, 3)
+	frame(box, { Position = UDim2.fromScale(0.27, 0.2), Size = UDim2.fromScale(0.46, 0.1), BackgroundColor3 = dark }, SOFT)
+	-- (no bar down the glass: at card size two dark bars read as a pause sign)
+	ring(box, UDim2.fromScale(0.5, 0.52), UDim2.fromScale(0.84, 0.84), c:Lerp(Color3.new(1, 1, 1), 0.2), 2)
+	frame(box, { Position = UDim2.fromScale(0.29, 0.3), Size = UDim2.fromScale(0.42, 0.44), BackgroundColor3 = c }, SOFT)
+	frame(box, { Position = UDim2.fromScale(0.4, 0.38), Size = UDim2.fromScale(0.2, 0.28), BackgroundColor3 = c:Lerp(Color3.new(1, 1, 0.85), 0.65) }, ROUND)
+	frame(box, { Position = UDim2.fromScale(0.25, 0.74), Size = UDim2.fromScale(0.5, 0.1), BackgroundColor3 = dark }, SOFT)
+end
+
 DRAW.Lock = function(box, c) -- a padlock
 	frame(box, { Position = UDim2.fromScale(0.25, 0.44), Size = UDim2.fromScale(0.5, 0.42), BackgroundColor3 = c }, SOFT)
 	local clip = frame(box, { Position = UDim2.fromScale(0.3, 0.12), Size = UDim2.fromScale(0.4, 0.34), BackgroundTransparency = 1,

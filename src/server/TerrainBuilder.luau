@@ -473,7 +473,7 @@ end
 -------------------------------------------------------------------------------
 -- Magma Fortress
 -------------------------------------------------------------------------------
-function TerrainBuilder.Magma(map, camp)
+function TerrainBuilder.Magma(map, camp, layoutTheme)
 	local t = terrain()
 	clearBattlefield()
 	local rng = rngFor(11)
@@ -490,7 +490,7 @@ function TerrainBuilder.Magma(map, camp)
 
 	-- the path: a cobbled border with packed ground inside, so it reads at a glance
 	-- (grey cobbles inside a dark basalt kerb: the path never looks like lava on this red map)
-	local layout = MapLayouts.Magma
+	local layout = MapLayouts.For(layoutTheme or "Magma") or MapLayouts.Magma -- (maps 4 and 5: their own layout)
 	-- (the crater's terraces: rough ash treads, red cliff faces)
 	shapeLayout(layout, { Top = M.Salt, Skirt = M.Slate, Bed = M.CrackedLava, BedY = -1.6, Rim = M.Basalt, Mass = M.Rock, Kerb = M.Salt,
 		RiseTop = M.Basalt, RiseFace = M.Basalt }) -- (round 6: the faces in ash too; red faces between ash treads read
@@ -558,7 +558,7 @@ end
 -------------------------------------------------------------------------------
 -- Cursed Forest
 -------------------------------------------------------------------------------
-function TerrainBuilder.Forest(map, camp)
+function TerrainBuilder.Forest(map, camp, layoutTheme)
 	local t = terrain()
 	clearBattlefield()
 	local rng = rngFor(7)
@@ -570,7 +570,7 @@ function TerrainBuilder.Forest(map, camp)
 
 	-- the path: packed sandy dirt inside a cobbled kerb (leafy soil read as a red carpet in the violet light)
 	-- a cobbled road with a packed-earth verge (the old orange dirt road read as a red carpet on the phone)
-	local layout = MapLayouts.Forest
+	local layout = MapLayouts.For(layoutTheme or "Forest") or MapLayouts.Forest -- (maps 4 and 5: their own layout)
 	-- (the valley side: grass terraces with mossy rock faces)
 	shapeLayout(layout, { Top = M.Grass, Skirt = M.Rock, Bed = M.Mud, BedY = -3, Rim = M.Cobblestone, Liquid = M.Water, LiquidY = -1.1, Mass = M.Rock,
 		Kerb = M.Mud, RiseTop = M.Grass, RiseFace = M.Rock })
@@ -632,7 +632,7 @@ end
 -- Crystal Caves: a deep cavern floor open to the night sky, ringed by tall cave walls,
 -- with glowing pools (the crystal clusters themselves are Blender models, see MapBuilder)
 -------------------------------------------------------------------------------
-function TerrainBuilder.Crystal(map, camp)
+function TerrainBuilder.Crystal(map, camp, layoutTheme)
 	local t = terrain()
 	clearBattlefield()
 	local rng = rngFor(23)
@@ -640,7 +640,7 @@ function TerrainBuilder.Crystal(map, camp)
 
 	t:FillBlock(CFrame.new(0, -6, 0), Vector3.new(900, 12, 900), M.Asphalt) -- smooth, painted as cave floor
 	-- the path: smooth cobbles inside a dark rock kerb
-	local layout = MapLayouts.Crystal
+	local layout = MapLayouts.For(layoutTheme or "Crystal") or MapLayouts.Crystal -- (maps 4 and 5: their own layout)
 	-- (the cave wall: rough cave-floor treads, cave-wall faces)
 	shapeLayout(layout, { Top = M.Concrete, Skirt = M.Basalt, Bed = M.Slate, BedY = -3, Rim = M.Basalt, Liquid = M.Water,
 		LiquidY = -1.1, Mass = M.Basalt, Kerb = M.Concrete, RiseTop = M.Slate, RiseFace = M.Basalt })

@@ -168,7 +168,7 @@ end
 -- true once the Trading Plaza's harbour is built here (its own warm sunlit grade, PlazaBuilder)
 local plazaLook = false
 
-local function setupLighting(theme)
+local function setupLighting(theme, look)
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not atmosphere then
 		atmosphere = Instance.new("Atmosphere")
@@ -176,7 +176,8 @@ local function setupLighting(theme)
 		atmosphere.Haze = 2
 		atmosphere.Parent = Lighting
 	end
-	Lighting:SetAttribute("Theme", theme)
+	-- (the sky family: MapSky paints "sky_<look>_*"; maps 4 and 5 borrow an earlier map's sky)
+	Lighting:SetAttribute("Theme", look or theme)
 	Lighting.Brightness = 2
 	-- no mirror-like sky reflections: they made faceted rocks flash white (painted look stays matte)
 	Lighting.EnvironmentSpecularScale = 0
@@ -216,6 +217,33 @@ local function setupLighting(theme)
 		atmosphere.Density = 0.3
 		atmosphere.Color = Color3.fromRGB(90, 100, 180)
 		atmosphere.Decay = Color3.fromRGB(30, 30, 80)
+	elseif theme == "Storm" then
+		-- Stormspire Cliffs: a bright storm, not a dark one (6A: mood from colour). Cool slate light from a high
+		-- sun behind the clouds, blue-grey haze; the painted forest ground reads colder under it
+		Lighting.ClockTime = 14.8
+		Lighting.Brightness = 2.5
+		Lighting.ColorShift_Top = Color3.fromRGB(8, 14, 26)
+		Lighting.Ambient = Color3.fromRGB(146, 152, 168)
+		Lighting.OutdoorAmbient = Color3.fromRGB(170, 178, 196)
+		Lighting.FogColor = Color3.fromRGB(120, 135, 165)
+		atmosphere.Density = 0.34
+		atmosphere.Offset = 0.06
+		atmosphere.Color = Color3.fromRGB(190, 200, 222)
+		atmosphere.Decay = Color3.fromRGB(90, 105, 140)
+		atmosphere.Haze = 2.4
+		atmosphere.Glare = 0.1
+	elseif theme == "Crypt" then
+		-- Sunken Crypt: the caves' moonlit family, shifted to sea-green (flooded stone), as bright as the caves
+		Lighting.ClockTime = 0
+		Lighting.Brightness = 3.4
+		Lighting.ExposureCompensation = 0.7
+		Lighting.ColorShift_Top = Color3.fromRGB(8, 22, 22)
+		Lighting.Ambient = Color3.fromRGB(150, 185, 185)
+		Lighting.OutdoorAmbient = Color3.fromRGB(170, 210, 205)
+		Lighting.FogColor = Color3.fromRGB(16, 40, 42)
+		atmosphere.Density = 0.3
+		atmosphere.Color = Color3.fromRGB(80, 160, 160)
+		atmosphere.Decay = Color3.fromRGB(20, 60, 60)
 	elseif theme == "Magma" then
 		-- volcanic dusk: red-orange haze on the horizon, bright warm light on the action
 		-- (a low sun at full strength blew the faces turned to it out to white: softer, warmer sun, more ambient)
@@ -293,6 +321,8 @@ local function setupLighting(theme)
 		Magma = { Brightness = 0.05, Contrast = 0.1, Saturation = 0.14, Tint = Color3.fromRGB(255, 244, 232), Exposure = 0.45 },
 		Crystal = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.16, Tint = Color3.fromRGB(240, 238, 255), Exposure = 0.85 },
 		Forest = { Brightness = 0.03, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(255, 248, 236) },
+		Storm = { Brightness = 0.02, Contrast = 0.1, Saturation = -0.06, Tint = Color3.fromRGB(232, 240, 255), Exposure = 0.4 },
+		Crypt = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(228, 255, 246), Exposure = 0.85 },
 		Plaza = { Brightness = 0.02, Contrast = 0.08, Saturation = 0.12, Tint = Color3.fromRGB(255, 242, 222) },
 	}
 	local grade = Lighting:FindFirstChild("MapGrade")
@@ -397,11 +427,13 @@ function MapBuilder.BuildBattlefield(mapId)
 		end
 	end
 	local mapInfo = Config.SetMap(mapId)
-	local magma = mapInfo.Theme == "Magma"
-	local crystal = mapInfo.Theme == "Crystal"
-	setupLighting(mapInfo.Theme)
+	-- (maps 4 and 5 build on an earlier map's ground and kit: Look; their own layout, outline and light: Theme)
+	local look = Config.LookOf(mapInfo)
+	local magma = look == "Magma"
+	local crystal = look == "Crystal"
+	setupLighting(mapInfo.Theme, look)
 	-- this map's Tripo pieces (SWAPS), loaded before anything is placed so no old piece slips in between them
-	swap = SWAPS[mapInfo.Theme] or {}
+	swap = SWAPS[look] or {}
 	for _, s in swap do
 		for _, kind in s[1] do
 			ArtService.WaitModel(kind, 8)
@@ -455,11 +487,11 @@ function MapBuilder.BuildBattlefield(mapId)
 	-- where the enemies come from
 	local camp = points[1] + (points[1] - points[2]).Unit * 12
 	if magma then
-		TerrainBuilder.Magma(map, camp)
+		TerrainBuilder.Magma(map, camp, mapInfo.Theme)
 	elseif forest then
-		TerrainBuilder.Forest(map, camp)
+		TerrainBuilder.Forest(map, camp, mapInfo.Theme)
 	else
-		TerrainBuilder.Crystal(map, camp)
+		TerrainBuilder.Crystal(map, camp, mapInfo.Theme)
 	end
 	-- Fresh terrain is not ready for decor raycasts until it has reached the physics engine.
 	task.wait(0.3)

@@ -355,14 +355,19 @@ for _, mapId in Config.MapOrder do
 		EnemyService.Freeze(e, 1000)
 	end
 	task.wait(0.5)
-	local worstEnemy = 0
+	local worstEnemy, worstName = 0, "-"
 	for _, e in EnemyService.GetActive() do
 		local at = e.model:GetPivot().Position
-		local gap = e.position.Y - (Ground.At(at.X, at.Z))
-		worstEnemy = math.max(worstEnemy, math.abs(gap))
+		-- (flyers hover on purpose; a Shade's anchor is no walker: its position stays at the spawn, its model elsewhere)
+		if not e.stats.Flying and Vector2.new(at.X - e.position.X, at.Z - e.position.Z).Magnitude < 4 then
+			local gap = e.position.Y - (Ground.At(at.X, at.Z))
+			if math.abs(gap) > worstEnemy then
+				worstEnemy, worstName = math.abs(gap), e.model.Name .. " at " .. string.format("%.0f, %.0f", at.X, at.Z)
+			end
+		end
 	end
 	if worstEnemy > 0.6 then
-		fail(mapId, string.format("an enemy stands %.2f studs off the lane's ground", worstEnemy))
+		fail(mapId, string.format("an enemy stands %.2f studs off the lane's ground (%s)", worstEnemy, worstName))
 	end
 	-- a few defenders beside the lane as a player would build them
 	local rng = Random.new(5)

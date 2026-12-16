@@ -220,6 +220,10 @@ player:SetAttribute("TestRewardReady", true)
 
 local function placeTowers()
 	local types = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Ranger", "Ranger" }
+	if Config.TowerOnMap("HexLantern", State.Get("Map")) then
+		-- (as a player would: lanterns along the lane where veiled monsters walk)
+		types = { "Ranger", "FlameCannon", "HexLantern", "FrostCrystal", "StormObelisk", "Ballista", "HexLantern", "Ranger" }
+	end
 	local placed = 0
 	local pts = Config.Path
 	for i = 1, #pts - 1 do
@@ -263,6 +267,8 @@ end
 local RUNS = {
 	{ "MagmaFortress", "Campaign", 120 },
 	{ "CrystalCaves", "Campaign", 120 },
+	{ "StormspireCliffs", "Campaign", 120 },
+	{ "SunkenCrypt", "Campaign", 120 },
 	{ "CursedForest", "Campaign", 90 },
 	{ "CursedForest", "BossRush", 40 },
 	{ "CursedForest", "Endless", 40 },
@@ -1431,6 +1437,68 @@ step("queen chain: anchor, break, free", function()
 			target:GetAttribute("Jammed") == nil, "queen weak", queen.weakUntil ~= nil and queen.weakUntil > Clock.now)
 		assert(ward.dead and queen.binding == nil and target:GetAttribute("Jammed") == nil, "four hits didn't free the defender")
 		assert(queen.weakUntil and queen.weakUntil > Clock.now, "the Queen didn't stagger")
+	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
+-- Maps 4 and 5 (2026-12-15): flyers ride over the road and the Flame Cannon can't reach them; Veiled monsters are
+-- skipped by defenders until a Hex Lantern's light shows them (and hexes them), only on the map that needs it;
+-- the Storm Roc's lightning job runs from the start
+step("flyers, veiled monsters and the Hex Lantern", function()
+	local EnemyService = bossRun("StormspireCliffs")
+	local ok, err = pcall(function()
+		local roc = EnemyService.Spawn("ThunderRoc", 1, 30)
+		task.wait(0.3)
+		local feet = roc.model:GetPivot().Position.Y - roc.position.Y
+		local forRanger = table.find(EnemyService.TowerTargets(roc.position, 3, "Ranger"), roc) ~= nil
+		local forFlame = table.find(EnemyService.TowerTargets(roc.position, 3, "FlameCannon"), roc) ~= nil
+		log("flyer: lift", roc.lift, "over the road", string.format("%.1f", feet), "ranger aims", forRanger, "flame aims", forFlame)
+		assert(roc.lift > 0 and feet > roc.lift, "the Thunder Roc doesn't fly")
+		assert(forRanger and not forFlame, "flyer targeting is wrong")
+		local placedHere = TowerService.Place(player, "HexLantern", Config.Path[2] + Vector3.new(0, 0, 12))
+		assert(not placedHere, "a Hex Lantern was built on a map without veiled monsters")
+		local storm = EnemyService.Spawn("StormRoc", 1, 0)
+		storm.stats = table.clone(storm.stats)
+		storm.stats.Throw = table.clone(storm.stats.Throw)
+		storm.stats.Throw.Range = 1000
+		storm.stats.Throw.First = 0.5
+		Clock.scale = 3
+		assert(waitFor(15, function()
+			return storm.throw ~= nil
+		end), "the Storm Roc never called lightning")
+		log("storm roc: lightning on", #storm.throw.targets, "defender(s)")
+	end)
+	endBossRun()
+	assert(ok, err)
+	EnemyService = bossRun("SunkenCrypt")
+	ok, err = pcall(function()
+		local a, b = Config.Path[1], Config.Path[2]
+		local dir = (b - a).Unit
+		local side = Vector3.new(-dir.Z, 0, dir.X)
+		local lantern
+		for _, k in { 11, -11, 14, -14 } do
+			for _, f in { 30, 40, 50 } do
+				if not lantern and TowerService.Place(player, "HexLantern", a + dir * f + side * k) then
+					lantern = a + dir * f
+				end
+			end
+		end
+		assert(lantern, "no Hex Lantern beside the crypt's first stretch")
+		local far = EnemyService.Spawn("VeiledSkeleton", 1, 140)
+		local lit = EnemyService.Spawn("VeiledSkeleton", 1, (lantern - a).Magnitude)
+		lit.stats = table.clone(lit.stats)
+		lit.stats.Speed = 0
+		task.wait(0.3)
+		local seesFar = table.find(EnemyService.TowerTargets(far.position, 3, "Ranger"), far) ~= nil
+		local seesLit = table.find(EnemyService.TowerTargets(lit.position, 3, "Ranger"), lit) ~= nil
+		log("veil: far shown", far.shown, "aimed", seesFar, "lit shown", lit.shown, "aimed", seesLit, "hex", lit.hex,
+			"far veiled attribute", far.model:GetAttribute("Veiled"))
+		assert(not far.shown and not seesFar, "a veiled monster outside the light is aimed at")
+		assert(lit.shown and seesLit and lit.hex and lit.hex > 1, "the lantern's light doesn't show or hex")
+		EnemyService.Damage(far, 1, player, false, false)
+		task.wait(0.2)
+		assert(far.shown, "a hero's hit doesn't show a veiled monster")
 	end)
 	endBossRun()
 	assert(ok, err)

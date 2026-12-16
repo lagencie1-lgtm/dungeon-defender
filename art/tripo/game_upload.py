@@ -87,7 +87,7 @@ def manifest():
 
 
 # the Dec 13 monsters: uploaded, but no map spawns them yet (Map 4 Stormspire Cliffs / Map 5 Sunken Crypt)
-UNWIRED = {"thunder_roc", "cliff_ogre", "crypt_skeleton"}
+UNWIRED = set()   # (the Dec 13 monsters are in Art.luau since maps 4 and 5, 2026-12-15)
 
 KEY = None
 UNIVERSE = None

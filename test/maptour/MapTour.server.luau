@@ -357,8 +357,9 @@ for _, mapId in Config.MapOrder do
 	task.wait(0.5)
 	local worstEnemy, worstName = 0, "-"
 	for _, e in EnemyService.GetActive() do
-		if not e.stats.Flying then -- (flyers hover over the lane on purpose)
-			local at = e.model:GetPivot().Position
+		local at = e.model:GetPivot().Position
+		-- (flyers hover on purpose; a Shade's anchor is no walker: its position stays at the spawn, its model elsewhere)
+		if not e.stats.Flying and Vector2.new(at.X - e.position.X, at.Z - e.position.Z).Magnitude < 4 then
 			local gap = e.position.Y - (Ground.At(at.X, at.Z))
 			if math.abs(gap) > worstEnemy then
 				worstEnemy, worstName = math.abs(gap), e.model.Name .. " at " .. string.format("%.0f, %.0f", at.X, at.Z)

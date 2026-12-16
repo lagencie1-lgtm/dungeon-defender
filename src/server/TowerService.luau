@@ -344,6 +344,7 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	local look = template:Clone()
 	look.Name = "Look"
+	look:SetAttribute("LookName", name)   -- (which model it is: the device pass checks each unit wears its own)
 	local _, size = look:GetBoundingBox()
 	look:ScaleTo(look:GetScale() * height / size.Y)
 	-- a path defender turns to span the path (`at` carries its turn; the others stand as built)

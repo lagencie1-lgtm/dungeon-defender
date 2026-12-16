@@ -38,6 +38,11 @@ STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Menu",
          "Maps", "TradeRequest", "TradeWindow", "TradeConfirm",
          "Run", "Defender", "Barricade", "Boss", "Victory"]
 # --plaza: the same devices in the Trading Plaza place (its look and its screens; key <device>_plaza)
+# UNIT_LOOKS=1: after the Barricade, every Legendary/Mythic unit's own look at each level (3 groups x 3 levels) and the
+# Rare/Epic banners (test/devices/Devices.server.luau, Lemp 2026-12-16)
+if os.environ.get("UNIT_LOOKS") == "1":
+    i = STEPS.index("Barricade") + 1
+    STEPS[i:i] = ["UnitLooks%d-L%d" % (g, l) for g in (1, 2, 3) for l in (1, 2, 3)] + ["UnitBanners"]
 PLAZA_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Menu", "Trade", "Stall", "Dock-Shop", "Dock-Pets", "Dock-Backpack", "Dock-Book"]
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
@@ -72,7 +77,8 @@ def project(key, sim, inputs, plaza=False):
     marker = {"$className": "RemoteEvent",
               "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 4,
                               "HoldSteps": os.environ.get("HOLD_STEPS", ""),
-                              "HoldLong": int(os.environ.get("HOLD_LONG", "100"))}}
+                              "HoldLong": int(os.environ.get("HOLD_LONG", "100")),
+                              "UnitLooks": os.environ.get("UNIT_LOOKS") == "1"}}
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
     if plaza:
         shared["PlazaPreview"] = {"$className": "Folder"}   # server/Plaza: this place is the Trading Plaza
@@ -247,7 +253,7 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
         except BaseException as e:  # noqa: BLE001
             print("connector not ready yet:", str(e)[:120], flush=True)
         seen = 0
-        deadline = time.time() + 1700   # (about 33 steps)
+        deadline = time.time() + 1700 + 150 * max(0, len(STEPS) - 31)   # (about 33 steps; UNIT_LOOKS adds 10)
         done = False
         while time.time() < deadline and not done:
             time.sleep(0.5)

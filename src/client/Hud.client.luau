@@ -757,6 +757,9 @@ local goalLabel = label({ Name = "NextGoal", Size = UDim2.fromOffset(440, 18), P
 -- a small dark-wood chip behind it, so the line reads over bright signs and sky
 goalLabel.TextScaled = false
 goalLabel.TextSize = 15 -- (touch: fitTaps below)
+-- (one line, never wrapped: a wrapped line reports only its first row's width, so a short first measure never grew
+-- back and the phone showed "Next: win a run to unlock the" with the last word hidden, film 2026-12-16)
+goalLabel.TextWrapped = false
 -- (its width from the words, measured: with AutomaticSize the iPhone SE and the old iPad reported the line as cut
 -- off, device pass 2026-12-12)
 goalLabel.Size = UDim2.fromOffset(0, 22)
@@ -1128,11 +1131,20 @@ local dailyPanel = make("Frame", {
 	ZIndex = 20,
 	Parent = root,
 }, { corner(18), stroke(Ui.GOLD, 3) })
-label({ Size = UDim2.fromOffset(200, 36), Position = UDim2.fromOffset(16, 10), Text = "Rewards",
+local dailyTitle = label({ Size = UDim2.fromOffset(200, 36), Position = UDim2.fromOffset(16, 10), Text = "Rewards",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
 local streakLabel = label({ Size = UDim2.fromOffset(380, T_SMALL + 2), Position = UDim2.fromOffset(150, 18), Text = "",
 	TextSize = T_SMALL, TextScaled = false,
 	Font = Enum.Font.GothamBold, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = dailyPanel })
+-- (the day count starts just after the drawn title: at a fixed x it ran into "Rewards" on the phone, film 2026-12-16)
+-- (TextBounds is in screen pixels, after the screen's UIScale: turned back into the panel's own units)
+local function placeStreak()
+	local toPanel = dailyTitle.AbsoluteSize.X > 0 and dailyTitle.Size.X.Offset / dailyTitle.AbsoluteSize.X or 1
+	streakLabel.Position = UDim2.fromOffset(16 + math.max(dailyTitle.TextBounds.X * toPanel, 100) + 14, 18)
+end
+dailyTitle:GetPropertyChangedSignal("TextBounds"):Connect(placeStreak)
+dailyTitle:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeStreak)
+placeStreak()
 local dailyClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = dailyPanel })
 

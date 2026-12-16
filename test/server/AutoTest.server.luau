@@ -118,6 +118,10 @@ player:SetAttribute("TestRewardReady", true)
 
 local function placeTowers()
 	local types = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Ranger", "Ranger" }
+	if Config.TowerOnMap("HexLantern", State.Get("Map")) then
+		-- (as a player would: lanterns along the lane where veiled monsters walk)
+		types = { "Ranger", "FlameCannon", "HexLantern", "FrostCrystal", "StormObelisk", "Ballista", "HexLantern", "Ranger" }
+	end
 	local placed = 0
 	local pts = Config.Path
 	for i = 1, #pts - 1 do

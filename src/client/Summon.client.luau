@@ -157,7 +157,7 @@ local function showResults(title, results)
 			ZIndex = 53, Parent = cell }))
 		fixed(label({ Size = UDim2.new(1, 0, 0, 24), Position = UDim2.fromOffset(0, 144),
 			Text = r.chance and (r.pity and "sure pick" or Units.Percent(r.chance)) or "",
-			TextColor3 = Ui.TEXT_DIM, ZIndex = 53, Parent = cell }), 20)
+			TextColor3 = Ui.TEXT_DIM, ZIndex = 53, Parent = cell }), 22) -- (20 was 10 px on a Galaxy A06, 2026-12-16)
 		Ui.pop(tile, unit.Rarity >= Units.LegendRarity and 1.35 or 1.2)
 		if #results > 1 then
 			task.wait(0.08)

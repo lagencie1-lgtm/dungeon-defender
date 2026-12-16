@@ -16531,7 +16531,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se_maps45 Summon viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 72 texts",
+    "size_line": "[DEVICES] SIZE iphone_se_maps45 Summon viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 74 texts",
     "checks": {
      "Cut": [
       0,
@@ -16615,7 +16615,7 @@
      666,
      374
     ],
-    "size_line": "[DEVICES] SIZE iphone_se_maps45 SummonTen viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 13 buttons, 105 texts",
+    "size_line": "[DEVICES] SIZE iphone_se_maps45 SummonTen viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 13 buttons, 106 texts",
     "checks": {
      "Cut": [
       0,
@@ -17129,7 +17129,7 @@
    "[DEVICES] CHECK iphone_se_maps45 Outpost Overlap 0",
    "[DEVICES] CHECK iphone_se_maps45 Outpost Road 0",
    "[DEVICES] SHOT iphone_se_maps45 Outpost",
-   "[DEVICES] SIZE iphone_se_maps45 Summon viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 72 texts",
+   "[DEVICES] SIZE iphone_se_maps45 Summon viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 12 buttons, 74 texts",
    "[DEVICES] CHECK iphone_se_maps45 Summon Cut 0",
    "[DEVICES] CHECK iphone_se_maps45 Summon TV safe 0",
    "[DEVICES] CHECK iphone_se_maps45 Summon Thumbs 0",
@@ -17149,7 +17149,7 @@
    "[DEVICES] CHECK iphone_se_maps45 Units Overlap 0",
    "[DEVICES] CHECK iphone_se_maps45 Units Road 0",
    "[DEVICES] SHOT iphone_se_maps45 Units",
-   "[DEVICES] SIZE iphone_se_maps45 SummonTen viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 13 buttons, 105 texts",
+   "[DEVICES] SIZE iphone_se_maps45 SummonTen viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 13 buttons, 106 texts",
    "[DEVICES] CHECK iphone_se_maps45 SummonTen Cut 0",
    "[DEVICES] CHECK iphone_se_maps45 SummonTen TV safe 0",
    "[DEVICES] CHECK iphone_se_maps45 SummonTen Thumbs 0",
@@ -18043,7 +18043,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old_maps45 Summon viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 72 texts",
+    "size_line": "[DEVICES] SIZE android_old_maps45 Summon viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 74 texts",
     "checks": {
      "Cut": [
       0,
@@ -18062,8 +18062,8 @@
       ""
      ],
      "Text": [
-      2,
-      "SummonHud.Frame.Frame.Frame.TextLabel 'Rare 72.0%  \u00b7' 10 px; SummonHud.Frame.Frame.Frame.TextLabel 'Legendary 5.20' 10 px"
+      0,
+      ""
      ],
      "Fits": [
       0,
@@ -18127,7 +18127,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old_maps45 SummonTen viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 13 buttons, 105 texts",
+    "size_line": "[DEVICES] SIZE android_old_maps45 SummonTen viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 13 buttons, 106 texts",
     "checks": {
      "Cut": [
       0,
@@ -18146,8 +18146,8 @@
       ""
      ],
      "Text": [
-      12,
-      "SummonHud.Frame.Frame.Frame.TextLabel 'Rare 72.0%  \u00b7' 10 px; SummonHud.Frame.Frame.Frame.TextLabel 'Legendary 5.20' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '0.87%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '0.87%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '3.67%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '3.67%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '3.67%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px"
+      0,
+      ""
      ],
      "Fits": [
       0,
@@ -18253,7 +18253,7 @@
      705,
      338
     ],
-    "size_line": "[DEVICES] SIZE android_old_maps45 Maps viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 20 buttons, 48 texts",
+    "size_line": "[DEVICES] SIZE android_old_maps45 Maps viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 20 buttons, 43 texts",
     "checks": {
      "Cut": [
       0,
@@ -18641,12 +18641,12 @@
    "[DEVICES] CHECK android_old_maps45 Outpost Overlap 0",
    "[DEVICES] CHECK android_old_maps45 Outpost Road 0",
    "[DEVICES] SHOT android_old_maps45 Outpost",
-   "[DEVICES] SIZE android_old_maps45 Summon viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 72 texts",
+   "[DEVICES] SIZE android_old_maps45 Summon viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 12 buttons, 74 texts",
    "[DEVICES] CHECK android_old_maps45 Summon Cut 0",
    "[DEVICES] CHECK android_old_maps45 Summon TV safe 0",
    "[DEVICES] CHECK android_old_maps45 Summon Thumbs 0",
    "[DEVICES] CHECK android_old_maps45 Summon Tap 0",
-   "[DEVICES] CHECK android_old_maps45 Summon Text 2: SummonHud.Frame.Frame.Frame.TextLabel 'Rare 72.0%  \u00b7' 10 px; SummonHud.Frame.Frame.Frame.TextLabel 'Legendary 5.20' 10 px",
+   "[DEVICES] CHECK android_old_maps45 Summon Text 0",
    "[DEVICES] CHECK android_old_maps45 Summon Fits 0",
    "[DEVICES] CHECK android_old_maps45 Summon Overlap 0",
    "[DEVICES] CHECK android_old_maps45 Summon Road 0",
@@ -18661,12 +18661,12 @@
    "[DEVICES] CHECK android_old_maps45 Units Overlap 0",
    "[DEVICES] CHECK android_old_maps45 Units Road 0",
    "[DEVICES] SHOT android_old_maps45 Units",
-   "[DEVICES] SIZE android_old_maps45 SummonTen viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 13 buttons, 105 texts",
+   "[DEVICES] SIZE android_old_maps45 SummonTen viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 13 buttons, 106 texts",
    "[DEVICES] CHECK android_old_maps45 SummonTen Cut 0",
    "[DEVICES] CHECK android_old_maps45 SummonTen TV safe 0",
    "[DEVICES] CHECK android_old_maps45 SummonTen Thumbs 0",
    "[DEVICES] CHECK android_old_maps45 SummonTen Tap 0",
-   "[DEVICES] CHECK android_old_maps45 SummonTen Text 12: SummonHud.Frame.Frame.Frame.TextLabel 'Rare 72.0%  \u00b7' 10 px; SummonHud.Frame.Frame.Frame.TextLabel 'Legendary 5.20' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '0.87%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '0.87%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '3.67%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '3.67%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '3.67%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px; SummonHud.Frame.Frame.Frame.TextLabel '12.0%' 10 px",
+   "[DEVICES] CHECK android_old_maps45 SummonTen Text 0",
    "[DEVICES] CHECK android_old_maps45 SummonTen Fits 0",
    "[DEVICES] CHECK android_old_maps45 SummonTen Overlap 0",
    "[DEVICES] CHECK android_old_maps45 SummonTen Road 0",
@@ -18691,7 +18691,7 @@
    "[DEVICES] CHECK android_old_maps45 Hatch Overlap 0",
    "[DEVICES] CHECK android_old_maps45 Hatch Road 0",
    "[DEVICES] SHOT android_old_maps45 Hatch",
-   "[DEVICES] SIZE android_old_maps45 Maps viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 20 buttons, 48 texts",
+   "[DEVICES] SIZE android_old_maps45 Maps viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 20 buttons, 43 texts",
    "[DEVICES] CHECK android_old_maps45 Maps Cut 0",
    "[DEVICES] CHECK android_old_maps45 Maps TV safe 0",
    "[DEVICES] CHECK android_old_maps45 Maps Thumbs 0",
@@ -18781,7 +18781,7 @@
    "[DEVICES] CHECK android_old_maps45 Map5_Victory Overlap 0",
    "[DEVICES] CHECK android_old_maps45 Map5_Victory Road 0",
    "[DEVICES] SHOT android_old_maps45 Map5_Victory",
-   "[DEVICES] DONE android_old_maps45 19 steps, 14 problems"
+   "[DEVICES] DONE android_old_maps45 19 steps, 0 problems"
   ],
   "plaza": "maps45"
  }

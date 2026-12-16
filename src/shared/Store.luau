@@ -36,7 +36,7 @@ Store.Products = {
 	-- (Id = 0 until the product is made in Creator Hub: it shows as "Coming soon")
 	BoostPetXp = { Id = 0, Name = "Pet Trainer (30 min)", Price = 79, Boost = "PetXp", Minutes = 30,
 		Text = "Your pets learn twice as fast" },
-	SeasonPass = { Id = 3733004863, Name = "Season Pass", Price = 399, SeasonPass = true,
+	SeasonPass = { Id = 3733004863, Name = "Season Pass", Price = 199, SeasonPass = true, -- (Lemp 2026-12-16: 199 a month, was 399 once)
 		Text = "Paid rewards of this month's season (skins, gems). Bought in its last 7 days: next season too" },
 	StarterPack = { Id = 3733004864, Name = "Starter Pack", Price = 99, Gems = 300, Skin = "CapeHero", Once = true,
 		Text = "300 gems + the Hero cape. Only once!" },

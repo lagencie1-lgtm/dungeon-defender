@@ -133,7 +133,9 @@ Config.Modes = {
 			{ Title = "Double trouble", { Enemy = "GoblinKing", Count = 2, Gap = 6 } },
 			{ Title = "Hot rocks", { Enemy = "MoltenGolem", Count = 2, Gap = 6 }, { Enemy = "EmberImp", Count = 15, Gap = 0.4 } },
 			{ Title = "FINAL: everybody, all at once", { Enemy = "GoblinKing", Count = 2, Gap = 3 }, { Enemy = "MoltenGolem", Count = 2, Gap = 3 } },
-		} },
+		} },	-- the weekly raid for 1-4 players (shared/Raid, RaidService): its map, waves and difficulty come from the week
+	{ Id = "Raid", Name = "Raid of the Week", Text = "A hard raid for 1-4 heroes. Break the boss's Seals together", Raid = true,
+		Short = "1-4 heroes, a weekly boss, a big chest" },
 }
 -- hero and pet knockback (Lemp 2026-12-01: "just standing at the entrance and hitting sword ... they can not get past
 -- at all"). Heroes help, the defenders are the main defense: a hero spamming hits slows a monster, never stops it.
@@ -490,6 +492,13 @@ Config.Enemies = {
 		DisplayName = "Shadow Anchor", Look = "Shade", Ward = true, DropChance = 0,
 		Health = 4, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
 		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
+	},
+	-- the raid boss's Seals (RaidService, shared/Raid Seals): like the anchor, only hero hits count, defenders can't
+	-- aim at them. Their own stone model is on the raid art list; until then the anchor's look in the raid's colour.
+	RaidSeal = {
+		DisplayName = "Raid Seal", Look = "Shade", Ward = true, DropChance = 0,
+		Health = 6, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(255, 205, 90), Size = 2.8,
 	},
 	-- Stormspire Cliffs (map 4): cliff goblins, ogres that shrug off arrows, Thunder Rocs that fly over walls.
 	-- Flying = rides Config.Flying.Height over the road: walls on the path don't stop it and the Flame Cannon can't
@@ -1131,6 +1140,10 @@ Config.Swords = {
 }
 Config.Titles = {
 	{ Id = "None", Name = "No title", Price = 0 },
+	-- the raid's weekly track (shared/Raid Milestones): earned only
+	{ Id = "RaidRookie", Name = "Raid Rookie", Price = 0, SeasonOnly = true, Source = "Win a Raid of the Week" },
+	{ Id = "RaidVeteran", Name = "Raid Veteran", Price = 0, SeasonOnly = true, Source = "Win the raid in 8 different weeks" },
+	{ Id = "RaidLegend", Name = "Raid Legend", Price = 0, SeasonOnly = true, Source = "Win the raid in 12 different weeks" },
 	{ Id = "Noob", Name = "Certified Noob", Price = 10 },
 	{ Id = "Grass", Name = "Has Never Touched Grass", Price = 40 },
 	{ Id = "Bonker", Name = "Professional Goblin Bonker", Price = 75 },

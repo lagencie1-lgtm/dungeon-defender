@@ -552,6 +552,15 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		end
 		amount = 1
 	end
+	-- the raid boss behind its Seals' shield (RaidService): nothing gets through; a heroes' hit says why, now and then
+	if enemy.shielded then
+		if player and amount >= 1 and Clock.now >= (enemy.shieldSaidAt or 0) then
+			enemy.shieldSaidAt = Clock.now + 1.5
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.4, 0), "Shielded: break the Seals",
+				Color3.fromRGB(255, 220, 150), 0.9)
+		end
+		return
+	end
 	-- armor takes a flat bite out of every hit (but never more than 75%)
 	local armor = enemy.stats.Armor
 	if enemy.crackedUntil and Clock.now < enemy.crackedUntil then
@@ -603,6 +612,10 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		showNumber = true
 		enemy.petMark:Destroy()
 		enemy.petMark = nil
+	end
+	-- the raid boss stops at its next Seal mark (RaidService raises the shield there): no hit skips past it
+	if enemy.shieldFloor and enemy.health - amount < enemy.shieldFloor then
+		amount = math.max(0, enemy.health - enemy.shieldFloor)
 	end
 	enemy.health -= amount
 	enemy.model:SetAttribute("Health", enemy.health)

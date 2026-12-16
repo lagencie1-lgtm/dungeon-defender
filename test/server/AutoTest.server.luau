@@ -1791,6 +1791,107 @@ step("hero moves: joint limits, short way, contact time", function()
 	assert(#problems == 0, table.concat(problems, "; "))
 end)
 
+-- Raid of the Week (shared/Raid, RaidService): every raid's boss is marked in its waves; the raid needs a Hard win;
+-- picking it sets its map and difficulty; the boss stops at its 70% mark and raises a shield; Seals (2 for a solo
+-- hero) only take hero hits; broken together the shield falls and the boss staggers; the win gives the week's
+-- first-clear chest, the track's first reward and a line on the board.
+step("raid of the week", function()
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local Raid = require(ReplicatedStorage.Shared.Raid)
+	local RaidService = require(Server.RaidService)
+	local EnemyService = require(Server.EnemyService)
+	for _, info in Raid.Rotation do
+		local marked = 0
+		for _, wave in Raid.Waves(Config.Maps[info.Map].Waves, info.Boss) do
+			for _, group in ipairs(wave) do
+				if group.Raid then
+					marked += 1
+				end
+			end
+		end
+		assert(marked == 1, info.Id .. ": its boss is marked " .. marked .. " times")
+	end
+	local profile = DataService.Get(player)
+	local oldCleared = profile.Cleared
+	profile.Cleared = { CursedForest = { Normal = true } }
+	assert(not RaidService.Unlocked(player), "the raid is open without a Hard win")
+	profile.Cleared = { CursedForest = { Normal = true, Hard = true } }
+	assert(RaidService.Unlocked(player), "a Hard win doesn't open the raid")
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	local info = Raid.ThisWeek()
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Raid")
+	GameService.StartRun()
+	task.wait(2)
+	local ok, err = pcall(function()
+		assert(State.Get("Map") == info.Map and State.Get("Difficulty") == Raid.Difficulty,
+			"the raid didn't set its map and difficulty: " .. tostring(State.Get("Map")) .. " " .. tostring(State.Get("Difficulty")))
+		assert(State.Get("MaxWave") == #RaidService.Waves(), "MaxWave " .. tostring(State.Get("MaxWave")))
+		assert(State.Get("Gold") == Raid.StartGold, "start gold " .. tostring(State.Get("Gold")))
+		Clock.scale = 3
+		local boss = EnemyService.Spawn(info.Boss, 1, 0)
+		local plain = boss.maxHealth
+		RaidService.BossSpawned(boss)
+		assert(boss.maxHealth == math.floor(plain * Raid.BossHealth), "the raid boss isn't tougher")
+		for _ = 1, 40 do
+			EnemyService.Damage(boss, boss.maxHealth * 0.05, player, false, false)
+		end
+		assert(math.abs(boss.health - boss.maxHealth * Raid.Seals.At[1]) < 1, "the boss went past its Seal mark: "
+			.. boss.health / boss.maxHealth)
+		assert(waitFor(5, function()
+			return boss.raid.set ~= nil
+		end), "no Seals came up")
+		local set = boss.raid.set
+		assert(boss.shielded and #set.seals == Raid.Seals.Min, "shielded " .. tostring(boss.shielded) .. ", seals " .. #set.seals)
+		local before = boss.health
+		EnemyService.Damage(boss, 5000, player, false, false)
+		assert(boss.health == before, "the shield let a hit through")
+		local seal = set.seals[1].ward
+		assert(not table.find(EnemyService.TowerTargets(seal.position, 3), seal), "defenders can aim at a Seal")
+		EnemyService.Damage(seal, 500, nil, false, false)
+		assert(not seal.dead and seal.health == Raid.Seals.Hits, "a defender's hit hurt a Seal")
+		for _, s in set.seals do
+			for _ = 1, Raid.Seals.Hits do
+				EnemyService.Damage(s.ward, 100, player, false, false)
+			end
+		end
+		assert(waitFor(3, function()
+			return boss.raid.set == nil
+		end), "breaking every Seal didn't end the shield")
+		log("raid seals: shield down", not boss.shielded, "weak", boss.weakUntil ~= nil and boss.weakUntil > Clock.now,
+			"next mark", boss.shieldFloor and boss.shieldFloor / boss.maxHealth)
+		assert(not boss.shielded and boss.weakUntil and boss.weakUntil > Clock.now, "the boss didn't stagger")
+		assert(boss.shieldFloor and math.abs(boss.shieldFloor / boss.maxHealth - Raid.Seals.At[2]) < 0.01, "no second mark")
+		-- the win
+		local r = RaidService._raidOf(profile)
+		r.Cleared, r.Best, r.Weeks = false, nil, 0
+		local gemsBefore = profile.Gems
+		RaidService.RunEnded(true)
+		assert(r.Cleared and r.Weeks == 1 and r.Best, "the win wasn't counted")
+		assert(profile.Owned.Titles.RaidRookie, "week 1 of the track gave no title")
+		assert(profile.Gems == gemsBefore + Raid.Chest.First.Gems, "first-clear gems " .. (profile.Gems - gemsBefore))
+		RaidService.RunEnded(true) -- (no run going: nothing happens)
+		assert(r.Weeks == 1, "a second end counted again")
+		local screen = RaidService.GetRaid(player)
+		log("raid board:", #screen.Top, "lines, first", screen.Top[1] and Raid.Time(screen.Top[1].Time), "rank", screen.Rank)
+		assert(#screen.Top >= 1 and screen.Cleared, "the board or the screen missed the win")
+		local Remotes = require(ReplicatedStorage.Shared.Remotes)
+		Remotes.OpenPanel:FireClient(player, "Raid")
+		task.wait(1)
+	end)
+	Clock.scale = 1
+	GameService.EndGame(false)
+	State.Set("Mode", "Campaign")
+	GameService.ToOutpost()
+	profile.Cleared = oldCleared
+	task.wait(2)
+	assert(ok, err)
+end)
 step("quests", function()
 	local q = DataService.Get(player).Quests
 	for _, quest in q.List do

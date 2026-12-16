@@ -1089,13 +1089,14 @@ end)
 -- day's bonus chest can all come within seconds; each waits for the one before to close
 local revealQueue = {}
 local revealing = false
-local function reveal(item, kept)
+local function reveal(item, kept, title)
 	local r = rarityOf(item)
 	-- a boss's own reward says whose it is (Config.BossRewards)
 	local boss = item.boss and Config.Enemies[item.boss]
 	-- (a chest from a boss kill is not the end of the run: the rest of the wave still has to be beaten. "VICTORY CHEST"
 	-- made Lemp take it and leave, 2026-12-02, and the Magma win never counted)
-	chestTitle.Text = item.named and "NAMED LEGENDARY" or boss and string.upper(boss.DisplayName .. "'s reward") or "BOSS CHEST"
+	chestTitle.Text = item.named and "NAMED LEGENDARY" or boss and string.upper(boss.DisplayName .. "'s reward")
+		or (type(title) == "string" and title) or "BOSS CHEST"
 	chestPanel.Visible = true
 	chestRarity.Text = "..."
 	chestName.Text = ""
@@ -1147,15 +1148,15 @@ local function reveal(item, kept)
 	task.wait(0.3) -- (a breath between two reveals)
 end
 
-Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept)
-	table.insert(revealQueue, { item = item, kept = kept })
+Remotes.VictoryChest.OnClientEvent:Connect(function(item, kept, title)
+	table.insert(revealQueue, { item = item, kept = kept, title = title })
 	if revealing then
 		return
 	end
 	revealing = true
 	while #revealQueue > 0 do
 		local entry = table.remove(revealQueue, 1)
-		local ok, err = pcall(reveal, entry.item, entry.kept)
+		local ok, err = pcall(reveal, entry.item, entry.kept, entry.title)
 		if not ok then
 			warn("Chest reveal: " .. tostring(err))
 		end

@@ -109,6 +109,16 @@ Store.Skins = {
 Store.SkinOrder = { "CapeGreen", "RangerForest", "CapeRed", "CapeNight", "RangerRoyal", "RangerShadow", "FlameCandy",
 	"FlameGold", "FrostToxic", "StormSunset", "BallistaBone", "CapeHero", "CapeVIP",
 	"AuraForest", "AuraEmber", "AuraFrost", "AuraVoid", "AuraGold" }
+-- the raid's weekly track (shared/Raid Milestones): earned only, never sold. Colour capes on the cape model until
+-- their painted raid capes are made (raid art list, docs/raid.md).
+Store.Skins.CapeRaid = { Target = "Cape", Name = "Raider's Cape", Tier = "Rare", Price = 0, NotForSale = true,
+	Source = "Win the Raid of the Week in 4 different weeks",
+	Primary = Color3.fromRGB(150, 40, 40), Accent = Color3.fromRGB(255, 205, 90) }
+Store.Skins.CapeRaidLegend = { Target = "Cape", Name = "Raid Legend Cape", Tier = "Rare", Price = 0, NotForSale = true,
+	Source = "Win the Raid of the Week in 12 different weeks",
+	Primary = Color3.fromRGB(30, 30, 40), Accent = Color3.fromRGB(255, 205, 90) }
+table.insert(Store.SkinOrder, "CapeRaid")
+table.insert(Store.SkinOrder, "CapeRaidLegend")
 
 -- Themed tower skins (2026-12-08, Lemp: "tower skins for each tower, at least 2 themed skins"): a whole painted
 -- model per level, "<level look>_<theme>" (art/tripo/skins, Art.Models), with the same parts, muzzles and size as the

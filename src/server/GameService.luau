@@ -23,6 +23,8 @@ local SeasonService = require(script.Parent.SeasonService)
 local RescueService = require(script.Parent.RescueService)
 local Telemetry = require(script.Parent.Telemetry)
 local BossService = require(script.Parent.BossService)
+local RaidService = require(script.Parent.RaidService)
+local Raid = require(ReplicatedStorage.Shared.Raid)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Units = require(ReplicatedStorage.Shared.Units)
@@ -185,6 +187,13 @@ function GameService.EndGame(won)
 	EnemyService.Clear()
 	RescueService.Clear()
 	BossService.Clear()
+	-- the Raid of the Week: its chest, weekly track and board (RaidService); on its own, a fault never costs the rest
+	if (State.Get("Mode") or "") == "Raid" then
+		local okRaid, errRaid = pcall(RaidService.RunEnded, won)
+		if not okRaid then
+			warn("Raid end: " .. tostring(errRaid))
+		end
+	end
 	local wave = State.Get("Wave") or 0
 	local cleared = won and wave or math.max(0, wave - 1)
 	local diff = difficulty()
@@ -311,6 +320,8 @@ local function runGame(myRun)
 	local modeNow = Config.FindById(Config.Modes, State.Get("Mode") or "Campaign")
 	if modeNow and modeNow.Waves then
 		waves = modeNow.Waves -- Boss Rush has its own waves
+	elseif modeNow and modeNow.Raid then
+		waves = RaidService.Waves() -- this week's raid (shared/Raid)
 	end
 	local endless = State.Get("Mode") == "Endless"
 	State.Set("MaxWave", endless and 0 or #waves)
@@ -350,8 +361,10 @@ local function runGame(myRun)
 		State.Set("State", "Wave")
 		local extraPlayers = math.max(0, #Players:GetPlayers() - 1)
 		local mapInfo = Config.Maps[State.Get("Map") or ""] or Config.Maps.CursedForest
-		local healthMultiplier = (1 + (wave - 1) * Config.WaveHealthGrowth) * difficulty().Health
+		-- (a raid wave keeps the strength of the map wave it was made from: Level; and the raid's own extra health)
+		local healthMultiplier = (1 + ((waveInfo.Level or wave) - 1) * Config.WaveHealthGrowth) * difficulty().Health
 			* (1 + extraPlayers * Config.HealthPerExtraPlayer) * mapInfo.Health * (Config.WeeklyEvent().Health or 1)
+			* ((modeNow and modeNow.Raid) and Raid.Health or 1)
 		for _, group in ipairs(waveInfo) do
 			local enemyStats = Config.Enemies[group.Enemy]
 			if enemyStats.Boss then
@@ -382,6 +395,9 @@ local function runGame(myRun)
 				local spawned = EnemyService.Spawn(group.Enemy, healthMultiplier,
 					group.StartCorner and EnemyService.CornerDistance(group.StartCorner) or nil)
 				spawned.speedMult = Config.WeeklyEvent().Speed or 1
+				if group.Raid then
+					RaidService.BossSpawned(spawned)
+				end
 				RescueService.Spawned(spawned)
 				Clock.Wait(group.Gap)
 			end
@@ -515,6 +531,17 @@ function GameService.StartRun()
 	if State.Get("State") ~= "Lobby" or State.Get("LoadingRun") or Plaza.IsPlaza() then
 		return
 	end
+	-- the Raid of the Week: its own map and difficulty, and someone here who has it open (shared/Raid)
+	if State.Get("Mode") == "Raid" then
+		if RaidService.AnyUnlocked() then
+			State.Set("Map", Raid.ThisWeek().Map)
+			State.Set("Difficulty", Raid.Difficulty)
+			State.Set("Tier", nil)
+		else
+			State.Set("Mode", "Campaign")
+			notify(Raid.UnlockText .. ". Starting a normal run", Color3.fromRGB(255, 160, 120))
+		end
+	end
 	State.Set("LoadingRun", true)
 	-- time from the end of the last run to this one (research report: "time to next run")
 	if lastRunEndedAt then
@@ -536,14 +563,18 @@ function GameService.StartRun()
 	end
 	EnemyService.SetPath()
 	EnemyService.SampleGround() -- the map's terrain is built and in physics (BuildBattlefield waits for it)
-	State.Set("Gold", Config.StartGold)
 	local modeInfo = Config.FindById(Config.Modes, State.Get("Mode") or "Campaign")
 	local portalHealth = modeInfo and modeInfo.PortalHealth or Config.WeeklyEvent().PortalHealth or Config.PortalHealth
 	State.Set("PortalHealth", portalHealth)
 	State.Set("MaxPortalHealth", portalHealth)
+	State.Set("Gold", (modeInfo and modeInfo.Raid) and Raid.StartGold or Config.StartGold)
+	if modeInfo and modeInfo.Raid then
+		RaidService.RunStarted()
+	end
 	State.Set("Wave", 0)
 	State.Set("WaveTitle", "")
-	State.Set("MaxWave", State.Get("Mode") == "Endless" and 0 or (modeInfo and modeInfo.Waves and #modeInfo.Waves) or #Config.Waves)
+	State.Set("MaxWave", State.Get("Mode") == "Endless" and 0 or (modeInfo and modeInfo.Waves and #modeInfo.Waves)
+		or (modeInfo and modeInfo.Raid and #RaidService.Waves()) or #Config.Waves)
 	State.Set("Kills", 0)
 	State.Set("NextWaveIn", 0)
 	State.Set("EndMeme", "")
@@ -588,6 +619,10 @@ local function onPrompt(player, action)
 	if mapId then
 		-- a map pad in the Watch Keep: standing on it picks the map (the pad counts down, then "Start");
 		-- pressing its prompt (gamepad X, a tap) starts right away
+		if State.Get("Mode") == "Raid" and mapId ~= Raid.ThisWeek().Map and State.Get("State") == "Lobby" then
+			-- (a map pad other than the raid's: a normal run on that map)
+			State.Set("Mode", "Campaign")
+		end
 		if Config.Maps[mapId] and State.Get("State") == "Lobby" and not State.Get("LoadingRun") and State.Get("Map") ~= mapId then
 			State.Set("Map", mapId)
 			local diff = Config.FindById(Config.Difficulties, State.Get("Difficulty"))
@@ -635,6 +670,10 @@ function GameService.Start()
 		if State.Get("LoadingRun") then
 			return
 		end
+		if State.Get("Mode") == "Raid" then
+			Remotes.Notify:FireClient(player, "The raid has its own difficulty. Pick another mode to change it", Color3.fromRGB(255, 160, 120))
+			return
+		end
 		local diff = Config.FindById(Config.Difficulties, id)
 		if diff and diff.Unlock and not GameService.HasCleared(player, State.Get("Map"), diff.Unlock) then
 			Remotes.Notify:FireClient(player, "Beat this map on " .. diff.Unlock .. " to unlock " .. diff.Name, Color3.fromRGB(255, 140, 140))
@@ -660,6 +699,11 @@ function GameService.Start()
 	end)
 	Remotes.PickMap.OnServerEvent:Connect(function(player, mapId)
 		local mapInfo = Config.Maps[mapId]
+		if mapInfo and State.Get("Mode") == "Raid" and State.Get("Map") ~= mapId then
+			Remotes.Notify:FireClient(player, "This week's raid is on " .. (Config.Maps[Raid.ThisWeek().Map] or mapInfo).Name
+				.. ". Pick another mode to choose a map", Color3.fromRGB(255, 160, 120))
+			return
+		end
 		if mapInfo and State.Get("State") == "Lobby" and not State.Get("LoadingRun") and State.Get("Map") ~= mapId then
 			State.Set("Map", mapId)
 			notify(player.DisplayName .. " picked the " .. mapInfo.Name, mapInfo.Color)
@@ -671,6 +715,24 @@ function GameService.Start()
 	end)
 	Remotes.PickMode.OnServerEvent:Connect(function(player, modeId)
 		local modeInfo = Config.FindById(Config.Modes, modeId)
+		if modeInfo and modeInfo.Raid then
+			-- the raid: open only after a Hard win; picking it sets its map and difficulty and opens its screen
+			if not RaidService.Unlocked(player) then
+				Remotes.Notify:FireClient(player, Raid.UnlockText, Color3.fromRGB(255, 160, 120))
+				Remotes.OpenPanel:FireClient(player, "Raid")
+				return
+			end
+			if State.Get("State") == "Lobby" and not State.Get("LoadingRun") and State.Get("Mode") ~= modeId then
+				local info = Raid.ThisWeek()
+				State.Set("Mode", modeId)
+				State.Set("Map", info.Map)
+				State.Set("Difficulty", Raid.Difficulty)
+				State.Set("Tier", nil)
+				notify(player.DisplayName .. " picked the raid: " .. info.Name, info.Color)
+			end
+			Remotes.OpenPanel:FireClient(player, "Raid")
+			return
+		end
 		if modeInfo and State.Get("State") == "Lobby" and not State.Get("LoadingRun") and State.Get("Mode") ~= modeId then
 			State.Set("Mode", modeId)
 			notify(player.DisplayName .. " picked " .. modeInfo.Name, Color3.fromRGB(200, 200, 255))

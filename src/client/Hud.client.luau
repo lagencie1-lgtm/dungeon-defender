@@ -19,7 +19,6 @@ local ShopLooks = require(script.Parent.ShopLooks)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Mastery = require(ReplicatedStorage.Shared.Mastery)
-local Units = require(ReplicatedStorage.Shared.Units)
 local MarketplaceService = game:GetService("MarketplaceService")
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
@@ -355,7 +354,7 @@ end
 do
 	local function refreshSquadCards()
 		for towerType, card in towerButtons do
-			local unit = Units.ById[player:GetAttribute("Squad_" .. towerType) or ""]
+			local unit = require(ReplicatedStorage.Shared.Units).ById[player:GetAttribute("Squad_" .. towerType) or ""]
 			card.name.Text = unit and unit.Name or Config.Towers[towerType].DisplayName
 			card.name.TextColor3 = unit and Items.Rarities[unit.Rarity].Color or Color3.new(1, 1, 1)
 			local rim = card.button:FindFirstChildOfClass("UIStroke")
@@ -2203,8 +2202,8 @@ local function refreshInfo()
 	local level = selected:GetAttribute("Level")
 	local branchId = selected:GetAttribute("Branch")
 	-- (a summoned unit: its own numbers and stars, and its name in its rarity's colour, shared/Units)
-	local unit = Units.ById[selected:GetAttribute("Unit") or ""]
-	local stats = Units.Stats(Config.TowerStats(towerType, level, branchId), unit and unit.Id, selected:GetAttribute("Stars"))
+	local unit = require(ReplicatedStorage.Shared.Units).ById[selected:GetAttribute("Unit") or ""]
+	local stats = require(ReplicatedStorage.Shared.Units).Stats(Config.TowerStats(towerType, level, branchId), unit and unit.Id, selected:GetAttribute("Stars"))
 	local branch = Config.TowerBranch(towerType, branchId)
 	infoTitle.Text = (branch and branch.Name or (unit and unit.Name) or info.DisplayName) .. "  Lv " .. level
 	infoTitle.TextColor3 = unit and Items.Rarities[unit.Rarity].Color or Color3.new(1, 1, 1)

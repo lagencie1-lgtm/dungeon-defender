@@ -1297,7 +1297,7 @@ local function unitTrait(t, e, amount)
 		end
 	elseif trait.Kind == "Splash" then
 		local count = 0
-		for _, other in EnemyService.TowerTargets(e.position, trait.Radius) do
+		for _, other in EnemyService.TowerTargets(e.position, trait.Radius, t.type) do
 			if count >= trait.Max then
 				break
 			end
@@ -1315,7 +1315,7 @@ local function unitTrait(t, e, amount)
 		local current = e
 		for _ = 1, trait.Jumps do
 			local nextOne
-			for _, other in EnemyService.TowerTargets(current.position, trait.Reach) do
+			for _, other in EnemyService.TowerTargets(current.position, trait.Reach, t.type) do
 				if not hitSet[other] and not other.dead then
 					nextOne = other
 					break
@@ -1437,10 +1437,8 @@ local function shoot(t, now, model)
 					Effects.Particles(aim, { Texture = "Fire", Color = Color3.fromRGB(255, 190, 80), Color2 = Color3.fromRGB(255, 70, 20),
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
-					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
-						hit(t, e, share, nil, aim)
 					for _, e in EnemyService.TowerTargets(aim, stats.Radius, t.type) do
-						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
+						hit(t, e, share, nil, aim)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
 				end)

@@ -412,7 +412,12 @@ end
 function RaidService.Waves()
 	local info = Raid.ThisWeek()
 	local map = Config.Maps[info.Map] or Config.Maps.CursedForest
-	return Raid.Waves(map.Waves, info.Boss), info
+	local waves = Raid.Waves(map.Waves, info.Boss, info.RaidBoss)
+	local boss = Config.Enemies[info.RaidBoss]
+	if boss then
+		waves[#waves].Title = "RAID BOSS: " .. boss.DisplayName
+	end
+	return waves, info
 end
 
 function RaidService.RunStarted()
@@ -556,7 +561,7 @@ local function getRaid(player)
 		refreshTop(week)
 	end
 	local map = Config.Maps[info.Map]
-	local boss = Config.Enemies[info.Boss]
+	local boss = Config.Enemies[info.RaidBoss] or Config.Enemies[info.Boss]
 	local nextUp = Raid.NextMilestone(r.Weeks)
 	local rank = nil
 	for i, line in topCache.Lines do

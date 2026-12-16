@@ -20,7 +20,10 @@ local PLAIN_KIND = { Goblin = true, ["Ember Imp"] = true, ["Obsidian Knight"] = 
 local function goblinMesh(model, body, stats)
 	-- a rigged version (bones, art/blender/rig_monster.py) wins once it has loaded; the solid one stays the fallback
 	local base = stats.Model or ("enemy_" .. string.lower(stats.Look or "Goblin"))
-	local template = ArtService.Model(base .. "_rigged") or ArtService.Model(base)
+	-- (a raid boss's own model, once uploaded; until then the model it was cloned from: Config raidBoss)
+	local own = stats.OwnModel
+	local template = own and (ArtService.Model(own .. "_rigged") or ArtService.Model(own)) or nil
+	template = template or ArtService.Model(base .. "_rigged") or ArtService.Model(base)
 	if not template then
 		return nil
 	end

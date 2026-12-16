@@ -7,7 +7,7 @@ the raid will need the most graphical work". This build is the code; the art lis
 Rules and numbers: `src/shared/Raid.luau`. Server: `src/server/RaidService.luau`. Screen: `src/client/Raid.client.luau`.
 
 ## What the player sees
-- **Raid of the Week** card among the modes on the map table ("The Goblin King's Court · 1-4 heroes").
+- **Raid of the Week** card among the modes on the map table ("The Warlord's Camp · 1-4 heroes").
   Picking it sets the raid's map and difficulty and opens the Raid screen. A player without a Hard win gets the
   screen with "Win any map on Hard to open the raid" (they can still join a friend's raid: runs are server-wide).
 - **Raid screen:** the raid's name and map/boss, the rules in three lines, your week ("Not won yet: your first win
@@ -37,15 +37,27 @@ Rules and numbers: `src/shared/Raid.luau`. Server: `src/server/RaidService.luau`
 - Nothing here is sold. No countdown: the screen never shows time left in the week.
 
 ## Rotation (Monday 00:00 UTC, same week as the weekly event and guild week)
-Goblin King's Court (Cursed Forest) · Golem Forge (Magma Fortress) · Shadow Queen's Hall (Crystal Caves) ·
-Storm Roc's Eyrie (Stormspire Cliffs) · Bone King's Vault (Sunken Crypt). Week of 2026-12-14: the Golem Forge.
+Each raid has its own boss (Lemp 2026-12-16, card: "brand-new raid bosses"), with its own mix of the two-job attacks:
+
+| Raid (map) | Raid boss | Fight |
+|---|---|---|
+| The Warlord's Camp (Cursed Forest) | Grubnak the Warlord | charges a defender, calls 2 Absolute Units every 13 s |
+| The Colossus Forge (Magma Fortress) | The Forge Colossus | vent opening, 3 molten rocks at once from half health, Obsidian Knights |
+| The Prism Hall (Crystal Caves) | The Prism Matriarch | chains held by anchors, crystal shards to block, blinks, Gloomlings |
+| The Tempest Eyrie (Stormspire Cliffs) | The Tempest Wyrm (flies) | 3 lightning bolts, charges from the air, young Rocs |
+| The Tyrant's Vault (Sunken Crypt) | The Bone Tyrant | charges, chains (two from half health), Veiled Skeletons |
+
+Numbers: `Config.Enemies` GoblinWarlord / ForgeColossus / PrismMatriarch / TempestWyrm / BoneTyrant (cloned from the
+map boss, then changed). Each has `OwnModel = "raid_*"`: until that Tripo model is uploaded it wears its map boss's
+model (EnemyService falls back), so the raid always plays. Week of 2026-12-14: the Colossus Forge.
 
 ## Art the raid needs (Codex paints; Claude judges blind; Tripo for models, account 2 first)
 In order of what a player sees first:
-1. **Raid Seal stone** (Tripo, painted): a waist-high rune stone with a glowing crack, readable from the battle camera
+1. **Raid Seal stone** (Tripo, painted, brief `raid_seal` in `art/tripo/items.py`): a waist-high rune stone with a glowing crack, readable from the battle camera
    on a phone; one model, its glow tinted per raid. Now: the Shadow Anchor's look.
-2. **Raid boss look** (taste call for Lemp, see thread): a raid mark on each of the 5 bosses (crown or mantle) so the
-   raid boss reads as "not the normal one". Now: same boss, a gold label while shielded.
+2. **Five new raid bosses** (Lemp picked brand-new bosses): Tripo models with Codex paintings first, briefs in
+   `art/tripo/items.py` (`raid_goblin_warlord`, `raid_forge_colossus`, `raid_prism_matriarch`, `raid_tempest_wyrm`,
+   `raid_bone_tyrant`), rigged like their map bosses. Upload ids go in `Art.Models` under those names; no code change.
 3. **Shield on the boss**: a painted translucent shell texture for a sphere around it while shielded. Now: text only.
 4. **Raid Chest**: a painted reveal image (`chest_raid`, the reveal now uses `chest_open`) and later a 3D chest at the
    boss's fall spot.

@@ -22,17 +22,19 @@ function Raid.Week(now)
 	return ((now or os.time()) - 4 * 86400) // (7 * 86400)
 end
 
--- one raid per week, in this order (the map's boss is the raid boss). Color = the Seals and the raid's text.
+-- one raid per week, in this order. Boss = the map's own boss (its place in the last wave), RaidBoss = the raid's
+-- own boss that takes that place (Config.Enemies, "brand-new raid bosses", Lemp 2026-12-16). Color = the Seals and
+-- the raid's text.
 Raid.Rotation = {
-	{ Id = "KingsCourt", Name = "The Goblin King's Court", Map = "CursedForest", Boss = "GoblinKing",
+	{ Id = "KingsCourt", Name = "The Warlord's Camp", Map = "CursedForest", Boss = "GoblinKing", RaidBoss = "GoblinWarlord",
 		Color = Color3.fromRGB(255, 205, 90) },
-	{ Id = "GolemForge", Name = "The Golem Forge", Map = "MagmaFortress", Boss = "MoltenGolem",
+	{ Id = "GolemForge", Name = "The Colossus Forge", Map = "MagmaFortress", Boss = "MoltenGolem", RaidBoss = "ForgeColossus",
 		Color = Color3.fromRGB(255, 140, 60) },
-	{ Id = "QueensHall", Name = "The Shadow Queen's Hall", Map = "CrystalCaves", Boss = "ShadowQueen",
+	{ Id = "QueensHall", Name = "The Prism Hall", Map = "CrystalCaves", Boss = "ShadowQueen", RaidBoss = "PrismMatriarch",
 		Color = Color3.fromRGB(190, 120, 255) },
-	{ Id = "RocsEyrie", Name = "The Storm Roc's Eyrie", Map = "StormspireCliffs", Boss = "StormRoc",
+	{ Id = "RocsEyrie", Name = "The Tempest Eyrie", Map = "StormspireCliffs", Boss = "StormRoc", RaidBoss = "TempestWyrm",
 		Color = Color3.fromRGB(150, 200, 255) },
-	{ Id = "BoneVault", Name = "The Bone King's Vault", Map = "SunkenCrypt", Boss = "BoneKing",
+	{ Id = "BoneVault", Name = "The Tyrant's Vault", Map = "SunkenCrypt", Boss = "BoneKing", RaidBoss = "BoneTyrant",
 		Color = Color3.fromRGB(150, 230, 210) },
 }
 
@@ -113,7 +115,7 @@ Raid.RankedPoints = { Win = 25, FirstWeekly = 25 }
 -- the board: the week's fastest clears (game seconds), top Board teams
 Raid.Board = 10
 
-function Raid.Waves(mapWaves, bossName)
+function Raid.Waves(mapWaves, bossName, raidBoss)
 	local waves = {}
 	local last = #mapWaves
 	for i = Raid.From, last - 1 do
@@ -134,7 +136,8 @@ function Raid.Waves(mapWaves, bossName)
 	for _, group in ipairs(final) do
 		local g = table.clone(group)
 		if g.Enemy == bossName then
-			g.Raid = true -- (the map's boss: RaidService makes it the raid boss)
+			g.Enemy = raidBoss or bossName -- (the raid's own boss takes the map boss's place)
+			g.Raid = true -- (RaidService makes it the raid boss)
 		else
 			g.Count = math.max(1, math.ceil(group.Count * Raid.Crowd))
 		end

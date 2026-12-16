@@ -1802,10 +1802,11 @@ step("raid of the week", function()
 	local EnemyService = require(Server.EnemyService)
 	for _, info in Raid.Rotation do
 		local marked = 0
-		for _, wave in Raid.Waves(Config.Maps[info.Map].Waves, info.Boss) do
+		for _, wave in Raid.Waves(Config.Maps[info.Map].Waves, info.Boss, info.RaidBoss) do
 			for _, group in ipairs(wave) do
 				if group.Raid then
 					marked += 1
+					assert(group.Enemy == info.RaidBoss and Config.Enemies[group.Enemy].RaidBoss, info.Id .. ": not its own raid boss")
 				end
 			end
 		end
@@ -1834,7 +1835,7 @@ step("raid of the week", function()
 		assert(State.Get("MaxWave") == #RaidService.Waves(), "MaxWave " .. tostring(State.Get("MaxWave")))
 		assert(State.Get("Gold") == Raid.StartGold, "start gold " .. tostring(State.Get("Gold")))
 		Clock.scale = 3
-		local boss = EnemyService.Spawn(info.Boss, 1, 0)
+		local boss = EnemyService.Spawn(info.RaidBoss, 1, 0)
 		local plain = boss.maxHealth
 		RaidService.BossSpawned(boss)
 		assert(boss.maxHealth == math.floor(plain * Raid.BossHealth), "the raid boss isn't tougher")

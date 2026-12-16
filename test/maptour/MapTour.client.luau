@@ -14,6 +14,7 @@ local function mark(...)
 end
 
 local HOLD = 2.6
+local MARK = 1.6
 local v = Vector3.new
 local SPOTS = {
 	CursedForest = {
@@ -35,7 +36,9 @@ local function hold(mapId, name, cframe, fov)
 	local marked = false
 	while os.clock() < stop do
 		camera.CFrame = cframe
-		if not marked and os.clock() > stop - HOLD + 1.6 then
+		-- (a scripted camera keeps its old Focus: the map's air, MapAir, gathers round the Focus)
+		camera.Focus = cframe * CFrame.new(0, 0, -20.5)
+		if not marked and os.clock() > stop - HOLD + MARK then
 			marked = true
 			mark("shot", mapId, name)
 		end
@@ -44,9 +47,31 @@ local function hold(mapId, name, cframe, fov)
 	camera.FieldOfView = old
 end
 
+-- the mood take (map_tour.py --mood): the world without the HUD, fewer views, and one from the hero's height
+-- across the field, where the sky, the haze and the far rim show
+local MOOD = ReplicatedStorage:GetAttribute("TourMood") == true
+if MOOD then
+	-- (long enough for the air round a new view to fill: its specks live 3 to 9 seconds)
+	HOLD, MARK = 8, 7
+	task.spawn(function()
+		pcall(function()
+			game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
+		end)
+		local gui = Players.LocalPlayer:WaitForChild("PlayerGui")
+		while true do
+			for _, g in gui:GetChildren() do
+				if g:IsA("ScreenGui") and g.Enabled then
+					g.Enabled = false
+				end
+			end
+			task.wait(0.25)
+		end
+	end)
+end
+
 cue.OnClientEvent:Connect(function(mapId)
 	Config.SetMap(mapId)
-	task.wait(1.5)
+	task.wait(MOOD and 6 or 1.5) -- (mood: the air has had time to fill)
 	-- the run camera as the game sets it at the hero's start
 	mark("shot", mapId, "hero")
 	local root = Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
@@ -67,8 +92,10 @@ cue.OnClientEvent:Connect(function(mapId)
 		atmosphere.Density = 0
 	end
 	Lighting.FogEnd = 100000
-	hold(mapId, "plan", CFrame.lookAt(Vector3.new(0, 300, 0), Vector3.zero, Vector3.new(0, 0, -1)), 50)
-	hold(mapId, "overview", CFrame.lookAt(Vector3.new(-30, 150, 170), Vector3.new(0, 0, 10)), 60)
+	if not MOOD then
+		hold(mapId, "plan", CFrame.lookAt(Vector3.new(0, 300, 0), Vector3.zero, Vector3.new(0, 0, -1)), 50)
+		hold(mapId, "overview", CFrame.lookAt(Vector3.new(-30, 150, 170), Vector3.new(0, 0, 10)), 60)
+	end
 	if atmosphere then
 		atmosphere.Density = density
 	end
@@ -89,8 +116,31 @@ cue.OnClientEvent:Connect(function(mapId)
 		end
 		return path[#path], (path[#path] - path[#path - 1]).Unit
 	end
+	if MOOD then
+		-- two views with the horizon in them: from the hero's start across the field, and back from the far end
+		local a, b = path[1], path[#path]
+		local air = {}
+		for _, p in workspace:GetChildren() do
+			if string.sub(p.Name, 1, 6) == "MapAir" then
+				local e = p:FindFirstChildOfClass("ParticleEmitter")
+				table.insert(air, p.Name .. " rate " .. tostring(e and e.Rate) .. " at " .. tostring(p.Position))
+			end
+		end
+		mark("air", mapId, tostring(Lighting:GetAttribute("Mood")), #air > 0 and table.concat(air, "; ") or "NONE")
+		for name, pair in { vista = { root and root.Position or a, (a + b) / 2 }, vista2 = { (at(total * 0.8)), a } } do
+			local from, to = pair[1], pair[2]
+			local flat = ((to - from) * Vector3.new(1, 0, 1)).Unit
+			-- (high enough to look over a defender that stands by the start)
+			local eye = Vector3.new(from.X, (Ground.At(from.X, from.Z)) + 17, from.Z) - flat * 10
+			hold(mapId, name, CFrame.lookAt(eye, eye + flat * 40 - Vector3.new(0, 9, 0)))
+		end
+		hold(mapId, "wide", CFrame.lookAt(Vector3.new(-20, 70, 110), Vector3.new(0, 0, 5)), 60)
+	end
 	local pitch = math.rad(42)
 	for i, f in { 0.06, 0.2, 0.34, 0.48, 0.62, 0.78, 0.95 } do
+		if MOOD and i % 2 == 1 then
+			continue
+		end
 		local pos, dir = at(total * f)
 		local y = (Ground.At(pos.X, pos.Z))
 		-- the hero stands beside the lane, looking along it (as a player defending this stretch does)
@@ -105,7 +155,7 @@ cue.OnClientEvent:Connect(function(mapId)
 	end
 	-- the places a map's design is about (Lemp's map audit), at the run camera's angle: the hero stands at `hero`
 	-- and looks towards `toward`
-	for _, view in SPOTS[mapId] or {} do
+	for _, view in not MOOD and SPOTS[mapId] or {} do
 		local hero = Vector3.new(view.hero.X, (Ground.At(view.hero.X, view.hero.Z)) + 3, view.hero.Z)
 		local look = ((view.toward - hero) * Vector3.new(1, 0, 1)).Unit
 		local eye = hero - look * 20.5 * math.cos(pitch) + Vector3.new(0, 20.5 * math.sin(pitch), 0)
@@ -113,7 +163,7 @@ cue.OnClientEvent:Connect(function(mapId)
 	end
 	-- every Hex Lantern the server built (one per level on its maps), close at the run camera's angle: its looks
 	local towers = workspace:FindFirstChild("Towers")
-	for _, m in towers and towers:GetChildren() or {} do
+	for _, m in not MOOD and towers and towers:GetChildren() or {} do
 		if m:GetAttribute("TowerType") == "HexLantern" then
 			local spot = m:GetPivot().Position
 			local eye = spot + Vector3.new(0, 4, 0) + Vector3.new(0, 1, 1).Unit * 16

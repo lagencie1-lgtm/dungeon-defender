@@ -9,6 +9,7 @@ local MapLayouts = require(script.Parent.MapLayouts)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
 local MapKit = require(script.Parent.MapKit)
 local Ground = require(ReplicatedStorage.Shared.Ground)
+local MapMood = require(ReplicatedStorage.Shared.MapMood)
 
 -- puts a Blender model (from ArtService) into the map, scaled to `height`, standing on `cframe`
 -- (its front facing the cframe's look direction). Returns the model, or nil when it isn't loaded yet.
@@ -177,6 +178,7 @@ local function setupLighting(theme, look)
 		atmosphere.Parent = Lighting
 	end
 	-- (the sky family: MapSky paints "sky_<look>_*"; maps 4 and 5 borrow an earlier map's sky)
+	Lighting:SetAttribute("PlainSky", MapMood.For(theme) and MapMood.For(theme).PlainSky or nil)
 	Lighting:SetAttribute("Theme", look or theme)
 	Lighting.Brightness = 2
 	-- no mirror-like sky reflections: they made faceted rocks flash white (painted look stays matte)
@@ -205,80 +207,34 @@ local function setupLighting(theme, look)
 		atmosphere.Decay = Color3.fromRGB(150, 160, 190)
 		atmosphere.Haze = 1.4
 		atmosphere.Glare = 0.4
-	elseif theme == "Crystal" then
-		-- moonlit cavern: bright cool moonlight and strong ambient so the dark rock stays readable on a phone
-		Lighting.ClockTime = 0
-		Lighting.Brightness = 3.4
-		Lighting.ExposureCompensation = 0.7
-		Lighting.ColorShift_Top = Color3.fromRGB(9, 14, 24)
-		Lighting.Ambient = Color3.fromRGB(170, 170, 220)
-		Lighting.OutdoorAmbient = Color3.fromRGB(190, 185, 235)
-		Lighting.FogColor = Color3.fromRGB(20, 20, 45)
-		atmosphere.Density = 0.3
-		atmosphere.Color = Color3.fromRGB(90, 100, 180)
-		atmosphere.Decay = Color3.fromRGB(30, 30, 80)
-	elseif theme == "Storm" then
-		-- Stormspire Cliffs: a bright storm, not a dark one (6A: mood from colour). Cool slate light from a high
-		-- sun behind the clouds, blue-grey haze; the painted forest ground reads colder under it
-		Lighting.ClockTime = 14.8
-		Lighting.Brightness = 2.5
-		Lighting.ColorShift_Top = Color3.fromRGB(8, 14, 26)
-		Lighting.Ambient = Color3.fromRGB(146, 152, 168)
-		Lighting.OutdoorAmbient = Color3.fromRGB(170, 178, 196)
-		Lighting.FogColor = Color3.fromRGB(120, 135, 165)
-		atmosphere.Density = 0.34
-		atmosphere.Offset = 0.06
-		atmosphere.Color = Color3.fromRGB(190, 200, 222)
-		atmosphere.Decay = Color3.fromRGB(90, 105, 140)
-		atmosphere.Haze = 2.4
-		atmosphere.Glare = 0.1
-	elseif theme == "Crypt" then
-		-- Sunken Crypt: the caves' moonlit family, shifted to sea-green (flooded stone), as bright as the caves
-		Lighting.ClockTime = 0
-		Lighting.Brightness = 3.4
-		Lighting.ExposureCompensation = 0.7
-		Lighting.ColorShift_Top = Color3.fromRGB(8, 22, 22)
-		Lighting.Ambient = Color3.fromRGB(150, 185, 185)
-		Lighting.OutdoorAmbient = Color3.fromRGB(170, 210, 205)
-		Lighting.FogColor = Color3.fromRGB(16, 40, 42)
-		atmosphere.Density = 0.3
-		atmosphere.Color = Color3.fromRGB(80, 160, 160)
-		atmosphere.Decay = Color3.fromRGB(20, 60, 60)
-	elseif theme == "Magma" then
-		-- volcanic dusk: red-orange haze on the horizon, bright warm light on the action
-		-- (a low sun at full strength blew the faces turned to it out to white: softer, warmer sun, more ambient)
-		Lighting.ClockTime = 16.2
-		Lighting.Brightness = 2.1
-		Lighting.ExposureCompensation = 0.3
-		Lighting.ColorShift_Top = Color3.fromRGB(22, 11, 4)
-		Lighting.Ambient = Color3.fromRGB(150, 136, 130)
-		Lighting.OutdoorAmbient = Color3.fromRGB(178, 158, 148)
-		Lighting.FogColor = Color3.fromRGB(80, 30, 20)
-		-- thick ash haze turns the whole sky orange-red (no plain blue sky over a volcano)
-		atmosphere.Density = 0.3
-		atmosphere.Offset = 0.1
-		atmosphere.Color = Color3.fromRGB(255, 165, 110)
-		atmosphere.Decay = Color3.fromRGB(140, 60, 40)
-		atmosphere.Glare = 0.6
-		atmosphere.Haze = 2.5
-	else
-		-- the Cursed Forest in the hub's bright daylight family (the hub is the target exposure on a phone); the curse
-		-- is carried by colour: a violet haze on the horizon and violet fog, never by darkness (cycle 6 film: muddy)
-		-- (map beauty 2026-12-08: a little later and warmer, golden afternoon light with the violet haze kept)
-		Lighting.ClockTime = 15.3
-		Lighting.ColorShift_Top = Color3.fromRGB(34, 20, 6)
-		Lighting.Brightness = 2.7
-		Lighting.ExposureCompensation = 0.45 -- measured: the battle still read 17% darker than the hub (cycle 8)
-		Lighting.Ambient = Color3.fromRGB(152, 146, 150)
-		Lighting.OutdoorAmbient = Color3.fromRGB(182, 175, 180)
-		Lighting.FogColor = Color3.fromRGB(150, 120, 190)
-		-- (round 6: a little more haze, so the far wood steps back behind the field)
-		atmosphere.Density = 0.31
-		atmosphere.Offset = 0.08
-		atmosphere.Color = Color3.fromRGB(222, 198, 200)
-		atmosphere.Decay = Color3.fromRGB(130, 100, 170)
-		atmosphere.Haze = 2.2
-		atmosphere.Glare = 0.3
+	end
+	-- the battle maps: each theme's own sun, shade, haze and fog (src/shared/MapMood.luau)
+	local mood = MapMood.For(theme)
+	Lighting:SetAttribute("Mood", mood and theme or nil)
+	Lighting.ShadowSoftness = mood and mood.ShadowSoftness or 0.2
+	if mood then
+		Lighting.ClockTime = mood.ClockTime
+		Lighting.Brightness = mood.Brightness
+		Lighting.ExposureCompensation = mood.Exposure
+		Lighting.ColorShift_Top = mood.SunTint
+		Lighting.Ambient = mood.Ambient
+		Lighting.OutdoorAmbient = mood.OutdoorAmbient
+		Lighting.FogColor = mood.FogColor
+		for name, value in mood.Haze do
+			atmosphere[name] = value
+		end
+	end
+	-- a cloud cover where the mood asks for one (the cliffs' overcast sky); phones on low quality draw none
+	local clouds = workspace.Terrain:FindFirstChildOfClass("Clouds")
+	if mood and mood.Clouds then
+		if not clouds then
+			clouds = Instance.new("Clouds")
+			clouds.Parent = workspace.Terrain
+		end
+		clouds.Cover, clouds.Density, clouds.Color = mood.Clouds.Cover, mood.Clouds.Density, mood.Clouds.Color
+		clouds.Enabled = true
+	elseif clouds then
+		clouds.Enabled = false
 	end
 	Lighting.FogStart = 120
 	Lighting.FogEnd = 400
@@ -286,7 +242,7 @@ local function setupLighting(theme, look)
 	-- back-left of the spawn view (north-west: southern latitude, sun past noon), crisp soft shadows, a light warm grade
 	-- and a low bloom. Kept to about half of what first looked right (6A restraint).
 	local plaza = plazaLook and theme == "Outpost"
-	Lighting.GeographicLatitude = plaza and -20 or 41.73
+	Lighting.GeographicLatitude = plaza and -20 or mood and mood.Latitude or 41.73
 	Lighting.GlobalShadows = true
 	if plaza then
 		Lighting.ClockTime = 14.6
@@ -318,15 +274,10 @@ local function setupLighting(theme, look)
 	-- biggest gap was value and saturation: the targets are bright, warm and clear, the maps murky. Kept to about
 	-- half of what first looked right, 6A restraint; the hub keeps its own light, no grade)
 	local GRADE = {
-		Magma = { Brightness = 0.05, Contrast = 0.1, Saturation = 0.14, Tint = Color3.fromRGB(255, 244, 232), Exposure = 0.45 },
-		Crystal = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.16, Tint = Color3.fromRGB(240, 238, 255), Exposure = 0.85 },
-		Forest = { Brightness = 0.03, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(255, 248, 236) },
-		Storm = { Brightness = 0.02, Contrast = 0.1, Saturation = -0.06, Tint = Color3.fromRGB(232, 240, 255), Exposure = 0.4 },
-		Crypt = { Brightness = 0.07, Contrast = 0.08, Saturation = 0.1, Tint = Color3.fromRGB(228, 255, 246), Exposure = 0.85 },
 		Plaza = { Brightness = 0.02, Contrast = 0.08, Saturation = 0.12, Tint = Color3.fromRGB(255, 242, 222) },
 	}
 	local grade = Lighting:FindFirstChild("MapGrade")
-	local g = GRADE[plaza and "Plaza" or theme]
+	local g = plaza and GRADE.Plaza or mood and mood.Grade
 	if g then
 		if not grade then
 			grade = Instance.new("ColorCorrectionEffect")
@@ -335,9 +286,6 @@ local function setupLighting(theme, look)
 		end
 		grade.Brightness, grade.Contrast, grade.Saturation, grade.TintColor = g.Brightness, g.Contrast, g.Saturation, g.Tint
 		grade.Enabled = true
-		if g.Exposure then
-			Lighting.ExposureCompensation = g.Exposure
-		end
 	elseif grade then
 		grade.Enabled = false
 	end
@@ -1163,6 +1111,11 @@ function MapBuilder.BuildBattlefield(mapId)
 						light.Color = magma and Color3.fromRGB(255, 150, 70) or Color3.fromRGB(255, 200, 120)
 						light.Range = crystal and 16 or 12
 						light.Brightness = crystal and 0.9 or 0.7
+						-- (a map's mood may give its lane lamps their own light: MapMood LaneLamp)
+						local own = MapMood.For(mapInfo.Theme) and MapMood.For(mapInfo.Theme).LaneLamp
+						if own then
+							light.Color, light.Range, light.Brightness = own.Color, own.Range, own.Brightness
+						end
 						light.Parent = parent
 					end
 					local lit = false

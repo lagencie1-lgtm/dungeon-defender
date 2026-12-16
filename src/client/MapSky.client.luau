@@ -8,7 +8,8 @@ local theme, sky, loading
 local revision = 0
 
 local function update()
-	local nextTheme = Lighting:GetAttribute("Theme")
+	-- (a map whose mood wants no painting overhead, MapMood PlainSky: the engine's own sky behind that map's haze)
+	local nextTheme = not Lighting:GetAttribute("PlainSky") and Lighting:GetAttribute("Theme") or nil
 	if nextTheme ~= theme then
 		theme = nextTheme
 		revision += 1
@@ -66,6 +67,7 @@ local function update()
 end
 
 Lighting:GetAttributeChangedSignal("Theme"):Connect(update)
+Lighting:GetAttributeChangedSignal("PlainSky"):Connect(update)
 images.AttributeChanged:Connect(function(name)
 	if string.sub(name, 1, 4) == "sky_" then
 		update()

@@ -52,7 +52,7 @@ local function catalog(kind, category)
 				Price = Store.PriceOf(id), Owned = isOwned, Wearing = wearing, Outfit = skin.Outfit, Target = skin.Target,
 				UseTokens = skin.TokenPrice ~= nil and tokens >= skin.TokenPrice, TokenPrice = skin.TokenPrice,
 				Robux = skin.Robux, ProductId = skin.Product and Store.Products[skin.Product].Id or nil,
-				Wearable = skin.Target == "Cape" or skin.Outfit ~= nil })
+				Wearable = skin.Target == "Cape" or skin.Outfit ~= nil, Stages = Store.SkinStages(skin) })
 		end
 	else
 		local slot = GearLooks.BySlot[kind]
@@ -206,6 +206,12 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		Text = Ui.isTouch and "Drag to turn · pinch to zoom" or "Drag to turn · scroll to zoom" })
 	local viewerStatus = label({ Size = UDim2.new(0.6, 0, 0, 30), Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5), TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 63, Parent = viewer })
+	-- a themed tower skin: one button per level (bottom middle, clear of the thumb corners)
+	local stageRow = make("Frame", { Name = "Levels", Size = UDim2.new(0, 0, 0, big), AutomaticSize = Enum.AutomaticSize.X,
+		Position = UDim2.new(0.5, 0, 1, -48), AnchorPoint = Vector2.new(0.5, 1), BackgroundTransparency = 1,
+		ZIndex = 63, Visible = false, Parent = viewer },
+		{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 10),
+			SortOrder = Enum.SortOrder.LayoutOrder }) })
 	Ui.hideTouchControlsWhileOpen(viewer)
 
 	local bigModel, bigRequest = nil, 0
@@ -249,31 +255,14 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		end
 	end
 
-	local function openViewer()
-		local entry = selected
-		if not entry or not shop.Visible then
-			return
-		end
+	local stageButtons = {}
+	-- fetch a model from the server for the full view: the player's hero wearing the look, or a tower skin's level
+	local function loadBig(entry, tryOn, stage)
 		bigRequest += 1
 		local token = bigRequest
-		viewerName.Text = entry.Name
-		viewerHint.Text = Gamepad.active and "Right stick turns and zooms"
-			or (Ui.isTouch and "Drag to turn · pinch to zoom" or "Drag to turn · scroll to zoom")
-		spin = model and angle or 0.34
-		spinShown, zoom, zoomShown = spin, 1, 1
-		openAmount = 0
-		viewerScale.Scale = 0.94
-		viewer.Visible = true
-		updateAction()
-		-- the small preview's model shows at once; a try-on swaps in the player's own hero when it arrives
-		setBigModel(not entry.Wearable and model or nil)
-		viewerStatus.Text = bigModel and "" or "Putting it on…"
-		if not entry.Wearable and model then
-			return
-		end
 		task.spawn(function()
 			for attempt = 1, 3 do
-				local ok, key = pcall(Remotes.GetLookPreview.InvokeServer, Remotes.GetLookPreview, kind, entry.Id, entry.Wearable == true)
+				local ok, key = pcall(Remotes.GetLookPreview.InvokeServer, Remotes.GetLookPreview, kind, entry.Id, tryOn, stage)
 				if token ~= bigRequest or not viewer.Visible then
 					return
 				end
@@ -297,6 +286,58 @@ function ShopLooks.new(shop, list, notify, top, tap)
 				viewerStatus.Text = "Couldn't load it. Tap Back and try again"
 			end
 		end)
+	end
+
+	local function showStage(entry, stage)
+		for id, b in stageButtons do
+			b.BackgroundColor3 = id == stage and selectedColor or Ui.PANEL
+		end
+		viewerStatus.Text = "Loading…"
+		loadBig(entry, false, stage)
+	end
+
+	local function openViewer()
+		local entry = selected
+		if not entry or not shop.Visible then
+			return
+		end
+		viewerName.Text = entry.Name
+		viewerHint.Text = Gamepad.active and "Right stick turns and zooms"
+			or (Ui.isTouch and "Drag to turn · pinch to zoom" or "Drag to turn · scroll to zoom")
+		spin = model and angle or 0.34
+		spinShown, zoom, zoomShown = spin, 1, 1
+		openAmount = 0
+		viewerScale.Scale = 0.94
+		viewer.Visible = true
+		updateAction()
+		-- the level buttons of a themed tower skin
+		for _, b in stageButtons do
+			b:Destroy()
+		end
+		table.clear(stageButtons)
+		stageRow.Visible = entry.Stages ~= nil
+		viewerHint.Position = UDim2.new(0.5, 0, 1, entry.Stages and (-big - 58) or -14)
+		for i, stage in entry.Stages or {} do
+			local b = button({ Name = stage.Id, Size = UDim2.fromOffset(big * 2.6, big), Text = stage.Text, LayoutOrder = i,
+				ZIndex = 64, Parent = stageRow })
+			b.Activated:Connect(function()
+				showStage(entry, stage.Id)
+			end)
+			make("BindableEvent", { Name = "Press", Parent = b }).Event:Connect(function()
+				showStage(entry, stage.Id)
+			end)
+			stageButtons[stage.Id] = b
+		end
+		for id, b in stageButtons do
+			b.BackgroundColor3 = id == "l1" and selectedColor or Ui.PANEL
+		end
+		-- the small preview's model (level 1) shows at once; a try-on swaps in the player's own hero when it arrives
+		bigRequest += 1
+		setBigModel(not entry.Wearable and model or nil)
+		viewerStatus.Text = bigModel and "" or "Putting it on…"
+		if entry.Wearable or not model then
+			loadBig(entry, entry.Wearable == true, nil)
+		end
 	end
 
 	shop:GetPropertyChangedSignal("Visible"):Connect(function()

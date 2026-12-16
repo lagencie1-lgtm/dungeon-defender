@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Store = require(ReplicatedStorage.Shared.Store)
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
 local UI_TOUR = false -- true: shoot the HUD and panels; false: the map look tours
@@ -186,6 +187,14 @@ local previewOk, previewError = pcall(function()
 		local key = assert(Remotes.GetLookPreview:InvokeServer(preview[1], preview[2]), "missing preview for " .. preview[2])
 		local model = assert(gui.ShopPreviewModels:WaitForChild(key, 5), "preview did not replicate")
 		assert(waitFor(function() return #model:GetChildren() > 0 end), "empty preview for " .. preview[2])
+	end
+	-- a themed tower skin shows each level in the full view (Lemp 2026-12-16)
+	for _, stage in Store.SkinStages(Store.Skins.RangerFrostfall) do
+		task.wait(0.2)
+		local key = assert(Remotes.GetLookPreview:InvokeServer("Skins", "RangerFrostfall", false, stage.Id),
+			"no Frostfall Ranger " .. stage.Id)
+		local model = assert(gui.ShopPreviewModels:WaitForChild(key, 5), "level preview did not replicate")
+		assert(waitFor(function() return #model:GetChildren() > 0 end), "empty Frostfall Ranger " .. stage.Id)
 	end
 
 	local gems = player:GetAttribute("Gems")

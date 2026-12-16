@@ -385,6 +385,9 @@ Art.Models = {
 	gear_greave_rimewarden = "128557632476008",   -- (2026-12-15: the set's arm guard mesh worn on the legs, art/tripo/game_ids.json)
 	gear_greave_lanternwood = "98575703055692",   -- (2026-12-15: the set's arm guard mesh worn on the legs, art/tripo/game_ids.json)
 	gear_greave_suncrest = "89211240978067",   -- (2026-12-15: the set's arm guard mesh worn on the legs, art/tripo/game_ids.json)
+	tower_lantern_l1 = "73775724903975",   -- (2026-12-16: the Tripo model, art/tripo/game_ids.json)
+	tower_lantern_l2 = "120017957229737",   -- (2026-12-16: the Tripo model, art/tripo/game_ids.json)
+	tower_lantern_l3 = "92582358450109",   -- (2026-12-16: the Tripo model, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -761,6 +764,9 @@ Art.Textures = {
 	paint_gear_greave_rimewarden = "132494891509044",   -- (2026-12-15: the arm guard paint, its back the mirrored front)
 	paint_gear_greave_lanternwood = "75177873848052",   -- (2026-12-15: the arm guard paint, its back the mirrored front)
 	paint_gear_greave_suncrest = "87148370827995",   -- (2026-12-15: the arm guard paint, its back the mirrored front)
+	paint_tower_lantern_l1 = "100680912798835",   -- (2026-12-16: the Tripo model's paint)
+	paint_tower_lantern_l2 = "119044340686273",   -- (2026-12-16: the Tripo model's paint)
+	paint_tower_lantern_l3 = "130845465952314",   -- (2026-12-16: the Tripo model's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

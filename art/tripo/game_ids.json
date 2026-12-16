@@ -954,5 +954,17 @@
  "gear_greave_lanternwood": {
   "model": "98575703055692",
   "paint": "75177873848052"
+ },
+ "tower_lantern_l1": {
+  "paint": "100680912798835",
+  "model": "73775724903975"
+ },
+ "tower_lantern_l2": {
+  "paint": "119044340686273",
+  "model": "120017957229737"
+ },
+ "tower_lantern_l3": {
+  "paint": "130845465952314",
+  "model": "92582358450109"
  }
 }

@@ -24,7 +24,9 @@ WORK = os.path.join(ROOT, "tools", "art-upload", "tripo")
 SETS = ["Brambleguard", "Cinderforge", "Rimewarden", "Riftkeeper", "Hearthwatch", "Lanternwood", "Moonstone", "Suncrest"]
 TOWERS = ["tower_ranger_l1", "tower_ranger_l2", "tower_ranger_l3", "tower_ballista_l1", "tower_ballista_l2",
           "tower_flame_l1", "tower_flame_l2", "tower_flame_l3", "tower_frost_l1", "tower_frost_l2", "tower_frost_l3",
-          "tower_storm_l1", "tower_storm_l2", "tower_storm_l3"]
+          "tower_storm_l1", "tower_storm_l2", "tower_storm_l3",
+          # (2026-12-16, Lemp "yes do all": the Hex Lantern's three Tripo looks from the 2026-12-06 batch, Body only)
+          "tower_lantern_l1", "tower_lantern_l2", "tower_lantern_l3"]
 # the moving part of each tower (it wears the same paint: ArtService paints a Skin_ part only with its own entry)
 TOWER_PART = {"tower_ballista_l1": "barrel", "tower_ballista_l2": "barrel", "tower_flame_l1": "barrel",
               "tower_flame_l2": "barrel", "tower_flame_l3": "barrel", "tower_frost_l1": "roof", "tower_frost_l2": "roof",
@@ -205,7 +207,7 @@ def wire():
             continue
         if e["name"] in UNWIRED:
             continue   # (uploaded, ids in game_ids.json; no map has them yet, so phones don't load them)
-        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-08"
+        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-16" if e["name"].startswith("tower_lantern") else "2026-12-08"
         set_in("Art.Models", e["name"], rec["model"], "(%s: the Tripo model, art/tripo/game_ids.json)" % day)
         for k in e["keys"]:
             set_in("Art.Textures", k, rec["paint"], "(%s: the Tripo model's paint)" % day)

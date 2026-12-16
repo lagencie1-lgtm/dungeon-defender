@@ -518,7 +518,7 @@ Config.Enemies = {
 		Charge = { First = 7, Every = 15, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
 		Summon = { Every = 11, Enemy = "VeiledSkeleton", Count = 3 },
 		Phase2 = "The Bone King is angry! More of his veiled guard rise",
-		Health = 3000, Speed = 4, Damage = 100, Gold = 340, Xp = 170, Gems = 65, GemChance = 1,
+		Health = 2600, Speed = 4, Damage = 100, Gold = 340, Xp = 170, Gems = 65, GemChance = 1,
 		Color = Color3.fromRGB(230, 220, 190), Size = 7,
 	},
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
@@ -697,7 +697,7 @@ Config.Maps.SunkenCrypt = {
 		Vector3.new(-76, 0, -30), Vector3.new(48, 0, -30), Vector3.new(48, 0, 20), Vector3.new(-16, 0, 20),
 	},
 	Waves = CryptWaves, SpawnPoint = Vector3.new(-8, 0, -45),
-	Health = 1.7, Gems = 2, ItemLevel = 18, Color = Color3.fromRGB(110, 220, 200),
+	Health = 1.6, Gems = 2, ItemLevel = 18, Color = Color3.fromRGB(110, 220, 200),
 }
 Config.MapOrder = { "CursedForest", "MagmaFortress", "CrystalCaves", "StormspireCliffs", "SunkenCrypt" }
 

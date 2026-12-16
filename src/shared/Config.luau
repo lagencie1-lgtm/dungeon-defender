@@ -516,9 +516,9 @@ Config.Enemies = {
 	BoneKing = {
 		DisplayName = "Bone King", Model = "crypt_skeleton", Boss = true, DropChance = 0,
 		Charge = { First = 7, Every = 15, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
-		Summon = { Every = 9, Enemy = "VeiledSkeleton", Count = 3 },
+		Summon = { Every = 11, Enemy = "VeiledSkeleton", Count = 3 },
 		Phase2 = "The Bone King is angry! More of his veiled guard rise",
-		Health = 3400, Speed = 4, Damage = 100, Gold = 340, Xp = 170, Gems = 65, GemChance = 1,
+		Health = 3000, Speed = 4, Damage = 100, Gold = 340, Xp = 170, Gems = 65, GemChance = 1,
 		Color = Color3.fromRGB(230, 220, 190), Size = 7,
 	},
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
@@ -635,7 +635,7 @@ local CryptWaves = {
 	{ Title = "Lights out", { Enemy = "VeiledSkeleton", Count = 22, Gap = 0.5 }, { Enemy = "Gloomling", Count = 25, Gap = 0.25 },
 		{ Enemy = "LootGoblin", Count = 1, Gap = 1 } },
 	{ Title = "No bones about it", { Enemy = "CryptSkeleton", Count = 30, Gap = 0.3 }, { Enemy = "CliffOgre", Count = 6, Gap = 1.6 } },
-	{ Title = "The crypt empties", { Enemy = "VeiledSkeleton", Count = 26, Gap = 0.4 }, { Enemy = "CryptSkeleton", Count = 26, Gap = 0.3 },
+	{ Title = "The crypt empties", { Enemy = "VeiledSkeleton", Count = 20, Gap = 0.5 }, { Enemy = "CryptSkeleton", Count = 26, Gap = 0.3 },
 		{ Enemy = "Shade", Count = 12, Gap = 0.6 } },
 	{ Title = "FINAL BOSS: the Bone King", { Enemy = "CryptSkeleton", Count = 12, Gap = 0.5 }, { Enemy = "BoneKing", Count = 1, Gap = 2 },
 		{ Enemy = "VeiledSkeleton", Count = 8, Gap = 1 } },

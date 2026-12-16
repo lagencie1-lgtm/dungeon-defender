@@ -45,6 +45,22 @@ GearLooks.Sets = {
 		Armor = "Chestplate", Helm = "Crown", Jewel = Enum.PartType.Ball, BootCuff = 0.45 },
 }
 
+-- What the 8 sets cost (Lemp 2026-12-15: "Each of the pieces should be sold, nothing free - full sets for robux -
+-- single pieces for either robux or diamonds"). One piece = one slot of a set: its weapon look covers all six hero
+-- weapons, its armor look the chest, shoulder pads, arm and leg guards. Gems are the free path (earned in play):
+-- about 70 a Normal win plus dailies, so the armor is about 15-20 wins. The full set is Robux only and also gives
+-- the set's matching defender and pet looks. Boots and amulets are still plain coloured blocks, so they are not
+-- sold on their own until they have painted models (ComingSoon); the full set already includes them.
+-- Robux products: Store.GearLookProducts (one per piece and per set; Id 0 shows "Robux: soon").
+GearLooks.SetPrices = {
+	Swords = { Gems = 800, Robux = 79 },
+	ArmorSkins = { Gems = 1200, Robux = 99 },
+	HelmSkins = { Gems = 800, Robux = 79 },
+	BootSkins = { Gems = 500, Robux = 49, ComingSoon = true },
+	AmuletSkins = { Gems = 500, Robux = 49, ComingSoon = true },
+}
+GearLooks.SetRobux = 399
+
 GearLooks.BySlot = {}
 GearLooks.Items = {}
 for _, slot in GearLooks.Slots do
@@ -55,10 +71,14 @@ for _, slot in GearLooks.Slots do
 	else
 		items[1] = { Id = slot.Default, Name = "Your gear", Price = 0, Color = rgb(201, 194, 179) }
 	end
+	local price = GearLooks.SetPrices[slot.Id]
 	for _, set in GearLooks.Sets do
 		local item = table.clone(set)
-		item.Price = 0
-		item.Free = true
+		item.Price = price.Gems
+		item.Robux = price.Robux
+		item.Product = "Look" .. slot.Id .. set.Id
+		item.ComingSoon = price.ComingSoon
+		item.SetPiece = true
 		table.insert(items, item)
 	end
 	if slot.Id == "Swords" then

@@ -96,6 +96,27 @@ local soundOk, soundError = pcall(function()
 end)
 log("sound check", soundOk and "OK" or ("FAILED: " .. tostring(soundError)))
 
+-- set pieces are sold (the server test left Lanternwood unowned and 1,000 gems): not wearable before buying,
+-- boots only with the full set, not enough gems for the armor, the helm bought with gems and worn
+local soldOk, soldError = pcall(function()
+	assert(waitFor(function() return player:GetAttribute("TestRewardReady") end), "test reward did not replicate")
+	local gems = player:GetAttribute("Gems")
+	assert(not Remotes.EquipItem:InvokeServer("ArmorSkins", "Lanternwood"), "wore an armor look nobody bought")
+	assert(not Remotes.EquipSkin:InvokeServer("LanternwoodOutfit"), "wore a set outfit nobody bought")
+	assert(not Remotes.BuyItem:InvokeServer("BootSkins", "Lanternwood"), "sold boots on their own")
+	local helm, armor = GearLooks.Find("HelmSkins", "Lanternwood"), GearLooks.Find("ArmorSkins", "Lanternwood")
+	assert(gems >= helm.Price and gems < armor.Price, "test gems should buy the helm but not the armor: " .. gems)
+	assert(not Remotes.BuyItem:InvokeServer("ArmorSkins", "Lanternwood"), "bought the armor without enough gems")
+	assert(player:GetAttribute("Gems") == gems, "a refused buy spent gems")
+	assert(Remotes.BuyItem:InvokeServer("HelmSkins", "Lanternwood"), "could not buy the helm with gems")
+	assert(waitFor(function()
+		return player:GetAttribute("Gems") == gems - helm.Price and player:GetAttribute("EquippedHelmSkin") == "Lanternwood"
+	end), "the helm was not paid or not worn")
+	assert(not Remotes.BuyItem:InvokeServer("HelmSkins", "Lanternwood"), "bought the same helm twice")
+	assert(Remotes.EquipItem:InvokeServer("HelmSkins", "Default"))
+end)
+log("set pieces sold", soldOk and "OK" or ("FAILED: " .. tostring(soldError)))
+
 local looksOk, looksError = pcall(verifyGearLooks)
 log("gear looks", looksOk and "OK" or ("FAILED: " .. tostring(looksError)))
 

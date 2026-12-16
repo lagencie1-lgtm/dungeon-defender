@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Store = require(ReplicatedStorage.Shared.Store)
 
 local DataService = {}
 
@@ -132,6 +133,29 @@ local function fixUp(data)
 		end
 	end
 
+	-- 2026-12-15 the 8 gear sets stopped being free (Lemp: "nothing free", GearLooks.SetPrices). Saves from before
+	-- got every set piece, set outfit and matching defender/pet look for free on load: take those back once. Nothing
+	-- was paid for them (the game was private, testers only), and a Robux or gem buy after this keeps its own flag.
+	if data.GearSetsSold ~= true then
+		data.Owned.Skins = type(data.Owned.Skins) == "table" and data.Owned.Skins or {}
+		for _, set in GearLooks.Sets do
+			for _, slot in GearLooks.Slots do
+				data.Owned[slot.Id][set.Id] = nil
+			end
+			for _, skinId in Store.SetSkins[set.Id] do
+				data.Owned.Skins[skinId] = nil
+			end
+		end
+		if type(data.Equipped.Skins) == "table" then
+			for target, skinId in data.Equipped.Skins do
+				if data.Owned.Skins[skinId] ~= true then
+					data.Equipped.Skins[target] = nil
+				end
+			end
+		end
+		data.GearSetsSold = true
+	end
+
 	-- the wardrobe keeps the look of everything already in the backpack (saves from before the wardrobe)
 	if type(data.Items) == "table" then
 		for _, item in data.Items do
@@ -155,6 +179,54 @@ local function fixUp(data)
 		end
 	end
 	return data
+end
+
+-- A player who owns all five pieces of a set (bought one by one, with gems or Robux) also gets what the full set
+-- gives: its outfit button and matching defender and pet looks (Store.SetSkins). Returns true when something is new.
+function DataService.CompleteSets(p)
+	local added = false
+	p.Owned.Skins = p.Owned.Skins or {}
+	for _, set in GearLooks.Sets do
+		local whole = true
+		for _, slot in GearLooks.Slots do
+			if p.Owned[slot.Id][set.Id] ~= true then
+				whole = false
+				break
+			end
+		end
+		if whole then
+			for _, skinId in Store.SetSkins[set.Id] do
+				if not p.Owned.Skins[skinId] then
+					p.Owned.Skins[skinId] = true
+					added = true
+				end
+			end
+		end
+	end
+	return added
+end
+
+-- a set piece or a full set bought with Robux (StoreService receipts): owned and worn straight away.
+-- `setId` alone = the full set (all five pieces and its looks), `kind` + `setId` = one piece.
+function DataService.GrantSetLook(player, kind, setId)
+	local p = profiles[player]
+	if not p then
+		return false
+	end
+	for _, slot in GearLooks.Slots do
+		if (kind == nil or kind == slot.Id) and GearLooks.Find(slot.Id, setId) then
+			p.Owned[slot.Id][setId] = true
+			p.Equipped[slot.Field] = setId
+		end
+	end
+	if kind == nil then
+		p.Owned.Skins = p.Owned.Skins or {}
+		for _, skinId in Store.SetSkins[setId] or {} do
+			p.Owned.Skins[skinId] = true
+		end
+	end
+	DataService.CompleteSets(p)
+	return true
 end
 
 -- copy the profile onto the player so their screen can show it
@@ -496,6 +568,9 @@ local function buy(player, kind, id)
 	if item.SeasonOnly then
 		return false, "This one is a Season reward"
 	end
+	if item.ComingSoon then
+		return false, "Coming soon on its own. It comes with the full set now"
+	end
 	if p.Gems < price then
 		return false, "Not enough gems (need " .. price .. ")"
 	end
@@ -504,6 +579,9 @@ local function buy(player, kind, id)
 	local field = equippedFields[kind]
 	if field then
 		p.Equipped[field] = id
+	end
+	if item.SetPiece and DataService.CompleteSets(p) then
+		player:SetAttribute("OwnedSkins", HttpService:JSONEncode(p.Owned.Skins)) -- (StoreService shows skins)
 	end
 	publish(player)
 	task.spawn(save, player)

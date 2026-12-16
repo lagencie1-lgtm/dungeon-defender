@@ -57,7 +57,12 @@ local function catalog(kind, category)
 				continue -- the wardrobe shows only the drop looks you have found (the codex lists the rest)
 			end
 			local detail = item.Finish
-			if item.Found then
+			local isOwned = owned[item.Id] == true
+			if item.SetPiece and not isOwned then
+				-- a set piece: gems (the free path) or Robux; boots and amulets come only with the full set for now
+				detail = item.ComingSoon and "Comes with the full set (Shop > Skins > Outfits)"
+					or ("Or R$ " .. item.Robux .. " · looks only, your stats stay")
+			elseif item.Found then
 				detail = "Found in a drop · looks only, your stats stay"
 			elseif item.RebirthOnly then
 				detail = "Unlocked by your first Rebirth"
@@ -67,7 +72,9 @@ local function catalog(kind, category)
 				detail = "A baguette for the Swordmaster"
 			end
 			table.insert(entries, { Id = item.Id, Name = item.Name, Color = item.PaintTint or item.Color, Detail = detail,
-				Price = item.Price, Owned = owned[item.Id] == true, Wearing = equipped == item.Id, Reward = item.RebirthOnly })
+				Price = item.Price, Owned = isOwned, Wearing = equipped == item.Id, Reward = item.RebirthOnly,
+				SoonPiece = item.ComingSoon, GemsOrRobux = item.SetPiece and not item.ComingSoon and item.Robux or nil,
+				PieceProductId = item.Product and Store.Products[item.Product] and Store.Products[item.Product].Id or nil })
 		end
 	end
 	return entries
@@ -80,10 +87,14 @@ local function actionText(entry)
 		return entry.Outfit and "Equip outfit" or "Equip"
 	elseif entry.Reward then
 		return "Reward only"
+	elseif entry.SoonPiece then
+		return "With the full set"
 	elseif entry.UseTokens then
 		return "Unlock: " .. entry.TokenPrice .. " tokens"
 	elseif entry.Robux then
 		return entry.ProductId ~= 0 and ("Buy R$ " .. entry.Robux) or "Robux: soon"
+	elseif entry.GemsOrRobux then
+		return entry.Price .. " gems" -- (half a button: the Robux price sits on the button beside it)
 	end
 	return entry.Price == 0 and "Claim free" or "Buy " .. entry.Price .. " gems"
 end
@@ -100,6 +111,9 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		{ Ui.corner(12), Ui.stroke(Color3.fromRGB(144, 105, 56), 2) })
 	local action = button({ Size = UDim2.new(1, -28 - tap, 0, tap), Position = UDim2.fromOffset(10, 10),
 		Text = "", ZIndex = 24, Parent = panel })
+	-- a set piece not owned yet: gems on the left button (action), Robux on this one beside it
+	local robux = button({ Name = "BuyRobux", Size = UDim2.new(0.5, -18 - tap / 2, 0, tap), Position = UDim2.new(0.5, -tap / 2, 0, 10),
+		Text = "", BackgroundColor3 = Color3.fromRGB(40, 150, 80), ZIndex = 24, Visible = false, Parent = panel })
 	local turn = button({ Size = UDim2.fromOffset(tap, tap), Position = UDim2.new(1, -10, 0, 10),
 		AnchorPoint = Vector2.new(1, 0), Text = "Turn", ZIndex = 24, Visible = false, Parent = panel })
 	local name = label({ Size = UDim2.new(1, -20, 0, 23), Position = UDim2.fromOffset(10, tap + 16),
@@ -153,9 +167,27 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	local function updateAction()
 		action.Text = selected and actionText(selected) or ""
 		local equipped = action.Text == "Equipped" or action.Text == "Reward only" or action.Text == "Robux: soon"
+			or action.Text == "With the full set"
 		action.Interactable = selected ~= nil and not busy and not equipped and (ready or selected.Owned)
 		action.BackgroundColor3 = action.Interactable and (selected.Owned and wearColor or buyColor) or inactiveColor
+		local both = selected ~= nil and not selected.Owned and selected.GemsOrRobux ~= nil
+		robux.Visible = both
+		action.Size = both and UDim2.new(0.5, -18 - tap / 2, 0, tap) or UDim2.new(1, -28 - tap, 0, tap)
+		if both then
+			local made = (selected.PieceProductId or 0) ~= 0
+			robux.Text = made and ("R$ " .. selected.GemsOrRobux) or "Robux: soon"
+			robux.Interactable = made and not busy and ready
+			robux.BackgroundColor3 = robux.Interactable and Color3.fromRGB(40, 150, 80) or inactiveColor
+		end
 	end
+
+	robux.Activated:Connect(function()
+		local entry = selected
+		if entry and robux.Interactable and (entry.PieceProductId or 0) ~= 0 then
+			-- Roblox's own buy window; the piece arrives through the receipt (the Owned attribute changes)
+			MarketplaceService:PromptProductPurchase(player, entry.PieceProductId)
+		end
+	end)
 
 	local function selectEntry(entry)
 		selected = entry
@@ -279,7 +311,7 @@ function ShopLooks.new(shop, list, notify, top, tap)
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
 			label({ Size = UDim2.fromOffset(96, 24), Position = UDim2.new(1, -8, 0.5, 0),
 				AnchorPoint = Vector2.new(1, 0.5), Text = entry.Wearing and "Equipped" or
-					(entry.Owned and "Owned" or (entry.Reward and "Reward" or entry.Robux and ("R$ " .. entry.Robux) or entry.Price == 0 and "Free" or entry.Price .. " gems")),
+					(entry.Owned and "Owned" or (entry.Reward and "Reward" or entry.SoonPiece and "In the set" or entry.Robux and ("R$ " .. entry.Robux) or entry.Price == 0 and "Free" or entry.Price .. " gems")),
 				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Ui.TEXT_DIM, ZIndex = 23, Parent = row })
 			row.Activated:Connect(function()
 				selectEntry(entry)
@@ -315,9 +347,14 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	end
 	filterButtons.Outfit.BackgroundColor3 = selectedColor
 
-	-- a skin bought with Robux arrives later, through the receipt: refresh the open list then
+	-- a skin or set piece bought with Robux arrives later, through the receipt: refresh the open list then
 	player:GetAttributeChangedSignal("OwnedSkins"):Connect(function()
 		if panel.Visible and shop.Visible and kind == "Skins" and not busy then
+			rebuild(true)
+		end
+	end)
+	player:GetAttributeChangedSignal("Owned"):Connect(function()
+		if panel.Visible and shop.Visible and kind ~= "Skins" and not busy then
 			rebuild(true)
 		end
 	end)

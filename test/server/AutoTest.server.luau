@@ -114,6 +114,65 @@ step("roll items", function()
 	end
 	ItemService.VictoryChest("Hard")
 end)
+-- the 8 gear sets are sold (Lemp 2026-12-15): no piece is free, boots and amulets only with the full set for now,
+-- a Robux receipt grants once (the same PurchaseId twice = one grant), the full set brings its matching looks.
+-- Afterwards every set but Lanternwood is owned, for the look tests; Lanternwood stays for the client's gem-buy test.
+step("gear sets are sold", function()
+	local RS = game:GetService("ReplicatedStorage")
+	local GearLooks = require(RS.Shared.GearLooks)
+	local Store = require(RS.Shared.Store)
+	local StoreService = require(Server.StoreService)
+	local p = DataService.Get(player)
+	for _, slot in GearLooks.Slots do
+		for _, set in GearLooks.Sets do
+			local item = GearLooks.Find(slot.Id, set.Id)
+			assert(item and not item.Free and item.Price > 0 and item.Robux > 0, set.Id .. " " .. slot.Id .. " is free")
+			assert(Store.Products[item.Product], "no Robux product for " .. item.Product)
+			assert(p.Owned[slot.Id][set.Id] == nil, "a new player owns " .. set.Id .. " " .. slot.Id)
+		end
+	end
+	for _, set in GearLooks.Sets do
+		local outfit = Store.Skins[set.Id .. "Outfit"]
+		assert(outfit and not outfit.Free and outfit.Robux == GearLooks.SetRobux, set.Id .. " outfit is free")
+		for _, skinId in Store.SetSkins[set.Id] do
+			assert(not Store.Skins[skinId].Free, skinId .. " is still free")
+		end
+	end
+	-- a receipt for one piece, sent twice
+	local product = Store.Products.LookHelmSkinsMoonstone
+	local savedId = product.Id
+	product.Id = 999000101
+	local receipt = { PlayerId = player.UserId, ProductId = product.Id, PurchaseId = "autotest-helm-1" }
+	assert(StoreService.ProcessReceipt(receipt) == Enum.ProductPurchaseDecision.PurchaseGranted, "helm receipt not granted")
+	assert(p.Owned.HelmSkins.Moonstone == true and p.Equipped.HelmSkin == "Moonstone", "the bought helm is not owned and worn")
+	p.Owned.HelmSkins.Moonstone = nil
+	assert(StoreService.ProcessReceipt(receipt) == Enum.ProductPurchaseDecision.PurchaseGranted, "repeat receipt refused")
+	assert(p.Owned.HelmSkins.Moonstone == nil, "the same receipt granted twice")
+	product.Id = savedId
+	-- a full-set receipt: all five pieces, the outfit and the matching looks
+	local setProduct = Store.Products.SetSuncrest
+	savedId = setProduct.Id
+	setProduct.Id = 999000102
+	assert(StoreService.ProcessReceipt({ PlayerId = player.UserId, ProductId = setProduct.Id, PurchaseId = "autotest-set-1" })
+		== Enum.ProductPurchaseDecision.PurchaseGranted, "set receipt not granted")
+	setProduct.Id = savedId
+	for _, slot in GearLooks.Slots do
+		assert(p.Owned[slot.Id].Suncrest == true, "the full set missed " .. slot.Id)
+	end
+	for _, skinId in Store.SetSkins.Suncrest do
+		assert(p.Owned.Skins[skinId] == true, "the full set missed " .. skinId)
+	end
+	for _, set in GearLooks.Sets do
+		if set.Id ~= "Lanternwood" then
+			DataService.GrantSetLook(player, nil, set.Id)
+		end
+	end
+	for _, slot in GearLooks.Slots do
+		p.Equipped[slot.Field] = slot.Default
+	end
+	DataService.Publish(player)
+	StoreService.Refresh(player)
+end)
 player:SetAttribute("TestRewardReady", true)
 
 local function placeTowers()

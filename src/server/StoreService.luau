@@ -124,8 +124,12 @@ end
 -------------------------------------------------------------------------------
 local function wearSkin(profile, id, skin)
 	if skin.Outfit then
+		-- (only the pieces the player owns: an outfit is worn only once it is owned, and then all five are)
 		for _, slot in GearLooks.Slots do
-			profile.Equipped[slot.Field] = GearLooks.OutfitItem(slot, skin.Outfit)
+			local look = GearLooks.OutfitItem(slot, skin.Outfit)
+			if (profile.Owned[slot.Id] or {})[look] == true then
+				profile.Equipped[slot.Field] = look
+			end
 		end
 	else
 		local _, equipped = skinsOf(profile)
@@ -280,6 +284,12 @@ local function processReceipt(receipt)
 		local now = os.time()
 		profile.Boosts[product.Boost] = math.max(profile.Boosts[product.Boost] or 0, now) + product.Minutes * 60
 	end
+	if product.Look then
+		DataService.GrantSetLook(player, product.Look.Kind, product.Look.Id) -- one set piece, worn straight away
+	end
+	if product.GearSet then
+		DataService.GrantSetLook(player, nil, product.GearSet) -- the full set: all five pieces and its looks
+	end
 	if product.Skin then
 		skinsOf(profile)[product.Skin] = true
 		-- a themed tower skin bought with Robux goes on straight away
@@ -305,6 +315,8 @@ local function processReceipt(receipt)
 	Remotes.Notify:FireClient(player, "Thank you! " .. product.Name .. " added", Color3.fromRGB(120, 255, 160))
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
+
+StoreService.ProcessReceipt = processReceipt -- (the autotest sends test receipts through it)
 
 -- true while a 2x boost is running
 function StoreService.Boosted(player, kind)

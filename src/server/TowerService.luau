@@ -136,7 +136,7 @@ local BUILDERS = {
 		end
 		return Vector3.new(0, 3, 0), nil, nil
 	end,
-	-- only until its painted model is uploaded (art/tripo: the Hex Lantern, not uploaded yet): a stone post with a
+	-- while its Tripo look (LEVEL_LOOKS.HexLantern) is still loading or failed to load: a stone post with a
 	-- lantern of sea-green glass on a hook. Its light is the gameplay (EnemyService.Revealers), so the glow stays small
 	HexLantern = function(model, at, color)
 		newPart(model, { Name = "Base", Size = Vector3.new(4.4, 0.9, 4.4), CFrame = at * CFrame.new(0, 0.45, 0),
@@ -234,6 +234,14 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.78, 0.75, 0.33), Muzzle = Vector3.new(0.01, 5.45, -4.01) },   -- (2026-12-08: the bolt tip at the front; it was the left bow-arm tip, so the bow aimed sideways)
 		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-2.88, 0.59, 0.35), Muzzle = Vector3.new(-0.01, 6.21, -3.94) },
 		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-4.37, -0.20, 0.53), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
+	},
+	-- (2026-12-16, Lemp "yes do all") the Hex Lantern's Tripo looks (art/tripo/tower_lantern_l*/game/final.fbx, Body only,
+	-- heights from their briefs in art/tripo/items.py). Light: the lantern glass, where its PointLight shines (level 1's
+	-- lantern hangs off the arm, measured from the model's geometry; levels 2 and 3 carry it on top of the post)
+	HexLantern = {
+		{ Name = "tower_lantern_l1", Height = 6.00, Mark = Vector3.new(-3.77, -0.20, 0.45), Muzzle = Vector3.new(1.50, 2.60, 0.00), Light = Vector3.new(1.50, 2.60, 0.00) },
+		{ Name = "tower_lantern_l2", Height = 8.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 5.80, 0.00), Light = Vector3.new(0.00, 5.80, 0.00) },
+		{ Name = "tower_lantern_l3", Height = 10.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 7.40, 0.00), Light = Vector3.new(0.00, 7.40, 0.00) },
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
@@ -344,6 +352,7 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	local look = template:Clone()
 	look.Name = "Look"
+	look:SetAttribute("LookName", name)   -- (which model it is: the device pass checks each unit wears its own)
 	local _, size = look:GetBoundingBox()
 	look:ScaleTo(look:GetScale() * height / size.Y)
 	-- a path defender turns to span the path (`at` carries its turn; the others stand as built)
@@ -366,6 +375,21 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 		local stand = levelEntry(towerType, level)
 		local themed = skinTheme and stand and stand.Themes and stand.Themes[skinTheme]
 		placeArchers(look, themed or stand, at, 1) -- (the looks are built at their game height: anchors are studs)
+	end
+	-- a lantern look's own glow (the Hex Lantern): small, the reveal itself is the gameplay (EnemyService.Revealers)
+	if entry and entry.Light then
+		local holder = look:FindFirstChildWhichIsA("BasePart")
+		if holder then
+			local glow = Instance.new("Attachment")
+			glow.Name = "LanternGlow"
+			glow.Parent = holder
+			glow.WorldPosition = at.Position + entry.Light
+			local light = Instance.new("PointLight")
+			light.Color = Config.Towers[towerType].Color
+			light.Range = 12
+			light.Brightness = 1.2
+			light.Parent = glow
+		end
 	end
 	-- the stone plinth keeps upgrades, labels and effects working; on a gentle slope it reaches down to the
 	-- lowest ground under the footprint (drop studs below the stand), so no edge ever floats
@@ -402,6 +426,7 @@ local STAND_IN = {
 	FrostCrystal = { body = Color3.fromRGB(215, 200, 180), top = Color3.fromRGB(240, 245, 250), weapon = Color3.fromRGB(130, 200, 245), taper = 0.7 },
 	StormObelisk = { body = Color3.fromRGB(200, 185, 165), top = Color3.fromRGB(110, 95, 115), weapon = Color3.fromRGB(170, 120, 240), taper = 0.5 },
 	Ballista = { body = Color3.fromRGB(205, 190, 160), top = Color3.fromRGB(120, 70, 40), weapon = Color3.fromRGB(150, 90, 50), taper = 0.9 },
+	HexLantern = { body = Color3.fromRGB(150, 95, 60), top = Color3.fromRGB(215, 160, 70), weapon = Color3.fromRGB(110, 220, 190), taper = 0.6 },
 }
 
 local function setStandIn(model, towerType, at, height)

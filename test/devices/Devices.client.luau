@@ -16,6 +16,7 @@
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local probe = ReplicatedStorage:WaitForChild("DeviceTest")
 local player = Players.LocalPlayer
@@ -370,6 +371,19 @@ local function run()
 			closeAll()
 			-- the nearest defender's info panel, the way a controller opens it (works with any input)
 			assert(Gamepad.Press(Enum.KeyCode.ButtonY), "Y did nothing")
+		end
+		-- (UNIT_LOOKS shots: the server's fixed camera on the row of units, test/devices/Devices.server.luau)
+		local shotCam = probe:GetAttribute("ShotCam")
+		local camera = workspace.CurrentCamera
+		if shotCam and (string.sub(step, 1, 9) == "UnitLooks" or step == "UnitBanners") then
+			closeAll()
+			-- (every frame, after the game's own cameras: the run camera turns to each new wave)
+			pcall(RunService.UnbindFromRenderStep, RunService, "DeviceShotCam")
+			RunService:BindToRenderStep("DeviceShotCam", Enum.RenderPriority.Last.Value, function()
+				camera.CFrame = shotCam
+			end)
+		else
+			pcall(RunService.UnbindFromRenderStep, RunService, "DeviceShotCam")
 		end
 		task.wait(1.5) -- springs and pictures settle
 		local count = measure(step)

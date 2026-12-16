@@ -111,6 +111,15 @@ cue.OnClientEvent:Connect(function(mapId)
 		local eye = hero - look * 20.5 * math.cos(pitch) + Vector3.new(0, 20.5 * math.sin(pitch), 0)
 		hold(mapId, view.name, CFrame.lookAt(eye, hero))
 	end
+	-- every Hex Lantern the server built (one per level on its maps), close at the run camera's angle: its looks
+	local towers = workspace:FindFirstChild("Towers")
+	for _, m in towers and towers:GetChildren() or {} do
+		if m:GetAttribute("TowerType") == "HexLantern" then
+			local spot = m:GetPivot().Position
+			local eye = spot + Vector3.new(0, 4, 0) + Vector3.new(0, 1, 1).Unit * 16
+			hold(mapId, "lantern" .. tostring(m:GetAttribute("Level")), CFrame.lookAt(eye, spot + Vector3.new(0, 4, 0)))
+		end
+	end
 	camera.CameraType = Enum.CameraType.Custom
 	cue:FireServer(mapId)
 end)

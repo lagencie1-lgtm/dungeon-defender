@@ -378,8 +378,21 @@ for _, mapId in Config.MapOrder do
 		local d = Config.DistanceToPath(pos)
 		if d > 9 and d < 20 then
 			State.AddGold(1000)
-			if TowerService.Place(player, Config.TowerOrder[built % 3 + 1], pos) then
+			-- (where the map has the Hex Lantern, every third one is a lantern of level 1, 2 or 3: its looks in the views)
+			local lantern = Config.TowerOnMap("HexLantern", mapId) and built % 3 == 2
+			local kind = lantern and "HexLantern" or Config.TowerOrder[built % 3 + 1]
+			if TowerService.Place(player, kind, pos) then
 				built += 1
+				if lantern then
+					for _, m in workspace.Towers:GetChildren() do
+						if m:GetAttribute("TowerType") == "HexLantern" and m:GetAttribute("Level") == 1
+							and (m:GetPivot().Position - pos).Magnitude < 6 then
+							for _ = 2, (built // 3 - 1) % 3 + 1 do
+								TowerService.Upgrade(player, m)
+							end
+						end
+					end
+				end
 			end
 		end
 	end

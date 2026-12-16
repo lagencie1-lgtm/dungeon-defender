@@ -137,25 +137,29 @@ end
 
 -- difficulty picker, only before the first wave
 -- (touch: 64 tall buttons, 37 px on the smallest phone; 56 was 32 px)
-local DIFF_TAP = isTouch and 64 or 56
+-- (the difficulty buttons: 64 tall on touch, else 56; no local of its own, the chunk is at the 200-locals limit)
 local diffPanel = make("Frame", {
-	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, DIFF_TAP + 36),
+	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, (isTouch and 64 or 56) + 36),
 	Position = UDim2.new(0.5, 0, 0, 132),
 	AnchorPoint = Vector2.new(0.5, 0),
 	BackgroundColor3 = Ui.DARK,
 	BackgroundTransparency = 0.15,
 	Parent = root,
 }, { corner(12), stroke() })
-label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 4), Text = "Pick a difficulty",
+label({ Name = "Header", Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 4), Text = "Pick a difficulty",
 	Parent = diffPanel })
 local diffButtons = {}
 for i, diff in Config.Difficulties do
-	local b = button({ Size = UDim2.fromOffset(148, DIFF_TAP), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
+	local b = button({ Size = UDim2.fromOffset(148, (isTouch and 64 or 56)), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
 		Text = "", BackgroundColor3 = Ui.PANEL, Parent = diffPanel })
-	label({ Size = UDim2.new(1, -10, 0, 26), Position = UDim2.fromOffset(5, 4), Text = diff.Name,
+	label({ Name = "Title", Size = UDim2.new(1, -10, 0, 26), Position = UDim2.fromOffset(5, 4), Text = diff.Name,
 		TextColor3 = diff.Color, Parent = b })
-	label({ Name = "Sub", Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 32),
+	-- (touch: the line under each name was 6 px on a phone; the picked one's line shows in the header instead)
+	label({ Name = "Sub", Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 32), Visible = not isTouch,
 		Text = diff.Subtitle .. " · gems x" .. diff.Gems, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, Parent = b })
+	if isTouch then
+		b.Title.Position = UDim2.fromOffset(5, ((isTouch and 64 or 56) - 26) / 2)
+	end
 	b.Activated:Connect(function()
 		Remotes.PickDifficulty:FireServer(diff.Id)
 	end)
@@ -652,19 +656,24 @@ local lobbyBar = make("Frame", {
 	HorizontalAlignment = Enum.HorizontalAlignment.Center }) })
 local runButton = button({ Name = "StartRun", Size = UDim2.fromOffset(240, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(110, 60, 190),
 	Text = "Start run", LayoutOrder = 1, Parent = lobbyBar })
-local eventInfo = Config.WeeklyEvent()
 local eventLabel = label({ Size = UDim2.fromOffset(760, 24), Position = UDim2.new(0.5, 0, 1, isTouch and -96 or -80), AnchorPoint = Vector2.new(0.5, 1),
-	Text = "This week: " .. eventInfo.Name .. " · " .. eventInfo.Text, Visible = false,
+	Text = "This week: " .. Config.WeeklyEvent().Name .. " · " .. Config.WeeklyEvent().Text, Visible = false,
 	TextColor3 = Color3.fromRGB(255, 200, 120), TextStrokeTransparency = 0.2, Parent = root })
 local mapButton = button({ Name = "PickMap", Size = UDim2.fromOffset(260, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
 	Text = "Map and difficulty", LayoutOrder = 2, Parent = lobbyBar })
 
 -- the modes: a grid of two columns beside the maps, each as tall as a map card (rows 36 high were 21 px on a phone)
 local MODE_COLUMNS = 2
-local MODE_ROWS = math.ceil(#Config.Modes / MODE_COLUMNS)
-local MAP_LIST_H = math.max(#Config.MapOrder * 92, 32 + MODE_ROWS * 92)
+-- (phones, 2026-12-16 device pass on v90: with 5 maps the screen was 636 tall and ran off the bottom of a small phone,
+-- whose HUD is 480 high (Ui.fitRoot 930x480). On touch it is 470 tall and the maps scroll, 3 and a bit in view.)
+-- (one table, not more top-level locals: this chunk is at Luau's 200-locals limit)
+local mapLayout = { panel = isTouch and 470 or 56 + math.max(#Config.MapOrder * 92, 32 + math.ceil(#Config.Modes / MODE_COLUMNS) * 92) + 120,
+	modeStep = isTouch and 90 or 92, card = isTouch and 100 or 86 }
+-- (touch: cards 14 taller, room for two lines of the map's rule at 11 px or more)
+mapLayout.list = #Config.MapOrder * (mapLayout.card + 6) - 6
+mapLayout.view = mapLayout.panel - 56 - 120
 local mapPanel = make("Frame", {
-	Size = UDim2.fromOffset(900, 56 + MAP_LIST_H + 120),
+	Size = UDim2.fromOffset(900, mapLayout.panel),
 	Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	BackgroundColor3 = Ui.DARK,
@@ -676,17 +685,27 @@ label({ Size = UDim2.new(1, -80, 0, 36), Position = UDim2.fromOffset(16, 10), Te
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = mapPanel })
 local mapClose = button({ Size = UDim2.fromOffset(PANEL_TAP, PANEL_TAP), Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 21, Parent = mapPanel })
+do
+local mapList = make("ScrollingFrame", { Name = "MapList", Size = UDim2.fromOffset(436, mapLayout.view), Position = UDim2.fromOffset(16, 56),
+	BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = isTouch and 8 or 0,
+	ScrollBarImageColor3 = Color3.fromRGB(255, 160, 80), CanvasSize = UDim2.fromOffset(0, mapLayout.list),
+	ScrollingDirection = Enum.ScrollingDirection.Y, ScrollingEnabled = mapLayout.view < mapLayout.list, ZIndex = 21,
+	Parent = mapPanel })
+local mapCards = {}
 for i, mapId in Config.MapOrder do
 	local info = Config.Maps[mapId]
-	local b = button({ Size = UDim2.fromOffset(420, 86), Position = UDim2.fromOffset(16, 56 + (i - 1) * 92), Text = "",
-		BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapPanel })
+	local b = button({ Size = UDim2.fromOffset(420, mapLayout.card), Position = UDim2.fromOffset(0, (i - 1) * (mapLayout.card + 6)), Text = "",
+		BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapList })
+	mapCards[mapId] = b
 	make("Frame", { Size = UDim2.new(0, 8, 1, -20), Position = UDim2.fromOffset(10, 10), BackgroundColor3 = info.Color,
 		ZIndex = 22, Parent = b }, { corner(4) })
-	label({ Size = UDim2.new(1, -40, 0, 26), Position = UDim2.fromOffset(28, 6), Text = info.Name, TextColor3 = info.Color,
+	label({ Size = UDim2.new(1, -40, 0, 24), Position = UDim2.fromOffset(28, 4), Text = info.Name, TextColor3 = info.Color,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
-	label({ Size = UDim2.new(1, -40, 0, 20), Position = UDim2.fromOffset(28, 36), Text = info.Description,
+	-- (two lines at a fixed size: scaled to one line, Map 4 and 5's rules shrank to 6 px on a phone)
+	label({ Name = "Rule", Size = UDim2.new(1, -36, 0, 36), Position = UDim2.fromOffset(28, 29), Text = info.Description,
+		TextScaled = false, TextWrapped = true, TextSize = isTouch and 17 or 16, TextYAlignment = Enum.TextYAlignment.Top,
 		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
-	local statsLine = label({ Size = UDim2.new(1, -40, 0, 18), Position = UDim2.fromOffset(28, 60),
+	local statsLine = label({ Size = UDim2.new(1, -40, 0, 18), Position = UDim2.new(0, 28, 1, -20),
 		Text = string.format("Goblin health x%.2f · gems x%.1f · better loot +%d", info.Health, info.Gems, info.ItemLevel),
 		Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
 	-- the boss's own reward instead, when it has one (Config.BossRewards): what it is, what it does, your meter
@@ -718,14 +737,36 @@ for i, mapId in Config.MapOrder do
 		mapPanel.Visible = false
 	end)
 end
+-- (touch: the rules at least 11 px on every phone; the Galaxy A06's HUD scale 0.58 made 17 into 10 px)
+if isTouch then
+	local hudScale = root:FindFirstChildOfClass("UIScale")
+	local function fitRules()
+		local size = math.max(17, math.ceil(11 / math.max(hudScale.Scale, 0.1)))
+		for _, card in mapCards do
+			card.Rule.TextSize = size
+			card.Rule.Size = UDim2.new(1, -36, 0, 48)
+		end
+	end
+	hudScale:GetPropertyChangedSignal("Scale"):Connect(fitRules)
+	fitRules()
+end
+-- opening on a phone: the picked map in view (Map 4 and 5 sit below the fold)
+mapPanel:GetPropertyChangedSignal("Visible"):Connect(function()
+	local card = mapPanel.Visible and mapList.ScrollingEnabled and mapCards[GameState:GetAttribute("Map") or ""]
+	if card then
+		mapList.CanvasPosition = Vector2.new(0, math.clamp(card.Position.Y.Offset - mapLayout.card, 0, math.max(0, mapLayout.list - mapLayout.view)))
+	end
+end)
+end
 -- modes under the maps
+do -- (a block: its locals don't count against the chunk's 200-locals limit)
 local MODES_TOP = 52
-label({ Size = UDim2.fromOffset(434, 28), Position = UDim2.fromOffset(450, MODES_TOP), Text = "Mode",
+label({ Size = UDim2.fromOffset(424, 28), Position = UDim2.fromOffset(460, MODES_TOP), Text = "Mode",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21, Parent = mapPanel })
 local modeButtons = {}
 for i, mode in Config.Modes do
 	local column, row = (i - 1) % MODE_COLUMNS, (i - 1) // MODE_COLUMNS
-	local b = button({ Size = UDim2.fromOffset(213, 86), Position = UDim2.fromOffset(450 + column * 221, MODES_TOP + 32 + row * 92),
+	local b = button({ Size = UDim2.fromOffset(213, 86), Position = UDim2.fromOffset(460 + column * 217, MODES_TOP + 32 + row * mapLayout.modeStep),
 		Text = "", BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = mapPanel })
 	label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 6), Text = (mode.Name:gsub("^Challenge: ", "")),
 		TextColor3 = mode.Challenge and Color3.fromRGB(255, 160, 90) or Color3.new(1, 1, 1),
@@ -742,9 +783,12 @@ end
 -- difficulty lives here too, so it never covers the game
 diffPanel.Parent = mapPanel
 diffPanel.AnchorPoint = Vector2.zero
-diffPanel.Position = UDim2.fromOffset(16, 56 + MAP_LIST_H + 6)
+diffPanel.Position = UDim2.new(0, 16, 1, -114)
 diffPanel.BackgroundTransparency = 1
 diffPanel.Visible = true
+-- (device pass 2026-12-16: at ZIndex 1 the screen's painted wood, a sibling at 20+, covered the difficulty buttons on
+-- every device: Easy/Normal/Hard couldn't be seen or tapped in the map screen)
+diffPanel.ZIndex = 22
 
 local function refreshModes()
 	local current = GameState:GetAttribute("Mode") or "Campaign"
@@ -756,10 +800,12 @@ local function refreshModes()
 end
 GameState:GetAttributeChangedSignal("Mode"):Connect(refreshModes)
 refreshModes()
+end
 
 mapButton.Activated:Connect(function()
 	mapPanel.Visible = not mapPanel.Visible
 end)
+
 mapClose.Activated:Connect(function()
 	mapPanel.Visible = false
 end)
@@ -1667,6 +1713,9 @@ local function refreshTop()
 				sub.Text = d.Subtitle .. " · gems x" .. d.Gems
 			end
 		end
+		if isTouch and id == currentDiff and sub then
+			diffPanel.Header.Text = d.Name .. ": " .. sub.Text
+		end
 		b.BackgroundColor3 = locked and Color3.fromRGB(45, 38, 34) or Ui.PANEL
 		local st = b:FindFirstChildOfClass("UIStroke")
 		st.Color = id == currentDiff and Ui.GOLD or Color3.fromRGB(200, 160, 80)
@@ -2130,6 +2179,7 @@ local function padSpot()
 	return Vector3.new(spot.X, 0, spot.Z)
 end
 
+do -- (a block: these three locals stay out of the chunk, which is at the 200-locals limit)
 local placementElapsed = 0
 local padAsked, padFound = nil, nil -- the controller's last spot and the free one found for it
 RunService.Heartbeat:Connect(function(dt)
@@ -2153,6 +2203,7 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 end)
+end
 
 local function tryPlace(pos)
 	if not pos or not placing or placementPending then

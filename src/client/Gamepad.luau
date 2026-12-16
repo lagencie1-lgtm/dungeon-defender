@@ -284,6 +284,11 @@ function Gamepad.Panel(frame, options)
 	return entry
 end
 
+-- true for a frame registered with Gamepad.Panel (open or not)
+function Gamepad.IsPanel(frame)
+	return registered[frame] ~= nil
+end
+
 -- the panel B would close next, or nil
 function Gamepad.TopPanel()
 	local top = open[#open]

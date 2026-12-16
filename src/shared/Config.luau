@@ -701,7 +701,7 @@ Config.Maps.CrystalCaves = {
 -- (Look: "Forest", "Magma" or "Crystal"; Theme names the layout, outline and light). Their own kits wait for Codex.
 -- Stormspire Cliffs: a cliff road that zig-zags past three walled terraces; Thunder Rocs fly over walls
 Config.Maps.StormspireCliffs = {
-	Name = "Stormspire Cliffs", Description = "Ogres shrug off arrows, Thunder Rocs fly over walls. Fire can't reach the sky",
+	Name = "Stormspire Cliffs", Description = "Ogres shrug off arrows. Thunder Rocs fly over walls, out of fire's reach",
 	Theme = "Storm", Look = "Forest",
 	Path = {
 		Vector3.new(-100, 0, -62), Vector3.new(-40, 0, -62), Vector3.new(-40, 0, -20), Vector3.new(-84, 0, -20),
@@ -713,7 +713,7 @@ Config.Maps.StormspireCliffs = {
 }
 -- Sunken Crypt: the road spirals in to the portal in the middle; Veiled Skeletons need a Hex Lantern's light
 Config.Maps.SunkenCrypt = {
-	Name = "Sunken Crypt", Description = "The road spirals in to the portal. Veiled skeletons: build a Hex Lantern to see them",
+	Name = "Sunken Crypt", Description = "Spiral road to the portal. Build a Hex Lantern to see veiled skeletons",
 	Theme = "Crypt", Look = "Crystal",
 	Path = {
 		Vector3.new(-108, 0, -70), Vector3.new(88, 0, -70), Vector3.new(88, 0, 60), Vector3.new(-76, 0, 60),

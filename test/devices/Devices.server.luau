@@ -61,6 +61,98 @@ local ok, err = pcall(function()
 		end
 		return
 	end
+	if ReplicatedStorage:FindFirstChild("Maps45Pass") then
+		-- (device_pass.py --maps45, 2026-12-16) what v90 added: the Summon screen, the Pets screen with an egg hatch,
+		-- the map table, and a run on Map 4 (Stormspire Cliffs: flyers) and Map 5 (Sunken Crypt: Hex Lantern)
+		local DataService = require(Server.DataService)
+		local UnitService = require(Server.UnitService)
+		local profile = DataService.Get(player)
+		profile.Scrolls = 12
+		UnitService.Publish(player)
+		Remotes.OpenPanel:FireClient(player, "Summon", "Ember")
+		step("Summon")
+		local volley = UnitService.Give(player, "VolleyRanger")
+		UnitService.SetSquad(player, "Ranger", volley.id)
+		Remotes.OpenPanel:FireClient(player, "Summon", "Mine")
+		step("Units")
+		local okTen, ten = UnitService.Summon(player, "Hall", 10, "Scrolls")
+		assert(okTen, "ten summons: " .. tostring(ten))
+		Remotes.OpenPanel:FireClient(player, "Summon", "Hall", ten)
+		task.wait(1.2)
+		step("SummonTen")
+		step("Clear-Summon")
+		pcall(function()
+			DataService.AddGold(player, 100000)
+		end)
+		task.wait(1)
+		step("Dock-Pets")
+		step("Hatch")
+		step("Clear-Maps")
+		Remotes.OpenPanel:FireClient(player, "Maps")
+		step("Maps")
+		local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
+		for _, n in { 4, 5 } do
+			local mapId = Config.MapOrder[n]
+			local prefix = "Map" .. n .. "_"
+			step("Clear-" .. prefix .. "Run")
+			if State.Get("State") ~= "Lobby" then
+				GameService.ToOutpost()
+				waitFor(function() return State.Get("State") == "Lobby" and player.Character ~= nil end, 60, "the Outpost")
+				task.wait(3)
+			end
+			State.Set("Map", mapId)
+			GameService.StartRun()
+			waitFor(function() return State.Get("State") == "Break" end, 90, "the run on " .. mapId)
+			task.wait(2)
+			State.Set("Gold", 5000)
+			local spot = MapOutline.Start[Config.Maps[mapId].Theme].FirstSpot
+			local rootPart = player.Character:WaitForChild("HumanoidRootPart")
+			local y = rootPart.Position.Y
+			local function placeNear(kind, around)
+				for _, distance in { 0, 6, 10, 14, 18 } do
+					for i = 0, (distance == 0 and 0 or 7) do
+						local angle = i * math.pi / 4
+						local at = around + Vector3.new(math.cos(angle) * distance, 0, math.sin(angle) * distance)
+						if TowerService.Place(player, kind, at) then
+							return at
+						end
+					end
+				end
+				return nil
+			end
+			local placedAt = placeNear("Ranger", spot)
+			assert(placedAt, "could not build a Ranger near the first spot on " .. mapId)
+			if Config.Towers.HexLantern.Maps[mapId] then
+				State.Set("Gold", 5000)
+				assert(placeNear("HexLantern", placedAt + Vector3.new(0, 0, 14)), "could not build a Hex Lantern on " .. mapId)
+			end
+			local flat = Vector3.new(rootPart.Position.X - placedAt.X, 0, rootPart.Position.Z - placedAt.Z)
+			local away = flat.Magnitude > 0.5 and flat.Unit or Vector3.xAxis
+			rootPart.CFrame = CFrame.lookAt(Vector3.new(placedAt.X, y, placedAt.Z) + away * 11, Vector3.new(placedAt.X, y, placedAt.Z))
+			rootPart.AssemblyLinearVelocity = Vector3.zero
+			task.wait(6)
+			step(prefix .. "Run")
+			step(prefix .. "Defender")
+			-- the map's own boss and its special monster on the road (a flyer, a veiled skeleton)
+			pcall(function()
+				local EnemyService = require(Server.EnemyService)
+				State.Set("BossAlert", (State.Get("BossAlert") or 0) + 1)
+				if n == 4 then
+					EnemyService.Spawn("StormRoc", 1, 40)
+					EnemyService.Spawn("ThunderRoc", 1, 60)
+				else
+					EnemyService.Spawn("BoneKing", 1, 40)
+					EnemyService.Spawn("VeiledSkeleton", 1, 60)
+				end
+			end)
+			task.wait(5)
+			step(prefix .. "Boss")
+			GameService.EndGame(true)
+			task.wait(4)
+			step(prefix .. "Victory")
+		end
+		return
+	end
 	-- the Summon screen (shared/Units): a banner tab, My defenders, a 10-summon result; the Volley Ranger stays on the
 	-- Ranger's build card for the run below.
 	local DataService = require(Server.DataService)

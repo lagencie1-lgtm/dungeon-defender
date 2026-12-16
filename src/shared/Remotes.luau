@@ -7,12 +7,12 @@ local EVENTS = {
 	"StartWave", "HeroAttack", "HeroWhirlwind", "HeroLeap", "PlayAgain", "Notify",
 	"SetSpeed", "PickDifficulty",
 	"LootDrop", "LootPicked", "PickupLoot", "VictoryChest", "Inventory", "SeenGear",
-	"OpenPanel", "PickMap", "StartRun", "Quests", "PickMode", "Pets", "FinishTutorial", "Season", "Ping",
+	"OpenPanel", "PickMap", "StartRun", "Quests", "PickMode", "Pets", "FinishTutorial", "Season", "Atlas", "Ping",
 	"SoundReport", "FreeFromTower", "Trade",
 }
 local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "SellTower", "SetTowerTarget", "BuyItem", "EquipItem", "ClaimDaily",
 	"EquipGear", "UpgradeGear", "SalvageGear", "GetInventory", "SelectHero", "SpendPoint", "ResetPoints",
-	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason",
+	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason", "ClaimAtlas", "GetAtlas", "GetRanked",
 	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust",
 	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "GetUnits" }
 

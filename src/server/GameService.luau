@@ -20,6 +20,7 @@ local ArtService = require(script.Parent.ArtService)
 local QuestService = require(script.Parent.QuestService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
+local AtlasService = require(script.Parent.AtlasService)
 local RescueService = require(script.Parent.RescueService)
 local Telemetry = require(script.Parent.Telemetry)
 local BossService = require(script.Parent.BossService)
@@ -251,6 +252,16 @@ function GameService.EndGame(won)
 				QuestService.Add(player, "WinHard", 1)
 			end
 		end
+		-- the Mastery Atlas and the month's ranked points (shared/Atlas); on its own, so a fault never costs the rest
+		local okAtlas, errAtlas = pcall(AtlasService.RunEnded, player, {
+			Map = Config.Maps[State.Get("Map") or ""] and State.Get("Map") or "CursedForest",
+			Difficulty = diff.Id, Tier = diff.Tier, Mode = mode, Won = won, Cleared = cleared,
+			Challenge = modeInfo ~= nil and modeInfo.Challenge == true,
+			PortalFull = (State.Get("PortalHealth") or 0) >= (State.Get("MaxPortalHealth") or math.huge),
+		})
+		if not okAtlas then
+			warn("Atlas for " .. player.Name .. ": " .. tostring(errAtlas))
+		end
 		if profile and mode == "Endless" then
 			if cleared > (profile.BestEndless or 0) then
 				profile.BestEndless = cleared
@@ -438,11 +449,22 @@ function GameService.UpdateTrophies()
 		local e = list[i]
 		table.insert(lines, i .. ". " .. e.name .. "  ·  " .. e.wins .. " wins  ·  best wave " .. e.best)
 	end
+	-- this month's ranked top 3 (AtlasService); with it the Endless list shows its top 3 too, so the wall's text
+	-- keeps its size
+	local seasonLines = AtlasService.TrophyLines()
+	if #seasonLines > 0 then
+		table.insert(lines, "")
+		for _, line in seasonLines do
+			table.insert(lines, line)
+		end
+	end
 	if #globalTop > 0 then
 		table.insert(lines, "")
 		table.insert(lines, "ENDLESS · BEST IN THE WORLD")
-		for _, line in globalTop do
-			table.insert(lines, line)
+		for i, line in globalTop do
+			if #seasonLines == 0 or i <= 3 then
+				table.insert(lines, line)
+			end
 		end
 	end
 	MapBuilder.UpdateTrophies(lines)

@@ -11,10 +11,39 @@ local DataService = require(script.Parent.DataService)
 local SeasonService = {}
 local S = Store.Season
 
-local function seasonOf(profile)
+local give -- (below)
+
+-- The player's season. A new month (Store.SeasonNow) starts a new track: first every reward of the old season that
+-- was reached but not claimed is handed over (free, and paid with the pass), so a month away never loses a reward.
+local pendingNotes = {} -- [player] = text to show once the screens are up
+local function seasonOf(profile, player)
+	local now = Store.SeasonNow()
 	local s = profile.Season
-	if type(s) ~= "table" or s.Id ~= S.Id then
-		s = { Id = S.Id, Xp = 0, Level = 0, Paid = false, Free = {}, PaidClaimed = {} }
+	if type(s) == "table" and s.Id ~= now.Id and type(s.Id) == "number" then
+		local handed = 0
+		for level = 1, math.min(s.Level or 0, S.Levels) do
+			local free, paid = Store.SeasonReward(level, s.Id)
+			if s.Free and not s.Free[tostring(level)] and free then
+				give(player, profile, free, true)
+				handed += 1
+			end
+			if s.Paid and s.PaidClaimed and not s.PaidClaimed[tostring(level)] and paid then
+				give(player, profile, paid, true)
+				handed += 1
+			end
+		end
+		local carried = s.PassNext == now.Id
+		s = nil
+		profile.Season = { Id = now.Id, Xp = 0, Level = 0, Paid = carried, Free = {}, PaidClaimed = {} }
+		if player then
+			pendingNotes[player] = now.Name .. " has started!"
+				.. (handed > 0 and (" Your " .. handed .. " unclaimed rewards from last season were added") or "")
+				.. (carried and ". Your Season Pass carried over" or "")
+		end
+	end
+	s = profile.Season
+	if type(s) ~= "table" then
+		s = { Id = now.Id, Xp = 0, Level = 0, Paid = false, Free = {}, PaidClaimed = {} }
 		profile.Season = s
 	end
 	s.Free = s.Free or {}
@@ -27,7 +56,7 @@ local function publish(player)
 	if not profile then
 		return
 	end
-	local s = seasonOf(profile)
+	local s = seasonOf(profile, player)
 	Remotes.Season:FireClient(player, s)
 	-- a red dot when something can be claimed
 	local ready = 0
@@ -41,6 +70,8 @@ local function publish(player)
 	end
 	player:SetAttribute("SeasonReady", ready)
 	player:SetAttribute("SeasonLevel", s.Level)
+	player:SetAttribute("SeasonPaid", s.Paid == true) -- (the shop greys out the pass while it is active)
+	player:SetAttribute("SeasonId", s.Id)
 end
 
 function SeasonService.AddXp(player, amount)
@@ -48,7 +79,7 @@ function SeasonService.AddXp(player, amount)
 	if not profile then
 		return
 	end
-	local s = seasonOf(profile)
+	local s = seasonOf(profile, player)
 	if s.Level >= S.Levels then
 		return
 	end
@@ -70,11 +101,19 @@ function SeasonService.AddXpAll(amount)
 	end
 end
 
+-- the Season Pass was bought. A pass bought in the last days of a season (or while this season's pass is already
+-- active) also opens the next season, so it is never wasted.
 function SeasonService.UnlockPaid(profile)
-	seasonOf(profile).Paid = true
+	local s = seasonOf(profile)
+	local now = Store.SeasonNow()
+	if s.Paid or now.EndsAt - os.time() < S.PassCarryDays * 86400 then
+		s.PassNext = now.Id + 1
+	end
+	s.Paid = true
 end
 
-local function give(player, profile, reward)
+-- quiet = a handover at the season change (no save or screen update per reward; the caller does it once)
+function give(player, profile, reward, quiet)
 	if reward.Kind == "Gems" then
 		profile.Gems += reward.Amount
 	elseif reward.Kind == "Gold" then
@@ -85,15 +124,18 @@ local function give(player, profile, reward)
 	elseif reward.Kind == "Title" then
 		profile.Owned.Titles[reward.Id] = true
 	end
-	DataService.Publish(player)
+	if player and not quiet then
+		DataService.Publish(player)
+	end
 end
+SeasonService.Give = give -- (the Mastery Atlas and the ranked rewards hand out the same kinds)
 
 local function claim(player, level, track)
 	local profile = DataService.Get(player)
 	if not profile or type(level) ~= "number" then
 		return false, "Still loading"
 	end
-	local s = seasonOf(profile)
+	local s = seasonOf(profile, player)
 	level = math.floor(level)
 	if level < 1 or level > s.Level then
 		return false, "Reach season level " .. level .. " first"
@@ -155,11 +197,52 @@ function SeasonService.Start()
 	Remotes.ClaimSeason.OnServerInvoke = claim
 	Remotes.GetSeason.OnServerInvoke = function(player)
 		local profile = DataService.Get(player)
-		return profile and seasonOf(profile) or nil
+		if not profile then
+			return nil
+		end
+		local s = table.clone(seasonOf(profile, player))
+		local now = Store.SeasonNow()
+		s.Name, s.EndText = now.Name, now.EndText -- (for the screen's header)
+		return s
 	end
 	table.insert(DataService.OnLoaded, function(player)
 		publish(player)
 		SeasonService.Funnel(player, 1)
+		local note = pendingNotes[player]
+		if note then
+			pendingNotes[player] = nil
+			DataService.Publish(player)
+			task.spawn(DataService.Save, player)
+			-- (after the welcome lines: one message at a time)
+			task.delay(8, function()
+				if player.Parent then
+					Remotes.Notify:FireClient(player, note, Color3.fromRGB(255, 120, 200))
+				end
+			end)
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		pendingNotes[player] = nil
+	end)
+	-- a server that runs across the 1st of the month: everyone in it moves to the new season within a minute
+	task.spawn(function()
+		local seen = Store.SeasonNow().Id
+		while true do
+			task.wait(60)
+			local id = Store.SeasonNow().Id
+			if id ~= seen then
+				seen = id
+				for _, player in Players:GetPlayers() do
+					publish(player)
+					local note = pendingNotes[player]
+					if note then
+						pendingNotes[player] = nil
+						DataService.Publish(player)
+						Remotes.Notify:FireClient(player, note, Color3.fromRGB(255, 120, 200))
+					end
+				end
+			end
+		end
 	end)
 end
 

@@ -988,7 +988,7 @@ local function shopItems(kind)
 	else
 		for _, t in Config.Titles do
 			table.insert(items, { Id = t.Id, Name = t.Name, Price = t.Price, RebirthOnly = t.SeasonOnly,
-				Text = t.SeasonOnly and "Season reward" or "Shows over your head",
+				Text = t.Source or (t.SeasonOnly and "Season reward") or "Shows over your head",
 				Color = Color3.fromRGB(255, 200, 90) })
 		end
 	end
@@ -1103,7 +1103,9 @@ function refreshShop()
 		for _, key in Store.ProductOrder do
 			local product = Store.Products[key]
 			if not (product.Once and player:GetAttribute("StarterBought")) then
-				robuxRow(product.Name, product.Text, product.Price, product.Id, false, false)
+				-- (the Season Pass shows as owned while this month's pass is active: it could be bought twice)
+				robuxRow(product.Name, product.Text, product.Price, product.Id, false,
+					product.SeasonPass == true and player:GetAttribute("SeasonPaid") == true)
 			end
 		end
 	elseif shopTab == "Codes" then

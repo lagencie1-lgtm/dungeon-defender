@@ -1137,6 +1137,15 @@ Config.Titles = {
 	{ Id = "Npc", Name = "Main Character Energy", Price = 120 },
 	{ Id = "Legend", Name = "Portal Protector Supreme", Price = 300 },
 	{ Id = "Uprising", Name = "Goblin Uprising Survivor", Price = 0, SeasonOnly = true },
+	-- earned on the Mastery Atlas (shared/Atlas Milestones) and at the end of a ranked month (Atlas.Brackets)
+	{ Id = "AtlasPathfinder", Name = "Pathfinder", Price = 0, SeasonOnly = true, Source = "Mastery Atlas: 15 stars" },
+	{ Id = "AtlasWayfarer", Name = "Wayfarer of Every Road", Price = 0, SeasonOnly = true, Source = "Mastery Atlas: 45 stars" },
+	{ Id = "AtlasMaster", Name = "Atlas Master", Price = 0, SeasonOnly = true, Source = "Mastery Atlas: every star" },
+	{ Id = "RankSilver", Name = "Silver Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Silver" },
+	{ Id = "RankGold", Name = "Gold Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Gold" },
+	{ Id = "RankPlatinum", Name = "Platinum Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Platinum" },
+	{ Id = "RankDiamond", Name = "Diamond Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Diamond" },
+	{ Id = "RankChampion", Name = "Season Champion", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in the top 100" },
 }
 
 -- The 30-day login calendar (Lemp 2026-12-15: the old 7-day reward gave about 430 gems a week, enough to buy the

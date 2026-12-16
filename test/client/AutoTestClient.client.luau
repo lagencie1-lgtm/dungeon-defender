@@ -360,6 +360,21 @@ task.delay(150, function()
 	log("season level", season and season.Level, "xp", season and season.Xp)
 	log("claim season free 1", Remotes.ClaimSeason:InvokeServer(1, "Free"))
 	log("claim season paid 1 (should fail)", Remotes.ClaimSeason:InvokeServer(1, "Paid"))
+	-- Mastery Atlas and ranked season (shared/Atlas): the board, a star from the dev panel, the ladder
+	local atlas = Remotes.GetAtlas:InvokeServer()
+	local starCount = 0
+	for _, mask in (atlas and atlas.Stars or {}) do
+		starCount += mask // 1 % 2 + mask // 2 % 2 + mask // 4 % 2
+	end
+	log("atlas stars", starCount, "attribute", player:GetAttribute("AtlasStars"), "next", player:GetAttribute("AtlasNext"))
+	if devGrant then
+		log("dev atlas star", devGrant:InvokeServer("AtlasStar"))
+		log("atlas stars after dev star", player:GetAttribute("AtlasStars"), "season points", player:GetAttribute("SeasonPoints"))
+	end
+	log("claim atlas reward (fails below 5 stars)", Remotes.ClaimAtlas:InvokeServer())
+	local ranked = Remotes.GetRanked:InvokeServer()
+	log("ranked", ranked and ranked.Season, "points", ranked and ranked.Points, "bracket", ranked and ranked.Bracket,
+		"online board", ranked and ranked.Online, "top", ranked and #ranked.Top)
 end)
 task.delay(200, function()
 	log("spend ascension", Remotes.SpendAscension:InvokeServer("Power"))

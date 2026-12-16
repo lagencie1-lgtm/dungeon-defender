@@ -829,13 +829,21 @@ step("training knight and the cleaver's crack", function()
 		end
 		task.wait(0.5)
 	end
+	-- (it waits for its painted model before it stands there, GameService.PlaceTrainingKnight: up to 35 s)
 	local knight = nil
-	for _, e in EnemyService.GetActive() do
-		if e.stats.Dummy then
-			knight = e
+	for _ = 1, 80 do
+		for _, e in EnemyService.GetActive() do
+			if e.stats.Dummy then
+				knight = e
+			end
 		end
+		if knight then
+			break
+		end
+		task.wait(0.5)
 	end
 	assert(knight, "no training knight in the Outpost")
+	assert(knight.model:GetAttribute("Mesh") == true, "the training knight stands as the block stand-in, not its model")
 	assert(EnemyService.Count() == 0, "the training knight counts as an enemy of the run")
 	local before = knight.health
 	EnemyService.Damage(knight, 10, player, false, false)

@@ -322,6 +322,12 @@ function Keep.Build(hub, c, ctx)
 		piece(ctx, hub, "keep_banner", CFrame.lookAt(up, Vector3.new(c.X, up.Y, c.Z)), 7.3, nil)
 	end
 
+	-- the blacksmith at the anvil, turned to the plaza (no stand-in: he appears once his model has loaded)
+	if HubLayout.Smith then
+		local at = c + HubLayout.Smith.At
+		piece(ctx, hub, HubLayout.Smith.Model, CFrame.lookAt(at, at + (flat(c) - flat(at)).Unit), HubLayout.Smith.Height, nil)
+	end
+
 	-- the five real defenders on pedestals
 	for _, show in HubLayout.Showcase do
 		local at = c + show.At

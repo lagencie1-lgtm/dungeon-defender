@@ -142,6 +142,16 @@ for id, what, brief, rig, h in [
     add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
         style_refs=MONSTER_STYLE)
 
+# --- Outpost blacksmith (Lemp 2026-12-15, card: "Tripo smith plus dummy"): the forge keeper at the anvil, beside the
+# Forge station. HubLayout.Smith places him once Art.Models.keep_smith has an id (nothing shows until then). ---
+add("keep_smith", group="hub", kind="monster", what="the Outpost blacksmith, a friendly keeper working at the forge",
+    brief="A stocky friendly dwarf-like blacksmith (human, not a monster): big bushy ginger beard tied with a brass ring, "
+    "rosy cheeks, kind bright eyes under thick brows, bald head with a soot smudge, sleeves rolled up over strong forearms, "
+    "a thick dark brown leather apron with a brass buckle over a cream linen shirt, heavy boots, leather gloves. "
+    "In his RIGHT HAND a big iron forge hammer with a wooden handle, held DOWN at his side, head just above the ground "
+    "beside his right foot (not raised, not in front of the body). Warm, welcoming, kid-friendly. " + POSE,
+    rig="biped", height=6.5, new=True, style_refs=MONSTER_STYLE)
+
 # --- hero gear (remakes of the primitive Blender gear, art/blender/gear.py; Codex paints the reference first) ---
 GEAR_STYLE = [os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")]
 GLOWNOTE = (" The marked glowing part is painted a bright clean near-white with a soft glow (the game tints it with the "

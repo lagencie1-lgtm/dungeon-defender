@@ -166,6 +166,7 @@ Art.Models = {
 	keep_pets = "121128722132211",
 	keep_hero = "106266594445058",
 	keep_forge = "123892425710102",
+	keep_smith = "", -- the Outpost blacksmith (Tripo, art/tripo/items.py keep_smith): not uploaded yet
 	keep_chest = "109768702355772",
 	keep_beacon = "116605308399964",
 	keep_watchtower = "78800391689943",

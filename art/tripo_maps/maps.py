@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -210,7 +211,8 @@ def cmd_views(id, note=""):
     model = P.codex_image(P.VIEWS.format(what=it["what"], noun="object", bg=P.BG, pose="", extra=extra),
                           [os.path.join(d, "hero.png")], os.path.join(d, "views_sheet.png"), d)
     P.crop_views(d)
-    log(id, f"views sheet by {model} ({P.EFFORT})" + (f" (note: {note})" if note else ""))
+    size = "%dx%d" % Image.open(os.path.join(d, "views_sheet.png")).size
+    log(id, f"views sheet by {model} ({P.EFFORT}), 1 Codex call, {size}" + (f" (note: {note})" if note else ""))
 
 
 def live_fbx(id):
@@ -304,6 +306,10 @@ def cmd_post(id, glb, label):
     import re
     tri = int(re.search(r"tris (\d+)", kit[0]).group(1))
     new = (t[360], os.path.join(d, f"{label}_turntable16_paint.png"))
+    if os.environ.get("JUDGE") == "claude":
+        # (Lemp 2026-12-17: Codex only paints; Claude judges blind from these renders (art/plaza/judge/blind.py))
+        log(id, f"post {label}: {tri} tris, renders only (judged by Claude)")
+        return
     if live:
         mean, flaws, who = judge(id, new, (live[360], os.path.join(d, "live_turntable16_paint.png")))
         keep = sum(mean["tripo"].values()) > sum(mean["live"].values())

@@ -1,0 +1,30 @@
+{
+ "id": "plaza_lectern",
+ "label": "mv35r5",
+ "tris": 7400,
+ "scores": {
+  "tripo": {
+   "phone": 7,
+   "shape": 5.7,
+   "paint": 7,
+   "fit": 6.3
+  },
+  "live": {
+   "phone": 4,
+   "shape": 6.3,
+   "paint": 7,
+   "fit": 6.3
+  }
+ },
+ "judge": [
+  "claude (blind subagent, 3 runs, coin-flip A/B)"
+ ],
+ "views": "phone camera + 45 deg + back at 360 px (art/plaza/judge/blind.py)",
+ "flaws": [
+  "book board nearly flat: tilt it 20-25 degrees toward the camera so it reads as a lectern from the side",
+  "the scroll carving ended up on the back; the front under the ribbon is a plain panel",
+  "cold grey-white stone base against the warm wood and sunny plaza: warm sandstone; pages a warmer cream, lantern a bit bigger"
+ ],
+ "keep": true,
+ "replaces": "plaza_lectern mv35 (live)"
+}

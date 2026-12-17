@@ -1,0 +1,1 @@
+- 2026-12-17 23:15 Codex limited until Dec 20: Tripo hd v3.5 text-to-model (hammer on the shoulder), account: tripo1 (tripo2 out of credits), task 01a28610-610b-711f-91b5-d47f8e3f389a model 01a28611-b64f-7944-a9d3-208e71684761 -> t2m_tripo.glb

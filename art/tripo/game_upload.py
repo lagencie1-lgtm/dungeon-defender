@@ -81,6 +81,11 @@ def manifest():
     if os.path.exists(os.path.join(g, "t2m.fbx")):
         out.append({"name": "hub_training_dummy", "fbx": os.path.join(g, "t2m.fbx"),
                     "paint": os.path.join(g, "t2m_paint.png"), "keys": ["paint_hub_training_dummy"]})
+    # the Outpost blacksmith at the forge's anvil (Lemp 2026-12-17 "make the smith"; HubLayout.Smith)
+    g = os.path.join(HERE, "keep_smith", "game")
+    if os.path.exists(os.path.join(g, "t2m.fbx")):
+        out.append({"name": "keep_smith", "fbx": os.path.join(g, "t2m.fbx"),
+                    "paint": os.path.join(g, "t2m_paint.png"), "keys": ["paint_keep_smith"]})
     # summoned units' own looks (Lemp 2026-12-16 "upload them now"): art/tripo/units/<Unit>/<level look>, made like the
     # skins; "<level look>_<unit id lower>" (Units.LookName), the same parts as the level look
     d = os.path.join(HERE, "units")

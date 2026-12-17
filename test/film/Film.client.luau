@@ -99,6 +99,13 @@ if HubLayout.Dummy then
 	workspace.CurrentCamera.CFrame = CFrame.lookAt(at + Vector3.new(12, 6, 6), at + Vector3.new(0, 3, 0))
 	task.wait(1.6)
 end
+-- the blacksmith at the anvil (2026-12-17: his own Tripo model), from the plaza side at player height
+if HubLayout.Smith then
+	local at = c + HubLayout.Smith.At
+	mark("smith")
+	workspace.CurrentCamera.CFrame = CFrame.lookAt(at + Vector3.new(11, 5, 5), at + Vector3.new(0, 3.5, 0))
+	task.wait(1.6)
+end
 -- each station's ring from above, at an angle (layout check: ring clear of the building and of decor)
 for _, s in HubLayout.Stations do
 	local at = c + s.At

@@ -168,7 +168,58 @@ local defenderSet = {
 -- with the full set, or once a player owns all five pieces of it (DataService.CompleteSets).
 -- Developer product ids (made through Open Cloud with scripts/devproducts.py; 0 = not made yet, shows "Robux: soon"):
 -- "Look<slot><set>" for a single piece, "Set<set>" for the full set.
-Store.GearLookProducts = {}
+-- (2026-12-16, Lemp: "yes do all") the 40 set pieces and 8 full sets, made through Open Cloud
+-- (scripts/devproducts.py gear-sets)
+Store.GearLookProducts = {
+	SetBrambleguard = 3746761095,
+	LookSwordsBrambleguard = 3746773515,
+	LookArmorSkinsBrambleguard = 3746773573,
+	LookHelmSkinsBrambleguard = 3746773579,
+	LookBootSkinsBrambleguard = 3746773587,
+	LookAmuletSkinsBrambleguard = 3746773591,
+	SetCinderforge = 3746773596,
+	LookSwordsCinderforge = 3746773601,
+	LookArmorSkinsCinderforge = 3746773606,
+	LookHelmSkinsCinderforge = 3746773611,
+	LookBootSkinsCinderforge = 3746773616,
+	LookAmuletSkinsCinderforge = 3746773623,
+	SetRimewarden = 3746773628,
+	LookSwordsRimewarden = 3746773638,
+	LookArmorSkinsRimewarden = 3746773642,
+	LookHelmSkinsRimewarden = 3746773646,
+	LookBootSkinsRimewarden = 3746773650,
+	LookAmuletSkinsRimewarden = 3746773656,
+	SetRiftkeeper = 3746773663,
+	LookSwordsRiftkeeper = 3746773671,
+	LookArmorSkinsRiftkeeper = 3746773677,
+	LookHelmSkinsRiftkeeper = 3746773684,
+	LookBootSkinsRiftkeeper = 3746773688,
+	LookAmuletSkinsRiftkeeper = 3746773691,
+	SetHearthwatch = 3746773701,
+	LookSwordsHearthwatch = 3746773712,
+	LookArmorSkinsHearthwatch = 3746773720,
+	LookHelmSkinsHearthwatch = 3746773724,
+	LookBootSkinsHearthwatch = 3746773729,
+	LookAmuletSkinsHearthwatch = 3746773734,
+	SetLanternwood = 3746773739,
+	LookSwordsLanternwood = 3746773743,
+	LookArmorSkinsLanternwood = 3746773746,
+	LookHelmSkinsLanternwood = 3746773755,
+	LookBootSkinsLanternwood = 3746773761,
+	LookAmuletSkinsLanternwood = 3746773765,
+	SetMoonstone = 3746773771,
+	LookSwordsMoonstone = 3746773773,
+	LookArmorSkinsMoonstone = 3746773776,
+	LookHelmSkinsMoonstone = 3746773780,
+	LookBootSkinsMoonstone = 3746773786,
+	LookAmuletSkinsMoonstone = 3746773794,
+	SetSuncrest = 3746773798,
+	LookSwordsSuncrest = 3746773803,
+	LookArmorSkinsSuncrest = 3746773810,
+	LookHelmSkinsSuncrest = 3746773812,
+	LookBootSkinsSuncrest = 3746773819,
+	LookAmuletSkinsSuncrest = 3746773827,
+}
 local PIECE_NAMES = { Swords = "weapons", ArmorSkins = "armor", HelmSkins = "helm", BootSkins = "boots", AmuletSkins = "amulet" }
 Store.SetSkins = {} -- [set id] = { the Store.Skins ids that come with the full set }
 local function addMatchingLook(set, target, name)

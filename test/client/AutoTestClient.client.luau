@@ -128,6 +128,56 @@ local matchingOk, matchingError = pcall(function()
 end)
 log("matching looks", matchingOk and "OK" or ("FAILED: " .. tostring(matchingError)))
 
+-- (2026-12-16, the 48 gear-set Robux products) every set piece and full set has its product, and the Wardrobe and
+-- Shop > Skins > Outfits show Robux prices, not "Robux: soon"
+local robuxOk, robuxError = pcall(function()
+	local Store = require(ReplicatedStorage.Shared.Store)
+	local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
+	local missing = {}
+	for _, set in GearLooks.Sets do
+		if (Store.Products["Set" .. set.Id] or {}).Id == 0 then
+			table.insert(missing, "Set" .. set.Id)
+		end
+		for _, slot in GearLooks.Slots do
+			local item = GearLooks.Find(slot.Id, set.Id)
+			if item and item.Product and ((Store.Products[item.Product] or {}).Id or 0) == 0 then
+				table.insert(missing, item.Product)
+			end
+		end
+	end
+	assert(#missing == 0, #missing .. " set products without an id: " .. table.concat(missing, ", "))
+	local gui = player.PlayerGui
+	local function texts(root)
+		local soon, priced, sample = 0, 0, nil
+		for _, d in root:GetDescendants() do
+			if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Visible then
+				if d.Text == "Robux: soon" then
+					soon += 1
+				elseif d.Text:match("R%$ %d+") then
+					priced += 1
+					sample = sample or d.Text
+				end
+			end
+		end
+		return soon, priced, sample
+	end
+	gui.SideMenu.Root.Dock.Looks.Press:Fire()
+	local looks = gui:WaitForChild("LooksHud").Root.Looks
+	task.wait(1)
+	local soon, priced, sample = texts(looks)
+	log("robux labels wardrobe", "soon", soon, "priced", priced, sample)
+	looks.Visible = false
+	local shop = gui.RealmGuardiansHud:FindFirstChild("Shop", true)
+	gui.SideMenu.Root.Dock.Shop.Press:Fire()
+	shop:FindFirstChild("Skins", true).Press:Fire()
+	task.wait(1)
+	local soon2, priced2, sample2 = texts(shop)
+	log("robux labels outfits", "soon", soon2, "priced", priced2, sample2)
+	shop.Visible = false
+	assert(soon == 0 and soon2 == 0, "a set look still says Robux: soon")
+end)
+log("gear robux", robuxOk and "OK" or ("FAILED: " .. tostring(robuxError)))
+
 local previewOk, previewError = pcall(function()
 	local gui = player.PlayerGui
 	local shop = assert(waitFor(function()

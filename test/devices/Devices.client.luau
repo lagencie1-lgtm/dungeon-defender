@@ -70,12 +70,12 @@ end
 local function inPanel(obj)
 	local node = obj
 	while node and node:IsA("GuiObject") do
-		if node.SelectionGroup and Gamepad.TopPanel() == node then
+		if node.SelectionGroup and Gamepad.IsPanel(node) and node.Visible then
 			return true
 		end
 		node = node.Parent
 	end
-	-- (closed panels can't hold visible buttons, so the open one is enough)
+	-- (any open screen: a result card on top (10 summons, an egg hatch) leaves the screen under it a panel, 2026-12-16)
 	return false
 end
 
@@ -128,6 +128,8 @@ local function outline(name, a, b, color)
 end
 
 local function measure(step)
+	-- (device_pass.py --maps45: "Map4_Run" is the Run step on Map 4)
+	local kind = string.match(step, "^Map%d_(.+)$") or step
 	local viewport = workspace.CurrentCamera.ViewportSize
 	local inset = GuiService:GetGuiInset()
 	local problems = {} -- check -> list
@@ -240,7 +242,7 @@ local function measure(step)
 	if roadMark then
 		roadMark:Destroy() -- (the last run step's box crossed the win screen's chest in its picture)
 	end
-	if step == "Run" or step == "Defender" or step == "Barricade" or step == "Boss" then
+	if kind == "Run" or kind == "Defender" or kind == "Barricade" or kind == "Boss" then
 		local r0, r1 = viewport * Vector2.new(0.3, 0.18), viewport * Vector2.new(0.7, 0.45)
 		outline("RoadAhead", r0, r1, Color3.fromRGB(255, 190, 70))
 		local cols, rows, cells, covered = 40, 27, {}, 0
@@ -249,7 +251,7 @@ local function measure(step)
 			if screen:IsA("ScreenGui") and screen.Enabled and not NOT_OURS[screen.Name] then
 				for _, obj in screen:GetDescendants() do
 					if obj:IsA("GuiObject") and shown(obj) and obj.AbsoluteSize.X > 2 and obj.AbsoluteSize.Y > 2
-						and not ((step == "Defender" or step == "Barricade") and Gamepad.TopPanel() and obj:IsDescendantOf(Gamepad.TopPanel())) then
+						and not ((kind == "Defender" or kind == "Barricade") and Gamepad.TopPanel() and obj:IsDescendantOf(Gamepad.TopPanel())) then
 						local seen = obj.BackgroundTransparency < 0.95
 							or ((obj:IsA("ImageLabel") or obj:IsA("ImageButton")) and obj.Image ~= "" and obj.ImageTransparency < 0.95)
 							or ((obj:IsA("TextLabel") or obj:IsA("TextButton")) and obj.Text ~= "" and obj.TextTransparency < 0.95)
@@ -323,8 +325,9 @@ local function run()
 		probe:FireServer(step, 0)
 		return
 	end
+	local kind = string.match(step, "^Map%d_(.+)$") or step
 	local ok, result = pcall(function()
-		if step == "Outpost" or step == "Run" then
+		if step == "Outpost" or kind == "Run" then
 			closeAll()
 		elseif step == "Menu" then
 			-- the side menu open, the way each input opens it: Menu on a phone, d-pad up on a controller
@@ -356,7 +359,15 @@ local function run()
 			end
 			assert(tab, "no tab " .. name .. " in " .. top.Name)
 			tab.Press:Fire()
-		elseif step == "Defender" or step == "Barricade" then
+		elseif step == "Hatch" then
+			-- the egg hatch reveal on the open Pets screen: its first egg's Hatch button (gold)
+			local top = Gamepad.TopPanel()
+			assert(top, "no Pets screen open for the hatch")
+			local hatch = top:FindFirstChild("Hatch", true)
+			assert(hatch and hatch:FindFirstChild("Press"), "no Hatch button on " .. top.Name)
+			hatch.Press:Fire()
+			task.wait(2) -- (the egg wobbles about a second, then the pet pops out)
+		elseif kind == "Defender" or step == "Barricade" then
 			closeAll()
 			-- the nearest defender's info panel, the way a controller opens it (works with any input)
 			assert(Gamepad.Press(Enum.KeyCode.ButtonY), "Y did nothing")

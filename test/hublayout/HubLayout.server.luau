@@ -143,17 +143,19 @@ for i, a in circles do
 	end
 end
 
--- 6. the trophy board can be seen from the spawn at eye height (trees beyond the walls don't count)
-local board = hub:FindFirstChild("TrophyWall")
-if not board then
-	fail("trophy board missing")
-else
+-- 6. the trophy board and the guild board can be seen from the spawn at eye height (trees beyond the walls don't count)
+for _, which in { { "TrophyWall", "TrophyPost", "trophy board" }, { "GuildBoard", "GuildPost", "guild board" } } do
+	local board = hub:FindFirstChild(which[1])
+	if not board then
+		fail(which[3] .. " missing")
+		continue
+	end
 	local eye = c + HubLayout.Spawn + Vector3.new(0, 5, 0)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	local ignore = { board }
 	for _, d in hub:GetChildren() do
-		if d.Name == "TrophyPost" or d.Name:match("Ring$") or d.Name:match("^Pad") or d.Name == "StartPad" then
+		if d.Name == which[2] or d.Name:match("Ring$") or d.Name:match("^Pad") or d.Name == "StartPad" then
 			table.insert(ignore, d)
 		end
 	end
@@ -180,7 +182,7 @@ else
 		for name in blockers do
 			table.insert(names, name)
 		end
-		fail(string.format("trophy board: %d of 15 points hidden from the spawn by %s (wants 1 or less)", hidden,
+		fail(string.format("%s: %d of 15 points hidden from the spawn by %s (wants 1 or less)", which[3], hidden,
 			table.concat(names, ", ")))
 	end
 end

@@ -6,6 +6,8 @@ each step and makes one labelled sheet per device plus an overview.
   python scripts/device_pass.py ipad_old xbox_4k only these
   python scripts/device_pass.py --list           the emulator's device ids found in Studio's files (to fix SIM ids)
   python scripts/device_pass.py --plaza          the same devices in the Trading Plaza place (<key>_plaza)
+  python scripts/device_pass.py --maps45         v90's new parts: Summon, an egg hatch, the map table, a run on Map 4
+                                                 and on Map 5 (<key>_maps45)
   python scripts/device_pass.py --sheets         only remake the sheets from reviews/devices/results.json
 
 Output: reviews/devices/<key>/<step>.png, reviews/devices/<key>-sheet.jpg, reviews/devices/overview.jpg,
@@ -44,6 +46,11 @@ if os.environ.get("UNIT_LOOKS") == "1":
     i = STEPS.index("Barricade") + 1
     STEPS[i:i] = ["UnitLooks%d-L%d" % (g, l) for g in (1, 2, 3) for l in (1, 2, 3)] + ["UnitBanners"]
 PLAZA_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Menu", "Trade", "Stall", "Dock-Shop", "Dock-Pets", "Dock-Backpack", "Dock-Book"]
+# --maps45: v90's new screens and maps (Summon, Pets with an egg hatch, Maps, Stormspire Cliffs and Sunken Crypt)
+MAPS45_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Dock-Pets", "Hatch", "Maps",
+                "Map4_Run", "Map4_Defender", "Map4_Boss", "Map4_Victory",
+                "Map5_Run", "Map5_Defender", "Map5_Boss", "Map5_Victory"]
+SUFFIX = {"plaza": " - Trading Plaza", "maps45": " - Maps 4 and 5, summon and eggs"}
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)
@@ -80,7 +87,9 @@ def project(key, sim, inputs, plaza=False):
                               "HoldLong": int(os.environ.get("HOLD_LONG", "100")),
                               "UnitLooks": os.environ.get("UNIT_LOOKS") == "1"}}
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
-    if plaza:
+    if plaza == "maps45":
+        shared["Maps45Pass"] = {"$className": "Folder"}   # test/devices: the v90 route
+    elif plaza:
         shared["PlazaPreview"] = {"$className": "Folder"}   # server/Plaza: this place is the Trading Plaza
     if inputs == "pad":
         shared["GamepadTest"] = {"$className": "Folder"}   # Gamepad.luau acts as if a controller is in use
@@ -292,7 +301,7 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
     return result
 
 
-def sheets(results):
+def sheets(results, overview=True):
     from PIL import Image, ImageDraw, ImageFont
     try:
         font = ImageFont.truetype("arialbd.ttf", 22)
@@ -304,9 +313,9 @@ def sheets(results):
     if os.path.exists(rpath):
         ratings = json.load(open(rpath, encoding="utf-8"))
     cell_w, cell_h = 480, 270
-    overview = []
+    make_overview, overview = overview, []
     for key, r in results.items():
-        steps = PLAZA_STEPS if r.get("plaza") else STEPS
+        steps = MAPS45_STEPS if r.get("plaza") == "maps45" else PLAZA_STEPS if r.get("plaza") else STEPS
         cols = 4
         rows = (len(steps) + cols - 1) // cols
         text_h = 50 + 20 * (len(steps) + 2)
@@ -345,7 +354,7 @@ def sheets(results):
                fill=(160, 160, 160), font=small)
         sheet.save(os.path.join(OUT, key + "-sheet.jpg"), quality=88)
         overview.append((key, r["label"], score, thumbs))
-    if overview:
+    if overview and make_overview:
         w, h = 480, 270
         ov = Image.new("RGB", (60 + 2 * w + 520, len(overview) * (h + 10) + 10), (18, 16, 14))
         d = ImageDraw.Draw(ov)
@@ -390,12 +399,12 @@ def main():
         install_plugin()
         take_lock()
         try:
-            plaza = "--plaza" in sys.argv
+            plaza = "maps45" if "--maps45" in sys.argv else "plaza" if "--plaza" in sys.argv else False
             for key, label, sim, inputs, expect in DEVICES:
                 if args and key not in args:
                     continue
                 if plaza:
-                    key, label = key + "_plaza", label + " - Trading Plaza"
+                    key, label = key + "_" + plaza, label + SUFFIX[plaza]
                 print("==", key, label, flush=True)
                 results[key] = run_device(key, label, sim, inputs, expect, plaza)
                 with open(rpath, "w", encoding="utf-8") as f:
@@ -404,11 +413,13 @@ def main():
             if os.path.exists(LOCK):
                 os.remove(LOCK)
     ordered = {}
+    # (--maps45: only its own sheets; remaking the others from a results.json without their screenshots blanked them)
+    only = "_maps45" if "--maps45" in sys.argv else None
     for k, *_ in DEVICES:
-        for kk in (k, k + "_plaza"):
+        for kk in ((k + only,) if only else (k, k + "_plaza")):
             if kk in results:
                 ordered[kk] = results[kk]
-    sheets(ordered)
+    sheets(ordered, overview=not only)
 
 
 if __name__ == "__main__":

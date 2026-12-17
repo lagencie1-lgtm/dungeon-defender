@@ -370,6 +370,25 @@ function Keep.Build(hub, c, ctx)
 	text.Text = "TROPHIES"
 	text.Parent = surface
 
+	-- the guild board, the trophy board's twin on the other side of the tower (GuildService writes
+	-- GuildBoard.Board.Text; its prompt opens the Guild screen)
+	if HubLayout.GuildBoard then
+		local guildAt = c + HubLayout.GuildBoard
+		local guildMid = guildAt + Vector3.new(0, HubLayout.TrophyLift + boardSize.Y / 2, 0)
+		local guildCf = CFrame.lookAt(guildMid, Vector3.new(spawnAt.X, guildMid.Y, spawnAt.Z))
+		local guildWall = ctx.part({ Name = "GuildBoard", Size = Vector3.new(boardSize.X, boardSize.Y, 0.6), CFrame = guildCf,
+			Color = WOOD, Material = Enum.Material.WoodPlanks, Parent = hub })
+		for _, side in { -1, 1 } do
+			local post = guildCf * CFrame.new(side * (boardSize.X / 2 + 0.4), guildAt.Y + postHeight / 2 - guildMid.Y, 0)
+			ctx.part({ Name = "GuildPost", Size = Vector3.new(0.8, postHeight, 0.8), CFrame = post, Color = WOOD,
+				Material = Enum.Material.Wood, Parent = hub })
+		end
+		local guildSurface = surface:Clone()
+		guildSurface.Text.Text = "GUILDS"
+		guildSurface.Parent = guildWall
+		ctx.prompt(guildWall, "Guild", "Guilds", "Guild", 0)
+	end
+
 	-- walls and corner towers all round, trees and hills behind them: the skyline (no empty horizon)
 	local half = HubLayout.Size / 2
 	local function wallRun(from, to)

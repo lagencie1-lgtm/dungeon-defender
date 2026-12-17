@@ -133,7 +133,9 @@ Config.Modes = {
 			{ Title = "Double trouble", { Enemy = "GoblinKing", Count = 2, Gap = 6 } },
 			{ Title = "Hot rocks", { Enemy = "MoltenGolem", Count = 2, Gap = 6 }, { Enemy = "EmberImp", Count = 15, Gap = 0.4 } },
 			{ Title = "FINAL: everybody, all at once", { Enemy = "GoblinKing", Count = 2, Gap = 3 }, { Enemy = "MoltenGolem", Count = 2, Gap = 3 } },
-		} },
+		} },	-- the weekly raid for 1-4 players (shared/Raid, RaidService): its map, waves and difficulty come from the week
+	{ Id = "Raid", Name = "Raid of the Week", Text = "A hard raid for 1-4 heroes. Break the boss's Seals together", Raid = true,
+		Short = "1-4 heroes, a weekly boss, a big chest" },
 }
 -- hero and pet knockback (Lemp 2026-12-01: "just standing at the entrance and hitting sword ... they can not get past
 -- at all"). Heroes help, the defenders are the main defense: a hero spamming hits slows a monster, never stops it.
@@ -491,6 +493,13 @@ Config.Enemies = {
 		Health = 4, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
 		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
 	},
+	-- the raid boss's Seals (RaidService, shared/Raid Seals): like the anchor, only hero hits count, defenders can't
+	-- aim at them. Their own stone (OwnModel, art/tripo/items.py raid_seal) shows once uploaded; until then the anchor's look.
+	RaidSeal = {
+		DisplayName = "Raid Seal", Look = "Shade", OwnModel = "raid_seal", Ward = true, DropChance = 0,
+		Health = 6, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(255, 205, 90), Size = 2.8,
+	},
 	-- Stormspire Cliffs (map 4): cliff goblins, ogres that shrug off arrows, Thunder Rocs that fly over walls.
 	-- Flying = rides Config.Flying.Height over the road: walls on the path don't stop it and the Flame Cannon can't
 	-- reach it (Config.Flying.GroundOnly); everything else, heroes too, hits it as usual.
@@ -547,9 +556,12 @@ Config.Enemies = {
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
 	-- falls. Hit it to see what a weapon does (the King's Cleaver cracks its armor) before the next run.
 	TrainingKnight = {
-		DisplayName = "Training Knight", Look = "Knight", Dummy = true, Armor = 6, DropChance = 0,
-		Health = 400, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
-		Color = Color3.fromRGB(190, 160, 110), Size = 3.6,
+		-- (2026-12-16, Lemp: "a weird looking thing next to the smithy": it wore the Obsidian Knight tinted tan. Now its
+		-- own Tripo prop, a straw practice dummy in a helmet and breastplate; Size 2.6 draws it about 6.7 studs tall,
+		-- a head over a player, instead of 9.5)
+		DisplayName = "Training Knight", Look = "Knight", Model = "hub_training_dummy", Dummy = true, Armor = 6,
+		DropChance = 0, Health = 400, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(190, 160, 110), Size = 2.6,
 	},
 	GoblinKing = {
 		DisplayName = "Goblin King", Model = "boss_goblin_king", -- its own image-to-3D model (art/ref3d)
@@ -562,6 +574,52 @@ Config.Enemies = {
 		Color = Color3.fromRGB(120, 60, 140), Size = 7, Boss = true,
 	},
 }
+
+-- The Raid of the Week's own bosses (shared/Raid Rotation; Lemp 2026-12-16 picked "brand-new raid bosses"). Each
+-- has its own model (OwnModel, made in Tripo: art/tripo/items.py "raid_*") and its own mix of two-job attacks. Until
+-- its model is uploaded it wears its map boss's model (Model), so the raid always plays. RaidService gives it the
+-- Seals and Raid.BossHealth on top.
+do
+	local function raidBoss(base, changes)
+		local t = table.clone(Config.Enemies[base])
+		for k, v in changes do
+			t[k] = v
+		end
+		t.RaidBoss = true
+		t.DropChance = 0
+		return t
+	end
+	-- Cursed Forest: a warlord who charges defenders and calls in Absolute Units
+	Config.Enemies.GoblinWarlord = raidBoss("GoblinKing", { DisplayName = "Grubnak the Warlord", OwnModel = "raid_goblin_warlord",
+		Summon = { Every = 13, Enemy = "Brute", Count = 2 }, Size = 8,
+		Phase2 = "Grubnak is furious! More charges, more brutes" })
+	-- Magma Fortress: the vent opening, three magma rocks at once, and knights from the forge
+	Config.Enemies.ForgeColossus = raidBoss("MoltenGolem", { DisplayName = "The Forge Colossus", OwnModel = "raid_forge_colossus",
+		Throw = { Below = 0.5, First = 2, Every = 12, Rocks = 3, Range = 55, Windup = 0.9, Fly = 1.8, Radius = 5, Stun = 5,
+			BlockDamage = 15, Say = "The Colossus hurls molten iron at your %s! Stand in the circles to block it",
+			Short = "Molten iron: stand in the circles!" },
+		Summon = { Every = 16, Enemy = "ObsidianKnight", Count = 2 }, Size = 9,
+		Phase2 = "The Forge Colossus cracks open: three rocks at a time now!" })
+	-- Crystal Caves: chains held by anchors, crystal shards to block, and it blinks ahead
+	Config.Enemies.PrismMatriarch = raidBoss("ShadowQueen", { DisplayName = "The Prism Matriarch", OwnModel = "raid_prism_matriarch",
+		Throw = { Below = 0.5, First = 3, Every = 13, Rocks = 2, Range = 50, Windup = 1, Fly = 1.2, Radius = 5, Stun = 4,
+			BlockDamage = 12, Say = "The Matriarch fires crystal shards at your %s! Stand in the circle to block them",
+			Short = "Crystal shards: stand in the circle!", Color = Color3.fromRGB(150, 220, 255) },
+		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 7.5,
+		Phase2 = "The Prism Matriarch splits the light: chains and shards together!" })
+	-- Stormspire Cliffs: a flyer that charges from the air, three lightning bolts, young Rocs
+	Config.Enemies.TempestWyrm = raidBoss("StormRoc", { DisplayName = "The Tempest Wyrm", OwnModel = "raid_tempest_wyrm",
+		Throw = { Below = 1.01, First = 5, Every = 11, Rocks = 3, Range = 55, Windup = 1.2, Fly = 0.5, Radius = 5, Stun = 5,
+			BlockDamage = 15, Say = "The Tempest Wyrm calls lightning on your %s! Stand in the circles to block it",
+			Short = "Lightning: stand in the circles!", Color = Color3.fromRGB(150, 200, 255) },
+		Charge = { First = 9, Every = 16, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
+		Size = 8, Phase2 = "The Tempest Wyrm dives lower! Break its charges" })
+	-- Sunken Crypt: charges, chains held by anchors, and Veiled Skeletons (bring a Hex Lantern)
+	Config.Enemies.BoneTyrant = raidBoss("BoneKing", { DisplayName = "The Bone Tyrant", OwnModel = "raid_bone_tyrant",
+		Bind = { First = 10, Every = 18, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
+			Below = 0.5, Phase2Binds = 2, Phase2Every = 15 },
+		Size = 8, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" })
+end
 
 -------------------------------------------------------------------------------
 -- Waves: each wave is a list of groups that come one after another.
@@ -701,7 +759,7 @@ Config.Maps.CrystalCaves = {
 -- (Look: "Forest", "Magma" or "Crystal"; Theme names the layout, outline and light). Their own kits wait for Codex.
 -- Stormspire Cliffs: a cliff road that zig-zags past three walled terraces; Thunder Rocs fly over walls
 Config.Maps.StormspireCliffs = {
-	Name = "Stormspire Cliffs", Description = "Ogres shrug off arrows, Thunder Rocs fly over walls. Fire can't reach the sky",
+	Name = "Stormspire Cliffs", Description = "Ogres shrug off arrows. Thunder Rocs fly over walls, out of fire's reach",
 	Theme = "Storm", Look = "Forest",
 	Path = {
 		Vector3.new(-100, 0, -62), Vector3.new(-40, 0, -62), Vector3.new(-40, 0, -20), Vector3.new(-84, 0, -20),
@@ -713,7 +771,7 @@ Config.Maps.StormspireCliffs = {
 }
 -- Sunken Crypt: the road spirals in to the portal in the middle; Veiled Skeletons need a Hex Lantern's light
 Config.Maps.SunkenCrypt = {
-	Name = "Sunken Crypt", Description = "The road spirals in to the portal. Veiled skeletons: build a Hex Lantern to see them",
+	Name = "Sunken Crypt", Description = "Spiral road to the portal. Build a Hex Lantern to see veiled skeletons",
 	Theme = "Crypt", Look = "Crystal",
 	Path = {
 		Vector3.new(-108, 0, -70), Vector3.new(88, 0, -70), Vector3.new(88, 0, 60), Vector3.new(-76, 0, 60),
@@ -1131,12 +1189,25 @@ Config.Swords = {
 }
 Config.Titles = {
 	{ Id = "None", Name = "No title", Price = 0 },
+	-- the raid's weekly track (shared/Raid Milestones): earned only
+	{ Id = "RaidRookie", Name = "Raid Rookie", Price = 0, SeasonOnly = true, Source = "Win a Raid of the Week" },
+	{ Id = "RaidVeteran", Name = "Raid Veteran", Price = 0, SeasonOnly = true, Source = "Win the raid in 8 different weeks" },
+	{ Id = "RaidLegend", Name = "Raid Legend", Price = 0, SeasonOnly = true, Source = "Win the raid in 12 different weeks" },
 	{ Id = "Noob", Name = "Certified Noob", Price = 10 },
 	{ Id = "Grass", Name = "Has Never Touched Grass", Price = 40 },
 	{ Id = "Bonker", Name = "Professional Goblin Bonker", Price = 75 },
 	{ Id = "Npc", Name = "Main Character Energy", Price = 120 },
 	{ Id = "Legend", Name = "Portal Protector Supreme", Price = 300 },
 	{ Id = "Uprising", Name = "Goblin Uprising Survivor", Price = 0, SeasonOnly = true },
+	-- earned on the Mastery Atlas (shared/Atlas Milestones) and at the end of a ranked month (Atlas.Brackets)
+	{ Id = "AtlasPathfinder", Name = "Pathfinder", Price = 0, SeasonOnly = true, Source = "Mastery Atlas: 15 stars" },
+	{ Id = "AtlasWayfarer", Name = "Wayfarer of Every Road", Price = 0, SeasonOnly = true, Source = "Mastery Atlas: 45 stars" },
+	{ Id = "AtlasMaster", Name = "Atlas Master", Price = 0, SeasonOnly = true, Source = "Mastery Atlas: every star" },
+	{ Id = "RankSilver", Name = "Silver Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Silver" },
+	{ Id = "RankGold", Name = "Gold Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Gold" },
+	{ Id = "RankPlatinum", Name = "Platinum Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Platinum" },
+	{ Id = "RankDiamond", Name = "Diamond Defender", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in Diamond" },
+	{ Id = "RankChampion", Name = "Season Champion", Price = 0, SeasonOnly = true, Source = "Finish a ranked season in the top 100" },
 }
 
 -- The 30-day login calendar (Lemp 2026-12-15: the old 7-day reward gave about 430 gems a week, enough to buy the
@@ -1327,6 +1398,72 @@ function Config.FindById(list, id)
 		end
 	end
 	return nil
+end
+
+-------------------------------------------------------------------------------
+-- Guilds (2026-12-16, GuildService + Guild.client): join or make a guild, 3 weekly guild quests, one shared
+-- weekly goal with 5 reward steps, a guild board in the Outpost. Names are picked from word lists (no typing:
+-- safe for kids, works on a controller, nothing to filter). Rewards are earned only; nothing here is sold.
+-------------------------------------------------------------------------------
+Config.Guild = {
+	MaxMembers = 20,
+	CreateGold = 500, -- making a guild costs earned gold (stops throwaway guilds), joining is free
+	CreateWins = 1, -- map wins needed before making a guild (anyone can join one)
+	ClaimMin = 50, -- your own guild points this week before you can open the weekly chests (no join-and-grab)
+	FriendBonus = 1.5, -- points x1.5 while a guildmate plays in the same server (play together)
+	ActionCooldown = 2, -- seconds between join/leave/make presses
+	FlushSeconds = 60, -- how often a server writes its guild points and reads its guilds back
+	-- guild points from playing (QuestService kinds), for each player in the run
+	Points = { Waves = 1, Win = 5, WinHard = 5, Boss = 10 },
+	-- the shared weekly goal (guild points). Each step pays every member who has ClaimMin points this week.
+	-- A step reached last week can still be opened this week (never lost to a reset).
+	Steps = {
+		{ At = 400, Gold = 600, Gems = 10 },
+		{ At = 1500, Gold = 1200, Gems = 20, Scrolls = 1 },
+		{ At = 4000, Gold = 2500, Gems = 30, Scrolls = 2 },
+		{ At = 9000, Gold = 4000, Gems = 50, Scrolls = 3 },
+		{ At = 16000, Gold = 6000, Gems = 80, Scrolls = 5 },
+	},
+	-- weekly guild quests: the same 3 for every guild each week (Monday, like the weekly event); a done quest
+	-- pays you gold and puts its Points into the guild's goal
+	QuestsPerWeek = 3,
+	Quests = {
+		{ Id = "Waves", Text = "Clear %d waves", Goal = 150, Points = 120, Gold = 600 },
+		{ Id = "Kills", Text = "Defeat %d enemies", Goal = 2500, Points = 120, Gold = 600 },
+		{ Id = "Win", Text = "Win %d runs", Goal = 8, Points = 150, Gold = 800 },
+		{ Id = "WinHard", Text = "Win %d runs on Hard or Insane", Goal = 3, Points = 180, Gold = 900 },
+		{ Id = "Boss", Text = "Defeat %d bosses", Goal = 6, Points = 150, Gold = 800 },
+		{ Id = "LootGoblin", Text = "Catch %d Loot Goblins", Goal = 8, Points = 120, Gold = 600 },
+		{ Id = "Build", Text = "Build %d defenders", Goal = 150, Points = 100, Gold = 500 },
+		{ Id = "Upgrade", Text = "Upgrade gear %d times", Goal = 15, Points = 100, Gold = 500 },
+	},
+	-- the name: first + second + third word ("Brave Wolves of Emberfall"), about 9,000 names
+	Words1 = { "Brave", "Mighty", "Swift", "Golden", "Silver", "Iron", "Wild", "Lucky", "Clever", "Bold", "Shiny", "Stormy",
+		"Frosty", "Fiery", "Mossy", "Starry", "Royal", "Sneaky", "Jolly", "Thunder", "Crystal", "Amber", "Shadow", "Sunny" },
+	Words2 = { "Wolves", "Dragons", "Goblins", "Knights", "Rangers", "Owls", "Foxes", "Bears", "Griffins", "Wizards",
+		"Badgers", "Lions", "Ravens", "Turtles", "Hammers", "Shields", "Lanterns", "Arrows", "Golems", "Sparks", "Acorns",
+		"Comets", "Tigers", "Otters" },
+	Words3 = { "of the Keep", "of Emberfall", "of the Forest", "of the Caves", "of the Cliffs", "of the Crypt", "of the Harbour",
+		"of the North", "of the Dawn", "of the Moon", "of the Stars", "of the Hills", "of the River", "of the Storm",
+		"of the Oak", "of the Gate" },
+	-- the crest: an emblem (Icons drawn shapes) on a coloured shield
+	Emblems = { "Heroes", "Pets", "Season", "Gem", "Summon", "Book", "Quests", "HexLantern" },
+	Colours = { Color3.fromRGB(196, 64, 52), Color3.fromRGB(52, 110, 196), Color3.fromRGB(60, 150, 70), Color3.fromRGB(200, 150, 40),
+		Color3.fromRGB(130, 70, 170), Color3.fromRGB(40, 150, 150), Color3.fromRGB(210, 110, 40), Color3.fromRGB(90, 90, 100) },
+	-- the code friends type to join across servers: 6 letters, no 0/O/1/I mix-ups
+	CodeLetters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+	CodeLength = 6,
+}
+-- the guild week: counted from a Monday (00:00 UTC), the same week as Config.WeeklyEvent
+function Config.GuildWeek(now)
+	return ((now or os.time()) - 4 * 86400) // (7 * 86400)
+end
+function Config.GuildName(n1, n2, n3)
+	local g = Config.Guild
+	if not (g.Words1[n1] and g.Words2[n2] and g.Words3[n3]) then
+		return nil
+	end
+	return g.Words1[n1] .. " " .. g.Words2[n2] .. " " .. g.Words3[n3]
 end
 
 return Config

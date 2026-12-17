@@ -92,6 +92,13 @@ for _, s in HubLayout.Stations do
 		at + Vector3.new(0, s.Height * 0.45, 0))
 	task.wait(1.6)
 end
+-- the training knight beside the forge (2026-12-16: its own Tripo dummy), as a player walking up to it sees it
+if HubLayout.Dummy then
+	local at = c + HubLayout.Dummy
+	mark("training knight")
+	workspace.CurrentCamera.CFrame = CFrame.lookAt(at + Vector3.new(12, 6, 6), at + Vector3.new(0, 3, 0))
+	task.wait(1.6)
+end
 -- each station's ring from above, at an angle (layout check: ring clear of the building and of decor)
 for _, s in HubLayout.Stations do
 	local at = c + s.At

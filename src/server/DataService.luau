@@ -68,6 +68,7 @@ local function defaultProfile()
 		UnitPity = { Legend = 0, Mythic = 0 },
 		Scrolls = Units.WelcomeScrolls,
 		Crests = 0,
+		Guild = {}, -- this week's guild quests and opened goal steps (the guild itself lives in Guilds_v1: GuildService)
 	}
 end
 
@@ -579,7 +580,7 @@ local function buy(player, kind, id)
 		return false, "This one is a Rebirth reward"
 	end
 	if item.SeasonOnly then
-		return false, "This one is a Season reward"
+		return false, item.Source and ("Earned only: " .. item.Source) or "This one is a Season reward"
 	end
 	if item.ComingSoon then
 		return false, "Coming soon on its own. It comes with the full set now"

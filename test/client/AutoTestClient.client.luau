@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Store = require(ReplicatedStorage.Shared.Store)
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
 local UI_TOUR = false -- true: shoot the HUD and panels; false: the map look tours
@@ -128,6 +129,56 @@ local matchingOk, matchingError = pcall(function()
 end)
 log("matching looks", matchingOk and "OK" or ("FAILED: " .. tostring(matchingError)))
 
+-- (2026-12-16, the 48 gear-set Robux products) every set piece and full set has its product, and the Wardrobe and
+-- Shop > Skins > Outfits show Robux prices, not "Robux: soon"
+local robuxOk, robuxError = pcall(function()
+	local Store = require(ReplicatedStorage.Shared.Store)
+	local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
+	local missing = {}
+	for _, set in GearLooks.Sets do
+		if (Store.Products["Set" .. set.Id] or {}).Id == 0 then
+			table.insert(missing, "Set" .. set.Id)
+		end
+		for _, slot in GearLooks.Slots do
+			local item = GearLooks.Find(slot.Id, set.Id)
+			if item and item.Product and ((Store.Products[item.Product] or {}).Id or 0) == 0 then
+				table.insert(missing, item.Product)
+			end
+		end
+	end
+	assert(#missing == 0, #missing .. " set products without an id: " .. table.concat(missing, ", "))
+	local gui = player.PlayerGui
+	local function texts(root)
+		local soon, priced, sample = 0, 0, nil
+		for _, d in root:GetDescendants() do
+			if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Visible then
+				if d.Text == "Robux: soon" then
+					soon += 1
+				elseif d.Text:match("R%$ %d+") then
+					priced += 1
+					sample = sample or d.Text
+				end
+			end
+		end
+		return soon, priced, sample
+	end
+	gui.SideMenu.Root.Dock.Looks.Press:Fire()
+	local looks = gui:WaitForChild("LooksHud").Root.Looks
+	task.wait(1)
+	local soon, priced, sample = texts(looks)
+	log("robux labels wardrobe", "soon", soon, "priced", priced, sample)
+	looks.Visible = false
+	local shop = gui.RealmGuardiansHud:FindFirstChild("Shop", true)
+	gui.SideMenu.Root.Dock.Shop.Press:Fire()
+	shop:FindFirstChild("Skins", true).Press:Fire()
+	task.wait(1)
+	local soon2, priced2, sample2 = texts(shop)
+	log("robux labels outfits", "soon", soon2, "priced", priced2, sample2)
+	shop.Visible = false
+	assert(soon == 0 and soon2 == 0, "a set look still says Robux: soon")
+end)
+log("gear robux", robuxOk and "OK" or ("FAILED: " .. tostring(robuxError)))
+
 local previewOk, previewError = pcall(function()
 	local gui = player.PlayerGui
 	local shop = assert(waitFor(function()
@@ -186,6 +237,14 @@ local previewOk, previewError = pcall(function()
 		local key = assert(Remotes.GetLookPreview:InvokeServer(preview[1], preview[2]), "missing preview for " .. preview[2])
 		local model = assert(gui.ShopPreviewModels:WaitForChild(key, 5), "preview did not replicate")
 		assert(waitFor(function() return #model:GetChildren() > 0 end), "empty preview for " .. preview[2])
+	end
+	-- a themed tower skin shows each level in the full view (Lemp 2026-12-16)
+	for _, stage in Store.SkinStages(Store.Skins.RangerFrostfall) do
+		task.wait(0.2)
+		local key = assert(Remotes.GetLookPreview:InvokeServer("Skins", "RangerFrostfall", false, stage.Id),
+			"no Frostfall Ranger " .. stage.Id)
+		local model = assert(gui.ShopPreviewModels:WaitForChild(key, 5), "level preview did not replicate")
+		assert(waitFor(function() return #model:GetChildren() > 0 end), "empty Frostfall Ranger " .. stage.Id)
 	end
 
 	local gems = player:GetAttribute("Gems")
@@ -360,6 +419,21 @@ task.delay(150, function()
 	log("season level", season and season.Level, "xp", season and season.Xp)
 	log("claim season free 1", Remotes.ClaimSeason:InvokeServer(1, "Free"))
 	log("claim season paid 1 (should fail)", Remotes.ClaimSeason:InvokeServer(1, "Paid"))
+	-- Mastery Atlas and ranked season (shared/Atlas): the board, a star from the dev panel, the ladder
+	local atlas = Remotes.GetAtlas:InvokeServer()
+	local starCount = 0
+	for _, mask in (atlas and atlas.Stars or {}) do
+		starCount += mask // 1 % 2 + mask // 2 % 2 + mask // 4 % 2
+	end
+	log("atlas stars", starCount, "attribute", player:GetAttribute("AtlasStars"), "next", player:GetAttribute("AtlasNext"))
+	if devGrant then
+		log("dev atlas star", devGrant:InvokeServer("AtlasStar"))
+		log("atlas stars after dev star", player:GetAttribute("AtlasStars"), "season points", player:GetAttribute("SeasonPoints"))
+	end
+	log("claim atlas reward (fails below 5 stars)", Remotes.ClaimAtlas:InvokeServer())
+	local ranked = Remotes.GetRanked:InvokeServer()
+	log("ranked", ranked and ranked.Season, "points", ranked and ranked.Points, "bracket", ranked and ranked.Bracket,
+		"online board", ranked and ranked.Online, "top", ranked and #ranked.Top)
 end)
 task.delay(200, function()
 	log("spend ascension", Remotes.SpendAscension:InvokeServer("Power"))

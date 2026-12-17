@@ -46,25 +46,34 @@ elif sys.argv[1] == "gear-sets":
         s, t = call("GET", base + "/creator?pageSize=50" + ("&cursor=" + cursor if cursor else ""))
         if s != 200:
             print("list failed", s, t); sys.exit(1)
-        page = json.loads(t)
+        page = json.loads(t, strict=False)
         for prod in page.get("developerProductsList", page.get("developerProducts", [])):
             existing[prod.get("name") or prod.get("Name")] = prod.get("productId") or prod.get("ProductId") or prod.get("id")
         cursor = page.get("nextPageCursor") or ""
         if not cursor:
             break
     ids = {}
-    for key, name, price, desc in wanted:
+    # (2026-12-16: the loop variable was called `key` and replaced the API key: every create sent a product name as
+    # the key, "401 Invalid API Key")
+    for pkey, name, price, desc in wanted:
         if name in existing:
-            ids[key] = existing[name]; continue
+            ids[pkey] = existing[name]; continue
         b = uuid.uuid4().hex
         parts = ["--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (b, k, v)
                  for k, v in (("name", name), ("description", desc), ("price", price), ("isForSale", "true"))]
-        s, t = call("POST", base, ("".join(parts) + "--%s--\r\n" % b).encode(), "multipart/form-data; boundary=" + b)
+        # (2026-12-16, after the bad-key bug below: Open Cloud allows 3 creates a second; 429 means wait, the
+        # same key made one at a time fine) a pause between creates, and a few tries with a longer wait on 401/429
+        import time
+        for attempt in range(5):
+            time.sleep(0.5 + 10 * attempt)
+            s, t = call("POST", base, ("".join(parts) + "--%s--\r\n" % b).encode(), "multipart/form-data; boundary=" + b)
+            if s not in (401, 429):
+                break
         if s not in (200, 201):
-            print("create failed", key, s, t); continue
+            print("create failed", pkey, s, t); continue
         made = json.loads(t)
-        ids[key] = made.get("productId") or made.get("id")
+        ids[pkey] = made.get("productId") or made.get("id")
     print("Store.GearLookProducts = {")
-    for key, *_ in wanted:
-        print("\t%s = %s," % (key, ids.get(key, 0)))
+    for pkey, *_ in wanted:
+        print("\t%s = %s," % (pkey, ids.get(pkey, 0)))
     print("}")

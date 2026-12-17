@@ -227,24 +227,31 @@ local function check(name)
 		assert(Gamepad.Press(Key.ButtonB), "B did nothing on the info panel")
 		waitFor(function() return not info.Visible end, "B to close the info panel", 3)
 	elseif name == "Readable" then
-		-- 10-foot rule: no visible HUD text under about 18 pixels at 1080p
+		-- 10-foot rule: no visible HUD text under 18 pixels on a 1080p TV.
+		-- (2026-12-16: measured on the TV, not in the Studio window. Ui.fitRoot draws a controller's screens at
+		-- 1080 / 720 = 1.5x on a 16:9 1080p TV; the 812x623 Studio window is narrower than a TV, so its scale is
+		-- set by the width (0.63) and every text looked a third smaller than any TV shows it: 14 false fails.)
+		local TV_SCALE = 1080 / 720
+		local least = 18
 		local viewport = workspace.CurrentCamera.ViewportSize
-		local least = 18 * viewport.Y / 1080
 		local small = {}
 		local count = 0
+		local scale = hud.Root:FindFirstChildOfClass("UIScale").Scale
 		for _, screen in { hud, gui:FindFirstChild("SideMenu"), gui:FindFirstChild("HeroHud") } do
+			local own = screen:FindFirstChild("Root") and screen.Root:FindFirstChildOfClass("UIScale")
+			local onTv = TV_SCALE / (own and own.Scale > 0 and own.Scale or scale)
 			for _, obj in screen:GetDescendants() do
 				if (obj:IsA("TextLabel") or obj:IsA("TextButton")) and obj.Text ~= "" and obj.TextTransparency < 1 and shown(obj) then
 					count += 1
-					if obj.AbsoluteSize.Y < least - 0.5 then
-						table.insert(small, obj.Name .. " '" .. obj.Text:sub(1, 20) .. "' " .. math.floor(obj.AbsoluteSize.Y))
+					local tall = obj.AbsoluteSize.Y
+					if tall * onTv < least - 0.5 then
+						table.insert(small, obj.Name .. " '" .. obj.Text:sub(1, 20) .. "' " .. string.format("%.1f", tall * onTv))
 					end
 				end
 			end
 		end
-		local scale = hud.Root:FindFirstChildOfClass("UIScale").Scale
-		print("[GAMEPAD] Readable viewport", viewport, "HUD scale", string.format("%.2f", scale), count, "texts, need",
-			string.format("%.1f", least), "px")
+		print("[GAMEPAD] Readable viewport", viewport, "HUD scale", string.format("%.2f", scale), count,
+			"texts, need", least, "px on a 1080p TV")
 		assert(#small == 0, #small .. " texts too small: " .. table.concat(small, ", "))
 	end
 end

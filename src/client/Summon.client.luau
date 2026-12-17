@@ -157,7 +157,7 @@ local function showResults(title, results)
 			ZIndex = 53, Parent = cell }))
 		fixed(label({ Size = UDim2.new(1, 0, 0, 24), Position = UDim2.fromOffset(0, 144),
 			Text = r.chance and (r.pity and "sure pick" or Units.Percent(r.chance)) or "",
-			TextColor3 = Ui.TEXT_DIM, ZIndex = 53, Parent = cell }), 20)
+			TextColor3 = Ui.TEXT_DIM, ZIndex = 53, Parent = cell }), 22) -- (20 was 10 px on a Galaxy A06, 2026-12-16)
 		Ui.pop(tile, unit.Rarity >= Units.LegendRarity and 1.35 or 1.2)
 		if #results > 1 then
 			task.wait(0.08)
@@ -321,7 +321,9 @@ local function showMine()
 	local okOwned, ownedData = pcall(function()
 		return HttpService:JSONDecode(player:GetAttribute("Owned") or "{}")
 	end)
-	local CARD_H = 150 + TAP
+	-- (device pass 2026-12-16: at 20 the card lines were 10 px on a Galaxy A06, whose Summon screen is drawn at 0.5;
+	-- 22 makes 11, and the card is 16 taller for a third line of the unit's trick)
+	local CARD_H = 166 + TAP
 	for order, towerType in Config.TowerOrder do
 		local info = Config.Towers[towerType]
 		local unlocked = Config.TowerUnlocked(towerType, okCleared and cleared or {}, okOwned and ownedData and ownedData.Towers or {})
@@ -346,9 +348,9 @@ local function showMine()
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card }))
 			fixed(label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 62),
 				Text = copy and ((onCard and "In use  ·  " or "") .. copy.stars .. "/" .. Units.MaxStars .. " stars") or Items.Rarities[unit.Rarity].Name,
-				TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card }), 20)
-			fixed(label({ Size = UDim2.new(1, -16, 0, 52), Position = UDim2.fromOffset(8, 90), Text = unit.Text,
-				TextColor3 = Color3.new(1, 1, 1), ZIndex = 34, Parent = card }), 20)
+				TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = card }), 22)
+			fixed(label({ Size = UDim2.new(1, -16, 0, 68), Position = UDim2.fromOffset(8, 90), Text = unit.Text,
+				TextColor3 = Color3.new(1, 1, 1), ZIndex = 34, Parent = card }), 22)
 			if copy then
 				local use = button({ Size = UDim2.new(1, -16, 0, TAP), Position = UDim2.new(0, 8, 1, -8), AnchorPoint = Vector2.new(0, 1),
 					Text = onCard and "Take off card" or "Use on card",

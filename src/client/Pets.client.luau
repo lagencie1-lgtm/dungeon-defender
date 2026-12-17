@@ -322,6 +322,13 @@ local function buildEggs()
 		hatch.Activated:Connect(function()
 			hatchOne(nil)
 		end)
+		-- the device pass presses Hatch through this (scripts can't click); the first egg's button only
+		if i == 1 then
+			hatch.Name = "Hatch"
+			make("BindableEvent", { Name = "Press", Parent = hatch }).Event:Connect(function()
+				hatchOne(nil)
+			end)
+		end
 		hatch3.Activated:Connect(function()
 			hatchThree(nil)
 		end)

@@ -3,6 +3,9 @@
 -- everywhere, but no run starts here. A map pad or the Start button sends the player back to the game instead.
 -- ReplicatedStorage attribute "IsPlaza" tells the screens (the Trade screen shows "Back to the game").
 local AssetService = game:GetService("AssetService")
+local MemoryStoreService = game:GetService("MemoryStoreService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TeleportService = game:GetService("TeleportService")
 local Config = require(ReplicatedStorage.Shared.Config)
@@ -78,7 +81,47 @@ function Plaza.ToGame(player)
 	return go(player, mainPlaceId(), "the Outpost")
 end
 
+-- How many players are in the Trading Plaza right now (Lemp 2026-12-16: never send a kid into an empty Plaza by
+-- surprise). Each Plaza server writes its own count every COUNT_EVERY seconds into a MemoryStore map (an entry lives
+-- COUNT_TTL seconds, so a closed server drops out by itself); game servers add them up and put the total on
+-- ReplicatedStorage "PlazaPlayers", which the Trade screen shows on its Plaza button. Not in Studio (no attribute:
+-- the button shows no count).
+local COUNT_EVERY = 30
+local COUNT_TTL = 90
+local function countLoop()
+	if RunService:IsStudio() or Config.PlazaPlaceId == 0 then
+		return
+	end
+	local ok, map = pcall(function()
+		return MemoryStoreService:GetSortedMap("PlazaServers_v1")
+	end)
+	if not ok or not map then
+		return
+	end
+	while true do
+		if Plaza.IsPlaza() then
+			pcall(function()
+				map:SetAsync(game.JobId, #Players:GetPlayers(), COUNT_TTL)
+			end)
+			ReplicatedStorage:SetAttribute("PlazaPlayers", #Players:GetPlayers())
+		else
+			local okRead, entries = pcall(function()
+				return map:GetRangeAsync(Enum.SortDirection.Ascending, 100)
+			end)
+			if okRead and entries then
+				local total = 0
+				for _, entry in entries do
+					total += tonumber(entry.value) or 0
+				end
+				ReplicatedStorage:SetAttribute("PlazaPlayers", total)
+			end
+		end
+		task.wait(COUNT_EVERY)
+	end
+end
+
 function Plaza.Start()
+	task.spawn(countLoop)
 	-- (a Studio preview of the plaza, test/plazatour, shows the Plaza's screens too)
 	ReplicatedStorage:SetAttribute("IsPlaza", Plaza.IsPlaza() or ReplicatedStorage:FindFirstChild("PlazaPreview") ~= nil)
 	ReplicatedStorage:SetAttribute("PlazaOpen", Config.PlazaPlaceId ~= 0)

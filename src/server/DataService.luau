@@ -68,6 +68,7 @@ local function defaultProfile()
 		UnitPity = { Legend = 0, Mythic = 0 },
 		Scrolls = Units.WelcomeScrolls,
 		Crests = 0,
+		Guild = {}, -- this week's guild quests and opened goal steps (the guild itself lives in Guilds_v1: GuildService)
 	}
 end
 

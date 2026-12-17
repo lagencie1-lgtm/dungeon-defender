@@ -8,13 +8,13 @@ local EVENTS = {
 	"SetSpeed", "PickDifficulty",
 	"LootDrop", "LootPicked", "PickupLoot", "VictoryChest", "Inventory", "SeenGear",
 	"OpenPanel", "PickMap", "StartRun", "Quests", "PickMode", "Pets", "FinishTutorial", "Season", "Ping",
-	"SoundReport", "FreeFromTower", "Trade",
+	"SoundReport", "FreeFromTower", "Trade", "Guild",
 }
 local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "SellTower", "SetTowerTarget", "BuyItem", "EquipItem", "ClaimDaily",
 	"EquipGear", "UpgradeGear", "SalvageGear", "GetInventory", "SelectHero", "SpendPoint", "ResetPoints",
 	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason",
 	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust",
-	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "GetUnits" }
+	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "GetUnits", "GuildAction" }
 
 local Remotes = {}
 

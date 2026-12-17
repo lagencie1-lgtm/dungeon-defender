@@ -154,6 +154,25 @@ local plazaButton = button({ Name = "Plaza", Size = UDim2.fromOffset(210, TAP), 
 	Text = isPlaza and "Back to the game" or "Trading Plaza", BackgroundColor3 = Color3.fromRGB(90, 70, 150),
 	Visible = ReplicatedStorage:GetAttribute("PlazaOpen") == true, ZIndex = 21, Parent = lobby })
 Ui.evenText(plazaButton, 22)
+-- how many are in the Plaza now (server/Plaza writes it every 30 s; no attribute in Studio = no count)
+local function plazaCount()
+	return tonumber(ReplicatedStorage:GetAttribute("PlazaPlayers"))
+end
+local function showPlazaCount()
+	if isPlaza then
+		return
+	end
+	local n = plazaCount()
+	if n == nil then
+		plazaButton.Text = "Trading Plaza"
+	elseif n == 0 then
+		plazaButton.Text = "Plaza: quiet now"
+	else
+		plazaButton.Text = "Plaza: " .. n .. (n == 1 and " trader" or " traders")
+	end
+end
+ReplicatedStorage:GetAttributeChangedSignal("PlazaPlayers"):Connect(showPlazaCount)
+showPlazaCount()
 plazaButton.Activated:Connect(function()
 	local ok, why = Remotes.TradeAction:InvokeServer(isPlaza and "GoGame" or "GoPlaza")
 	if not ok then
@@ -270,8 +289,13 @@ function fillLobby()
 	end
 	if order == 0 then
 		order += 1
-		label({ Size = UDim2.new(1, -10, 0, 30), Text = plazaButton.Visible and "Nobody else is here. The Trading Plaza is busier!"
-				or "Nobody else is here yet",
+		-- (only says the Plaza is busier when it really has traders: "Nothing lies")
+		local inPlaza = plazaCount()
+		local text = "Nobody else is here yet"
+		if plazaButton.Visible and not isPlaza and inPlaza and inPlaza > 0 then
+			text = "Nobody else is here. " .. inPlaza .. (inPlaza == 1 and " trader is" or " traders are") .. " in the Trading Plaza"
+		end
+		label({ Size = UDim2.new(1, -10, 0, 30), Text = text, TextWrapped = true,
 			Font = Enum.Font.Gotham, TextScaled = false, TextSize = 20, TextColor3 = Ui.TEXT_DIM, LayoutOrder = order,
 			ZIndex = 22, Parent = lobbyList })
 	end

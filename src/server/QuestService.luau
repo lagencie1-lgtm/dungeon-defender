@@ -9,6 +9,9 @@ local SeasonService = require(script.Parent.SeasonService)
 local Store = require(ReplicatedStorage.Shared.Store)
 
 local QuestService = {}
+-- functions called with (player, kind, amount) for every quest event, whether or not it is one of today's quests
+-- (guild quests and guild points listen here: GuildService)
+QuestService.OnAdd = {}
 
 local function today()
 	return os.time() // 86400
@@ -69,6 +72,9 @@ end
 
 -- adds progress for one player. kind is a quest Id like "Kills"
 function QuestService.Add(player, kind, amount)
+	for _, fn in QuestService.OnAdd do
+		task.spawn(fn, player, kind, amount or 1)
+	end
 	local q = questsOf(player)
 	if not q then
 		return

@@ -54,6 +54,9 @@ HubLayout.Showcase = {
 HubLayout.Trophies = Vector3.new(19, 0, -44)
 HubLayout.TrophySize = Vector2.new(12, 9) -- width, height in studs
 HubLayout.TrophyLift = 3 -- studs from the ground to the board's lower edge
+-- the guild board (2026-12-16): the trophy board's twin left of the Beacon Tower, facing the spawn, same size and
+-- lift. It lists this week's top guilds (GuildService) and its prompt opens the Guild screen.
+HubLayout.GuildBoard = Vector3.new(-19, 0, -44)
 -- the training knight beside the forge, off the plaza's edge: try new gear on it before the next run
 HubLayout.Dummy = Vector3.new(-28, 0, -1)
 

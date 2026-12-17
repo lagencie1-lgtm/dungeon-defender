@@ -20,3 +20,4 @@ One line per Codex call (Lemp 2026-12-17: count them). Paints only; all judging 
 | 2026-12-17 20:59 | Hearthwatch | feet | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-17 21:01 | Lanternwood | feet | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-17 21:02 | Moonstone | feet | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 00:49 | raid concepts sheet | 6 models | 1 | 1536x1024 | gpt-6.2-sol medium | painted |

@@ -1,0 +1,29 @@
+[MAPTOUR] 1797385806495 ok SunkenCrypt first spot at -8, -50: free, 5 studs from the spawn, 8 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1797385806495 ok SunkenCrypt North Gallery: top 4.00..4.00 (wanted 4)
+[MAPTOUR] 1797385806497 ok SunkenCrypt East Gallery: top 4.00..4.00 (wanted 4)
+[MAPTOUR] 1797385806498 ok SunkenCrypt West Gallery: top 4.00..4.00 (wanted 4)
+[MAPTOUR] 1797385806499 ok SunkenCrypt South Gallery: top 4.00..4.00 (wanted 4)
+[MAPTOUR] 1797385806499 ok SunkenCrypt Sanctum top is the lane's
+[MAPTOUR] 1797385806499 ok SunkenCrypt Flooded Nave: 12 of 12 spots are liquid, surface -1.30..-1.09 (Water 12)
+[MAPTOUR] 1797385806500 ok SunkenCrypt placement: 31 things in 10 sets, 0 stand alone 
+[MAPTOUR] 1797385806511 ok SunkenCrypt outline: the lane keeps 12 studs from it, 1644 spots of rise checked, least room under the camera's line 1.6 at -2, 112 (28 out, ground 22.0)
+[MAPTOUR] 1797385806512 ok SunkenCrypt lane: ground 0.00..3.40, biggest step 1.05 per 2 studs, furthest from the plan 1.25
+[MAPTOUR] 1797385806726 ok SunkenCrypt beside the lane (8.5 to 18 studs): 54% of the ground takes a defender, room for about 251
+[MAPTOUR] 1797385806726 SunkenCrypt field: A column is in the way 1%, A wall is in the way 17%, Can't build on the path 31%, Can't build on water 1%, Crystals are in the way 1%, The bridge is in the way 0%, The gate is in the way 0%, Too bumpy here 0%, Too close to another defender 1%, Too close to the edge 11%, Too close to the portal 1%, Too rocky here 5%, ok 30%
+[MAPTOUR] 1797385817562 SunkenCrypt budget: 1935 parts, 719 mesh parts
+[MAPTOUR] 1797385817562 SunkenCrypt tall pieces: map_cave_crystals 47, map_cave_crystals_b 51, mapkit_arch_crystal 5, mapkit_face_crystal 61, mapkit_pillar_crystal 10, mapkit_stairs_crystal 7, mapkit_wall_crystal 4
+[MAPTOUR] 1797385819094 shot SunkenCrypt hero
+[MAPTOUR] 1797385819095 start SunkenCrypt camera looks to bearing 90 hero faces bearing 90 at -7, 7.143024921417236, -42
+[MAPTOUR] 1797385819095 sky SunkenCrypt MapSky loaded
+[MAPTOUR] 1797385821910 shot SunkenCrypt plan
+[MAPTOUR] 1797385824577 shot SunkenCrypt overview
+[MAPTOUR] 1797385827176 shot SunkenCrypt lane1
+[MAPTOUR] 1797385829910 shot SunkenCrypt lane2
+[MAPTOUR] 1797385832577 shot SunkenCrypt lane3
+[MAPTOUR] 1797385835243 shot SunkenCrypt lane4
+[MAPTOUR] 1797385837844 shot SunkenCrypt lane5
+[MAPTOUR] 1797385840577 shot SunkenCrypt lane6
+[MAPTOUR] 1797385843243 shot SunkenCrypt lane7
+[MAPTOUR] 1797385845792 DONE PASS 0 failures
+
+errors:

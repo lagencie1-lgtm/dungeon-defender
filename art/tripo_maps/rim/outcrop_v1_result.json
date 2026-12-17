@@ -1,0 +1,25 @@
+{
+ "piece": "outcrop",
+ "theme": "forest",
+ "label": "outcrop_v1",
+ "tris": 2860,
+ "scores": {
+  "phone": 5.0,
+  "shape": 5.0,
+  "paint": 4.0,
+  "fit": 5.0
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The stone looks like cobblestone wallpaper. At phone size, the repeated cracks and speckled moss blur into a gray-green smear. Paint each boulder with a few broad cool-gray faces and one warm sunlit plane, then concentrate the yellow-green moss on upward ledges.",
+  "The turntable exposes a squat pile of similarly rounded lumps, and the old root reads as a short brown strip. Give one boulder a broad slanted shoulder, tuck two smaller stones against it, and carry a tapered root over the crest and down into the soil so its path reads from both sides.",
+  "The bright green balls at the foot and on the crest look like clipped topiary. Shape the crest moss into low, irregular patches that hug the stone, and use two or three low fern fans with broad leaflets and visible gaps at the base. Keep one end open so grouped outcrops leave clear breaks along the slope.",
+  "The boulders merge into a single dome from several angles, so groups will read as repeated lumps along the rise. Give the main boulder a broad slanted face, step two smaller rocks down to one side, and preserve a shallow notch between the largest masses in the phone view.",
+  "The repeated pebble pattern makes each boulder look like a ball of cobblestones. Paint a few broad blue-gray planes per boulder, with warm highlights on upper edges and olive moss in coherent mats across the crowns.",
+  "The root nearly disappears and the shrubs read as speckled green balls. Expose one continuous, tapering root across the phone-facing stone and reshape the base greenery into two low clusters with a few broad, readable fern fronds."
+ ],
+ "keep": false
+}

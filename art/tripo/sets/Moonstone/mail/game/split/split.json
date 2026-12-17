@@ -1,0 +1,13 @@
+{
+ "set": "Moonstone",
+ "kind": "mail",
+ "half": 0.8249,
+ "zcut": 0.644,
+ "top": 2.3,
+ "height": 2.3,
+ "faces": {
+  "torso": 18719,
+  "pad_l": 853,
+  "pad_r": 779
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "Brambleguard": [
+  {
+   "back": 8,
+   "flaws": [
+    "The center back panel has fewer distinct details than the front and reads a little flat at phone scale."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The center back panel has fewer decorative details than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The center back panel has less detail than the front chest piece."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The center back panel has softer, less defined detail than the front chest piece."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "A small patch of the avatar\u2019s body shows between the left shoulder pad and the backplate on some avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Cinderforge": [
+  {
+   "back": 9,
+   "flaws": [
+    "The rear shoulder pads have broad, smooth faces with less detail than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "Rear shoulder pads have broad, mostly plain surfaces compared with the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The broad rear shoulder-pad surfaces have fewer panel and trim details than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The rear shoulder pads have broad, smooth faces with less panel detail than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "back": 9,
+   "flaws": [
+    "The shoulder guards have broad, smooth rear faces with less trim and layering than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The left shoulder pad has broad, mostly plain rear surfaces."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 8,
+   "flaws": [
+    "The broad upper-back panel has soft, indistinct detailing compared with the front.",
+    "A dark patch that appears to be avatar clothing shows around one shoulder in the close rear views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 8,
+   "flaws": [
+    "The broad upper-back panel is mostly smooth and has less detail than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The rear of the left shoulder pad has fewer visible details than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Lanternwood": [
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The upper rear shoulder panels are smoother and have fewer defined plate edges than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 8,
+   "flaws": [
+    "The lower back plate has soft, smeared-looking folds and less defined edges than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Moonstone": [
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Rimewarden": [
+  {
+   "back": 9,
+   "flaws": [
+    "The rear shoulder pads and arm guards look slightly plainer than their front faces."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Suncrest": [
+  {
+   "back": 9,
+   "flaws": [
+    "Rear arm guards have fewer distinct plate edges and seams than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "The rear forearm guards have fewer details than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 9,
+   "flaws": [
+    "Rear arm guards have fewer defined plate details than the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 10,
+   "flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Calibration Brambleguard": [
+  {
+   "back": 6,
+   "flaws": [
+    "The broad upper back has little detail beyond its edge trim.",
+    "The shoulder pads and arm guards have large smooth surfaces with few visible seams or plate divisions."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 5,
+   "flaws": [
+    "The backplate has a broad, smooth center with much less detail than the front.",
+    "The backs of the shoulder pads and arm guards look plain, with mostly smooth surfaces and thin trim."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 5,
+   "flaws": [
+    "The broad backplate has a plain center with little panel or strap detail.",
+    "The shoulder pads and arm guards have visible edge trim but mostly smooth rear faces."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 5,
+   "flaws": [
+    "The broad back plate has little panel or seam detail compared with the front.",
+    "The shoulder pads and arm guards look mostly smooth from behind, with detail limited to their rims."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 6,
+   "flaws": [
+    "Broad backplate surfaces look plain compared with the layered front.",
+    "Shoulder pads and arm guards have soft, indistinct edges from behind.",
+    "Dark avatar clothing shows through at some gaps between the arm guards and torso."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Calibration Lanternwood": [
+  {
+   "back": 6,
+   "flaws": [
+    "Broad rear chest plates have smooth, largely undecorated faces compared with the front.",
+    "Rear shoulder pads lack the sculpted detail and trim visible from the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 6,
+   "flaws": [
+    "The backplate has broad, mostly plain surfaces with far less trim and detailing than the front.",
+    "The shoulder pads and arm guards show layered edges from behind, but much less sculpted detail than from the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 5,
+   "flaws": [
+    "The upper and lower back plates are broad, smooth blocks with little visible trim, seam work, or relief.",
+    "The shoulder pads and arm guards show repeated bands from behind, with little of the sculpted detail visible from the front."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 6,
+   "flaws": [
+    "The backplate has broad, smooth sections with far less trim and sculpted detail than the front.",
+    "The rear shoulder pads look blocky and have few defined plate edges."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "back": 5,
+   "flaws": [
+    "The broad backplate and lower torso plate are mostly smooth, with far less trim and sculpted detail than the front.",
+    "The rear shoulder pads look blocky and have few defined panel edges."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ]
+}

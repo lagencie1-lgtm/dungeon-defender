@@ -3,7 +3,7 @@
 param([Parameter(Mandatory)][string]$Project, [Parameter(Mandatory)][string]$Tag, [int]$Limit = 600)
 $ErrorActionPreference = "Stop"
 # one Studio run at a time on this PC (shared with the pets thread): tools\studio.lock, stale after 25 minutes
-$lockFile = Join-Path (Split-Path $PSScriptRoot -Parent) "tools\studio.lock"
+$lockFile = "C:\Projekte\dungeon-defender\tools\studio.lock"  # the one shared lock (worktrees too, same as autotest.sh)
 while ((Test-Path $lockFile) -and ((Get-Date) - (Get-Item $lockFile).LastWriteTime).TotalMinutes -lt 25) {
     Write-Output "waiting for the Studio lock: $(Get-Content $lockFile -Raw)"
     Start-Sleep 60
@@ -35,6 +35,6 @@ while ((Get-Date) -lt $deadline) {
 Start-Sleep 2
 Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
 Select-String -Path $log -Pattern "\[$Tag\]|Script '.*', Line|Error: " | ForEach-Object {
-    $_.Line -replace '^[^\[]*\[FLog::\w+\] ', '' } | Select-Object -First 200
+    $_.Line -replace '^[^\[]*\[FLog::\w+\] ', '' } | Select-Object -First 1000  # (200 cut the gamepad test before its last checks and its DONE line; autotest.sh looks for FAILED in it, 2026-12-16)
 
 } finally { Remove-Item $lockFile -Force -ErrorAction SilentlyContinue }

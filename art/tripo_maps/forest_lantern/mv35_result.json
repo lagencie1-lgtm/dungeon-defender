@@ -1,0 +1,33 @@
+{
+ "id": "forest_lantern",
+ "label": "mv35",
+ "tris": 3872,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "shape": 7.0,
+   "paint": 7.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 6.0,
+   "shape": 4.0,
+   "paint": 4.0,
+   "fit": 4.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The lantern disappears behind the trunk around 270\u00b0. Move it farther out and slightly off the bracket\u2019s center plane so a strip of glowing glass survives the rear view.",
+  "The glass is too close in value to the yellow leaves and orange wood. Paint a pale honey center into each pane and darken the frame so the light reads first in golden-afternoon lighting.",
+  "The bulky stone base and scattered ivy make a row of these feel crowded. Tighten the base around the trunk and consolidate the small leaves into three broad clusters.",
+  "The lantern disappears behind the trunk in the rear view and merges with it in several oblique views. Extend the hook and offset the lantern so the cage clears the trunk at more angles.",
+  "The orange wood, copper frame, and amber glass compress into one warm mass. Darken the frame to aged bronze and paint a pale gold center in each pane so the light reads in golden-afternoon lighting.",
+  "The bulky stone base and scattered ivy make a row of these props feel busy. Lower the base to one course of larger stones and group the ivy into two distinct clusters."
+ ],
+ "keep": true,
+ "replaces": "the thin lamp posts"
+}

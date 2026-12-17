@@ -1,0 +1,38 @@
+{
+ "shoot": {
+  "readability": 3,
+  "weight": 2,
+  "arc": 2,
+  "settle": 4,
+  "match": 2,
+  "fixes": [
+   "At 0.03 s, raise the left upper arm about 45\u00b0 toward the enemy and extend the left elbow about 35\u00b0 so the bow grip reaches shoulder height. Pull the right elbow back about 30\u00b0 to bring the string hand to the cheek. At 0.07 s, hold the bow arm steady, open the right fingers, and have the arrow leave the bow along the aim line.",
+   "At 0.00\u20130.03 s, plant both feet, bend both knees about 15\u00b0, and turn the hips about 15\u00b0 so the left hip leads toward the enemy. At 0.07 s, straighten the front knee about 5\u00b0 as the weight shifts onto that foot.",
+   "At 0.07\u20130.17 s, keep the left shoulder and bow grip at release height while the right elbow recoils about 10\u00b0 past the draw pose. From 0.17\u20130.60 s, ease the left upper arm down about 35\u00b0 and bring the right elbow back toward the ribs, slowing both arms into idle."
+  ]
+ },
+ "cast": {
+  "readability": 2,
+  "weight": 3,
+  "arc": 2,
+  "settle": 3,
+  "match": 2,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 70\u00b0 and bend the elbow to about 95\u00b0, bringing the net hand above and just behind the head. Lower the left shoulder about 25\u00b0 to keep the bow beside the left hip and clear of the throwing silhouette.",
+   "At 0.07 s, plant the lead foot and hold about 30\u00b0 of bend in the lead knee. Turn the hips about 20\u00b0 toward the target, then drive the right shoulder forward and straighten the elbow to about 15\u00b0 of bend. Open the right hand here and send the net forward along the forearm line.",
+   "From 0.10 to 0.17 s, hinge the torso another 15\u00b0 forward and let the right arm sweep about 35\u00b0 down through the release line. From 0.27 to 0.50 s, ease the torso upright, gradually straighten the lead knee, and let the right hand return to idle last."
+  ]
+ },
+ "raise": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 4,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lower the hips, bend both knees about 20\u00b0 farther, and pitch the chest forward about 10\u00b0. By 0.07 s, extend the knees and hips into the call with both feet planted. The raised pose currently first reads at 0.17 s.",
+   "At 0.07 s, raise the bow-side shoulder about 35\u00b0 and the free-side shoulder about 15\u00b0, opening both elbows about 15\u00b0 so both hands clear the head in a wide V from the phone camera. Rotate the bow-side forearm and wrist about 30\u00b0 to bring the bow closer to vertical and outside the head silhouette.",
+   "At 0.10\u20130.17 s, let both shoulders rise another 5\u201310\u00b0 before they ease down. By 0.40 s, lower both shoulders about 25\u00b0 from the peak and start turning the bow wrist back toward ready. At 0.60 s, leave about 5\u201310\u00b0 of knee bend to ease out by 0.70 s."
+  ]
+ }
+}

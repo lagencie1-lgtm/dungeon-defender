@@ -20,7 +20,10 @@ local PLAIN_KIND = { Goblin = true, ["Ember Imp"] = true, ["Obsidian Knight"] = 
 local function goblinMesh(model, body, stats)
 	-- a rigged version (bones, art/blender/rig_monster.py) wins once it has loaded; the solid one stays the fallback
 	local base = stats.Model or ("enemy_" .. string.lower(stats.Look or "Goblin"))
-	local template = ArtService.Model(base .. "_rigged") or ArtService.Model(base)
+	-- (a raid boss's own model, once uploaded; until then the model it was cloned from: Config raidBoss)
+	local own = stats.OwnModel
+	local template = own and (ArtService.Model(own .. "_rigged") or ArtService.Model(own)) or nil
+	template = template or ArtService.Model(base .. "_rigged") or ArtService.Model(base)
 	if not template then
 		return nil
 	end
@@ -441,10 +444,15 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance)
 		CFrame = model:GetPivot() * CFrame.new(0, -stats.Size * 0.74 + 0.07, 0) * CFrame.Angles(0, 0, math.pi / 2),
 		Color = Color3.fromRGB(25, 30, 20), Material = Enum.Material.SmoothPlastic, Transparency = 0.55, CastShadow = false })
 	blob.CanQuery = false
+	-- a flyer rides Config.Flying.Height over the road: no blob on its feet up there
+	local lift = stats.Flying and Config.Flying.Height or 0
+	if stats.Flying then
+		blob.Transparency = 1
+	end
 	local hp = math.floor(stats.Health * (healthMultiplier or 1))
 	model:SetAttribute("Health", hp)
 	model:SetAttribute("MaxHealth", hp)
-	model:PivotTo(CFrame.new(positionAt(startDistance or 0) + Vector3.new(0, stats.Size * 0.74 + Ground.Feet, 0)))
+	model:PivotTo(CFrame.new(positionAt(startDistance or 0) + Vector3.new(0, stats.Size * 0.74 + Ground.Feet + lift, 0)))
 	model.Parent = workspace:FindFirstChild("Enemies") or workspace
 	local enemy = {
 		name = name,
@@ -469,8 +477,20 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance)
 		nextQuote = Clock.now + 3,
 		dead = false,
 		rigged = model:GetAttribute("Rigged") == true,
+		lift = lift, -- studs over the road (flyers)
 	}
 	table.insert(active, enemy)
+	if stats.Veil then
+		-- Veiled: see-through until a Hex Lantern's light (or a hero's hit) shows it (Config.Veil)
+		enemy.veilParts = {}
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") and d.Transparency < 1 then
+				enemy.veilParts[d] = d.Transparency
+			end
+		end
+		enemy.shown = true
+		EnemyService.SetShown(enemy, false)
+	end
 
 	if stats.Boss then
 		Effects.Bubble(head, Memes.Pick(Memes.Boss), Color3.fromRGB(120, 20, 120), 3)
@@ -535,6 +555,15 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		end
 		amount = 1
 	end
+	-- the raid boss behind its Seals' shield (RaidService): nothing gets through; a heroes' hit says why, now and then
+	if enemy.shielded then
+		if player and amount >= 1 and Clock.now >= (enemy.shieldSaidAt or 0) then
+			enemy.shieldSaidAt = Clock.now + 1.5
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.4, 0), "Shielded: break the Seals",
+				Color3.fromRGB(255, 220, 150), 0.9)
+		end
+		return
+	end
 	-- armor takes a flat bite out of every hit (but never more than 75%)
 	local armor = enemy.stats.Armor
 	if enemy.crackedUntil and Clock.now < enemy.crackedUntil then
@@ -549,6 +578,14 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 	end
 	if armor and amount >= 1 then
 		amount = math.max(amount - armor, amount * 0.25)
+	end
+	-- in a Hex Lantern's light: more damage from everyone
+	if enemy.hex and enemy.hex > 1 then
+		amount *= enemy.hex
+	end
+	-- a hero's hit shows a Veiled monster to everyone for a moment
+	if player and enemy.veilParts then
+		enemy.shownUntil = Clock.now + Config.Veil.HitShow
 	end
 	-- a boss that staggered out of a broken charge takes more damage for a moment (BossService)
 	if enemy.weakUntil and Clock.now < enemy.weakUntil then
@@ -578,6 +615,10 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		showNumber = true
 		enemy.petMark:Destroy()
 		enemy.petMark = nil
+	end
+	-- the raid boss stops at its next Seal mark (RaidService raises the shield there): no hit skips past it
+	if enemy.shieldFloor and enemy.health - amount < enemy.shieldFloor then
+		amount = math.max(0, enemy.health - enemy.shieldFloor)
 	end
 	enemy.health -= amount
 	enemy.model:SetAttribute("Health", enemy.health)
@@ -715,6 +756,29 @@ function EnemyService.Burn(enemy, dps, seconds, player, tower)
 	enemy.burnPlayer = player or enemy.burnPlayer
 end
 
+-- where a shot at this enemy should land: `f` of its height up, plus a flyer's height over the road
+function EnemyService.Aim(enemy, f)
+	return enemy.position + Vector3.new(0, enemy.stats.Size * (f or 0.6) + (enemy.lift or 0), 0)
+end
+
+-- Veiled monsters (Config.Veil): shown (solid, every defender can aim at it) or hidden (see-through, defenders skip it)
+function EnemyService.SetShown(enemy, shown)
+	if enemy.shown == shown or not enemy.veilParts then
+		return
+	end
+	enemy.shown = shown
+	enemy.model:SetAttribute("Veiled", not shown)
+	for part, base in enemy.veilParts do
+		if part.Parent then
+			part.Transparency = shown and base or math.max(base, Config.Veil.Hidden)
+		end
+	end
+end
+
+-- the Hex Lanterns' light (TowerService): [key] = { Position, Radius, Hex }. Inside one a Veiled monster is shown and
+-- every monster takes Hex x damage (the best lantern counts). Worked out once a frame in Start.
+EnemyService.Revealers = {}
+
 function EnemyService.GetActive()
 	return active
 end
@@ -737,11 +801,14 @@ function EnemyService.InRange(position, radius, bodies)
 	return found
 end
 
--- the same for defenders: the Shadow Queen's anchors are left out (only heroes can break them)
-function EnemyService.TowerTargets(position, radius)
+-- the same for defenders: the Shadow Queen's anchors are left out (only heroes can break them), and so are Veiled
+-- monsters no lantern shows and, for the defenders in Config.Flying.GroundOnly (towerType), flyers
+function EnemyService.TowerTargets(position, radius, towerType)
 	local found = EnemyService.InRange(position, radius)
+	local ground = towerType and Config.Flying.GroundOnly[towerType]
 	for i = #found, 1, -1 do
-		if found[i].stats.Ward then
+		local e = found[i]
+		if e.stats.Ward or (e.veilParts and not e.shown) or (ground and e.stats.Flying) then
 			table.remove(found, i)
 		end
 	end
@@ -845,6 +912,24 @@ function EnemyService.Start()
 	RunService.Heartbeat:Connect(function(realDt)
 		local dt = realDt * Clock.scale
 		local now = Clock.now
+		-- the Hex Lanterns' light: which Veiled monsters are shown, and the hex on everyone in it
+		local lamps = next(EnemyService.Revealers) ~= nil
+		for _, e in active do
+			if not e.dead and (lamps or e.hex or e.veilParts) then
+				local hex, lit = nil, false
+				local flat = Vector3.new(e.position.X, 0, e.position.Z)
+				for _, lamp in EnemyService.Revealers do
+					if (Vector3.new(lamp.Position.X, 0, lamp.Position.Z) - flat).Magnitude <= lamp.Radius then
+						lit = true
+						hex = math.max(hex or 1, lamp.Hex or 1)
+					end
+				end
+				e.hex = hex
+				if e.veilParts then
+					EnemyService.SetShown(e, lit or (e.shownUntil ~= nil and now < e.shownUntil))
+				end
+			end
+		end
 		-- the queues at the walls: whoever already waits keeps their place (front first), newcomers join the back
 		local waiting = {}
 		for _, wall in EnemyService.Blockers do
@@ -1091,7 +1176,9 @@ function EnemyService.Start()
 				local tilt = (e.model:GetAttribute("FootHalfWidth") or s * 0.4) * math.abs(math.sin(waddle))
 					+ (e.model:GetAttribute("FootHalfDepth") or s * 0.4) * math.abs(math.sin(lean))
 				e.hop = hop
-				local up = Vector3.new(0, s * 0.74 + hop + tilt + Ground.Feet, 0)
+				-- (a flyer rides over the road with a slow bob of its own)
+				local fly = (e.lift or 0) > 0 and e.lift + math.sin(now * 2.1 + e.maxHealth) * 0.35 or 0
+				local up = Vector3.new(0, s * 0.74 + hop + tilt + Ground.Feet + fly, 0)
 				e.model:PivotTo(CFrame.lookAt(pos + up + side, pos + up + side + e.facing.Unit) * CFrame.Angles(lean, 0, waddle))
 
 				-- boss says things from time to time

@@ -18,6 +18,8 @@ local Telemetry = require(script.Parent.Telemetry)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
 local Mastery = require(ReplicatedStorage.Shared.Mastery)
+local Units = require(ReplicatedStorage.Shared.Units)
+local UnitService = require(script.Parent.UnitService)
 
 local TowerService = {}
 
@@ -119,7 +121,9 @@ local BUILDERS = {
 	end,
 	-- only until its painted model is uploaded (art/blender/tower_barricade_detail.py): logs across the path
 	Barricade = function(model, at, color)
-		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3, 2), CFrame = at * CFrame.new(0, 0.15, 0),
+		-- (it reaches down to the lowest road under it like a plinth, so test/ground measures the look's real float,
+		-- at most 0.35 studs: steeper spots are refused above)
+		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3 + drop, 2), CFrame = at * CFrame.new(0, (0.3 - drop) / 2, 0),
 			Transparency = 1, CanCollide = false })
 		local wood = Color3.fromRGB(120, 82, 50)
 		for i = 0, 2 do
@@ -132,12 +136,35 @@ local BUILDERS = {
 		end
 		return Vector3.new(0, 3, 0), nil, nil
 	end,
+	-- while its Tripo look (LEVEL_LOOKS.HexLantern) is still loading or failed to load: a stone post with a
+	-- lantern of sea-green glass on a hook. Its light is the gameplay (EnemyService.Revealers), so the glow stays small
+	HexLantern = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(4.4, 0.9, 4.4), CFrame = at * CFrame.new(0, 0.45, 0),
+			Color = Color3.fromRGB(88, 92, 96), Material = Enum.Material.Slate })
+		newPart(model, { Name = "Post", Size = Vector3.new(1.1, 6.6, 1.1), CFrame = at * CFrame.new(0, 4.2, 0),
+			Color = Color3.fromRGB(70, 62, 58), Material = Enum.Material.WoodPlanks })
+		newPart(model, { Name = "Arm", Size = Vector3.new(0.5, 0.5, 2.4), CFrame = at * CFrame.new(0, 7.2, -1.1),
+			Color = Color3.fromRGB(60, 56, 54), Material = Enum.Material.Metal })
+		local cage = newPart(model, { Name = "Cage", Size = Vector3.new(1.5, 1.9, 1.5), CFrame = at * CFrame.new(0, 5.9, -2.1),
+			Color = Color3.fromRGB(52, 50, 48), Material = Enum.Material.Metal, Transparency = 0.35 })
+		local glass = newPart(model, { Name = "Glass", Size = Vector3.new(1.15, 1.45, 1.15), CFrame = at * CFrame.new(0, 5.9, -2.1),
+			Color = color, Material = Enum.Material.Neon, CanCollide = false, Transparency = 0.15 })
+		newPart(model, { Name = "Cap", Size = Vector3.new(1.8, 0.35, 1.8), CFrame = at * CFrame.new(0, 7, -2.1),
+			Color = Color3.fromRGB(52, 50, 48), Material = Enum.Material.Metal })
+		local light = Instance.new("PointLight")
+		light.Color = color
+		light.Range = 12
+		light.Brightness = 1.2
+		light.Parent = glass
+		return Vector3.new(0, 5.9, -2.1), cage, nil
+	end,
 }
 
 -- the Blender-built look of a defender, scaled to its height, standing on `at`.
 -- Returns true when the model was used (otherwise the part-built look is used).
 -- heights and shot origins of the hand-built models (art/blender/towers_hand.py prints each HEIGHT)
-local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65 }
+local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65,
+	HexLantern = 8 }
 local MODEL_NAME = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
 	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade_l1" }
 local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector3.new(0, 4.6, -3.2), FrostCrystal = Vector3.new(0, 6.6, 0),
@@ -162,11 +189,16 @@ local LEVEL_LOOKS = {
 			-- the eave: floor 5.3, window 6.2-8.2. Each themed skin has its own lookout, so its own spot.)
 			Archers = { { Vector3.new(-0.6, 5.3, -1.3), 30, 2.85 } },
 			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 5.16, -1.3), 30, 2.7 } } },   -- (floor 5.16, window 6.5-7.8)
-				scrapworks = { Archers = { { Vector3.new(-0.6, 5.31, -1.3), 30, 2.9 } } } } },   -- (floor 5.31, window 6.2-8.2)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.31, -1.3), 30, 2.9 } } },   -- (floor 5.31, window 6.2-8.2)
+				-- the summoned units' own looks (shared/Units LookName), measured by art/tripo/archer_floor.py
+				volleyranger = { Archers = { { Vector3.new(-0.6, 5.34, -1.3), 30, 2.85 } } },
+				starfallranger = { Archers = { { Vector3.new(-0.6, 5.34, -1.3), 30, 2.85 } } } } },   -- (both floor 5.34, eave 9.17)
 		{ Name = "tower_ranger_l2", Height = 14.11, Mark = Vector3.new(-4.47, -0.20, 0.54), Muzzle = Vector3.new(-0.75, 8.8, -2.1),
 			Archers = { { Vector3.new(-0.6, 6.59, -1.9), 30, 2.3 } },   -- (floor 6.59, window 7.5-8.8, the eave from 9.0)
 			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 6.14, -1.9), 30, 2.9 } } },   -- (floor 6.14, window 7.5-9.0)
-				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } } } },   -- (floor 5.9, window 7.2-8.8)
+				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } },   -- (floor 5.9, window 7.2-8.8)
+				volleyranger = { Archers = { { Vector3.new(-0.6, 6.77, -1.9), 30, 2.3 } } },   -- (floor 6.77, eave 9.61)
+				starfallranger = { Archers = { { Vector3.new(-0.6, 6.1, -1.9), 30, 2.9 } } } } },   -- (floor 6.1, eave 9.54)
 		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.35, 9.5, -1.95),
 			-- two archers, not mirror copies: different turns, and the game gives them different breathing
 			Archers = { { Vector3.new(0.5, 7.67, -1.75), 11, 2.2 }, { Vector3.new(-1.3, 7.67, -1.45), 39, 2.2 } },   -- (floor 7.67, window 8.5-9.8, the eave from 10.0)
@@ -174,6 +206,10 @@ local LEVEL_LOOKS = {
 				-- (Frostfall: the rail is low and the eave close above, floor 8.4-8.55, window 8.8-9.8: smaller archers)
 				frostfall = { Archers = { { Vector3.new(0.5, 8.5, -1.75), 11, 1.65 }, { Vector3.new(-1.3, 8.55, -1.45), 39, 1.65 } } },
 				scrapworks = { Archers = { { Vector3.new(0.5, 7.9, -1.75), 11, 2.0 }, { Vector3.new(-1.3, 7.9, -1.45), 39, 2.0 } } },   -- (floor 7.9, window 8.5-9.8)
+				-- (Volley Ranger: its lookout floor is higher, 8.43, the eave at 10.0: smaller archers, like Frostfall's)
+				volleyranger = { Archers = { { Vector3.new(0.5, 8.43, -1.75), 11, 1.45 }, { Vector3.new(-1.3, 8.43, -1.45), 39, 1.45 } } },
+				-- (Starfall Ranger: floor 8.35, the eave at 10.6-10.75)
+				starfallranger = { Archers = { { Vector3.new(0.5, 8.35, -1.75), 11, 1.65 }, { Vector3.new(-1.3, 8.35, -1.45), 39, 1.65 } } },
 			} },
 	},
 	FlameCannon = {
@@ -198,6 +234,14 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_ballista_l1", Height = 6.80, Mark = Vector3.new(-2.78, 0.75, 0.33), Muzzle = Vector3.new(0.01, 5.45, -4.01) },   -- (2026-12-08: the bolt tip at the front; it was the left bow-arm tip, so the bow aimed sideways)
 		{ Name = "tower_ballista_l2", Height = 7.75, Mark = Vector3.new(-2.88, 0.59, 0.35), Muzzle = Vector3.new(-0.01, 6.21, -3.94) },
 		{ Name = "tower_ballista_l3", Height = 6.55, Mark = Vector3.new(-4.37, -0.20, 0.53), Muzzle = Vector3.new(1.20, 5.67, -2.56), Muzzles = { Vector3.new(1.20, 5.67, -2.56), Vector3.new(-1.17, 5.67, -2.56) } },   -- (2026-12-01: the Tripo model, art/tripo/ballista_l3/game_build.py prints these; its Mark is the old look's, to measure again with art/blender/mastery_clip.py)
+	},
+	-- (2026-12-16, Lemp "yes do all") the Hex Lantern's Tripo looks (art/tripo/tower_lantern_l*/game/final.fbx, Body only,
+	-- heights from their briefs in art/tripo/items.py). Light: the lantern glass, where its PointLight shines (level 1's
+	-- lantern hangs off the arm, measured from the model's geometry; levels 2 and 3 carry it on top of the post)
+	HexLantern = {
+		{ Name = "tower_lantern_l1", Height = 6.00, Mark = Vector3.new(-3.77, -0.20, 0.45), Muzzle = Vector3.new(1.50, 2.60, 0.00), Light = Vector3.new(1.50, 2.60, 0.00) },
+		{ Name = "tower_lantern_l2", Height = 8.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 5.80, 0.00), Light = Vector3.new(0.00, 5.80, 0.00) },
+		{ Name = "tower_lantern_l3", Height = 10.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 7.40, 0.00), Light = Vector3.new(0.00, 7.40, 0.00) },
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
@@ -292,6 +336,15 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 			name = plain .. "_" .. theme
 			skinTheme = theme
 		end
+		-- a Legendary or Mythic unit wears its own look of this level once its model is in (Lemp 2026-12-10, card:
+		-- "Big looks for top units"; shared/Units LookName: same height, footing and muzzles as the level look)
+		local unitLook = Units.LookName(model:GetAttribute("Unit"), plain)
+		if unitLook and ArtService.Model(unitLook) then
+			name = unitLook
+			-- (its own lookout: LEVEL_LOOKS Themes[<unit id lower case>] holds its archer spots, measured on the model
+			-- with art/tripo/archer_floor.py; without one the level look's spots)
+			skinTheme = string.lower(model:GetAttribute("Unit"))
+		end
 	end
 	local template = name and ArtService.Model(name)
 	if not template or not height then
@@ -299,6 +352,7 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	local look = template:Clone()
 	look.Name = "Look"
+	look:SetAttribute("LookName", name)   -- (which model it is: the device pass checks each unit wears its own)
 	local _, size = look:GetBoundingBox()
 	look:ScaleTo(look:GetScale() * height / size.Y)
 	-- a path defender turns to span the path (`at` carries its turn; the others stand as built)
@@ -322,6 +376,21 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 		local themed = skinTheme and stand and stand.Themes and stand.Themes[skinTheme]
 		placeArchers(look, themed or stand, at, 1) -- (the looks are built at their game height: anchors are studs)
 	end
+	-- a lantern look's own glow (the Hex Lantern): small, the reveal itself is the gameplay (EnemyService.Revealers)
+	if entry and entry.Light then
+		local holder = look:FindFirstChildWhichIsA("BasePart")
+		if holder then
+			local glow = Instance.new("Attachment")
+			glow.Name = "LanternGlow"
+			glow.Parent = holder
+			glow.WorldPosition = at.Position + entry.Light
+			local light = Instance.new("PointLight")
+			light.Color = Config.Towers[towerType].Color
+			light.Range = 12
+			light.Brightness = 1.2
+			light.Parent = glow
+		end
+	end
 	-- the stone plinth keeps upgrades, labels and effects working; on a gentle slope it reaches down to the
 	-- lowest ground under the footprint (drop studs below the stand), so no edge ever floats
 	drop = drop or 0
@@ -330,7 +399,9 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	end
 	if Config.Towers[towerType].OnPath then
 		-- on the path it stands on the road itself: an invisible base keeps labels and selection working
-		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3, 2), CFrame = at * CFrame.new(0, 0.15, 0),
+		-- (it reaches down to the lowest road under it like a plinth, so test/ground measures the look's real float,
+		-- at most 0.35 studs: steeper spots are refused above)
+		newPart(model, { Name = "Base", Size = Vector3.new(Config.PathWidth, 0.3 + drop, 2), CFrame = at * CFrame.new(0, (0.3 - drop) / 2, 0),
 			Transparency = 1, CanCollide = false })
 		return true
 	end
@@ -355,6 +426,7 @@ local STAND_IN = {
 	FrostCrystal = { body = Color3.fromRGB(215, 200, 180), top = Color3.fromRGB(240, 245, 250), weapon = Color3.fromRGB(130, 200, 245), taper = 0.7 },
 	StormObelisk = { body = Color3.fromRGB(200, 185, 165), top = Color3.fromRGB(110, 95, 115), weapon = Color3.fromRGB(170, 120, 240), taper = 0.5 },
 	Ballista = { body = Color3.fromRGB(205, 190, 160), top = Color3.fromRGB(120, 70, 40), weapon = Color3.fromRGB(150, 90, 50), taper = 0.9 },
+	HexLantern = { body = Color3.fromRGB(150, 95, 60), top = Color3.fromRGB(215, 160, 70), weapon = Color3.fromRGB(110, 220, 190), taper = 0.6 },
 }
 
 local function setStandIn(model, towerType, at, height)
@@ -440,10 +512,13 @@ setMasteryMark = function(model, t)
 	local tier = model:GetAttribute("Mastery") or 0
 	local info = MASTERY.Tiers[tier]
 	-- (a wall across the path has no banner spot yet: shared/Mastery hides its tiers too)
-	if not info or t.wall or masteryLookName(t.type, t.level, tier) then
+	if t.wall or (info and masteryLookName(t.type, t.level, tier)) then
 		return
 	end
-	local template = ArtService.Model(info.Model)
+	-- no mastery banner: a Rare or Epic unit's painted rarity banner stands on the same spot (Lemp 2026-12-10, card;
+	-- shared/Units Banner). A mastery banner, earned by play, wins the spot
+	local unitBanner = not info and Units.BannerModel(model:GetAttribute("Unit"))
+	local template = (info and ArtService.Model(info.Model)) or (unitBanner and ArtService.Model(unitBanner))
 	if not template then
 		return
 	end
@@ -716,6 +791,9 @@ function TowerService.Place(player, towerType, position)
 	if State.Get("Mode") == "RangersOnly" and towerType ~= "Ranger" then
 		return false, "Challenge: Rangers only!"
 	end
+	if not Config.TowerOnMap(towerType, State.Get("Map")) then
+		return false, "The " .. info.DisplayName .. " isn't needed on this map"
+	end
 	if info.UnlockMap then
 		local profile = DataService.Get(player)
 		if not Config.TowerUnlocked(towerType, profile and profile.Cleared, profile and profile.Owned.Towers) then
@@ -732,6 +810,11 @@ function TowerService.Place(player, towerType, position)
 		end
 		-- the highest road under its footprint, like every defender (test/ground checks it stands, never floats)
 		height, low = Ground.Footprint(spot.Point, FOOT[towerType] or 2.5)
+		-- (not on the steep ramps up to a portal rise or a gate: an on-path defender has no plinth, so its low end
+		-- floated up to 2 studs there; test/ground, 2026-12-09)
+		if height - low > 0.35 then
+			return false, "Too steep here"
+		end
 		position = Vector3.new(spot.Point.X, height, spot.Point.Z)
 	else
 		ok, reason = TowerService.CanPlace(position)
@@ -761,6 +844,13 @@ function TowerService.Place(player, towerType, position)
 	local model = Instance.new("Model")
 	model.Name = info.DisplayName
 	model:SetAttribute("Mastery", TowerService.MasteryTier(player, towerType))
+	-- the unit on this player's build card (Summon screen, shared/Units): its name, numbers and trick; nil = plain
+	local unitId, stars = UnitService.SquadUnit(player, towerType)
+	if unitId then
+		model.Name = Units.ById[unitId].Name
+		model:SetAttribute("Unit", unitId)
+		model:SetAttribute("Stars", stars)
+	end
 	local at = spot and CFrame.lookAt(position, position + spot.Dir) or CFrame.new(position)
 	local muzzle, kicker, turners
 	if typeof(player) == "Instance" then
@@ -789,7 +879,8 @@ function TowerService.Place(player, towerType, position)
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	model:SetAttribute("TowerType", towerType)
 	model:SetAttribute("Level", 1)
-	model:SetAttribute("Range", info.Levels[1].Range)
+	local firstStats = Units.Stats(info.Levels[1], unitId, stars)
+	model:SetAttribute("Range", firstStats.Range or firstStats.Reveal)
 	model:SetAttribute("Spent", info.Cost)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
@@ -821,10 +912,13 @@ function TowerService.Place(player, towerType, position)
 		muzzle = position + muzzle,
 		kicker = kicker,
 		turners = turnInfo,
+		unit = unitId,
+		stars = stars,
 	}
 	if info.OnPath then
 		TowerService.AddWall(model, towers[model], spot)
 	end
+	TowerService.SetLight(model, towers[model])
 	freePlayers(model)
 	setMasteryMark(model, towers[model])
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
@@ -867,7 +961,9 @@ function TowerService.Upgrade(_player, model, branchId)
 	t.level += 1
 	t.spent += nextLevel.Cost
 	model:SetAttribute("Level", t.level)
-	model:SetAttribute("Range", Config.TowerStats(t.type, t.level, t.branch).Range)
+	local levelStats = Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars)
+	model:SetAttribute("Range", levelStats.Range or levelStats.Reveal)
+	TowerService.SetLight(model, t)
 	model:SetAttribute("Spent", t.spent)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	setLevelLabel(model, t.level)
@@ -982,6 +1078,7 @@ function TowerService.Sell(_player, model)
 	if t.wall then
 		EnemyService.Blockers[t.wall.Key] = nil
 	end
+	EnemyService.Revealers[model] = nil
 	towers[model] = nil
 	model:Destroy()
 	return true, refund
@@ -1068,6 +1165,7 @@ function TowerService.Clear()
 	end
 	table.clear(towers)
 	table.clear(EnemyService.Blockers)
+	table.clear(EnemyService.Revealers)
 	for _, tur in turrets do
 		tur.model:Destroy()
 	end
@@ -1094,7 +1192,8 @@ end
 -- the owner's gear and stat points (Command = damage, Engineering = speed and range),
 -- plus the Engineer's Overclock
 local function boosted(t)
-	local base = Config.Towers[t.type].Levels[t.level]
+	-- (a summoned unit's own numbers and stars first, shared/Units)
+	local base = Units.Stats(Config.Towers[t.type].Levels[t.level], t.unit, t.stars)
 	local owner = t.owner
 	local command, engineering = 0, 0
 	if owner and owner.Parent then
@@ -1195,7 +1294,7 @@ local function runTurrets(now)
 			if target then
 				tur.nextShot = now + tur.info.Cooldown
 				local from = tur.position + Vector3.new(0, 3.4, 0)
-				local to = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
+				local to = EnemyService.Aim(target, 0.6)
 				tur.head.CFrame = CFrame.lookAt(from, Vector3.new(to.X, from.Y, to.Z))
 				Effects.Bolt(from, to, Color3.fromRGB(255, 200, 90), 0.25, 0.1)
 				local command = tur.owner.Parent and (tur.owner:GetAttribute("BonusCommand") or 0) / 100 or 0
@@ -1205,19 +1304,97 @@ local function runTurrets(now)
 	end
 end
 
-local function shoot(t, now, model)
-	if now < t.nextShot then
+-- a summoned unit's trick on every hit it lands (shared/Units Trait). Small and short on screen (6A): the burn and
+-- the slow use the goblin's own looks, a splash is one small ring, a chain one thin bolt per jump.
+local function unitTrait(t, e, amount)
+	local unit = t.unit and Units.ById[t.unit]
+	local trait = unit and unit.Trait
+	if not trait or amount <= 0 or not e.position then
 		return
 	end
+	if trait.Kind == "Burn" then
+		EnemyService.Burn(e, amount * trait.Share, trait.Time, nil, t)
+	elseif trait.Kind == "Chill" then
+		EnemyService.Slow(e, trait.Slow, trait.Time)
+	elseif trait.Kind == "Stun" then
+		if not e.stats.Boss and math.random() < trait.Chance then
+			EnemyService.Freeze(e, trait.Time)
+		end
+	elseif trait.Kind == "Splash" then
+		local count = 0
+		for _, other in EnemyService.TowerTargets(e.position, trait.Radius, t.type) do
+			if count >= trait.Max then
+				break
+			end
+			if other ~= e and not other.dead then
+				count += 1
+				EnemyService.Damage(other, amount * trait.Share, nil, nil, nil, e.position, t)
+			end
+		end
+		if count > 0 then
+			Effects.Ring(e.position + Vector3.new(0, 0.3, 0), trait.Radius * 0.5, Units.ById[t.unit].Base == "Ranger"
+				and Color3.fromRGB(235, 220, 170) or Color3.fromRGB(205, 190, 160), 0.25)
+		end
+	elseif trait.Kind == "Chain" then
+		local hitSet = { [e] = true }
+		local current = e
+		for _ = 1, trait.Jumps do
+			local nextOne
+			for _, other in EnemyService.TowerTargets(current.position, trait.Reach, t.type) do
+				if not hitSet[other] and not other.dead then
+					nextOne = other
+					break
+				end
+			end
+			if not nextOne then
+				break
+			end
+			hitSet[nextOne] = true
+			local from = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
+			local to = nextOne.position + Vector3.new(0, nextOne.stats.Size * 0.6, 0)
+			Effects.Lightning(from, to, Color3.fromRGB(255, 230, 160))
+			EnemyService.Damage(nextOne, amount * trait.Share, nil, nil, nil, from, t)
+			current = nextOne
+		end
+	end
+end
+
+-- a defender's hit on a goblin: the damage, then its unit's trick (if it has one)
+local function hit(t, e, amount, showNumber, from)
+	EnemyService.Damage(e, amount, nil, showNumber, nil, from, t)
+	unitTrait(t, e, amount)
+end
+
+-- a Hex Lantern's light (Config.Towers.HexLantern): its Reveal radius and Hex, for EnemyService (nil for the rest)
+function TowerService.SetLight(model, t)
+	local stats = Config.TowerStats(t.type, t.level, t.branch)
+	if stats and stats.Reveal then
+		EnemyService.Revealers[model] = { Position = t.position, Radius = stats.Reveal, Hex = stats.Hex }
+	end
+end
+
+local function shoot(t, now, model)
+	if now < t.nextShot or EnemyService.Revealers[model] then
+		return -- (a lantern shines, it never shoots)
+	end
 	local stats = boosted(t)
-	local targets = EnemyService.TowerTargets(t.position, stats.Range)
+	local targets = EnemyService.TowerTargets(t.position, stats.Range, t.type)
 	if #targets == 0 then
 		return
 	end
 	t.nextShot = now + stats.Cooldown
+	-- Overcharge units (shared/Units): every Every-th shot hits Mult times as hard
+	local unit = t.unit and Units.ById[t.unit]
+	if unit and unit.Trait and unit.Trait.Kind == "Overcharge" then
+		t.shots = (t.shots or 0) + 1
+		if t.shots % unit.Trait.Every == 0 then
+			stats = table.clone(stats)
+			stats.Damage *= unit.Trait.Mult
+		end
+	end
 	-- (the Target button: called `first` from before there was a choice)
 	local first = pick(model, targets)
-	local hitAt = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
+	local hitAt = EnemyService.Aim(first, 0.6)
 
 	if t.type == "Ranger" then
 		faceTarget(t, first.position)
@@ -1258,7 +1435,7 @@ local function shoot(t, now, model)
 					local flat = Vector3.new(first.position.X - t.position.X, 0, first.position.Z - t.position.Z)
 					if first.health and first.health > 0 and flat.Magnitude <= stats.Range then
 						-- (the hit's source for the anim work's rock-back, MonsterAnim; our own knockback dropped: theirs reacts)
-						EnemyService.Damage(first, share, nil, nil, nil, t.position, t)
+						hit(t, first, share, nil, t.position)
 					end
 				end)
 			end)
@@ -1272,7 +1449,7 @@ local function shoot(t, now, model)
 			task.delay((i - 1) * stats.Cooldown / #muzzles, function()
 				local aim = hitAt
 				if i > 1 and first.position then
-					aim = first.position + Vector3.new(0, first.stats.Size * 0.6, 0)
+					aim = EnemyService.Aim(first, 0.6)
 				end
 				-- (2026-11-27, shot polish: the client turns the barrel, squashes, recoils and flies a fireball, TowerLife;
 				-- the blast and the damage land when the fireball arrives)
@@ -1285,8 +1462,8 @@ local function shoot(t, now, model)
 					Effects.Particles(aim, { Texture = "Fire", Color = Color3.fromRGB(255, 190, 80), Color2 = Color3.fromRGB(255, 70, 20),
 						Count = 16, Size = 2.2, EndSize = 0.4, Speed = stats.Radius * 2.2, Life = 0.45, Spread = 70 })
 					Sound.Play("Explosion", aim)
-					for _, e in EnemyService.TowerTargets(aim, stats.Radius) do
-						EnemyService.Damage(e, share, nil, nil, nil, aim, t)
+					for _, e in EnemyService.TowerTargets(aim, stats.Radius, t.type) do
+						hit(t, e, share, nil, aim)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
 				end)
@@ -1306,18 +1483,18 @@ local function shoot(t, now, model)
 			if #shardsAt >= (shot.Shards or 0) then
 				break
 			end
-			table.insert(shardsAt, e.position + Vector3.new(0, e.stats.Size * 0.6, 0))
+			table.insert(shardsAt, EnemyService.Aim(e, 0.6))
 		end
 		Remotes.CombatFx:FireAllClients("TowerShot", t.muzzle, model, "FrostCrystal", 1, t.position, windUp, stats.Range, shardsAt)
 		task.delay(windUp, function()
 			Sound.Play("Frost", t.position)
-			for _, e in EnemyService.TowerTargets(t.position, stats.Range) do
+			for _, e in EnemyService.TowerTargets(t.position, stats.Range, t.type) do
 				local flat = Vector3.new(e.position.X - t.position.X, 0, e.position.Z - t.position.Z)
 				task.delay(Config.FrostArrive(flat.Magnitude, stats.Range), function()
 					if e.dead or not e.health or e.health <= 0 then
 						return
 					end
-					EnemyService.Damage(e, stats.Damage, nil, nil, nil, t.position, t)
+					hit(t, e, stats.Damage, nil, t.position)
 					EnemyService.Slow(e, stats.Slow, stats.SlowTime)
 					if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
 						EnemyService.Freeze(e, 1)
@@ -1334,7 +1511,7 @@ local function shoot(t, now, model)
 		task.delay(windUp, function()
 			local current = first
 			if not current.health or current.health <= 0 or current.dead then
-				local left = EnemyService.TowerTargets(t.position, stats.Range)
+				local left = EnemyService.TowerTargets(t.position, stats.Range, t.type)
 				current = #left > 0 and pick(model, left) or nil
 			end
 			if not current then
@@ -1342,17 +1519,18 @@ local function shoot(t, now, model)
 			end
 			Sound.Play("Zap", t.muzzle)
 			-- lightning jumps from goblin to goblin
-			local hit = {}
+			-- (struck, not hit: a table named hit hid the hit() function and every zap errored, autotest 2026-12-10)
+			local struck = {}
 			local from = t.muzzle
 			for _ = 1, stats.Chains do
-				hit[current] = true
-				local to = current.position + Vector3.new(0, current.stats.Size * 0.6, 0)
+				struck[current] = true
+				local to = EnemyService.Aim(current, 0.6)
 				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
-				EnemyService.Damage(current, stats.Damage, nil, true, nil, from, t)
+				hit(t, current, stats.Damage, true, from)
 				from = to
 				local nextOne = nil
-				for _, e in EnemyService.TowerTargets(current.position, 14) do
-					if not hit[e] then
+				for _, e in EnemyService.TowerTargets(current.position, 14, t.type) do
+					if not struck[e] then
 						nextOne = e
 						break
 					end
@@ -1376,13 +1554,13 @@ local function shoot(t, now, model)
 		local shot = Config.TowerShots.Ballista
 		for i, from in muzzles do
 			task.delay((i - 1) * 0.25, function()
-				local aim = target.position + Vector3.new(0, target.stats.Size * 0.6, 0)
+				local aim = EnemyService.Aim(target, 0.6)
 				local travel = math.max((aim - from).Magnitude / shot.Speed, shot.MinFlight or 0)
 				Remotes.CombatFx:FireAllClients("TowerShot", from, model, "Ballista", i, aim, shot.WindUp, travel)
 				task.delay(shot.WindUp + travel, function()
 					local flat = Vector3.new(target.position.X - t.position.X, 0, target.position.Z - t.position.Z)
 					if target.health and target.health > 0 and flat.Magnitude <= stats.Range then
-						EnemyService.Damage(target, damage, nil, true, nil, t.position, t)
+						hit(t, target, damage, true, t.position)
 						-- (a heavy hit: a 60 ms hit-stop, Ballista only; the anim work's rock-back is the knock)
 						EnemyService.HitStop(target, 0.06)
 					end
@@ -1557,7 +1735,7 @@ function TowerService.HurtWall(t, amount)
 end
 
 local function wallStats(t)
-	return Config.TowerStats(t.type, t.level, t.branch)
+	return Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars)
 end
 
 function TowerService.AddWall(model, t, spot)
@@ -1647,6 +1825,7 @@ function TowerService.Start()
 		for model, t in towers do
 			if not model.Parent then
 				towers[model] = nil
+				EnemyService.Revealers[model] = nil
 				if t.wall then
 					EnemyService.Blockers[t.wall.Key] = nil
 				end

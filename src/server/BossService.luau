@@ -26,6 +26,8 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local BossService = {}
+BossService.ExtraJobs = {} -- functions (boss, now) -> walk share, run every frame for every boss
+BossService.OnClear = {} -- functions called when a run ends or restarts
 
 local TELL = Color3.fromRGB(255, 90, 60)
 local HEAT = Color3.fromRGB(255, 150, 50)
@@ -138,6 +140,9 @@ local function clearList(list)
 	end
 end
 
+-- the tell drawings, for other boss jobs (RaidService): rings and lines of beads on the ground, a diamond marker
+BossService.Draw = { Bead = bead, BeadLine = beadLine, BeadRing = beadRing, Diamond = diamond, Clear = clearList }
+
 -- one line to everyone: the long version the first time in a run, then the short one
 local function say(kind, long, short, color)
 	Remotes.Notify:FireAllClients(said[kind] and short or long, color)
@@ -189,7 +194,7 @@ local function endCharge(enemy, target, broken, by)
 		return
 	end
 	local at = target:GetPivot().Position
-	Effects.Projectile(enemy.position + Vector3.new(0, enemy.stats.Size * 0.6, 0), at + Vector3.new(0, 2, 0), TELL, 2, 0.35)
+	Effects.Projectile(EnemyService.Aim(enemy, 0.6), at + Vector3.new(0, 2, 0), TELL, 2, 0.35)
 	task.delay(0.35, function()
 		if not target.Parent then
 			return
@@ -286,12 +291,12 @@ local function landRock(e, target, at, list)
 	if #blockers > 0 then
 		local who = blockers[1]
 		who.humanoid:TakeDamage(throw.BlockDamage)
-		Effects.Shockwave(at, throw.Radius * 0.6, HEAT)
+		Effects.Shockwave(at, throw.Radius * 0.6, throw.Color or HEAT)
 		Effects.Text(at + Vector3.new(0, 7, 0), "Blocked", GOOD, 1)
 		Sound.Play("Land", at)
 		return true
 	end
-	Effects.Shockwave(at, throw.Radius, HEAT)
+	Effects.Shockwave(at, throw.Radius, throw.Color or HEAT)
 	Sound.Play("Explosion", at)
 	if target.Parent then
 		TowerService.Jam(target, throw.Stun)
@@ -321,7 +326,7 @@ local function runThrow(e, now)
 		e.nextThrow = now + throw.Every
 		for i, target in t.targets do
 			local at = target:GetPivot().Position
-			Effects.Projectile(e.position + Vector3.new(0, e.stats.Size * 0.9, 0), at + Vector3.new(0, 1, 0), HEAT, 1.6, throw.Fly)
+			Effects.Projectile(EnemyService.Aim(e, 0.9), at + Vector3.new(0, 1, 0), throw.Color or HEAT, 1.6, throw.Fly)
 			local run = runToken
 			task.delay(throw.Fly, function()
 				-- (a rock already in the air still lands if the Golem falls, but not after the run is over)
@@ -347,15 +352,16 @@ local function runThrow(e, now)
 		for i, target in targets do
 			local list = {}
 			local at = target:GetPivot().Position
-			beadRing(list, at, throw.Radius, HEAT)
-			diamond(list, target, HEAT)
+			beadRing(list, at, throw.Radius, throw.Color or HEAT)
+			diamond(list, target, throw.Color or HEAT)
 			lists[i] = list
 			table.insert(names, towerName(target))
 			-- (the ring stays until the rock lands)
 		end
 		e.throw = { releaseAt = now + throw.Windup, targets = targets, lists = lists }
-		say("throw", string.format("The Golem throws magma at your %s! Stand in the circle to block it",
-			table.concat(names, " and ")), "Magma incoming: stand in the circle!", HEAT)
+		-- (the Storm Roc's lightning uses the same job with its own words and colour: Throw.Say / Short / Color)
+		say("throw", string.format(throw.Say or "The Golem throws magma at your %s! Stand in the circle to block it",
+			table.concat(names, " and ")), throw.Short or "Magma incoming: stand in the circle!", throw.Color or HEAT)
 		return 0
 	end
 	return 1
@@ -479,6 +485,10 @@ local function bossJobs(e, now)
 	if stats.Bind then
 		walk = math.min(walk, runBind(e, now))
 	end
+	-- jobs other modules add to a boss (the raid boss's Seals, RaidService): each returns how fast it walks
+	for _, job in BossService.ExtraJobs do
+		walk = math.min(walk, job(e, now))
+	end
 	return walk
 end
 
@@ -529,6 +539,9 @@ function BossService.Clear()
 	end
 	table.clear(said)
 	runToken += 1
+	for _, fn in BossService.OnClear do
+		fn()
+	end
 end
 
 return BossService

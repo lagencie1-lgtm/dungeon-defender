@@ -1,0 +1,12 @@
+{
+ "judge": "gpt-6.2-sol",
+ "reads_as_drawing": 3,
+ "clean_parts": 4,
+ "flaws": [
+  "The bow stays low and overlaps his face.",
+  "The string hand sticks out in front with an open palm.",
+  "The string looks straight and misses the drawing hand.",
+  "A visible gap opens under the bow-side sleeve.",
+  "Jagged mesh shows behind the bow grip."
+ ]
+}

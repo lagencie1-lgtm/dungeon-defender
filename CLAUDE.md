@@ -23,7 +23,9 @@ The rules that matter most for this game:
 - Hits: short hit-stop, knockback that really moves the target. Bosses never go quiet (telegraphed, chained attacks).
 - Rewards fly to the counter they are counted in; each payout shown once; one banner at a time; nothing over the hero.
 - Always show a visible next goal.
-- Money: no paid luck, no countdowns or false scarcity, kid prices, a free path to everything.
+- Money: no countdowns or false scarcity, kid prices, a free path to everything. Paid random items are allowed
+  (Lemp 2026-12-10) only with the exact odds of the next roll on screen, a visible pity count, duplicates never wasted,
+  no paid luck boosts, and PolicyService region gating (ArePaidRandomItemsRestricted players get the free path only).
 - Turn every complaint from the owner into a rule with a number that a tool checks.
 
 ## How we build

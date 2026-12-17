@@ -203,7 +203,7 @@ function Keep.Build(hub, c, ctx)
 			return
 		end
 		shownMap = mapId
-		local theme = Config.Maps[mapId] and Config.Maps[mapId].Theme
+		local theme = Config.Maps[mapId] and Config.LookOf(Config.Maps[mapId])
 		task.spawn(function()
 			local image = theme and ArtService.Image(SKY[theme], 30)
 			if image and shownMap == mapId then
@@ -229,7 +229,7 @@ function Keep.Build(hub, c, ctx)
 		ring(ctx, hub, "PadRing_" .. info.Map, at + Vector3.new(0, 0.12, 0), HubLayout.PadRadius + 0.6, CREAM, 1)
 		-- a low sign behind the pad: the map's name, below the portal so it never hides it
 		-- an upright sign on two posts behind the pad: the map's painted sky as its picture, and its name
-		local skyName = ({ Forest = "sky_forest_side", Magma = "sky_magma_side", Crystal = "sky_crystal_side" })[map.Theme]
+		local skyName = ({ Forest = "sky_forest_side", Magma = "sky_magma_side", Crystal = "sky_crystal_side" })[Config.LookOf(map)]
 		local board = sign(ctx, hub, "PadSign_" .. info.Map, at + Vector3.new(0, 4.4, -HubLayout.PadRadius - 1.2), spawnAt,
 			map.Name, skyName, map.Color, 12.5, 3.4, 72)
 		for _, side in { -1, 1 } do
@@ -322,6 +322,12 @@ function Keep.Build(hub, c, ctx)
 		piece(ctx, hub, "keep_banner", CFrame.lookAt(up, Vector3.new(c.X, up.Y, c.Z)), 7.3, nil)
 	end
 
+	-- the blacksmith at the anvil, turned to the plaza (no stand-in: he appears once his model has loaded)
+	if HubLayout.Smith then
+		local at = c + HubLayout.Smith.At
+		piece(ctx, hub, HubLayout.Smith.Model, CFrame.lookAt(at, at + (flat(c) - flat(at)).Unit), HubLayout.Smith.Height, nil)
+	end
+
 	-- the five real defenders on pedestals
 	for _, show in HubLayout.Showcase do
 		local at = c + show.At
@@ -337,9 +343,18 @@ function Keep.Build(hub, c, ctx)
 
 	-- the trophy board (MapBuilder.UpdateTrophies writes onto TrophyWall.Board.Text)
 	local trophyAt = c + HubLayout.Trophies
-	local wall = ctx.part({ Name = "TrophyWall", Size = Vector3.new(14, 10, 0.6),
-		CFrame = CFrame.lookAt(trophyAt + Vector3.new(0, 6, 0), flat(c) + Vector3.new(0, 6, 0)), Color = WOOD,
-		Material = Enum.Material.WoodPlanks, Parent = hub })
+	local boardSize = HubLayout.TrophySize
+	local boardMid = trophyAt + Vector3.new(0, HubLayout.TrophyLift + boardSize.Y / 2, 0)
+	local boardCf = CFrame.lookAt(boardMid, Vector3.new(spawnAt.X, boardMid.Y, spawnAt.Z))
+	local wall = ctx.part({ Name = "TrophyWall", Size = Vector3.new(boardSize.X, boardSize.Y, 0.6), CFrame = boardCf,
+		Color = WOOD, Material = Enum.Material.WoodPlanks, Parent = hub })
+	-- two posts carry it, so it never floats
+	local postHeight = HubLayout.TrophyLift + boardSize.Y + 0.6
+	for _, side in { -1, 1 } do
+		local post = boardCf * CFrame.new(side * (boardSize.X / 2 + 0.4), trophyAt.Y + postHeight / 2 - boardMid.Y, 0)
+		ctx.part({ Name = "TrophyPost", Size = Vector3.new(0.8, postHeight, 0.8), CFrame = post, Color = WOOD,
+			Material = Enum.Material.Wood, Parent = hub })
+	end
 	local surface = Instance.new("SurfaceGui")
 	surface.Name = "Board"
 	surface.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -354,6 +369,25 @@ function Keep.Build(hub, c, ctx)
 	text.TextColor3 = Color3.fromRGB(255, 225, 150)
 	text.Text = "TROPHIES"
 	text.Parent = surface
+
+	-- the guild board, the trophy board's twin on the other side of the tower (GuildService writes
+	-- GuildBoard.Board.Text; its prompt opens the Guild screen)
+	if HubLayout.GuildBoard then
+		local guildAt = c + HubLayout.GuildBoard
+		local guildMid = guildAt + Vector3.new(0, HubLayout.TrophyLift + boardSize.Y / 2, 0)
+		local guildCf = CFrame.lookAt(guildMid, Vector3.new(spawnAt.X, guildMid.Y, spawnAt.Z))
+		local guildWall = ctx.part({ Name = "GuildBoard", Size = Vector3.new(boardSize.X, boardSize.Y, 0.6), CFrame = guildCf,
+			Color = WOOD, Material = Enum.Material.WoodPlanks, Parent = hub })
+		for _, side in { -1, 1 } do
+			local post = guildCf * CFrame.new(side * (boardSize.X / 2 + 0.4), guildAt.Y + postHeight / 2 - guildMid.Y, 0)
+			ctx.part({ Name = "GuildPost", Size = Vector3.new(0.8, postHeight, 0.8), CFrame = post, Color = WOOD,
+				Material = Enum.Material.Wood, Parent = hub })
+		end
+		local guildSurface = surface:Clone()
+		guildSurface.Text.Text = "GUILDS"
+		guildSurface.Parent = guildWall
+		ctx.prompt(guildWall, "Guild", "Guilds", "Guild", 0)
+	end
 
 	-- walls and corner towers all round, trees and hills behind them: the skyline (no empty horizon)
 	local half = HubLayout.Size / 2

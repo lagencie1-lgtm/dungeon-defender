@@ -9,6 +9,9 @@ local SeasonService = require(script.Parent.SeasonService)
 local Store = require(ReplicatedStorage.Shared.Store)
 
 local QuestService = {}
+-- functions called with (player, kind, amount) for every quest event, whether or not it is one of today's quests
+-- (guild quests and guild points listen here: GuildService)
+QuestService.OnAdd = {}
 
 local function today()
 	return os.time() // 86400
@@ -36,10 +39,22 @@ local function questsOf(player)
 	return q
 end
 
+-- all of today's quests claimed: the quest bonus chest can be opened (Config.QuestBonus)
+local function allClaimed(q)
+	for _, quest in q.List do
+		if not quest.Claimed then
+			return false
+		end
+	end
+	return true
+end
+
 local function publish(player)
 	local q = questsOf(player)
 	if q then
-		Remotes.Quests:FireClient(player, q.List)
+		-- (second value: the bonus chest's state, "Locked", "Ready" or "Claimed")
+		local bonus = q.BonusClaimed and "Claimed" or (allClaimed(q) and "Ready" or "Locked")
+		Remotes.Quests:FireClient(player, q.List, bonus)
 		local ready = 0
 		for _, quest in q.List do
 			local info = Config.FindById(Config.Quests, quest.Id)
@@ -47,12 +62,19 @@ local function publish(player)
 				ready += 1
 			end
 		end
+		if bonus == "Ready" then
+			ready += 1
+		end
 		player:SetAttribute("QuestsReady", ready)
+		player:SetAttribute("QuestBonus", bonus)
 	end
 end
 
 -- adds progress for one player. kind is a quest Id like "Kills"
 function QuestService.Add(player, kind, amount)
+	for _, fn in QuestService.OnAdd do
+		task.spawn(fn, player, kind, amount or 1)
+	end
 	local q = questsOf(player)
 	if not q then
 		return
@@ -103,11 +125,33 @@ local function claim(player, index)
 	return true, info.Gold, info.Gems
 end
 
+local function claimBonus(player)
+	local q = questsOf(player)
+	if not q then
+		return false, "Still loading"
+	end
+	if q.BonusClaimed then
+		return false, "Already claimed today"
+	end
+	if not allClaimed(q) then
+		return false, "Finish and claim all of today's quests first"
+	end
+	q.BonusClaimed = true
+	DataService.AddGold(player, Config.QuestBonus.Gold)
+	DataService.AddGems(player, Config.QuestBonus.Gems)
+	publish(player)
+	return true, Config.QuestBonus.Gold, Config.QuestBonus.Gems
+end
+
 function QuestService.Start()
 	Remotes.ClaimQuest.OnServerInvoke = claim
+	Remotes.ClaimQuestBonus.OnServerInvoke = claimBonus
 	Remotes.GetQuests.OnServerInvoke = function(player)
 		local q = questsOf(player)
-		return q and q.List or {}
+		if not q then
+			return {}, "Locked"
+		end
+		return q.List, q.BonusClaimed and "Claimed" or (allClaimed(q) and "Ready" or "Locked")
 	end
 	table.insert(DataService.OnLoaded, function(player)
 		publish(player)

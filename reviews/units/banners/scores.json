@@ -1,0 +1,80 @@
+{
+ "rare": {
+  "model": "gpt-6.2-sol (medium)",
+  "runs": 3,
+  "parts": {
+   "pole, spike and foot": [
+    7.7,
+    0.5
+   ],
+   "cap and finial": [
+    7.0,
+    0.0
+   ],
+   "crossbar, plate, rope loops and tassels": [
+    6.3,
+    0.5
+   ],
+   "cloth and pointed foot": [
+    7.0,
+    1.0
+   ],
+   "gem emblem": [
+    8.0,
+    0.0
+   ],
+   "silver trim and fittings": [
+    6.0,
+    0.0
+   ]
+  },
+  "whole": [
+   7.0,
+   0.0
+  ],
+  "weakest": [
+   "At phone size the cloth reads more electric cyan than sky blue, so lighten the midtones and soften the saturated fold highlights while keeping the banner\u2019s compact silhouette clear of the tower.",
+   "The cloth reads as saturated cyan at phone size, so shift its midtones toward a lighter sky blue to make Rare unmistakable within the current compact silhouette.",
+   "The silver edging looks broken and bulky around the cloth\u2019s lower corners, so make it a continuous, even-width border that cleanly frames the sky-blue shape at phone size."
+  ]
+ },
+ "epic": {
+  "model": "gpt-6.2-sol (medium)",
+  "runs": 3,
+  "parts": {
+   "pole, spike and foot": [
+    8.0,
+    0.0
+   ],
+   "cap and finial": [
+    7.0,
+    0.0
+   ],
+   "crossbar, plate, rope loops and tassels": [
+    7.0,
+    0.0
+   ],
+   "cloth and pointed foot": [
+    7.0,
+    0.0
+   ],
+   "gem emblem": [
+    8.0,
+    0.0
+   ],
+   "silver trim and fittings": [
+    6.0,
+    0.0
+   ]
+  },
+  "whole": [
+   7.0,
+   0.0
+  ],
+  "weakest": [
+   "The cloth reads violet and the banner clears the tower silhouette, but the pale trim breaks into doubled edges on oblique views and crowds the gems at phone size, so use one continuous, slightly narrower silver border.",
+   "The missing scalloped silver edging beneath the rope loops flattens the banner\u2019s top edge, so restore it as three broad, bright arcs that hold up at phone size.",
+   "The banner reads violet and stays clear of the tower, but its biggest miss is the missing silver scallops along the cloth\u2019s top edge, so restore those as a clean, bold hem that reads at phone size."
+  ]
+ }
+}

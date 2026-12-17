@@ -1,0 +1,101 @@
+{
+ "label": "preview_cal3",
+ "model": "gpt-6.2-sol",
+ "calibration": {
+  "scores": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "median": 10.0,
+  "items": {
+   "calhelm.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   },
+   "calcrown.png": {
+    "scores": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "median": 10,
+    "flawless_median": true,
+    "passed": false,
+    "old_rule": true,
+    "flaws": []
+   }
+  }
+ },
+ "pieces": [
+  {
+   "png": "Moonstone_crown_preview_cal3.png",
+   "scores": [
+    9,
+    9,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": [
+    "The band slightly overhangs the head on both sides.",
+    "The crown band is slightly wider than the head."
+   ]
+  },
+  {
+   "png": "Rimewarden_crown_preview_cal3.png",
+   "scores": [
+    9,
+    10,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": [
+    "The crown band slightly overhangs the head on both sides."
+   ]
+  },
+  {
+   "png": "Suncrest_crown_preview_cal3.png",
+   "scores": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "median": 10,
+   "flawless_median": true,
+   "passed": true,
+   "old_rule": true,
+   "flaws": []
+  }
+ ]
+}

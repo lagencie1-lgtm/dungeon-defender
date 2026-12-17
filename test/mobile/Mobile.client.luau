@@ -232,6 +232,20 @@ local function check(name)
 			"missed the portal approach")
 		local dock = gui:WaitForChild("SideMenu").Root
 		assert(not dock.Dock.Visible, "phone joined with an expanded menu")
+		-- an open menu must never sit under (or over) the hero name bar (Lemp's phone, 2026-12-15)
+		dock.Dock.Visible = true
+		task.wait(0.2)
+		local hero = root:FindFirstChild("HeroStatus")
+		if hero and hero.Visible then
+			local d, h = dock.Dock, hero
+			local overlapX = math.min(d.AbsolutePosition.X + d.AbsoluteSize.X, h.AbsolutePosition.X + h.AbsoluteSize.X)
+				- math.max(d.AbsolutePosition.X, h.AbsolutePosition.X)
+			local overlapY = math.min(d.AbsolutePosition.Y + d.AbsoluteSize.Y, h.AbsolutePosition.Y + h.AbsoluteSize.Y)
+				- math.max(d.AbsolutePosition.Y, h.AbsolutePosition.Y)
+			assert(overlapX <= 0 or overlapY <= 0, "open menu overlaps the hero name bar")
+		end
+		dock.Dock.Visible = false
+		task.wait(0.1)
 		for _, item in { dock.OpenMenu, root:FindFirstChild("StartRun", true), root:FindFirstChild("PickMap", true) } do
 			readableButton(item, item:IsDescendantOf(dock) and dock or root)
 		end

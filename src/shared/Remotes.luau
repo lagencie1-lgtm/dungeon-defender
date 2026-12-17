@@ -7,13 +7,17 @@ local EVENTS = {
 	"StartWave", "HeroAttack", "HeroWhirlwind", "HeroLeap", "PlayAgain", "Notify",
 	"SetSpeed", "PickDifficulty",
 	"LootDrop", "LootPicked", "PickupLoot", "VictoryChest", "Inventory", "SeenGear",
-	"OpenPanel", "PickMap", "StartRun", "Quests", "PickMode", "Pets", "FinishTutorial", "Season", "Ping",
-	"SoundReport", "FreeFromTower",
+	"OpenPanel", "PickMap", "StartRun", "Quests", "PickMode", "Pets", "FinishTutorial", "Season", "Atlas", "Ping",
+	"SoundReport", "FreeFromTower", "Trade", "Guild",
 }
 local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "SellTower", "SetTowerTarget", "BuyItem", "EquipItem", "ClaimDaily",
 	"EquipGear", "UpgradeGear", "SalvageGear", "GetInventory", "SelectHero", "SpendPoint", "ResetPoints",
-	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason",
-	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust" }
+	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason", "ClaimAtlas", "GetAtlas", "GetRanked",
+	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust",
+	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "GetUnits", "GuildAction" }
+
+-- (added on their own lines, so the lists above stay as other branches edit them)
+table.insert(FUNCTIONS, "GetRaid") -- the Raid of the Week screen (RaidService)
 
 local Remotes = {}
 

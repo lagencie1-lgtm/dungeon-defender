@@ -168,7 +168,9 @@ MapLayouts.Magma = {
 		-- the furnace's slag run: from the end of its trough down the middle of the court into the river (listed first: the river's
 		-- own passes then lay their banks over its end, and its second cut opens it into the river). It splits
 		-- the court into a west half that watches the x = 40 lane and an east half that watches the x = 80 lane
-		{ Name = "Furnace Run", Width = 5, Joins = true, Points = { v(60, 0, -37), v(60, 0, -18) } },
+		-- (from -37 to -41, map beauty 2026-12-09: the Tripo forge's mouth sits there, and the blind judge read a gap
+		-- between it and the run as "slag that stops at a stubby doorstep")
+		{ Name = "Furnace Run", Width = 5, Joins = true, Points = { v(60, 0, -41), v(60, 0, -18) } },
 		-- the lava river cuts the whole fortress in two: four bridges
 		{ Name = "Lava River", Width = 11, Points = { v(-132, 0, -14), v(-85, 0, -10), v(-60, 0, -12), v(-35, 0, -18), v(-10, 0, -16),
 			v(14, 0, -24), v(40, 0, -22), v(60, 0, -16), v(80, 0, -18), v(132, 0, -12) } },
@@ -291,6 +293,164 @@ MapLayouts.Crystal = {
 		{ Name = "The hall spring", Why = "where the hall stream comes in from the east",
 			Grove = { { At = v(113, 0, -4), H = 15 }, { At = v(108.5, 0, 13.5), H = 9 }, { At = v(116, 0, -8), H = 6 } } },
 	},
+}
+
+-- Stormspire Cliffs (map 4, 2026-12-15), built from the Forest's ground and kit (Config.Maps Look). One sentence:
+-- a cliff road zig-zags past three walled terraces while Thunder Rocs fly straight over your walls. Every pocket the
+-- road leaves has a job: the Watch Ridge where you start (three stretches below it), the Spire Terrace in the north
+-- (the storm spire, the long open north field), the Thunder Bluff in the south-east pocket (a ring of standing stones
+-- round a build spot), the quarry by the first bend, and the stream with its one bridge in the middle.
+MapLayouts.Storm = {
+	WallOut = 1,
+	Plateaus = {
+		{ Name = "Watch Ridge", X0 = -72, X1 = -32, Z0 = -8, Z1 = 28, H = 4, Parapet = "N",
+			Stairs = { { Side = "W", At = 0.5 }, { Side = "E", At = 0.7 }, { Side = "S", At = 0.5 } } },
+		{ Name = "Old Quarry", X0 = -28, X1 = -12, Z0 = -66, Z1 = -30, H = 4, Walls = "WS", Parapet = "W",
+			Stairs = { { Side = "S", At = 0.5 } } },
+		{ Name = "Spire Terrace", X0 = 40, X1 = 68, Z0 = -58, Z1 = -12, H = 5, Round = 6,
+			Stairs = { { Side = "S", At = 0.5 }, { Side = "W", At = 0.7 } } },
+		{ Name = "Thunder Bluff", X0 = 42, X1 = 68, Z0 = 12, Z1 = 44, H = 4, Parapet = "S",
+			Stairs = { { Side = "N", At = 0.5 }, { Side = "W", At = 0.3 } } },
+		-- the portal's ledge, cut into the east cliff: the last stretch climbs to it through the arch in its west side
+		{ Name = "Portal Ledge", X0 = 92, X1 = 120, Z0 = -52, Z1 = -28, H = 4, Walls = "NS", Parapet = "NS" },
+	},
+	Border = MapOutline.Storm,
+	Channels = {
+		-- the Stormrun: rain water off the spire, down the middle of the shelf; the road crosses it once
+		{ Name = "Stormrun", Width = 7, Points = { v(2, 0, -100), v(-2, 0, -44), v(3, 0, 4), v(-1, 0, 48), v(6, 0, 100) } },
+	},
+	Masses = {},
+	Bridges = {
+		{ At = v(3, 0, 4), Along = v(1, 0, 0) }, -- the road's one crossing
+		{ At = v(0.5, 0, -20), Along = v(1, 0, 0) }, -- a hero's crossing below the quarry, towards the spire
+	},
+	Sets = {
+		{ Name = "The storm spire", Why = "the landmark: an old tower on the high terrace that the lightning keeps finding, a build spot before it",
+			Kit = {
+				{ Piece = "tower", At = v(54, 0, -48), Look = v(0, 0, 1) },
+				{ Piece = "pad", At = v(54, 0, -26), Look = v(0, 0, 1), Sink = -0.02 },
+			} },
+		{ Name = "The watch", Why = "the ridge you start on: its first build spot where you arrive, standing stones at its west end",
+			Kit = {
+				{ Piece = "pad", At = v(-52, 0, 10), Look = v(0, 0, -1), Sink = -0.02 },
+				{ Piece = "set", At = v(-64, 0, 18), Look = v(1, 0, 0) },
+			} },
+		{ Name = "The quarry", Why = "a cut stone wall on the quarry floor, a build spot over the first bend",
+			Kit = {
+				{ Piece = "wall", At = v(-20, 0, -58), Look = v(0, 0, 1) },
+				{ Piece = "pad", At = v(-20, 0, -40), Look = v(-1, 0, 0), Sink = -0.02 },
+			} },
+		{ Name = "The thunder ring", Why = "three trilithons round a build spot on the bluff: a defender there covers three stretches",
+			Kit = {
+				{ Piece = "set", At = v(55, 0, 37), Look = v(0, 0, -1) },
+				{ Piece = "set", At = v(47, 0, 22), Look = v(0.87, 0, 0.5) },
+				{ Piece = "set", At = v(63, 0, 22), Look = v(-0.87, 0, 0.5) },
+				{ Piece = "pad", At = v(55, 0, 28), Look = v(0, 0, -1), Sink = -0.02 },
+			} },
+		{ Name = "The cliff gate", Why = "the portal ledge's west side is its arch; two columns flank the portal",
+			Kit = {
+				{ Piece = "arch", At = v(91, 0, -40), Look = v(1, 0, 0), Sink = 0.9 },
+				{ Piece = "pillar", At = v(112, 0, -46.5), Look = v(-1, 0, 0) },
+				{ Piece = "pillar", At = v(112, 0, -33.5), Look = v(-1, 0, 0) },
+			} },
+		{ Name = "The mill ruin", Why = "a ruined mill on the stream's east bank, between the bridge and the south stretch",
+			Kit = {
+				{ Piece = "wall", At = v(16, 0, 30), Look = v(-1, 0, 0) },
+				{ Piece = "low", At = v(16, 0, 44), Look = v(-1, 0, 0) },
+				{ Piece = "pillar", At = v(12, 0, 20), Look = v(0, 0, 1) },
+			} },
+		-- trees in clumps, wind-bent at the cliff's edges, never one by one
+		{ Name = "The north wood", Why = "behind the first stretch, at the foot of the north cliff",
+			Grove = { { At = v(-64, 0, -76), H = 17 }, { At = v(-56, 0, -78), H = 14 }, { At = v(-72, 0, -78), H = 19 } } },
+		{ Name = "The notch wood", Why = "where the stream comes down the north cliff",
+			Grove = { { At = v(12, 0, -74), H = 16 }, { At = v(17, 0, -79), H = 13 }, { At = v(9, 0, -80), H = 18 } } },
+		{ Name = "The south wood", Why = "between the south stretch and the cliff",
+			Grove = { { At = v(-60, 0, 55), H = 17 }, { At = v(-52, 0, 57), H = 14 }, { At = v(-44, 0, 54), H = 18 } } },
+		{ Name = "The east wood", Why = "below the east cliff, beside the long climb to the portal",
+			Grove = { { At = v(95, 0, 28), H = 16 }, { At = v(97, 0, 38), H = 19 }, { At = v(94, 0, 47), H = 14 } } },
+		{ Name = "The bend wood", Why = "the corner between the first two stretches",
+			Grove = { { At = v(-96, 0, -6), H = 15 }, { At = v(-98, 0, 4), H = 18 }, { At = v(-96, 0, 14), H = 13 } } },
+	},
+	Paths = {},
+}
+
+-- Sunken Crypt (map 5, 2026-12-15), built from the Crystal Caves' ground and kit. One sentence: the road spirals in
+-- to the portal in the middle of a flooded vault, and Veiled Skeletons only show inside a Hex Lantern's light.
+-- Four burial galleries (raised, walled, one between each pair of rings), a colonnade along the flooded nave,
+-- and the round sanctum the portal stands on.
+MapLayouts.Crypt = {
+	WallOut = 3,
+	Plateaus = {
+		{ Name = "North Gallery", X0 = -40, X1 = 24, Z0 = -58, Z1 = -42, H = 4, Parapet = "NS",
+			Stairs = { { Side = "N", At = 0.3 }, { Side = "S", At = 0.7 } } },
+		{ Name = "East Gallery", X0 = 60, X1 = 76, Z0 = -34, Z1 = 30, H = 4, Parapet = "NS",
+			Stairs = { { Side = "W", At = 0.5 }, { Side = "E", At = 0.5 } } },
+		{ Name = "West Gallery", X0 = -62, X1 = -44, Z0 = -18, Z1 = 46, H = 4, Parapet = "NS",
+			Stairs = { { Side = "E", At = 0.3 }, { Side = "W", At = 0.6 } } },
+		{ Name = "South Gallery", X0 = 4, X1 = 36, Z0 = 34, Z1 = 48, H = 4, Parapet = "EW",
+			Stairs = { { Side = "N", At = 0.5 } } },
+		-- the sanctum: a round dais in the middle, the road climbs to it through the arch on its east side
+		{ Name = "Sanctum", X0 = -32, X1 = -6, Z0 = 8, Z1 = 32, H = 4, Round = 8, Walls = "NSW", Parapet = "NS" },
+	},
+	Rise = { { 0, 5 }, { 8, 10 }, { 18, 16 }, { 30, 26 }, { 38, 38 }, { 46, 50 } },
+	Border = MapOutline.Crypt,
+	Channels = {
+		-- the flooded nave: black water between the second ring and the sanctum (a hero's bridge across its middle)
+		{ Name = "Flooded Nave", Width = 7, Points = { v(-34, 0, -6), v(-10, 0, -7), v(14, 0, -5), v(34, 0, -6) } },
+	},
+	Masses = {},
+	Bridges = {
+		{ At = v(-10, 0, -7), Along = v(0, 0, 1) },
+	},
+	Sets = {
+		{ Name = "The sanctum gate", Why = "the arch the road climbs through to the portal, two columns either side of the portal",
+			Kit = {
+				{ Piece = "arch", At = v(-5, 0, 20), Look = v(1, 0, 0), Sink = 0.9 },
+				{ Piece = "pillar", At = v(-27, 0, 13), Look = v(1, 0, 0) },
+				{ Piece = "pillar", At = v(-27, 0, 27), Look = v(1, 0, 0) },
+			} },
+		{ Name = "The colonnade", Why = "columns along both banks of the flooded nave: the vault's old aisle",
+			Kit = {
+				{ Piece = "pillar", At = v(-20, 0, -17), Look = v(0, 0, 1) },
+				{ Piece = "pillar", At = v(0, 0, -17), Look = v(0, 0, 1) },
+				{ Piece = "pillar", At = v(20, 0, -17), Look = v(0, 0, 1) },
+				{ Piece = "pillar", At = v(8, 0, 5), Look = v(0, 0, -1) },
+				{ Piece = "pillar", At = v(26, 0, 5), Look = v(0, 0, -1) },
+			} },
+		{ Name = "The north gallery", Why = "where you arrive: a build spot over the outer and second ring, a burial wall at its west end",
+			Kit = {
+				{ Piece = "pad", At = v(-8, 0, -50), Look = v(0, 0, -1), Sink = -0.02 },
+				{ Piece = "wall", At = v(-32, 0, -50), Look = v(0, 0, 1) },
+				{ Piece = "low", At = v(16, 0, -50), Look = v(0, 0, 1) },
+			} },
+		{ Name = "The east gallery", Why = "a build spot in its middle over both rings, burial walls at its ends",
+			Kit = {
+				{ Piece = "pad", At = v(68, 0, -2), Look = v(-1, 0, 0), Sink = -0.02 },
+				{ Piece = "wall", At = v(68, 0, -26), Look = v(-1, 0, 0) },
+				{ Piece = "low", At = v(68, 0, 22), Look = v(-1, 0, 0) },
+			} },
+		{ Name = "The west gallery", Why = "a build spot over the west ring and the way into the sanctum, walls at both ends",
+			Kit = {
+				{ Piece = "pad", At = v(-53, 0, 14), Look = v(1, 0, 0), Sink = -0.02 },
+				{ Piece = "wall", At = v(-53, 0, -10), Look = v(1, 0, 0) },
+				{ Piece = "wall", At = v(-53, 0, 38), Look = v(1, 0, 0) },
+			} },
+		{ Name = "The south gallery", Why = "a build spot over the south ring and the last stretch",
+			Kit = {
+				{ Piece = "pad", At = v(20, 0, 41), Look = v(0, 0, -1), Sink = -0.02 },
+				{ Piece = "low", At = v(30, 0, 41), Look = v(-1, 0, 0) },
+			} },
+		-- crystals grow where water seeps through the vault's corners
+		{ Name = "The north-east seep", Why = "the vault's north-east corner",
+			Grove = { { At = v(100, 0, -80), H = 15 }, { At = v(96, 0, -76), H = 9 }, { At = v(104, 0, -74), H = 6 } } },
+		{ Name = "The south-east seep", Why = "the vault's south-east corner",
+			Grove = { { At = v(104, 0, 76), H = 14 }, { At = v(100, 0, 72), H = 8 }, { At = v(108, 0, 70), H = 5 } } },
+		{ Name = "The south-west seep", Why = "the vault's south-west corner",
+			Grove = { { At = v(-90, 0, 76), H = 16 }, { At = v(-86, 0, 72), H = 9 }, { At = v(-94, 0, 72), H = 6 } } },
+		{ Name = "The nave's end", Why = "where the flooded nave stops short of the second ring",
+			Grove = { { At = v(39, 0, -6), H = 12 }, { At = v(39, 0, -1), H = 7 }, { At = v(38, 0, -11), H = 5 } } },
+	},
+	Paths = {},
 }
 
 function MapLayouts.For(theme)

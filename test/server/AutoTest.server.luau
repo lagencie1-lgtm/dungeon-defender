@@ -114,10 +114,116 @@ step("roll items", function()
 	end
 	ItemService.VictoryChest("Hard")
 end)
+-- the 8 gear sets are sold (Lemp 2026-12-15): no piece is free, boots and amulets only with the full set for now,
+-- a Robux receipt grants once (the same PurchaseId twice = one grant), the full set brings its matching looks.
+-- Afterwards every set but Lanternwood is owned, for the look tests; Lanternwood stays for the client's gem-buy test.
+step("gear sets are sold", function()
+	local RS = game:GetService("ReplicatedStorage")
+	local GearLooks = require(RS.Shared.GearLooks)
+	local Store = require(RS.Shared.Store)
+	local StoreService = require(Server.StoreService)
+	local p = DataService.Get(player)
+	for _, slot in GearLooks.Slots do
+		for _, set in GearLooks.Sets do
+			local item = GearLooks.Find(slot.Id, set.Id)
+			assert(item and not item.Free and item.Price > 0 and item.Robux > 0, set.Id .. " " .. slot.Id .. " is free")
+			assert(Store.Products[item.Product], "no Robux product for " .. item.Product)
+			assert(p.Owned[slot.Id][set.Id] == nil, "a new player owns " .. set.Id .. " " .. slot.Id)
+		end
+	end
+	for _, set in GearLooks.Sets do
+		local outfit = Store.Skins[set.Id .. "Outfit"]
+		assert(outfit and not outfit.Free and outfit.Robux == GearLooks.SetRobux, set.Id .. " outfit is free")
+		for _, skinId in Store.SetSkins[set.Id] do
+			assert(not Store.Skins[skinId].Free, skinId .. " is still free")
+		end
+	end
+	-- a receipt for one piece, sent twice
+	local product = Store.Products.LookHelmSkinsMoonstone
+	local savedId = product.Id
+	product.Id = 999000101
+	local receipt = { PlayerId = player.UserId, ProductId = product.Id, PurchaseId = "autotest-helm-1" }
+	assert(StoreService.ProcessReceipt(receipt) == Enum.ProductPurchaseDecision.PurchaseGranted, "helm receipt not granted")
+	assert(p.Owned.HelmSkins.Moonstone == true and p.Equipped.HelmSkin == "Moonstone", "the bought helm is not owned and worn")
+	p.Owned.HelmSkins.Moonstone = nil
+	assert(StoreService.ProcessReceipt(receipt) == Enum.ProductPurchaseDecision.PurchaseGranted, "repeat receipt refused")
+	assert(p.Owned.HelmSkins.Moonstone == nil, "the same receipt granted twice")
+	product.Id = savedId
+	-- a full-set receipt: all five pieces, the outfit and the matching looks
+	local setProduct = Store.Products.SetSuncrest
+	savedId = setProduct.Id
+	setProduct.Id = 999000102
+	assert(StoreService.ProcessReceipt({ PlayerId = player.UserId, ProductId = setProduct.Id, PurchaseId = "autotest-set-1" })
+		== Enum.ProductPurchaseDecision.PurchaseGranted, "set receipt not granted")
+	setProduct.Id = savedId
+	for _, slot in GearLooks.Slots do
+		assert(p.Owned[slot.Id].Suncrest == true, "the full set missed " .. slot.Id)
+	end
+	for _, skinId in Store.SetSkins.Suncrest do
+		assert(p.Owned.Skins[skinId] == true, "the full set missed " .. skinId)
+	end
+	for _, set in GearLooks.Sets do
+		if set.Id ~= "Lanternwood" then
+			DataService.GrantSetLook(player, nil, set.Id)
+		end
+	end
+	for _, slot in GearLooks.Slots do
+		p.Equipped[slot.Field] = slot.Default
+	end
+	DataService.Publish(player)
+	StoreService.Refresh(player)
+end)
+-- (before the test reward is ready: the client compares Gems while it tries on gear looks)
+-- gem hatching and pity (Lemp 2026-12-10, paid summons): the odds on screen add up to 100, the pity hatch is a sure
+-- Legendary or better and resets the count, and gems are refused where paid random items are restricted
+step("egg odds and pity", function()
+	local PetService = require(Server.PetService)
+	for _, egg in Config.Eggs do
+		for _, pity in { false, true } do
+			local sum = 0
+			for _, c in Config.EggOdds(egg, pity) do
+				sum += c[2]
+				assert(not pity or c[2] == 0 or Config.Pets[c[1]].Rarity >= Config.EggPityRarity, "pity odds hold a low pet")
+			end
+			assert(math.abs(sum - 100) < 0.001, egg.Id .. " odds add up to " .. sum)
+		end
+	end
+	local profile = DataService.Get(player)
+	local gold, gems, restricted = profile.Gold, profile.Gems, player:GetAttribute("PaidRandomRestricted")
+	profile.Gold += 1000
+	profile.PetPity = profile.PetPity or {}
+	profile.PetPity.ForestEgg = Config.Eggs[1].PityAt - 1
+	local ok, pet = PetService.Hatch(player, "ForestEgg")
+	assert(ok, tostring(pet))
+	assert(Config.Pets[pet.kind].Rarity >= Config.EggPityRarity and pet.pity, "the pity hatch gave " .. pet.kind)
+	assert(profile.PetPity.ForestEgg == 0, "pity did not reset")
+	player:SetAttribute("PaidRandomRestricted", true)
+	profile.Gems += 1000
+	assert(not PetService.Hatch(player, "ForestEgg", "Gems"), "gems hatched in a restricted country")
+	player:SetAttribute("PaidRandomRestricted", false)
+	local done, second = PetService.Hatch(player, "ForestEgg", "Gems")
+	assert(done, "gem hatch: " .. tostring(second))
+	local expected = gems + 1000 - Config.Eggs[1].GemPrice + (pet.indexGems or 0) + (second.indexGems or 0)
+	assert(profile.Gems == expected, "gem hatch cost: " .. profile.Gems .. " gems left, expected " .. expected)
+	-- leave the save as it was (the pets the test hatched go again)
+	for i = #profile.Pets, 1, -1 do
+		if profile.Pets[i].id == pet.id or profile.Pets[i].id == second.id then
+			table.remove(profile.Pets, i)
+		end
+	end
+	profile.Gold, profile.Gems = gold, gems
+	player:SetAttribute("PaidRandomRestricted", restricted)
+	DataService.Publish(player)
+	log("pity pet", pet.kind, "gem pet", second.kind)
+end)
 player:SetAttribute("TestRewardReady", true)
 
 local function placeTowers()
 	local types = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Ranger", "Ranger" }
+	if Config.TowerOnMap("HexLantern", State.Get("Map")) then
+		-- (as a player would: lanterns along the lane where veiled monsters walk)
+		types = { "Ranger", "FlameCannon", "HexLantern", "FrostCrystal", "StormObelisk", "Ballista", "HexLantern", "Ranger" }
+	end
 	local placed = 0
 	local pts = Config.Path
 	for i = 1, #pts - 1 do
@@ -161,6 +267,8 @@ end
 local RUNS = {
 	{ "MagmaFortress", "Campaign", 120 },
 	{ "CrystalCaves", "Campaign", 120 },
+	{ "StormspireCliffs", "Campaign", 120 },
+	{ "SunkenCrypt", "Campaign", 120 },
 	{ "CursedForest", "Campaign", 90 },
 	{ "CursedForest", "BossRush", 40 },
 	{ "CursedForest", "Endless", 40 },
@@ -422,6 +530,7 @@ step("knockback can't hold a monster", function()
 	assert((boss.knockLeft or 0) == 0, "a boss got pushed by a hero")
 end)
 
+
 -- the Baby Dragon follows the test player, for the pet look check
 step("equip baby dragon", function()
 	local ArtService = require(Server.ArtService)
@@ -431,6 +540,102 @@ step("equip baby dragon", function()
 	table.insert(profile.Pets, { id = "testdragon", kind = "BabyDragon", level = 1, xp = 0, evolved = false })
 	player:SetAttribute("TestPetLocked", true) -- the test client equips it (only a client can call that remote)
 	require(Server.PetService).Equip(player, "testdragon") -- and on the server, so the runs below have a pet
+end)
+
+-- Trading (Lemp 2026-12-10, shared/Trade.luau): a trade moves every thing exactly once, a replay after a crash
+-- never copies or loses anything, and the scam guards hold. Works on stand-in saves, not the player's own.
+step("trade: atomic swap, replay, guards", function()
+	local Trade = require(game:GetService("ReplicatedStorage").Shared.Trade)
+	local function save()
+		return { Pets = {}, Items = {}, Owned = { Skins = {}, Titles = { None = true } }, Equipped = { Title = "None",
+			Skins = {} }, Gear = {}, Wins = 3 }
+	end
+	local a, b = save(), save()
+	table.insert(a.Pets, { id = "tA1", kind = "Phoenix", level = 7, xp = 3, tier = 1, starlit = true })
+	table.insert(a.Pets, { id = "tA2", kind = "Slimey", level = 1, xp = 0 })
+	table.insert(b.Items, { id = "tB1", slot = "Weapon", base = "Longsword", rarity = 5, ilvl = 20, stats = { Power = 9 },
+		plus = 2, name = "Test Blade" })
+	a.Owned.Skins.CapeRed = true
+	a.Equipped.Skins.Cape = "CapeRed"
+	-- guards: team pets, worn gear, free and pass looks can't be offered
+	a.PetTeam = { "tA2" }
+	assert(not Trade.CanOffer(a, { Kind = "Pet", Id = "tA2" }), "a team pet could be offered")
+	a.PetTeam = {}
+	b.Gear = { Weapon = "tB1" }
+	assert(not Trade.CanOffer(b, { Kind = "Item", Id = "tB1" }), "worn gear could be offered")
+	b.Gear = {}
+	assert(not Trade.CanOffer(a, { Kind = "Look", Slot = "Titles", Id = "None" }), "the free title could be offered")
+	a.Owned.Skins.CapeVIP = true
+	assert(not Trade.CanOffer(a, { Kind = "Look", Slot = "Skins", Id = "CapeVIP" }), "the VIP pass cape could be offered")
+	assert(Trade.Clean({ Kind = "Gems", Id = "x" }) == nil, "gems could be offered")
+	-- the swap: Starlit Golden Phoenix + Red Cape for a +2 Legendary blade
+	local giveA = { { Kind = "Pet", Id = "tA1" }, { Kind = "Look", Slot = "Skins", Id = "CapeRed" } }
+	local giveB = { { Kind = "Item", Id = "tB1" } }
+	for _, asset in giveA do
+		assert(Trade.CanOffer(a, asset), "can't offer " .. Trade.Key(asset))
+	end
+	local snapsA, snapsB = {}, {}
+	for _, asset in giveA do
+		table.insert(snapsA, Trade.Snapshot(a, asset))
+	end
+	for _, asset in giveB do
+		table.insert(snapsB, Trade.Snapshot(b, asset))
+	end
+	assert(Trade.CanReceive(b, snapsA, giveB) and Trade.CanReceive(a, snapsB, giveA), "can't receive")
+	assert(Trade.ApplySide(a, "T1", giveA, snapsB), "side A didn't apply")
+	-- (the server "dies" here: B's save never got the trade. B joins again and replays its side from the ledger)
+	assert(Trade.ApplySide(b, "T1", giveB, snapsA), "side B didn't replay")
+	assert(not Trade.ApplySide(b, "T1", giveB, snapsA), "a second replay applied again")
+	assert(not Trade.ApplySide(a, "T1", giveA, snapsB), "a second apply applied again")
+	local function count(list, id)
+		local n = 0
+		for _, x in list do
+			if x.id == id then
+				n += 1
+			end
+		end
+		return n
+	end
+	assert(count(a.Pets, "tA1") == 0 and count(b.Pets, "tA1") == 1, "the Phoenix is not on exactly one side")
+	assert(count(b.Items, "tB1") == 0 and count(a.Items, "tB1") == 1, "the blade is not on exactly one side")
+	assert(b.Pets[1].starlit == true and b.Pets[1].tier == 1 and b.Pets[1].level == 7, "the Phoenix lost its form or level")
+	assert(a.Owned.Skins.CapeRed == nil and b.Owned.Skins.CapeRed == true, "the cape is not on exactly one side")
+	assert(a.Equipped.Skins.Cape == nil, "the giver still wears the traded cape")
+	assert(not Trade.CanReceive(b, { Trade.Snapshot(b, { Kind = "Look", Slot = "Skins", Id = "CapeRed" }) }, {}),
+		"a look could be received twice")
+	-- a full pet bag can't take more pets
+	local full = save()
+	for i = 1, Config.PetBagSize do
+		table.insert(full.Pets, { id = "f" .. i, kind = "Slimey", level = 1, xp = 0 })
+	end
+	assert(not Trade.CanReceive(full, { { Kind = "Pet", Id = "x", Data = { id = "x", kind = "Slimey" } } }, {}),
+		"a full pet bag took a pet")
+	-- value hint: a Starlit Golden Phoenix is worth far more than one Slimey
+	assert(Trade.Balance(Trade.Value(snapsA[1]), Trade.Value(Trade.Snapshot(a, { Kind = "Pet", Id = "tA2" })))
+		== "YouGiveMore", "the value hint can't see a lopsided trade")
+	log("trade guards and replay OK")
+end)
+
+-- the Collection Book: every pet has a page, numbers are unique and never move, forms get stamped
+step("collection book", function()
+	local Collection = require(game:GetService("ReplicatedStorage").Shared.Collection)
+	for kind in Config.Pets do
+		assert(Collection.ByKey["Pet:" .. kind], kind .. " has no page in the Collection Book (add it at the END of CreatureOrder)")
+	end
+	local seen = {}
+	for _, entry in Collection.Entries do
+		local n = entry.Section .. Collection.NumberText(entry)
+		assert(not seen[n], "two pages share " .. n)
+		seen[n] = true
+	end
+	assert(Collection.ByKey["Pet:Slimey"].Number == 1 and Collection.ByKey["Pet:VoidDrake"].Number == 12,
+		"creature numbers moved (players use them)")
+	local book = { Pets = { { id = "s1", kind = "Glowbug", tier = 2, starlit = true } } }
+	local new = Collection.Scan(book)
+	assert(#new == 2 and book.Book["Pet:Glowbug"].s and book.Book["Pet:Glowbug"].r, "a Starlit Rainbow didn't stamp both forms")
+	assert(#Collection.Scan(book) == 0, "a form was stamped twice")
+	assert(Config.StarlitChance > 0 and Config.StarlitChance <= 0.01, "the Starlit chance is off")
+	log("book pages", #Collection.Entries, "stamps", Collection.Count(book.Book))
 end)
 
 -- three pets walk with the hero: the lead and two helpers (slots opened for the test)
@@ -665,6 +870,117 @@ step("tower target choice", function()
 	model:Destroy()
 	log("target choice: First, Strongest, Flying pick right")
 end)
+-- Summoned defenders (shared/Units, Lemp 2026-12-10: paid summons "better than those games"): the odds on screen add
+-- up to 100 on every banner and pity, pity summons give only what they promise and reset, featured units come more
+-- often, no unit is weaker than its plain defender, copies add stars then pay Crests, every summon pays a Crest, gem
+-- summons are refused where paid random items are restricted (Scrolls still work), the build card takes the unit
+step("summon odds, pity and stars", function()
+	local Units = require(game:GetService("ReplicatedStorage").Shared.Units)
+	local UnitService = require(Server.UnitService)
+	local traits = { Burn = true, Chill = true, Splash = true, Chain = true, Stun = true, Overcharge = true }
+	local seen = {}
+	for _, unit in Units.List do
+		assert(not seen[unit.Id], "two units named " .. unit.Id)
+		seen[unit.Id] = true
+		assert(Config.Towers[unit.Base], unit.Id .. " builds on an unknown defender")
+		assert(unit.Rarity >= 3 and unit.Rarity <= 6, unit.Id .. " has rarity " .. unit.Rarity)
+		assert(not unit.Trait or traits[unit.Trait.Kind], unit.Id .. " has an unknown trait")
+		for level, plain in Config.Towers[unit.Base].Levels do
+			local better = Units.Stats(plain, unit.Id, 1)
+			for _, k in { "Damage", "Range", "Health", "Chains", "BurnDps", "Radius", "SlowTime", "BossBonus" } do
+				assert(not plain[k] or better[k] >= plain[k] - 0.051, unit.Id .. " level " .. level .. " has less " .. k)
+			end
+			assert(not plain.Cooldown or better.Cooldown <= plain.Cooldown + 0.0051, unit.Id .. " shoots slower")
+			assert(not plain.Slow or better.Slow <= plain.Slow + 0.0051, unit.Id .. " slows less")
+			local five = Units.Stats(plain, unit.Id, 5)
+			assert((five.Damage or five.Health or 0) > (better.Damage or better.Health or 0), unit.Id .. ": stars add nothing")
+		end
+	end
+	for _, banner in Units.Banners do
+		for _, id in banner.Featured do
+			assert(Units.ById[id], banner.Id .. " features an unknown unit " .. id)
+		end
+		for _, pity in { false, "Legend", "Mythic" } do
+			local sum = 0
+			for _, entry in Units.Odds(banner.Id, pity or nil) do
+				sum += entry[2]
+				local rarity = Units.ById[entry[1]].Rarity
+				assert(pity ~= "Legend" or entry[2] == 0 or rarity >= Units.LegendRarity, "Legendary pity holds " .. entry[1])
+				assert(pity ~= "Mythic" or entry[2] == 0 or rarity >= Units.MythicRarity, "Mythic pity holds " .. entry[1])
+			end
+			assert(math.abs(sum - 100) < 0.001, banner.Id .. " odds add up to " .. sum)
+		end
+	end
+	local function chance(bannerId, id)
+		for _, entry in Units.Odds(bannerId) do
+			if entry[1] == id then
+				return entry[2]
+			end
+		end
+		return 0
+	end
+	assert(chance("Ember", "PhoenixCannon") > chance("Ember", "StarfallRanger"), "a featured Mythic is not more likely")
+	assert(Units.LookName("VolleyRanger", "tower_ranger_l2") == "tower_ranger_l2_volleyranger", "Legendary look name")
+	assert(Units.LookName("KeenRanger", "tower_ranger_l2") == nil and Units.BannerModel("KeenRanger") == "unit_banner_rare",
+		"a Rare unit should carry the rarity banner, not its own look")
+	assert(math.abs(chance("Hall", "PhoenixCannon") - chance("Hall", "StarfallRanger")) < 1e-9, "the Hall favours a unit")
+
+	local profile = DataService.Get(player)
+	local saved = { Units = profile.Units, Squad = profile.Squad, UnitPity = profile.UnitPity, Scrolls = profile.Scrolls,
+		Crests = profile.Crests, Gems = profile.Gems, restricted = player:GetAttribute("PaidRandomRestricted") }
+	profile.Units, profile.Squad, profile.UnitPity = {}, {}, { Legend = Units.PityLegend - 1, Mythic = 0 }
+	profile.Scrolls, profile.Crests = 1, 0
+	local ok, results = UnitService.Summon(player, "Hall", 1, "Scrolls")
+	assert(ok, tostring(results))
+	assert(Units.ById[results[1].kind].Rarity >= Units.LegendRarity and results[1].pity == "Legend", "the pity summon gave " .. results[1].kind)
+	local mythic = Units.ById[results[1].kind].Rarity >= Units.MythicRarity
+	assert(profile.UnitPity.Legend == 0 and profile.UnitPity.Mythic == (mythic and 0 or 1), "pity counts after a pity summon: "
+		.. profile.UnitPity.Legend .. ", " .. profile.UnitPity.Mythic)
+	assert(profile.Scrolls == 0 and profile.Crests == Units.CrestsPerSummon, "a summon paid " .. profile.Crests .. " Crests")
+	assert(not UnitService.Summon(player, "Hall", 1, "Scrolls"), "summoned with no Scrolls left")
+	profile.UnitPity.Mythic = Units.PityMythic - 1
+	profile.Gems = Units.TenGems
+	player:SetAttribute("PaidRandomRestricted", true)
+	assert(not UnitService.Summon(player, "Hall", 10, "Gems"), "gems summoned in a restricted country")
+	player:SetAttribute("PaidRandomRestricted", false)
+	local done, ten = UnitService.Summon(player, "Frost", 10, "Gems")
+	assert(done and #ten == 10, "ten gem summons: " .. tostring(ten))
+	assert(profile.Gems == 0, "ten summons left " .. profile.Gems .. " gems")
+	assert(Units.ById[ten[1].kind].Rarity == Units.MythicRarity, "the Mythic pity summon was missing (best: " .. ten[1].kind .. ")")
+	-- copies: stars up to the top, then Crests
+	local crests, paid = profile.Crests, 0
+	local last
+	for _ = 1, Units.MaxStars + 1 do
+		last = UnitService.Give(player, "KeenRanger")
+		paid += last.crests or 0
+	end
+	assert(last.stars == Units.MaxStars and last.crests == Units.SpareCrests[3], "a spare copy at full stars paid nothing")
+	assert(paid > 0 and profile.Crests == crests + paid, "the spare copies' Crests were not added")
+	local copies = 0
+	for _, copy in profile.Units do
+		copies += copy.kind == "KeenRanger" and 1 or 0
+	end
+	assert(copies == 1, "copies of one unit were kept apart: " .. copies)
+	-- the build card: the first unit of a defender goes on it; the panel's choice sticks; a fixed-price buy works
+	assert(UnitService.SetSquad(player, "Ranger", last.id), "could not put the Keen Ranger on its card")
+	local kind, stars = UnitService.SquadUnit(player, "Ranger")
+	assert(kind == "KeenRanger" and stars == Units.MaxStars, "the Ranger card builds " .. tostring(kind))
+	assert(player:GetAttribute("Squad_Ranger") == "KeenRanger", "the build bar was not told")
+	assert(not UnitService.SetSquad(player, "Ballista", last.id), "a Ranger unit went on the Ballista card")
+	profile.Crests = Units.CrestPrice[6]
+	assert(UnitService.Buy(player, "WinterHeart", "Crests") and profile.Crests == 0, "a Crest buy failed")
+	log("summons: pity", results[1].kind, "ten best", ten[1].kind, "card", kind, stars)
+	-- leave the save as it was
+	for k, v in saved do
+		if k ~= "restricted" then
+			profile[k] = v
+		end
+	end
+	player:SetAttribute("PaidRandomRestricted", saved.restricted)
+	DataService.Publish(player)
+	UnitService.Publish(player)
+end)
+
 -- (on the placed defenders, once, right after placeTowers in the first run below)
 local targetsChecked = false
 local function checkTargets()
@@ -723,6 +1039,105 @@ step("gear sets and auto-salvage", function()
 	assert(not kept and profile.Scrap > scrapBefore, "a weaker Common wasn't auto-salvaged")
 end)
 
+-- The loot hunt (shared/Loot, core loop blind test 2026-12-10): the +level moves with the slot, the bad-luck shield,
+-- the named Legendary hunt with its book and next goal, awakening by merging copies, the worn effects, the reroll forge.
+step("loot hunt", function()
+	local Loot = require(game:GetService("ReplicatedStorage").Shared.Loot)
+	local Items = require(game:GetService("ReplicatedStorage").Shared.Items)
+	local profile = DataService.Get(player)
+	local savedGear, savedGold, savedScrap = table.clone(profile.Gear), profile.Gold, profile.Scrap
+	local added = {}
+	local function give(item)
+		table.insert(profile.Items, item)
+		table.insert(added, item)
+		return item
+	end
+	-- 1. the +level moves with the slot: a +5 helmet swapped for a +0 one gives the new one the +5
+	local old = give(ItemService.Roll(10, 1, 2, "Helmet"))
+	local new = give(ItemService.Roll(12, 1, 2, "Helmet"))
+	old.plus, new.plus = 5, 0
+	profile.Gear.Helmet = old.id
+	local ok, moved = ItemService.Equip(player, new.id)
+	log("loot hunt: +level carry", ok, moved, "new", new.plus, "old", old.plus)
+	assert(ok and new.plus == 5 and old.plus == 0 and moved == 5, "the +level didn't move to the new item")
+
+	-- 2. the bad-luck shield: after Loot.BadLuckRuns dry runs the chest beats what is worn in the weakest slot
+	for _, slot in Items.Slots do
+		local item = give(ItemService.Roll(30, 1, 3, slot))
+		profile.Gear[slot] = item.id
+	end
+	profile.DryRuns = Loot.BadLuckRuns
+	local chest = ItemService.ChestItem(player, 25, 1)
+	local worn = nil
+	for _, item in profile.Items do
+		if item.id == profile.Gear[chest.slot] then
+			worn = item
+		end
+	end
+	log("loot hunt: shield chest", chest.slot, math.floor(Items.BaseMight(chest)), "vs worn", math.floor(Items.BaseMight(worn)),
+		"dry runs now", profile.DryRuns)
+	assert(Items.BaseMight(chest) >= Items.BaseMight(worn) * Loot.BadLuckMargin * 0.999, "the shield chest is no upgrade")
+	assert(profile.DryRuns == 0, "the shield didn't reset the dry runs")
+
+	-- 3. the hunt: Normal on the Cursed Forest brings the Bramblehide Boots by win Loot.NamedSureBy at the latest
+	profile.NamedFound, profile.Hunt = {}, {}
+	local count = #profile.Items
+	for _ = 1, Loot.NamedSureBy do
+		ItemService.RunEnded(player, true, "CursedForest", "Normal", true, 25)
+		if profile.NamedFound.Bramblehide then
+			break
+		end
+	end
+	local boots = nil
+	for _, item in profile.Items do
+		if item.named == "Bramblehide" then
+			boots = item
+			table.insert(added, item)
+		end
+	end
+	local book = game:GetService("HttpService"):JSONDecode(player:GetAttribute("LegendsBook") or "{}")
+	local goal = player:GetAttribute("NextGoal") or ""
+	log("loot hunt: named found", profile.NamedFound.Bramblehide, boots and boots.name, "book", book.found and book.found.Bramblehide,
+		"items", count, "->", #profile.Items, "next goal:", goal)
+	assert(boots and boots.rarity == 5 and boots.slot == "Boots", "the Bramblehide Boots didn't drop by win " .. Loot.NamedSureBy)
+	assert(book.found and book.found.Bramblehide, "the Legends book doesn't show the boots")
+	assert(goal ~= "", "no next goal after the run")
+
+	-- 4. awakening: a copy at a higher level merges into the boots (one step, higher numbers), no second pair
+	local before, ilvl = #profile.Items, boots.ilvl
+	assert(ItemService.AddForTest(player, ItemService.RollNamed("Bramblehide", ilvl + 20)), "the copy wasn't taken")
+	log("loot hunt: merge", "items", before, "->", #profile.Items, "awaken", boots.awaken, "item level", ilvl, "->", boots.ilvl)
+	assert(#profile.Items == before and boots.awaken == 1 and boots.ilvl == ilvl + 20, "the copy didn't merge and awaken")
+
+	-- 5. the effect is worn: "Perks" names the boots
+	assert(ItemService.Equip(player, boots.id), "couldn't wear the boots")
+	log("loot hunt: perks", player:GetAttribute("Perks"))
+	assert(string.find(player:GetAttribute("Perks") or "", "Bramblehide:1", 1, true), "the boots' effect isn't on the hero")
+
+	-- 6. the reroll forge: pay, 3 rolls, keep the second; the old numbers are one of the choices
+	profile.Gold, profile.Scrap = 100000, 1000
+	local gold = profile.Gold
+	local okRoll, options = ItemService.Reroll(player, boots.id)
+	assert(okRoll and type(options) == "table" and #options == Loot.RerollOptions, "the forge gave no rolls")
+	local again, same = ItemService.Reroll(player, boots.id)
+	assert(again and same == options and profile.Gold == gold - Loot.RerollCost({ rarity = 5, rerolls = 0 }),
+		"a second tap charged again")
+	local picked = ItemService.PickReroll(player, boots.id, 2)
+	log("loot hunt: reroll paid", gold - profile.Gold, "picked", picked, "stats now", boots.stats.Crit, boots.stats.Power)
+	assert(picked and boots.stats == options[2], "the picked roll didn't stick")
+	assert(not ItemService.PickReroll(player, boots.id, 1), "a roll was picked twice")
+
+	-- back as it was
+	for _, item in added do
+		local i = table.find(profile.Items, item)
+		if i then
+			table.remove(profile.Items, i)
+		end
+	end
+	profile.Gear, profile.Gold, profile.Scrap, profile.DryRuns = savedGear, savedGold, savedScrap, 0
+	ItemService.ApplyBonuses(player)
+end)
+
 -- The training knight in the Outpost (EnemyService.SpawnDummy): stands, never falls, doesn't hold up a wave; armor
 -- takes a bite out of every hit unless a King's Cleaver cracked it.
 step("training knight and the cleaver's crack", function()
@@ -733,8 +1148,9 @@ step("training knight and the cleaver's crack", function()
 		end
 		task.wait(0.5)
 	end
+	-- (it waits for its painted model before it stands there, GameService.PlaceTrainingKnight: up to 35 s)
 	local knight = nil
-	for _ = 1, 50 do -- (it waits for its model, up to 20 s, before it stands)
+	for _ = 1, 80 do
 		for _, e in EnemyService.GetActive() do
 			if e.stats.Dummy then
 				knight = e
@@ -746,7 +1162,7 @@ step("training knight and the cleaver's crack", function()
 		task.wait(0.5)
 	end
 	assert(knight, "no training knight in the Outpost")
-	log("training knight look:", knight.model:GetAttribute("Mesh") and "its model" or "the block fallback")
+	assert(knight.model:GetAttribute("Mesh") == true, "the training knight stands as the block stand-in, not its model")
 	assert(EnemyService.Count() == 0, "the training knight counts as an enemy of the run")
 	local before = knight.health
 	EnemyService.Damage(knight, 10, player, false, false)
@@ -767,6 +1183,15 @@ end)
 step("boss reward and meter", function()
 	local profile = DataService.Get(player)
 	profile.BossFirst, profile.BossMeter = {}, {}
+	-- (no Cleaver in the backpack yet: a copy would merge into it, shared/Loot)
+	for i = #profile.Items, 1, -1 do
+		if profile.Items[i].boss == "GoblinKing" then
+			if profile.Gear.Weapon == profile.Items[i].id then
+				profile.Gear.Weapon = nil
+			end
+			table.remove(profile.Items, i)
+		end
+	end
 	local count = #profile.Items
 	ItemService.BossReward(player, "GoblinKing", "Normal")
 	local first = profile.Items[#profile.Items]
@@ -774,12 +1199,14 @@ step("boss reward and meter", function()
 	ItemService.BossReward(player, "GoblinKing", "Normal")
 	local meter = player:GetAttribute("BossMeter_GoblinKing")
 	profile.BossMeter.GoblinKing = 7
-	local before = #profile.Items
+	local before, awakenBefore = #profile.Items, first.awaken or 0
 	ItemService.BossReward(player, "GoblinKing", "Normal")
 	log("boss reward: first", first.name, first.rarity, "stats", first.stats.Power, first.stats.Command, first.stats.Crit,
-		"meter after one more", meter, "full meter gave", #profile.Items - before, "meter now", player:GetAttribute("BossMeter_GoblinKing"))
-	assert(meter == 2 or #profile.Items > count + 1, "the meter didn't fill")
-	assert(#profile.Items == before + 1, "a full meter didn't give the reward")
+		"meter after one more", meter, "full meter: awakened", awakenBefore, "->", first.awaken, "items", before, "->", #profile.Items,
+		"meter now", player:GetAttribute("BossMeter_GoblinKing"))
+	assert(meter == 2 or (first.awaken or 0) > 0, "the meter didn't fill")
+	-- the full meter's copy merges into the Cleaver you have: one awakening step, no second Cleaver
+	assert(#profile.Items == before and (first.awaken or 0) == awakenBefore + 1, "a full meter didn't awaken the Cleaver")
 end)
 
 -- One boss, two jobs (BossService): the Goblin King winds up a charge at the nearest defender; three hero hits break
@@ -860,6 +1287,11 @@ step("golem and queen rewards", function()
 	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades" } do
 		profile.BossFirst[bossName] = nil
 		profile.BossMeter[bossName] = nil
+		for i = #profile.Items, 1, -1 do
+			if profile.Items[i].boss == bossName and profile.Gear.Weapon ~= profile.Items[i].id then
+				table.remove(profile.Items, i) -- (a copy would merge into one you have, shared/Loot)
+			end
+		end
 		local count = #profile.Items
 		ItemService.BossReward(player, bossName, "Normal")
 		local item = profile.Items[#profile.Items]
@@ -1005,6 +1437,68 @@ step("queen chain: anchor, break, free", function()
 			target:GetAttribute("Jammed") == nil, "queen weak", queen.weakUntil ~= nil and queen.weakUntil > Clock.now)
 		assert(ward.dead and queen.binding == nil and target:GetAttribute("Jammed") == nil, "four hits didn't free the defender")
 		assert(queen.weakUntil and queen.weakUntil > Clock.now, "the Queen didn't stagger")
+	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
+-- Maps 4 and 5 (2026-12-15): flyers ride over the road and the Flame Cannon can't reach them; Veiled monsters are
+-- skipped by defenders until a Hex Lantern's light shows them (and hexes them), only on the map that needs it;
+-- the Storm Roc's lightning job runs from the start
+step("flyers, veiled monsters and the Hex Lantern", function()
+	local EnemyService = bossRun("StormspireCliffs")
+	local ok, err = pcall(function()
+		local roc = EnemyService.Spawn("ThunderRoc", 1, 30)
+		task.wait(0.3)
+		local feet = roc.model:GetPivot().Position.Y - roc.position.Y
+		local forRanger = table.find(EnemyService.TowerTargets(roc.position, 3, "Ranger"), roc) ~= nil
+		local forFlame = table.find(EnemyService.TowerTargets(roc.position, 3, "FlameCannon"), roc) ~= nil
+		log("flyer: lift", roc.lift, "over the road", string.format("%.1f", feet), "ranger aims", forRanger, "flame aims", forFlame)
+		assert(roc.lift > 0 and feet > roc.lift, "the Thunder Roc doesn't fly")
+		assert(forRanger and not forFlame, "flyer targeting is wrong")
+		local placedHere = TowerService.Place(player, "HexLantern", Config.Path[2] + Vector3.new(0, 0, 12))
+		assert(not placedHere, "a Hex Lantern was built on a map without veiled monsters")
+		local storm = EnemyService.Spawn("StormRoc", 1, 0)
+		storm.stats = table.clone(storm.stats)
+		storm.stats.Throw = table.clone(storm.stats.Throw)
+		storm.stats.Throw.Range = 1000
+		storm.stats.Throw.First = 0.5
+		Clock.scale = 3
+		assert(waitFor(15, function()
+			return storm.throw ~= nil
+		end), "the Storm Roc never called lightning")
+		log("storm roc: lightning on", #storm.throw.targets, "defender(s)")
+	end)
+	endBossRun()
+	assert(ok, err)
+	EnemyService = bossRun("SunkenCrypt")
+	ok, err = pcall(function()
+		local a, b = Config.Path[1], Config.Path[2]
+		local dir = (b - a).Unit
+		local side = Vector3.new(-dir.Z, 0, dir.X)
+		local lantern
+		for _, k in { 11, -11, 14, -14 } do
+			for _, f in { 30, 40, 50 } do
+				if not lantern and TowerService.Place(player, "HexLantern", a + dir * f + side * k) then
+					lantern = a + dir * f
+				end
+			end
+		end
+		assert(lantern, "no Hex Lantern beside the crypt's first stretch")
+		local far = EnemyService.Spawn("VeiledSkeleton", 1, 140)
+		local lit = EnemyService.Spawn("VeiledSkeleton", 1, (lantern - a).Magnitude)
+		lit.stats = table.clone(lit.stats)
+		lit.stats.Speed = 0
+		task.wait(0.3)
+		local seesFar = table.find(EnemyService.TowerTargets(far.position, 3, "Ranger"), far) ~= nil
+		local seesLit = table.find(EnemyService.TowerTargets(lit.position, 3, "Ranger"), lit) ~= nil
+		log("veil: far shown", far.shown, "aimed", seesFar, "lit shown", lit.shown, "aimed", seesLit, "hex", lit.hex,
+			"far veiled attribute", far.model:GetAttribute("Veiled"))
+		assert(not far.shown and not seesFar, "a veiled monster outside the light is aimed at")
+		assert(lit.shown and seesLit and lit.hex and lit.hex > 1, "the lantern's light doesn't show or hex")
+		EnemyService.Damage(far, 1, player, false, false)
+		task.wait(0.2)
+		assert(far.shown, "a hero's hit doesn't show a veiled monster")
 	end)
 	endBossRun()
 	assert(ok, err)
@@ -1203,6 +1697,202 @@ step("rebirth and ascension", function()
 	log("ascension points", player:GetAttribute("AscensionPoints"), "rebirths", player:GetAttribute("Rebirths"))
 end)
 
+-- hero moves (src/shared/HeroMoves.luau), checked as numbers (6A: joints under 110 degrees, limbs turn the short way,
+-- sword contact within 0.07 s of the press because the server hits at once). Shoulders may reach 180 (arm overhead).
+step("hero moves: joint limits, short way, contact time", function()
+	local HeroMoves = require(game:GetService("ReplicatedStorage").Shared.HeroMoves)
+	local JOINTS = { "Root", "Waist", "Neck", "RShoulder", "RElbow", "RWrist", "LShoulder", "LElbow", "LWrist", "RHip", "RKnee",
+		"LHip", "LKnee" }
+	local problems = {}
+	for name, clip in HeroMoves.Clips do
+		local last = {}
+		-- (a keyframed clip, Tracks: each joint's keys checked in their own order, in the same key format)
+		local list = clip.Keys or {}
+		if clip.Tracks then
+			list = {}
+			for j, keys in clip.Tracks do
+				if table.find(JOINTS, j) then
+					for _, k in keys do
+						table.insert(list, { t = k[1], [j] = { k[2], k[3], k[4] } })
+					end
+				end
+			end
+			assert(type(clip.ContactAt) == "number", name .. ": a keyframed clip names its hit time (ContactAt)")
+			-- a keyed step (LStep / RStep: forward, right, up studs): a short step that never goes under the ground and
+			-- comes back home by the end of the move (the ready stance stands on the plant)
+			for _, field in { "LStep", "RStep" } do
+				local keys = clip.Tracks[field]
+				if keys then
+					for i, k in keys do
+						if math.abs(k[2] or 0) > 1.5 or math.abs(k[3] or 0) > 0.8 or (k[4] or 0) < 0 or (k[4] or 0) > 0.5 then
+							table.insert(problems, string.format("%s %s key %d steps too far (%s, %s, %s)", name, field, i,
+								tostring(k[2]), tostring(k[3]), tostring(k[4])))
+						end
+					end
+					local e = keys[#keys]
+					if math.abs(e[2] or 0) + math.abs(e[3] or 0) + math.abs(e[4] or 0) > 1e-3 or e[1] > (clip.Length or 0) - 0.05 then
+						table.insert(problems, string.format("%s %s does not come home before the move ends", name, field))
+					end
+				end
+			end
+		end
+		for i, key in list do
+			if not key.hold then
+				for _, j in JOINTS do
+					if clip.Tracks and not key[j] then
+						continue -- (each track key holds one joint)
+					end
+					local v = key[j] or { 0, 0, 0 }
+					local p = last[j] or { 0, 0, 0 }
+					for axis = 1, 3 do
+						local spin = j == "Root" and axis == 2 and name == "spin"
+						if not spin then
+							local limit = j:find("Shoulder") and 180 or 110
+							if math.abs(v[axis] or 0) > limit then
+								table.insert(problems, string.format("%s key %d %s axis %d is %d (over %d)", name, i, j, axis, v[axis], limit))
+							end
+							-- (a shoulder may swing forward from behind the back to overhead, -35 to 170 in the leap: the
+							-- keys blend as numbers, so the arm passes in front, never flips over the back)
+							local most = (j:find("Shoulder") and axis == 1) and 215 or 180
+							if math.abs((v[axis] or 0) - (p[axis] or 0)) > most then
+								table.insert(problems, string.format("%s key %d %s axis %d turns the long way", name, i, j, axis))
+							end
+						end
+					end
+					last[j] = v
+				end
+			end
+		end
+	end
+	for hero, moves in HeroMoves.Moves do
+		-- (melee only: a spell or an arrow leaves the hand later and flies)
+		if (hero == "Swordmaster" or hero == "Engineer") and type(moves.AttackReadyAt) == "table" then
+			for _, name in moves.AttackReadyAt do
+				local keys = HeroMoves.Clips[name].Keys or {}
+				local at = HeroMoves.Clips[name].ContactAt
+				if at and at > (HeroMoves.Clips[name].ContactBy or 0.07) + 1e-6 then
+					table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, at,
+						HeroMoves.Clips[name].ContactBy or 0.07))
+				end
+				-- (a clip may set ContactBy: the Swordmaster's finisher chop lands at 0.10 s so its overhead wind-up
+				-- shows, Lemp 2026-12-13; every other hit stays within 0.07)
+				local limit = HeroMoves.Clips[name].ContactBy or 0.07
+				for i, key in keys do
+					if key.hold and keys[i - 1] and keys[i - 1].t > limit + 1e-6 then
+						table.insert(problems, string.format("%s contact at %.2f s (over %.2f)", name, keys[i - 1].t, limit))
+					end
+					if key.hold then
+						break
+					end
+				end
+			end
+		end
+	end
+	assert(#problems == 0, table.concat(problems, "; "))
+end)
+
+-- Raid of the Week (shared/Raid, RaidService): every raid's boss is marked in its waves; the raid needs a Hard win;
+-- picking it sets its map and difficulty; the boss stops at its 70% mark and raises a shield; Seals (2 for a solo
+-- hero) only take hero hits; broken together the shield falls and the boss staggers; the win gives the week's
+-- first-clear chest, the track's first reward and a line on the board.
+step("raid of the week", function()
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local Raid = require(ReplicatedStorage.Shared.Raid)
+	local RaidService = require(Server.RaidService)
+	local EnemyService = require(Server.EnemyService)
+	for _, info in Raid.Rotation do
+		local marked = 0
+		for _, wave in Raid.Waves(Config.Maps[info.Map].Waves, info.Boss, info.RaidBoss) do
+			for _, group in ipairs(wave) do
+				if group.Raid then
+					marked += 1
+					assert(group.Enemy == info.RaidBoss and Config.Enemies[group.Enemy].RaidBoss, info.Id .. ": not its own raid boss")
+				end
+			end
+		end
+		assert(marked == 1, info.Id .. ": its boss is marked " .. marked .. " times")
+	end
+	local profile = DataService.Get(player)
+	local oldCleared = profile.Cleared
+	profile.Cleared = { CursedForest = { Normal = true } }
+	assert(not RaidService.Unlocked(player), "the raid is open without a Hard win")
+	profile.Cleared = { CursedForest = { Normal = true, Hard = true } }
+	assert(RaidService.Unlocked(player), "a Hard win doesn't open the raid")
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	local info = Raid.ThisWeek()
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Raid")
+	GameService.StartRun()
+	task.wait(2)
+	local ok, err = pcall(function()
+		assert(State.Get("Map") == info.Map and State.Get("Difficulty") == Raid.Difficulty,
+			"the raid didn't set its map and difficulty: " .. tostring(State.Get("Map")) .. " " .. tostring(State.Get("Difficulty")))
+		assert(State.Get("MaxWave") == #RaidService.Waves(), "MaxWave " .. tostring(State.Get("MaxWave")))
+		assert(State.Get("Gold") == Raid.StartGold, "start gold " .. tostring(State.Get("Gold")))
+		Clock.scale = 3
+		local boss = EnemyService.Spawn(info.RaidBoss, 1, 0)
+		local plain = boss.maxHealth
+		RaidService.BossSpawned(boss)
+		assert(boss.maxHealth == math.floor(plain * Raid.BossHealth), "the raid boss isn't tougher")
+		for _ = 1, 40 do
+			EnemyService.Damage(boss, boss.maxHealth * 0.05, player, false, false)
+		end
+		assert(math.abs(boss.health - boss.maxHealth * Raid.Seals.At[1]) < 1, "the boss went past its Seal mark: "
+			.. boss.health / boss.maxHealth)
+		assert(waitFor(5, function()
+			return boss.raid.set ~= nil
+		end), "no Seals came up")
+		local set = boss.raid.set
+		assert(boss.shielded and #set.seals == Raid.Seals.Min, "shielded " .. tostring(boss.shielded) .. ", seals " .. #set.seals)
+		local before = boss.health
+		EnemyService.Damage(boss, 5000, player, false, false)
+		assert(boss.health == before, "the shield let a hit through")
+		local seal = set.seals[1].ward
+		assert(not table.find(EnemyService.TowerTargets(seal.position, 3), seal), "defenders can aim at a Seal")
+		EnemyService.Damage(seal, 500, nil, false, false)
+		assert(not seal.dead and seal.health == Raid.Seals.Hits, "a defender's hit hurt a Seal")
+		for _, s in set.seals do
+			for _ = 1, Raid.Seals.Hits do
+				EnemyService.Damage(s.ward, 100, player, false, false)
+			end
+		end
+		assert(waitFor(3, function()
+			return boss.raid.set == nil
+		end), "breaking every Seal didn't end the shield")
+		log("raid seals: shield down", not boss.shielded, "weak", boss.weakUntil ~= nil and boss.weakUntil > Clock.now,
+			"next mark", boss.shieldFloor and boss.shieldFloor / boss.maxHealth)
+		assert(not boss.shielded and boss.weakUntil and boss.weakUntil > Clock.now, "the boss didn't stagger")
+		assert(boss.shieldFloor and math.abs(boss.shieldFloor / boss.maxHealth - Raid.Seals.At[2]) < 0.01, "no second mark")
+		-- the win
+		local r = RaidService._raidOf(profile)
+		r.Cleared, r.Best, r.Weeks = false, nil, 0
+		local gemsBefore = profile.Gems
+		RaidService.RunEnded(true)
+		assert(r.Cleared and r.Weeks == 1 and r.Best, "the win wasn't counted")
+		assert(profile.Owned.Titles.RaidRookie, "week 1 of the track gave no title")
+		assert(profile.Gems == gemsBefore + Raid.Chest.First.Gems, "first-clear gems " .. (profile.Gems - gemsBefore))
+		RaidService.RunEnded(true) -- (no run going: nothing happens)
+		assert(r.Weeks == 1, "a second end counted again")
+		local screen = RaidService.GetRaid(player)
+		log("raid board:", #screen.Top, "lines, first", screen.Top[1] and Raid.Time(screen.Top[1].Time), "rank", screen.Rank)
+		assert(#screen.Top >= 1 and screen.Cleared, "the board or the screen missed the win")
+		local Remotes = require(ReplicatedStorage.Shared.Remotes)
+		Remotes.OpenPanel:FireClient(player, "Raid")
+		task.wait(1)
+	end)
+	Clock.scale = 1
+	GameService.EndGame(false)
+	State.Set("Mode", "Campaign")
+	GameService.ToOutpost()
+	profile.Cleared = oldCleared
+	task.wait(2)
+	assert(ok, err)
+end)
 step("quests", function()
 	local q = DataService.Get(player).Quests
 	for _, quest in q.List do
@@ -1225,6 +1915,55 @@ step("screens and a Might style", function()
 	profile.Equipped.Skins.Aura = nil
 	require(Server.ItemService).ApplyBonuses(player)
 	log("might style worn and taken off, rank back to", player:GetAttribute("MightRank"))
+end)
+-- guilds (GuildService, in memory in Studio): make one, earn points from play, open step 1 once, claim a guild
+-- quest, open the Guild screen on the device, leave (the guild is gone with its last member)
+step("guilds", function()
+	local GuildService = require(Server.GuildService)
+	local QuestService = require(Server.QuestService)
+	local Remotes = require(game:GetService("ReplicatedStorage").Shared.Remotes)
+	local A = GuildService.Actions
+	assert(GuildService.UsesMemory, "Studio must keep guilds in memory")
+	local profile = DataService.Get(player)
+	if GuildService.GuildOf(player) then
+		assert(A.Leave(player))
+		task.wait(Config.Guild.ActionCooldown + 0.1)
+	end
+	profile.Wins = math.max(profile.Wins or 0, Config.Guild.CreateWins)
+	profile.Gold += Config.Guild.CreateGold
+	local goldBefore = profile.Gold
+	local ok, code = A.Create(player, 1, 2, 3, 4, 5)
+	assert(ok, "make: " .. tostring(code))
+	assert(profile.Gold == goldBefore - Config.Guild.CreateGold, "making a guild costs its gold once")
+	local ok2, why2 = A.Create(player, 1, 2, 3, 4, 5)
+	assert(not ok2, "a second guild while in one must fail")
+	log("guild made", code, why2)
+	QuestService.Add(player, "Waves", 10)
+	task.wait(0.2)
+	local _, v = A.Get(player)
+	assert(v.InGuild and v.Guild.Points == 10 * Config.Guild.Points.Waves, "10 waves = " .. tostring(v.Guild and v.Guild.Points))
+	GuildService.Flush(code)
+	assert(GuildService.Record(code).Points == 10 * Config.Guild.Points.Waves, "points written on flush")
+	GuildService.AddPoints(player, Config.Guild.Steps[1].At)
+	local gemsBefore = profile.Gems
+	local okStep, stepOrWhy = A.ClaimStep(player, "Now", 1)
+	assert(okStep, "step 1: " .. tostring(stepOrWhy))
+	assert(profile.Gems == gemsBefore + Config.Guild.Steps[1].Gems, "step 1 gems once")
+	assert(not A.ClaimStep(player, "Now", 1), "step 1 opens only once")
+	assert(not A.ClaimStep(player, "Now", 2), "step 2 is locked")
+	local q = profile.Guild.Quests.List[1]
+	local info = Config.FindById(Config.Guild.Quests, q.Id)
+	q.Progress = info.Goal
+	local okQ, gold, pts = A.ClaimQuest(player, 1)
+	assert(okQ and gold == info.Gold and pts == info.Points, "guild quest claim")
+	Remotes.OpenPanel:FireClient(player, "Guild")
+	task.wait(2)
+	task.wait(Config.Guild.ActionCooldown + 0.1)
+	assert(A.Leave(player), "leave")
+	assert(GuildService.GuildOf(player) == nil and GuildService.Record(code) == nil, "the last member leaving ends the guild")
+	local _, after = A.Get(player)
+	assert(not after.InGuild, "out of the guild")
+	log("guild flow ok: points, step 1, quest, leave")
 end)
 log("DONE")
 pcall(function()

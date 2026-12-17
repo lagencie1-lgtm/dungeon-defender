@@ -93,6 +93,9 @@ for _, mapId in Config.MapOrder do
 	table.sort(list)
 	log(mapId, "ground heights", table.concat(list, " "))
 	for _, kind in Config.TowerOrder do
+		if not Config.TowerOnMap(kind, mapId) then
+			continue -- (the Hex Lantern only where Veiled monsters come)
+		end
 		local placed, tries = 0, 0
 		while placed < 30 and tries < 3000 do
 			tries += 1
@@ -150,7 +153,11 @@ for _, mapId in Config.MapOrder do
 			for _, e in EnemyService.GetActive() do
 				local look = e.model:FindFirstChild("Look") or e.model
 				local at = e.model:GetPivot().Position
-				local gap = lowest(look) - groundAt(at.X, at.Z) - (e.hop or 0) -- the walking hop lifts it on purpose
+				-- (the walking hop lifts it on purpose, and a flyer rides e.lift over the road, give or take its bob)
+				local gap = lowest(look) - groundAt(at.X, at.Z) - (e.hop or 0) - (e.lift or 0)
+				if (e.lift or 0) > 0 then
+					gap = math.abs(gap) <= 0.4 and 0 or gap
+				end
 				if math.abs(gap) > math.abs(worst.enemy) then
 					worst.enemy = gap
 				end

@@ -1,0 +1,349 @@
+{
+ "Brambleguard": [
+  {
+   "head": 7,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Small light patches show inside the hood opening, and the face sits deeper on some avatars."
+   ],
+   "armor_flaws": [
+    "The shoulder wrap stands away from the torso slightly in some side views."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "The hood sits a little high and wide on some avatars."
+   ],
+   "armor_flaws": [
+    "The lower edge flares away from the torso in side and rear views."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "The hood sits a little loose around the face and neck in close side views."
+   ],
+   "armor_flaws": [
+    "The upper chest armor stands slightly away from the torso in some side views."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Cinderforge": [
+  {
+   "head": 5,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair sticks out above and behind the helmet across several avatars."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 5,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair sticks out through the top and back on several avatars",
+    "Part of the face shows beneath the visor"
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 5,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair protrudes above and behind the helmet",
+    "Part of the face shows through the visor opening"
+   ],
+   "armor_flaws": [
+    "Shoulder plates sit slightly proud on broader avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Rimewarden": [
+  {
+   "head": 5,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Visible gap under the crown on some brown-haired avatars",
+    "Crown spikes intersect the tall black hair"
+   ],
+   "armor_flaws": [
+    "Shoulder plates sit slightly away from the arms in side views"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 5,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair obscures the crown band on several avatars, leaving the points sticking out."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 4,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits too high, with visible gaps above several hairstyles",
+    "Crown appears perched behind the top of the head in side views"
+   ],
+   "armor_flaws": [
+    "Shoulder plates protrude on slimmer avatars",
+    "Chest plate stands slightly away from the torso in side views"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "head": 5,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair sticks out above and behind the helmet on several avatars",
+    "Helmet looks oversized on smaller avatars"
+   ],
+   "armor_flaws": [
+    "Shoulder plates sit slightly away from the torso on some avatars"
+   ],
+   "weapon_flaws": [
+    "The hand overlaps the guard in some front views"
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair appears above the helmet in side views",
+    "Helmet looks oversized on some avatars"
+   ],
+   "armor_flaws": [
+    "Shoulder plates sit slightly away from the torso on some avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 6,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair sticks out above and behind the helmet in side views."
+   ],
+   "armor_flaws": [
+    "Shoulder plates sit slightly wide on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "head": 8,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Helmet looks slightly oversized on some avatars",
+    "Lower rim sticks out at the neck in side views"
+   ],
+   "armor_flaws": [
+    "Shoulder edges sit slightly proud of the torso in side views"
+   ],
+   "weapon_flaws": [
+    "The grip is partly obscured in several views"
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "head_flaws": [
+    "Slightly oversized on some avatars",
+    "Small gap at the lower side rim"
+   ],
+   "armor_flaws": [
+    "Shoulder edges sit slightly proud on slimmer avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Helmet looks oversized on some avatars",
+    "Lower rim stands away from the neck in side views"
+   ],
+   "armor_flaws": [
+    "Shoulder coverage varies with torso size"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Lanternwood": [
+  {
+   "head": 6,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair sticks out above the hood in several side views.",
+    "The hood sits low over the face on one avatar."
+   ],
+   "armor_flaws": [
+    "Some side panels stand away from the torso."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Hood sits low over the forehead in row 2",
+    "Hood projects noticeably behind the head in side views"
+   ],
+   "armor_flaws": [
+    "Lower back edge projects slightly at the waist"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Hair sticks out above and behind the hood on several avatars"
+   ],
+   "armor_flaws": [
+    "The lower edge sits slightly away from the torso in side views"
+   ],
+   "weapon_flaws": [
+    "The grip slightly overlaps the hand in some front views"
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Moonstone": [
+  {
+   "head": 5,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits too high, with a visible gap on the bald avatar.",
+    "Tall hair hides the crown\u2019s lower rim."
+   ],
+   "armor_flaws": [
+    "Shoulder edges stand slightly away from the torso in side views."
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 5,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits high and looks undersized on several avatars",
+    "A gap shows under the crown on the bald avatar"
+   ],
+   "armor_flaws": [
+    "Collar and lower back edge stand away from the torso in some views"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 6,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits high on fuller hairstyles",
+    "Hair obscures the crown base on several avatars"
+   ],
+   "armor_flaws": [
+    "Lower back plate flares away from the torso on slimmer avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Suncrest": [
+  {
+   "head": 7,
+   "armor": 9,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits high on fuller hairstyles",
+    "Crown looks undersized on the bald avatar"
+   ],
+   "armor_flaws": [
+    "Shoulder plates protrude slightly on slimmer avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 6,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits high on thick hair",
+    "Crown looks too narrow on the bare head"
+   ],
+   "armor_flaws": [
+    "Shoulder plates stand slightly away from the upper arms in side views"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 5,
+   "armor": 8,
+   "weapon": 9,
+   "head_flaws": [
+    "Crown sits high on several hairstyles",
+    "Visible gap above the scalp on the bald avatar",
+    "Hair overlaps the crown rim"
+   ],
+   "armor_flaws": [
+    "Small gaps at the arm openings on some avatars"
+   ],
+   "weapon_flaws": [],
+   "model": "gpt-6.2-sol"
+  }
+ ]
+}

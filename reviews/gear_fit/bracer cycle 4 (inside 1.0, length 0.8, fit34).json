@@ -1,0 +1,679 @@
+{
+ "Rimewarden": [
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [
+    "The crown band slightly overhangs some heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper rims leave visible gaps around both forearms, especially on the bottom avatar."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 6,
+   "head_flaws": [
+    "The crown sits high and its rim looks narrow on wider heads."
+   ],
+   "armor_flaws": [
+    "The shoulder plates sit slightly away from the shoulders on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both cuffs are oversized, with visible gaps around the forearms that are widest on slimmer avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are too wide, leaving visible gaps around the forearms, especially on the last avatar."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper rims leave visible gaps around the forearms, especially on the last avatar."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are too wide on some avatars, leaving visible gaps around the forearms."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Lanternwood": [
+  {
+   "head": 10,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [
+    "The shoulder edges sit slightly proud of the torso in close views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs look too wide for the forearms, leaving visible gaps at the wrist openings."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper rims sit wide around the sleeves, leaving visible gaps in close-ups."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 8,
+   "head_flaws": [
+    "The hood opening leaves extra room around the cheeks and chin on smaller heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper rims sit wide around slimmer forearms, leaving visible gaps."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper cuffs sit slightly away from the forearms on narrower avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Cinderforge": [
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [
+    "The helmet sits tall on some avatars, and the lower rim flares away from the neck in side views."
+   ],
+   "armor_flaws": [
+    "The shoulder plates stand slightly out from the upper arms in close views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs look slightly wide around the wrists in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [
+    "The helmet sits slightly wide around the jaw on smaller avatars."
+   ],
+   "armor_flaws": [
+    "The shoulder plates stand slightly away from the narrower torsos."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings look slightly loose on slimmer arms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs sit slightly wide around the wrists in close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 8,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [],
+   "armor_flaws": [
+    "The shoulder plates overhang the shoulders on the bottom-row avatar."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs look slightly loose around the wrists in the forearm close-ups."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [
+    "The helmet looks slightly oversized on some avatars."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs sit slightly wide around the wrists."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "head": 10,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [
+    "Small gaps show under the shoulder plates in side views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs look too wide on slimmer arms, with the hands emerging near the inner edges."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 10,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 8,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [
+    "Small gaps beneath the shoulder plates in side views"
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The guards look slightly loose around slimmer forearms"
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 8,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [
+    "The helmet sticks out slightly around the jaw in side views."
+   ],
+   "armor_flaws": [
+    "The shoulder plates sit slightly away from the upper arms, leaving visible gaps from the side."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings are slightly wider than the forearms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 8,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [
+    "The helmet's lower rim sits slightly clear of the neck in profile."
+   ],
+   "armor_flaws": [
+    "The shoulder plates stand away from the upper arms on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The bracers look loose at the wrists on slimmer avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Brambleguard": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings sit slightly away from the arms in close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs sit wide around the wrists, leaving a visible gap in the forearm close-ups."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The raised forearm guard leaves a visible gap at its upper edge in the last close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper edge flares away from the forearm in the close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [
+    "The hood sits a little loose at the cheeks on some avatars."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper rims flare away from the forearms, leaving visible gaps in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Suncrest": [
+  {
+   "head": 10,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [
+    "The shoulder edges sit slightly away from the torso on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are wider than the slimmer forearms, leaving visible gaps around the wrists."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are wider than the forearms, leaving visible gaps at the rims."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [
+    "The crown base slightly overhangs some heads in profile."
+   ],
+   "armor_flaws": [
+    "The shoulder edges sit slightly proud of the body in close views."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are wide for the wrists, leaving visible gaps at the openings."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The lower rims sit wide around the wrists, leaving visible gaps in close views."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper rims stand away from the forearms on slimmer avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [
+    "Small gap between the helmet rim and neck in some side views"
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both guards sit loosely around the forearms on the bottom-row avatar, leaving visible gaps at the openings"
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 9,
+   "bracers": 7,
+   "head_flaws": [
+    "On some avatars, the visor sits close enough that the face appears to press into the eye slit."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are wider than the forearms, leaving visible gaps at the wrist openings."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both bracers sit loosely on the bottom-row avatar, with visible gaps around the forearms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Wide cuffs leave visible gaps around the wrists on some avatars."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs sit loosely around the wrists, most visibly on the last avatar."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Moonstone": [
+  {
+   "head": 10,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs sit wide around the wrists, leaving visible gaps in close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 9,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [
+    "The crown sits a little high on some heads, most visibly from the side."
+   ],
+   "armor_flaws": [
+    "The back collar stands slightly away from the neck."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The cuffs are wider than the forearms, leaving visible gaps at the openings."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [
+    "The crown rim sits slightly proud of the head in side views."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The upper openings sit slightly loose around the forearms in close-ups."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 8,
+   "head_flaws": [
+    "The crown rim overhangs slightly on some avatars."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both cuffs flare away from the wrists, leaving visible gaps in close-up."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 9,
+   "armor": 10,
+   "weapon": 10,
+   "bracers": 9,
+   "head_flaws": [
+    "The crown rim slightly overhangs the narrower heads."
+   ],
+   "armor_flaws": [],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "The wrist openings sit slightly loose on slimmer arms."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ],
+ "Calibration": [
+  {
+   "head": 5,
+   "armor": 6,
+   "weapon": 10,
+   "bracers": 5,
+   "head_flaws": [
+    "Helmet is too wide and tall, leaving excess space around and above the face on smaller heads."
+   ],
+   "armor_flaws": [
+    "Chest plate sits away from the torso at the sides, leaving visible gaps near the upper arms."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both guards are oversized and leave visible gaps around the forearms."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 8,
+   "armor": 8,
+   "weapon": 10,
+   "bracers": 7,
+   "head_flaws": [
+    "Helmet sits a little wide around the head on slimmer avatars."
+   ],
+   "armor_flaws": [
+    "Chest plate stands away from the torso at the shoulders on slimmer avatars."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both guards are wider than the forearms, leaving visible clearance around the wrists."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 6,
+   "weapon": 10,
+   "bracers": 6,
+   "head_flaws": [
+    "The helmet shell extends well past the narrower heads, leaving noticeably more room around some faces than others."
+   ],
+   "armor_flaws": [
+    "The chest plate overhangs the slimmer torsos.",
+    "The side views show gaps between the plate and the upper torso near the arm openings."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both cuffs are wider than the forearms and stick out around the wrists, especially in close-ups."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 4,
+   "armor": 6,
+   "weapon": 10,
+   "bracers": 5,
+   "head_flaws": [
+    "The avatar's face shows through the front of the helmet.",
+    "The helmet extends well past the sides of narrower heads."
+   ],
+   "armor_flaws": [
+    "The chest plate extends past the torso and stands away from it at the sides."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both guards are too wide for the forearms and stick out around the wrists."
+   ],
+   "model": "gpt-6.2-sol"
+  },
+  {
+   "head": 7,
+   "armor": 7,
+   "weapon": 10,
+   "bracers": 6,
+   "head_flaws": [
+    "The helmet sits high and leaves excess room above the face on some avatars."
+   ],
+   "armor_flaws": [
+    "The chest plate extends past the sides of narrower torsos."
+   ],
+   "weapon_flaws": [],
+   "bracers_flaws": [
+    "Both guards are wider than the forearms and overhang the wrists."
+   ],
+   "model": "gpt-6.2-sol"
+  }
+ ]
+}

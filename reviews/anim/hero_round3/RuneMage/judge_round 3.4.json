@@ -1,0 +1,50 @@
+{
+ "cast": {
+  "readability": 6,
+  "weight": 4,
+  "arc": 6,
+  "settle": 5,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, rotate the hips about 15\u00b0 back over the right leg and draw the right elbow about 25\u00b0 back and up so the staff head rises behind the right shoulder. By 0.07 s, plant the left foot half a foot-length forward, rotate the hips about 20\u00b0 toward the enemy, and bend the left knee about 15\u00b0 more over the planted foot.",
+   "At 0.07 s, lower the right upper arm about 10\u00b0 and open the right elbow about 20\u00b0 to put the shaft below the chin. Adjust the right wrist and forearm about 10\u201315\u00b0 to aim the staff head straight at the enemy. From 0.07 to 0.10 s, bring the left upper arm about 20\u00b0 forward and up, extend the left elbow about 25\u00b0, and turn the open palm toward the enemy.",
+   "Hold the thrust direction through 0.17 s. From 0.27 to 0.50 s, bend the right elbow about 30\u00b0 and lower the left upper arm about 25\u00b0 as the hips return over both feet. Ease the right forearm into the diagonal guard by 0.50 s without passing through the upright staff pose at 0.40 s."
+  ]
+ },
+ "castLeft": {
+  "readability": 3,
+  "weight": 3,
+  "arc": 3,
+  "settle": 4,
+  "match": 3,
+  "fixes": [
+   "At 0.07 s, drive the left upper arm about 30\u00b0 forward and straighten the elbow about 45\u00b0 from the current pose. Extend the hand beyond the shoulder silhouette on the phone camera and turn the palm toward the enemy with the fingers up.",
+   "From 0.03 to 0.07 s, take a short step toward the enemy with the left foot. Plant it by contact, bend the left knee about 20\u00b0 farther, and pitch the hips and chest forward about 10\u00b0. At the same time, sweep the right upper arm about 35\u00b0 back and rotate the right wrist about 30\u00b0 so the staff runs diagonally behind the torso with its lower end trailing.",
+   "From 0.07 to 0.10 s, hold the left palm on the enemy. By 0.17 s, let the chest travel another 5\u201310\u00b0 forward and the casting arm drop about 15\u00b0 at the shoulder. Ease the right wrist back toward upright and soften the left elbow over 0.17\u20130.40 s while the lead foot stays planted."
+  ]
+ },
+ "raise": {
+  "readability": 5,
+  "weight": 4,
+  "arc": 4,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "At 0.03 s, bend both knees about 25\u00b0 more, hinge the hips forward about 15\u00b0, and pitch the torso forward about 10\u00b0. Keep the feet planted and bring the staff across the thighs so the crouch reads on the phone.",
+   "Move the first overhead pose from 0.17 s to 0.07 s. Straighten both knees about 20\u00b0 out of the crouch and lift both upper arms about 40\u00b0 from their current 0.07 s positions. Turn the right forearm about 35\u00b0 outward to bring the staff across and above the hat brim, then tip the crystal end another 30\u00b0 upward by 0.17 s. Keep the left hand high and clear of the hat.",
+   "Hold the high pose through 0.50 s. At 0.60 s, lower both upper arms about 15\u00b0 and soften the knees about 5\u00b0. At 0.70 s, lower the right upper arm another 25\u00b0 and rotate the right forearm about 25\u00b0 toward an upright carry. Ease into the 0.80 s stance so the staff clears the face and the shoulders finish settling."
+  ]
+ },
+ "slam": {
+  "readability": 5,
+  "weight": 5,
+  "arc": 4,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift both upper arms another 25\u00b0 and lean the torso back 15\u00b0. Close the off hand around the shaft above the primary hand. Angle the staff head about 20\u00b0 away from the hat so the two-handed wind-up reads on the phone.",
+   "At 0.07 s, plant the staff butt on the meteor spot in front of the lead foot. Drive the hips forward, add about 25\u00b0 of hip flexion and 15\u00b0 of lead-knee bend, and pitch the shaft 15\u00b0 forward from vertical. Keep both hands on the shaft through contact.",
+   "From 0.10 to 0.17 s, keep the staff butt planted and hinge another 10\u201315\u00b0 at the hips for follow-through. From 0.27 to 0.60 s, gradually straighten the knees and torso, release the off hand as the chest rises, and guide the staff back to the one-handed ready pose by 0.70 s."
+  ]
+ }
+}

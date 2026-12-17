@@ -15,6 +15,8 @@ local DataService = require(script.Parent.DataService)
 local HeroService = require(script.Parent.HeroService)
 local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
+local AtlasService = require(script.Parent.AtlasService)
+local StoreService = require(script.Parent.StoreService)
 local State = require(script.Parent.State)
 local TowerService = require(script.Parent.TowerService)
 
@@ -52,10 +54,13 @@ DevService.Grants = {
 	{ Id = "Mana", Text = "+1000 Mana (in a run)" },
 	{ Id = "HeroLevel", Text = "Hero +1 level" },
 	{ Id = "SeasonLevel", Text = "Season pass +1 level" },
+	{ Id = "AtlasStar", Text = "Next Atlas star +100 ranked points" },
 	{ Id = "TowerKills", Text = "+250 kills, every tower" }, -- tower mastery: 2 presses = Veteran
 	{ Id = "ResetSave", Text = "Reset my save (press twice)" }, -- "ResetSaveConfirm" is the second press
 	{ Id = "PetDust", Text = "+500 Pet Dust" },
 	{ Id = "FivePets", Text = "+5 Slimey (to test fusing)" },
+	-- Roblox gives the pass maker every pass: this shows the shop and the game as a player who bought none
+	{ Id = "PassesOff", Text = "My passes off/on (see the shop as a new player)" },
 }
 
 local function grant(player, id)
@@ -91,6 +96,11 @@ local function grant(player, id)
 		HeroService.AddXp(player, Config.XpForLevel(level))
 	elseif id == "SeasonLevel" then
 		SeasonService.AddXp(player, Store.Season.XpPerLevel)
+	elseif id == "AtlasStar" then
+		local ok, why = AtlasService.DevStar(player)
+		if not ok then
+			return false, why
+		end
 	elseif id == "PetDust" then
 		PetService.AddDust(player, 500)
 	elseif id == "FivePets" then
@@ -98,6 +108,12 @@ local function grant(player, id)
 		if not ok then
 			return false, why
 		end
+	elseif id == "PassesOff" then
+		local off = not profile.DevPassesOff
+		StoreService.SetPassesOff(player, off)
+		print(("[DEV] %s turned their passes %s"):format(player.Name, off and "off" or "on"))
+		task.spawn(DataService.Save, player)
+		return true, off and "Passes off: you see the shop like a new player" or "Passes on again"
 	elseif id == "TowerKills" then
 		for _, towerType in Config.TowerOrder do
 			TowerService.AddKills(player, towerType, 250)

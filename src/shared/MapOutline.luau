@@ -35,6 +35,20 @@ MapOutline.Crystal = {
 	v(-120, 0, 84),
 }
 
+-- Stormspire Cliffs (map 4): a cliff shelf. The stream comes down a notch in the north cliff and leaves through one
+-- in the south; the portal ledge is cut into the east cliff; the goblins come round the north-west shoulder
+MapOutline.Storm = {
+	v(-120, 0, -84), v(-28, 0, -84), v(-16, 0, -88), v(16, 0, -88), v(28, 0, -84), v(100, 0, -84), v(120, 0, -64),
+	v(120, 0, -20), v(104, 0, -12), v(104, 0, 72), v(92, 0, 80), v(12, 0, 80), v(4, 0, 72), v(-4, 0, 64),
+	v(-100, 0, 64), v(-108, 0, 56), v(-108, 0, -36), v(-120, 0, -44),
+}
+
+-- Sunken Crypt (map 5): one great vault; the road spirals in from the north-west corner to the sanctum in the middle
+MapOutline.Crypt = {
+	v(-120, 0, -88), v(108, 0, -88), v(116, 0, -80), v(116, 0, 72), v(104, 0, 84), v(-88, 0, 84), v(-100, 0, 72),
+	v(-100, 0, -44), v(-120, 0, -52),
+}
+
 -- Heroes are stopped this far inside the outline (an invisible wall). The camera behind a hero who stands there and
 -- looks back into the field then stays above the first steps of the rise, so it is never pushed in
 -- (MapLayouts.CameraLine, checked by the map tour).
@@ -58,6 +72,10 @@ MapOutline.Start = {
 	Magma = { Look = v(-0.92, 0, -0.4), FirstSpot = v(9, 0, 2) },
 	-- in the great hall, looking west at the last tunnel
 	Crystal = { Look = v(-1, 0, 0), FirstSpot = v(66, 0, -20) },
+	-- on the Watch Ridge, looking north at the first two stretches; the spot covers the ridge's road on three sides
+	Storm = { Look = v(0, 0, -1), FirstSpot = v(-52, 0, 10) },
+	-- on the north gallery, looking north at the first stretch; the spot covers the outer and the second ring
+	Crypt = { Look = v(0, 0, -1), FirstSpot = v(-8, 0, -50) },
 }
 
 function MapOutline.For(theme)
@@ -83,7 +101,7 @@ function MapOutline.Outside(points, x, z)
 	return inside and -best or best
 end
 
--- the same for a map by its theme ("Forest", "Magma", "Crystal")
+-- the same for a map by its theme ("Forest", "Magma", "Crystal", "Storm", "Crypt")
 function MapOutline.OutsideOf(theme, x, z)
 	return MapOutline.Outside(MapOutline[theme], x, z)
 end

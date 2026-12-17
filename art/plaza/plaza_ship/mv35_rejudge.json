@@ -1,0 +1,24 @@
+{
+ "id": "plaza_ship",
+ "label": "mv35",
+ "scores": {
+  "phone": 7.0,
+  "shape": 6.7,
+  "paint": 6.0,
+  "fit": 8.0
+ },
+ "avg": 6.92,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "From the gameplay camera, the two sails nearly merge and crowd the deck opening. Move the smaller sail toward the bow and trim its inboard edge until there is a visible gap at phone size.",
+  "The gangplank blends into the deck and hull, weakening the cue that players can board. Add a pale landing plank and brighter caps to the two shore-end posts so the entrance is obvious at a glance.",
+  "The sailcloth looks smudged in shadow, and the gold trim has patchy highlights. Repaint both with broad, clean value shapes, keep the strongest contrast on the sail stripes and trim edges, and simplify the stitches to a few crisp marks.",
+  "From the gameplay camera, the sails crowd together and the orange gangplank blends into the deck. Rotate the moored ship slightly toward a broader side view, then give the gangplank a pale tread and a dark rim so the boarding route reads at a glance.",
+  "The main yard has a visible kink, and the pennants look chunky edge-on. Rebuild the yard as a straight tapered spar and reshape the pennants as thin ribbons with smooth waves and pointed tips.",
+  "The cream sail panels look gray in shadow, and the stern view exposes broad, nearly solid orange sail backs. Carry the stripe pattern through to the reverse faces and repaint the cloth with clean ivory highlights and warm, controlled fold shadows."
+ ]
+}

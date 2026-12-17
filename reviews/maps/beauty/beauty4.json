@@ -1,0 +1,81 @@
+{
+ "CursedForest": {
+  "mean": {
+   "ground": 4.5,
+   "landmarks": 5.5,
+   "edges": 3.0,
+   "foliage_props": 4.5,
+   "light": 4.0,
+   "colour": 4.5,
+   "readability": 4.0,
+   "overall": 4.5
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 5,
+     "landmarks": 6,
+     "edges": 3,
+     "foliage_props": 5,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 5
+    },
+    "weakest": "Edges. Picture 3 exposes the forest as a thin ring of trees surrounded by bare green terrain, making the battle feel staged on a small set.",
+    "flaws": [
+     "Picture 3, across the top and right edges. The canopy ends abruptly against a broad, nearly featureless green slope.",
+     "Pictures 2 and 4, along the fighting lane. Gold monsters and gold roadside props have similar silhouettes at phone size, and the foreground canopy crowds the right side of picture 4.",
+     "Pictures 1 and 2, beside the tower and along the first lane. Bright paving, dark cobbles, and saturated grass meet in hard seams, with the pale stone pulling attention away from the road.",
+     "Pictures 1 and 4, through the trees and across the road. Canopies, creatures, and masonry share a similar brightness, so the forest has little depth or sense of shade.",
+     "Picture 5, at the portal approach. The arch cuts across the lane from this angle, while the plain masonry and bright violet glow give the destination little identity of its own."
+    ],
+    "fixes": [
+     "Extend the forest behind the playable edge with two layers of overlapping canopy silhouettes and a low ridge. Paint the distant layer a cooler, quieter green to give the overview depth.",
+     "Clear a continuous strip of sightline along the lane. Pull back the low canopy in picture 4, mute gold roadside props, and give defenders consistent low stone footings so players can tell them from moving enemies.",
+     "Paint the road as one continuous muted earth tone with patches of worn cobble. Blend it into the verges with dirt and moss, and lower the paving brightness wherever it competes with the route.",
+     "Use cool canopy shade across most of the forest and place a few warm pools of light at the spawn and key bends. Reserve bright violet light for the portal and the stone immediately around it.",
+     "Rebuild the portal approach around a crooked, root-bound arch with broad carved stones. Shift its supports out of the road sightline so the portal opening is visible from the bend at phone size."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 5,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 4,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "Edges. In the overview, the forest reads as a ring of trees dropped onto a smooth green slope.",
+    "flaws": [
+     "Picture 3, behind the upper treeline: a broad, bare green hillside exposes the forest's abrupt cutoff. The overhead angle leaves the sky out of view.",
+     "Picture 4, along the right side of the road: a foreground canopy crowds the fight, and the yellow-green creature silhouettes blend into the roots and leaves.",
+     "Picture 2, from the lower left to the center: the road repeats the same dark cobble texture, while bright rectangular paving meets the grass in hard, straight seams.",
+     "Picture 1, around the spawn tower: the pale masonry, orange timber, lime foliage, and purple figures all compete for attention. Weak separation between sun and shade flattens the space.",
+     "Picture 5, at the portal approach: a plain gray arch and repeated paving dominate the view. The portal has a strong glow but little distinctive architecture around it."
+    ],
+    "fixes": [
+     "Extend the forest beyond the playable area with overlapping ridges and staggered stands of trees. Use darker trunks near the map and softer blue-green canopy masses in the distance.",
+     "Pull low branches and bulky props away from the lane at phone camera height. Keep the road a consistent mid-dark value and mute the planting behind enemies and defenders so their silhouettes stay distinct.",
+     "Repaint the lane as worn earth with cobblestone patches at bends and thresholds. Break up the stone-to-grass seams with chipped edges, moss, and short dirt shoulders.",
+     "Cool and darken the forest shade, then use restrained warm pools of directional light at spawn and lane bends. Reserve the strongest violet for the portal and tone down the lime canopy highlights.",
+     "Build a recognizable portal silhouette into the existing ruin with a split arch bound by thick roots, a carved keystone, and violet light catching the inner stone faces."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty4-CursedForest-hero.jpg",
+   "beauty4-CursedForest-lane1.jpg",
+   "beauty4-CursedForest-overview.jpg",
+   "beauty4-CursedForest-lane4.jpg",
+   "beauty4-CursedForest-lane7.jpg"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "tower_ballista_l1": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 6.7,
+    "framing": 5.7,
+    "shape": 5.0,
+    "colour": 7.3
+   },
+   "total": 24.7,
+   "flaws": [
+    "The thick wooden curves fill the space where the bowstring should read, making the head look like a wooden scoop. Flatten the bow arms into a shallow sweep and use a pale, taut rope to form a clean triangle with open space inside.",
+    "The gold spearhead gets swallowed by the bow in near-front views. Lengthen the spearhead and move its tip farther past the bow so it reads as the tower\u2019s signature at phone size.",
+    "The whole tower is visible, but it sits low and takes up only about half the frame\u2019s height. Tighten the crop and raise the framing so the tower fills more of the phone view while keeping the bow caps and stone base inside the frame."
+   ]
+  }
+ },
+ "tower_ballista_l2": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 7.0,
+    "shape": 5.3,
+    "colour": 7.3
+   },
+   "total": 26.6,
+   "flaws": [
+    "The bow looks canted, and the near limb swallows the stock in the gameplay view. Flatten and widen the limb arc so both gold end caps read at the same height from the front.",
+    "The loaded bolt reads as a short gold tooth at phone size, and the red fletching does more to identify it than the spearhead. Lengthen the spearhead, sharpen its silhouette, and extend it past the center cap.",
+    "The whole tower fits, but it sits low with too much empty space above it. Raise the framing and tighten the crop while leaving clearance for the bow tips and the full stone base."
+   ]
+  }
+ },
+ "tower_ballista_l3": {
+  "judge": {
+   "model": "gpt-6.2-sol (medium)",
+   "runs": 3,
+   "mean": {
+    "phone": 7.0,
+    "framing": 6.7,
+    "shape": 6.7,
+    "colour": 7.3
+   },
+   "total": 27.7,
+   "flaws": [
+    "The tower sits low in the phone frame and fills only about 60% of its width. Center the full silhouette and scale it up to about 75% of the frame width, keeping both bolt tips and the full base visible.",
+    "At the game angle, the twin launchers crowd together and the short gold bolt heads blend into the gold fittings. Widen the gap between the launchers slightly and extend each spearhead past the bow arms so both tips read in silhouette.",
+    "The brass looks pale and the wood skews orange, weakening the concept's material contrast. Deepen the wood to reddish walnut and paint warmer gold midtones with tight, bright edge highlights on the caps and spearheads."
+   ]
+  }
+ }
+}

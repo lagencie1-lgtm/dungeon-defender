@@ -1,0 +1,29 @@
+[MAPTOUR] 1797386707468 ok StormspireCliffs first spot at -52, 10: free, 10 studs from the spawn, 8 of 8 spots 1.5 studs round it free too
+[MAPTOUR] 1797386707469 ok StormspireCliffs Watch Ridge: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1797386707471 ok StormspireCliffs Old Quarry: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1797386707472 ok StormspireCliffs Spire Terrace: top 5.00..5.00 (wanted 5)
+[MAPTOUR] 1797386707474 ok StormspireCliffs Thunder Bluff: top 4.02..4.02 (wanted 4)
+[MAPTOUR] 1797386707475 ok StormspireCliffs Portal Ledge: top 3.98..4.01 (wanted 4)
+[MAPTOUR] 1797386707476 ok StormspireCliffs Stormrun: 31 of 31 spots are liquid, surface -1.29..-1.09 (Water 31)
+[MAPTOUR] 1797386707476 ok StormspireCliffs placement: 31 things in 11 sets, 0 stand alone 
+[MAPTOUR] 1797386707493 ok StormspireCliffs outline: the lane keeps 16 studs from it, 1540 spots of rise checked, least room under the camera's line 2.2 at 62, -104 (20 out, ground 16.4)
+[MAPTOUR] 1797386707494 ok StormspireCliffs lane: ground 0.00..4.00, biggest step 0.80 per 2 studs, furthest from the plan 1.50
+[MAPTOUR] 1797386707707 ok StormspireCliffs beside the lane (8.5 to 18 studs): 53% of the ground takes a defender, room for about 165
+[MAPTOUR] 1797386707707 StormspireCliffs field: A column is in the way 0%, A tree is in the way 2%, A wall is in the way 14%, Can't build on the path 21%, Can't build on water 3%, The bridge is in the way 1%, The stairs are in the way 0%, The standing stones are in the way 0%, The tower is in the way 0%, Too bumpy here 5%, Too close to another defender 1%, Too close to the edge 19%, Too close to the portal 1%, Too close to the water 1%, Too rocky here 0%, ok 31%
+[MAPTOUR] 1797386718533 StormspireCliffs budget: 1639 parts, 649 mesh parts
+[MAPTOUR] 1797386718533 StormspireCliffs tall pieces: keep_field_ruin 2, map_forest_outcrop 4, mapkit_arch_forest 3, mapkit_face_forest 47, mapkit_pillar_forest 3, mapkit_set_forest 4, mapkit_stairs_forest 8, mapkit_tower_forest 3, mapkit_wall_forest 2, tree_dead 21, tree_oak 27, tree_oak_b 19, tree_oak_c 17
+[MAPTOUR] 1797386720065 shot StormspireCliffs hero
+[MAPTOUR] 1797386720065 start StormspireCliffs camera looks to bearing 90 hero faces bearing 90 at -55, 7.013649940490723, 2
+[MAPTOUR] 1797386720065 sky StormspireCliffs MapSky loaded
+[MAPTOUR] 1797386722915 shot StormspireCliffs plan
+[MAPTOUR] 1797386725582 shot StormspireCliffs overview
+[MAPTOUR] 1797386728183 shot StormspireCliffs lane1
+[MAPTOUR] 1797386730849 shot StormspireCliffs lane2
+[MAPTOUR] 1797386733517 shot StormspireCliffs lane3
+[MAPTOUR] 1797386736115 shot StormspireCliffs lane4
+[MAPTOUR] 1797386738717 shot StormspireCliffs lane5
+[MAPTOUR] 1797386741448 shot StormspireCliffs lane6
+[MAPTOUR] 1797386744047 shot StormspireCliffs lane7
+[MAPTOUR] 1797386746681 DONE PASS 0 failures
+
+errors:

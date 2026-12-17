@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Store = require(ReplicatedStorage.Shared.Store)
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
 local UI_TOUR = false -- true: shoot the HUD and panels; false: the map look tours
@@ -70,8 +71,22 @@ local function verifyGearLooks()
 			and hasAccent("UpperTorso", equippedLooks.ArmorSkins.Color)
 			and hasAccent("Head", equippedLooks.HelmSkins.Color)
 	end), "weapon, armor or helm accent missing")
+	-- (2026-12-17) a set's own Tripo boot is 1-2 parts a foot and its amulet 1-2 parts on 2 cord straps; the block
+	-- boots are 3 a foot and the block amulet 4. Twice that means the old pieces were not cleared.
+	local function onFoot(side)
+		local count = 0
+		for _, part in player.Character:GetChildren() do
+			local weld = part:FindFirstChildOfClass("WeldConstraint")
+			if part.Name == "HeroBoot" and weld and weld.Part0 and weld.Part0.Name == side .. "Foot" then
+				count += 1
+			end
+		end
+		return count
+	end
 	assert(waitFor(function()
-		return partCount("HeroBoot") == 6 and partCount("HeroAmulet") == 4
+		local left, right, amulets = onFoot("Left"), onFoot("Right"), partCount("HeroAmulet")
+		partCount("HeroBoot")   -- (the physics check)
+		return left >= 1 and left <= 3 and left == right and amulets >= 3 and amulets <= 4
 	end), "missing or duplicated accessory pieces")
 	for _, slot in GearLooks.Slots do
 		assert(Remotes.EquipItem:InvokeServer(slot.Id, slot.Default))
@@ -96,6 +111,27 @@ local soundOk, soundError = pcall(function()
 end)
 log("sound check", soundOk and "OK" or ("FAILED: " .. tostring(soundError)))
 
+-- set pieces are sold (the server test left Lanternwood unowned and 1,000 gems): not wearable before buying,
+-- boots only with the full set, not enough gems for the armor, the helm bought with gems and worn
+local soldOk, soldError = pcall(function()
+	assert(waitFor(function() return player:GetAttribute("TestRewardReady") end), "test reward did not replicate")
+	local gems = player:GetAttribute("Gems")
+	assert(not Remotes.EquipItem:InvokeServer("ArmorSkins", "Lanternwood"), "wore an armor look nobody bought")
+	assert(not Remotes.EquipSkin:InvokeServer("LanternwoodOutfit"), "wore a set outfit nobody bought")
+	assert(not Remotes.BuyItem:InvokeServer("BootSkins", "Lanternwood"), "sold boots on their own")
+	local helm, armor = GearLooks.Find("HelmSkins", "Lanternwood"), GearLooks.Find("ArmorSkins", "Lanternwood")
+	assert(gems >= helm.Price and gems < armor.Price, "test gems should buy the helm but not the armor: " .. gems)
+	assert(not Remotes.BuyItem:InvokeServer("ArmorSkins", "Lanternwood"), "bought the armor without enough gems")
+	assert(player:GetAttribute("Gems") == gems, "a refused buy spent gems")
+	assert(Remotes.BuyItem:InvokeServer("HelmSkins", "Lanternwood"), "could not buy the helm with gems")
+	assert(waitFor(function()
+		return player:GetAttribute("Gems") == gems - helm.Price and player:GetAttribute("EquippedHelmSkin") == "Lanternwood"
+	end), "the helm was not paid or not worn")
+	assert(not Remotes.BuyItem:InvokeServer("HelmSkins", "Lanternwood"), "bought the same helm twice")
+	assert(Remotes.EquipItem:InvokeServer("HelmSkins", "Default"))
+end)
+log("set pieces sold", soldOk and "OK" or ("FAILED: " .. tostring(soldError)))
+
 local looksOk, looksError = pcall(verifyGearLooks)
 log("gear looks", looksOk and "OK" or ("FAILED: " .. tostring(looksError)))
 
@@ -106,6 +142,56 @@ local matchingOk, matchingError = pcall(function()
 	assert(Remotes.EquipSkin:InvokeServer("RiftkeeperPet"))
 end)
 log("matching looks", matchingOk and "OK" or ("FAILED: " .. tostring(matchingError)))
+
+-- (2026-12-16, the 48 gear-set Robux products) every set piece and full set has its product, and the Wardrobe and
+-- Shop > Skins > Outfits show Robux prices, not "Robux: soon"
+local robuxOk, robuxError = pcall(function()
+	local Store = require(ReplicatedStorage.Shared.Store)
+	local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
+	local missing = {}
+	for _, set in GearLooks.Sets do
+		if (Store.Products["Set" .. set.Id] or {}).Id == 0 then
+			table.insert(missing, "Set" .. set.Id)
+		end
+		for _, slot in GearLooks.Slots do
+			local item = GearLooks.Find(slot.Id, set.Id)
+			if item and item.Product and ((Store.Products[item.Product] or {}).Id or 0) == 0 then
+				table.insert(missing, item.Product)
+			end
+		end
+	end
+	assert(#missing == 0, #missing .. " set products without an id: " .. table.concat(missing, ", "))
+	local gui = player.PlayerGui
+	local function texts(root)
+		local soon, priced, sample = 0, 0, nil
+		for _, d in root:GetDescendants() do
+			if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Visible then
+				if d.Text == "Robux: soon" then
+					soon += 1
+				elseif d.Text:match("R%$ %d+") then
+					priced += 1
+					sample = sample or d.Text
+				end
+			end
+		end
+		return soon, priced, sample
+	end
+	gui.SideMenu.Root.Dock.Looks.Press:Fire()
+	local looks = gui:WaitForChild("LooksHud").Root.Looks
+	task.wait(1)
+	local soon, priced, sample = texts(looks)
+	log("robux labels wardrobe", "soon", soon, "priced", priced, sample)
+	looks.Visible = false
+	local shop = gui.RealmGuardiansHud:FindFirstChild("Shop", true)
+	gui.SideMenu.Root.Dock.Shop.Press:Fire()
+	shop:FindFirstChild("Skins", true).Press:Fire()
+	task.wait(1)
+	local soon2, priced2, sample2 = texts(shop)
+	log("robux labels outfits", "soon", soon2, "priced", priced2, sample2)
+	shop.Visible = false
+	assert(soon == 0 and soon2 == 0, "a set look still says Robux: soon")
+end)
+log("gear robux", robuxOk and "OK" or ("FAILED: " .. tostring(robuxError)))
 
 local previewOk, previewError = pcall(function()
 	local gui = player.PlayerGui
@@ -124,6 +210,20 @@ local previewOk, previewError = pcall(function()
 	assert(shop.AbsoluteSize.X <= screen.X and shop.AbsoluteSize.Y <= screen.Y, "shop preview layout exceeds the screen")
 	assert(figure:FindFirstChild("HeroBoot") and figure:FindFirstChild("HeroAmulet")
 		and figure:FindFirstChild("HeroWeapon"), "outfit preview is missing gear")
+	-- Try on: the outfit on the player's own hero, full screen (Lemp 2026-12-15)
+	local fullView = assert(shop.LookDisplay:FindFirstChild("FullView"), "no Try on button")
+	assert(fullView.Visible and fullView.Text == "Try on", "outfit button says " .. fullView.Text)
+	fullView.Press:Fire()
+	local viewer = assert(gui:FindFirstChild("LookViewer" .. shop.Name), "no full view").LookViewer
+	local worn = assert(waitFor(function()
+		local m = viewer.BigPreview:FindFirstChildOfClass("Model")
+		return m and m:GetAttribute("TryOn") and m
+	end), "Try on did not show the player's hero")
+	assert(worn:FindFirstChildOfClass("Humanoid") and worn:FindFirstChild("HeroWeapon"), "the try-on hero has no gear")
+	assert(viewer.AbsoluteSize.X >= workspace.CurrentCamera.ViewportSize.X * 0.95, "full view is not full screen")
+	assert(viewer.Back.AbsoluteSize.Y >= 36 and viewer.ViewerAction.AbsoluteSize.Y >= 36, "full view buttons too small")
+	viewer.Back.Press:Fire()
+	assert(not viewer.Visible and not viewer.BigPreview:FindFirstChildOfClass("Model"), "Back left the full view open")
 	shop.Visible = false
 	assert(waitFor(function() return not viewport:FindFirstChildOfClass("Model") end), "closed shop kept the preview")
 	-- the gear looks live in the Wardrobe on the Looks button now
@@ -151,6 +251,14 @@ local previewOk, previewError = pcall(function()
 		local key = assert(Remotes.GetLookPreview:InvokeServer(preview[1], preview[2]), "missing preview for " .. preview[2])
 		local model = assert(gui.ShopPreviewModels:WaitForChild(key, 5), "preview did not replicate")
 		assert(waitFor(function() return #model:GetChildren() > 0 end), "empty preview for " .. preview[2])
+	end
+	-- a themed tower skin shows each level in the full view (Lemp 2026-12-16)
+	for _, stage in Store.SkinStages(Store.Skins.RangerFrostfall) do
+		task.wait(0.2)
+		local key = assert(Remotes.GetLookPreview:InvokeServer("Skins", "RangerFrostfall", false, stage.Id),
+			"no Frostfall Ranger " .. stage.Id)
+		local model = assert(gui.ShopPreviewModels:WaitForChild(key, 5), "level preview did not replicate")
+		assert(waitFor(function() return #model:GetChildren() > 0 end), "empty Frostfall Ranger " .. stage.Id)
 	end
 
 	local gems = player:GetAttribute("Gems")
@@ -325,6 +433,21 @@ task.delay(150, function()
 	log("season level", season and season.Level, "xp", season and season.Xp)
 	log("claim season free 1", Remotes.ClaimSeason:InvokeServer(1, "Free"))
 	log("claim season paid 1 (should fail)", Remotes.ClaimSeason:InvokeServer(1, "Paid"))
+	-- Mastery Atlas and ranked season (shared/Atlas): the board, a star from the dev panel, the ladder
+	local atlas = Remotes.GetAtlas:InvokeServer()
+	local starCount = 0
+	for _, mask in (atlas and atlas.Stars or {}) do
+		starCount += mask // 1 % 2 + mask // 2 % 2 + mask // 4 % 2
+	end
+	log("atlas stars", starCount, "attribute", player:GetAttribute("AtlasStars"), "next", player:GetAttribute("AtlasNext"))
+	if devGrant then
+		log("dev atlas star", devGrant:InvokeServer("AtlasStar"))
+		log("atlas stars after dev star", player:GetAttribute("AtlasStars"), "season points", player:GetAttribute("SeasonPoints"))
+	end
+	log("claim atlas reward (fails below 5 stars)", Remotes.ClaimAtlas:InvokeServer())
+	local ranked = Remotes.GetRanked:InvokeServer()
+	log("ranked", ranked and ranked.Season, "points", ranked and ranked.Points, "bracket", ranked and ranked.Bracket,
+		"online board", ranked and ranked.Online, "top", ranked and #ranked.Top)
 end)
 task.delay(200, function()
 	log("spend ascension", Remotes.SpendAscension:InvokeServer("Power"))
@@ -599,5 +722,7 @@ task.spawn(function()
 	end
 	tour("MagmaFortress", "magma", true)
 	tour("CrystalCaves", "crystal", false)
+	tour("StormspireCliffs", "storm", false)
+	tour("SunkenCrypt", "crypt", false)
 	tour("CursedForest", "forest", false)
 end)

@@ -53,7 +53,19 @@ WHAT["mastery_veteran"] = (_BANNER[0], _BANNER[1] + "a cream star and chevron, t
                            "dented brass on the cap and the plate, dark iron at the foot")
 WHAT["mastery_champion"] = (_BANNER[0], _BANNER[1] + "a polished gold star and chevron, a bright gold trim round the "
                             "cloth, polished gold cap, ball, plate, end caps, tassels and foot, clean and new")
-STYLES = {n: os.path.join(ROOT, "art", "ref3d", n + ".png") for n in ("mastery_veteran", "mastery_champion")}
+# the summoned units' rarity banners (scripts/unit_banner_art.py): the same banner, silver, a gem emblem, a pennant foot
+WHAT["unit_banner_rare"] = (_BANNER[0].replace("a blue cloth banner", "a sky-blue cloth banner").replace(
+    "a star over a chevron", "a faceted silver gem"), "warm brown wood with painted grain and scratches, bright clear sky "
+    "blue cloth with soft folds and lighter tops of the folds, a broad polished silver trim round the cloth and its "
+    "pointed foot, twisted tan rope, a big faceted white-silver diamond gem with light upper-left facets and cool "
+    "grey-blue lower-right facets, polished silver cap, ball, plate, end caps, tassels and foot with cool highlights")
+WHAT["unit_banner_epic"] = (_BANNER[0].replace("a blue cloth banner", "a violet cloth banner").replace(
+    "a star over a chevron", "three faceted silver gems"), "warm brown wood with painted grain and scratches, rich deep "
+    "violet purple cloth with soft folds and lighter tops of the folds, a broad polished silver trim round the cloth "
+    "and its pointed foot, twisted tan rope, one big faceted white-silver gem between two small ones with pale lilac "
+    "facets, polished silver cap, ball, plate, end caps, tassels and foot with cool highlights")
+STYLES = {n: os.path.join(ROOT, "art", "ref3d", n + ".png") for n in ("mastery_veteran", "mastery_champion",
+                                                                      "unit_banner_rare", "unit_banner_epic")}
 for k in ("tree_oak_b", "tree_oak_c"):
     WHAT[k] = WHAT["tree_oak"]
 
@@ -105,9 +117,12 @@ def codex_paint(prompt, out, images):
     cmd = [find_codex(), "exec", "--skip-git-repo-check", "--sandbox", "workspace-write"]
     models = json.load(open(os.path.expanduser("~/.codex/models_cache.json"), encoding="utf-8")).get("models", [])
     slugs = [m["slug"] for m in models if m["slug"].startswith("gpt-") and "reserve" not in m["slug"]]
-    model = next((m for m in slugs if "terra" in m), slugs[0] if slugs else None)   # (gpt-6.2-sol is refused on this login)
+    # (CLAUDE.md: Codex paints with gpt-6.2-sol at medium effort, set in art/tripo/pipeline.py; CODEX_MODEL overrides)
+    model = os.environ.get("CODEX_MODEL") or ("gpt-6.2-sol" if "gpt-6.2-sol" in slugs else
+                                              next((m for m in slugs if "terra" in m), slugs[0] if slugs else None))
     if model:
-        cmd += ["-m", model]
+        cmd += ["-m", model, "-c", "model_reasoning_effort=" + os.environ.get("CODEX_EFFORT", "medium")]
+    print("painter", model, os.environ.get("CODEX_EFFORT", "medium"), flush=True)
     folder, name = os.path.dirname(out), os.path.basename(out)
     if os.path.exists(out):
         os.remove(out)

@@ -1,0 +1,33 @@
+{
+ "id": "magma_spires",
+ "label": "mv35",
+ "tris": 7936,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "shape": 7.0,
+   "paint": 6.0,
+   "fit": 8.0
+  },
+  "live": {
+   "phone": 4.0,
+   "shape": 3.0,
+   "paint": 3.3,
+   "fit": 2.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "The blunt, nearly level caps make the cluster look like a stack of stumps. Give the tallest pillar an oblique fracture and chip one shoulder off a secondary pillar so their outlines stay distinct in groups.",
+  "Soft burgundy patches muddy the broad faces, while the pale orange rims look waxy. Paint sharper breaks along the major planes, with cool charcoal in the creases and warm highlights confined to exposed edges.",
+  "The tiny lava seams disappear at phone size, and the orange caps would form a bright band when massed. Darken the crowns and concentrate the glow in one wider basal crack with a short, bright core.",
+  "The flat crowns form a regular staircase from the rear, which will look repetitive in groups. Chip one corner off the tallest crown, lean the middle pillar outward, and cut a small notch between them.",
+  "The broad burgundy shadows and soft orange wash blur the rock planes at phone size. Paint sharper value breaks along the major facets and confine the warm highlights to narrow, broken rims.",
+  "The tiny lava cracks hug the base, where neighboring rocks will hide them. Carry one clean, branching fissure a third of the way up an exposed side face and keep its glow tight to the crack."
+ ],
+ "keep": true,
+ "replaces": "the dead trees on the crater's rise"
+}

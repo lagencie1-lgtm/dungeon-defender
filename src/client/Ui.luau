@@ -209,19 +209,72 @@ end
 -- Full-screen panels on touch (Looks, Pets): Roblox's thumbstick and jump button hide while one is open, because
 -- the panel's rows reach into both bottom corners and a tap there must press the row, not walk or jump the hero
 -- (device pass "Thumbs"). They come back when the last such panel closes.
+-- On every device the Outpost's station prompts (the tap/click/X buttons over the Rewards chest, the Shop...) also
+-- hide while a panel is open: Lemp 2026-12-15, the Rewards chest's prompt sat behind the open Shop and a tap on the
+-- Shop opened the chest over it. Ui.anyPanelOpen() lets a screen that a station opens wait its turn.
 local touchHolders = {}
 function Ui.hideTouchControlsWhileOpen(panel)
-	if not Ui.isTouch then
-		return
-	end
 	local GuiService = game:GetService("GuiService")
+	local Prompts = game:GetService("ProximityPromptService")
 	local function update()
 		touchHolders[panel] = panel.Visible and panel.Parent ~= nil or nil
-		GuiService.TouchControlsEnabled = next(touchHolders) == nil
+		local open = next(touchHolders) ~= nil
+		if Ui.isTouch then
+			GuiService.TouchControlsEnabled = not open
+		end
+		Prompts.Enabled = not open
 	end
 	panel:GetPropertyChangedSignal("Visible"):Connect(update)
 	panel.AncestryChanged:Connect(update)
 	update()
+end
+
+-- true while any big screen (or the phone's open menu) is showing
+function Ui.anyPanelOpen()
+	return next(touchHolders) ~= nil
+end
+
+-- Phones: a tall panel (made for a 600+ high layout) was shrunk to fit the phone's height, so its buttons came out
+-- 12-19 px (device pass 2026-12-12). On touch its screen is scaled by the phone's width instead (fitRoot with a short
+-- mobile height) and everything under the header (the top `header` units: title, close) scrolls. The panel keeps
+-- its layout: its children move into a scrolling frame of the panel's full design height. Call after building it.
+function Ui.scrollOnTouch(panel, header)
+	if not Ui.isTouch then
+		return nil
+	end
+	local design = panel.Size.Y.Offset
+	local scroll = Ui.make("ScrollingFrame", { Name = "TouchScroll", Size = UDim2.new(1, 0, 1, -header),
+		Position = UDim2.fromOffset(0, header), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6,
+		ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(1, 0, 0, design - header),
+		ZIndex = panel.ZIndex + 1, Selectable = false })
+	-- (+1: the painted board, Ui.skin, is a sibling at the panel's own ZIndex and was drawn over the scroll,
+	-- so the touch Heroes panel showed an empty board; device pass 2026-12-12)
+	local content = Ui.make("Frame", { Name = "Content", Size = UDim2.new(1, 0, 0, design), Position = UDim2.fromOffset(0, -header),
+		BackgroundTransparency = 1, ZIndex = panel.ZIndex + 1, Parent = scroll })
+	for _, child in panel:GetChildren() do
+		if child:IsA("GuiObject") and child.Position.Y.Scale == 0 and child.Position.Y.Offset >= header then
+			child.Parent = content
+		elseif child:IsA("GuiObject") and child.Position.Y.Scale > 0 then
+			child.Parent = content -- (placed from the bottom: stays at the bottom of the full layout)
+		end
+	end
+	scroll.Parent = panel
+	local root = panel.Parent
+	local function fit()
+		local scale = root:FindFirstChildOfClass("UIScale")
+		local factor = scale and scale.Scale > 0 and scale.Scale or 1
+		local room = root.AbsoluteSize.Y / factor - 16
+		if room > 0 then
+			panel.Size = UDim2.new(panel.Size.X.Scale, panel.Size.X.Offset, 0, math.min(design, room))
+		end
+	end
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	local scale = root:FindFirstChildOfClass("UIScale")
+	if scale then
+		scale:GetPropertyChangedSignal("Scale"):Connect(fit)
+	end
+	fit()
+	return scroll
 end
 
 -- A row of tab buttons with words of different lengths: one text size for all (scaled text made "Armor" big and

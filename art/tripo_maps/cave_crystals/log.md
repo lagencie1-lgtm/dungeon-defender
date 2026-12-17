@@ -1,0 +1,5 @@
+- 2026-12-08 22:24 hero painting by gpt-6.2-sol (medium)
+- 2026-12-08 22:27 views sheet by gpt-6.2-sol (medium)
+- 2026-12-08 22:28 Tripo account 1 (tripo MCP): multiview_to_model HD v3.5-20261108, face_limit 6000, texture standard, pbr off; task 01a2578f-1766-7725-b275-3eea7df0acd9
+- 2026-12-08 22:32 model 01a25790-9738-7ab0-bbca-3227933dfecf -> mv35_tripo.glb
+- 2026-12-08 22:43 post mv35: 5966 tris, judge ['gpt-6.2-sol'] medium: {'tripo': {'phone': 8.0, 'shape': 7.0, 'paint': 7.0, 'fit': 8.0}, 'live': {'phone': 3.7, 'shape': 3.3, 'paint': 2.0, 'fit': 3.7}}, keep=True

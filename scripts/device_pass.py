@@ -5,6 +5,9 @@ each step and makes one labelled sheet per device plus an overview.
   python scripts/device_pass.py                  every device below
   python scripts/device_pass.py ipad_old xbox_4k only these
   python scripts/device_pass.py --list           the emulator's device ids found in Studio's files (to fix SIM ids)
+  python scripts/device_pass.py --plaza          the same devices in the Trading Plaza place (<key>_plaza)
+  python scripts/device_pass.py --maps45         v90's new parts: Summon, an egg hatch, the map table, a run on Map 4
+                                                 and on Map 5 (<key>_maps45)
   python scripts/device_pass.py --sheets         only remake the sheets from reviews/devices/results.json
 
 Output: reviews/devices/<key>/<step>.png, reviews/devices/<key>-sheet.jpg, reviews/devices/overview.jpg,
@@ -25,8 +28,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 OUT = os.path.join(ROOT, "reviews", "devices")
 TOOLS = os.path.join(ROOT, "tools")
-LOCK = os.path.join(TOOLS, "studio.lock")
-STEPS = ["Outpost", "Shop", "Pets", "Backpack", "Looks", "Run", "Defender", "Barricade"]
+# the one shared Studio lock on this PC (worktrees too: per-folder locks let two runs kill each other, 2026-11-29)
+LOCK = os.environ.get("HTD_STUDIO_LOCK", r"C:\Projekte\dungeon-defender\tools\studio.lock")
+if not os.path.isdir(os.path.dirname(LOCK)):
+    LOCK = os.path.join(TOOLS, "studio.lock")
+# the route (test/devices/Devices.server.luau): every side-menu screen and its tabs, the trade screens, a run
+STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Menu",
+         "Dock-Shop", "Tab-Shop-Titles", "Tab-Shop-Skins", "Tab-Shop-Robux", "Tab-Shop-Codes",
+         "Dock-Daily", "Dock-Backpack", "Dock-Heroes", "Dock-Quests", "Dock-Pets", "Dock-Season",
+         "Dock-Looks", "Tab-Looks-Codex", "Dock-Trade", "Dock-Book", "Tab-Book-Defenders", "Tab-Book-Legends",
+         "Maps", "TradeRequest", "TradeWindow", "TradeConfirm",
+         "Run", "Defender", "Barricade", "Boss", "Victory"]
+# --plaza: the same devices in the Trading Plaza place (its look and its screens; key <device>_plaza)
+# UNIT_LOOKS=1: after the Barricade, every Legendary/Mythic unit's own look at each level (3 groups x 3 levels) and the
+# Rare/Epic banners (test/devices/Devices.server.luau, Lemp 2026-12-16)
+if os.environ.get("UNIT_LOOKS") == "1":
+    i = STEPS.index("Barricade") + 1
+    STEPS[i:i] = ["UnitLooks%d-L%d" % (g, l) for g in (1, 2, 3) for l in (1, 2, 3)] + ["UnitBanners"]
+PLAZA_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Menu", "Trade", "Stall", "Dock-Shop", "Dock-Pets", "Dock-Backpack", "Dock-Book"]
+# --maps45: v90's new screens and maps (Summon, Pets with an egg hatch, Maps, Stormspire Cliffs and Sunken Crypt)
+MAPS45_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Dock-Pets", "Hatch", "Maps",
+                "Map4_Run", "Map4_Defender", "Map4_Boss", "Map4_Victory",
+                "Map5_Run", "Map5_Defender", "Map5_Boss", "Map5_Victory"]
+SUFFIX = {"plaza": " - Trading Plaza", "maps45": " - Maps 4 and 5, summon and eggs"}
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)
@@ -55,11 +79,18 @@ def take_lock():
         f.write("device pass %s" % time.strftime("%Y-%m-%dT%H:%M:%S"))
 
 
-def project(key, sim, inputs):
+def project(key, sim, inputs, plaza=False):
     """writes tools/htd-devices-<key>.project.json and builds the place"""
     marker = {"$className": "RemoteEvent",
-              "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 6}}
+              "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 4,
+                              "HoldSteps": os.environ.get("HOLD_STEPS", ""),
+                              "HoldLong": int(os.environ.get("HOLD_LONG", "100")),
+                              "UnitLooks": os.environ.get("UNIT_LOOKS") == "1"}}
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
+    if plaza == "maps45":
+        shared["Maps45Pass"] = {"$className": "Folder"}   # test/devices: the v90 route
+    elif plaza:
+        shared["PlazaPreview"] = {"$className": "Folder"}   # server/Plaza: this place is the Trading Plaza
     if inputs == "pad":
         shared["GamepadTest"] = {"$className": "Folder"}   # Gamepad.luau acts as if a controller is in use
     if inputs == "touch":
@@ -100,9 +131,20 @@ def install_plugin():
 class Connector:
     """one connection to Studio's own connector per device run; finds that device's Studio by its file name"""
     def __init__(self, key):
-        self.key, self.s = key, None
+        self.key, self.s, self.failed = key, None, None
 
     def studio(self):
+        # one failed connect is final: each retry waits 20 s, so the shots fell behind the
+        # route and every shot after the 8th showed Studio's edit view (device pass 2026-12-12)
+        if self.failed:
+            raise RuntimeError(self.failed)
+        try:
+            return self._studio()
+        except BaseException as e:  # noqa: BLE001
+            self.failed = str(e)[:120] or "connector failed"
+            raise
+
+    def _studio(self):
         from studio_mcp import Studio
         if self.s is None:
             self.s = Studio()
@@ -130,18 +172,71 @@ def window_grab(path, key):
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "gdigrab", "-i", "title=" + title, "-frames:v", "1", path])
 
 
+def print_window(path, key):
+    """the Studio window through PrintWindow(PW_RENDERFULLCONTENT): unlike gdigrab it sees the GPU-drawn game view
+    (2026-12-10: with Studio's MCP server off, gdigrab gave an empty sky)"""
+    import ctypes
+    from ctypes import wintypes
+    from PIL import Image
+    u, g = ctypes.windll.user32, ctypes.windll.gdi32
+    u.SetProcessDPIAware()
+    title = "%s - Roblox Studio" % os.path.join(TOOLS, "htd-devices-%s.rbxl" % key)
+    hwnd = u.FindWindowW(None, title)
+    if not hwnd:
+        found = []
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def each(h, _):
+            n = u.GetWindowTextLengthW(h)
+            buf = ctypes.create_unicode_buffer(n + 1)
+            u.GetWindowTextW(h, buf, n + 1)
+            if ("htd-devices-%s" % key) in buf.value and "Roblox Studio" in buf.value and u.IsWindowVisible(h):
+                found.append(h)
+            return True
+        u.EnumWindows(each, 0)
+        if not found:
+            raise RuntimeError("no Studio window for " + key)
+        hwnd = found[0]
+    r = wintypes.RECT()
+    u.GetWindowRect(hwnd, ctypes.byref(r))
+    w, h = r.right - r.left, r.bottom - r.top
+    hdc = u.GetWindowDC(hwnd)
+    mem = g.CreateCompatibleDC(hdc)
+    bmp = g.CreateCompatibleBitmap(hdc, w, h)
+    g.SelectObject(mem, bmp)
+    ok = u.PrintWindow(hwnd, mem, 2)
+    class BIH(ctypes.Structure):
+        _fields_ = [("biSize", wintypes.DWORD), ("biWidth", ctypes.c_long), ("biHeight", ctypes.c_long),
+                    ("biPlanes", wintypes.WORD), ("biBitCount", wintypes.WORD), ("biCompression", wintypes.DWORD),
+                    ("biSizeImage", wintypes.DWORD), ("biXPelsPerMeter", ctypes.c_long), ("biYPelsPerMeter", ctypes.c_long),
+                    ("biClrUsed", wintypes.DWORD), ("biClrImportant", wintypes.DWORD)]
+    bih = BIH(ctypes.sizeof(BIH), w, -h, 1, 32, 0, 0, 0, 0, 0, 0)
+    buf = ctypes.create_string_buffer(w * h * 4)
+    g.GetDIBits(mem, bmp, 0, h, buf, ctypes.byref(bih), 0)
+    g.DeleteObject(bmp)
+    g.DeleteDC(mem)
+    u.ReleaseDC(hwnd, hdc)
+    if not ok:
+        raise RuntimeError("PrintWindow failed")
+    Image.frombuffer("RGB", (w, h), buf, "raw", "BGRX", 0, 1).save(path)
+
+
 def capture(path, key, conn):
     """screenshot of the game view through Studio's connector; the whole Studio window as a fallback"""
     try:
         conn.studio().shot(path)
         return "connector"
     except BaseException as e:  # noqa: BLE001 (SystemExit from studio_mcp too)
-        window_grab(path, key)
-        return "window (%s)" % str(e)[:80]
+        try:
+            print_window(path, key)
+            return "printwindow (%s)" % str(e)[:60]
+        except Exception as e2:  # noqa: BLE001
+            window_grab(path, key)
+            return "window (%s; %s)" % (str(e)[:60], str(e2)[:60])
 
 
-def run_device(key, label, sim, inputs, expect):
-    place = project(key, sim, inputs)
+def run_device(key, label, sim, inputs, expect, plaza=False):
+    place = project(key, sim, inputs, plaza)
     folder = os.path.join(OUT, key)
     os.makedirs(folder, exist_ok=True)
     # (every log that exists now: with another Studio open, the newest log can be that Studio's)
@@ -154,19 +249,20 @@ def run_device(key, label, sim, inputs, expect):
         if new:
             log = max(new, key=os.path.getmtime)
             break
-    result = {"label": label, "sim": sim, "input": inputs, "expect": expect, "steps": {}, "lines": []}
+    result = {"label": label, "sim": sim, "input": inputs, "expect": expect, "steps": {}, "lines": [],
+              "plaza": plaza}
     if not log:
         proc.kill()
         result["error"] = "no Studio log"
         return result
     conn = Connector(key)
     try:
-        try:   # connect now, so the first screenshot does not wait for the connector
+        try:   # connect now (Studio is still loading the place); a miss is final, so no shot waits for it
             conn.studio()
         except BaseException as e:  # noqa: BLE001
             print("connector not ready yet:", str(e)[:120], flush=True)
         seen = 0
-        deadline = time.time() + 600
+        deadline = time.time() + 1700 + 150 * max(0, len(STEPS) - 31)   # (about 33 steps; UNIT_LOOKS adds 10)
         done = False
         while time.time() < deadline and not done:
             time.sleep(0.5)
@@ -205,7 +301,7 @@ def run_device(key, label, sim, inputs, expect):
     return result
 
 
-def sheets(results):
+def sheets(results, overview=True):
     from PIL import Image, ImageDraw, ImageFont
     try:
         font = ImageFont.truetype("arialbd.ttf", 22)
@@ -216,23 +312,27 @@ def sheets(results):
     rpath = os.path.join(OUT, "ratings.json")
     if os.path.exists(rpath):
         ratings = json.load(open(rpath, encoding="utf-8"))
-    cell_w, cell_h = 640, 360
-    overview = []
+    cell_w, cell_h = 480, 270
+    make_overview, overview = overview, []
     for key, r in results.items():
-        cols, rows = 3, 2
-        text_h = 40 + 22 * (len(CHECKS) + 2)
+        steps = MAPS45_STEPS if r.get("plaza") == "maps45" else PLAZA_STEPS if r.get("plaza") else STEPS
+        cols = 4
+        rows = (len(steps) + cols - 1) // cols
+        text_h = 50 + 20 * (len(steps) + 2)
         sheet = Image.new("RGB", (cols * cell_w, 60 + rows * (cell_h + 30) + text_h), (18, 16, 14))
         d = ImageDraw.Draw(sheet)
         score = ratings.get(key)
         title = r["label"] + ("   -   rating %s/10: %s" % (score[0], score[1]) if score else "")
         d.text((14, 16), title, fill=(255, 225, 150), font=font)
         thumbs = []
-        for i, step in enumerate(STEPS):
+        for i, step in enumerate(steps):
             x, y = (i % cols) * cell_w, 60 + (i // cols) * (cell_h + 30)
             info = r["steps"].get(step, {})
             vp = info.get("viewport")
-            caption = "%d. %s%s" % (i + 1, step, ("   (%dx%d)" % tuple(vp)) if vp else "")
-            d.text((x + 10, y + 4), caption, fill=(235, 235, 235), font=small)
+            bad = sum(c[0] for c in info.get("checks", {}).values()) if info.get("checks") else None
+            caption = "%d. %s%s%s" % (i + 1, step, ("  (%dx%d)" % tuple(vp)) if vp else "",
+                                     "" if bad is None else ("  ok" if bad == 0 else "  %d problems" % bad))
+            d.text((x + 10, y + 4), caption, fill=(235, 235, 235) if not bad else (255, 150, 120), font=small)
             shot = os.path.join(OUT, key, step + ".png")
             if os.path.exists(shot):
                 im = Image.open(shot).convert("RGB")
@@ -243,18 +343,18 @@ def sheets(results):
             else:
                 d.text((x + 20, y + 120), "no screenshot", fill=(255, 120, 120), font=font)
         y = 60 + rows * (cell_h + 30) + 10
-        d.text((14, y), "Check".ljust(10) + "  ".join(s[:8].ljust(9) for s in STEPS), fill=(255, 225, 150), font=small)
-        for j, check in enumerate(CHECKS):
+        d.text((14, y), "Step".ljust(22) + "".join(c[:8].ljust(10) for c in CHECKS), fill=(255, 225, 150), font=small)
+        for j, step in enumerate(steps):
             row = []
-            for step in STEPS:
+            for check in CHECKS:
                 c = r["steps"].get(step, {}).get("checks", {}).get(check)
-                row.append(("-" if c is None else ("ok" if c[0] == 0 else str(c[0]))).ljust(9))
-            d.text((14, y + 22 * (j + 1)), check.ljust(10) + "  ".join(row), fill=(220, 220, 220), font=small)
-        d.text((14, y + 22 * (len(CHECKS) + 1)), "numbers = how many things broke the rule (test/devices/Devices.client.luau)",
+                row.append(("-" if c is None else ("ok" if c[0] == 0 else str(c[0]))).ljust(10))
+            d.text((14, y + 20 * (j + 1)), step[:20].ljust(22) + "".join(row), fill=(220, 220, 220), font=small)
+        d.text((14, y + 20 * (len(steps) + 1)), "numbers = how many things broke the rule (test/devices/Devices.client.luau)",
                fill=(160, 160, 160), font=small)
         sheet.save(os.path.join(OUT, key + "-sheet.jpg"), quality=88)
         overview.append((key, r["label"], score, thumbs))
-    if overview:
+    if overview and make_overview:
         w, h = 480, 270
         ov = Image.new("RGB", (60 + 2 * w + 520, len(overview) * (h + 10) + 10), (18, 16, 14))
         d = ImageDraw.Draw(ov)
@@ -299,18 +399,27 @@ def main():
         install_plugin()
         take_lock()
         try:
+            plaza = "maps45" if "--maps45" in sys.argv else "plaza" if "--plaza" in sys.argv else False
             for key, label, sim, inputs, expect in DEVICES:
                 if args and key not in args:
                     continue
+                if plaza:
+                    key, label = key + "_" + plaza, label + SUFFIX[plaza]
                 print("==", key, label, flush=True)
-                results[key] = run_device(key, label, sim, inputs, expect)
+                results[key] = run_device(key, label, sim, inputs, expect, plaza)
                 with open(rpath, "w", encoding="utf-8") as f:
                     json.dump(results, f, indent=1)
         finally:
             if os.path.exists(LOCK):
                 os.remove(LOCK)
-    ordered = {k: results[k] for k, *_ in DEVICES if k in results}
-    sheets(ordered)
+    ordered = {}
+    # (--maps45: only its own sheets; remaking the others from a results.json without their screenshots blanked them)
+    only = "_maps45" if "--maps45" in sys.argv else None
+    for k, *_ in DEVICES:
+        for kk in ((k + only,) if only else (k, k + "_plaza")):
+            if kk in results:
+                ordered[kk] = results[kk]
+    sheets(ordered, overview=not only)
 
 
 if __name__ == "__main__":

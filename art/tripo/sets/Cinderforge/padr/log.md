@@ -1,0 +1,1 @@
+- 2026-12-14 cut from the chestplate (art/tripo/armour_split.py): the right shoulder pad, worn on the UpperArm; the chestplate paint

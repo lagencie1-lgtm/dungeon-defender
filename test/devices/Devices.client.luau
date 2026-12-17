@@ -1,5 +1,6 @@
 -- Only in the device pass builds (scripts/device_pass.py makes one per device; Studio's Device Emulator shows the
--- device). At each step the server asks for (Outpost, Shop, Pets, Backpack, Run, Defender) this script measures the
+-- device). At each step the server asks for (Outpost, Menu, every Dock- screen and Tab-, the trade screens, Run,
+-- Defender, Barricade, Boss, Victory; Devices.server.luau has the list) this script measures the
 -- screen, prints the results, draws thin outlines of Roblox's own touch controls and the TV-safe frame, and holds
 -- still while the runner takes a screenshot.
 --
@@ -15,6 +16,7 @@
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local probe = ReplicatedStorage:WaitForChild("DeviceTest")
 local player = Players.LocalPlayer
@@ -68,12 +70,12 @@ end
 local function inPanel(obj)
 	local node = obj
 	while node and node:IsA("GuiObject") do
-		if node.SelectionGroup and Gamepad.TopPanel() == node then
+		if node.SelectionGroup and Gamepad.IsPanel(node) and node.Visible then
 			return true
 		end
 		node = node.Parent
 	end
-	-- (closed panels can't hold visible buttons, so the open one is enough)
+	-- (any open screen: a result card on top (10 summons, an egg hatch) leaves the screen under it a panel, 2026-12-16)
 	return false
 end
 
@@ -126,6 +128,8 @@ local function outline(name, a, b, color)
 end
 
 local function measure(step)
+	-- (device_pass.py --maps45: "Map4_Run" is the Run step on Map 4)
+	local kind = string.match(step, "^Map%d_(.+)$") or step
 	local viewport = workspace.CurrentCamera.ViewportSize
 	local inset = GuiService:GetGuiInset()
 	local problems = {} -- check -> list
@@ -234,7 +238,11 @@ local function measure(step)
 	end
 	-- Road: in a run, the road ahead (the middle 40% of the width, 18-45% down the screen: 30+ studs down the lane
 	-- on the run camera) stays at least 92% clear of our UI, counting see-through chips and text too
-	if step == "Run" or step == "Defender" or step == "Barricade" then
+	local roadMark = marks:FindFirstChild("RoadAhead")
+	if roadMark then
+		roadMark:Destroy() -- (the last run step's box crossed the win screen's chest in its picture)
+	end
+	if kind == "Run" or kind == "Defender" or kind == "Barricade" or kind == "Boss" then
 		local r0, r1 = viewport * Vector2.new(0.3, 0.18), viewport * Vector2.new(0.7, 0.45)
 		outline("RoadAhead", r0, r1, Color3.fromRGB(255, 190, 70))
 		local cols, rows, cells, covered = 40, 27, {}, 0
@@ -243,7 +251,7 @@ local function measure(step)
 			if screen:IsA("ScreenGui") and screen.Enabled and not NOT_OURS[screen.Name] then
 				for _, obj in screen:GetDescendants() do
 					if obj:IsA("GuiObject") and shown(obj) and obj.AbsoluteSize.X > 2 and obj.AbsoluteSize.Y > 2
-						and not ((step == "Defender" or step == "Barricade") and Gamepad.TopPanel() and obj:IsDescendantOf(Gamepad.TopPanel())) then
+						and not ((kind == "Defender" or kind == "Barricade") and Gamepad.TopPanel() and obj:IsDescendantOf(Gamepad.TopPanel())) then
 						local seen = obj.BackgroundTransparency < 0.95
 							or ((obj:IsA("ImageLabel") or obj:IsA("ImageButton")) and obj.Image ~= "" and obj.ImageTransparency < 0.95)
 							or ((obj:IsA("TextLabel") or obj:IsA("TextButton")) and obj.Text ~= "" and obj.TextTransparency < 0.95)
@@ -291,6 +299,11 @@ local function measure(step)
 end
 
 local function closeAll()
+	-- (the phone's side menu stays open until its Menu button is tapped again)
+	local side = gui:FindFirstChild("SideMenu")
+	if side and side.Root:FindFirstChild("OpenMenu") then
+		side.Root.Dock.Visible = false
+	end
 	for _ = 1, 6 do
 		if not Gamepad.TopPanel() then
 			break
@@ -312,18 +325,73 @@ local function run()
 		probe:FireServer(step, 0)
 		return
 	end
+	local kind = string.match(step, "^Map%d_(.+)$") or step
 	local ok, result = pcall(function()
-		if step == "Outpost" or step == "Run" then
+		if step == "Outpost" or kind == "Run" then
 			closeAll()
-		elseif step == "Defender" or step == "Barricade" then
+		elseif step == "Menu" then
+			-- the side menu open, the way each input opens it: Menu on a phone, d-pad up on a controller
+			closeAll()
+			local dock = gui:WaitForChild("SideMenu").Root.Dock
+			if INPUT == "pad" then
+				assert(Gamepad.Press(Enum.KeyCode.DPadUp), "d-pad up did nothing")
+			else
+				dock.Visible = true
+			end
+		elseif string.sub(step, 1, 5) == "Dock-" then
+			-- a side-menu screen, opened through its own dock button
+			closeAll()
+			task.wait(0.3)
+			local b = gui:WaitForChild("SideMenu").Root.Dock:FindFirstChild(string.sub(step, 6))
+			assert(b and b.Visible, "no " .. string.sub(step, 6) .. " button in the side menu")
+			b.Press:Fire()
+		elseif string.sub(step, 1, 4) == "Tab-" then
+			-- a tab inside the open screen (Shop-Skins, Looks-Codex...)
+			local name = string.match(step, "^Tab%-[^%-]+%-(.+)$")
+			local top = Gamepad.TopPanel()
+			assert(top, "no screen open for " .. step)
+			local tab
+			for _, d in top:GetDescendants() do
+				if d:IsA("GuiButton") and d.Name == name and d:FindFirstChild("Press") then
+					tab = d
+					break
+				end
+			end
+			assert(tab, "no tab " .. name .. " in " .. top.Name)
+			tab.Press:Fire()
+		elseif step == "Hatch" then
+			-- the egg hatch reveal on the open Pets screen: its first egg's Hatch button (gold)
+			local top = Gamepad.TopPanel()
+			assert(top, "no Pets screen open for the hatch")
+			local hatch = top:FindFirstChild("Hatch", true)
+			assert(hatch and hatch:FindFirstChild("Press"), "no Hatch button on " .. top.Name)
+			hatch.Press:Fire()
+			task.wait(2) -- (the egg wobbles about a second, then the pet pops out)
+		elseif kind == "Defender" or step == "Barricade" then
 			closeAll()
 			-- the nearest defender's info panel, the way a controller opens it (works with any input)
 			assert(Gamepad.Press(Enum.KeyCode.ButtonY), "Y did nothing")
 		end
+		-- (UNIT_LOOKS shots: the server's fixed camera on the row of units, test/devices/Devices.server.luau)
+		local shotCam = probe:GetAttribute("ShotCam")
+		local camera = workspace.CurrentCamera
+		if shotCam and (string.sub(step, 1, 9) == "UnitLooks" or step == "UnitBanners") then
+			closeAll()
+			-- (every frame, after the game's own cameras: the run camera turns to each new wave)
+			pcall(RunService.UnbindFromRenderStep, RunService, "DeviceShotCam")
+			RunService:BindToRenderStep("DeviceShotCam", Enum.RenderPriority.Last.Value, function()
+				camera.CFrame = shotCam
+			end)
+		else
+			pcall(RunService.UnbindFromRenderStep, RunService, "DeviceShotCam")
+		end
 		task.wait(1.5) -- springs and pictures settle
 		local count = measure(step)
 		print("[DEVICES] SHOT", DEVICE, step)
-		task.wait(HOLD)
+		-- (HoldSteps: steps held longer, "Summon,Run": Studio's log reached the runner up to 80 s late on
+		-- 2026-12-10, and with a short hold the screenshot showed a later step)
+		local long = string.find("," .. (probe:GetAttribute("HoldSteps") or "") .. ",", "," .. step .. ",", 1, true)
+		task.wait(long and (probe:GetAttribute("HoldLong") or 100) or HOLD)
 		return count
 	end)
 	if not ok then

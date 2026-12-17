@@ -37,6 +37,11 @@ local function publish(player)
 	player:SetAttribute("BoostPetXpUntil", boosts.PetXp or 0)
 end
 
+-- shows the owned/equipped skins again (after a trade, TradeService)
+function StoreService.Refresh(player)
+	publish(player)
+end
+
 -- the skin a player wears for a target ("Ranger", "Cape"...), or nil
 function StoreService.SkinFor(player, target)
 	local profile = DataService.Get(player)
@@ -119,8 +124,12 @@ end
 -------------------------------------------------------------------------------
 local function wearSkin(profile, id, skin)
 	if skin.Outfit then
+		-- (only the pieces the player owns: an outfit is worn only once it is owned, and then all five are)
 		for _, slot in GearLooks.Slots do
-			profile.Equipped[slot.Field] = GearLooks.OutfitItem(slot, skin.Outfit)
+			local look = GearLooks.OutfitItem(slot, skin.Outfit)
+			if (profile.Owned[slot.Id] or {})[look] == true then
+				profile.Equipped[slot.Field] = look
+			end
 		end
 	else
 		local _, equipped = skinsOf(profile)
@@ -225,6 +234,10 @@ local function grantPass(player, key)
 end
 
 local function checkPasses(player)
+	local profile = DataService.Get(player)
+	if profile and profile.DevPassesOff then
+		return -- the developer is looking at the shop as a new player (see SetPassesOff)
+	end
 	for key, pass in Store.GamePasses do
 		if pass.Id ~= 0 then
 			local ok, owns = pcall(function()
@@ -235,6 +248,27 @@ local function checkPasses(player)
 			end
 		end
 	end
+end
+
+-- Roblox counts the account that made a game pass as owning it, so on Lemp's own account every pass showed
+-- "Owned" (2026-12-15: "everything here is unlocked from start"). Real players don't get them. The developer
+-- panel switch turns the passes off for the developer, to see and play the game as a new player; it is saved, so
+-- it stays off after rejoining, until switched back on.
+function StoreService.SetPassesOff(player, off)
+	local profile = DataService.Get(player)
+	if not profile then
+		return false
+	end
+	profile.DevPassesOff = off or nil
+	if off then
+		for key in Store.GamePasses do
+			player:SetAttribute("Pass" .. key, nil)
+		end
+	else
+		checkPasses(player)
+	end
+	publish(player)
+	return true
 end
 
 function StoreService.HasPass(player, key)
@@ -275,6 +309,12 @@ local function processReceipt(receipt)
 		local now = os.time()
 		profile.Boosts[product.Boost] = math.max(profile.Boosts[product.Boost] or 0, now) + product.Minutes * 60
 	end
+	if product.Look then
+		DataService.GrantSetLook(player, product.Look.Kind, product.Look.Id) -- one set piece, worn straight away
+	end
+	if product.GearSet then
+		DataService.GrantSetLook(player, nil, product.GearSet) -- the full set: all five pieces and its looks
+	end
 	if product.Skin then
 		skinsOf(profile)[product.Skin] = true
 		-- a themed tower skin bought with Robux goes on straight away
@@ -284,7 +324,7 @@ local function processReceipt(receipt)
 		end
 	end
 	if product.SeasonPass then
-		SeasonService.UnlockPaid(profile)
+		SeasonService.UnlockPaid(profile, player)
 	end
 	if key == "StarterPack" then
 		profile.StarterBought = true
@@ -300,6 +340,8 @@ local function processReceipt(receipt)
 	Remotes.Notify:FireClient(player, "Thank you! " .. product.Name .. " added", Color3.fromRGB(120, 255, 160))
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
+
+StoreService.ProcessReceipt = processReceipt -- (the autotest sends test receipts through it)
 
 -- true while a 2x boost is running
 function StoreService.Boosted(player, kind)

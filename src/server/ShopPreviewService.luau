@@ -100,7 +100,7 @@ local function gearPreview(player, slotId, id, outfitId)
 	return model
 end
 
-local function skinPreview(player, skin)
+local function skinPreview(player, skin, stage)
 	if skin.Outfit then
 		return gearPreview(player, nil, nil, skin.Outfit)
 	end
@@ -137,8 +137,14 @@ local function skinPreview(player, skin)
 		return model
 	end
 	local modelName = Config.TowerIcons[skin.Target]
-	if skin.Theme and modelName and ArtService.Model(modelName .. "_l1_" .. skin.Theme) then
-		modelName = modelName .. "_l1_" .. skin.Theme   -- (a themed tower skin: its own level-1 model)
+	-- (a themed tower skin: its own model per level, level 1 unless the full view asks for another, Store.SkinStages)
+	local validStage = false
+	for _, s in Store.SkinStages(skin) or {} do
+		validStage = validStage or s.Id == stage
+	end
+	stage = validStage and stage or "l1"
+	if skin.Theme and modelName and ArtService.Model(modelName .. "_" .. stage .. "_" .. skin.Theme) then
+		modelName = modelName .. "_" .. stage .. "_" .. skin.Theme
 	end
 	if skin.Target == "Pet" then
 		local pet = PetService.EquippedPet(player)
@@ -153,7 +159,98 @@ local function skinPreview(player, skin)
 	return model
 end
 
-local function preview(player, kind, id)
+-- Try on (Lemp 2026-12-15: "a full screen where you can wear it and see it in full"): a copy of the player's own
+-- hero, standing still, wearing the look. Only for things a hero wears (gear pieces, outfits, capes); the copy goes
+-- to this player alone and is never put in the world, so nobody gets the look for free.
+local KEEP_CLASSES = { "BasePart", "Accessory", "Attachment", "Motor6D", "Weld", "WeldConstraint", "SpecialMesh",
+	"Decal", "SurfaceAppearance", "WrapLayer", "WrapTarget", "Shirt", "Pants", "ShirtGraphic", "BodyColors",
+	"CharacterMesh", "Humanoid", "HumanoidDescription", "Texture" }
+local function keep(instance)
+	for _, class in KEEP_CLASSES do
+		if instance:IsA(class) then
+			return true
+		end
+	end
+	return false
+end
+
+function ShopPreviewService.Wearable(kind, id)
+	local skin = kind == "Skins" and Store.Skins[id]
+	if skin then
+		return skin.Target == "Cape" or (skin.Outfit ~= nil)
+	end
+	return GearLooks.BySlot[kind] ~= nil and GearLooks.Find(kind, id) ~= nil
+end
+
+local function tryOnPreview(player, kind, id)
+	local character = player.Character
+	if not character or not character:FindFirstChild("Head") then
+		return nil
+	end
+	local skin = kind == "Skins" and Store.Skins[id]
+	local archivable = character.Archivable
+	character.Archivable = true
+	local ok, copy = pcall(character.Clone, character)
+	character.Archivable = archivable
+	if not ok or not copy then
+		return nil
+	end
+	for _, item in copy:GetDescendants() do
+		if item.Parent and not keep(item) then
+			item:Destroy()
+		end
+	end
+	local humanoid = copy:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	end
+	for _, part in copy:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CanTouch = false
+		end
+	end
+	-- the owner's looks, with the one being tried swapped in
+	local owner = Instance.new("Folder")
+	for key, value in player:GetAttributes() do
+		owner:SetAttribute(key, value)
+	end
+	if skin and skin.Outfit then
+		for _, slot in GearLooks.Slots do
+			owner:SetAttribute("Equipped" .. slot.Field, GearLooks.OutfitItem(slot, skin.Outfit))
+		end
+	elseif not skin then
+		owner:SetAttribute("Equipped" .. GearLooks.BySlot[kind].Field, id)
+	end
+	HeroService.RenderAppearance(copy, owner)
+	owner:Destroy()
+	if skin and skin.Target == "Cape" then
+		StoreService.AttachCape(copy, skin)
+	end
+	for _, part in copy:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.Anchored = true
+			local weld = part:FindFirstChildOfClass("WeldConstraint")
+			if weld and part.Name ~= "HumanoidRootPart" then
+				weld:Destroy()
+			end
+		end
+	end
+	local root = copy:FindFirstChild("HumanoidRootPart")
+	if root then
+		root.Transparency = 1
+		copy.PrimaryPart = root
+		-- stand it at the origin facing -Z: the viewer's camera starts on that side, so it sees the front
+		copy:PivotTo(CFrame.new(0, 3, 0))
+	end
+	copy:SetAttribute("TryOn", true)
+	copy:SetAttribute("RearView", skin ~= nil and skin.Target == "Cape")
+	return copy
+end
+
+local function preview(player, kind, id, tryOn, stage)
 	if type(kind) ~= "string" or type(id) ~= "string" then
 		return nil
 	end
@@ -161,6 +258,9 @@ local function preview(player, kind, id)
 	local gear = GearLooks.Find(kind, id)
 	if not skin and not gear then
 		return nil
+	end
+	if tryOn == true and not ShopPreviewService.Wearable(kind, id) then
+		tryOn = false
 	end
 	local now = os.clock()
 	if now - (lastRequest[player] or -1) < 0.15 then
@@ -171,7 +271,11 @@ local function preview(player, kind, id)
 	if not gui then
 		return nil, "Preview is loading"
 	end
-	local model = skin and skinPreview(player, skin) or (gear and gearPreview(player, kind, id))
+	local model
+	if tryOn == true then
+		model = tryOnPreview(player, kind, id)
+	end
+	model = model or (skin and skinPreview(player, skin, type(stage) == "string" and stage or nil)) or (gear and gearPreview(player, kind, id))
 	if not model or #model:GetChildren() == 0 then
 		if model then
 			model:Destroy()

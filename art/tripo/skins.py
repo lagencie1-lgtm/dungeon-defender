@@ -17,6 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import pipeline  # noqa: E402
 
+# skins/<Theme>/ by default; SKIN_DIR=units: the summoned units' own looks, units/<UnitId>/ (unit_looks.py)
+SKIN_DIR = os.environ.get("SKIN_DIR", "skins")
+
 M = os.path.join(ROOT, "art", "models")
 # the current look's four-view sheet of every tower level (Tripo views where the Tripo model won, else the kit's views)
 TOWERS = {
@@ -52,6 +55,10 @@ THEMES = {
                    "cloth sails, bent nails, rope lashings, a teapot or pot as part of the weapon, crooked planks; "
                    "rusty orange, copper, olive green and patched cloth colours, playful not dirty"),
 }
+# the summoned units' own looks (Lemp 2026-12-10, "Big looks for top units"): a unit id is a theme too
+from unit_looks import LOOKS as _UNIT_LOOKS  # noqa: E402
+THEMES.update(_UNIT_LOOKS)
+
 PROMPT = """The attached picture is a 2x2 sheet of four views (top-left FRONT, top-right RIGHT, bottom-left BACK,
 bottom-right LEFT) of {what} for a friendly hand-painted fantasy tower defence game for kids.
 
@@ -79,7 +86,7 @@ def kind(t):
 
 
 def paint(theme, t):
-    d = os.path.join(HERE, "skins", theme, t)
+    d = os.path.join(HERE, SKIN_DIR, theme, t)
     os.makedirs(d, exist_ok=True)
     if os.path.exists(os.path.join(d, "views_sheet.png")):
         return t, "kept"
@@ -105,7 +112,7 @@ def cmd_views(theme, names):
 
 
 def cmd_sheet(theme):
-    rows = [t for t in TOWERS if os.path.exists(os.path.join(HERE, "skins", theme, t, "views_sheet.png"))]
+    rows = [t for t in TOWERS if os.path.exists(os.path.join(HERE, SKIN_DIR, theme, t, "views_sheet.png"))]
     W = 300
     im = Image.new("RGB", (W * 4, W * ((len(rows) + 1) // 2) + 40), "#D8D8D8")
     dr = ImageDraw.Draw(im)
@@ -114,12 +121,12 @@ def cmd_sheet(theme):
         ref = TOWERS[t] if os.path.isabs(TOWERS[t]) else os.path.join(HERE, TOWERS[t])
         a = Image.open(ref).convert("RGB")
         a = a.crop((0, 0, a.size[0] // 2, a.size[1] // 2)).resize((W, W))
-        b = Image.open(os.path.join(HERE, "skins", theme, t, "views_sheet.png")).convert("RGB")
+        b = Image.open(os.path.join(HERE, SKIN_DIR, theme, t, "views_sheet.png")).convert("RGB")
         b = b.crop((0, 0, b.size[0] // 2, b.size[1] // 2)).resize((W, W))
         im.paste(a, (x, y))
         im.paste(b, (x + W, y))
         dr.text((x + 6, y + 6), t.replace("tower_", ""), fill="black")
-    out = os.path.join(HERE, "skins", theme, "views_overview.png")
+    out = os.path.join(HERE, SKIN_DIR, theme, "views_overview.png")
     im.save(out)
     print(out)
 

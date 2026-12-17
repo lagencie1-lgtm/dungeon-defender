@@ -1,0 +1,38 @@
+{
+ "shoot": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 5,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, extend the left elbow about 25\u00b0 and rotate the left shoulder 10\u201315\u00b0 toward the enemy so the bow hand clears the chest in the phone view. Pull the right elbow back about 20\u00b0 to bring the right hand to the cheek. By 0.07 s, open the right fingers and let the arrow clear the bow along the left forearm line while the left wrist holds steady.",
+   "At 0.00\u20130.03 s, flex both knees about 10\u00b0 and turn the chest about 15\u00b0 away from the target while keeping the feet planted. At 0.07 s, unwind the chest 8\u201310\u00b0 toward the target and shift the pelvis slightly over the front foot.",
+   "At 0.10\u20130.17 s, let the right shoulder carry the open hand another 10\u00b0 back from the cheek while the left arm holds its aim. From 0.27 to 0.60 s, lower the left upper arm about 25\u00b0 from the shoulder and guide the right hand back in front of the ribs. Ease both arms through the last 10\u00b0 into the recovery pose."
+  ]
+ },
+ "cast": {
+  "readability": 4,
+  "weight": 4,
+  "arc": 3,
+  "settle": 5,
+  "match": 4,
+  "fixes": [
+   "At 0.03 s, lift the right upper arm about 45\u00b0 and bend the right elbow to roughly 100\u00b0 so the net hand sits high behind the head. Lower the left shoulder about 20\u00b0 to keep the bow beside the left hip and clear of the throwing silhouette.",
+   "At 0.07 s, plant the lead foot half a foot-length farther toward the target, bend the lead knee about 20\u00b0 deeper, and rotate the hips about 25\u00b0 toward the throw. Sweep the right shoulder forward overhand and open the elbow about 40\u00b0 so the net leaves at head height and travels straight out past the hand.",
+   "From 0.10 to 0.17 s, let the right shoulder carry the hand another 35\u00b0 forward and down as the torso pitches about 15\u00b0 farther over the planted lead leg. From 0.17 to 0.40 s, ease the torso upright, straighten the lead knee, and lower the throwing arm together so the return to idle reads as one continuous motion."
+  ]
+ },
+ "raise": {
+  "readability": 6,
+  "weight": 5,
+  "arc": 5,
+  "settle": 4,
+  "match": 5,
+  "fixes": [
+   "Put the crouch at 0.03 s and the first high call pose at 0.07 s. At 0.07 s, lift both upper arms about 25\u00b0 higher than in the current 0.17 s pose and open each elbow about 15\u00b0 so both hands clear the head in a wide V on the phone camera.",
+   "At 0.03 s, bend both knees about 15\u00b0 deeper and drop the hips while keeping both feet planted. Extend the knees about 20\u00b0 and bring the chest back toward upright by 0.07 s, then finish the rise at 0.12 s so the legs drive the call.",
+   "From 0.07 to 0.50 s, rotate the bow wrist about 25\u00b0 toward vertical so the upper tip rises outside the head. Between 0.50 and 0.70 s, lower the upper arms about 55\u00b0 in a continuous sweep, then ease the last 10\u00b0 into ready by 0.80 s."
+  ]
+ }
+}

@@ -24,7 +24,9 @@ WORK = os.path.join(ROOT, "tools", "art-upload", "tripo")
 SETS = ["Brambleguard", "Cinderforge", "Rimewarden", "Riftkeeper", "Hearthwatch", "Lanternwood", "Moonstone", "Suncrest"]
 TOWERS = ["tower_ranger_l1", "tower_ranger_l2", "tower_ranger_l3", "tower_ballista_l1", "tower_ballista_l2",
           "tower_flame_l1", "tower_flame_l2", "tower_flame_l3", "tower_frost_l1", "tower_frost_l2", "tower_frost_l3",
-          "tower_storm_l1", "tower_storm_l2", "tower_storm_l3"]
+          "tower_storm_l1", "tower_storm_l2", "tower_storm_l3",
+          # (2026-12-16, Lemp "yes do all": the Hex Lantern's three Tripo looks from the 2026-12-06 batch, Body only)
+          "tower_lantern_l1", "tower_lantern_l2", "tower_lantern_l3"]
 # the moving part of each tower (it wears the same paint: ArtService paints a Skin_ part only with its own entry)
 TOWER_PART = {"tower_ballista_l1": "barrel", "tower_ballista_l2": "barrel", "tower_flame_l1": "barrel",
               "tower_flame_l2": "barrel", "tower_flame_l3": "barrel", "tower_frost_l1": "roof", "tower_frost_l2": "roof",
@@ -79,8 +81,39 @@ def manifest():
     if os.path.exists(os.path.join(g, "t2m.fbx")):
         out.append({"name": "hub_training_dummy", "fbx": os.path.join(g, "t2m.fbx"),
                     "paint": os.path.join(g, "t2m_paint.png"), "keys": ["paint_hub_training_dummy"]})
+    # summoned units' own looks (Lemp 2026-12-16 "upload them now"): art/tripo/units/<Unit>/<level look>, made like the
+    # skins; "<level look>_<unit id lower>" (Units.LookName), the same parts as the level look
+    d = os.path.join(HERE, "units")
+    for u in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        for t in sorted(os.listdir(os.path.join(d, u))):
+            g = os.path.join(d, u, t, "game")
+            pj = os.path.join(g, "final_parts.json")
+            if t.startswith("_") or not os.path.exists(pj):
+                continue
+            n = "%s_%s" % (t, u.lower())
+            parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
+            out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
+                        "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
+    # the Rare and Epic units' rarity banners (art/blender/mastery_banner.py, painted with prop_paint): one paint on the
+    # cloth and pole, the silver fittings are a flat colour
+    for tier in ("rare", "epic"):
+        n = "unit_banner_" + tier
+        out.append({"name": n, "fbx": os.path.join(ROOT, "art", "models", n + ".fbx"),
+                    "paint": os.path.join(ROOT, "art", "models", n + "_paint.png"), "keys": ["paint_" + n]})
+    # Codex model round 2026-12-13 (Lemp: "upload them and publish"): the Ranger archer in parts (bow_grip.py option B,
+    # one paint for all six painted parts) and the three monsters that won their blind A/B (not in a map yet)
+    a = os.path.join(HERE, "ranger_archer", "game", "split")
+    out.append({"name": "ranger_archer", "fbx": os.path.join(a, "grip.fbx"), "paint": os.path.join(a, "split_paint_1024.png"),
+                "keys": ["paint_ranger_archer_" + p for p in ("head", "body", "arml", "armr", "quiver", "bow")]})
+    for n, lab in (("thunder_roc", "beast"), ("cliff_ogre", "img5"), ("crypt_skeleton", "img5")):
+        g = os.path.join(HERE, n, "game")
+        out.append({"name": n, "fbx": os.path.join(g, lab + ".fbx"), "paint": os.path.join(g, lab + "_paint_1024.png"),
+                    "keys": ["paint_" + n]})
     return out
 
+
+# the Dec 13 monsters: uploaded, but no map spawns them yet (Map 4 Stormspire Cliffs / Map 5 Sunken Crypt)
+UNWIRED = set()   # (the Dec 13 monsters are in Art.luau since maps 4 and 5, 2026-12-15)
 
 KEY = None
 UNIVERSE = None
@@ -196,9 +229,14 @@ def wire():
         rec = ids.get(e["name"])
         if not rec or not rec.get("model") or not rec.get("paint"):
             continue
-        set_in("Art.Models", e["name"], rec["model"], "(2026-12-08: the Tripo model, art/tripo/game_ids.json)")
+        if e["name"] in UNWIRED:
+            continue   # (uploaded, ids in game_ids.json; no map has them yet, so phones don't load them)
+        unit = e["name"].startswith("unit_banner") or os.sep + "units" + os.sep in e["fbx"]
+        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-16" if unit or e["name"].startswith("tower_lantern") else "2026-12-08"
+        what = "the unit look, Tripo model" if unit else "the Tripo model"
+        set_in("Art.Models", e["name"], rec["model"], "(%s: %s, art/tripo/game_ids.json)" % (day, what))
         for k in e["keys"]:
-            set_in("Art.Textures", k, rec["paint"], "(2026-12-08: the Tripo model's paint)")
+            set_in("Art.Textures", k, rec["paint"], "(%s: the Tripo model's paint)" % day)
     # the kit looks' other part paints (_gold, _props, _silver, the Ranger's _roof...) have no part on a Tripo look:
     # drop them, so ArtService doesn't load paints nobody wears
     import re

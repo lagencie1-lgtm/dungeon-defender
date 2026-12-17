@@ -24,3 +24,10 @@
 - monster judge img3 ['gpt-6.2-sol']: {'phone': 7.7, 'framing': 7.3, 'shape': 6.0, 'style': 7.7}
 - monster judge img2 ['gpt-6.2-sol']: {'phone': 6.7, 'framing': 7.0, 'shape': 5.0, 'style': 7.3}
 - 2026-12-07 21:11 WINNER img3 (boss) 28.7 vs img2 26.0, boss brief
+- 2026-12-13 11:05 hero painting by gpt-6.2-sol
+- 2026-12-13 11:07 views sheet by gpt-6.2-sol
+- 2026-12-13 10:08 round 5 (coordinator: "Thunder Roc too bird-like"): new brief, a storm BEAST (horns, armour, cloud-membrane wings, crystal tail club); hero + views by gpt-6.2-sol (old ones kept as hero_dec7.png, views_sheet_dec7.png)
+- 2026-12-13 10:08 Tripo hd v3.5 multiview (front + back views; the side panels folded the wings), account: tripo1 (Studio/MCP; tripo2 has no credits: insufficient_balance on 2026-12-13), task 01a26ee0-2699-7917-b702-49d0765e82e9 model 01a26ee1-b713-713a-943c-84bf42aa44e0 -> beast_tripo.glb
+- 2026-12-13 10:11 Tripo rig avian (tripo spec), account: tripo1, task 01a26ee3-34b1-752c-9021-39d4701ad26a
+- 2026-12-13 10:14 rigged GLB -> beast_rigged.glb (export of model 01a26ee3-bde7-75cb-b891-6636e6631113)
+- 2026-12-13 11:15 A/B beast vs img3 [gpt-6.2-sol]: {'new': 35.0, 'old': 29.0}, new wins 3/3, keep=True

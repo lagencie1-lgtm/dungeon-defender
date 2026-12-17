@@ -1,0 +1,11 @@
+{
+  "className": "MaterialVariant",
+  "properties": {
+    "BaseMaterial": "LeafyGrass",
+    "ColorMap": "rbxassetid://72128962706513",
+    "NormalMap": "rbxassetid://123457101570511",
+    "RoughnessMap": "rbxassetid://140386588750832",
+    "StudsPerTile": 36.0,
+    "TexturePack": "rbxassetid://109947079423752"
+  }
+}

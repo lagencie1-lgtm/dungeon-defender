@@ -1,0 +1,81 @@
+{
+ "MagmaFortress": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 4.0,
+   "edges": 3.0,
+   "foliage_props": 4.0,
+   "light": 4.0,
+   "colour": 5.0,
+   "readability": 5.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 5,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3, across the top and right edges: the fort sits in a bowl of brown rock and red lava with no clear cliff silhouette or distant architecture. The overview makes it feel like a boxed-in arena.",
+     "Picture 2, across the right half: a broad patch of mottled brown ground meets the pale road at a hard seam. The verge has little texture or debris to tie the two surfaces together.",
+     "Picture 5, at the portal approach: ordinary brick walls and red crystal clusters frame the lane, but the destination has no distinctive silhouette at phone scale.",
+     "Picture 1, around the central junction: orange crystals, lava and orange figures compete for the same bright accents. Monsters and defenders are hard to pick out in one glance.",
+     "Picture 4, along the lane and across the right-hand ground: paving, walls and terrain are lit at much the same intensity. The lava barely shapes the light on nearby stone."
+    ],
+    "fixes": [
+     "Build two or three layers of broken basalt cliffs around the perimeter. Place a ruined rampart across the upper rim visible in the overview and fade the farthest rock into smoky red haze.",
+     "Paint the lane in broad, readable patches of warm gray and add a dark basalt shoulder. Break up the seam with ash drifts and chipped stones clustered at corners and wall bases.",
+     "Give the portal a tall, broken obsidian arch with a cool violet core and two broad buttresses. Keep the final stretch of road visually quiet so the arch reads from the overview.",
+     "Group crystals at fissures and wall bases, and darken the clusters closest to the lane. Give monsters and defenders distinct silhouettes and contrasting value accents that hold up at phone scale.",
+     "Light the lane from one side with cool overhead light. Add warm bounce only to surfaces facing lava and deepen the contact shadows beneath walls, props and defenders."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 5,
+     "overall": 4
+    },
+    "weakest": "Edges. The overview exposes a shallow ring of dark rock and lava, making the fortress feel like an arena dropped into a pit.",
+    "flaws": [
+     "Picture 3: The cliff ring crowds the arena, and the backdrop has almost no depth beyond it.",
+     "Pictures 1 and 4: The straight gray parapets and square enclosures repeat the same silhouette. The fortress has no structure that anchors the view from spawn.",
+     "Pictures 2 and 5: The bright cobbles end abruptly against broad brown ground, with little rubble, ash, or heat staining to connect the surfaces.",
+     "Pictures 1 and 4: Lava, crystals, and orange figures compete for the brightest warm accents, making combat silhouettes harder to pick out on a phone.",
+     "Pictures 3 and 5: The crystal clusters repeat around the basin, and the portal approach gets too little architectural emphasis to read as the lane's destination."
+    ],
+    "fixes": [
+     "Give the basin three layers of depth with jagged foreground cliffs, a broken fortress wall across the ravine, and larger caldera silhouettes fading into ash haze.",
+     "Build a tall, cracked basalt gatehouse visible from spawn and frame the portal with a lower arch and a cool blue rim. Keep both silhouettes clear of the lane.",
+     "Paint the road as one continuous pale strip with larger, irregular stone groups, darkened edges, and short shoulders of ash and broken masonry.",
+     "Dim the broad orange lava patches near the lane and concentrate their light beneath ledges. Give enemies and defenders distinct value ranges that hold up at phone size.",
+     "Group crystals into a few asymmetrical seams at cliff bases and replace scattered clusters with charcoal boulders and occasional broken battlements."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty11-MagmaFortress-hero.jpg",
+   "beauty11-MagmaFortress-lane1.jpg",
+   "beauty11-MagmaFortress-overview.jpg",
+   "beauty11-MagmaFortress-lane4.jpg",
+   "beauty11-MagmaFortress-lane7.jpg"
+  ]
+ }
+}

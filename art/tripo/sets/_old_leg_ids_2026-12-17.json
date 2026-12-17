@@ -1,0 +1,22 @@
+{
+ "gear_greave_brambleguard": {
+  "paint": "100547463394904",
+  "model": "113908364551197"
+ },
+ "gear_greave_cinderforge": {
+  "model": "104460632406568",
+  "paint": "78489454632395"
+ },
+ "gear_greave_suncrest": {
+  "model": "89211240978067",
+  "paint": "87148370827995"
+ },
+ "gear_greave_rimewarden": {
+  "model": "128557632476008",
+  "paint": "132494891509044"
+ },
+ "gear_greave_lanternwood": {
+  "model": "98575703055692",
+  "paint": "75177873848052"
+ }
+}

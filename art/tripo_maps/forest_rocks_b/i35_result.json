@@ -1,0 +1,27 @@
+{
+ "id": "forest_rocks_b",
+ "label": "i35",
+ "tris": 9910,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "shape": 6.0,
+   "paint": 6.0,
+   "fit": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "flaws": [
+  "From behind, the standing stone reads as a rounded stump. Carve two broad fracture planes into the rear and carry the chipped summit around the sides so the lean and stone character survive a full rotation.",
+  "The moss reads as a thick yellow cap, with jagged dark seams between clumps in the game view. Merge it into a few low, overlapping mats, paint the smaller leaf detail into the surface, and use olive shadows under warm gold tips.",
+  "The rear stone is a broad, muddy pink wash while the front is broken into small, low-contrast patches. Paint a few large planes in warm lilac-gray, define the major cracks across adjacent faces, and reserve pale peach highlights for exposed edges.",
+  "The back and side views turn the standing slab into a rounded lump. Cut two broad fracture planes into the rear and give the crown an angled break that reads from either side.",
+  "The moss reads as mustard-yellow plates with dark gaps, especially at the crown. Merge the small plates into a few overlapping mats, paint olive into their bases, and reserve warm gold for the sunlit edges.",
+  "At the game camera angle, the right boulder hides part of the mushroom cluster and crowds the base. Lower that boulder's inner shoulder and shift the tallest cap forward so the orange accent reads at phone size."
+ ],
+ "keep": false,
+ "replaces": "the terrain's rock lumps"
+}

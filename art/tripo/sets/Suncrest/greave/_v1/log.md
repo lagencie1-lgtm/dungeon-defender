@@ -1,0 +1,1 @@
+- 2026-12-15 leg piece (no Codex): the set's arm guard mesh (same model id) with a leg paint whose back is the mirrored front (chest_back.py project); judge rounds by Claude

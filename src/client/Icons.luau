@@ -89,6 +89,18 @@ DRAW.Pets = function(box, c) -- a paw print
 	end
 end
 
+DRAW.Summon = function(box, c) -- a hanging banner on a pole, its tail cut in two points
+	frame(box, { Position = UDim2.fromScale(0.16, 0.12), Size = UDim2.fromScale(0.68, 0.08), BackgroundColor3 = c }, SOFT)
+	frame(box, { Position = UDim2.fromScale(0.26, 0.2), Size = UDim2.fromScale(0.48, 0.5), BackgroundColor3 = c })
+	for _, x in { 0.26, 0.5 } do
+		local tail = frame(box, { Position = UDim2.fromScale(x + 0.12, 0.7), Size = UDim2.fromScale(0.17, 0.17),
+			AnchorPoint = Vector2.new(0.5, 0.5), Rotation = 45, BackgroundColor3 = c })
+		tail.ZIndex = box.ZIndex
+	end
+	frame(box, { Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.16, 0.16), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = c:Lerp(Color3.new(0, 0, 0), 0.55) }, ROUND)
+end
+
 DRAW.Season = function(box, c) -- a trophy cup
 	frame(box, { Position = UDim2.fromScale(0.26, 0.14), Size = UDim2.fromScale(0.48, 0.42), BackgroundColor3 = c }, UDim.new(0.45, 0))
 	frame(box, { Position = UDim2.fromScale(0.26, 0.14), Size = UDim2.fromScale(0.48, 0.18), BackgroundColor3 = c })
@@ -123,6 +135,24 @@ DRAW.Gold = function(box, c) -- a coin
 	ring(box, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.46, 0.46), c:Lerp(Color3.new(0, 0, 0), 0.35), 2)
 end
 
+DRAW.Check = function(box, c) -- a tick: a short and a long bar
+	frame(box, { Position = UDim2.fromScale(0.3, 0.62), Size = UDim2.fromScale(0.34, 0.14), AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = 45, BackgroundColor3 = c }, ROUND)
+	frame(box, { Position = UDim2.fromScale(0.58, 0.48), Size = UDim2.fromScale(0.62, 0.14), AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = -50, BackgroundColor3 = c }, ROUND)
+end
+
+DRAW.HexLantern = function(box, c) -- a hanging lantern: hook ring, cap, glowing glass, base (until its painting, Dec 20+)
+	local dark = Color3.fromRGB(60, 58, 56)
+	ring(box, UDim2.fromScale(0.5, 0.12), UDim2.fromScale(0.2, 0.16), dark, 3)
+	frame(box, { Position = UDim2.fromScale(0.27, 0.2), Size = UDim2.fromScale(0.46, 0.1), BackgroundColor3 = dark }, SOFT)
+	-- (no bar down the glass: at card size two dark bars read as a pause sign)
+	ring(box, UDim2.fromScale(0.5, 0.52), UDim2.fromScale(0.84, 0.84), c:Lerp(Color3.new(1, 1, 1), 0.2), 2)
+	frame(box, { Position = UDim2.fromScale(0.29, 0.3), Size = UDim2.fromScale(0.42, 0.44), BackgroundColor3 = c }, SOFT)
+	frame(box, { Position = UDim2.fromScale(0.4, 0.38), Size = UDim2.fromScale(0.2, 0.28), BackgroundColor3 = c:Lerp(Color3.new(1, 1, 0.85), 0.65) }, ROUND)
+	frame(box, { Position = UDim2.fromScale(0.25, 0.74), Size = UDim2.fromScale(0.5, 0.1), BackgroundColor3 = dark }, SOFT)
+end
+
 DRAW.Lock = function(box, c) -- a padlock
 	frame(box, { Position = UDim2.fromScale(0.25, 0.44), Size = UDim2.fromScale(0.5, 0.42), BackgroundColor3 = c }, SOFT)
 	local clip = frame(box, { Position = UDim2.fromScale(0.3, 0.12), Size = UDim2.fromScale(0.4, 0.34), BackgroundTransparency = 1,
@@ -132,7 +162,42 @@ DRAW.Lock = function(box, c) -- a padlock
 		ROUND)
 end
 
+DRAW.Trade = function(box, c) -- two arrows passing each other (stand-in until the painted icon "trade" is uploaded)
+	local dark = c:Lerp(Color3.new(0, 0, 0), 0.35)
+	for _, a in { { 0.34, 0.5, 0, c }, { 0.66, 0.5, 180, dark } } do
+		local y, shaft = a[1], a[4]
+		frame(box, { Position = UDim2.fromScale(0.16, y - 0.07), Size = UDim2.fromScale(0.56, 0.14), BackgroundColor3 = shaft,
+			Rotation = a[3] }, SOFT)
+	end
+	frame(box, { Position = UDim2.fromScale(0.74, 0.34), Size = UDim2.fromScale(0.22, 0.22), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = c, Rotation = 45 }, UDim.new(0.1, 0))
+	frame(box, { Position = UDim2.fromScale(0.26, 0.66), Size = UDim2.fromScale(0.22, 0.22), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = dark, Rotation = 45 }, UDim.new(0.1, 0))
+end
+
+DRAW.Book = function(box, c) -- an open book (stand-in until the painted icon "book" is uploaded)
+	local dark = c:Lerp(Color3.new(0, 0, 0), 0.4)
+	for _, side in { -1, 1 } do
+		frame(box, { Position = UDim2.fromScale(0.5 + side * 0.19, 0.5), Size = UDim2.fromScale(0.36, 0.56),
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = c, Rotation = side * 6 }, SOFT)
+		for line = 0, 2 do
+			frame(box, { Position = UDim2.fromScale(0.5 + side * 0.19, 0.38 + line * 0.12), Size = UDim2.fromScale(0.22, 0.04),
+				AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = dark, Rotation = side * 6 })
+		end
+	end
+	frame(box, { Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.05, 0.6), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = dark })
+end
+
 -- draws an icon into a square box inside `parent`, keeping it square
+DRAW.Guild = function(box, c) -- a shield: square top, rounded point below, a darker band across (stand-in until a painted "guild" icon)
+	frame(box, { Position = UDim2.fromScale(0.2, 0.14), Size = UDim2.fromScale(0.6, 0.42), BackgroundColor3 = c }, UDim.new(0.08, 0))
+	local point = frame(box, { Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.43, 0.43), AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = c, Rotation = 45 }, UDim.new(0.12, 0))
+	point.ZIndex = box.ZIndex
+	frame(box, { Position = UDim2.fromScale(0.2, 0.3), Size = UDim2.fromScale(0.6, 0.1), BackgroundColor3 = c:Lerp(Color3.new(0, 0, 0), 0.4) })
+end
+
 function Icons.Draw(parent, name, color, props)
 	local box = Instance.new("Frame")
 	box.Name = "Icon"

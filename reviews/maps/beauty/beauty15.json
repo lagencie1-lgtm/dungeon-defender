@@ -1,0 +1,81 @@
+{
+ "CrystalCaves": {
+  "mean": {
+   "ground": 4.0,
+   "landmarks": 4.0,
+   "edges": 3.0,
+   "foliage_props": 4.5,
+   "light": 4.0,
+   "colour": 5.0,
+   "readability": 4.0,
+   "overall": 4.0
+  },
+  "grade": 3.0,
+  "answers": [
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 5,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "edges",
+    "flaws": [
+     "Picture 3 \u2014 The perimeter dissolves into a broad, repeating purple surface. The crystal clusters mark the edge of the arena, but there is little sense of a cavern continuing beyond them.",
+     "Pictures 2 and 4 \u2014 Lime, orange, and purple figures and props crowd both sides of the road at similar sizes and brightness. Monsters and defenders are hard to tell apart at phone scale.",
+     "Picture 5 \u2014 The portal approach has saturated pink light, but the entrance has a weak silhouette against the nearby crystals and jagged rock. The destination gets lost in its own scenery.",
+     "Pictures 1 and 4 \u2014 The cyan channels look like flat strips cut into the floor. Their sharp banks and uniform fill make them feel detached from the surrounding rock.",
+     "Pictures 2 and 3 \u2014 The same orange road and purple stone repeat through nearly every turn. Small crystals and props are spaced so evenly that the cave feels tiled."
+    ],
+    "fixes": [
+     "Build a layered cavern perimeter with an uneven near rim, large overlapping rock shelves, and distant walls that fade into cool haze. Let the cyan channels disappear behind the rock so the space reads as part of a larger cave.",
+     "Clear a band along the road and keep its middle a consistent, muted warm value. Give defenders broad, cool-toned bases and preserve open space around the moving monsters.",
+     "Frame the portal with a tall, dark stone arch that reads clearly in silhouette. Pull nearby crystals away from the opening and let the pink light fall onto the last bend.",
+     "Rework the cyan channels with broken stone banks, dark shallows, and restrained reflected light on the nearest rock faces.",
+     "Break up the repeated floor treatment with worn wheel ruts on straightaways, chipped stone on inner corners, and larger crystal seams that follow rock fractures. Leave stretches of bare stone between clusters."
+    ],
+    "model": "gpt-6.2-sol"
+   },
+   {
+    "scores": {
+     "ground": 4,
+     "landmarks": 4,
+     "edges": 3,
+     "foliage_props": 4,
+     "light": 4,
+     "colour": 5,
+     "readability": 4,
+     "overall": 4
+    },
+    "weakest": "Edges. The overview exposes a playable footprint surrounded by a broad, repetitive purple rock surface, with little sense of a cavern continuing beyond it.",
+    "flaws": [
+     "Picture 3, along the top and left of the overview: scattered crystal clumps sit against a near-uniform purple perimeter. The cavern has no clear walls, recesses, or depth beyond the road.",
+     "Pictures 2 and 4, along the near lane: the orange road, purple stone strip, and bright cyan channel meet in hard, clean seams. The surfaces feel like separate tiles laid beside each other.",
+     "Picture 3, at the right-hand road terminus: the portal is a small pink oval amid similarly bright crystals. Its silhouette gives the destination little presence in the overall layout.",
+     "Picture 3, along the central switchbacks: evenly spaced props and repeated crystal clusters give each bend much the same rhythm, so the route has few distinctive places.",
+     "Pictures 4 and 5, on the mid-lane bend and portal approach: orange and yellow figures share the road\u2019s warm values while bright cyan and pink accents pull the eye away. The road reads before the units do."
+    ],
+    "fixes": [
+     "Frame the perimeter with layered cave walls, overhangs, and dark recesses. Fade the far rock faces into cool haze and leave a few low-lit crystal seams visible beyond the road.",
+     "Carve the portal into a fractured geode arch with a dark opening and one concentrated magenta glow. Give the gate a separate silhouette with two blunt stone pillars.",
+     "Paint the road as worn ochre stone with a continuous lighter center. Break its shoulders with chipped slabs and gravel, and give the cyan channel a dark mineral rim and subdued edge glow.",
+     "Group crystals where the rock fractures. Build a few clusters with a dominant shard and smaller satellites, and leave open ground along the inner corners of the switchbacks.",
+     "Light the lane with soft amber pools and keep the cave floor cool and dim. Give enemies dark undersides against the road and put pale highlights on defenders\u2019 upper silhouettes. Check both at phone scale with a wave in motion."
+    ],
+    "model": "gpt-6.2-sol"
+   }
+  ],
+  "effort": "medium",
+  "stills": [
+   "beauty15-CrystalCaves-hero.jpg",
+   "beauty15-CrystalCaves-lane1.jpg",
+   "beauty15-CrystalCaves-overview.jpg",
+   "beauty15-CrystalCaves-lane4.jpg",
+   "beauty15-CrystalCaves-lane7.jpg"
+  ]
+ }
+}

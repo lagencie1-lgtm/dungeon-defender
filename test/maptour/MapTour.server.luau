@@ -355,14 +355,19 @@ for _, mapId in Config.MapOrder do
 		EnemyService.Freeze(e, 1000)
 	end
 	task.wait(0.5)
-	local worstEnemy = 0
+	local worstEnemy, worstName = 0, "-"
 	for _, e in EnemyService.GetActive() do
 		local at = e.model:GetPivot().Position
-		local gap = e.position.Y - (Ground.At(at.X, at.Z))
-		worstEnemy = math.max(worstEnemy, math.abs(gap))
+		-- (flyers hover on purpose; a Shade's anchor is no walker: its position stays at the spawn, its model elsewhere)
+		if not e.stats.Flying and Vector2.new(at.X - e.position.X, at.Z - e.position.Z).Magnitude < 4 then
+			local gap = e.position.Y - (Ground.At(at.X, at.Z))
+			if math.abs(gap) > worstEnemy then
+				worstEnemy, worstName = math.abs(gap), e.model.Name .. " at " .. string.format("%.0f, %.0f", at.X, at.Z)
+			end
+		end
 	end
 	if worstEnemy > 0.6 then
-		fail(mapId, string.format("an enemy stands %.2f studs off the lane's ground", worstEnemy))
+		fail(mapId, string.format("an enemy stands %.2f studs off the lane's ground (%s)", worstEnemy, worstName))
 	end
 	-- a few defenders beside the lane as a player would build them
 	local rng = Random.new(5)
@@ -373,14 +378,51 @@ for _, mapId in Config.MapOrder do
 		local d = Config.DistanceToPath(pos)
 		if d > 9 and d < 20 then
 			State.AddGold(1000)
-			if TowerService.Place(player, Config.TowerOrder[built % 3 + 1], pos) then
+			-- (where the map has the Hex Lantern, every third one is a lantern of level 1, 2 or 3: its looks in the views)
+			local lantern = Config.TowerOnMap("HexLantern", mapId) and built % 3 == 2
+			local kind = lantern and "HexLantern" or Config.TowerOrder[built % 3 + 1]
+			if TowerService.Place(player, kind, pos) then
 				built += 1
+				if lantern then
+					for _, m in workspace.Towers:GetChildren() do
+						if m:GetAttribute("TowerType") == "HexLantern" and m:GetAttribute("Level") == 1
+							and (m:GetPivot().Position - pos).Magnitude < 6 then
+							for _ = 2, (built // 3 - 1) % 3 + 1 do
+								TowerService.Upgrade(player, m)
+							end
+						end
+					end
+				end
 			end
 		end
 	end
 
 	-- 5. the camera views (the client holds each one and marks it)
 	task.wait(10) -- models and trees stream in
+	-- what the map costs a phone: parts and mesh parts in the world (map beauty: never more without a reason)
+	local parts, meshes = 0, 0
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("BasePart") and d ~= workspace.Terrain then
+			parts += 1
+			if d:IsA("MeshPart") then
+				meshes += 1
+			end
+		end
+	end
+	log(mapId, "budget:", parts, "parts,", meshes, "mesh parts")
+	-- the set pieces on the rise (Tall models in the map's decor), by name: proves new pieces really loaded
+	local tall = {}
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("Model") and d:GetAttribute("Tall") then
+			tall[d.Name] = (tall[d.Name] or 0) + 1
+		end
+	end
+	local names = {}
+	for n, c in tall do
+		table.insert(names, n .. " " .. c)
+	end
+	table.sort(names)
+	log(mapId, "tall pieces:", table.concat(names, ", "))
 	done = nil
 	cue:FireClient(player, mapId)
 	local wait = os.clock() + 120

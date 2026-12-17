@@ -40,3 +40,10 @@ art/tripo/skins/*/*/views/
 art/tripo/skins/*/*/game/*_paint.png
 art/tripo/skins/*/*/game/*_plain.glb
 art/tripo/skins/*/*/*_flat.png
+# Summoned units' own looks (art/tripo/units/<UnitId>/<look>, art/tripo/unit_looks.py): same as the skins
+art/tripo/units/*/work/
+art/tripo/units/*/*/work/
+art/tripo/units/*/*/views/
+art/tripo/units/*/*/game/*_paint.png
+art/tripo/units/*/*/game/*_plain.glb
+art/tripo/units/*/*/*_flat.png

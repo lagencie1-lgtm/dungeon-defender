@@ -5,6 +5,8 @@
 --  * a ring's edge is at least 2 studs from its building's footprint
 --  * no decor (lanterns, crates, beds, signs, banners, props) inside a ring or pad or within 2 studs of its edge
 --  * nothing stands on the straight line from the spawn to a ring or pad (2 studs either side)
+--  * the trophy board is seen from the spawn: at most 1 of its 15 sample points hidden (Lemp 2026-12-15: it stood
+--    behind the shop)
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 local HubLayout = require(ReplicatedStorage.Shared.HubLayout)
@@ -138,6 +140,50 @@ for i, a in circles do
 		if gap < 2 then
 			fail(a.name, string.format("is %.1f studs from %s (wants 2+)", gap, b.name))
 		end
+	end
+end
+
+-- 6. the trophy board and the guild board can be seen from the spawn at eye height (trees beyond the walls don't count)
+for _, which in { { "TrophyWall", "TrophyPost", "trophy board" }, { "GuildBoard", "GuildPost", "guild board" } } do
+	local board = hub:FindFirstChild(which[1])
+	if not board then
+		fail(which[3] .. " missing")
+		continue
+	end
+	local eye = c + HubLayout.Spawn + Vector3.new(0, 5, 0)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local ignore = { board }
+	for _, d in hub:GetChildren() do
+		if d.Name == which[2] or d.Name:match("Ring$") or d.Name:match("^Pad") or d.Name == "StartPad" then
+			table.insert(ignore, d)
+		end
+	end
+	for _, plr in game:GetService("Players"):GetPlayers() do
+		if plr.Character then
+			table.insert(ignore, plr.Character)
+		end
+	end
+	params.FilterDescendantsInstances = ignore
+	local hidden, blockers = 0, {}
+	for ix = -2, 2 do
+		for iy = -1, 1 do
+			local target = board.CFrame * Vector3.new(ix * board.Size.X * 0.2, iy * board.Size.Y * 0.35, 0)
+			local hit = workspace:Raycast(eye, target - eye, params)
+			if hit and not hit.Instance:IsDescendantOf(workspace.Terrain) then
+				hidden += 1
+				local model = hit.Instance:FindFirstAncestorOfClass("Model")
+				blockers[(model and model ~= hub) and model.Name or hit.Instance.Name] = true
+			end
+		end
+	end
+	if hidden > 1 then
+		local names = {}
+		for name in blockers do
+			table.insert(names, name)
+		end
+		fail(string.format("%s: %d of 15 points hidden from the spawn by %s (wants 1 or less)", which[3], hidden,
+			table.concat(names, ", ")))
 	end
 end
 

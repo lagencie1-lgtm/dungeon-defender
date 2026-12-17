@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 # controller parity first (no Studio needed): every keyboard key has a controller route
 python scripts/pad_parity.py | grep -E "MISSING|PADPARITY\] (OK|FAILED)" || exit 1
 # one Studio run at a time on this PC: tools/studio.lock, stale after 25 minutes (same rule as studio_test.ps1)
-LOCK=tools/studio.lock
+LOCK=/c/Projekte/dungeon-defender/tools/studio.lock  # the one shared lock (worktrees too)
 while [ -f "$LOCK" ] && [ $(( $(date +%s) - $(date -r "$LOCK" +%s) )) -lt 1500 ]; do
 	echo "waiting for the Studio lock: $(cat "$LOCK")"
 	sleep 60
@@ -27,8 +27,8 @@ for _ in $(seq 1 90); do
 	[ -n "$log" ] && break
 	sleep 1
 done
-# wait until the play test ends (or about 12 minutes)
-for _ in $(seq 1 1100); do
+# wait until the play test ends (or about 35 minutes: with guilds, the Atlas and the raid the test outgrew 18)
+for _ in $(seq 1 2100); do
 	# (wait for the test's own last line: the plugin's "play test finished" line can come the moment the play test
 	# STARTS, and Studio was then closed before the test had run)
 	grep -q "AUTOTEST. DONE" "$log" && break

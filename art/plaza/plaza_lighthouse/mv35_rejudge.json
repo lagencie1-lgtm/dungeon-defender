@@ -1,0 +1,24 @@
+{
+ "id": "plaza_lighthouse",
+ "label": "mv35",
+ "scores": {
+  "phone": 6.7,
+  "shape": 6.0,
+  "paint": 5.7,
+  "fit": 6.3
+ },
+ "avg": 6.17,
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "flaws": [
+  "The lantern reads as dull amber glass at the game angle. Paint a pale yellow core with a warm orange falloff, and darken the bronze mullions so the beacon stays legible at phone size.",
+  "The boardwalk-facing view loses both lit windows and the barrel cluster from the concept, leaving a broad blank wall above the door. Move the two staggered windows onto the approach-facing half and tuck one chunky barrel beside the threshold.",
+  "The rear has a full doorway arch filled with matching stone, which looks like an unfinished duplicate in the turntable. Carry the masonry courses through that area and remove the projecting arch and step.",
+  "The beacon looks like cloudy amber glass at phone size. Paint a bright honey-yellow core with a warm orange falloff, and keep the bronze mullions dark enough to separate the panes.",
+  "The turntable exposes a bricked-up duplicate of the front doorway, while the lit windows mostly disappear at the gameplay angle. Replace the rear arch with a small inset window and rotate one of the existing windows onto the camera-facing side.",
+  "The stone and bronze blur into the same peach-orange range. Lighten the sandstone faces, deepen the warm shadows under the balcony, and add crisp gold highlights to the dome and railing so the tower feels sunlit and stands out against the turquoise lake."
+ ]
+}

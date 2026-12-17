@@ -8,8 +8,10 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local Units = require(ReplicatedStorage.Shared.Units)
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Store = require(ReplicatedStorage.Shared.Store)
 
 local DataService = {}
 
@@ -19,6 +21,16 @@ local storeOk = pcall(function()
 end)
 
 local profiles = {} -- [player] = profile table
+
+-- Session locks (2026-12-10, for trading): a save is held by one server at a time, so an item can't be copied by
+-- trading it away here and loading the old save in another server before this one has written. The lock lives in
+-- the save (data.Lock = { Server, At }); a server refreshes it with every save (each minute) and lets go when the
+-- player leaves. A lock older than LOCK_STALE belongs to a server that crashed and is taken over.
+local SERVER_ID = HttpService:GenerateGUID(false)
+local LOCK_STALE = 300
+local LOAD_TRIES = 8 -- x LOAD_WAIT seconds: the other server usually lets go within a few seconds of the player leaving
+local LOAD_WAIT = 4
+DataService.ServerId = SERVER_ID
 
 local equippedFields = { Titles = "Title" }
 for _, slot in GearLooks.Slots do
@@ -40,11 +52,23 @@ local function defaultProfile()
 		Gold = 0, -- earned only by playing, never bought
 		Scrap = 0, -- from salvaging gear
 		PetDust = 0, -- from recycling spare pets; buys a pet of your choice (never sold)
+		PetPity = {}, -- [eggId] = hatches of that egg since its last Legendary or better (Config.Eggs PityAt)
 		Items = {}, -- the backpack: a list of items (see shared/Items)
 		Gear = {}, -- [slot] = id of the equipped item
 		Heroes = {}, -- [heroId] = { Level, Xp, Points = { Power, Vitality, Command, Engineering } }
 		SelectedHero = "Swordmaster",
 		TowerKills = {}, -- [towerType] = kills its towers landed (tower mastery, Config.TowerMastery)
+		NamedFound = {}, -- [namedId] = true: the Legends book (shared/Loot), kept even if the item is salvaged
+		Hunt = {}, -- ["Map/Difficulty"] = won runs there since its named Legendary last dropped
+		DryRuns = 0, -- won runs in a row without an upgrade (the bad-luck shield, shared/Loot)
+		-- summonable defenders (shared/Units, UnitService): copies, the build card each one sits on, the shared pity,
+		-- free summons (Scrolls: from map wins, never sold; new and old saves start with Units.WelcomeScrolls) and Crests
+		Units = {},
+		Squad = {},
+		UnitPity = { Legend = 0, Mythic = 0 },
+		Scrolls = Units.WelcomeScrolls,
+		Crests = 0,
+		Guild = {}, -- this week's guild quests and opened goal steps (the guild itself lives in Guilds_v1: GuildService)
 	}
 end
 
@@ -52,7 +76,8 @@ end
 local TOWER_GEM_PRICES = { StormObelisk = 60, Ballista = 100 }
 
 -- each map's final boss (Config.Maps waves): beating it shows the player has fought through that map
-local BOSS_MAPS = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves" }
+local BOSS_MAPS = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves",
+	StormRoc = "StormspireCliffs", BoneKing = "SunkenCrypt" }
 
 -- fill in anything an older save is missing
 local function fixUp(data)
@@ -122,6 +147,29 @@ local function fixUp(data)
 		end
 	end
 
+	-- 2026-12-15 the 8 gear sets stopped being free (Lemp: "nothing free", GearLooks.SetPrices). Saves from before
+	-- got every set piece, set outfit and matching defender/pet look for free on load: take those back once. Nothing
+	-- was paid for them (the game was private, testers only), and a Robux or gem buy after this keeps its own flag.
+	if data.GearSetsSold ~= true then
+		data.Owned.Skins = type(data.Owned.Skins) == "table" and data.Owned.Skins or {}
+		for _, set in GearLooks.Sets do
+			for _, slot in GearLooks.Slots do
+				data.Owned[slot.Id][set.Id] = nil
+			end
+			for _, skinId in Store.SetSkins[set.Id] do
+				data.Owned.Skins[skinId] = nil
+			end
+		end
+		if type(data.Equipped.Skins) == "table" then
+			for target, skinId in data.Equipped.Skins do
+				if data.Owned.Skins[skinId] ~= true then
+					data.Equipped.Skins[target] = nil
+				end
+			end
+		end
+		data.GearSetsSold = true
+	end
+
 	-- the wardrobe keeps the look of everything already in the backpack (saves from before the wardrobe)
 	if type(data.Items) == "table" then
 		for _, item in data.Items do
@@ -145,6 +193,54 @@ local function fixUp(data)
 		end
 	end
 	return data
+end
+
+-- A player who owns all five pieces of a set (bought one by one, with gems or Robux) also gets what the full set
+-- gives: its outfit button and matching defender and pet looks (Store.SetSkins). Returns true when something is new.
+function DataService.CompleteSets(p)
+	local added = false
+	p.Owned.Skins = p.Owned.Skins or {}
+	for _, set in GearLooks.Sets do
+		local whole = true
+		for _, slot in GearLooks.Slots do
+			if p.Owned[slot.Id][set.Id] ~= true then
+				whole = false
+				break
+			end
+		end
+		if whole then
+			for _, skinId in Store.SetSkins[set.Id] do
+				if not p.Owned.Skins[skinId] then
+					p.Owned.Skins[skinId] = true
+					added = true
+				end
+			end
+		end
+	end
+	return added
+end
+
+-- a set piece or a full set bought with Robux (StoreService receipts): owned and worn straight away.
+-- `setId` alone = the full set (all five pieces and its looks), `kind` + `setId` = one piece.
+function DataService.GrantSetLook(player, kind, setId)
+	local p = profiles[player]
+	if not p then
+		return false
+	end
+	for _, slot in GearLooks.Slots do
+		if (kind == nil or kind == slot.Id) and GearLooks.Find(slot.Id, setId) then
+			p.Owned[slot.Id][setId] = true
+			p.Equipped[slot.Field] = setId
+		end
+	end
+	if kind == nil then
+		p.Owned.Skins = p.Owned.Skins or {}
+		for _, skinId in Store.SetSkins[setId] or {} do
+			p.Owned.Skins[skinId] = true
+		end
+	end
+	DataService.CompleteSets(p)
+	return true
 end
 
 -- copy the profile onto the player so their screen can show it
@@ -194,21 +290,66 @@ local function makeLeaderstats(player)
 	stats.Parent = player
 end
 
+-- reads the save and takes its lock. Returns "ok" + data, "locked" (another server still holds it) or "error".
+local function loadLocked(key)
+	local status, data = "error", nil
+	local ok = pcall(function()
+		store:UpdateAsync(key, function(old)
+			local lock = type(old) == "table" and old.Lock or nil
+			if type(lock) == "table" and lock.Server ~= SERVER_ID and os.time() - (tonumber(lock.At) or 0) < LOCK_STALE then
+				status, data = "locked", nil
+				return nil -- (nil = leave the save as it is)
+			end
+			local fresh = type(old) == "table" and old or defaultProfile()
+			fresh.Lock = { Server = SERVER_ID, At = os.time() }
+			status, data = "ok", fresh
+			return fresh
+		end)
+	end)
+	if not ok then
+		return "error", nil
+	end
+	return status, data
+end
+
 local function load(player)
 	local data = nil
 	if storeOk and store then
-		local ok, result = pcall(function()
-			return store:GetAsync("player_" .. player.UserId)
-		end)
-		if ok then
-			data = result
-		else
+		local key = "player_" .. player.UserId
+		local status
+		for try = 1, LOAD_TRIES do
+			status, data = loadLocked(key)
+			if status ~= "locked" or not player.Parent then
+				break
+			end
+			if try == 1 then
+				player:SetAttribute("SaveWaiting", true) -- (the loading screen can say "loading your save...")
+			end
+			task.wait(LOAD_WAIT)
+		end
+		player:SetAttribute("SaveWaiting", nil)
+		if not player.Parent then
+			return
+		end
+		if status == "locked" then
+			-- still open in another server (the same account playing twice): never load a copy of it
+			player:Kick("Your save is still open in another server. Wait a minute, then join again.")
+			return
+		elseif status == "error" then
 			player:SetAttribute("SavesOff", true)
+			data = nil
 		end
 	else
 		player:SetAttribute("SavesOff", true)
 	end
 	profiles[player] = fixUp(type(data) == "table" and data or defaultProfile())
+	-- things that must happen before anything reads the profile (TradeService: finish a trade a crash cut short)
+	for _, callback in DataService.BeforeReady do
+		local ok, err = pcall(callback, player, profiles[player])
+		if not ok then
+			warn("[DataService] BeforeReady failed:", err)
+		end
+	end
 	makeLeaderstats(player)
 	publish(player)
 	for _, callback in DataService.OnLoaded do
@@ -251,25 +392,53 @@ end
 -- after the delete and bring the progress (tutorial done, heroes, everything) back
 local saving = setmetatable({}, { __mode = "k" })
 
-local function save(player)
+-- writes the profile if this server still holds its lock. release = let go of the lock (the player left).
+-- Returns true when it was written. When another server took the save over, this server's copy is dropped and
+-- the player is sent out (this copy is old: writing it would undo what happened in the other server).
+local function write(player, p, release)
+	local lost = false
+	saving[player] = (saving[player] or 0) + 1
+	local ok = pcall(function()
+		store:UpdateAsync("player_" .. player.UserId, function(old)
+			local lock = type(old) == "table" and old.Lock or nil
+			if type(lock) == "table" and lock.Server ~= SERVER_ID then
+				lost = true
+				return nil
+			end
+			p.Lock = (not release) and { Server = SERVER_ID, At = os.time() } or nil
+			return p
+		end)
+	end)
+	saving[player] -= 1
+	if lost then
+		warn(("[DataService] %s's save is held by another server: not written"):format(player.Name))
+		if profiles[player] == p then
+			profiles[player] = nil
+		end
+		if player.Parent then
+			player:Kick("Your save was opened in another server. Join again to keep playing.")
+		end
+		return false
+	end
+	return ok
+end
+
+local function save(player, release)
 	local p = profiles[player]
 	if not p or player:GetAttribute("SaveLocked") then
-		return -- (locked: the save was just reset, nothing may write the old progress back)
+		return false -- (locked: the save was just reset, nothing may write the old progress back)
 	end
 	for _, callback in DataService.BeforeSave do
 		pcall(callback, player, p)
 	end
 	if player:GetAttribute("SavesOff") or not store then
-		return
+		return false
 	end
-	saving[player] = (saving[player] or 0) + 1
-	pcall(function()
-		store:SetAsync("player_" .. player.UserId, p)
-	end)
-	saving[player] -= 1
+	return write(player, p, release)
 end
 
 DataService.OnLoaded = {} -- functions called with (player, profile) once a profile is loaded
+DataService.BeforeReady = {} -- called with (player, profile) right after loading, before anything else sees it
 DataService.BeforeSave = {} -- functions called with (player, profile) just before saving
 -- when the player was last here (for what their pet dug up while they were away, PetService)
 table.insert(DataService.BeforeSave, function(_player, profile)
@@ -293,12 +462,13 @@ function DataService.SaveNow(player)
 	if not p or player:GetAttribute("SavesOff") or player:GetAttribute("SaveLocked") or not store then
 		return false
 	end
-	saving[player] = (saving[player] or 0) + 1
-	local ok = pcall(function()
-		store:SetAsync("player_" .. player.UserId, p)
-	end)
-	saving[player] -= 1
-	return ok
+	return write(player, p, false)
+end
+
+-- true when this player's progress really is saved (not Studio without API access, not mid-reset): trading needs it
+function DataService.CanSave(player)
+	return profiles[player] ~= nil and store ~= nil and not player:GetAttribute("SavesOff")
+		and not player:GetAttribute("SaveLocked")
 end
 
 function DataService.AddGold(player, amount)
@@ -410,7 +580,10 @@ local function buy(player, kind, id)
 		return false, "This one is a Rebirth reward"
 	end
 	if item.SeasonOnly then
-		return false, "This one is a Season reward"
+		return false, item.Source and ("Earned only: " .. item.Source) or "This one is a Season reward"
+	end
+	if item.ComingSoon then
+		return false, "Coming soon on its own. It comes with the full set now"
 	end
 	if p.Gems < price then
 		return false, "Not enough gems (need " .. price .. ")"
@@ -420,6 +593,9 @@ local function buy(player, kind, id)
 	local field = equippedFields[kind]
 	if field then
 		p.Equipped[field] = id
+	end
+	if item.SetPiece and DataService.CompleteSets(p) then
+		player:SetAttribute("OwnedSkins", HttpService:JSONEncode(p.Owned.Skins)) -- (StoreService shows skins)
 	end
 	publish(player)
 	task.spawn(save, player)
@@ -556,17 +732,29 @@ local function claimDaily(player)
 		p.DailyStreak = 0 -- missed a day, streak starts over
 	end
 	p.DailyStreak += 1
-	local reward = Config.DailyRewards[math.min(p.DailyStreak, #Config.DailyRewards)]
+	local day = Config.CalendarDay(p.DailyStreak)
+	local gift = Config.DailyCalendar[day]
+	local reward = gift.Gems or 0
 	if player:GetAttribute("PassVIP") then
 		reward = math.floor(reward * 1.5) -- VIP bonus
 	end
 	p.Gems += reward
-	local gold = Config.DailyGold[math.min(p.DailyStreak, #Config.DailyRewards)] or 0
+	local gold = gift.Gold or 0
 	p.Gold += gold
+	-- the Day 30 cape, the first time only (after that day 30 is gems and gold)
+	local skin
+	if gift.Skin then
+		p.Owned.Skins = p.Owned.Skins or {}
+		if not p.Owned.Skins[gift.Skin] then
+			p.Owned.Skins[gift.Skin] = true
+			skin = gift.Skin
+			player:SetAttribute("OwnedSkins", HttpService:JSONEncode(p.Owned.Skins)) -- (as StoreService shows it)
+		end
+	end
 	p.DailyLast = now
 	publish(player)
 	task.spawn(save, player)
-	return true, reward, gold
+	return true, reward, gold, skin
 end
 
 function DataService.Start()
@@ -588,12 +776,21 @@ function DataService.Start()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		player:SetAttribute("Leaving", true)
-		save(player)
+		save(player, true) -- (and let go of the lock, so the next server can load at once)
 		profiles[player] = nil
 	end)
 	game:BindToClose(function()
+		local left = 0
 		for _, player in Players:GetPlayers() do
-			save(player)
+			left += 1
+			task.spawn(function()
+				save(player, true)
+				left -= 1
+			end)
+		end
+		local waited = 0
+		while left > 0 and waited < 25 do
+			waited += task.wait(0.2)
 		end
 	end)
 	-- save everyone every minute, just in case

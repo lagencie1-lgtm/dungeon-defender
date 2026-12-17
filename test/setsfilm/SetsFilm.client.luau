@@ -286,6 +286,19 @@ local function measureArmour(character, set, avatar)
 		bracerOk = bracerOk and nLegs == 4 and legsHidden
 	end
 	bracerText = bracerText .. string.format(" legs %d of 4 %s", nLegs, legsHidden and "hidden" or "SHOWN")
+	-- (2026-12-17, boots) a set with boot models wears one on each foot, the foot hidden under it
+	local nBoots, feetHidden = 0, true
+	for _, p in character:GetChildren() do
+		local w = p.Name == "HeroWeapon" and p:GetAttribute("BootFit") and p:FindFirstChildOfClass("WeldConstraint")
+		if w and w.Part0 and w.Part0.Name:match("Foot$") then
+			nBoots += 1
+			feetHidden = feetHidden and w.Part0.Transparency >= 0.99
+		end
+	end
+	if nBoots > 0 then
+		bracerOk = bracerOk and nBoots >= 2 and feetHidden
+	end
+	bracerText = bracerText .. string.format(" boots %d %s", nBoots, feetHidden and "hidden" or "SHOWN")
 	ok = ok and bracerOk
 	local gaps, rays = 0, 0
 	if pads > 0 then
@@ -389,6 +402,18 @@ local function shoot(set, avatar)
 		hold(CFrame.lookAt(m + tc.LookVector * 3.6 + tc.RightVector * 1.1 + tc.UpVector * 0.5, m), 1.2)
 		mark("set " .. id .. " " .. avatar .. " legsback")
 		hold(CFrame.lookAt(m - tc.LookVector * 3.6 - tc.RightVector * 1.1 + tc.UpVector * 0.5, m), 1.2)
+		-- (2026-12-17) the boots close, from the front-side, and the amulet on the chest
+		local lf = character:FindFirstChild("LeftFoot")
+		if lf then
+			local f = (lf.Position + (character:FindFirstChild("RightFoot") or lf).Position) / 2
+			mark("set " .. id .. " " .. avatar .. " boots")
+			hold(CFrame.lookAt(f + tc.LookVector * 2.6 + tc.RightVector * 1.4 + tc.UpVector * 0.9, f + tc.UpVector * 0.2), 1.2)
+		end
+		local ut = character:FindFirstChild("UpperTorso")
+		if ut then
+			mark("set " .. id .. " " .. avatar .. " amulet")
+			hold(CFrame.lookAt(ut.Position + tc.LookVector * 3 + tc.RightVector * 0.6 + tc.UpVector * 0.6, ut.Position + tc.UpVector * 0.25), 1.2)
+		end
 		local joints = {}
 		for _, j in { { "RightUpperLeg", "RightHip", 35 }, { "LeftUpperLeg", "LeftHip", -30 }, { "RightLowerLeg", "RightKnee", -45 },
 			{ "LeftLowerLeg", "LeftKnee", -25 } } do

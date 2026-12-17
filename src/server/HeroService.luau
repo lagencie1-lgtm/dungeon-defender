@@ -495,6 +495,14 @@ local SHIN_BELOW = 0.06   -- (round 3 at 0.14: it came out through the heel; the
 local SHIN_OUTER = 1.03
 local THIGH_BELOW = 0.04
 local THIGH_OUTER = 1.04   -- (round 3 at 1.1: "a dark band / step at the knee")
+-- (2026-12-17, coordinator: "boots and amulet ... plain blocks and can't be sold yet") a set's Tripo boot REPLACES the
+-- foot like a bracer the forearm: its outside BOOT_OUTER times the foot's width and depth, its sole on the foot's sole,
+-- BOOT_HIGH foot heights tall so its cuff reaches over the shin guard's lower edge
+local BOOT_OUTER = 1.06
+local BOOT_DEEP = 1.1
+local BOOT_HIGH = 1.55
+-- its Tripo amulet hangs on the chest, AMULET_HIGH torso widths tall
+local AMULET_HIGH = 0.3
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -590,6 +598,20 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		look:PivotTo(arm.CFrame * CFrame.new(dx, a.Y / 2 + PAD_LIFT * a.Y, 0) * shell:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: its inside over the arm, width and depth, and its outside width over the arm's)
 		look:SetAttribute("PadFit", Vector3.new(c.w * fitted.X / a.X, fitted.X / a.X, c.d * fitted.Z * kz / a.Z))
+	elseif typeof(minWidth) == "table" and minWidth.boot then
+		local foot = minWidth.foot
+		local a = foot.Size
+		look:ScaleTo(look:GetScale() * a.X * BOOT_OUTER / fitted.X)
+		box, fitted = look:GetBoundingBox()
+		stretch(box, a.X * BOOT_OUTER / fitted.X, a.Y * BOOT_HIGH / fitted.Y, a.Z * BOOT_DEEP / fitted.Z)
+		box, fitted = look:GetBoundingBox()
+		look:PivotTo(foot.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * box:ToObjectSpace(look:GetPivot()))
+		look:SetAttribute("BootFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
+	elseif typeof(minWidth) == "table" and minWidth.amulet then
+		look:ScaleTo(look:GetScale() * minWidth.unit * AMULET_HIGH / fitted.Y)
+		box, fitted = look:GetBoundingBox()
+		-- its back on the chest's front (the armour's, when worn)
+		look:PivotTo(minWidth.mount * CFrame.new(0, -fitted.Y * 0.35, -fitted.Z * 0.45) * box:ToObjectSpace(look:GetPivot()))
 	elseif cavity and minWidth.bracer then
 		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
 		-- a helm round the head (until bracer cycle 4: its measured inside, bracer_centre.py, round the arm)
@@ -753,6 +775,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			part:SetAttribute("ArmourFit", look:GetAttribute("ArmourFit"))
 			part:SetAttribute("BracerFit", look:GetAttribute("BracerFit"))
 			part:SetAttribute("PadFit", look:GetAttribute("PadFit"))
+			part:SetAttribute("BootFit", look:GetAttribute("BootFit"))
 			weld(character, limb, part)
 		end
 	end
@@ -1036,6 +1059,13 @@ local function giveArmor(player, character)
 			if not limb then
 				continue
 			end
+			-- (2026-12-17) the set's own Tripo boot over the foot, the foot hidden; the blocks below for a set without one
+			if foot and attachGear(character, foot, "gear_boot", nil, 1, "Y", bootSkin.Color, bootSkin,
+				{ boot = true, foot = foot }) then
+				foot:SetAttribute("ArmourHidden", foot:GetAttribute("ArmourHidden") or foot.Transparency)
+				foot.Transparency = 1
+				continue
+			end
 			local width, depth = limb.Size.X, limb.Size.Z
 			local height = foot and limb.Size.Y or limb.Size.Y * 0.35
 			local ankle = limb.CFrame * CFrame.new(0, (height - limb.Size.Y) * 0.5, 0)
@@ -1058,10 +1088,16 @@ local function giveArmor(player, character)
 		local unit = torso.Size.X
 		local front = math.max(torso.Size.Z, armorSize and armorSize.Z or 0) * 0.5 + unit * 0.035
 		local mount = torso.CFrame * CFrame.new(0, torso.Size.Y * 0.31, -front)
+		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
+		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,
+			{ amulet = true, unit = unit, mount = mount * CFrame.new(0, -unit * 0.06, unit * 0.035) })
 		for _, side in { -1, 1 } do
 			weld(character, torso, newPart({ Name = "HeroAmulet",
 				Size = Vector3.new(unit * 0.028, unit * 0.21, unit * 0.025), Color = amulet.Metal,
 				CFrame = mount * CFrame.new(side * unit * 0.05, 0, 0) * CFrame.Angles(0, 0, math.rad(-side * 30)) }))
+		end
+		if meshed then
+			return worn
 		end
 		local clasp = mount * CFrame.new(0, -unit * 0.105, 0)
 		if amulet.Jewel == Enum.PartType.Block then
@@ -1087,7 +1123,7 @@ local function giveWeapon(player, character)
 	end
 	-- (a torso hidden under body armour shows again; giveArmor hides it again if armour is still worn)
 	for _, name in { "UpperTorso", "LowerTorso", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm",
-		"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" } do
+		"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg", "LeftFoot", "RightFoot" } do
 		local part = character:FindFirstChild(name)
 		if part and part:GetAttribute("ArmourHidden") then
 			part.Transparency = part:GetAttribute("ArmourHidden")

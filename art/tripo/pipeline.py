@@ -164,6 +164,30 @@ def cmd_views(id, note=""):
     log(id, f"views sheet by {model}" + (f" (note: {note})" if note else ""))
 
 
+# ---------------------------------------------------------------- one-call sheet (Codex saver, 2026-12-17)
+# A new model's 2x2 view sheet straight from its brief: ONE Codex call with ONE style picture, instead of a hero
+# painting (3 style pictures) plus a views call. The front panel becomes hero.png (the painting post compares with).
+SHEET = """The attached picture is from our friendly hand-painted fantasy tower defence game for 9-13 year olds. Match
+its look: soft painterly shading, chunky readable shapes, warm saturated colours, light from the top-left.
+
+Use your image generation tool to paint ONE square image, a 2x2 grid of four equal square panels, of {what}, for a 3D
+modeller: top-left FRONT, top-right RIGHT side, bottom-left BACK, bottom-right LEFT side. Same {noun}, same scale and
+ground line in every panel, camera level, plain light-grey background ({bg}), no shadow, ground, text or borders.
+Design: {brief}
+Save the image as views_sheet.png in the current folder. Reply only with the file path."""
+
+
+def cmd_sheet(id, ref):
+    it = ITEMS[id]
+    d = folder(id)
+    noun = {"tower": "tower", "pet": "pet", "monster": "character", "figure": "character"}.get(it["kind"], "object")
+    model = codex_image(SHEET.format(what=it["what"], noun=noun, bg=BG, brief=it["brief"]), [ref],
+                        os.path.join(d, "views_sheet.png"), d)
+    crop_views(d)
+    shutil.copyfile(os.path.join(d, "view_front.png"), os.path.join(d, "hero.png"))
+    log(id, f"one-call views sheet by {model} (style picture {os.path.basename(ref)})")
+
+
 # ---------------------------------------------------------------- live model
 def cmd_live(id):
     it = ITEMS[id]
@@ -321,7 +345,8 @@ def cmd_post(id, glb, label):
     json.dump(dict(id=id, label=label, tris=tri, kit=kit[0], live=bool(live)),
               open(os.path.join(d, f"{label}_renders.json"), "w"), indent=1)
     log(id, f"renders {label}: {tri} tris")
-    cmd_judge(id, label)
+    if os.environ.get("CODEX_JUDGE", "1") != "0":  # (CODEX_JUDGE=0: Claude judges the renders, Codex only paints)
+        cmd_judge(id, label)
 
 
 def cmd_judge(id, label):
@@ -350,6 +375,8 @@ if __name__ == "__main__":
         cmd_hero(sys.argv[2])
     elif cmd == "views":
         cmd_views(sys.argv[2], " ".join(sys.argv[3:]))
+    elif cmd == "sheet":
+        cmd_sheet(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "art", "ref3d", "keep_forge_house.png"))
     elif cmd == "crop":
         crop_views(folder(sys.argv[2]))
     elif cmd == "live":

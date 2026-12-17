@@ -29,11 +29,24 @@ local function hold(name, eye, look)
 end
 
 cue.OnClientEvent:Connect(function()
-	-- the Daily Quests screen opens by itself on a fresh join and covered every view (2026-12-17): closed for the stills
-	local quests = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("QuestHud")
-	if quests then
-		quests.Enabled = false
+	-- no screen opens by itself on arrival: players come to trade, and on a phone a screen covers the whole plaza (the
+	-- Daily Quests screen covered every view, 2026-12-17)
+	local Ui = require(script.Parent:WaitForChild("Client"):WaitForChild("Ui"))
+	local open = {}
+	for _, d in game:GetService("Players").LocalPlayer.PlayerGui:GetDescendants() do
+		if d:IsA("Frame") and d.Visible and d.ZIndex >= 30 and d.BackgroundTransparency < 0.5
+			and d.AbsoluteSize.X > 300 and d.AbsoluteSize.Y > 150 then
+			local up, shown = d, true
+			while up and not up:IsA("ScreenGui") do
+				up = up.Parent
+				shown = shown and (not up:IsA("GuiObject") or up.Visible)
+			end
+			if shown and up and up.Enabled then
+				table.insert(open, up.Name .. "." .. d.Name .. " " .. tostring(d.AbsoluteSize))
+			end
+		end
 	end
+	cue:FireServer("screens", not Ui.anyPanelOpen() and #open == 0, (Ui.anyPanelOpen() and "a panel is open; " or "") .. table.concat(open, ", "))
 	local c = Config.OutpostCenter
 	local v = Vector3.new
 	local spawn = c + PlazaLayout.Spawn
@@ -51,9 +64,6 @@ cue.OnClientEvent:Connect(function()
 	hold("gate", c + v(16, 7, -2), c + PlazaLayout.Gate.At + v(0, 8, 0))
 	hold("overview", c + v(70, 70, 90), c + v(-4, 0, -14))
 	camera.CameraType = Enum.CameraType.Custom
-	if quests then
-		quests.Enabled = true
-	end
 	-- the next-goal line at the top shows whole (it read "...or tap" with "Trade" cut off, 2026-12-13)
 	local goal = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("NextGoal", true)
 	cue:FireServer("goal", goal and goal.Visible and goal.TextFits, goal and goal.Text or "missing",

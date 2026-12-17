@@ -767,7 +767,8 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			elseif part.Name == "Body" and skin and skin.PaintTint and not own then
 				part.Color = Color3.new(1, 1, 1):Lerp(skin.PaintTint, 0.65)
 			end
-			part.Name = "HeroWeapon"
+			-- (2026-12-17) boots and amulets keep their own names (cleared with the rest in giveWeapon, found by the tests)
+			part.Name = typeof(minWidth) == "table" and minWidth.name or "HeroWeapon"
 			if turn then
 				part:SetAttribute("HeadwearTurn", turn)
 				part:SetAttribute("HeadwearInner", look:GetAttribute("HeadwearInner"))
@@ -1061,7 +1062,7 @@ local function giveArmor(player, character)
 			end
 			-- (2026-12-17) the set's own Tripo boot over the foot, the foot hidden; the blocks below for a set without one
 			if foot and attachGear(character, foot, "gear_boot", nil, 1, "Y", bootSkin.Color, bootSkin,
-				{ boot = true, foot = foot }) then
+				{ boot = true, foot = foot, name = "HeroBoot" }) then
 				foot:SetAttribute("ArmourHidden", foot:GetAttribute("ArmourHidden") or foot.Transparency)
 				foot.Transparency = 1
 				continue
@@ -1090,7 +1091,7 @@ local function giveArmor(player, character)
 		local mount = torso.CFrame * CFrame.new(0, torso.Size.Y * 0.31, -front)
 		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
 		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,
-			{ amulet = true, unit = unit, mount = mount * CFrame.new(0, -unit * 0.06, unit * 0.035) })
+			{ amulet = true, name = "HeroAmulet", unit = unit, mount = mount * CFrame.new(0, -unit * 0.06, unit * 0.035) })
 		for _, side in { -1, 1 } do
 			weld(character, torso, newPart({ Name = "HeroAmulet",
 				Size = Vector3.new(unit * 0.028, unit * 0.21, unit * 0.025), Color = amulet.Metal,

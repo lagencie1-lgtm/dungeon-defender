@@ -168,7 +168,7 @@ local function backGap(character)
 			if hit then
 				total += 1
 				local part = hit.Instance
-				if part.Name ~= "HeroWeapon" and part.Name ~= "Head" and not part:FindFirstAncestorOfClass("Accessory") then
+				if part.Name ~= "HeroWeapon" and part.Name ~= "HeroBoot" and part.Name ~= "HeroAmulet" and part.Name ~= "Head" and not part:FindFirstAncestorOfClass("Accessory") then
 					gaps += 1
 				end
 			end
@@ -289,7 +289,7 @@ local function measureArmour(character, set, avatar)
 	-- (2026-12-17, boots) a set with boot models wears one on each foot, the foot hidden under it
 	local nBoots, feetHidden = 0, true
 	for _, p in character:GetChildren() do
-		local w = p.Name == "HeroWeapon" and p:GetAttribute("BootFit") and p:FindFirstChildOfClass("WeldConstraint")
+		local w = p.Name == "HeroBoot" and p:GetAttribute("BootFit") and p:FindFirstChildOfClass("WeldConstraint")
 		if w and w.Part0 and w.Part0.Name:match("Foot$") then
 			nBoots += 1
 			feetHidden = feetHidden and w.Part0.Transparency >= 0.99

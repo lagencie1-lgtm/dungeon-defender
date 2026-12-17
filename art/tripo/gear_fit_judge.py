@@ -83,6 +83,7 @@ def frame(clip, t, path, crop=SCREEN):
 def sheets(film, sets_wanted):
     clip = os.path.join(FILM, film + ".mp4")
     marks = [l.rstrip("\n").split("\t") for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8") if "\t" in l]
+    marks = [(t.replace(",", ""), name) for t, name in marks]   # (2026-12-17: films past 1000 s write "1,099.1")
     # (cycle 11, fit21: ffmpeg started 0.8 s later than in fit20, after a PC restart, and every frame showed the NEXT
     # shot) the clip's start lag, from where the film end mark falls in the clip: film.ps1 stops ffmpeg about 2.8 s
     # after "film end" (fit20, whose sheets were right)
@@ -96,7 +97,7 @@ def sheets(film, sets_wanted):
     print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack|legs|legsback|walk)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack|legs|legsback|boots|amulet|walk)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")

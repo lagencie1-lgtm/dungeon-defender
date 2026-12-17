@@ -10,3 +10,4 @@
 - 2026-12-17 21:47 round 5 model downloaded, account: tripo (Studio/MCP), task 01a285c0-8fe5-7175-813e-0f9d8a794cbe model 01a285c2-30e0-7ee4-aa75-a33ea7d569a3 -> mv35r5_tripo.glb
 - 2026-12-17 21:49 post mv35r5: 7400 tris, renders only (judged by Claude)
 - 2026-12-17 21:05 judge mv35r5 vs live mv35: Claude, blind, 3 runs with coin-flip A/B, 3 views at 360 px: new {'phone': 7, 'shape': 5.7, 'paint': 7, 'fit': 6.3} avg 6.5, live {'phone': 4, 'shape': 6.3, 'paint': 7, 'fit': 6.3} avg 5.9; new won 3 of 3, keep=True (not uploaded: Lemp types "upload go" first)
+- 2026-12-17 22:05 mv35r5w: mv35r5 with its grey stone base warmed by hand to the live sandstone (202,164,120), no Codex (art/plaza/judge/warm_base.py, uv_faces.py); same geometry, 7400 tris. The one to upload on "upload go"

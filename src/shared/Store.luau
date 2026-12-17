@@ -36,8 +36,8 @@ Store.Products = {
 	-- (Id = 0 until the product is made in Creator Hub: it shows as "Coming soon")
 	BoostPetXp = { Id = 0, Name = "Pet Trainer (30 min)", Price = 79, Boost = "PetXp", Minutes = 30,
 		Text = "Your pets learn twice as fast" },
-	SeasonPass = { Id = 3733004863, Name = "Season Pass", Price = 399, SeasonPass = true,
-		Text = "Unlocks the paid rewards of this season (skins, titles, gems)" },
+	SeasonPass = { Id = 3733004863, Name = "Season Pass", Price = 199, SeasonPass = true, -- (Lemp 2026-12-16: 199 a month, was 399 once)
+		Text = "This month's paid rewards (skins, gems). Every reward up to your level right away" },
 	StarterPack = { Id = 3733004864, Name = "Starter Pack", Price = 99, Gems = 300, Skin = "CapeHero", Once = true,
 		Text = "300 gems + the Hero cape. Only once!" },
 }
@@ -79,11 +79,21 @@ Store.Skins = {
 		Primary = Color3.fromRGB(120, 40, 150), Accent = Color3.fromRGB(255, 210, 90) },
 	-- season 1 rewards
 	CapeGoblin = { Target = "Cape", Name = "Goblin Hunter Cape", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = "Season 1: Goblin Uprising Pass (Dec 2026), level 10",
 		Primary = Color3.fromRGB(90, 160, 60), Accent = Color3.fromRGB(255, 60, 60) },
 	RangerGoblin = { Target = "Ranger", Name = "Goblin Ranger", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = "Season 1: Goblin Uprising Pass (Dec 2026), level 20",
 		Primary = Color3.fromRGB(90, 160, 60), Accent = Color3.fromRGB(255, 220, 80) },
 	BallistaSeason = { Target = "Ballista", Name = "Uprising Ballista", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = "Season 1: Goblin Uprising Pass (Dec 2026), level 30",
 		Primary = Color3.fromRGB(60, 50, 80), Accent = Color3.fromRGB(120, 255, 120) },
+	-- Mastery Atlas rewards (shared/Atlas Milestones): only earned by collecting stars across every map and difficulty
+	CapeAtlas = { Target = "Cape", Name = "Cartographer's Cape", Tier = "Epic", Price = 0, NotForSale = true,
+		Source = "Mastery Atlas: 30 stars (Season screen > Atlas)",
+		Primary = Color3.fromRGB(46, 70, 112), Accent = Color3.fromRGB(226, 196, 120) },
+	RangerAtlas = { Target = "Ranger", Name = "Wayfinder Ranger", Tier = "Epic", Price = 0, NotForSale = true,
+		Source = "Mastery Atlas: 65 stars (Season screen > Atlas)",
+		Primary = Color3.fromRGB(46, 70, 112), Accent = Color3.fromRGB(226, 196, 120) },
 	-- Might styles: the colours (and bead shape) of the glow, sparks, ring and halo a hero EARNS with its gear
 	-- (Config.MightRanks). A style only shows the parts the hero's rank has earned: you buy the look, never the rank.
 	AuraForest = { Target = "Aura", Name = "Forest Glow", Tier = "Rare", Price = 0, Free = true,
@@ -260,7 +270,11 @@ Store.Skins.OriginalOutfit = { Target = "Outfit", Outfit = "Original", Name = "O
 	Primary = Color3.fromRGB(201, 194, 179), Description = "Restore the default look of all five slots" }
 table.insert(Store.SkinOrder, "OriginalOutfit")
 -------------------------------------------------------------------------------
--- Season (battle pass). Free track for everyone, paid track with the Season Pass.
+-- Seasons (battle pass): one per calendar month (UTC). Season 1 = December 2026, Season 2 = January 2027...
+-- Free track for everyone, paid track with the Season Pass (bought again each month, for that month only). Season
+-- xp gathers with or without the pass: buying it hands over every paid reward up to the level already reached. A new month starts a new track:
+-- every reward you reached but did not claim is handed over at your first visit of the new season (SeasonService),
+-- so nothing is lost. The screens show the end date as a plain date, never a ticking countdown (6A: no pressure).
 -- Pass XP: waves cleared, wins and claimed quests.
 -------------------------------------------------------------------------------
 Store.Season = {
@@ -271,17 +285,107 @@ Store.Season = {
 	XpPerWave = 10,
 	XpPerWin = 60,
 	XpPerQuest = 50,
+	FirstYear = 2026, FirstMonth = 12, -- the month of Season 1
 }
--- reward on each level: { Free = ..., Paid = ... }. Kinds: Gems, Gold, Skin, Title
-function Store.SeasonReward(level)
+-- the look of each season after the first, in turn (colour sets on the existing capes, Ranger and defenders: no new
+-- art needed). Season 2 takes the first, season 3 the second... and round again with a new name number.
+Store.SeasonThemes = {
+	{ Name = "Frost Siege", Primary = Color3.fromRGB(120, 190, 240), Accent = Color3.fromRGB(240, 250, 255) },
+	{ Name = "Ember Tide", Primary = Color3.fromRGB(150, 50, 30), Accent = Color3.fromRGB(255, 170, 60) },
+	{ Name = "Crystal Bloom", Primary = Color3.fromRGB(60, 160, 150), Accent = Color3.fromRGB(255, 150, 210) },
+	{ Name = "Storm Crown", Primary = Color3.fromRGB(40, 50, 100), Accent = Color3.fromRGB(255, 210, 90) },
+	{ Name = "Crypt Lanterns", Primary = Color3.fromRGB(40, 90, 80), Accent = Color3.fromRGB(190, 255, 220) },
+	{ Name = "Wild Hunt", Primary = Color3.fromRGB(90, 60, 40), Accent = Color3.fromRGB(170, 230, 90) },
+}
+
+-- the season of a moment (os.time(), UTC): { Id, Name, Theme, StartsAt, EndsAt, EndText }
+local MONTHS = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
+-- seconds since 1970 (UTC) at 00:00 on the 1st of a month (days-from-civil; os.time would read the local time zone)
+local function monthStart(year, month)
+	local y = month <= 2 and year - 1 or year
+	local era = y // 400
+	local yoe = y - era * 400
+	local mp = (month + 9) % 12
+	local doy = (153 * mp + 2) // 5
+	local doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+	return (era * 146097 + doe - 719468) * 86400
+end
+function Store.SeasonInfo(id)
+	id = math.max(1, id)
+	local months = Store.Season.FirstMonth - 1 + (id - 1)
+	local year, month = Store.Season.FirstYear + months // 12, months % 12 + 1
+	local nextYear, nextMonth = year + month // 12, month % 12 + 1
+	local theme = id == 1 and { Name = "Goblin Uprising" } or Store.SeasonThemes[(id - 2) % #Store.SeasonThemes + 1]
+	return {
+		Id = id,
+		Name = "Season " .. id .. ": " .. theme.Name,
+		Theme = theme,
+		StartsAt = monthStart(year, month),
+		EndsAt = monthStart(nextYear, nextMonth),
+		EndText = "Ends " .. MONTHS[nextMonth] .. " 1",
+		MonthText = MONTHS[month] .. " " .. year,
+	}
+end
+function Store.SeasonIdAt(t)
+	local d = os.date("!*t", t)
+	return math.max(1, (d.year - Store.Season.FirstYear) * 12 + d.month - Store.Season.FirstMonth + 1)
+end
+function Store.SeasonNow()
+	return Store.SeasonInfo(Store.SeasonIdAt(os.time()))
+end
+
+-- the season-only looks and title of season `id` (2 and up): a cape, a Ranger look and a defender look in the
+-- season's colours, and a title for reaching the end of the free track
+local SEASON_TOWERS = { "Ballista", "FlameCannon", "FrostCrystal", "StormObelisk", "Ranger" }
+function Store.SeasonLooks(id)
+	return { Cape = "Season" .. id .. "Cape", Ranger = "Season" .. id .. "Ranger", Tower = "Season" .. id .. "Tower",
+		Title = "Season" .. id }
+end
+local function addSeasonLooks(id)
+	local info = Store.SeasonInfo(id)
+	local looks, t = Store.SeasonLooks(id), info.Theme
+	local towerTarget = SEASON_TOWERS[(id - 2) % #SEASON_TOWERS + 1]
+	local source = info.Name .. " Pass (" .. info.MonthText .. "), level "
+	Store.Skins[looks.Cape] = { Target = "Cape", Name = t.Name .. " Cape", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = source .. 10, Primary = t.Primary, Accent = t.Accent }
+	Store.Skins[looks.Ranger] = { Target = "Ranger", Name = t.Name .. " Ranger", Tier = "Rare", Price = 0, NotForSale = true,
+		Source = source .. 20, Primary = t.Primary, Accent = t.Accent }
+	Store.Skins[looks.Tower] = { Target = towerTarget, Name = t.Name .. " " .. Config.Towers[towerTarget].DisplayName,
+		Tier = "Epic", Price = 0, NotForSale = true, Source = source .. 30, Primary = t.Primary, Accent = t.Accent }
+	if not Config.FindById(Config.Titles, looks.Title) then
+		table.insert(Config.Titles, { Id = looks.Title, Name = t.Name .. " Veteran", Price = 0, SeasonOnly = true })
+	end
+end
+-- every season up to this one (the looks of past seasons stay in their owners' wardrobes)
+do
+	local now = Store.SeasonNow()
+	Store.Season.Id = now.Id
+	Store.Season.Name = now.Name
+	for id = 2, now.Id do
+		addSeasonLooks(id)
+	end
+end
+
+-- reward on each level of season `id` (default: this one): free, paid. Kinds: Gems, Gold, Skin, Title
+function Store.SeasonReward(level, id)
+	id = id or Store.Season.Id
 	local free, paid
+	local looks = id > 1 and Store.SeasonLooks(id)
 	if level % 10 == 0 then
 		free = { Kind = "Gems", Amount = 40 }
-		paid = ({ [10] = { Kind = "Skin", Id = "CapeGoblin" }, [20] = { Kind = "Skin", Id = "RangerGoblin" },
-			[30] = { Kind = "Skin", Id = "BallistaSeason" } })[level]
+		if looks then
+			paid = ({ [10] = { Kind = "Skin", Id = looks.Cape }, [20] = { Kind = "Skin", Id = looks.Ranger },
+				[30] = { Kind = "Skin", Id = looks.Tower } })[level]
+			if level == 30 then
+				free = { Kind = "Title", Id = looks.Title } -- the end of the free track: the season's own title
+			end
+		else
+			paid = ({ [10] = { Kind = "Skin", Id = "CapeGoblin" }, [20] = { Kind = "Skin", Id = "RangerGoblin" },
+				[30] = { Kind = "Skin", Id = "BallistaSeason" } })[level]
+		end
 	elseif level % 5 == 0 then
 		free = { Kind = "Gold", Amount = 500 }
-		paid = level == 15 and { Kind = "Title", Id = "Uprising" } or { Kind = "Gems", Amount = 60 }
+		paid = level == 15 and id == 1 and { Kind = "Title", Id = "Uprising" } or { Kind = "Gems", Amount = 60 }
 	elseif level % 2 == 0 then
 		free = { Kind = "Gold", Amount = 200 }
 		paid = { Kind = "Gems", Amount = 25 }

@@ -274,3 +274,37 @@ ORDER = [k for k in ITEMS if k.startswith("tower_") and "lantern" not in k] + ["
     [k for k in ITEMS if "lantern" in k] + [k for k in ITEMS if k.startswith("pet_")] + \
     [k for k in ITEMS if k.startswith("gear_")] + \
     [k for k in ITEMS if ITEMS[k]["group"] == "monster"]
+
+
+# --- flat pictures painted as one sheet each (pipeline.py flat <sheet>; Lemp 2026-12-17: several pieces per Codex call)
+UI_STYLE = [os.path.join(ROOT, "art", "ref3d", "boss_goblin_king.png")]
+FLAT_SHEETS = {
+    # the Raid of the Week (docs/raid.md): the chest reveal, the boss's shield, the two raid capes
+    "raid_items": dict(refs=UI_STYLE, panels=[
+        dict(name="chest_raid", brief="An open treasure chest for a raid reward, seen from the front and slightly "
+             "above: dark iron-bound wood with heavy gold corners, a red banner cloth draped over its front with a gold "
+             "trim, a warm golden glow and a few gold coins and gems spilling out. Centred, plain white background."),
+        dict(name="raid_shield", brief="A seamless square texture of a magic shield surface: a soft honeycomb of "
+             "pale glowing hexagon cells, near-white with gentle light edges on a mid-grey ground (the game tints and "
+             "makes it see-through). Even all over, tiles left-right and top-bottom, no centre object."),
+        dict(name="cape_raid", brief="A flat cape pattern, the cloth seen straight on filling the panel: deep "
+             "crimson cloth with a broad gold border at the bottom and a gold raid crest (crossed swords over a "
+             "shield) in the upper middle, soft painted folds."),
+        dict(name="cape_raid_legend", brief="A flat cape pattern, the cloth seen straight on filling the panel: "
+             "near-black midnight cloth with rich gold embroidery along the bottom, a glowing gold crown-and-sword "
+             "crest in the upper middle, faint gold star flecks, soft painted folds."),
+    ]),
+    # one wide banner picture per raid for its mode card and the Raid screen (no words: the game writes the name)
+    "raid_banners": dict(refs=UI_STYLE, panels=[
+        dict(name="raid_banner_KingsCourt", brief="A painted scene: a goblin war camp in a dark cursed forest at dusk, "
+             "tents with red goblin flags, a big horned war helm on a pole in the middle, warm torch light."),
+        dict(name="raid_banner_GolemForge", brief="A painted scene: a giant black-iron forge inside a volcano, rivers "
+             "of glowing orange lava, a huge anvil and hammer, sparks in the air."),
+        dict(name="raid_banner_QueensHall", brief="A painted scene: a grand crystal hall in a cave, tall violet and "
+             "pale blue prism crystals splitting light into soft beams, a crystal throne in the middle."),
+        dict(name="raid_banner_RocsEyrie", brief="A painted scene: a stormy mountain peak with a giant nest of "
+             "broken stones, dark thunder clouds, bright blue lightning in the sky."),
+        dict(name="raid_banner_BoneVault", brief="A painted scene: a sunken crypt vault with cold teal-green ghost "
+             "light, a big bone throne with a dark iron crown resting on it, chains and old stone pillars."),
+    ]),
+}

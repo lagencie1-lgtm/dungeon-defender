@@ -152,6 +152,12 @@ add("keep_smith", group="hub", kind="monster", what="the Outpost blacksmith, a f
     "beside his right foot (not raised, not in front of the body). Warm, welcoming, kid-friendly. " + POSE,
     rig="biped", height=6.5, new=True, style_refs=MONSTER_STYLE)
 
+# blind check of the round-1 concepts (2026-12-17): small fixes the views sheet makes (3D-safe parts)
+RAID_VIEW_NOTES = {
+    "raid_goblin_warlord": "- make the plume a solid sculpted crest; the war banner is a thick short standard fixed flat to his back\n",
+    "raid_forge_colossus": "- no smoke: each chimney ends in a solid glowing cap; the chains are thick and fixed flat to the belt\n",
+    "raid_bone_tyrant": "- the rib cage is closed by an armoured chest plate; the green chains are thick and joined to his wrists\n",
+}
 # --- Raid of the Week bosses (Lemp 2026-12-16, card: "brand-new raid bosses"; docs/raid.md). Each takes its map boss's
 # place in the raid and must read at a glance as BIGGER and GRANDER than that map's normal boss, in the map's own
 # colours. Config.Enemies OwnModel = these ids; until uploaded the raid boss wears its map boss's model. ---
@@ -169,15 +175,19 @@ for id, what, brief, rig, h in [
      "in a giant blacksmith hammer, chains of glowing links hanging from the belt. Heavy, slow, imposing. " + POSE,
      "biped", 15.0),
     ("raid_prism_matriarch", "the Prism Matriarch, the raid boss of the Crystal Caves",
-     "A tall regal crystal sorceress queen, grander than the Shadow Queen: a body of dark violet stone and flowing "
-     "midnight robes, a high crown of big glowing prism crystals that split pale blue and pink light, crystal shards "
-     "floating in a ring behind her shoulders, long elegant crystal-tipped fingers, glowing pale-blue eyes, a wide "
-     "flared crystal-studded robe hem. Mysterious, elegant, kid-friendly menace. " + POSE, "biped", 12.0),
+     # (round 2, 2026-12-17: the floating shards would melt in 3D and the slim figure read as a smear from above)
+     "A big chunky crystal golem-queen, wide and heavy like a boss, not slim: a body of dark violet stone with thick "
+     "glowing pale-blue and pink crystal clusters GROWING OUT OF her shoulders and back (attached, nothing floating), a "
+     "tall solid crystal crown fused to her head, a simple stylised toy-like face with big glowing pale-blue eyes, broad "
+     "stone shoulders, thick arms with big crystal-tipped hands, a wide heavy flared skirt of stone and crystal reaching "
+     "the ground. Mysterious, chunky, kid-friendly menace. " + POSE, "biped", 12.0),
     ("raid_tempest_wyrm", "the Tempest Wyrm, the flying raid boss of the Stormspire Cliffs",
-     "A great flying storm dragon, bigger and wilder than the Storm Roc: a long slate-blue armoured body with a pale "
-     "belly, a horned head with a glowing electric-blue mane of crackling crystals, huge bat-like wings whose membranes "
-     "are dark thunder-cloud with lightning veins, four clawed legs with golden talons, a long tail ending in a "
-     "lightning-crystal blade, glowing electric-blue eyes. Majestic, kid-friendly menace. " + WINGS, "avian", 15.0),
+     # (round 2: open wing membranes and a loose bolt tail would break in 3D)
+     "A great chunky flying storm dragon: a thick slate-blue armoured body with a pale belly, a horned head with a mane "
+     "of solid glowing electric-blue crystals, big THICK SOLID wings (no holes, no see-through parts) of dark storm-blue "
+     "leather with glowing lightning lines painted ON them, four clawed legs with golden talons, a thick tail ending in a "
+     "solid spade-shaped crystal blade firmly joined to the tail, glowing electric-blue eyes. Majestic, kid-friendly "
+     "menace. " + WINGS, "avian", 15.0),
     ("raid_bone_tyrant", "the Bone Tyrant, the raid boss of the Sunken Crypt",
      "A giant armoured skeleton tyrant, bigger than the Bone King: thick ivory bones, a horned skull with glowing "
      "teal-green eyes, a heavy jagged dark-iron crown, a rib cage armoured with dull gold and dark iron plates, a "
@@ -186,12 +196,13 @@ for id, what, brief, rig, h in [
      "biped", 13.0),
 ]:
     add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
-        style_refs=MONSTER_STYLE)
+        style_refs=MONSTER_STYLE, extra=RAID_VIEW_NOTES.get(id, ""))
 add("raid_seal", group="monster", kind="prop", what="a Raid Seal, a magic rune stone the heroes break during a raid",
     brief="A waist-high standing rune stone, a rough grey-blue monolith with a rounded top, wrapped in a thin brass band, "
           "deep carved runes down its front that GLOW a clean near-white (the game tints the glow per raid), a bright "
           "glowing crack running down its middle, a few small rubble stones at its base. Chunky, readable from high "
-          "above, kid-friendly. Shown on its own, standing upright.", height=4.0, new=True, style_refs=MONSTER_STYLE)
+          "above, kid-friendly. Shown on its own, standing upright.", height=4.0, new=True, style_refs=MONSTER_STYLE,
+    extra="- a glowing rune and the glowing crack also show on the TOP surface (the game camera looks down)\n")
 
 # --- hero gear (remakes of the primitive Blender gear, art/blender/gear.py; Codex paints the reference first) ---
 GEAR_STYLE = [os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")]

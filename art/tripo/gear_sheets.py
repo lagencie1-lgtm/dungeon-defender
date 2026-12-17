@@ -66,8 +66,9 @@ PAIR_PROMPT = """Picture 1 shows two armour sets from our friendly hand-painted 
 LEFT the {a} armour, RIGHT the {b} armour. Match their painterly style exactly: soft shading, chunky readable shapes.
 Use your image generation tool to paint ONE square sheet split into a 2x2 grid of four equal squares, each on plain
 white with a margin, straight orthographic views (no perspective), lit from the top-left, no ground, no shadow, no text,
-no labels, no grid lines. Each square holds one chunky round pendant (an AMULET worn on the chest), about as thick as a
-coin stack, with a short loop at the top, no chain, the same size in all four squares.
+no labels, no grid lines. Each square holds one chunky pendant (an AMULET worn on the chest) shaped like a TEARDROP or a
+small SHIELD pointing down (NOT round: the armour already has a round emblem in the middle of its chest), about as thick
+as a coin stack, with a short loop at the top, no chain, the same size in all four squares.
 TOP ROW the {a} amulet: left its FRONT, right its BACK. BOTTOM ROW the {b} amulet: left its FRONT, right its BACK.
 The amulets must STAND OUT against their own armour, not match it: the {a} one in {ma}, the {b} one in {mb}, each
 with a thick raised rim, a dark enamel ring inside it, and ONE big gem in the middle painted bright near-white with a

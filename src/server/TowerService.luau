@@ -1058,7 +1058,7 @@ function TowerService.Upgrade(_player, model, branchId)
 		Effects.Burst(t.position + Vector3.new(0, 4, 0), 6, Color3.fromRGB(255, 220, 90), 0.4)
 	end
 	Effects.Text(t.position + Vector3.new(0, (height or 10) + 1.5, 0), "LEVEL " .. t.level, Color3.fromRGB(255, 220, 90))
-	Sound.Play("Coin", t.position)
+	Sound.Play("Upgrade", t.position)
 	return true
 end
 
@@ -1073,7 +1073,7 @@ function TowerService.Sell(_player, model)
 	State.AddGold(refund)
 	Effects.Text(t.position + Vector3.new(0, 6, 0), "+" .. refund .. " mana", Color3.fromRGB(170, 150, 255))
 	Effects.Burst(t.position + Vector3.new(0, 2, 0), 5, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
-	Sound.Play("Coin", t.position)
+	Sound.Play("Sell", t.position)
 	State.Set("BuildUsed", math.max(0, (State.Get("BuildUsed") or 0) - (Config.BuildPoints[t.type] or 0)))
 	if t.wall then
 		EnemyService.Blockers[t.wall.Key] = nil

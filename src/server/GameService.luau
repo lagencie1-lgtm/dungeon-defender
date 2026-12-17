@@ -381,6 +381,7 @@ local function runGame(myRun)
 			local enemyStats = Config.Enemies[group.Enemy]
 			if enemyStats.Boss then
 				State.Set("BossAlert", (State.Get("BossAlert") or 0) + 1)
+				Sound.Play("BossRoar") -- (heard by everybody, with the warning)
 				notify("The " .. enemyStats.DisplayName .. " is coming! Protect the portal!", Color3.fromRGB(220, 120, 255))
 				-- what it carries, and how close each player is to it (Config.BossRewards)
 				local reward = Config.BossRewards[group.Enemy]

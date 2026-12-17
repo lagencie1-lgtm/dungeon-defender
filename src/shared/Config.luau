@@ -133,7 +133,9 @@ Config.Modes = {
 			{ Title = "Double trouble", { Enemy = "GoblinKing", Count = 2, Gap = 6 } },
 			{ Title = "Hot rocks", { Enemy = "MoltenGolem", Count = 2, Gap = 6 }, { Enemy = "EmberImp", Count = 15, Gap = 0.4 } },
 			{ Title = "FINAL: everybody, all at once", { Enemy = "GoblinKing", Count = 2, Gap = 3 }, { Enemy = "MoltenGolem", Count = 2, Gap = 3 } },
-		} },
+		} },	-- the weekly raid for 1-4 players (shared/Raid, RaidService): its map, waves and difficulty come from the week
+	{ Id = "Raid", Name = "Raid of the Week", Text = "A hard raid for 1-4 heroes. Break the boss's Seals together", Raid = true,
+		Short = "1-4 heroes, a weekly boss, a big chest" },
 }
 -- hero and pet knockback (Lemp 2026-12-01: "just standing at the entrance and hitting sword ... they can not get past
 -- at all"). Heroes help, the defenders are the main defense: a hero spamming hits slows a monster, never stops it.
@@ -491,6 +493,13 @@ Config.Enemies = {
 		Health = 4, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
 		Color = Color3.fromRGB(150, 70, 210), Size = 2.6,
 	},
+	-- the raid boss's Seals (RaidService, shared/Raid Seals): like the anchor, only hero hits count, defenders can't
+	-- aim at them. Their own stone (OwnModel, art/tripo/items.py raid_seal) shows once uploaded; until then the anchor's look.
+	RaidSeal = {
+		DisplayName = "Raid Seal", Look = "Shade", OwnModel = "raid_seal", Ward = true, DropChance = 0,
+		Health = 6, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(255, 205, 90), Size = 2.8,
+	},
 	-- Stormspire Cliffs (map 4): cliff goblins, ogres that shrug off arrows, Thunder Rocs that fly over walls.
 	-- Flying = rides Config.Flying.Height over the road: walls on the path don't stop it and the Flame Cannon can't
 	-- reach it (Config.Flying.GroundOnly); everything else, heroes too, hits it as usual.
@@ -565,6 +574,52 @@ Config.Enemies = {
 		Color = Color3.fromRGB(120, 60, 140), Size = 7, Boss = true,
 	},
 }
+
+-- The Raid of the Week's own bosses (shared/Raid Rotation; Lemp 2026-12-16 picked "brand-new raid bosses"). Each
+-- has its own model (OwnModel, made in Tripo: art/tripo/items.py "raid_*") and its own mix of two-job attacks. Until
+-- its model is uploaded it wears its map boss's model (Model), so the raid always plays. RaidService gives it the
+-- Seals and Raid.BossHealth on top.
+do
+	local function raidBoss(base, changes)
+		local t = table.clone(Config.Enemies[base])
+		for k, v in changes do
+			t[k] = v
+		end
+		t.RaidBoss = true
+		t.DropChance = 0
+		return t
+	end
+	-- Cursed Forest: a warlord who charges defenders and calls in Absolute Units
+	Config.Enemies.GoblinWarlord = raidBoss("GoblinKing", { DisplayName = "Grubnak the Warlord", OwnModel = "raid_goblin_warlord",
+		Summon = { Every = 13, Enemy = "Brute", Count = 2 }, Size = 8,
+		Phase2 = "Grubnak is furious! More charges, more brutes" })
+	-- Magma Fortress: the vent opening, three magma rocks at once, and knights from the forge
+	Config.Enemies.ForgeColossus = raidBoss("MoltenGolem", { DisplayName = "The Forge Colossus", OwnModel = "raid_forge_colossus",
+		Throw = { Below = 0.5, First = 2, Every = 12, Rocks = 3, Range = 55, Windup = 0.9, Fly = 1.8, Radius = 5, Stun = 5,
+			BlockDamage = 15, Say = "The Colossus hurls molten iron at your %s! Stand in the circles to block it",
+			Short = "Molten iron: stand in the circles!" },
+		Summon = { Every = 16, Enemy = "ObsidianKnight", Count = 2 }, Size = 9,
+		Phase2 = "The Forge Colossus cracks open: three rocks at a time now!" })
+	-- Crystal Caves: chains held by anchors, crystal shards to block, and it blinks ahead
+	Config.Enemies.PrismMatriarch = raidBoss("ShadowQueen", { DisplayName = "The Prism Matriarch", OwnModel = "raid_prism_matriarch",
+		Throw = { Below = 0.5, First = 3, Every = 13, Rocks = 2, Range = 50, Windup = 1, Fly = 1.2, Radius = 5, Stun = 4,
+			BlockDamage = 12, Say = "The Matriarch fires crystal shards at your %s! Stand in the circle to block them",
+			Short = "Crystal shards: stand in the circle!", Color = Color3.fromRGB(150, 220, 255) },
+		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 7.5,
+		Phase2 = "The Prism Matriarch splits the light: chains and shards together!" })
+	-- Stormspire Cliffs: a flyer that charges from the air, three lightning bolts, young Rocs
+	Config.Enemies.TempestWyrm = raidBoss("StormRoc", { DisplayName = "The Tempest Wyrm", OwnModel = "raid_tempest_wyrm",
+		Throw = { Below = 1.01, First = 5, Every = 11, Rocks = 3, Range = 55, Windup = 1.2, Fly = 0.5, Radius = 5, Stun = 5,
+			BlockDamage = 15, Say = "The Tempest Wyrm calls lightning on your %s! Stand in the circles to block it",
+			Short = "Lightning: stand in the circles!", Color = Color3.fromRGB(150, 200, 255) },
+		Charge = { First = 9, Every = 16, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
+		Size = 8, Phase2 = "The Tempest Wyrm dives lower! Break its charges" })
+	-- Sunken Crypt: charges, chains held by anchors, and Veiled Skeletons (bring a Hex Lantern)
+	Config.Enemies.BoneTyrant = raidBoss("BoneKing", { DisplayName = "The Bone Tyrant", OwnModel = "raid_bone_tyrant",
+		Bind = { First = 10, Every = 18, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
+			Below = 0.5, Phase2Binds = 2, Phase2Every = 15 },
+		Size = 8, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" })
+end
 
 -------------------------------------------------------------------------------
 -- Waves: each wave is a list of groups that come one after another.
@@ -1134,6 +1189,10 @@ Config.Swords = {
 }
 Config.Titles = {
 	{ Id = "None", Name = "No title", Price = 0 },
+	-- the raid's weekly track (shared/Raid Milestones): earned only
+	{ Id = "RaidRookie", Name = "Raid Rookie", Price = 0, SeasonOnly = true, Source = "Win a Raid of the Week" },
+	{ Id = "RaidVeteran", Name = "Raid Veteran", Price = 0, SeasonOnly = true, Source = "Win the raid in 8 different weeks" },
+	{ Id = "RaidLegend", Name = "Raid Legend", Price = 0, SeasonOnly = true, Source = "Win the raid in 12 different weeks" },
 	{ Id = "Noob", Name = "Certified Noob", Price = 10 },
 	{ Id = "Grass", Name = "Has Never Touched Grass", Price = 40 },
 	{ Id = "Bonker", Name = "Professional Goblin Bonker", Price = 75 },

@@ -26,6 +26,8 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local BossService = {}
+BossService.ExtraJobs = {} -- functions (boss, now) -> walk share, run every frame for every boss
+BossService.OnClear = {} -- functions called when a run ends or restarts
 
 local TELL = Color3.fromRGB(255, 90, 60)
 local HEAT = Color3.fromRGB(255, 150, 50)
@@ -137,6 +139,9 @@ local function clearList(list)
 		thing:Destroy()
 	end
 end
+
+-- the tell drawings, for other boss jobs (RaidService): rings and lines of beads on the ground, a diamond marker
+BossService.Draw = { Bead = bead, BeadLine = beadLine, BeadRing = beadRing, Diamond = diamond, Clear = clearList }
 
 -- one line to everyone: the long version the first time in a run, then the short one
 local function say(kind, long, short, color)
@@ -480,6 +485,10 @@ local function bossJobs(e, now)
 	if stats.Bind then
 		walk = math.min(walk, runBind(e, now))
 	end
+	-- jobs other modules add to a boss (the raid boss's Seals, RaidService): each returns how fast it walks
+	for _, job in BossService.ExtraJobs do
+		walk = math.min(walk, job(e, now))
+	end
 	return walk
 end
 
@@ -530,6 +539,9 @@ function BossService.Clear()
 	end
 	table.clear(said)
 	runToken += 1
+	for _, fn in BossService.OnClear do
+		fn()
+	end
 end
 
 return BossService

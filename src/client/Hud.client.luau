@@ -772,7 +772,8 @@ for i, mode in Config.Modes do
 		TextColor3 = mode.Challenge and Color3.fromRGB(255, 160, 90) or Color3.new(1, 1, 1),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
 	-- (fixed size, two lines: scaled text shrank the long ones to 6-8 px on a phone)
-	label({ Size = UDim2.new(1, -16, 0, 46), Position = UDim2.fromOffset(8, 34), Text = mode.Short or mode.Text, TextWrapped = true,
+	label({ Size = UDim2.new(1, -16, 0, 46), Position = UDim2.fromOffset(8, 34), Text = mode.Raid and (require(ReplicatedStorage.Shared.Raid).ThisWeek().Name .. " · 1-4 heroes")
+			or mode.Short or mode.Text, TextWrapped = true,
 		TextScaled = false, TextSize = 20, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM,
 		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22, Parent = b })
 	b.Activated:Connect(function()

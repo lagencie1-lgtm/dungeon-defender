@@ -16,6 +16,9 @@ local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "Sel
 	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust",
 	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "GetUnits", "GuildAction" }
 
+-- (added on their own lines, so the lists above stay as other branches edit them)
+table.insert(FUNCTIONS, "GetRaid") -- the Raid of the Week screen (RaidService)
+
 local Remotes = {}
 
 local folder

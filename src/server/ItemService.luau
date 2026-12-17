@@ -680,10 +680,11 @@ function ItemService.BonusChest(player, difficultyId)
 end
 
 -- a reward item straight into the backpack, shown like the Victory Chest
-function ItemService.GiveReward(player, minRarity, itemLevel)
+-- title (optional): the chest's name on the reveal ("RAID CHEST"); the reveal says "BOSS CHEST" without one
+function ItemService.GiveReward(player, minRarity, itemLevel, title)
 	local item = ItemService.Roll(itemLevel or 20, 2, minRarity)
 	local kept = addItem(player, item)
-	Remotes.VictoryChest:FireClient(player, item, kept)
+	Remotes.VictoryChest:FireClient(player, item, kept, title)
 	task.spawn(DataService.Save, player)
 end
 

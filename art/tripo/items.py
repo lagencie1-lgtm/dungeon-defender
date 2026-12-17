@@ -152,6 +152,47 @@ add("keep_smith", group="hub", kind="monster", what="the Outpost blacksmith, a f
     "beside his right foot (not raised, not in front of the body). Warm, welcoming, kid-friendly. " + POSE,
     rig="biped", height=6.5, new=True, style_refs=MONSTER_STYLE)
 
+# --- Raid of the Week bosses (Lemp 2026-12-16, card: "brand-new raid bosses"; docs/raid.md). Each takes its map boss's
+# place in the raid and must read at a glance as BIGGER and GRANDER than that map's normal boss, in the map's own
+# colours. Config.Enemies OwnModel = these ids; until uploaded the raid boss wears its map boss's model. ---
+for id, what, brief, rig, h in [
+    ("raid_goblin_warlord", "Grubnak the Warlord, the raid boss of the Cursed Forest",
+     "A huge battle-scarred goblin warlord, bigger and broader than the Goblin King: mossy green skin, a jutting lower "
+     "jaw with two big tusks, one eye under a heavy iron eyepatch, a horned iron war helm with a tall red plume, "
+     "mismatched heavy armour plates of dark iron and bronze strapped over a thick fur cloak, a war banner pole with "
+     "tattered red goblin flags on its BACK, and in its RIGHT HAND a giant spiked wooden war club held DOWN beside its "
+     "leg. Proud, loud, kid-friendly menace. " + POSE, "biped", 12.0),
+    ("raid_forge_colossus", "the Forge Colossus, the raid boss of the Magma Fortress",
+     "A towering walking forge golem, much bigger than the Molten Golem: a body of black iron plates riveted over "
+     "glowing orange molten seams, a furnace door in the chest with fire behind its grate, two short smoking chimneys "
+     "on the shoulders, a small head with a glowing slit visor, one arm ending in a huge anvil-shaped fist and the other "
+     "in a giant blacksmith hammer, chains of glowing links hanging from the belt. Heavy, slow, imposing. " + POSE,
+     "biped", 15.0),
+    ("raid_prism_matriarch", "the Prism Matriarch, the raid boss of the Crystal Caves",
+     "A tall regal crystal sorceress queen, grander than the Shadow Queen: a body of dark violet stone and flowing "
+     "midnight robes, a high crown of big glowing prism crystals that split pale blue and pink light, crystal shards "
+     "floating in a ring behind her shoulders, long elegant crystal-tipped fingers, glowing pale-blue eyes, a wide "
+     "flared crystal-studded robe hem. Mysterious, elegant, kid-friendly menace. " + POSE, "biped", 12.0),
+    ("raid_tempest_wyrm", "the Tempest Wyrm, the flying raid boss of the Stormspire Cliffs",
+     "A great flying storm dragon, bigger and wilder than the Storm Roc: a long slate-blue armoured body with a pale "
+     "belly, a horned head with a glowing electric-blue mane of crackling crystals, huge bat-like wings whose membranes "
+     "are dark thunder-cloud with lightning veins, four clawed legs with golden talons, a long tail ending in a "
+     "lightning-crystal blade, glowing electric-blue eyes. Majestic, kid-friendly menace. " + WINGS, "avian", 15.0),
+    ("raid_bone_tyrant", "the Bone Tyrant, the raid boss of the Sunken Crypt",
+     "A giant armoured skeleton tyrant, bigger than the Bone King: thick ivory bones, a horned skull with glowing "
+     "teal-green eyes, a heavy jagged dark-iron crown, a rib cage armoured with dull gold and dark iron plates, a "
+     "tattered dark teal royal cape, ghostly green chains hanging from the wrists, and in its RIGHT HAND a huge "
+     "two-handed bone-and-iron greatsword held DOWN beside its leg, the tip just above the ground. " + POSE,
+     "biped", 13.0),
+]:
+    add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
+        style_refs=MONSTER_STYLE)
+add("raid_seal", group="monster", kind="prop", what="a Raid Seal, a magic rune stone the heroes break during a raid",
+    brief="A waist-high standing rune stone, a rough grey-blue monolith with a rounded top, wrapped in a thin brass band, "
+          "deep carved runes down its front that GLOW a clean near-white (the game tints the glow per raid), a bright "
+          "glowing crack running down its middle, a few small rubble stones at its base. Chunky, readable from high "
+          "above, kid-friendly. Shown on its own, standing upright.", height=4.0, new=True, style_refs=MONSTER_STYLE)
+
 # --- hero gear (remakes of the primitive Blender gear, art/blender/gear.py; Codex paints the reference first) ---
 GEAR_STYLE = [os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")]
 GLOWNOTE = (" The marked glowing part is painted a bright clean near-white with a soft glow (the game tints it with the "

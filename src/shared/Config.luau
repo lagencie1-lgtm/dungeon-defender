@@ -547,9 +547,12 @@ Config.Enemies = {
 	-- the Outpost's training knight (EnemyService.SpawnDummy): armored like an Obsidian Knight, stands still, never
 	-- falls. Hit it to see what a weapon does (the King's Cleaver cracks its armor) before the next run.
 	TrainingKnight = {
-		DisplayName = "Training Knight", Look = "Knight", Dummy = true, Armor = 6, DropChance = 0,
-		Health = 400, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
-		Color = Color3.fromRGB(190, 160, 110), Size = 3.6,
+		-- (2026-12-16, Lemp: "a weird looking thing next to the smithy": it wore the Obsidian Knight tinted tan. Now its
+		-- own Tripo prop, a straw practice dummy in a helmet and breastplate; Size 2.6 draws it about 6.7 studs tall,
+		-- a head over a player, instead of 9.5)
+		DisplayName = "Training Knight", Look = "Knight", Model = "hub_training_dummy", Dummy = true, Armor = 6,
+		DropChance = 0, Health = 400, Speed = 0, Damage = 0, Gold = 0, Xp = 0,
+		Color = Color3.fromRGB(190, 160, 110), Size = 2.6,
 	},
 	GoblinKing = {
 		DisplayName = "Goblin King", Model = "boss_goblin_king", -- its own image-to-3D model (art/ref3d)

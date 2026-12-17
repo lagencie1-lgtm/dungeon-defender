@@ -28,6 +28,7 @@ local Items = require(ReplicatedStorage.Shared.Items)
 local Units = require(ReplicatedStorage.Shared.Units)
 local UnitService = require(script.Parent.UnitService)
 local HubLayout = require(ReplicatedStorage.Shared.HubLayout)
+local Art = require(ReplicatedStorage.Shared.Art)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local DataStoreService = game:GetService("DataStoreService")
 
@@ -497,8 +498,9 @@ function GameService.PlaceTrainingKnight()
 	task.spawn(function()
 		local stats = Config.Enemies.TrainingKnight
 		local model = stats.Model or ("enemy_" .. string.lower(stats.Look or "Goblin"))
-		if not ArtService.WaitModel(model .. "_rigged", 30) then
-			ArtService.WaitModel(model, 5)
+		-- (a rigged version only where one was uploaded; the Tripo practice dummy, hub_training_dummy, has none)
+		if not ((Art.Models[model .. "_rigged"] or "") ~= "" and ArtService.WaitModel(model .. "_rigged", 30)) then
+			ArtService.WaitModel(model, 30)
 		end
 		if myCall ~= trainingKnightCall or State.Get("State") ~= "Lobby" then
 			return -- a run started (or the Outpost was rebuilt) while it waited

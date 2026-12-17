@@ -29,6 +29,11 @@ local function hold(name, eye, look)
 end
 
 cue.OnClientEvent:Connect(function()
+	-- the Daily Quests screen opens by itself on a fresh join and covered every view (2026-12-17): closed for the stills
+	local quests = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("QuestHud")
+	if quests then
+		quests.Enabled = false
+	end
 	local c = Config.OutpostCenter
 	local v = Vector3.new
 	local spawn = c + PlazaLayout.Spawn
@@ -39,10 +44,16 @@ cue.OnClientEvent:Connect(function()
 	hold("spawn", spawn + v(0, 8, 12), spawn + v(0, 3, -30))
 	hold("ship", c + v(10, 7, 4), ship + v(0, 8, 0))
 	hold("fromdeck", deckEye, c + v(0, 0, 20))
+	-- the Collection Book lectern close up, from the walk side (its book faces +Z, toward the spawn)
+	local lec = c + PlazaLayout.Lectern.At
+	hold("lectern", lec + v(3, 7, 10), lec + v(0, 3.5, 0))
 	hold("stall", c + v(-13, 6.5, 14), c + v(-27, 4, 4)) -- (a west stall with its keeper)
 	hold("gate", c + v(16, 7, -2), c + PlazaLayout.Gate.At + v(0, 8, 0))
 	hold("overview", c + v(70, 70, 90), c + v(-4, 0, -14))
 	camera.CameraType = Enum.CameraType.Custom
+	if quests then
+		quests.Enabled = true
+	end
 	-- the next-goal line at the top shows whole (it read "...or tap" with "Trade" cut off, 2026-12-13)
 	local goal = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("NextGoal", true)
 	cue:FireServer("goal", goal and goal.Visible and goal.TextFits, goal and goal.Text or "missing",

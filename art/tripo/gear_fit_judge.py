@@ -52,11 +52,12 @@ Answer in JSON only: {"head": n, "armor": n, "weapon": n, "bracers": n or null, 
 
 # (2026-12-15, leg guards) the leg rounds: only the leg shots, only the leg guards judged
 LEGS = os.environ.get("FIT_LEGS") == "1"
-LEG_VIEWS = ("full", "legs", "legsback", "walk", "attack")
+LEG_VIEWS = ("full", "legs", "legsback", "boots", "amulet", "walk", "attack")   # (+ boots, amulet 2026-12-17)
 ASK_LEGS = """Pictures of a Roblox hero character wearing one set of fantasy gear, for a friendly game played by 9-13
 year olds on phones. Each row is a different player avatar (different body), each column a different camera view (full
-body, close on the legs from the front, close on the legs from behind, mid-stride from the side with one leg forward
-and the knees bent, the right arm raised forward like an attack). Judge ONLY the LEG GUARDS (the thigh guards and shin guards round both legs) and how well they
+body, close on the legs from the front, close on the legs from behind, close on the feet, close on the chest, mid-stride
+from the side with one leg forward and the knees bent, the right arm raised forward like an attack). Judge three things.
+FIRST the LEG GUARDS (the thigh guards and shin guards round both legs) and how well they
 FIT, as a player would see it on a phone: on the right leg part, centred round it, the right size, covering the legs
 so no plain trousers or bare leg show between or around them (the feet and the avatar's own shoes are not part of the guards and may show: a dark or black shoe top under the shin guard is the shoe, not a gap), nothing floating or sunk
 into the body, front and back both covered, going with the legs when they swing, no clipping through each other or
@@ -64,7 +65,12 @@ the body armour when the legs bend, the same good fit on every avatar.
 Score 0-10 (10 = fits perfectly on every avatar and view, like gear made for this character; 5 = clearly wrong in some
 views; 0 = not wearable; null if the character wears no leg guards). Ignore the art style, the colours and the
 background. List only real fit flaws; an empty list if there are none.
-Answer in JSON only: {"legs": n or null, "legs_flaws": ["short"]}"""
+SECOND the BOOTS: on both feet, the right size for the feet, sole on the ground line, toe pointing the way the body
+faces, no bare foot or avatar shoe poking out, meeting the shin guard without a gap, going with the feet mid-stride.
+THIRD the AMULET (the pendant on the chest): centred on the upper chest, resting on the chest or armour (not floating
+in front of it, not sunk into it), a sensible size, facing forward.
+Score each the same way (null if the character does not wear that piece).
+Answer in JSON only: {"legs": n or null, "legs_flaws": ["short"], "boots": n or null, "boots_flaws": [], "amulet": n or null, "amulet_flaws": []}"""
 
 
 def frame(clip, t, path, crop=SCREEN):
@@ -77,6 +83,7 @@ def frame(clip, t, path, crop=SCREEN):
 def sheets(film, sets_wanted):
     clip = os.path.join(FILM, film + ".mp4")
     marks = [l.rstrip("\n").split("\t") for l in open(os.path.join(FILM, film + ".marks.txt"), encoding="utf-8") if "\t" in l]
+    marks = [(t.replace(",", ""), name) for t, name in marks]   # (2026-12-17: films past 1000 s write "1,099.1")
     # (cycle 11, fit21: ffmpeg started 0.8 s later than in fit20, after a PC restart, and every frame showed the NEXT
     # shot) the clip's start lag, from where the film end mark falls in the clip: film.ps1 stops ffmpeg about 2.8 s
     # after "film end" (fit20, whose sheets were right)
@@ -90,7 +97,7 @@ def sheets(film, sets_wanted):
     print("clip start lag %.1f s" % lag, flush=True)
     shots = {}
     for t, name in marks:
-        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack|legs|legsback|walk)$", name)
+        m = re.match(r"set (\w+) (\w+) (full|close|face|side|body|back|backclose|arms|attack|legs|legsback|boots|amulet|walk)$", name)
         if m:
             shots.setdefault(m.group(1), {}).setdefault(m.group(2), {})[m.group(3)] = float(t)
     tmp = os.path.join(OUT, "_frames")
@@ -185,15 +192,17 @@ if __name__ == "__main__":
                  f"{'; '.join(sorted({f for x in cal or [] for f in x.get('legs_flaws', [])}))[:300]}\n",
                  "| set | armour+leg checks | legs | leg flaws |", "|---|---|---|---|"]
         print("CALIBRATION legs", cal_l, "median", bar, flush=True)
+        lines[-2:] = ["| set | armour+leg checks | piece | scores | flaws |", "|---|---|---|---|---|"]
         for s, r in allres.items():
             ao = achecks.get(s, [])
-            v = sorted(x.get("legs") or 0 for x in r)
-            med = statistics.median(v)
-            nfl = statistics.median(len(x.get("legs_flaws", [])) for x in r)
-            good = bar is not None and med >= max(9, bar) and nfl == 0 and ao.count("FAIL") == 0
-            fl = "; ".join(sorted({f for x in r for f in x.get("legs_flaws", [])}))[:400]
-            lines.append(f"| {s} | {ao.count('PASS')}/{len(ao)} | {v} med {med} {'PASS' if good else 'fail'} | {fl} |")
-            print("JUDGE", s, v, "med", med, "PASS" if good else "fail", fl, "model", r[0]["model"], flush=True)
+            for piece in ("legs", "boots", "amulet"):
+                v = sorted(x.get(piece) or 0 for x in r)
+                med = statistics.median(v)
+                nfl = statistics.median(len(x.get(piece + "_flaws", [])) for x in r)
+                good = bar is not None and med >= max(9, bar) and nfl == 0 and ao.count("FAIL") == 0
+                fl = "; ".join(sorted({f for x in r for f in x.get(piece + "_flaws", [])}))[:400]
+                lines.append(f"| {s} | {ao.count('PASS')}/{len(ao)} | {piece} | {v} med {med} {'PASS' if good else 'fail'} | {fl} |")
+                print("JUDGE", s, piece, v, "med", med, "PASS" if good else "fail", fl, flush=True)
         allres["Calibration"] = cal
         with open(os.path.join(OUT, "cycles.md"), "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")

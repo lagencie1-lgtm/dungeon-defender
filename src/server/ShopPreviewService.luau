@@ -100,7 +100,7 @@ local function gearPreview(player, slotId, id, outfitId)
 	return model
 end
 
-local function skinPreview(player, skin)
+local function skinPreview(player, skin, stage)
 	if skin.Outfit then
 		return gearPreview(player, nil, nil, skin.Outfit)
 	end
@@ -137,8 +137,14 @@ local function skinPreview(player, skin)
 		return model
 	end
 	local modelName = Config.TowerIcons[skin.Target]
-	if skin.Theme and modelName and ArtService.Model(modelName .. "_l1_" .. skin.Theme) then
-		modelName = modelName .. "_l1_" .. skin.Theme   -- (a themed tower skin: its own level-1 model)
+	-- (a themed tower skin: its own model per level, level 1 unless the full view asks for another, Store.SkinStages)
+	local validStage = false
+	for _, s in Store.SkinStages(skin) or {} do
+		validStage = validStage or s.Id == stage
+	end
+	stage = validStage and stage or "l1"
+	if skin.Theme and modelName and ArtService.Model(modelName .. "_" .. stage .. "_" .. skin.Theme) then
+		modelName = modelName .. "_" .. stage .. "_" .. skin.Theme
 	end
 	if skin.Target == "Pet" then
 		local pet = PetService.EquippedPet(player)
@@ -244,7 +250,7 @@ local function tryOnPreview(player, kind, id)
 	return copy
 end
 
-local function preview(player, kind, id, tryOn)
+local function preview(player, kind, id, tryOn, stage)
 	if type(kind) ~= "string" or type(id) ~= "string" then
 		return nil
 	end
@@ -269,7 +275,7 @@ local function preview(player, kind, id, tryOn)
 	if tryOn == true then
 		model = tryOnPreview(player, kind, id)
 	end
-	model = model or (skin and skinPreview(player, skin)) or (gear and gearPreview(player, kind, id))
+	model = model or (skin and skinPreview(player, skin, type(stage) == "string" and stage or nil)) or (gear and gearPreview(player, kind, id))
 	if not model or #model:GetChildren() == 0 then
 		if model then
 			model:Destroy()

@@ -324,4 +324,17 @@ function Store.PriceOf(skinId)
 	return skin.Price
 end
 
+-- The looks of a themed tower skin, one per tower level, for the shop's full view (Lemp 2026-12-16: "make all levels
+-- available"). Each is the model "<tower>_<Id>_<theme>"; the Oak Barricade's level 3 is one of two branches.
+function Store.SkinStages(skin)
+	if not skin or not skin.Theme or not Config.Towers[skin.Target] then
+		return nil
+	end
+	if skin.Target == "Barricade" then
+		return { { Id = "l1", Text = "Level 1" }, { Id = "l2", Text = "Level 2" },
+			{ Id = "thorn", Text = "Thornwall" }, { Id = "root", Text = "Rootwall" } }
+	end
+	return { { Id = "l1", Text = "Level 1" }, { Id = "l2", Text = "Level 2" }, { Id = "l3", Text = "Level 3" } }
+end
+
 return Store

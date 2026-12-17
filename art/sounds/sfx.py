@@ -234,7 +234,7 @@ def problems(kind, m):
 
 def write_ogg(x, path):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
-                    "-c:a", "libvorbis", "-q:a", "7", path], input=x.astype(np.float32).tobytes(), check=True)
+                    "-c:a", "libvorbis", "-q:a", "7", "-serial_offset", "1", "-fflags", "+bitexact", "-flags:a", "+bitexact", path], input=x.astype(np.float32).tobytes(), check=True)
 
 
 def snake(name):

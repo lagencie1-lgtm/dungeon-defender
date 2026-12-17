@@ -244,7 +244,7 @@
  "Build": {
   "kind": "combat",
   "what": "a defender placed, a wall rebuilt (wood knocked in)",
-  "pick": 1,
+  "pick": 2,
   "candidates": [
    {
     "n": 1,
@@ -399,7 +399,7 @@
  "CannonShot": {
   "kind": "combat",
   "what": "the Flame Cannon lets its fireball go",
-  "pick": 1,
+  "pick": 2,
   "candidates": [
    {
     "n": 1,
@@ -651,7 +651,7 @@
  "PortalHit": {
   "kind": "big",
   "what": "a goblin reaches the portal (a warning bell)",
-  "pick": 1,
+  "pick": 2,
   "candidates": [
    {
     "n": 1,
@@ -751,7 +751,7 @@
  "BossRoar": {
   "kind": "big",
   "what": "a boss walks in",
-  "pick": 1,
+  "pick": 2,
   "candidates": [
    {
     "n": 1,
@@ -995,7 +995,7 @@
  "Defeat": {
   "kind": "big",
   "what": "the portal falls",
-  "pick": 1,
+  "pick": 2,
   "candidates": [
    {
     "n": 1,

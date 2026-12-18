@@ -1,0 +1,35 @@
+{
+  "name": "htd-film",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "../src/shared"
+      },
+      "RaidFilmCue": {
+        "$className": "RemoteEvent"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "../src/server"
+      },
+      "RaidFilmServer": {
+        "$path": "raidfilm/RaidFilm.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "../src/client"
+        },
+        "RaidFilmClient": {
+          "$path": "raidfilm/RaidFilm.client.luau"
+        }
+      }
+    },
+    "MaterialService": {
+      "$path": "../src/materials"
+    }
+  }
+}

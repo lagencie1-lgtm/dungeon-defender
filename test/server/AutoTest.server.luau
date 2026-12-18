@@ -1562,7 +1562,7 @@ step("second road: the north pass", function()
 		EnemyService.Clear()
 		task.wait(0.3)
 		-- a barricade on the pass stops a goblin on the pass
-		local okPass, whyPass = TowerService.Place(player, "Barricade", Vector3.new(50, 0, -70))
+		local okPass, whyPass = TowerService.Place(player, "Barricade", Vector3.new(18, 0, -40))
 		assert(okPass, "no barricade on the pass: " .. tostring(whyPass))
 		local onPass = EnemyService.Spawn("Goblin", 60, 14, 2)
 		-- and one on the shared stretch stops both roads
@@ -1579,7 +1579,7 @@ step("second road: the north pass", function()
 			fromCliff.wall ~= nil, "and pass", fromPass.wall ~= nil, "same wall", fromCliff.wall == fromPass.wall)
 		assert(held, "a barricade did not stop its road")
 		assert(fromCliff.wall == fromPass.wall, "the shared barricade is two walls")
-		assert(onPass.distance < 40 and fromPass.distance < shared.At[2], "a goblin walked through a barricade")
+		assert(onPass.distance < 56 and fromPass.distance < shared.At[2], "a goblin walked through a barricade")
 		EnemyService.Clear()
 		Clock.scale = 1
 	end)

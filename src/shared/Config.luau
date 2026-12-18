@@ -697,7 +697,7 @@ local StormWaves = {
 	{ Title = "Birds aren't real (these are)", { Enemy = "CliffGoblin", Count = 10, Gap = 0.8 }, { Enemy = "ThunderRoc", Count = 4, Gap = 1.6 } },
 	{ Title = "Ogre-whelming", { Enemy = "CliffOgre", Count = 3, Gap = 3 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.6, Road = 2 } },
 	{ Title = "Look up", { Enemy = "ThunderRoc", Count = 10, Gap = 1, Road = 2 }, { Enemy = "LootGoblin", Count = 1, Gap = 1 } },
-	{ Title = "Rush hour on the cliff road", { Enemy = "Runner", Count = 16, Gap = 0.4, Road = 2 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.5 } },
+	{ Title = "Rush hour on the north pass", { Enemy = "Runner", Count = 16, Gap = 0.4, Road = 2 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.5 } },
 	{ Title = "Heavy weather", { Enemy = "CliffOgre", Count = 6, Gap = 2, Road = 2 }, { Enemy = "ThunderRoc", Count = 8, Gap = 0.9 } },
 	{ Title = "Flock party", { Enemy = "ThunderRoc", Count = 16, Gap = 0.6 }, { Enemy = "CliffGoblin", Count = 20, Gap = 0.4, Road = 2 },
 		{ Enemy = "LootGoblin", Count = 1, Gap = 1 } },
@@ -769,11 +769,12 @@ Config.Maps.StormspireCliffs = {
 		Vector3.new(30, 0, 56), Vector3.new(80, 0, 56), Vector3.new(80, 0, -40), Vector3.new(106, 0, -40),
 	},
 	-- the second road (2026-12-18, blind check point 6 "one road, one entrance on every map"): the North Pass comes
-	-- down from a goblin camp on the north-east shoulder, runs west under the Spire Terrace and south beside the
-	-- stream, and joins the cliff road 12 studs before its bend at (30, 4). The terrace now watches both roads.
+	-- down from a goblin camp under the north cliff, behind the Spire Terrace (the spire hides it from the portal:
+	-- the first try had its camp 30 studs from the portal, so the pass seemed to start there), runs west and then
+	-- south beside the stream, and joins the cliff road 12 studs before its bend at (30, 4). The terrace watches both.
 	-- Points run from its camp end to the join, which must lie on the cliff road (Config.SetMap checks it)
 	Branches = {
-		{ Name = "North Pass", Points = { Vector3.new(84, 0, -70), Vector3.new(18, 0, -70), Vector3.new(18, 0, 4) } },
+		{ Name = "North Pass", Points = { Vector3.new(40, 0, -74), Vector3.new(18, 0, -74), Vector3.new(18, 0, 4) } },
 	},
 	RoadNames = { "the cliff road", "the north pass" },
 	Waves = StormWaves, SpawnPoint = Vector3.new(-52, 0, 0),

@@ -29,9 +29,9 @@ local SPOTS = {
 	},
 	-- (the second road, 2026-12-18: the North Pass from its camp to the join with the cliff road)
 	StormspireCliffs = {
-		{ name = "passcamp", hero = v(72, 0, -62), toward = v(98, 0, -72) }, -- the camp gate and the start of the pass
-		{ name = "passfromcamp", hero = v(84, 0, -62), toward = v(40, 0, -72) }, -- the pass leaving the camp, west
-		{ name = "passbend", hero = v(28, 0, -76), toward = v(16, 0, -40) }, -- the bend at (18, -70), the pass south
+		{ name = "passcamp", hero = v(28, 0, -64), toward = v(54, 0, -76) }, -- the camp gate and the start of the pass
+		{ name = "passfromcamp", hero = v(48, 0, -64), toward = v(16, 0, -74) }, -- the pass leaving the camp, west
+		{ name = "passbend", hero = v(30, 0, -78), toward = v(16, 0, -40) }, -- the bend at (18, -74), the pass south
 		{ name = "passstream", hero = v(28, 0, -34), toward = v(16, 0, 0) }, -- the pass beside the stream
 		{ name = "passjoin", hero = v(8, 0, -10), toward = v(26, 0, 8) }, -- the join with the cliff road at (18, 4)
 	},

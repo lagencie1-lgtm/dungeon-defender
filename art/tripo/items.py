@@ -224,6 +224,18 @@ for id, what, brief, rig, h in [
     add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
         style_refs=MONSTER_STYLE)
 
+# --- the Guard Post's guard (2026-12-18, the second loadout batch): the figure that stands on the road and holds a
+# monster. One static model, no rig: TowerService moves the whole figure (guardFigure / guardPose). ---
+add("guard_post_guard", group="loadout", kind="figure", what="a town guard of the Guard Post defender, a friendly human "
+    "soldier who blocks the road with shield and spear",
+    brief="A stocky friendly human town guard (not a monster): a round steel kettle helmet with a brass rim, a warm red "
+    "padded tabard over a chainmail shirt, a brown leather belt with a brass buckle, sturdy brown boots, a determined "
+    "but kind face. A round wooden shield with a brass boss and rim is strapped to his LEFT forearm, held at his side; "
+    "his RIGHT HAND holds a spear upright, its butt on the ground beside his right foot, its steel tip above his "
+    "head. Chunky kid-friendly proportions like the ranger archer in the style picture: big head, short strong legs. "
+    "Full body, standing straight and firm facing the viewer, feet on the ground; nothing held in front of the body.",
+    height=3.6, new=True, style_refs=[os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")])
+
 # --- Outpost blacksmith (Lemp 2026-12-15, card: "Tripo smith plus dummy"): the forge keeper at the anvil, beside the
 # Forge station. HubLayout.Smith places him once Art.Models.keep_smith has an id (nothing shows until then). ---
 add("keep_smith", group="hub", kind="monster", what="the Outpost blacksmith, a friendly keeper working at the forge",

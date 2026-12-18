@@ -259,11 +259,13 @@ SETS = [  # (Id, Finish from GearLooks, motif, helm kind, armour kind)
 ]
 SET_PIECES = ["sword_long", "sword_great", "sword_twin", "staff", "bow", "wrench"]
 GEAR_H = {"sword_long": 4.6, "sword_great": 6.6, "sword_twin": 3.4, "staff": 6.2, "bow": 4.6, "wrench": 3.4,
-          "helm": 1.8, "hood": 1.5, "crown": 0.75, "chestplate": 2.1, "tunic": 2.1, "mail": 2.3, "bracer": 0.8, "greave": 1.0, "cuisse": 0.9}
+          "helm": 1.8, "hood": 1.5, "crown": 0.75, "chestplate": 2.1, "tunic": 2.1, "mail": 2.3, "bracer": 0.8, "greave": 1.0, "cuisse": 0.9,
+          "boot": 0.8, "amulet": 0.45}
 for name, finish, motif, helm, armour in SETS:
     # (2026-12-14: + bracer, the set's forearm guard, art/tripo/armguards.py)
     # (2026-12-15: + greave and cuisse, the leg guards, art/tripo/legguards.py)
-    for kind in SET_PIECES + [helm, armour, "bracer", "greave", "cuisse"]:
+    # (2026-12-17: + boot and amulet, art/tripo/gear_sheets.py feet)
+    for kind in SET_PIECES + [helm, armour, "bracer", "greave", "cuisse", "boot", "amulet"]:
         add(f"sets/{name}/{kind}", group="set", kind="gear", set=name, piece=kind, finish=finish, motif=motif,
             what=f"the {kind.replace('_', ' ')} of the {name} gear set ({finish}; {motif})", height=GEAR_H[kind],
             new=True)

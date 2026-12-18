@@ -71,8 +71,22 @@ local function verifyGearLooks()
 			and hasAccent("UpperTorso", equippedLooks.ArmorSkins.Color)
 			and hasAccent("Head", equippedLooks.HelmSkins.Color)
 	end), "weapon, armor or helm accent missing")
+	-- (2026-12-17) a set's own Tripo boot is 1-2 parts a foot and its amulet 1-2 parts on 2 cord straps; the block
+	-- boots are 3 a foot and the block amulet 4. Twice that means the old pieces were not cleared.
+	local function onFoot(side)
+		local count = 0
+		for _, part in player.Character:GetChildren() do
+			local weld = part:FindFirstChildOfClass("WeldConstraint")
+			if part.Name == "HeroBoot" and weld and weld.Part0 and weld.Part0.Name == side .. "Foot" then
+				count += 1
+			end
+		end
+		return count
+	end
 	assert(waitFor(function()
-		return partCount("HeroBoot") == 6 and partCount("HeroAmulet") == 4
+		local left, right, amulets = onFoot("Left"), onFoot("Right"), partCount("HeroAmulet")
+		partCount("HeroBoot")   -- (the physics check)
+		return left >= 1 and left <= 3 and left == right and amulets >= 3 and amulets <= 4
 	end), "missing or duplicated accessory pieces")
 	for _, slot in GearLooks.Slots do
 		assert(Remotes.EquipItem:InvokeServer(slot.Id, slot.Default))

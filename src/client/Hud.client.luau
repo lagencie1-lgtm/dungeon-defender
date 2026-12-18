@@ -1514,7 +1514,12 @@ task.spawn(function()
 	task.wait(4)
 	for _ = 1, 30 do
 		local inLobby = GameState:GetAttribute("State") == "Lobby"
-		if player:GetAttribute("TutorialDone") == true and inLobby and ReplicatedStorage:GetAttribute("IsPlaza") ~= true then
+		-- (never in the Plaza: players come to trade, and on a phone the screen covers the whole plaza; the place id
+		-- too, as the server's IsPlaza flag can reach this client after the first look)
+		if ReplicatedStorage:GetAttribute("IsPlaza") == true or (Config.PlazaPlaceId ~= 0 and game.PlaceId == Config.PlazaPlaceId) then
+			return
+		end
+		if player:GetAttribute("TutorialDone") == true and inLobby then
 			if dailyReady() and not Ui.anyPanelOpen() then
 				openDaily()
 			end

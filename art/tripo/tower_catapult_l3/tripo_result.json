@@ -1,0 +1,26 @@
+{
+ "id": "tower_catapult_l3",
+ "label": "tripo",
+ "tris": 19732,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 6.3,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The throwing arm is too short and nearly horizontal, weakening the siege silhouette. Extend it by 25% and raise the boulder end by 15 degrees.",
+  "The support beams and stone foundation dominate the weapon at phone size. Reduce their visual bulk by 15% and enlarge the throwing scoop.",
+  "The gold fittings look muted and the wood too uniformly orange. Use brighter golden edge highlights, deeper reddish-brown wood shading and stronger material contrast.",
+  "The throwing arm looks too horizontal and stubby. Raise the throwing end by 15 degrees and lengthen it by 15% for a stronger siege silhouette.",
+  "The model sits too low and occupies too little of the camera frame. Increase its displayed size by 20% and center it vertically.",
+  "The gold fittings look muted and plasticky. Restore saturated golden tones, brighter painted edge highlights and deeper material contrast against the wood."
+ ],
+ "kit": "KIT tripo tris 19732 texture (4096, 4096) scale 10.2031 size (8.42, 10.203, 9.5)",
+ "keep": true
+}

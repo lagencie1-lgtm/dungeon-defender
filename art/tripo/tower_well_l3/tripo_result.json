@@ -1,0 +1,26 @@
+{
+ "id": "tower_well_l3",
+ "label": "tripo",
+ "tris": 19846,
+ "scores": {
+  "tripo": {
+   "phone": 5.3,
+   "framing": 7.0,
+   "shape": 7.7,
+   "colour": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized roof hides the mana orb at the gameplay camera angle. Raise the roof and reduce its diameter by 10-15%.",
+  "The basin looks empty and brown. Add luminous purple mana with bright concentric ripples and subtle illumination on surrounding stone.",
+  "The orb and gold fittings look dull and lifeless. Strengthen purple saturation, painted highlights and warm golden reflections to improve readability on phones.",
+  "The oversized roof hides the mana orb from the gameplay camera. Reduce the roof diameter by 15% and raise the orb.",
+  "The well contains a muddy brown surface instead of glowing purple mana. Replace it with saturated violet liquid and bright magical ripples.",
+  "The orb and crystals look dull and passive for a maximum-level mana generator. Add vivid magenta highlights, stronger emissive cores and subtle purple illumination on nearby surfaces."
+ ],
+ "kit": "KIT tripo tris 19846 texture (4096, 4096) scale 8.0 size (5.972, 6.804, 8.0)",
+ "keep": true
+}

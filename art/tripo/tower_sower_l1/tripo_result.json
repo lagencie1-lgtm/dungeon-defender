@@ -1,0 +1,26 @@
+{
+ "id": "tower_sower_l1",
+ "label": "tripo",
+ "tris": 19904,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 6.0,
+   "shape": 7.7,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The tower occupies too little of the phone frame, with excessive empty space above it. Increase its projected size and center it vertically.",
+  "The throwing arm is too short and the scoop sits too close to the barrel. Extend the arm outward and upward by roughly 20% for a stronger silhouette.",
+  "The materials look washed out and the thorn spikes lack contrast. Restore the saturated golden brass, richer brown wood and deeper green thorn bodies with brighter yellow spikes.",
+  "The throwing arm is too short and shallow. Extend it outward and raise the scoop to strengthen the catapult silhouette.",
+  "The gold bands look like beige painted wood. Increase golden saturation and add stronger edge highlights and deeper amber shadows.",
+  "The thorn ammunition is too pale and rounded. Darken the green bodies and enlarge the sharp yellow thorns for clearer phone-scale readability."
+ ],
+ "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 5.6792 size (4.545, 5.679, 5.5)",
+ "keep": true
+}

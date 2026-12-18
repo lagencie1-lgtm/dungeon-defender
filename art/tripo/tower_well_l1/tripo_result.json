@@ -1,0 +1,26 @@
+{
+ "id": "tower_well_l1",
+ "label": "tripo",
+ "tris": 19514,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 6.7,
+   "shape": 8.3,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The mana looks like flat purple paint. Add luminous violet swirls, brighter highlights and subtle purple light on surrounding stones.",
+  "The wooden posts obscure the bucket and mana pool from several angles. Reduce their depth by roughly 15% to improve readability.",
+  "Excessive empty space weakens the silhouette at phone size. Increase the rendered subject size by approximately 15% and center it vertically.",
+  "Mana looks like dull purple paint. Add luminous violet gradients, broad magical swirls and subtle purple rim lighting.",
+  "The foreground pillar obscures too much of the well. Rotate the model 15 degrees toward the front for clearer gameplay readability.",
+  "The materials lack the painting's richness. Strengthen amber highlights, warm stone tones and broad hand-painted shading that survives phone-scale rendering."
+ ],
+ "kit": "KIT tripo tris 19514 texture (4096, 4096) scale 5.9191 size (5.333, 5.919, 5.5)",
+ "keep": true
+}

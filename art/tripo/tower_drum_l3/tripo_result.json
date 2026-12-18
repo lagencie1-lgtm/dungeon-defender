@@ -1,0 +1,26 @@
+{
+ "id": "tower_drum_l3",
+ "label": "tripo",
+ "tris": 19152,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 6.3,
+   "shape": 8.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Excessive empty space above the tower. Increase its rendered scale by 20% and center it vertically.",
+  "The crest is too bulky and the horns dominate the drum at the gameplay angle. Slim the crest and angle both horns further outward.",
+  "Gold looks pale, wood looks muddy, and the drumhead lacks painted texture. Restore saturated amber metals, warm orange-brown wood, and subtle parchment brushwork.",
+  "The camera angle partly hides the drumsticks behind the arch. Shift them forward and enlarge their padded heads by 15%.",
+  "The tower occupies too little of the frame. Increase its rendered scale by 20% while keeping the entire stone base visible.",
+  "The materials look pale and washed out. Deepen the wood tones, enrich the golden metal, and strengthen the painted highlights and shadows."
+ ],
+ "kit": "KIT tripo tris 19152 texture (4096, 4096) scale 7.5 size (6.194, 7.05, 7.5)",
+ "keep": true
+}

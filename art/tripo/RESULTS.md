@@ -69,3 +69,19 @@
 | ranger_archer | split | 23132 | 5.7 / 7.0 / 6.7 / 6.0 | 2.0 / 4.7 / 2.0 / 4.0 | yes |
 | ranger_archer | split | 20194 | 6.3 / 7.3 / 7.0 / 7.0 | 2.3 / 5.7 / 2.0 / 4.0 | yes |
 | ranger_archer | split | 20222 | 6.7 / 7.7 / 7.7 / 7.0 | 2.0 / 5.0 / 2.0 / 3.7 | yes |
+| tower_well_l1 | tripo | 19514 | 7.3 / 6.7 / 8.3 / 6.0 | - | yes |
+| tower_sower_l3 | tripo | 19760 | 7.0 / 7.7 / 8.0 / 7.0 | - | yes |
+| tower_well_l2 | tripo | 19640 | 6.0 / 7.7 / 7.7 / 5.0 | - | yes |
+| tower_sower_l2 | tripo | 19936 | 6.3 / 7.3 / 6.7 / 6.0 | - | yes |
+| tower_well_l3 | tripo | 19846 | 5.3 / 7.0 / 7.7 / 5.3 | - | yes |
+| tower_sower_l1 | tripo | 19926 | 4.7 / 6.3 / 4.0 / 7.0 | - | yes |
+| tower_drum_l1 | tripo | 19732 | 7.7 / 6.0 / 7.7 / 6.7 | - | yes |
+| tower_bloom_l3 | tripo | 19728 | 7.0 / 6.7 / 8.0 / 6.0 | - | yes |
+| tower_drum_l2 | tripo | 19062 | 7.3 / 5.7 / 6.3 / 7.0 | - | yes |
+| tower_bloom_l2 | tripo | 19372 | 7.3 / 5.7 / 7.0 / 5.7 | - | yes |
+| tower_drum_l3 | tripo | 19152 | 7.3 / 6.3 / 8.0 / 6.7 | - | yes |
+| tower_bloom_l1 | tripo | 19880 | 5.0 / 6.7 / 7.0 / 6.0 | - | yes |
+| tower_catapult_l1 | tripo | 18406 | 7.3 / 5.0 / 6.3 / 7.3 | - | yes |
+| tower_catapult_l3 | tripo | 19732 | 7.7 / 6.3 / 7.0 / 7.0 | - | yes |
+| tower_catapult_l2 | tripo | 19097 | 6.7 / 5.0 / 7.7 / 7.0 | - | yes |
+| tower_sower_l1 | tripo | 19904 | 7.3 / 6.0 / 7.7 / 6.7 | - | yes |

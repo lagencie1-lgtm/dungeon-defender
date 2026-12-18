@@ -1,0 +1,26 @@
+{
+ "id": "tower_drum_l2",
+ "label": "tripo",
+ "tris": 19062,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 5.7,
+   "shape": 6.3,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The flags sit in front of the drum, obscuring its signature silhouette. Move both flagpoles behind the drum and enlarge the pennants.",
+  "The model appears undersized and sits too low in the frame. Increase its projected size and center it vertically.",
+  "The drumskin looks grey and the gold fittings look muted. Use warm honey-coloured leather, richer golden highlights and stronger hand-painted shading.",
+  "Front-mounted flagpoles obscure the drum and mallets. Move both poles to the rear corners.",
+  "The drum is too narrow and the front banner is undersized. Widen the drum by 15% and enlarge the banner.",
+  "The gold looks dull and the wood lacks painted depth. Use richer golden highlights, warmer wood tones and stronger hand-painted shading."
+ ],
+ "kit": "KIT tripo tris 19062 texture (4096, 4096) scale 6.0339 size (6.034, 5.325, 6.0)",
+ "keep": true
+}

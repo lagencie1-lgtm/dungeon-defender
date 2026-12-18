@@ -1,0 +1,26 @@
+{
+ "id": "tower_well_l2",
+ "label": "tripo",
+ "tris": 19640,
+ "scores": {
+  "tripo": {
+   "phone": 6.0,
+   "framing": 7.7,
+   "shape": 7.7,
+   "colour": 5.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Dark water destroys the Mana Well's magical identity. Add vivid violet water with glowing spiral patterns and matching liquid inside the bucket.",
+  "The oversized roof obscures the rope and bucket from the gameplay camera. Reduce its overhang and raise it slightly.",
+  "The crystals look dull and undersized. Enlarge them, sharpen their facets and add bright violet highlights.",
+  "The nearly black water destroys the magical mana identity. Add bright violet water, luminous swirl patterns and matching glowing liquid inside the bucket.",
+  "The oversized roof obscures the rope and bucket from the gameplay camera. Reduce the roof overhang and raise it slightly to expose the well mechanism.",
+  "The crystals are squat, pale and visually weak. Make them taller, sharper and more saturated, with bright lavender highlights and subtle purple emission."
+ ],
+ "kit": "KIT tripo tris 19640 texture (4096, 4096) scale 6.5 size (5.697, 6.326, 6.5)",
+ "keep": true
+}

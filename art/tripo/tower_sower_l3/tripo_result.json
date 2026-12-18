@@ -1,0 +1,26 @@
+{
+ "id": "tower_sower_l3",
+ "label": "tripo",
+ "tris": 19760,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 7.7,
+   "shape": 8.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Thorn piles read as green vegetables at phone size. Enlarge the golden spikes and strengthen their contrast against the green pods.",
+  "The foreground bowl obscures too much of the tower's upper mechanism. Rotate the throwing assembly to improve separation between the bowls and central hub.",
+  "The brass looks dull and beige. Restore the painting's richer golden tones, brighter edge highlights and stronger contrast against the reddish wood.",
+  "The foreground bowl obscures too much of the tower's upper silhouette. Extend the arms slightly and adjust their orientation for the game camera.",
+  "The thorn piles resemble muddy green lumps. Use fewer, larger, sharper golden spikes to communicate the weapon at phone size.",
+  "The brass is dull and the wood overly reddish. Restore brighter golden highlights, warmer wood tones and stronger material contrast."
+ ],
+ "kit": "KIT tripo tris 19760 texture (4096, 4096) scale 8.0 size (6.078, 7.035, 8.0)",
+ "keep": true
+}

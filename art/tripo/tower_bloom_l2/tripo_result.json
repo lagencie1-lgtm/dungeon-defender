@@ -1,0 +1,26 @@
+{
+ "id": "tower_bloom_l2",
+ "label": "tripo",
+ "tris": 19372,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 5.7,
+   "shape": 7.0,
+   "colour": 5.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Excessive empty space weakens phone readability. Increase rendered subject size by approximately 30%.",
+  "Petals look angular and rigid. Round their edges and recreate the concept's sweeping, layered curvature.",
+  "Colours are muted, particularly the poison mouths. Intensify the lime green and magenta, deepen purple shadows and add glossy highlights to the venom droplets.",
+  "Excessive empty space weakens phone readability. Increase rendered subject size by 30% while keeping the entire tower visible.",
+  "Petals look flattened and angular, while the poison mouths point too far downward. Sculpt fuller overlapping petals and orient the mouths outward.",
+  "Colours are washed out. Restore saturated magenta petals, vivid lime-green poison, richer wood tones and stronger golden highlights."
+ ],
+ "kit": "KIT tripo tris 19372 texture (4096, 4096) scale 6.5 size (3.569, 3.864, 6.5)",
+ "keep": true
+}

@@ -387,6 +387,36 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_lantern_l2", Height = 8.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 5.80, 0.00), Light = Vector3.new(0.00, 5.80, 0.00) },
 		{ Name = "tower_lantern_l3", Height = 10.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 7.40, 0.00), Light = Vector3.new(0.00, 7.40, 0.00) },
 	},
+	-- (2026-12-18, Lemp "add a lot of towers to our game") the loadout batch's Tripo looks (art/tripo/tower_<kind>_l*/
+	-- game/final.fbx, Body only: nothing turns). Heights from their briefs in art/tripo/items.py; the catapults are wide,
+	-- so theirs are lower: no look is wider than 8.4 studs (the Ranger and Frost looks are 7.8 to 8.0). Mark: the look's
+	-- reach toward the banner plus 1.1 studs, never under 3.7 (art/tripo/mark_reach.py). Muzzle: where the shot leaves,
+	-- measured on the look (the boulder in its cup, a bulb's mouth, the scoop of brambles); a well and a drum never shoot
+	ManaWell = {
+		{ Name = "tower_well_l1", Height = 5.50, Mark = Vector3.new(-4.01, -0.20, 0.48), Muzzle = Vector3.new(0.00, 4.95, 0.00) },
+		{ Name = "tower_well_l2", Height = 6.50, Mark = Vector3.new(-4.21, -0.20, 0.50), Muzzle = Vector3.new(0.00, 5.85, 0.00) },
+		{ Name = "tower_well_l3", Height = 8.00, Mark = Vector3.new(-4.47, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.20, 0.00) },
+	},
+	WarDrum = {
+		{ Name = "tower_drum_l1", Height = 5.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.00, 4.50, 0.00) },
+		{ Name = "tower_drum_l2", Height = 6.00, Mark = Vector3.new(-3.78, -0.20, 0.45), Muzzle = Vector3.new(0.00, 5.40, 0.00) },
+		{ Name = "tower_drum_l3", Height = 7.50, Mark = Vector3.new(-4.59, -0.20, 0.55), Muzzle = Vector3.new(0.00, 6.75, 0.00) },
+	},
+	BoulderCatapult = {
+		{ Name = "tower_catapult_l1", Height = 6.60, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.02, 6.20, -1.94) },
+		{ Name = "tower_catapult_l2", Height = 7.40, Mark = Vector3.new(-4.82, -0.20, 0.57), Muzzle = Vector3.new(0.28, 7.00, -2.25) },
+		{ Name = "tower_catapult_l3", Height = 7.80, Mark = Vector3.new(-5.23, -0.20, 0.62), Muzzle = Vector3.new(-3.29, 7.40, 0.04) },   -- (the trebuchet's sling cup, out to the side)
+	},
+	VenomBloom = {
+		{ Name = "tower_bloom_l1", Height = 5.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.00, 3.90, -0.90) },
+		{ Name = "tower_bloom_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.37, 5.90, -0.80) },
+		{ Name = "tower_bloom_l3", Height = 8.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.60, 7.90, 0.10) },   -- (the open middle bulb)
+	},
+	ThornSower = {
+		{ Name = "tower_sower_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-2.18, 5.20, 0.38) },
+		{ Name = "tower_sower_l2", Height = 6.50, Mark = Vector3.new(-4.32, -0.20, 0.51), Muzzle = Vector3.new(2.46, 6.20, 1.13) },
+		{ Name = "tower_sower_l3", Height = 8.00, Mark = Vector3.new(-3.92, -0.20, 0.47), Muzzle = Vector3.new(-2.64, 7.70, 1.96) },
+	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
 	Barricade = {
@@ -571,6 +601,11 @@ local STAND_IN = {
 	StormObelisk = { body = Color3.fromRGB(200, 185, 165), top = Color3.fromRGB(110, 95, 115), weapon = Color3.fromRGB(170, 120, 240), taper = 0.5 },
 	Ballista = { body = Color3.fromRGB(205, 190, 160), top = Color3.fromRGB(120, 70, 40), weapon = Color3.fromRGB(150, 90, 50), taper = 0.9 },
 	HexLantern = { body = Color3.fromRGB(150, 95, 60), top = Color3.fromRGB(215, 160, 70), weapon = Color3.fromRGB(110, 220, 190), taper = 0.6 },
+	ManaWell = { body = Color3.fromRGB(200, 180, 150), top = Color3.fromRGB(120, 75, 45), weapon = Color3.fromRGB(170, 150, 255), taper = 0.85 },
+	WarDrum = { body = Color3.fromRGB(125, 75, 45), top = Color3.fromRGB(240, 225, 195), weapon = Color3.fromRGB(200, 60, 50), taper = 0.9 },
+	BoulderCatapult = { body = Color3.fromRGB(205, 185, 150), top = Color3.fromRGB(130, 80, 45), weapon = Color3.fromRGB(130, 125, 120), taper = 0.8 },
+	VenomBloom = { body = Color3.fromRGB(125, 80, 50), top = Color3.fromRGB(110, 150, 60), weapon = Color3.fromRGB(170, 80, 200), taper = 0.6 },
+	ThornSower = { body = Color3.fromRGB(205, 185, 150), top = Color3.fromRGB(135, 80, 45), weapon = Color3.fromRGB(110, 140, 60), taper = 0.75 },
 }
 
 local function setStandIn(model, towerType, at, height)

@@ -1,0 +1,26 @@
+{
+ "id": "tower_bloom_l1",
+ "label": "tripo",
+ "tris": 19880,
+ "scores": {
+  "tripo": {
+   "phone": 5.0,
+   "framing": 6.7,
+   "shape": 7.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The gameplay camera hides the poison-spitting mouth, making the defender look like an ordinary flower. Rotate its default orientation by approximately 135 degrees to expose the nozzle in a three-quarter view.",
+  "The petals are too blunt and rounded, losing the concept's elegantly curled, overlapping silhouette. Sharpen the petal tips and deepen the separation between layers.",
+  "The textures look muted and patchy. Restore richer violet petals, brighter lime-green foliage and warmer gold bands, with more controlled hand-painted highlights and deeper crevice shadows.",
+  "The poison-spitting mouth is almost completely hidden at the gameplay camera angle. Rotate the model 180 degrees and tilt the mouth slightly upward.",
+  "The flower head feels compressed and the leaves overcrowd the barrel. Enlarge the bud by 10% and simplify the foliage into two distinct sweeping leaves.",
+  "The pink highlights are blotchy, the green is muddy, and the gold looks dull. Repaint with saturated violet petals, lime-green foliage, warm golden bands and more deliberate brushstroke highlights."
+ ],
+ "kit": "KIT tripo tris 19880 texture (4096, 4096) scale 5.0 size (3.009, 3.167, 5.0)",
+ "keep": true
+}

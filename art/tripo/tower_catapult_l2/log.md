@@ -3,3 +3,5 @@
 - 2026-12-18 10:59 hero painting and views by gpt-6.2-sol (medium); tripo2 (account 2) is out of credits (insufficient_balance), so Tripo account 1 (MCP tripo)
 - 2026-12-18 10:59 Tripo hd v3.5 account 1 task 01a28896-2bd0-7648-b18f-c04153c9c971 (4 views, face_limit 20000, texture detailed, pbr off)
 - 2026-12-18 11:00 Tripo model 01a28897-cf47-760d-ad96-e234b29c2c1c, GLB downloaded (2943384 bytes)
+- 2026-12-18 11:39 renders tripo: 19097 tris
+- 2026-12-18 11:40 post tripo: 19097 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 5.0, 'shape': 7.7, 'colour': 7.0}}, keep=True

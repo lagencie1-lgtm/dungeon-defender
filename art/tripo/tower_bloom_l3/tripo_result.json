@@ -1,0 +1,26 @@
+{
+ "id": "tower_bloom_l3",
+ "label": "tripo",
+ "tris": 19728,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.7,
+   "shape": 8.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The poison core looks like a dull yellow seed. Restore the luminous acid-green colour and strong highlights to communicate venom.",
+  "The central flower obscures one side bud at the game camera angle. Spread the side stems outward and angle both poison nozzles toward the camera for a clearer triple-weapon silhouette.",
+  "The materials look muted and rubbery. Restore saturated magenta petals, fresh green foliage, rich brown wood and warmer golden bands with stronger hand-painted shading.",
+  "Excessive empty space weakens mobile readability. Increase the rendered tower size by 20% while keeping the entire silhouette visible.",
+  "The side buds overlap the central flower at the gameplay camera angle. Extend their stems outward to create clearer silhouette separation.",
+  "The colours look muted and plasticky. Restore saturated magenta petals, deep purple shadows, richer golden bands and a luminous acid-green poison core. Strengthen hand-painted highlights and material contrast."
+ ],
+ "kit": "KIT tripo tris 19728 texture (4096, 4096) scale 8.5 size (4.546, 6.454, 8.5)",
+ "keep": true
+}

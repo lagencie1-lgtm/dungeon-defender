@@ -1,0 +1,26 @@
+{
+ "id": "tower_sower_l2",
+ "label": "tripo",
+ "tris": 19936,
+ "scores": {
+  "tripo": {
+   "phone": 6.3,
+   "framing": 7.3,
+   "shape": 6.7,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The throwing arms overlap the barrel at the game camera angle. Rotate their alignment and extend them outward for a wider, clearer silhouette.",
+  "The thorn pods look like lumpy green fruit. Enlarge and sharpen their golden spikes to communicate danger at phone size.",
+  "The materials look dull and washed out. Restore richer amber wood, deeper olive greens and saturated golden metal with stronger painted highlights.",
+  "The throwing arms overlap the barrel at the gameplay angle, weakening the dual-catapult silhouette. Rotate the model 20\u201330 degrees to expose both arms.",
+  "The barrel is too tall and narrow compared with the chunky concept. Widen it by 15% and enlarge both throwing bowls.",
+  "The gold looks like beige plastic and the wood lacks contrast. Restore saturated golden bands, darker wood grooves and richer olive-green thorn pods."
+ ],
+ "kit": "KIT tripo tris 19936 texture (4096, 4096) scale 7.4603 size (5.735, 7.46, 6.5)",
+ "keep": true
+}

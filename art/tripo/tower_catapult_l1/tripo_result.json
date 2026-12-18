@@ -1,0 +1,26 @@
+{
+ "id": "tower_catapult_l1",
+ "label": "tripo",
+ "tris": 18406,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 5.0,
+   "shape": 6.3,
+   "colour": 7.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Excessive empty space above the model makes it unnecessarily small on phones. Increase the render scale by 25% and center the silhouette.",
+  "The throwing arm appears too short and shallow, weakening the siege weapon silhouette. Lengthen it, steepen its angle and expose the central rope and winch.",
+  "The materials look muted and slightly plastic. Deepen the warm wood tones, enrich the golden fittings and strengthen the painted highlights.",
+  "Excessive empty space above the model. Enlarge and vertically center it to improve phone readability.",
+  "The throwing arm is too short and shallow, with the rope hidden behind it. Lengthen and steepen the arm, reversing its orientation relative to the banner.",
+  "The palette looks washed out. Restore richer golden fittings, warmer timber, brighter rope and a darker boulder for stronger material contrast."
+ ],
+ "kit": "KIT tripo tris 18406 texture (4096, 4096) scale 7.0 size (6.338, 6.34, 7.0)",
+ "keep": true
+}

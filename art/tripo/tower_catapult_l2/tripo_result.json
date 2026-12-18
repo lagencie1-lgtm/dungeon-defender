@@ -1,0 +1,26 @@
+{
+ "id": "tower_catapult_l2",
+ "label": "tripo",
+ "tris": 19097,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "framing": 5.0,
+   "shape": 7.7,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The model sits too low and occupies barely half the frame. Increase its rendered size by 30% and center it vertically.",
+  "The gameplay angle hides the green banner and winch behind the throwing bowl. Rotate the model 180 degrees and raise the throwing arm slightly to expose these defining features.",
+  "The materials look dull compared with the painting. Brighten the gold fittings, enrich the reddish wood and strengthen the warm stone highlights.",
+  "The game-facing angle hides the green banner and winch behind the throwing arm. Rotate the model 180 degrees to expose these defining features.",
+  "Excessive empty space above the model makes it unnecessarily small on phones. Tighten the framing and centre it vertically.",
+  "The gold fittings look dull and the timber lacks the painting's richness. Strengthen warm highlights, wood saturation and material contrast."
+ ],
+ "kit": "KIT tripo tris 19097 texture (4096, 4096) scale 8.0 size (7.581, 7.965, 8.0)",
+ "keep": true
+}

@@ -1681,7 +1681,7 @@ do
 				assert(not Config.Towers[towerType].StandIn, towerType .. " is in a live loadout without its art")
 			end
 			assert(#Config.LoadoutFor(nil, {}, {}) >= 4, "a new player's live loadout is too small")
-			local placed = TowerService.Place(player, "ManaWell", Vector3.new(0, 0, 0))
+			local placed = TowerService.Place(player, "SunPrism", Vector3.new(0, 0, 0))
 			assert(not placed, "a stand-in defender was built in the live game")
 			log("stand-ins hidden live:", hidden, "live loadout of a new player:", table.concat(Config.LoadoutFor(nil, {}, {}), ","))
 		end)

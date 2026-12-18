@@ -79,6 +79,11 @@ Art.Icons = {
 	tower_catapult = "118582114814497",
 	tower_venom = "88995012360317",
 	tower_thorn = "124049847468023",
+	-- the second loadout batch (2026-12-18)
+	tower_prism = "99176377630907",
+	tower_gale = "81936125849262",
+	tower_hive = "109549952752151",
+	tower_guard = "110329340894462",
 	hero_swordmaster = "107097240985907",
 	hero_hunter = "77953179182389",
 	hero_mage = "99257200114899",
@@ -462,6 +467,21 @@ Art.Models = {
 	gear_amulet_suncrest = "109879761549520",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	gear_boot_suncrest = "130747743623997",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	gear_cuisse_suncrest = "80937163533642",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_well_l1 = "89391235857517",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_well_l2 = "91199250381889",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_well_l3 = "91762290500962",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_drum_l1 = "138139886413338",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_drum_l2 = "95525696483869",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_drum_l3 = "92921956954958",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_catapult_l1 = "76405424238098",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_catapult_l2 = "81410674137602",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_catapult_l3 = "83521733735866",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_bloom_l1 = "112480795008271",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_bloom_l2 = "129542844399659",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_bloom_l3 = "96876756275095",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_sower_l1 = "112049152936310",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_sower_l2 = "138674472278673",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_sower_l3 = "89194873982516",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -929,6 +949,21 @@ Art.Textures = {
 	paint_gear_amulet_suncrest = "91037799430149",   -- (2026-12-08: the Tripo model's paint)
 	paint_gear_boot_suncrest = "131001356582236",   -- (2026-12-08: the Tripo model's paint)
 	paint_gear_cuisse_suncrest = "103574718102138",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_well_l1 = "102154262405204",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_well_l2 = "96658502507364",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_well_l3 = "109190931580358",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_drum_l1 = "118601557174228",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_drum_l2 = "115884550995176",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_drum_l3 = "128741851094295",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_catapult_l1 = "94096357009540",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_catapult_l2 = "106144811686030",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_catapult_l3 = "124052591684899",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_bloom_l1 = "94709319347448",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_bloom_l2 = "105258756410178",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_bloom_l3 = "94585909222253",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_sower_l1 = "71624840446422",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_sower_l2 = "121480114406572",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_sower_l3 = "102606808889235",   -- (2026-12-08: the Tripo model's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

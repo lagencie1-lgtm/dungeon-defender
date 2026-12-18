@@ -938,7 +938,7 @@ Config.Towers = {
 -- and has paid for itself after wave 4. Config.TowerLimit: at most 2 per player.
 -- Lucky Well: KillMana extra mana for every kill within Range of it.
 Config.Towers.ManaWell = {
-	DisplayName = "Mana Well", StandIn = true,
+	DisplayName = "Mana Well",
 	Description = "No attack. Pays mana after every wave",
 	Cost = 100,
 	Color = Color3.fromRGB(120, 160, 255),
@@ -959,7 +959,7 @@ Config.Towers.ManaWell = {
 -- War Horn: also AuraDamage more damage. Scout Drum: also AuraRange more range, and the defenders in its reach see
 -- veiled monsters (AuraSees).
 Config.Towers.WarDrum = {
-	DisplayName = "War Drum", StandIn = true,
+	DisplayName = "War Drum",
 	Description = "Defenders near it shoot faster",
 	Cost = 140,
 	UnlockMap = "CursedForest", UnlockDifficulty = "Hard",
@@ -981,7 +981,7 @@ Config.Towers.WarDrum = {
 -- closer than MinRange, and it can't hit flyers (Config.Flying.GroundOnly).
 -- Rockslide: Boulders smaller rocks scattered Scatter studs around the spot. Mountain Breaker: Stun seconds (no boss).
 Config.Towers.BoulderCatapult = {
-	DisplayName = "Boulder Catapult", StandIn = true,
+	DisplayName = "Boulder Catapult",
 	Description = "Very long range, big splash, crushes armor. Can't hit close or flying",
 	Cost = 180,
 	UnlockMap = "CrystalCaves",
@@ -1004,7 +1004,7 @@ Config.Towers.BoulderCatapult = {
 -- Rot: a poisoned monster has no armor. Spore Cloud: a poisoned monster that dies gives Spread.Stacks stacks to
 -- everything within Spread.Radius.
 Config.Towers.VenomBloom = {
-	DisplayName = "Venom Bloom", StandIn = true,
+	DisplayName = "Venom Bloom",
 	Description = "Poison that stacks and ignores armor. Eats the toughest monsters",
 	Cost = 110,
 	UnlockMap = "StormspireCliffs",
@@ -1028,7 +1028,7 @@ Config.PoisonBossShare = 0.5
 -- Bramble Carpet: many small piles that also slow (PileSlow x speed for PileSlowTime). Iron Caltrops: few piles that
 -- hit hard and ignore armor.
 Config.Towers.ThornSower = {
-	DisplayName = "Thorn Sower", StandIn = true,
+	DisplayName = "Thorn Sower",
 	Description = "Throws thorn piles on the road. They stay and catch what slips past",
 	Cost = 130,
 	UnlockMap = "MagmaFortress", UnlockDifficulty = "Hard",

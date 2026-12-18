@@ -25,6 +25,31 @@ local TowerService = {}
 
 -- [model] = { type, level, spent, nextShot, position, muzzle, kicker, turners }
 local towers = {}
+
+-- co-op ownership (docs/coop.md): t.owner built it; t.paid[player] = mana each player put in (false = no player)
+local function payerKey(p)
+	return (typeof(p) == "Instance" and p:IsA("Player")) and p or false
+end
+
+local function isOtherPlayer(owner, p)
+	return typeof(owner) == "Instance" and owner.Parent ~= nil and owner ~= p
+end
+
+local function addPaid(t, payer, amount)
+	t.paid = t.paid or {}
+	local key = payerKey(payer)
+	t.paid[key] = (t.paid[key] or 0) + amount
+	-- (the owner's Sell button shows only their own part: Spent - HelpSpent)
+	local help = 0
+	for p, a in t.paid do
+		if p and p ~= t.owner then
+			help += a
+		end
+	end
+	if t.model then
+		t.model:SetAttribute("HelpSpent", help > 0 and help or nil)
+	end
+end
 local turrets = {} -- the Engineer's mini turrets
 local runWall -- (the path defenders' heartbeat, below)
 
@@ -830,16 +855,16 @@ function TowerService.Place(player, towerType, position)
 		position = Vector3.new(position.X, height, position.Z)
 		low = select(2, Ground.Footprint(position, FOOT[towerType] or 2.5))
 	end
+	-- (co-op: your own Build Points and your own mana, State)
 	local points = Config.BuildPoints[towerType] or 0
-	local used = State.Get("BuildUsed") or 0
-	local limit = State.Get("BuildMax") or Config.BuildLimit
-	if used + points > limit then
-		return false, "Build Points full (" .. used .. "/" .. limit .. "). Sell a defender first"
+	local room, used, limit = State.BuildRoom(player, points)
+	if not room then
+		return false, "Your Build Points are full (" .. used .. "/" .. limit .. "). Sell one of yours first"
 	end
-	if not State.TrySpend(info.Cost) then
+	if not State.TrySpend(info.Cost, player) then
 		return false, "Not enough mana"
 	end
-	State.Set("BuildUsed", used + points)
+	State.AddBuild(player, points)
 
 	local model = Instance.new("Model")
 	model.Name = info.DisplayName
@@ -903,10 +928,13 @@ function TowerService.Place(player, towerType, position)
 		end
 	end
 	towers[model] = {
+		model = model,
 		owner = player,
 		type = towerType,
 		level = 1,
 		spent = info.Cost,
+		-- who paid how much (co-op: teammates can chip in on upgrades; a sale pays each back their part)
+		paid = { [payerKey(player)] = info.Cost },
 		nextShot = 0,
 		position = position,
 		muzzle = position + muzzle,
@@ -951,8 +979,14 @@ function TowerService.Upgrade(_player, model, branchId)
 	if branching and not Config.TowerBranch(t.type, branchId) then
 		return false, "Pick a branch first"
 	end
-	if not State.TrySpend(nextLevel.Cost) then
+	if not State.TrySpend(nextLevel.Cost, _player) then
 		return false, "Not enough mana"
+	end
+	addPaid(t, _player, nextLevel.Cost)
+	if typeof(_player) == "Instance" and isOtherPlayer(t.owner, _player) then
+		-- a teammate chipped in on your defender: you hear it once
+		Remotes.Notify:FireClient(t.owner, _player.DisplayName .. " upgraded your " .. info.DisplayName .. "!",
+			Color3.fromRGB(150, 230, 150))
 	end
 	if branching then
 		t.branch = branchId
@@ -1067,14 +1101,32 @@ function TowerService.Sell(_player, model)
 	if not t then
 		return false, "That's not a defender"
 	end
+	-- (co-op: only the builder sells their defender)
+	if typeof(_player) == "Instance" and isOtherPlayer(t.owner, _player) then
+		return false, "Only " .. t.owner.DisplayName .. " can sell this one"
+	end
 	-- everything back before the first wave and just after placing or upgrading (Config.RefundWindow)
 	local full = (State.Get("Wave") or 0) == 0 or workspace:GetServerTimeNow() < (model:GetAttribute("FullRefundUntil") or 0)
-	local refund = math.floor(t.spent * (full and 1 or Config.SellRefund))
-	State.AddGold(refund)
+	local rate = full and 1 or Config.SellRefund
+	local refund = math.floor(t.spent * rate)
+	-- each payer gets their own part back (a payer who left: the owner gets it)
+	local mine = 0
+	for payer, amount in t.paid or {} do
+		local back = math.floor(amount * rate)
+		if payer and payer ~= t.owner and payer.Parent then
+			State.GiveMana(payer, back)
+		else
+			mine += back
+		end
+	end
+	if t.paid == nil then
+		mine = refund
+	end
+	State.GiveMana(t.owner, mine)
 	Effects.Text(t.position + Vector3.new(0, 6, 0), "+" .. refund .. " mana", Color3.fromRGB(170, 150, 255))
 	Effects.Burst(t.position + Vector3.new(0, 2, 0), 5, Color3.fromRGB(200, 180, 140), 0.3, 0.4)
 	Sound.Play("Sell", t.position)
-	State.Set("BuildUsed", math.max(0, (State.Get("BuildUsed") or 0) - (Config.BuildPoints[t.type] or 0)))
+	State.AddBuild(t.owner, -(Config.BuildPoints[t.type] or 0))
 	if t.wall then
 		EnemyService.Blockers[t.wall.Key] = nil
 	end
@@ -1092,6 +1144,9 @@ function TowerService.SetTarget(player, model, mode)
 	end
 	if Config.TargetModes.None[t.type] then
 		return false, "It hits everything in range"
+	end
+	if typeof(player) == "Instance" and isOtherPlayer(t.owner, player) then
+		return false, "Only " .. t.owner.DisplayName .. " can change its target"
 	end
 	if typeof(mode) ~= "string" or not table.find(Config.TargetModes.Order, mode) then
 		return false, "Unknown target"
@@ -1171,7 +1226,6 @@ function TowerService.Clear()
 	end
 	table.clear(turrets)
 	State.Set("BuildUsed", 0)
-	State.Set("BuildMax", Config.BuildLimit)
 end
 
 local function faceTarget(t, targetPos)
@@ -1707,7 +1761,7 @@ function TowerService.Rebuild(_player, model)
 	if t.wall.rebuild then
 		return false, "Already rebuilding"
 	end
-	if not State.TrySpend(WALL.RebuildCost) then
+	if not State.TrySpend(WALL.RebuildCost, _player) then
 		return false, "Not enough mana"
 	end
 	t.wall.rebuild = 0
@@ -1832,6 +1886,25 @@ end
 
 function TowerService.Start()
 	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
+	-- (co-op: a player who leaves hands their defenders, and what they paid, to a teammate; State picks who)
+	State.OnLeave(function(leaver, heir)
+		for model, t in towers do
+			if t.owner == leaver then
+				t.owner = heir
+				model:SetAttribute("Owner", heir.UserId)
+				if t.paid then
+					t.paid[heir] = (t.paid[heir] or 0) + (t.paid[leaver] or 0)
+					t.paid[leaver] = nil
+					addPaid(t, heir, 0)
+				end
+			elseif t.paid and t.paid[leaver] then
+				t.paid[leaver] = nil -- (their chip-in on someone else's defender goes back to its owner on a sale)
+				addPaid(t, t.owner, 0)
+			end
+		end
+		Remotes.Notify:FireClient(heir, leaver.DisplayName .. " left. Their defenders are yours now",
+			Color3.fromRGB(200, 200, 255))
+	end)
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
 	EnemyService.OnTowerKill = onTowerKill

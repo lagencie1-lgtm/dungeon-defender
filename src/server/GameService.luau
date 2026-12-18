@@ -728,7 +728,8 @@ function GameService.StartRun()
 	local portalHealth = modeInfo and modeInfo.PortalHealth or Config.WeeklyEvent().PortalHealth or Config.PortalHealth
 	State.Set("PortalHealth", portalHealth)
 	State.Set("MaxPortalHealth", portalHealth)
-	State.Set("Gold", (modeInfo and modeInfo.Raid) and Raid.StartGold or Config.StartGold)
+	-- (co-op: every player gets their own start mana and Build Points share, State.ResetRun)
+	State.ResetRun((modeInfo and modeInfo.Raid) and Raid.StartGold or Config.StartGold)
 	if modeInfo and modeInfo.Raid then
 		RaidService.RunStarted()
 	end
@@ -739,8 +740,6 @@ function GameService.StartRun()
 	State.Set("Kills", 0)
 	State.Set("NextWaveIn", 0)
 	State.Set("EndMeme", "")
-	State.Set("BuildUsed", 0)
-	State.Set("BuildMax", Config.BuildLimit)
 	State.Set("State", "Break")
 	State.Set("LoadingRun", false)
 	MapBuilder.UseSpawn("Battle")

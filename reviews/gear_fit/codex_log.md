@@ -28,3 +28,6 @@ One line per Codex call (Lemp 2026-12-17: count them). Paints only; all judging 
 | 2026-12-18 01:00 | raid_seal | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-18 01:04 | raid_tempest_wyrm hero round 3 (storm brief) | hero | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-18 01:06 | raid_prism_matriarch | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 01:22 | raid_tempest_wyrm | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 01:22 | flat raid_items (chest, shield texture, 2 capes) | 4 panels | 1 | 1536x1024 | gpt-6.2-sol medium | painted |
+| 2026-12-18 01:24 | flat raid_banners (5 raid banners) | 5 panels | 1 | 1536x1024 | gpt-6.2-sol medium | painted |

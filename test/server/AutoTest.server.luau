@@ -416,14 +416,20 @@ function testBarricade()
 	if root then
 		root.CFrame = CFrame.new(pts[1] + Vector3.new(0, 6, 0))
 	end
-	task.wait(1.5)
-	local thorned = 0
-	for _, e in goblins do
-		if e.wall and e.bashing and e.health < hp[e] then
-			thorned += 1
+	-- (up to 6 s: goblins that turned on the hero beside the wall need a moment to go back to smashing it; a fixed
+	-- 1.5 s counted 2 to 6 of them from run to run and 0 on 2026-12-18)
+	local thorned, thornWait = 0, 0
+	repeat
+		task.wait(0.5)
+		thornWait += 0.5
+		thorned = 0
+		for _, e in goblins do
+			if e.wall and e.bashing and e.health < hp[e] then
+				thorned += 1
+			end
 		end
-	end
-	log("thornwall hurt", thorned, "goblins in the pile")
+	until thorned >= 1 or thornWait >= 6
+	log("thornwall hurt", thorned, "goblins in the pile after", thornWait, "s")
 	assert(thorned >= 1, "the Thornwall did not hurt the goblins hitting it")
 	-- four boss slams break it: it stays as a stump the goblins walk over (Lemp 2026-11-26: broken, not gone)
 	local used = State.Get("BuildUsed")
@@ -1212,80 +1218,95 @@ end)
 -- One boss, two jobs (BossService): the Goblin King winds up a charge at the nearest defender; three hero hits break
 -- it (he staggers and is weak for a moment); left alone, the charge jams that defender.
 step("boss charge: tell, break, jam", function()
-	local EnemyService = require(Server.EnemyService)
-	for _ = 1, 60 do
-		if State.Get("State") == "Lobby" then
-			break
+	-- (no wave during this check: at 3x speed the first break ends 12 s in, and when the King's walk took a little
+	-- longer wave 1 started under him: "the King never wound up a charge" / "no second charge" in 3 of 7 runs, 2026-12-18)
+	local firstBreak = Config.FirstBreakTime
+	Config.FirstBreakTime = 100000
+	local ok, err = pcall(function()
+		local EnemyService = require(Server.EnemyService)
+		for _ = 1, 60 do
+			if State.Get("State") == "Lobby" then
+				break
+			end
+			task.wait(0.5)
 		end
-		task.wait(0.5)
-	end
-	State.Set("Map", "CursedForest")
-	State.Set("Mode", "Campaign")
-	State.Set("Difficulty", "Normal")
-	GameService.StartRun()
-	task.wait(2)
-	State.Set("Gold", 2000)
-	-- a Ranger beside the path 60 studs in, the King walking up to it
-	local a, b = Config.Path[2], Config.Path[3]
-	local dir = (b - a).Unit
-	local spot = a:Lerp(b, 0.4) + Vector3.new(-dir.Z, 0, dir.X) * 12
-	local placed = TowerService.Place(player, "Ranger", spot)
-	if not placed then
-		placed = TowerService.Place(player, "Ranger", require(game:GetService("ReplicatedStorage").Shared.MapOutline).Start.Forest.FirstSpot)
-	end
-	assert(placed, "no Ranger for the King to charge")
-	Clock.scale = 3
-	local king = EnemyService.Spawn("GoblinKing", 1, 0)
-	local function waitCharge()
-		for _ = 1, 150 do
-			if king.charging or king.dead then
+		State.Set("Map", "CursedForest")
+		State.Set("Mode", "Campaign")
+		State.Set("Difficulty", "Normal")
+		GameService.StartRun()
+		task.wait(2)
+		State.Set("Gold", 2000)
+		-- a Ranger beside the path 60 studs in, the King walking up to it
+		local a, b = Config.Path[2], Config.Path[3]
+		local dir = (b - a).Unit
+		local spot = a:Lerp(b, 0.4) + Vector3.new(-dir.Z, 0, dir.X) * 12
+		local placed = TowerService.Place(player, "Ranger", spot)
+		if not placed then
+			placed = TowerService.Place(player, "Ranger", require(game:GetService("ReplicatedStorage").Shared.MapOutline).Start.Forest.FirstSpot)
+		end
+		assert(placed, "no Ranger for the King to charge")
+		Clock.scale = 3
+		local king = EnemyService.Spawn("GoblinKing", 1, 0)
+		local function waitCharge()
+			for _ = 1, 150 do
+				if king.charging or king.dead then
+					break
+				end
+				task.wait(0.1)
+			end
+			return king.charging
+		end
+		local charging = waitCharge()
+		assert(charging, "the King never wound up a charge")
+		local marker = charging.target:FindFirstChild("ChargeTarget")
+		local beads = 0
+		for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
+			if d.Name == "ChargeLine" then
+				beads += 1
+			end
+		end
+		for _ = 1, 3 do
+			EnemyService.Damage(king, 5, player, true, false)
+		end
+		log("boss charge: tell marker", marker ~= nil, "line beads", beads, "broken", king.charging == nil,
+			"weak", king.weakUntil ~= nil and king.weakUntil > Clock.now)
+		assert(marker and beads > 0, "the charge had no tell")
+		assert(king.charging == nil and king.weakUntil and king.weakUntil > Clock.now, "three hero hits didn't break the charge")
+		-- the next one: nobody answers
+		charging = waitCharge()
+		-- (failed 2 of 4 runs on 2026-12-18 with no reason in the log: say what the King was doing)
+		local towersLeft, jammedTowers = 0, 0
+		for _, m in workspace.Towers:GetChildren() do
+			towersLeft += 1
+			jammedTowers += m:GetAttribute("Jammed") and 1 or 0
+		end
+		assert(charging, string.format("no second charge (king dead %s, health %d of %d, %d studs along, next charge in %.1f s, slamming %s, busy %s, defenders %d, jammed %d)",
+			tostring(king.dead), king.health or -1, king.maxHealth or -1, king.distance or -1, (king.nextCharge or 0) - Clock.now,
+			tostring(king.slamming), tostring(king.busy), towersLeft, jammedTowers))
+		local towerModel = charging.target
+		for _ = 1, 100 do
+			if not king.charging then
 				break
 			end
 			task.wait(0.1)
 		end
-		return king.charging
+		task.wait(0.6)
+		local jammed = towerModel:FindFirstChild("ChargeTarget") == nil
+		log("boss charge: unanswered charge landed; marker gone", jammed, "king alive", not king.dead)
+		Clock.scale = 1
+		GameService.EndGame(false)
+		GameService.ToOutpost()
+		task.wait(2)
+	end)
+	Config.FirstBreakTime = firstBreak
+	if not ok then
+		-- (leave the run, so the next step starts from the Outpost)
+		Clock.scale = 1
+		GameService.EndGame(false)
+		GameService.ToOutpost()
+		task.wait(2)
 	end
-	local charging = waitCharge()
-	assert(charging, "the King never wound up a charge")
-	local marker = charging.target:FindFirstChild("ChargeTarget")
-	local beads = 0
-	for _, d in (workspace:FindFirstChild("Effects") or workspace):GetChildren() do
-		if d.Name == "ChargeLine" then
-			beads += 1
-		end
-	end
-	for _ = 1, 3 do
-		EnemyService.Damage(king, 5, player, true, false)
-	end
-	log("boss charge: tell marker", marker ~= nil, "line beads", beads, "broken", king.charging == nil,
-		"weak", king.weakUntil ~= nil and king.weakUntil > Clock.now)
-	assert(marker and beads > 0, "the charge had no tell")
-	assert(king.charging == nil and king.weakUntil and king.weakUntil > Clock.now, "three hero hits didn't break the charge")
-	-- the next one: nobody answers
-	charging = waitCharge()
-	-- (failed 2 of 4 runs on 2026-12-18 with no reason in the log: say what the King was doing)
-	local towersLeft, jammedTowers = 0, 0
-	for _, m in workspace.Towers:GetChildren() do
-		towersLeft += 1
-		jammedTowers += m:GetAttribute("Jammed") and 1 or 0
-	end
-	assert(charging, string.format("no second charge (king dead %s, health %d of %d, %d studs along, next charge in %.1f s, slamming %s, busy %s, defenders %d, jammed %d)",
-		tostring(king.dead), king.health or -1, king.maxHealth or -1, king.distance or -1, (king.nextCharge or 0) - Clock.now,
-		tostring(king.slamming), tostring(king.busy), towersLeft, jammedTowers))
-	local towerModel = charging.target
-	for _ = 1, 100 do
-		if not king.charging then
-			break
-		end
-		task.wait(0.1)
-	end
-	task.wait(0.6)
-	local jammed = towerModel:FindFirstChild("ChargeTarget") == nil
-	log("boss charge: unanswered charge landed; marker gone", jammed, "king alive", not king.dead)
-	Clock.scale = 1
-	GameService.EndGame(false)
-	GameService.ToOutpost()
-	task.wait(2)
+	assert(ok, err)
 end)
 
 -- The Molten Golem's and the Shadow Queen's own rewards: the first win gives their weapon (2026-11-30)
@@ -2005,130 +2026,188 @@ do
 			local function kill(e)
 				EnemyService.Damage(e, 10000000, nil, false, false)
 			end
-			-- the Sun Prism: the ramp grows on one monster up to its top, the damage follows it, a new monster starts at 1
-			local prism, _, prismAt = build("SunPrism", middle - 20)
-			local sun = Config.Towers.SunPrism.Levels[1]
-			local tank = still("Brute", prismAt, 4000)
-			assert(waitFor(12, function()
-				return (prism:GetAttribute("Ramp") or 0) >= sun.RampMax
-			end), "the Sun Prism's ramp stopped at " .. tostring(prism:GetAttribute("Ramp")) .. " of " .. sun.RampMax)
-			local beam = prism:FindFirstChild("SunBeam", true)
-			assert(beam and beam.Enabled and beam.Attachment1 and beam.Attachment1:IsDescendantOf(tank.model), "no beam from the prism to its monster")
-			local before, startedAt = tank.health, Clock.now
-			task.wait(1)
-			local perSecond, top = (before - tank.health) / (Clock.now - startedAt), sun.Damage * sun.RampMax / sun.Cooldown
-			log(string.format("sun prism: %.1f a second at the top of its ramp (%.1f expected), %.1f at the start", perSecond, top, sun.Damage / sun.Cooldown))
-			assert(math.abs(perSecond - top) <= top * 0.3, "the beam at its top does " .. perSecond .. " a second, not " .. top)
-			local second = still("Brute", prismAt + 3, 4000)
-			kill(tank)
-			assert(waitFor(3, function()
-				local ramp = prism:GetAttribute("Ramp")
-				return ramp ~= nil and ramp <= sun.RampMax - 0.6 and second.health < second.maxHealth
-			end), "the beam kept its ramp on a new monster: " .. tostring(prism:GetAttribute("Ramp")))
-			kill(second)
-			assert(waitFor(3, function()
-				return not beam.Enabled and prism:GetAttribute("Ramp") == nil
-			end), "the beam stays on with no monster in reach")
-			toLevel3(prism, "SplitPrism")
-			local three = { still("Brute", prismAt - 3, 4000), still("Brute", prismAt, 4000), still("Brute", prismAt + 3, 4000) }
-			assert(waitFor(6, function()
-				return three[1].health < three[1].maxHealth and three[2].health < three[2].maxHealth and three[3].health < three[3].maxHealth
-			end), "a Split Prism doesn't burn three monsters at once")
-			for _, e in three do
-				kill(e)
+			-- (each of the four is its own part: one that fails says so, the others still run; after each part every
+			-- defender is sold and every monster removed)
+			local problems = {}
+			local damageFn = EnemyService.Damage -- (the prism part listens in on it; a part that breaks puts it back here)
+			local function part(name, fn)
+				local fine, why = pcall(fn)
+				EnemyService.Damage = damageFn
+				if not fine then
+					table.insert(problems, name .. ": " .. tostring(why))
+					log("second batch,", name, "FAILED here:", tostring(why))
+				end
+				sellAll()
+				EnemyService.Clear()
+				task.wait(0.3)
 			end
-			sellAll()
+			-- the Sun Prism: the ramp grows on one monster up to its top, the damage follows it, a new monster starts at 1
+			part("sun prism", function()
+				local prism, _, prismAt = build("SunPrism", middle - 20)
+				local sun = Config.Towers.SunPrism.Levels[1]
+				-- (the prism's own hits on its monster, as it asks for them: the owner's hero and the week's event raise
+				-- every defender's damage, so the check is the ramp itself: the hit at the top against the first hit.
+				-- The first run of this check read the monster's health and saw 116 a second where 36 were expected.)
+				local realDamage, amounts, byOthers = EnemyService.Damage, {}, {}
+				local tank
+				EnemyService.Damage = function(enemy, amount, who, show, crit, from, tower)
+					if tank and enemy == tank then
+						if tower and tower.type == "SunPrism" then
+							table.insert(amounts, amount)
+						else
+							local source = tower and tower.type or (who and "hero") or "other"
+							byOthers[source] = (byOthers[source] or 0) + amount
+						end
+					end
+					return realDamage(enemy, amount, who, show, crit, from, tower)
+				end
+				tank = still("Brute", prismAt, 4000)
+				local reached = waitFor(12, function()
+					return (prism:GetAttribute("Ramp") or 0) >= sun.RampMax
+				end)
+				local beam = prism:FindFirstChild("SunBeam", true)
+				local beamOn = beam and beam.Enabled and beam.Attachment1 and beam.Attachment1:IsDescendantOf(tank.model)
+				local hitsBefore, startedAt = #amounts, Clock.now
+				task.wait(1)
+				EnemyService.Damage = realDamage
+				local span, hits = Clock.now - startedAt, #amounts - hitsBefore
+				local others = {}
+				for source, amount in byOthers do
+					table.insert(others, source .. " " .. math.floor(amount))
+				end
+				local first, last = amounts[1] or 0, amounts[#amounts] or 0
+				log(string.format("sun prism: first hit %.1f, hit at the top %.1f (x%.2f, RampMax %.1f), %d hits in %.2f s (%.1f a second, %.1f expected), owner's Command +%d%%; others: %s",
+					first, last, first > 0 and last / first or 0, sun.RampMax, hits, span, hits / span, 1 / sun.Cooldown,
+					player:GetAttribute("BonusCommand") or 0, #others > 0 and table.concat(others, ", ") or "none"))
+				assert(reached, "the Sun Prism's ramp stopped at " .. tostring(prism:GetAttribute("Ramp")) .. " of " .. sun.RampMax)
+				assert(beamOn, "no beam from the prism to its monster")
+				assert(first > 0 and math.abs(last / first - sun.RampMax) <= sun.RampMax * 0.1,
+					"the hit at the top of the ramp is x" .. (first > 0 and last / first or 0) .. " of the first, not x" .. sun.RampMax)
+				-- (the owner's Engineering and a pet's Spark shorten the cooldown: 6.7 a second was seen for 4)
+				assert(hits / span >= 0.7 / sun.Cooldown and hits / span <= 3 / sun.Cooldown,
+					"the beam hits " .. hits / span .. " times a second, not about " .. 1 / sun.Cooldown)
+				local second = still("Brute", prismAt + 3, 4000)
+				kill(tank)
+				assert(waitFor(3, function()
+					local ramp = prism:GetAttribute("Ramp")
+					return ramp ~= nil and ramp <= sun.RampMax - 0.6 and second.health < second.maxHealth
+				end), "the beam kept its ramp on a new monster: " .. tostring(prism:GetAttribute("Ramp")))
+				kill(second)
+				assert(waitFor(3, function()
+					return not beam.Enabled and prism:GetAttribute("Ramp") == nil
+				end), "the beam stays on with no monster in reach")
+				toLevel3(prism, "SplitPrism")
+				local three = { still("Brute", prismAt - 3, 4000), still("Brute", prismAt, 4000), still("Brute", prismAt + 3, 4000) }
+				assert(waitFor(6, function()
+					return three[1].health < three[1].maxHealth and three[2].health < three[2].maxHealth and three[3].health < three[3].maxHealth
+				end), "a Split Prism doesn't burn three monsters at once")
+				for _, e in three do
+					kill(e)
+				end
+				sellAll()
+			end)
 			-- the Gale Totem: a gust pushes a monster back along the road and pulls a flyer down, where a ground-only
 			-- defender can aim at it; when the hold ends it flies again
-			local totem, _, totemAt = build("GaleTotem", middle - 20)
-			local gale = Config.Towers.GaleTotem.Levels[1]
-			local pushed = still("Brute", totemAt, 400)
-			local roc = still("ThunderRoc", totemAt + 4, 50)
-			task.wait(0.3)
-			local startedFrom = pushed.distance
-			assert(roc.lift > 5 and EnemyService.Flies(roc), "the Thunder Roc doesn't fly")
-			assert(waitFor(10, function()
-				return pushed.distance <= startedFrom - gale.Push * 0.7 and not EnemyService.Flies(roc)
-			end), string.format("no gust: the monster moved %.1f studs back (%d expected), the flyer flies %s", startedFrom - pushed.distance,
-				gale.Push, tostring(EnemyService.Flies(roc))))
-			assert(pushed.health == pushed.maxHealth, "a plain gust hurts")
-			assert(table.find(EnemyService.TowerTargets(roc.position, 6, "BoulderCatapult"), roc), "a grounded flyer is still out of a ground defender's reach")
-			assert(waitFor(4, function()
-				return roc.lift < 2
-			end), "the grounded flyer still hangs " .. roc.lift .. " studs up")
-			toLevel3(totem, "Downdraft")
-			local slammed = still("ThunderRoc", totemAt - 4, 50)
-			local slammedFull = slammed.health
-			assert(waitFor(12, function()
-				return slammed.health <= slammedFull - Config.TowerStats("GaleTotem", 3, "Downdraft").FlyerDamage * 0.9
-			end), "a Downdraft doesn't hurt the flyer it slams down: " .. (slammedFull - slammed.health))
-			TowerService.Sell(player, totem)
-			roc.groundedUntil, slammed.groundedUntil = Clock.now + 1, Clock.now + 1
-			assert(waitFor(6, function()
-				return EnemyService.Flies(roc) and roc.lift > 5
-			end), "the flyer never rose again: lift " .. roc.lift)
-			log("gale totem: pushed back", startedFrom - pushed.distance, "flyer down and up again, downdraft took", slammedFull - slammed.health)
-			kill(pushed)
-			kill(slammed)
+			part("gale totem", function()
+				-- (the flyer is looked at before the totem stands: a totem blows the moment something is in reach, and the
+				-- first run of this check found the Roc already pulled down 0.3 s after it appeared)
+				local roc = still("ThunderRoc", middle - 16, 50)
+				task.wait(0.3)
+				assert(roc.lift > 5 and EnemyService.Flies(roc), "the Thunder Roc doesn't fly: lift " .. roc.lift)
+				local totem, _, totemAt = build("GaleTotem", middle - 20)
+				local gale = Config.Towers.GaleTotem.Levels[1]
+				roc.distance = totemAt + 4
+				local pushed = still("Brute", totemAt, 400)
+				local startedFrom = pushed.distance
+				assert(waitFor(10, function()
+					return pushed.distance <= startedFrom - gale.Push * 0.7 and not EnemyService.Flies(roc)
+				end), string.format("no gust: the monster moved %.1f studs back (%d expected), the flyer flies %s", startedFrom - pushed.distance,
+					gale.Push, tostring(EnemyService.Flies(roc))))
+				assert(pushed.health == pushed.maxHealth, "a plain gust hurts")
+				assert(table.find(EnemyService.TowerTargets(roc.position, 6, "BoulderCatapult"), roc), "a grounded flyer is still out of a ground defender's reach")
+				assert(waitFor(4, function()
+					return roc.lift < 2
+				end), "the grounded flyer still hangs " .. roc.lift .. " studs up")
+				toLevel3(totem, "Downdraft")
+				local slammed = still("ThunderRoc", totemAt - 4, 50)
+				local slammedFull = slammed.health
+				assert(waitFor(12, function()
+					return slammed.health <= slammedFull - Config.TowerStats("GaleTotem", 3, "Downdraft").FlyerDamage * 0.9
+				end), "a Downdraft doesn't hurt the flyer it slams down: " .. (slammedFull - slammed.health))
+				TowerService.Sell(player, totem)
+				roc.groundedUntil, slammed.groundedUntil = Clock.now + 1, Clock.now + 1
+				assert(waitFor(6, function()
+					return EnemyService.Flies(roc) and roc.lift > 5
+				end), "the flyer never rose again: lift " .. roc.lift)
+				log("gale totem: pushed back", startedFrom - pushed.distance, "flyer down and up again, downdraft took", slammedFull - slammed.health)
+				kill(pushed)
+				kill(slammed)
+				kill(roc)
+			end)
 			-- the Hornet Hive: one hornet each on the flyer and the walker, and the flyer is stung harder
-			local _, _, hiveAt = build("HornetHive", middle - 20)
-			roc.distance = hiveAt + 3
-			local walker = still("Brute", hiveAt, 400)
-			task.wait(0.3)
-			local rocFull, walkerFull = roc.health, walker.health
-			assert(waitFor(8, function()
-				return rocFull - roc.health >= 20 and walker.health < walkerFull
-			end), "the hornets don't sting the flyer and the walker: " .. (rocFull - roc.health) .. " and " .. (walkerFull - walker.health))
-			log("hornet hive: flyer lost", rocFull - roc.health, "walker lost", walkerFull - walker.health)
-			assert(rocFull - roc.health >= (walkerFull - walker.health) * 1.5, "flyers aren't stung harder than walkers")
-			kill(roc)
-			kill(walker)
-			sellAll()
+			part("hornet hive", function()
+				local _, _, hiveAt = build("HornetHive", middle - 20)
+				local roc = still("ThunderRoc", hiveAt + 3, 50)
+				local walker = still("Brute", hiveAt, 400)
+				task.wait(0.3)
+				local rocFull, walkerFull = roc.health, walker.health
+				assert(waitFor(8, function()
+					return rocFull - roc.health >= 20 and walker.health < walkerFull
+				end), "the hornets don't sting the flyer and the walker: " .. (rocFull - roc.health) .. " and " .. (walkerFull - walker.health))
+				log("hornet hive: flyer lost", rocFull - roc.health, "walker lost", walkerFull - walker.health)
+				assert(rocFull - roc.health >= (walkerFull - walker.health) * 1.5, "flyers aren't stung harder than walkers")
+				kill(roc)
+				kill(walker)
+				sellAll()
+			end)
 			-- the Guard Post: its guards stand on the road; a walking monster is held once and hurt, then walks on; a
 			-- flyer is never held; a sold post frees its monster and takes its guards along
-			local post, _, postAt = build("GuardPost", middle)
-			local guard = Config.Towers.GuardPost.Levels[1]
-			local function guards()
-				local n = 0
-				for _, d in effects:GetChildren() do
-					if d.Name == "Guard" then
-						n += 1
+			part("guard post", function()
+				local post, _, postAt = build("GuardPost", middle)
+				local guard = Config.Towers.GuardPost.Levels[1]
+				local function guards()
+					local n = 0
+					for _, d in effects:GetChildren() do
+						if d.Name == "Guard" then
+							n += 1
+						end
 					end
+					return n
 				end
-				return n
-			end
-			assert(waitFor(3, function()
-				return guards() == guard.Guards
-			end), "a Guard Post has " .. guards() .. " guards on the road, not " .. guard.Guards)
-			local function held(e)
-				return e.heldUntil ~= nil and Clock.now < e.heldUntil
-			end
-			local marcher = EnemyService.Spawn("Brute", 400, postAt - 14)
-			local flyer = EnemyService.Spawn("ThunderRoc", 50, postAt - 14)
-			local marcherFull = marcher.health
-			assert(waitFor(20, function()
-				return held(marcher)
-			end), "no guard held the monster that walked up (" .. math.floor(marcher.distance - postAt) .. " studs past the post)")
-			local heldAt = marcher.distance
-			assert(math.abs(heldAt - postAt) <= Config.Guard.Spacing * guard.Guards + Config.Guard.Reach, "held " .. (heldAt - postAt) .. " studs from the post")
-			task.wait(0.5)
-			assert(math.abs(marcher.distance - heldAt) < 0.3, "a held monster still walks")
-			assert(marcher.health < marcherFull, "the guard doesn't hurt the monster he holds")
-			assert(waitFor(10, function()
-				return not held(marcher)
-			end), "the guard never lets go")
-			assert(waitFor(20, function()
-				return marcher.distance > heldAt + Config.Guard.Spacing * guard.Guards + 4
-			end), "the freed monster was held again by the same post")
-			assert(flyer.heldUntil == nil, "a guard held a flyer")
-			local second = EnemyService.Spawn("Brute", 400, postAt - 14)
-			assert(waitFor(25, function()
-				return held(second)
-			end), "no guard held the second monster")
-			TowerService.Sell(player, post)
-			task.wait(0.3)
-			assert(not held(second) and guards() == 0, "a sold Guard Post leaves a held monster or its guards behind")
-			log("guard post: held at", heldAt - postAt, "studs from the post, monster lost", marcherFull - marcher.health)
+				assert(waitFor(3, function()
+					return guards() == guard.Guards
+				end), "a Guard Post has " .. guards() .. " guards on the road, not " .. guard.Guards)
+				local function held(e)
+					return e.heldUntil ~= nil and Clock.now < e.heldUntil
+				end
+				local marcher = EnemyService.Spawn("Brute", 400, postAt - 14)
+				local flyer = EnemyService.Spawn("ThunderRoc", 50, postAt - 14)
+				local marcherFull = marcher.health
+				assert(waitFor(20, function()
+					return held(marcher)
+				end), "no guard held the monster that walked up (" .. math.floor(marcher.distance - postAt) .. " studs past the post)")
+				local heldAt = marcher.distance
+				assert(math.abs(heldAt - postAt) <= Config.Guard.Spacing * guard.Guards + Config.Guard.Reach, "held " .. (heldAt - postAt) .. " studs from the post")
+				task.wait(0.5)
+				assert(math.abs(marcher.distance - heldAt) < 0.3, "a held monster still walks")
+				assert(marcher.health < marcherFull, "the guard doesn't hurt the monster he holds")
+				assert(waitFor(10, function()
+					return not held(marcher)
+				end), "the guard never lets go")
+				assert(waitFor(20, function()
+					return marcher.distance > heldAt + Config.Guard.Spacing * guard.Guards + 4
+				end), "the freed monster was held again by the same post")
+				assert(flyer.heldUntil == nil, "a guard held a flyer")
+				local second = EnemyService.Spawn("Brute", 400, postAt - 14)
+				assert(waitFor(25, function()
+					return held(second)
+				end), "no guard held the second monster")
+				TowerService.Sell(player, post)
+				task.wait(0.3)
+				assert(not held(second) and guards() == 0, "a sold Guard Post leaves a held monster or its guards behind")
+				log("guard post: held at", heldAt - postAt, "studs from the post, monster lost", marcherFull - marcher.health)
+			end)
+			assert(#problems == 0, table.concat(problems, " | "))
 		end)
 		Config.FirstBreakTime = firstBreak
 		endBossRun()

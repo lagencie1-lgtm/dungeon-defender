@@ -1969,7 +1969,7 @@ local function guardFigure(at, color)
 	end
 	local body = part("Body", Vector3.new(1.3, 1.5, 0.8), CFrame.new(0, 1.75, 0), color, Enum.Material.Fabric)
 	part("Legs", Vector3.new(1.1, 1.0, 0.7), CFrame.new(0, 0.5, 0), Color3.fromRGB(70, 60, 55))
-	part("Head", Vector3.one * 0.95, CFrame.new(0, 3.0, 0), Color3.fromRGB(140, 180, 110), nil, Enum.PartType.Ball)
+	part("Head", Vector3.one * 0.95, CFrame.new(0, 3.0, 0), Color3.fromRGB(232, 190, 150), nil, Enum.PartType.Ball)
 	part("Helmet", Vector3.new(1.1, 0.45, 1.1), CFrame.new(0, 3.4, 0), Color3.fromRGB(150, 150, 160), Enum.Material.Metal)
 	part("Shield", Vector3.new(1.2, 1.5, 0.2), CFrame.new(-0.5, 1.7, -0.6), Color3.fromRGB(120, 85, 50), Enum.Material.Wood)
 	part("Spear", Vector3.new(0.14, 3.8, 0.14), CFrame.new(0.8, 2.2, -0.2), Color3.fromRGB(100, 75, 45), Enum.Material.Wood)

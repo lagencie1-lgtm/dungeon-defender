@@ -251,6 +251,33 @@ function Effects.Lob(from, to, time, size, color, radius)
 	end)
 end
 
+-- A Hornet Hive's volley: one small dart per hornet, from the hive to its monster on a short curve. No trail and no
+-- pop: up to seven fly twice a second from one hive, and the hit shows on the monster.
+function Effects.Stings(from, aims, color, time, size)
+	local RunService = game:GetService("RunService")
+	local darts = {}
+	for i, aim in aims do
+		local mid = from:Lerp(aim, 0.5) + Vector3.new(math.sin(i * 2.4) * 1.6, 1.2 + (i % 3) * 0.5, math.cos(i * 2.4) * 1.6)
+		darts[i] = { part = fxPart({ Shape = Enum.PartType.Ball, Size = Vector3.one * (size or 0.45), Position = from, Color = color }),
+			mid = mid, aim = aim }
+	end
+	local started = os.clock()
+	local connection
+	connection = RunService.Heartbeat:Connect(function()
+		local a = math.min(1, (os.clock() - started) / time)
+		for _, dart in darts do
+			-- (a curve through a point beside the straight line: hornets don't fly like arrows)
+			dart.part.Position = from:Lerp(dart.mid, a):Lerp(dart.mid:Lerp(dart.aim, a), a)
+		end
+		if a >= 1 then
+			connection:Disconnect()
+			for _, dart in darts do
+				dart.part:Destroy()
+			end
+		end
+	end)
+end
+
 -- Burning ground (a Wildfire Flame Cannon): a low, see-through patch of embers for `time` seconds. Small and quiet:
 -- the fire that matters is the one on the goblins.
 function Effects.GroundFire(position, radius, time)

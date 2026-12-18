@@ -82,7 +82,9 @@ local ok, err = pcall(function()
 		State.Set("Map", "CursedForest")
 		GameService.StartRun()
 		waitFor(function() return State.Get("State") == "Break" end, 60, "the run")
-		task.wait(2)
+		-- (the one-time line "A run takes 5 defenders..." comes 7 s into the run and stays 4 s: on the Xbox preset it and
+		-- the Next line covered 22% of the road box, before wave 1. The picture is taken once it has faded.)
+		task.wait(12)
 		State.Set("Gold", 5000)
 		local rootPart = player.Character:WaitForChild("HumanoidRootPart")
 		local y = rootPart.Position.Y

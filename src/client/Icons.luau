@@ -193,6 +193,34 @@ DRAW.tower_thorn = function(box, c) -- three thorns fanned out of a low mound
 	end
 	frame(box, { Position = UDim2.fromScale(0.16, 0.66), Size = UDim2.fromScale(0.68, 0.22), BackgroundColor3 = Color3.fromRGB(110, 80, 50) }, ROUND)
 end
+DRAW.tower_prism = function(box, c) -- a diamond on a tripod, a ray out of it
+	frame(box, { Position = UDim2.fromScale(0.5, 0.34), Size = UDim2.fromScale(0.34, 0.34), AnchorPoint = Vector2.new(0.5, 0.5),
+		Rotation = 45, BackgroundColor3 = c })
+	for _, turn in { -18, 18 } do
+		frame(box, { Position = UDim2.fromScale(0.5 + turn * 0.008, 0.72), Size = UDim2.fromScale(0.08, 0.4), AnchorPoint = Vector2.new(0.5, 0.5),
+			Rotation = turn, BackgroundColor3 = Color3.fromRGB(190, 150, 70) }, ROUND)
+	end
+	frame(box, { Position = UDim2.fromScale(0.62, 0.14), Size = UDim2.fromScale(0.3, 0.07), Rotation = -30, BackgroundColor3 = Color3.fromRGB(255, 240, 170) }, ROUND)
+end
+DRAW.tower_gale = function(box, c) -- a post with two wings
+	frame(box, { Position = UDim2.fromScale(0.42, 0.2), Size = UDim2.fromScale(0.16, 0.68), BackgroundColor3 = Color3.fromRGB(120, 85, 55) }, ROUND)
+	for _, side in { -1, 1 } do
+		frame(box, { Position = UDim2.fromScale(0.5 + side * 0.24, 0.3), Size = UDim2.fromScale(0.34, 0.14), AnchorPoint = Vector2.new(0.5, 0.5),
+			Rotation = -22 * side, BackgroundColor3 = c }, ROUND)
+	end
+end
+DRAW.tower_hive = function(box, c) -- three stacked rounds, a dark door
+	for i, w in { 0.62, 0.5, 0.36 } do
+		frame(box, { Position = UDim2.fromScale(0.5, 0.74 - (i - 1) * 0.2), Size = UDim2.fromScale(w, 0.26), AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundColor3 = c }, ROUND)
+	end
+	frame(box, { Position = UDim2.fromScale(0.43, 0.66), Size = UDim2.fromScale(0.14, 0.14), BackgroundColor3 = Color3.fromRGB(40, 28, 16) }, ROUND)
+end
+DRAW.tower_guard = function(box, c) -- a shield with a spear behind it
+	frame(box, { Position = UDim2.fromScale(0.64, 0.08), Size = UDim2.fromScale(0.07, 0.84), Rotation = 14, BackgroundColor3 = Color3.fromRGB(110, 80, 50) }, ROUND)
+	frame(box, { Position = UDim2.fromScale(0.2, 0.24), Size = UDim2.fromScale(0.48, 0.56), BackgroundColor3 = c }, SOFT)
+	frame(box, { Position = UDim2.fromScale(0.4, 0.3), Size = UDim2.fromScale(0.08, 0.44), BackgroundColor3 = Color3.fromRGB(235, 225, 200) }, ROUND)
+end
 
 DRAW.Lock = function(box, c) -- a padlock
 	frame(box, { Position = UDim2.fromScale(0.25, 0.44), Size = UDim2.fromScale(0.5, 0.42), BackgroundColor3 = c }, SOFT)

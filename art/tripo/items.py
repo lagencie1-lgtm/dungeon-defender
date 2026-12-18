@@ -101,6 +101,36 @@ NEW_TOWERS = {
          "on a cut-stone footing", 6.5),
         ("a tall dark-wood silo hopper with big brass gears and a three-armed thrower on top, each arm with a scoop "
          "of bramble balls, overgrown with thick thorn vines and a few red rose-hip berries", 8.0)]),
+    # the second batch (2026-12-18): beam, wind, swarm and road guards
+    "prism": ("the Sun Prism, a defender that burns one monster with a sunbeam that keeps getting stronger", [
+        ("one big cut crystal prism, clear with a warm golden core, held upright in a brass ring on top of a short "
+         "round fieldstone pillar with dark-wood bracing", 6.0),
+        ("a taller cut-stone pillar with a bigger golden crystal prism in a brass gimbal ring, and two small "
+         "polished brass mirror dishes on arms that point at the prism", 7.0),
+        ("a tall stone and brass sun tower: a great golden crystal prism in a double brass ring at the top, three "
+         "polished brass mirror dishes round it, and bands of sun-gold runes down the cut-stone shaft", 8.5)]),
+    "gale": ("the Gale Totem, a defender that blows monsters back along the road with gusts of wind", [
+        ("a stout carved dark-wood totem pole with one big friendly wind-spirit face with puffed cheeks and a round "
+         "blowing mouth, brass bands and a small brass weather vane on top, on a round fieldstone footing", 5.5),
+        ("a taller totem pole with two stacked carved wind faces, teal cloth streamers tied under a brass weather "
+         "vane with four little wind cups, on a cut-stone footing", 6.5),
+        ("a tall totem of three stacked carved wind faces on a round cut-stone dais, with a pair of carved wooden "
+         "wings at its shoulders, a big brass wind wheel on top and long teal streamers", 8.0)]),
+    "hive": ("the Hornet Hive, a defender whose hornet swarm chases flying monsters first", [
+        ("one big round papery hornet hive with a dark round entrance hole, striped in honey amber and cream, "
+         "hanging from a dark-wood post with a crossbeam on a fieldstone footing", 5.5),
+        ("two round hornet hives hanging from a sturdier timber frame with brass caps and a little shingled roof, "
+         "amber honey dripping from the lower one, on a cut-stone footing", 6.5),
+        ("a hive tower: three large round hornet hives stacked round a thick tree-trunk post with brass bands, a "
+         "pointed shingled roof on top, golden honeycomb plates between the hives and a warm amber glow in the "
+         "entrance holes", 8.0)]),
+    "guard": ("the Guard Post, a defender whose guards stand on the road and hold monsters back", [
+        ("a small wooden sentry box with a pointed shingled roof and a red pennant, with a spear rack holding two "
+         "spears and one round wooden shield with a brass boss leaning against it, on a fieldstone footing", 5.5),
+        ("a sentry hut with a small railed lookout platform on its roof, two red banners, a brass bell under the "
+         "eaves and a rack of spears and round shields, on a cut-stone footing", 6.5),
+        ("a little stone guardhouse with a dark-wood upper floor and a crenellated top, a curled brass horn on the "
+         "roof, two long red banners down its front and a rack of shields and spears beside the door", 8.0)]),
 }
 for kind, (what, levels) in NEW_TOWERS.items():
     for level, (design, h) in enumerate(levels, start=1):

@@ -2307,8 +2307,17 @@ local function refreshInfo()
 			.. (branch and (" · " .. branch.Short) or "")
 	elseif stats.MaxPiles then
 		infoStats.Text = "Up to " .. stats.MaxPiles .. " thorn piles · each hurts " .. stats.Hits .. " monsters for " .. stats.Damage
+	elseif stats.Push then
+		infoStats.Text = "Every " .. stats.Cooldown .. "s a gust: monsters back " .. stats.Push .. " studs · flyers down for " .. stats.GroundTime .. "s"
+	elseif stats.Hornets then
+		infoStats.Text = stats.Hornets .. " hornets · sting " .. stats.Damage .. " (x" .. stats.FlyerBonus .. " on flyers) · Range " .. stats.Range
+	elseif stats.Guards then
+		infoStats.Text = stats.Guards .. " guards on the road · each holds a monster " .. stats.Hold .. "s for " .. stats.Damage .. " a second"
 	elseif os.clock() < targetHelpUntil then
 		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
+	elseif stats.Ramp then
+		infoStats.Text = "Beam " .. math.floor(stats.Damage / stats.Cooldown + 0.5) .. " a second, growing to x" .. stats.RampMax
+			.. " on one monster · Range " .. stats.Range .. (stats.Beams and (" · " .. stats.Beams .. " beams") or "")
 	elseif stats.Poison then
 		infoStats.Text = "Poison " .. stats.Poison .. " a second, up to " .. stats.MaxStacks .. " stacks · Range " .. stats.Range
 	else

@@ -478,6 +478,7 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance)
 		dead = false,
 		rigged = model:GetAttribute("Rigged") == true,
 		lift = lift, -- studs over the road (flyers)
+		liftBase = lift, -- where it flies when nothing holds it down (EnemyService.PullDown)
 	}
 	table.insert(active, enemy)
 	if stats.Veil then
@@ -703,7 +704,7 @@ end
 -- entrance spamming the sword kept monsters out for good): every push makes the next one weaker (Resist), the monster
 -- shrugs that off again over a few seconds, bosses are never pushed by heroes or pets, and a monster walks again
 -- while the last bit of a push is still settling. Hero hits slow the path, the defenders hold it.
-function EnemyService.Knockback(enemy, studs)
+function EnemyService.Knockback(enemy, studs, cap)
 	if enemy.dead or not studs or studs <= 0 or enemy.stats.Boss then
 		return
 	end
@@ -713,7 +714,8 @@ function EnemyService.Knockback(enemy, studs)
 	studs *= 1 - resist
 	enemy.knockResist = math.min(1, resist + rules.ResistPerPush)
 	enemy.knockAt = now
-	enemy.knockLeft = math.min(rules.MaxStuds, (enemy.knockLeft or 0) + studs)
+	-- (cap: a Gale Totem's gust may push further than a hero's hits ever add up to)
+	enemy.knockLeft = math.min(cap or rules.MaxStuds, (enemy.knockLeft or 0) + studs)
 end
 
 -- a tiny freeze on heavy hits so they feel solid; never back to back (fast weapons can't chain it into a wall)
@@ -766,6 +768,37 @@ function EnemyService.Freeze(enemy, seconds)
 	enemy.frozenUntil = math.max(enemy.frozenUntil, Clock.now + seconds)
 end
 
+-- is it in the air right now? (a flyer that no Gale Totem holds down)
+function EnemyService.Flies(enemy)
+	return enemy.stats.Flying ~= nil and enemy.stats.Flying ~= false
+		and not (enemy.groundedUntil ~= nil and Clock.now < enemy.groundedUntil)
+end
+
+-- a Gale Totem pulls a flyer down (Config.Towers.GaleTotem): for `seconds` it hangs just over the road
+-- (Config.Grounded.Height) and the ground-only defenders may hit it. Returns true when it was up in the air until now
+function EnemyService.PullDown(enemy, seconds)
+	if enemy.dead or not enemy.stats.Flying then
+		return false
+	end
+	local wasUp = EnemyService.Flies(enemy)
+	enemy.groundedUntil = math.max(enemy.groundedUntil or 0, Clock.now + seconds)
+	return wasUp
+end
+
+-- a Guard Post's guard holds it (Config.Towers.GuardPost): it stands still for `seconds`. Never a boss, never a
+-- flyer in the air; returns whether it is held now
+function EnemyService.Hold(enemy, seconds)
+	if enemy.dead or enemy.stats.Boss or enemy.stats.Dummy or enemy.stats.Ward or EnemyService.Flies(enemy) then
+		return false
+	end
+	enemy.heldUntil = Clock.now + seconds
+	return true
+end
+
+function EnemyService.Release(enemy)
+	enemy.heldUntil = nil
+end
+
 -- player: whose pet or hero lit it (nil for a tower: it keeps an earlier owner, so a pet's or hero's burn still counts)
 -- tower: the tower record that lit it (TowerService), so a burn kill no player owns counts for that tower's mastery
 function EnemyService.Burn(enemy, dps, seconds, player, tower)
@@ -808,7 +841,7 @@ end
 -- how fast it walks right now, studs a second of game time (the Boulder Catapult leads its throw by this)
 function EnemyService.SpeedOf(enemy)
 	local now = Clock.now
-	if enemy.frozenUntil and now < enemy.frozenUntil then
+	if (enemy.frozenUntil and now < enemy.frozenUntil) or (enemy.heldUntil and now < enemy.heldUntil) then
 		return 0
 	end
 	local speed = enemy.stats.Speed * (enemy.speedMult or 1) * (enemy.enraged and 1.4 or 1)
@@ -874,7 +907,7 @@ function EnemyService.TowerTargets(position, radius, towerType, sees)
 	local ground = towerType and Config.Flying.GroundOnly[towerType]
 	for i = #found, 1, -1 do
 		local e = found[i]
-		if e.stats.Ward or (e.veilParts and not e.shown and not sees) or (ground and e.stats.Flying) then
+		if e.stats.Ward or (e.veilParts and not e.shown and not sees) or (ground and EnemyService.Flies(e)) then
 			table.remove(found, i)
 		end
 	end
@@ -1141,6 +1174,9 @@ function EnemyService.Start()
 			else
 				e.slowFactor = 1
 			end
+			if e.heldUntil and now < e.heldUntil then
+				speed = 0 -- a guard holds it (EnemyService.Hold)
+			end
 			e.distance += speed * dt
 			-- shadows teleport forward now and then
 			local blink = e.stats.Blink
@@ -1250,6 +1286,11 @@ function EnemyService.Start()
 					+ (e.model:GetAttribute("FootHalfDepth") or s * 0.4) * math.abs(math.sin(lean))
 				e.hop = hop
 				-- (a flyer rides over the road with a slow bob of its own)
+				if (e.liftBase or 0) > 0 then
+					-- (a Gale Totem's hold: down to just over the road and back up, eased)
+					local want = (e.groundedUntil and now < e.groundedUntil) and Config.Grounded.Height or e.liftBase
+					e.lift += (want - e.lift) * (1 - math.exp(-7 * dt))
+				end
 				local fly = (e.lift or 0) > 0 and e.lift + math.sin(now * 2.1 + e.maxHealth) * 0.35 or 0
 				local up = Vector3.new(0, s * 0.74 + hop + tilt + Ground.Feet + fly, 0)
 				e.model:PivotTo(CFrame.lookAt(pos + up + side, pos + up + side + e.facing.Unit) * CFrame.Angles(lean, 0, waddle))

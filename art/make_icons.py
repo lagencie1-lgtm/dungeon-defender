@@ -52,6 +52,15 @@ ICONS = {
                    "broad leaves, accent poison green (#7CD64A)",
     "tower_thorn": "a wooden seed thrower: a stout barrel base with brass bands and a short wooden arm ending in a "
                    "scoop that is heaped with dark green spiky bramble balls, one bramble ball lying beside it, accent nature green",
+    # the second loadout batch (2026-12-18): beam, wind, swarm and road-guard defenders
+    "tower_prism": "a big cut crystal prism held in a brass ring on a short dark-wood and fieldstone stand, a bright "
+                   "warm sunbeam passing through it, accent sun gold (#FFD24A)",
+    "tower_gale": "a carved dark-wood totem pole with a puffing wind-spirit face, brass bands and a small brass "
+                  "weather vane on top, two pale swirls of wind curling round it, accent sky teal (#7FE0D8)",
+    "tower_hive": "a big round papery hornet hive hanging from a dark-wood post frame with brass caps, a dark round "
+                  "entrance hole and three chunky striped hornets flying beside it, accent honey amber (#F2A93B)",
+    "tower_guard": "a small wooden sentry box with a pointed shingled roof and a red pennant, a round wooden shield "
+                   "with a brass boss leaning against it and two spears standing beside it, accent warm red",
     "tower_barricade": "a short square wall of stacked oak logs between two thick wooden posts with iron bands and "
                        "sharpened pencil tops, a round wooden shield with a polished brass rim and boss in the middle "
                        "(the Oak Barricade's level 2 look), accent oak brown",

@@ -29,6 +29,7 @@ local turrets = {} -- the Engineer's mini turrets
 local runWall -- (the path defenders' heartbeat, below)
 local refreshAuras -- (the War Drums' reach, below)
 local clearPiles -- (a Thorn Sower's piles, below)
+local clearGuards -- (a Guard Post's guards, below)
 local boostedOf -- (a defender's numbers right now, below)
 local fires = {} -- burning ground left by a Wildfire Flame Cannon: { position, radius, dps, until, tower }
 
@@ -218,6 +219,66 @@ local BUILDERS = {
 			Material = Enum.Material.Wood })
 		return Vector3.new(0, 5.2, -2.6), scoop, nil
 	end,
+	-- The second batch (2026-12-18), part-built until their painted models are made: a crystal on a tripod, a carved
+	-- post with wings, a hive on a stump, a hut with a banner.
+	SunPrism = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(4.8, 0.8, 4.8), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(170, 160, 140), Material = Enum.Material.Cobblestone })
+		for i = 0, 2 do
+			newPart(model, { Name = "Leg", Size = Vector3.new(0.45, 5.2, 0.45),
+				CFrame = at * CFrame.Angles(0, i * math.pi * 2 / 3, 0) * CFrame.new(0, 3.1, 1.2) * CFrame.Angles(math.rad(16), 0, 0),
+				Color = Color3.fromRGB(190, 150, 70), Material = Enum.Material.Metal })
+		end
+		local prism = newPart(model, { Name = "Prism", Size = Vector3.new(1.9, 2.6, 1.9),
+			CFrame = at * CFrame.new(0, 6.6, 0) * CFrame.Angles(0, math.rad(45), 0), Color = color, Material = Enum.Material.Glass,
+			Transparency = 0.15, CanCollide = false })
+		return Vector3.new(0, 6.6, 0), prism, nil
+	end,
+	GaleTotem = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(4.4, 0.8, 4.4), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(120, 112, 100), Material = Enum.Material.Cobblestone })
+		local post = newPart(model, { Name = "Post", Shape = Enum.PartType.Cylinder, Size = Vector3.new(6.6, 1.7, 1.7),
+			CFrame = at * CFrame.new(0, 4.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(120, 85, 55),
+			Material = Enum.Material.Wood })
+		for _, x in { -1, 1 } do
+			newPart(model, { Name = "Wing", Size = Vector3.new(2.6, 0.3, 1.5),
+				CFrame = at * CFrame.new(x * 2.0, 6.2, 0) * CFrame.Angles(0, 0, math.rad(-22 * x)), Color = color,
+				Material = Enum.Material.Fabric, CanCollide = false })
+		end
+		newPart(model, { Name = "Mask", Size = Vector3.new(1.5, 1.5, 0.4), CFrame = at * CFrame.new(0, 5.0, -0.9), Color = color,
+			Material = Enum.Material.SmoothPlastic, CanCollide = false })
+		return Vector3.new(0, 7.0, 0), post, nil
+	end,
+	HornetHive = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(4.6, 0.8, 4.6), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(92, 78, 56), Material = Enum.Material.Ground })
+		newPart(model, { Name = "Stump", Shape = Enum.PartType.Cylinder, Size = Vector3.new(3.0, 2.6, 2.6),
+			CFrame = at * CFrame.new(0, 2.3, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(110, 78, 48),
+			Material = Enum.Material.Wood })
+		local hive
+		for i, size in { 3.4, 2.9, 2.1 } do
+			local part = newPart(model, { Name = "Hive", Shape = Enum.PartType.Ball, Size = Vector3.one * size,
+				CFrame = at * CFrame.new(0, 4.2 + (i - 1) * 1.25, 0), Color = color:Lerp(Color3.fromRGB(120, 80, 30), (i - 1) * 0.12),
+				Material = Enum.Material.Sand, CanCollide = false })
+			hive = hive or part
+		end
+		newPart(model, { Name = "Door", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.9, CFrame = at * CFrame.new(0, 4.2, -1.5),
+			Color = Color3.fromRGB(40, 28, 16), Material = Enum.Material.SmoothPlastic, CanCollide = false })
+		return Vector3.new(0, 4.4, -1.7), hive, nil
+	end,
+	GuardPost = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(5, 0.8, 5), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(110, 104, 96), Material = Enum.Material.Cobblestone })
+		local hut = newPart(model, { Name = "Hut", Size = Vector3.new(3.6, 3.4, 3.2), CFrame = at * CFrame.new(0, 2.5, 0.3),
+			Color = Color3.fromRGB(150, 110, 70), Material = Enum.Material.WoodPlanks })
+		newPart(model, { Name = "Roof", Size = Vector3.new(4.4, 0.6, 4.0), CFrame = at * CFrame.new(0, 4.5, 0.3) * CFrame.Angles(math.rad(-10), 0, 0),
+			Color = color, Material = Enum.Material.Slate })
+		newPart(model, { Name = "Pole", Size = Vector3.new(0.35, 7.0, 0.35), CFrame = at * CFrame.new(2.0, 4.3, -1.6),
+			Color = Color3.fromRGB(90, 60, 35), Material = Enum.Material.Wood })
+		newPart(model, { Name = "Banner", Size = Vector3.new(0.15, 2.4, 1.6), CFrame = at * CFrame.new(2.0, 6.4, -0.7), Color = color,
+			Material = Enum.Material.Fabric, CanCollide = false })
+		return Vector3.new(0, 3, -2), hut, nil
+	end,
 	-- while its Tripo look (LEVEL_LOOKS.HexLantern) is still loading or failed to load: a stone post with a
 	-- lantern of sea-green glass on a hook. Its light is the gameplay (EnemyService.Revealers), so the glow stays small
 	HexLantern = function(model, at, color)
@@ -246,7 +307,8 @@ local BUILDERS = {
 -- Returns true when the model was used (otherwise the part-built look is used).
 -- heights and shot origins of the hand-built models (art/blender/towers_hand.py prints each HEIGHT)
 local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65,
-	HexLantern = 8, ManaWell = 7.6, WarDrum = 8.2, BoulderCatapult = 8.5, VenomBloom = 7.7, ThornSower = 5.2 }
+	HexLantern = 8, ManaWell = 7.6, WarDrum = 8.2, BoulderCatapult = 8.5, VenomBloom = 7.7, ThornSower = 5.2,
+	SunPrism = 7.9, GaleTotem = 7.4, HornetHive = 7.7, GuardPost = 7.8 }
 local MODEL_NAME = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
 	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade_l1" }
 local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector3.new(0, 4.6, -3.2), FrostCrystal = Vector3.new(0, 6.6, 0),
@@ -924,8 +986,8 @@ function TowerService.Place(player, towerType, position)
 		position = Vector3.new(position.X, height, position.Z)
 		low = select(2, Ground.Footprint(position, FOOT[towerType] or 2.5))
 	end
-	-- a Thorn Sower needs road in its reach, or it has nowhere to throw
-	if info.Levels[1].MaxPiles and #TowerService.RoadSpots(position, info.Levels[1].Range) == 0 then
+	-- a Thorn Sower needs road in its reach, or it has nowhere to throw; a Guard Post's guards need road to stand on
+	if (info.Levels[1].MaxPiles or info.Levels[1].Guards) and #TowerService.RoadSpots(position, info.Levels[1].Range) == 0 then
 		return false, "Too far from the road"
 	end
 	local points = Config.BuildPoints[towerType] or 0
@@ -1201,6 +1263,7 @@ function TowerService.Sell(_player, model)
 	end
 	EnemyService.Revealers[model] = nil
 	clearPiles(t)
+	clearGuards(t)
 	towers[model] = nil
 	refreshAuras()
 	model:Destroy()
@@ -1285,6 +1348,7 @@ end
 function TowerService.Clear()
 	for model, t in towers do
 		clearPiles(t)
+		clearGuards(t)
 		model:Destroy()
 	end
 	table.clear(fires)
@@ -1679,6 +1743,306 @@ local function runPiles(t)
 	end
 end
 
+-------------------------------------------------------------------------------
+-- The second batch (Config.Towers SunPrism, GaleTotem, HornetHive, GuardPost)
+-------------------------------------------------------------------------------
+-- The Sun Prism's beams: t.beams = { { beam, from, to, target, ramp } }. A beam stays on its monster while that one
+-- is in reach and its ramp grows; when the monster dies or leaves, the beam takes the next one and starts at 1.
+-- The beam itself is a Beam from the prism to an attachment in the monster, so it follows the monster every frame.
+local function prismBeam(t, model, i, color)
+	t.beams = t.beams or {}
+	local b = t.beams[i]
+	if b and b.beam.Parent and b.from.Parent then
+		return b
+	end
+	local holder = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart")
+	local from = Instance.new("Attachment")
+	from.Name = "SunBeamFrom"
+	from.Parent = holder
+	local beam = Instance.new("Beam")
+	beam.Name = "SunBeam"
+	beam.Attachment0 = from
+	beam.FaceCamera = true
+	beam.Segments = 1
+	beam.LightEmission = 1
+	beam.LightInfluence = 0
+	beam.Color = ColorSequence.new(color)
+	beam.Transparency = NumberSequence.new(0.15)
+	beam.Enabled = false
+	beam.Parent = holder
+	b = { beam = beam, from = from, ramp = 1 }
+	t.beams[i] = b
+	return b
+end
+
+local function runPrism(t, stats, targets, model)
+	local count = stats.Beams or 1
+	local branch = t.branch and Config.TowerBranch(t.type, t.branch)
+	local color = branch and branch.Color or Config.Towers[t.type].Color
+	local inReach, taken = {}, {}
+	for _, e in targets do
+		inReach[e] = true
+	end
+	t.beams = t.beams or {}
+	for i = 1, count do
+		local b = t.beams[i]
+		if b and b.target then
+			if inReach[b.target] and not b.target.dead and (b.target.health or 0) > 0 then
+				taken[b.target] = true
+			else
+				b.target = nil
+			end
+		end
+	end
+	for i = 1, count do
+		local b = prismBeam(t, model, i, color)
+		b.from.WorldPosition = t.muzzle
+		if b.target then
+			b.ramp = math.min(stats.RampMax, b.ramp + stats.Ramp * stats.Cooldown)
+		else
+			-- the Target button's monster first, then the next free one along the road
+			local choice = #targets > 0 and pick(model, targets) or nil
+			if choice and taken[choice] then
+				choice = nil
+				for _, e in targets do
+					if not taken[e] then
+						choice = e
+						break
+					end
+				end
+			end
+			b.target, b.ramp = choice, 1
+			if choice then
+				taken[choice] = true
+			end
+		end
+		local target = b.target
+		if target then
+			local part = target.model and (target.model.PrimaryPart or target.model:FindFirstChildWhichIsA("BasePart"))
+			if part and (not b.to or b.to.Parent ~= part) then
+				if b.to then
+					b.to:Destroy()
+				end
+				b.to = Instance.new("Attachment")
+				b.to.Name = "SunBeamTo"
+				b.to.Parent = part
+				b.beam.Attachment1 = b.to
+			end
+			-- (thin: 0.25 studs at the start, under a stud at the highest ramp)
+			local width = 0.25 + 0.11 * (b.ramp - 1)
+			b.beam.Width0, b.beam.Width1 = width, width
+			b.beam.Enabled = part ~= nil
+			hit(t, target, stats.Damage * b.ramp, nil, t.position)
+		else
+			b.beam.Enabled = false
+		end
+	end
+	model:SetAttribute("Ramp", t.beams[1] and t.beams[1].target and math.floor(t.beams[1].ramp * 10 + 0.5) / 10 or nil)
+end
+
+-- The Gale Totem's gust: everything in reach is pushed back along the road (never a boss), flyers are pulled down
+local function gust(t, stats, all)
+	local branch = t.branch and Config.TowerBranch(t.type, t.branch)
+	local color = branch and branch.Color or Config.Towers[t.type].Color
+	-- (a short puff at the totem; the monsters sliding back are the effect)
+	Effects.Ring(t.position + Vector3.new(0, 0.4, 0), math.min(stats.Range, 9), color, 0.4)
+	Sound.Play("Swing", t.position)
+	local pushed, pulled = 0, 0
+	for _, e in all do
+		if EnemyService.PullDown(e, stats.GroundTime) then
+			pulled += 1
+			if stats.FlyerDamage then
+				hit(t, e, stats.FlyerDamage, true, t.position)
+			end
+		end
+		if not e.stats.Boss and not e.dead then
+			EnemyService.Knockback(e, stats.Push, stats.Push + 2)
+			pushed += 1
+			if stats.Slow then
+				EnemyService.Slow(e, stats.Slow, stats.SlowTime or 1)
+			end
+		end
+	end
+	return pushed, pulled
+end
+
+-- The Hornet Hive's volley: each hornet takes its own monster, flyers first, then along the road; with fewer
+-- monsters than hornets they share. One message to the screens per volley (CombatLooks.Stings).
+local function sting(t, stats, targets)
+	local order = {}
+	for _, e in targets do
+		if e.stats.Flying then
+			table.insert(order, e)
+		end
+	end
+	for _, e in targets do
+		if not e.stats.Flying then
+			table.insert(order, e)
+		end
+	end
+	local branch = t.branch and Config.TowerBranch(t.type, t.branch)
+	local aims, struck = {}, {}
+	for i = 1, stats.Hornets do
+		local target = order[(i - 1) % #order + 1]
+		aims[i] = EnemyService.Aim(target, 0.6)
+		struck[i] = target
+	end
+	local travel = 0.22 / math.max(Clock.scale, 0.25) -- (real seconds: shorter on 2x speed)
+	Remotes.CombatFx:FireAllClients("Stings", t.muzzle, aims, branch and branch.Color or Config.Towers[t.type].Color, travel,
+		stats.StingSlow and 0.7 or 0.45)
+	task.delay(travel, function()
+		for _, target in struck do
+			if not target.dead and (target.health or 0) > 0 then
+				hit(t, target, stats.Damage * (target.stats.Flying and (stats.FlyerBonus or 1) or 1), nil, t.position)
+				if stats.StingSlow then
+					EnemyService.Slow(target, stats.StingSlow, stats.StingSlowTime or 1)
+				end
+			end
+		end
+	end)
+end
+
+-- A Guard Post's guards: t.guards = { { distance, position, figure, holding, holdUntil, restUntil, nextHurt } }.
+-- They stand on the road at the spot nearest the post, Config.Guard.Spacing apart along it.
+clearGuards = function(t)
+	for _, g in t.guards or {} do
+		if g.holding then
+			EnemyService.Release(g.holding)
+		end
+		g.figure:Destroy()
+	end
+	t.guards = nil
+end
+
+-- a guard, part-built until the painted one is made: legs, a body in the post's colour, a head, a shield and a spear
+local function guardFigure(at, color)
+	local figure = Instance.new("Model")
+	figure.Name = "Guard"
+	local function part(name, size, cf, partColor, material, shape)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.CFrame = at * cf
+		p.Color = partColor
+		p.Material = material or Enum.Material.SmoothPlastic
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+		if shape then
+			p.Shape = shape
+		end
+		p.Parent = figure
+		return p
+	end
+	local body = part("Body", Vector3.new(1.3, 1.5, 0.8), CFrame.new(0, 1.75, 0), color, Enum.Material.Fabric)
+	part("Legs", Vector3.new(1.1, 1.0, 0.7), CFrame.new(0, 0.5, 0), Color3.fromRGB(70, 60, 55))
+	part("Head", Vector3.one * 0.95, CFrame.new(0, 3.0, 0), Color3.fromRGB(140, 180, 110), nil, Enum.PartType.Ball)
+	part("Helmet", Vector3.new(1.1, 0.45, 1.1), CFrame.new(0, 3.4, 0), Color3.fromRGB(150, 150, 160), Enum.Material.Metal)
+	part("Shield", Vector3.new(1.2, 1.5, 0.2), CFrame.new(-0.5, 1.7, -0.6), Color3.fromRGB(120, 85, 50), Enum.Material.Wood)
+	part("Spear", Vector3.new(0.14, 3.8, 0.14), CFrame.new(0.8, 2.2, -0.2), Color3.fromRGB(100, 75, 45), Enum.Material.Wood)
+	figure.PrimaryPart = body
+	figure.Parent = workspace:FindFirstChild("Effects") or workspace
+	return figure
+end
+
+local function placeGuards(t, stats)
+	clearGuards(t)
+	local length = EnemyService.PathLength()
+	local rules = Config.ThornPile
+	local best, bestGap
+	for d = rules.FromStart, length - rules.FromPortal, 1 do
+		local point = EnemyService.PathPoint(d)
+		local gap = (Vector3.new(point.X - t.position.X, 0, point.Z - t.position.Z)).Magnitude
+		if gap <= stats.Range and (not bestGap or gap < bestGap) then
+			best, bestGap = d, gap
+		end
+	end
+	t.guards = {}
+	if not best then
+		return
+	end
+	local branch = t.branch and Config.TowerBranch(t.type, t.branch)
+	local color = branch and branch.Color or Config.Towers[t.type].Color
+	local spacing = Config.Guard.Spacing
+	for i = 1, stats.Guards do
+		local d = math.clamp(best + (i - (stats.Guards + 1) / 2) * spacing, rules.FromStart, length - rules.FromPortal)
+		local point = EnemyService.PathPoint(d)
+		local back = EnemyService.PathPoint(math.max(0, d - 2))
+		local facing = Vector3.new(back.X - point.X, 0, back.Z - point.Z)
+		facing = facing.Magnitude > 0.01 and facing.Unit or Vector3.new(0, 0, -1)
+		-- (left and right of the road's middle in turn, so the row reads as a line of guards, not a queue)
+		local side = Vector3.new(-facing.Z, 0, facing.X) * ((i % 2 == 0) and 1.6 or -1.6)
+		local spot = point + side
+		spot = Vector3.new(spot.X, (Ground.At(spot.X, spot.Z)), spot.Z)
+		table.insert(t.guards, { distance = d, position = spot, restUntil = 0, nextHurt = 0,
+			figure = guardFigure(CFrame.lookAt(spot, spot + facing), color), home = CFrame.lookAt(spot, spot + facing) })
+	end
+	t.guardKey = stats.Guards .. (t.branch or "")
+end
+
+-- (a guard who rests kneels: the figure sinks a little and fades, so the player sees which one is free)
+local function guardPose(g, resting, toward)
+	local cf = g.home
+	if toward then
+		local flat = Vector3.new(toward.X - cf.Position.X, 0, toward.Z - cf.Position.Z)
+		if flat.Magnitude > 0.2 then
+			cf = CFrame.lookAt(cf.Position + flat.Unit * math.min(0.7, flat.Magnitude * 0.3), cf.Position + flat.Unit * 4)
+		end
+	elseif resting then
+		cf = cf * CFrame.new(0, -0.55, 0)
+	end
+	g.figure:PivotTo(cf * (g.pivotOffset or CFrame.new()))
+	for _, p in g.figure:GetChildren() do
+		if p:IsA("BasePart") then
+			p.Transparency = resting and 0.45 or 0
+		end
+	end
+end
+
+local function runGuards(t, now)
+	local stats = boostedOf(t)
+	if not stats.Guards then
+		return
+	end
+	if not t.guards or t.guardKey ~= stats.Guards .. (t.branch or "") then
+		placeGuards(t, stats)
+		for _, g in t.guards do
+			g.pivotOffset = g.home:ToObjectSpace(g.figure:GetPivot())
+		end
+	end
+	local jammed = t.jammedUntil and now < t.jammedUntil
+	t.heldOnce = t.heldOnce or setmetatable({}, { __mode = "k" })
+	local near -- (asked for once a frame, only when a guard is free)
+	for _, g in t.guards do
+		local e = g.holding
+		if e then
+			if jammed or e.dead or (e.health or 0) <= 0 or now >= g.holdUntil then
+				EnemyService.Release(e)
+				g.holding = nil
+				g.restUntil = now + stats.Rest
+				guardPose(g, true)
+			elseif now >= g.nextHurt then
+				g.nextHurt = now + Config.Guard.Tick
+				hit(t, e, stats.Damage * Config.Guard.Tick, nil, g.position)
+			end
+		elseif not jammed and now >= g.restUntil then
+			if g.rested ~= true then
+				g.rested = true
+				guardPose(g, false)
+			end
+			near = near or EnemyService.TowerTargets(t.position, stats.Range + Config.Guard.Spacing * 3, t.type, true)
+			for _, candidate in near do
+				if not t.heldOnce[candidate] and not candidate.heldUntil and not candidate.stats.Boss
+					and math.abs((candidate.distance or -99) - g.distance) <= Config.Guard.Reach
+					and EnemyService.Hold(candidate, stats.Hold) then
+					t.heldOnce[candidate] = true
+					g.holding, g.holdUntil, g.nextHurt, g.rested = candidate, now + stats.Hold, now + Config.Guard.Tick, false
+					guardPose(g, false, candidate.position)
+					break
+				end
+			end
+		end
+	end
+end
+
 -- burning ground (a Wildfire Flame Cannon): whatever stands in it catches fire, checked twice a second
 local nextFireTick = 0
 local function runFires(now)
@@ -1722,9 +2086,27 @@ local function shoot(t, now, model)
 		end
 		return
 	end
+	if stats.Guards then
+		return -- (a Guard Post's guards hold, they never shoot: runGuards)
+	end
+	if stats.Push then
+		-- the Gale Totem blows at everything in reach, seen or veiled; with nothing there it waits
+		local all = EnemyService.TowerTargets(t.position, stats.Range, t.type, true)
+		if #all > 0 then
+			t.nextShot = now + stats.Cooldown
+			gust(t, stats, all)
+		end
+		return
+	end
 	-- sees veiled monsters by itself (Ranger Hawkeye) or through a Scout Drum in reach
 	local sees = stats.SeesVeil or (t.aura and t.aura.Sees) or nil
 	local targets = EnemyService.TowerTargets(t.position, stats.Range, t.type, sees)
+	if stats.Ramp then
+		-- the Sun Prism ticks with or without a monster (its beams go out when there is none)
+		t.nextShot = now + stats.Cooldown
+		runPrism(t, stats, targets, model)
+		return
+	end
 	if stats.MinRange then
 		-- the Boulder Catapult can't hit what stands close to it
 		for i = #targets, 1, -1 do
@@ -1974,6 +2356,8 @@ local function shoot(t, now, model)
 				end)
 			end)
 		end
+	elseif t.type == "HornetHive" then
+		sting(t, stats, targets)
 	elseif t.type == "VenomBloom" then
 		-- a spit of venom: a small hit now, and a stack of poison that keeps eating (EnemyService.Poison)
 		local target = first
@@ -2244,6 +2628,7 @@ function TowerService.Start()
 		runFires(now)
 		for model, t in towers do
 			if not model.Parent then
+				clearGuards(t)
 				towers[model] = nil
 				EnemyService.Revealers[model] = nil
 				if t.wall then
@@ -2254,6 +2639,7 @@ function TowerService.Start()
 			else
 				shoot(t, now, model)
 				runPiles(t)
+				runGuards(t, now)
 			end
 		end
 	end)

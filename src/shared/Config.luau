@@ -788,7 +788,7 @@ function Config.LookOf(map)
 end
 
 -- flyers (Config.Enemies Flying): how high they ride over the road, and the defenders that can't reach them
-Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true, BoulderCatapult = true, ThornSower = true } }
+Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true, BoulderCatapult = true, ThornSower = true, GuardPost = true } }
 -- Veiled monsters (Config.Enemies Veil): defenders skip them outside a Hex Lantern's light; how see-through they
 -- are hidden and shown, and how long a hero's hit shows one to everyone
 Config.Veil = { Hidden = 0.82, HitShow = 1.5 }
@@ -1046,6 +1046,102 @@ Config.Towers.ThornSower = {
 	},
 }
 Config.ThornPile = { Reach = 2.6, FromPortal = 8, FromStart = 10 } -- studs: how close a monster must come; road kept free at both ends
+-------------------------------------------------------------------------------
+-- The second batch of new defenders (2026-12-18, the same plan): a ramping beam, a wind totem, a swarm, guards.
+-------------------------------------------------------------------------------
+-- The Sun Prism (the ramp towers of other games): a beam that never lets go. It ticks every Cooldown seconds for
+-- Damage x its ramp; the ramp starts at 1 and grows by Ramp a second, up to RampMax, for as long as the beam stays on
+-- the same monster. A new target starts at 1 again: weak against a crowd, the best there is against one tough monster.
+-- Sun Lance: a much higher ramp. Split Prism: Beams beams, each with its own ramp.
+Config.Towers.SunPrism = {
+	DisplayName = "Sun Prism", StandIn = true,
+	Description = "A beam that gets stronger the longer it burns one monster",
+	Cost = 220,
+	UnlockMap = "SunkenCrypt",
+	Color = Color3.fromRGB(255, 210, 90),
+	Levels = {
+		{ Damage = 3, Range = 22, Cooldown = 0.25, Ramp = 0.8, RampMax = 3 },
+		{ Cost = 180, Damage = 5, Range = 24, Cooldown = 0.25, Ramp = 0.8, RampMax = 3.5 },
+		{ Cost = 300, Damage = 7, Range = 26, Cooldown = 0.25, Ramp = 0.8, RampMax = 4 },
+	},
+	Branches = {
+		{ Id = "SunLance", Short = "ramps much higher", Name = "Sun Lance", Text = "One beam that keeps growing far longer",
+			Color = Color3.fromRGB(255, 240, 170), RampMax = 6.5 },
+		{ Id = "SplitPrism", Short = "three beams", Name = "Split Prism", Text = "Three beams on three monsters, each a little weaker",
+			Color = Color3.fromRGB(150, 220, 255), Beams = 3, RampMax = 2.5 },
+	},
+}
+-- The Gale Totem (the Druid and wind towers of Bloons): no damage. Every Cooldown seconds a gust pushes each monster
+-- within Range back Push studs along the road (never a boss; EnemyService.Knockback's rule holds, so gust on gust
+-- pushes less and less) and pulls every flyer in it down to the ground for GroundTime seconds: grounded flyers can
+-- be hit by ground-only defenders (Config.Flying.GroundOnly) and walk over thorn piles.
+-- Cyclone: a harder push more often, and the pushed are slowed. Downdraft: flyers stay down long and take
+-- FlyerDamage as they hit the ground.
+Config.Towers.GaleTotem = {
+	DisplayName = "Gale Totem", StandIn = true,
+	Description = "Blows monsters back along the road and pulls flyers to the ground",
+	Cost = 150,
+	UnlockMap = "StormspireCliffs", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(150, 220, 210),
+	Levels = {
+		{ Range = 18, Cooldown = 6.0, Push = 4, GroundTime = 3 },
+		{ Cost = 120, Range = 20, Cooldown = 5.5, Push = 5, GroundTime = 4 },
+		{ Cost = 200, Range = 22, Cooldown = 5.0, Push = 6, GroundTime = 5 },
+	},
+	Branches = {
+		{ Id = "Cyclone", Short = "harder push, slows", Name = "Cyclone", Text = "A harder push more often, and the pushed are slowed",
+			Color = Color3.fromRGB(120, 170, 230), Push = 9, Cooldown = 4.0, Slow = 0.6, SlowTime = 1.5 },
+		{ Id = "Downdraft", Short = "slams flyers down", Name = "Downdraft", Text = "Flyers are slammed down, take a hit and stay down long",
+			Color = Color3.fromRGB(190, 235, 160), GroundTime = 10, FlyerDamage = 60 },
+	},
+}
+Config.Grounded = { Height = 0.6 } -- studs over the road a flyer hangs while a Gale Totem holds it down
+-- The Hornet Hive (the homing towers of other games): Hornets hornets, each stings its own monster every Cooldown
+-- seconds for Damage. They pick flyers first and hit them FlyerBonus times as hard; with fewer monsters than hornets
+-- they share.
+-- Great Swarm: many more hornets. Giant Hornets: few big ones whose sting slows and wrecks flyers.
+Config.Towers.HornetHive = {
+	DisplayName = "Hornet Hive", StandIn = true,
+	Description = "A swarm that chases flyers first. Each hornet stings its own monster",
+	Cost = 120,
+	UnlockMap = "CrystalCaves", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(240, 190, 60),
+	Levels = {
+		{ Damage = 4, Range = 24, Cooldown = 0.5, Hornets = 2, FlyerBonus = 2 },
+		{ Cost = 100, Damage = 6, Range = 26, Cooldown = 0.5, Hornets = 3, FlyerBonus = 2 },
+		{ Cost = 180, Damage = 8, Range = 28, Cooldown = 0.5, Hornets = 4, FlyerBonus = 2 },
+	},
+	Branches = {
+		{ Id = "GreatSwarm", Short = "seven hornets", Name = "Great Swarm", Text = "Seven hornets, one monster each",
+			Color = Color3.fromRGB(250, 220, 110), Hornets = 7, Damage = 7 },
+		{ Id = "GiantHornets", Short = "big stings, slow", Name = "Giant Hornets", Text = "Three giant hornets. Their sting slows and wrecks flyers",
+			Color = Color3.fromRGB(200, 110, 50), Hornets = 3, Damage = 17, FlyerBonus = 3, StingSlow = 0.7, StingSlowTime = 1 },
+	},
+}
+-- The Guard Post (the Barracks of Kingdom Rush): Guards guards stand on the road within Range of it (it needs road
+-- in reach to be built). A guard who is free grabs one walking monster that comes within Config.Guard.Reach: the
+-- monster stands still for Hold seconds and takes Damage a second, then the guard rests for Rest seconds. A monster is
+-- held once per post; bosses and flyers walk through.
+-- Shield Wall: more guards who hold much longer. Spear Guard: the hold hurts a lot and ignores armor.
+Config.Towers.GuardPost = {
+	DisplayName = "Guard Post", StandIn = true,
+	Description = "Guards stand on the road. Each one stops a monster and fights it",
+	Cost = 150,
+	UnlockMap = "SunkenCrypt", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(110, 140, 200),
+	Levels = {
+		{ Range = 14, Guards = 2, Hold = 3.0, Rest = 3.5, Damage = 6 },
+		{ Cost = 130, Range = 15, Guards = 3, Hold = 3.5, Rest = 3.2, Damage = 10 },
+		{ Cost = 220, Range = 16, Guards = 3, Hold = 4.0, Rest = 3.0, Damage = 16 },
+	},
+	Branches = {
+		{ Id = "ShieldWall", Short = "four guards, long hold", Name = "Shield Wall", Text = "Four guards who hold their monster much longer",
+			Color = Color3.fromRGB(140, 170, 230), Guards = 4, Hold = 6.5 },
+		{ Id = "SpearGuard", Short = "the hold hurts", Name = "Spear Guard", Text = "The held monster takes heavy damage that ignores armor",
+			Color = Color3.fromRGB(210, 120, 90), Damage = 48, ArmorPierce = true },
+	},
+}
+Config.Guard = { Reach = 3.0, Spacing = 3.4, Tick = 0.5 } -- studs to grab; studs between guards along the road; seconds between hurts
 -- how many of one defender a single player may have standing (the Mana Well: income must stay a choice, not a wall of wells)
 Config.TowerLimit = { ManaWell = 2 }
 -- Which goblin a defender shoots (2026-11-30, Lemp's roadmap: a Target button on the defender panel).
@@ -1059,9 +1155,10 @@ Config.TargetModes = {
 		Strongest = "Shoots the goblin with the most health",
 		Flying = "Shoots flyers first, then the first goblin",
 	},
-	Default = { Ballista = "Strongest", VenomBloom = "Strongest", BoulderCatapult = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
+	Default = { Ballista = "Strongest", VenomBloom = "Strongest", BoulderCatapult = "Strongest", SunPrism = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
 	-- (the Barricade blocks, the Lantern shows, the Well pays, the Drum drums, the Sower throws at the road; they never aim)
-	None = { FrostCrystal = true, Barricade = true, HexLantern = true, ManaWell = true, WarDrum = true, ThornSower = true },
+	None = { FrostCrystal = true, Barricade = true, HexLantern = true, ManaWell = true, WarDrum = true, ThornSower = true,
+		GaleTotem = true, HornetHive = true, GuardPost = true },   -- (the Totem blows at all, the hornets pick flyers by themselves, the guards grab what comes)
 }
 
 -- How a defender's shot moves (Lemp 2026-11-27: the shooting animations need polish; src/client/TowerLife.client.luau).
@@ -1199,7 +1296,8 @@ end
 -- Build Points: every defender uses some, each map has a limit for the whole team
 Config.BuildLimit = 30
 Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2, HexLantern = 2,
-	ManaWell = 2, WarDrum = 3, BoulderCatapult = 4, VenomBloom = 3, ThornSower = 3 }
+	ManaWell = 2, WarDrum = 3, BoulderCatapult = 4, VenomBloom = 3, ThornSower = 3,
+	SunPrism = 5, GaleTotem = 3, HornetHive = 3, GuardPost = 3 }
 -- more players = tougher goblins (+35% health for each extra player)
 Config.HealthPerExtraPlayer = 0.35
 
@@ -1208,12 +1306,13 @@ Config.TowerIcons = { Ranger = "tower_ranger", FlameCannon = "tower_flame", Fros
 	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern",
 	-- (painted 2026-12-18; client/Icons draws a simple shape under the same name until the painting has loaded)
 	ManaWell = "tower_manawell", WarDrum = "tower_wardrum", BoulderCatapult = "tower_catapult", VenomBloom = "tower_venom",
-	ThornSower = "tower_thorn" }
+	ThornSower = "tower_thorn", SunPrism = "tower_prism", GaleTotem = "tower_gale", HornetHive = "tower_hive",
+	GuardPost = "tower_guard" }
 Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunter", RuneMage = "hero_mage",
 	Engineer = "hero_engineer" }
 
 Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade", "HexLantern",
-	"ManaWell", "WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower" }
+	"ManaWell", "WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower", "SunPrism", "GaleTotem", "HornetHive", "GuardPost" }
 -- may this defender be built on this map at all? (a defender with a Maps list only there; none has one today)
 function Config.TowerOnMap(towerType, mapId)
 	local info = Config.Towers[towerType]
@@ -1231,7 +1330,7 @@ end
 Config.Loadout = {
 	Size = 5,
 	Default = { "Ranger", "FlameCannon", "FrostCrystal", "Barricade", "ManaWell", "Ballista", "StormObelisk", "HexLantern",
-		"WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower" },
+		"WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower", "SunPrism", "GaleTotem", "HornetHive", "GuardPost" },
 }
 -- the loadout a player really has: their saved picks that are (still) unlocked, in their order; with no pick, the
 -- first Size unlocked defenders of Default. saved = a list of tower ids or nil. Server and screens both ask this.

@@ -18784,5 +18784,995 @@
    "[DEVICES] DONE android_old_maps45 19 steps, 0 problems"
   ],
   "plaza": "maps45"
+ },
+ "iphone_se_loadout": {
+  "label": "iPhone 7 / SE 2nd gen - oldest small iPhone preset - loadout and new defenders",
+  "sim": "iphone_7",
+  "input": "touch",
+  "expect": [
+   666,
+   374
+  ],
+  "steps": {
+   "Outpost": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Outpost viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 3 buttons, 7 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Units": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Units viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 62 buttons, 154 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Run": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Run viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 11 buttons, 27 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 22 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Branch_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Branch_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 10 buttons, 23 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Well_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Well_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   }
+  },
+  "lines": [
+   "[DEVICES] plugin emulator iphone_7 set",
+   "[DEVICES] plugin devices xbox, ps4, ps5, android_tv_1080, average_windows, average_macbook, hd_720, hd_1080, vga, meta_quest_2, meta_quest_3, generic_handheld_720, generic_handheld_1080, iphone_6_Plus, iphone_7, iphone_XR, iphone_11, samsung_galaxy_a06, iphone_13, iphone_13_pro, iphone_13_pro_max, iphone_14, samsung_galaxy_a16, iphone_16, iphone_16_pro, iphone_16_pro_max, iphone_17_pro, samsung_galaxy_s22_ultra, samsung_galaxy_s25_ultra, ipad_6th_generation, ipad_8th_generation, ipad_9th_generation, xiaomi_redmi_pad_se, amazon_fire_hd10_2023, ipad_10th_generation, ipad_a16, samsung_galaxy_tab_a8, samsung_galaxy_tab_a9, ipad_air_5th_generation, ipad_pro_M4_11in, ipad_pro_M5_13in, samsung_galaxy_tab_a9+, samsung_galaxy_tab_S11",
+   "[DEVICES] client ready iphone_se_loadout touch touch enabled true preferred Enum.PreferredInput.Touch",
+   "[DEVICES] SIZE iphone_se_loadout Outpost viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 3 buttons, 7 texts",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Outpost Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Outpost",
+   "[DEVICES] SIZE iphone_se_loadout Units viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 62 buttons, 154 texts",
+   "[DEVICES] CHECK iphone_se_loadout Units Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Units TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Units Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Units Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Units Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Units Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Units Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Units Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Units",
+   "[DEVICES] SIZE iphone_se_loadout Run viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 11 buttons, 27 texts",
+   "[DEVICES] CHECK iphone_se_loadout Run Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Run TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Run Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Run Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Run Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Run Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Run Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Run Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Run",
+   "[DEVICES] SIZE iphone_se_loadout Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 22 texts",
+   "[DEVICES] CHECK iphone_se_loadout Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Defender",
+   "[DEVICES] SIZE iphone_se_loadout Branch_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 10 buttons, 23 texts",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Branch_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Branch_Defender",
+   "[DEVICES] SIZE iphone_se_loadout Well_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Well_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Well_Defender",
+   "[DEVICES] DONE iphone_se_loadout 7 steps, 0 problems"
+  ],
+  "plaza": "loadout"
+ },
+ "android_old_loadout": {
+  "label": "Galaxy A06 - cheap small Android (smallest Android preset) - loadout and new defenders",
+  "sim": "samsung_galaxy_a06",
+  "input": "touch",
+  "expect": [
+   705,
+   338
+  ],
+  "steps": {
+   "Outpost": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Outpost viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 3 buttons, 7 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Units": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Units viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 62 buttons, 154 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      8,
+      "SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ranger.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FlameCannon.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FrostCrystal.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_StormObelisk.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ballista.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Barricade.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_HexLantern.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_ManaWell.Bring 109x32 (needs 36)"
+     ],
+     "Text": [
+      12,
+      "SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ranger.TextLabel 'Ranger  \u00b7  Ch' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FlameCannon.TextLabel 'Flame Cannon  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FrostCrystal.TextLabel 'Frost Crystal ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_StormObelisk.TextLabel 'Storm Obelisk ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ballista.TextLabel 'Ballista  \u00b7  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Barricade.TextLabel 'Oak Barricade ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_HexLantern.TextLabel 'Hex Lantern  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_ManaWell.TextLabel 'Mana Well  \u00b7 ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_WarDrum.TextLabel 'War Drum  \u00b7  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_BoulderCatapult.TextLabe"
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Run": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Run viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 11 buttons, 27 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 22 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Branch_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Branch_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 10 buttons, 23 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Well_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Well_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   }
+  },
+  "lines": [
+   "[DEVICES] plugin emulator samsung_galaxy_a06 set",
+   "[DEVICES] plugin devices xbox, ps4, ps5, android_tv_1080, average_windows, average_macbook, hd_720, hd_1080, vga, meta_quest_2, meta_quest_3, generic_handheld_720, generic_handheld_1080, iphone_6_Plus, iphone_7, iphone_XR, iphone_11, samsung_galaxy_a06, iphone_13, iphone_13_pro, iphone_13_pro_max, iphone_14, samsung_galaxy_a16, iphone_16, iphone_16_pro, iphone_16_pro_max, iphone_17_pro, samsung_galaxy_s22_ultra, samsung_galaxy_s25_ultra, ipad_6th_generation, ipad_8th_generation, ipad_9th_generation, xiaomi_redmi_pad_se, amazon_fire_hd10_2023, ipad_10th_generation, ipad_a16, samsung_galaxy_tab_a8, samsung_galaxy_tab_a9, ipad_air_5th_generation, ipad_pro_M4_11in, ipad_pro_M5_13in, samsung_galaxy_tab_a9+, samsung_galaxy_tab_S11",
+   "[DEVICES] client ready android_old_loadout touch touch enabled true preferred Enum.PreferredInput.Touch",
+   "[DEVICES] SIZE android_old_loadout Outpost viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 3 buttons, 7 texts",
+   "[DEVICES] CHECK android_old_loadout Outpost Cut 0",
+   "[DEVICES] CHECK android_old_loadout Outpost TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Outpost Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Outpost Tap 0",
+   "[DEVICES] CHECK android_old_loadout Outpost Text 0",
+   "[DEVICES] CHECK android_old_loadout Outpost Fits 0",
+   "[DEVICES] CHECK android_old_loadout Outpost Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Outpost Road 0",
+   "[DEVICES] SHOT android_old_loadout Outpost",
+   "[DEVICES] SIZE android_old_loadout Units viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 62 buttons, 154 texts",
+   "[DEVICES] CHECK android_old_loadout Units Cut 0",
+   "[DEVICES] CHECK android_old_loadout Units TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Units Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Units Tap 8: SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ranger.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FlameCannon.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FrostCrystal.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_StormObelisk.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ballista.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Barricade.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_HexLantern.Bring 109x32 (needs 36); SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_ManaWell.Bring 109x32 (needs 36)",
+   "[DEVICES] CHECK android_old_loadout Units Text 12: SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ranger.TextLabel 'Ranger  \u00b7  Ch' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FlameCannon.TextLabel 'Flame Cannon  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_FrostCrystal.TextLabel 'Frost Crystal ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_StormObelisk.TextLabel 'Storm Obelisk ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Ballista.TextLabel 'Ballista  \u00b7  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_Barricade.TextLabel 'Oak Barricade ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_HexLantern.TextLabel 'Hex Lantern  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_ManaWell.TextLabel 'Mana Well  \u00b7 ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_WarDrum.TextLabel 'War Drum  \u00b7  ' 10 px; SummonHud.Frame.Frame.ScrollingFrame.Frame.Head_BoulderCatapult.TextLabe",
+   "[DEVICES] CHECK android_old_loadout Units Fits 0",
+   "[DEVICES] CHECK android_old_loadout Units Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Units Road 0",
+   "[DEVICES] SHOT android_old_loadout Units",
+   "[DEVICES] SIZE android_old_loadout Run viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 11 buttons, 27 texts",
+   "[DEVICES] CHECK android_old_loadout Run Cut 0",
+   "[DEVICES] CHECK android_old_loadout Run TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Run Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Run Tap 0",
+   "[DEVICES] CHECK android_old_loadout Run Text 0",
+   "[DEVICES] CHECK android_old_loadout Run Fits 0",
+   "[DEVICES] CHECK android_old_loadout Run Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Run Road 0",
+   "[DEVICES] SHOT android_old_loadout Run",
+   "[DEVICES] SIZE android_old_loadout Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 22 texts",
+   "[DEVICES] CHECK android_old_loadout Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Defender",
+   "[DEVICES] SIZE android_old_loadout Branch_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 10 buttons, 23 texts",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Branch_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Branch_Defender",
+   "[DEVICES] SIZE android_old_loadout Well_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Well_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Well_Defender",
+   "[DEVICES] DONE android_old_loadout 7 steps, 20 problems"
+  ],
+  "plaza": "loadout"
+ },
+ "xbox_1080_loadout": {
+  "label": "Xbox, 1080p TV, controller - loadout and new defenders",
+  "sim": "xbox",
+  "input": "pad",
+  "expect": [
+   1919,
+   1079
+  ],
+  "steps": {
+   "Outpost": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Outpost viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 17 buttons, 27 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Units": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Units viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 76 buttons, 175 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Run": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Run viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 22 buttons, 46 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      1,
+      "22% of the road ahead covered by RealmGuardiansHud.Frame.TextLabel, RealmGuardiansHud.RunStatus"
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 53 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Branch_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Branch_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 26 buttons, 54 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Well_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Well_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   }
+  },
+  "lines": [
+   "[DEVICES] plugin emulator xbox set",
+   "[DEVICES] plugin devices xbox, ps4, ps5, android_tv_1080, average_windows, average_macbook, hd_720, hd_1080, vga, meta_quest_2, meta_quest_3, generic_handheld_720, generic_handheld_1080, iphone_6_Plus, iphone_7, iphone_XR, iphone_11, samsung_galaxy_a06, iphone_13, iphone_13_pro, iphone_13_pro_max, iphone_14, samsung_galaxy_a16, iphone_16, iphone_16_pro, iphone_16_pro_max, iphone_17_pro, samsung_galaxy_s22_ultra, samsung_galaxy_s25_ultra, ipad_6th_generation, ipad_8th_generation, ipad_9th_generation, xiaomi_redmi_pad_se, amazon_fire_hd10_2023, ipad_10th_generation, ipad_a16, samsung_galaxy_tab_a8, samsung_galaxy_tab_a9, ipad_air_5th_generation, ipad_pro_M4_11in, ipad_pro_M5_13in, samsung_galaxy_tab_a9+, samsung_galaxy_tab_S11",
+   "[DEVICES] client ready xbox_1080_loadout pad touch enabled false preferred Enum.PreferredInput.KeyboardAndMouse",
+   "[DEVICES] SIZE xbox_1080_loadout Outpost viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 17 buttons, 27 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Outpost Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Outpost",
+   "[DEVICES] SIZE xbox_1080_loadout Units viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 76 buttons, 175 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Units Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Units Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Units",
+   "[DEVICES] SIZE xbox_1080_loadout Run viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 22 buttons, 46 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Run Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Run Road 1: 22% of the road ahead covered by RealmGuardiansHud.Frame.TextLabel, RealmGuardiansHud.RunStatus",
+   "[DEVICES] SHOT xbox_1080_loadout Run",
+   "[DEVICES] SIZE xbox_1080_loadout Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 53 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Defender",
+   "[DEVICES] SIZE xbox_1080_loadout Branch_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 26 buttons, 54 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Branch_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Branch_Defender",
+   "[DEVICES] SIZE xbox_1080_loadout Well_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Well_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Well_Defender",
+   "[DEVICES] DONE xbox_1080_loadout 7 steps, 1 problems"
+  ],
+  "plaza": "loadout"
  }
 }

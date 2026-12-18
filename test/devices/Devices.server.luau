@@ -61,6 +61,74 @@ local ok, err = pcall(function()
 		end
 		return
 	end
+	if ReplicatedStorage:FindFirstChild("LoadoutPass") then
+		-- (device_pass.py --loadout, 2026-12-18) the loadout: My defenders with its Bring / Leave at home buttons, a
+		-- run's build bar with the five cards, a Ranger's panel, the Ranger one level before its two branches, and a
+		-- Mana Well's panel (a defender without a shot)
+		local DataService = require(Server.DataService)
+		local UnitService = require(Server.UnitService)
+		local profile = DataService.Get(player)
+		profile.Loadout = nil
+		profile.Owned.Towers.Ballista = true
+		profile.Owned.Towers.StormObelisk = true
+		DataService.Publish(player)
+		local volley = UnitService.Give(player, "VolleyRanger")
+		UnitService.Give(player, "RimeCrystal")
+		UnitService.SetSquad(player, "Ranger", volley.id)
+		Remotes.OpenPanel:FireClient(player, "Summon", "Mine")
+		step("Units")
+		step("Clear-Run")
+		UnitService.SetSquad(player, "Ranger", nil)
+		State.Set("Map", "CursedForest")
+		GameService.StartRun()
+		waitFor(function() return State.Get("State") == "Break" end, 60, "the run")
+		task.wait(2)
+		State.Set("Gold", 5000)
+		local rootPart = player.Character:WaitForChild("HumanoidRootPart")
+		local y = rootPart.Position.Y
+		local spot = require(ReplicatedStorage.Shared.MapOutline).Start.Forest.FirstSpot
+		-- a defender on the nearest free ground to `near`, the hero 11 studs from it (Y picks the nearest defender)
+		local function buildAt(towerType, near)
+			for _, distance in { 0, 6, 10, 14, 18 } do
+				for i = 0, (distance == 0 and 0 or 7) do
+					local at = near + Vector3.new(math.cos(i * math.pi / 4) * distance, 0, math.sin(i * math.pi / 4) * distance)
+					local before = {}
+					for _, m in workspace.Towers:GetChildren() do
+						before[m] = true
+					end
+					if TowerService.Place(player, towerType, at) then
+						for _, m in workspace.Towers:GetChildren() do
+							if not before[m] then
+								return m, at
+							end
+						end
+					end
+				end
+			end
+			error("could not build a " .. towerType .. " near the spawn")
+		end
+		local function standBy(at)
+			local flat = Vector3.new(rootPart.Position.X - at.X, 0, rootPart.Position.Z - at.Z)
+			local away = flat.Magnitude > 0.5 and flat.Unit or Vector3.xAxis
+			rootPart.CFrame = CFrame.lookAt(Vector3.new(at.X, y, at.Z) + away * 11, Vector3.new(at.X, y, at.Z))
+			rootPart.AssemblyLinearVelocity = Vector3.zero
+		end
+		local ranger, rangerAt = buildAt("Ranger", spot)
+		standBy(rangerAt)
+		task.wait(6) -- (on phones the next-goal chip shows for 5 s when a run starts)
+		step("Run")
+		step("Defender")
+		State.Set("Gold", 5000)
+		assert(TowerService.Upgrade(player, ranger), "the Ranger's level 2")
+		task.wait(1)
+		step("Branch_Defender")
+		TowerService.Sell(player, ranger)
+		local _, wellAt = buildAt("ManaWell", spot)
+		standBy(wellAt)
+		task.wait(2)
+		step("Well_Defender")
+		return
+	end
 	if ReplicatedStorage:FindFirstChild("Maps45Pass") then
 		-- (device_pass.py --maps45, 2026-12-16) what v90 added: the Summon screen, the Pets screen with an egg hatch,
 		-- the map table, and a run on Map 4 (Stormspire Cliffs: flyers) and Map 5 (Sunken Crypt: Hex Lantern)

@@ -1206,8 +1206,9 @@ Config.HealthPerExtraPlayer = 0.35
 -- which painted icon belongs to which defender / hero (src/shared/Art.luau)
 Config.TowerIcons = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
 	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern",
-	-- (drawn icons until their paintings are made: client/Icons)
-	ManaWell = "ManaWell", WarDrum = "WarDrum", BoulderCatapult = "BoulderCatapult", VenomBloom = "VenomBloom", ThornSower = "ThornSower" }
+	-- (painted 2026-12-18; client/Icons draws a simple shape under the same name until the painting has loaded)
+	ManaWell = "tower_manawell", WarDrum = "tower_wardrum", BoulderCatapult = "tower_catapult", VenomBloom = "tower_venom",
+	ThornSower = "tower_thorn" }
 Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunter", RuneMage = "hero_mage",
 	Engineer = "hero_engineer" }
 

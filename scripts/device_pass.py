@@ -8,6 +8,9 @@ each step and makes one labelled sheet per device plus an overview.
   python scripts/device_pass.py --plaza          the same devices in the Trading Plaza place (<key>_plaza)
   python scripts/device_pass.py --maps45         v90's new parts: Summon, an egg hatch, the map table, a run on Map 4
                                                  and on Map 5 (<key>_maps45)
+  python scripts/device_pass.py --loadout        the loadout batch: My defenders (the picker), a run's build bar with
+                                                 five cards, a Ranger's panel, its two branches, a Mana Well (<key>_loadout;
+                                                 the stand-in defenders are on in this place)
   python scripts/device_pass.py --sheets         only remake the sheets from reviews/devices/results.json
 
 Output: reviews/devices/<key>/<step>.png, reviews/devices/<key>-sheet.jpg, reviews/devices/overview.jpg,
@@ -50,7 +53,10 @@ PLAZA_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Menu", "Trade", "Stal
 MAPS45_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Dock-Pets", "Hatch", "Maps",
                 "Map4_Run", "Map4_Defender", "Map4_Boss", "Map4_Victory",
                 "Map5_Run", "Map5_Defender", "Map5_Boss", "Map5_Victory"]
-SUFFIX = {"plaza": " - Trading Plaza", "maps45": " - Maps 4 and 5, summon and eggs"}
+# --loadout: the loadout picker, the build bar of five, a level 3 branch choice and a new defender's panel
+LOADOUT_STEPS = ["Outpost", "Units", "Run", "Defender", "Branch_Defender", "Well_Defender"]
+MODE_STEPS = {"maps45": MAPS45_STEPS, "loadout": LOADOUT_STEPS}
+SUFFIX = {"plaza": " - Trading Plaza", "maps45": " - Maps 4 and 5, summon and eggs", "loadout": " - loadout and new defenders"}
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]
 
 # key, label on the sheet, Studio emulator id (SIM), input, the screen it reports (landscape, UI pixels, measured 2026-11-25)
@@ -89,6 +95,9 @@ def project(key, sim, inputs, plaza=False):
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
     if plaza == "maps45":
         shared["Maps45Pass"] = {"$className": "Folder"}   # test/devices: the v90 route
+    elif plaza == "loadout":
+        shared["LoadoutPass"] = {"$className": "Folder"}  # test/devices: the loadout route
+        shared["$attributes"] = {"StandIns": True}        # Config.TowerShown: the defenders without art yet
     elif plaza:
         shared["PlazaPreview"] = {"$className": "Folder"}   # server/Plaza: this place is the Trading Plaza
     if inputs == "pad":
@@ -315,7 +324,7 @@ def sheets(results, overview=True):
     cell_w, cell_h = 480, 270
     make_overview, overview = overview, []
     for key, r in results.items():
-        steps = MAPS45_STEPS if r.get("plaza") == "maps45" else PLAZA_STEPS if r.get("plaza") else STEPS
+        steps = MODE_STEPS.get(r.get("plaza")) or (PLAZA_STEPS if r.get("plaza") else STEPS)
         cols = 4
         rows = (len(steps) + cols - 1) // cols
         text_h = 50 + 20 * (len(steps) + 2)
@@ -399,7 +408,8 @@ def main():
         install_plugin()
         take_lock()
         try:
-            plaza = "maps45" if "--maps45" in sys.argv else "plaza" if "--plaza" in sys.argv else False
+            plaza = ("maps45" if "--maps45" in sys.argv else "loadout" if "--loadout" in sys.argv
+                     else "plaza" if "--plaza" in sys.argv else False)
             for key, label, sim, inputs, expect in DEVICES:
                 if args and key not in args:
                     continue
@@ -414,7 +424,7 @@ def main():
                 os.remove(LOCK)
     ordered = {}
     # (--maps45: only its own sheets; remaking the others from a results.json without their screenshots blanked them)
-    only = "_maps45" if "--maps45" in sys.argv else None
+    only = "_maps45" if "--maps45" in sys.argv else "_loadout" if "--loadout" in sys.argv else None
     for k, *_ in DEVICES:
         for kk in ((k + only,) if only else (k, k + "_plaza")):
             if kk in results:

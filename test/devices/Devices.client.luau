@@ -129,7 +129,7 @@ end
 
 local function measure(step)
 	-- (device_pass.py --maps45: "Map4_Run" is the Run step on Map 4)
-	local kind = string.match(step, "^Map%d_(.+)$") or step
+	local kind = string.match(step, "^%w+_(.+)$") or step -- ("Branch_Defender" is a Defender step too)
 	local viewport = workspace.CurrentCamera.ViewportSize
 	local inset = GuiService:GetGuiInset()
 	local problems = {} -- check -> list
@@ -325,7 +325,7 @@ local function run()
 		probe:FireServer(step, 0)
 		return
 	end
-	local kind = string.match(step, "^Map%d_(.+)$") or step
+	local kind = string.match(step, "^%w+_(.+)$") or step -- ("Branch_Defender" is a Defender step too)
 	local ok, result = pcall(function()
 		if step == "Outpost" or kind == "Run" then
 			closeAll()

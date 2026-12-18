@@ -73,6 +73,12 @@ Art.Icons = {
 	tower_storm = "138499479214660",
 	tower_ballista = "109131683987177",
 	tower_barricade = "131867274898781",
+	-- the loadout batch (2026-12-18, art/make_icons.py)
+	tower_manawell = "110002856914569",
+	tower_wardrum = "75851258029547",
+	tower_catapult = "118582114814497",
+	tower_venom = "88995012360317",
+	tower_thorn = "124049847468023",
 	hero_swordmaster = "107097240985907",
 	hero_hunter = "77953179182389",
 	hero_mage = "99257200114899",

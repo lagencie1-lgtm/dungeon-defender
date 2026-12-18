@@ -62,6 +62,58 @@ for level, (size, base, glow, more, h) in enumerate([
         " Same hand-painted look, palette and building materials as the game's other towers (stone, dark wood, "
         "brass, cream).", style_refs=[os.path.join(REF, "tower_storm_l2.png"), os.path.join(REF, "tower_ranger_l2.png")])
 
+# --- the loadout batch (Lemp 2026-12-18: "add a lot of towers ... income towers ... keep the styling fit to our goblin
+# tower defense game"): five new defenders, three levels each; (what it is, design per level, height in studs) ---
+NEW_TOWERS = {
+    "well": ("the Mana Well, a defender that makes mana instead of attacking", [
+        ("a small round fieldstone well with a plain dark-wood crossbeam on two posts and a brass bucket on a rope, "
+         "filled to the brim with softly glowing violet mana water", 5.5),
+        ("a wider fieldstone well with a little shingled roof on two carved posts and a brass crank wheel; the violet "
+         "mana water glows brighter and three chunky violet crystals grow from the rim", 6.5),
+        ("a grand well: an octagonal cut-stone basin with brass rune bands, a pointed shingled roof with a brass "
+         "finial, one big glowing violet mana orb resting in a brass cradle over the water, and chunky violet crystals "
+         "around the base", 8.0)]),
+    "drum": ("the War Drum, a defender that makes the defenders near it shoot faster", [
+        ("one big kettle war drum of dark wood with a cream hide skin and brass rivets on a low wooden trestle, two "
+         "thick drumsticks lying on the skin, one small red pennant on a short pole behind it", 5.0),
+        ("a bigger war drum on a square stone and timber platform, with two red banners on poles at its back corners "
+         "and brass bands round the drum", 6.0),
+        ("a huge war drum on a round cut-stone dais under a carved dark-wood arch; two big curled brass war horns are "
+         "mounted on the arch and two long red banners hang from it", 7.5)]),
+    "catapult": ("the Boulder Catapult, a siege defender that lobs boulders a long way", [
+        ("a small wooden catapult bolted onto a square fieldstone footing: a stout timber frame, one throwing arm "
+         "pulled back with a round grey boulder in its wooden scoop, rope windings and brass caps", 7.0),
+        ("a sturdier catapult on a cut-stone footing with an iron-bound frame, a thick throwing arm with a brass "
+         "bound scoop holding a big boulder, and a neat stack of three boulders beside it", 8.0),
+        ("a mighty counterweight trebuchet on a wide stone bastion: a tall timber A-frame with brass fittings, a "
+         "heavy stone counterweight box, a long arm with a big boulder in its sling cup, and a boulder stack", 9.5)]),
+    "bloom": ("the Venom Bloom, a plant defender that spits poison", [
+        ("one fat closed bulb flower, purple outside with a bright green puckered mouth, on a thick green stalk with "
+         "two broad leaves, growing out of a round dark-wood planter tub with brass bands", 5.0),
+        ("a taller plant with two bulb heads on curling stalks, bright green drops on their mouths, broad leaves and "
+         "curled vines, in a bigger carved planter that stands on a ring of fieldstones", 6.5),
+        ("a towering plant with three bulb heads, the middle one opened like a star round a glowing green sac, thick "
+         "thorny vines wrapped round a stone and brass planter, and a few chunky spotted mushrooms at its foot", 8.5)]),
+    "sower": ("the Thorn Sower, a defender that throws piles of thorns onto the road", [
+        ("a wooden seed thrower: a stout barrel hopper with brass bands on a fieldstone footing, with one short "
+         "wooden throwing arm ending in a scoop heaped with dark green spiky bramble balls", 5.5),
+        ("a bigger barrel hopper wrapped in thorny bramble vines, with two throwing arms and scoops of bramble balls, "
+         "on a cut-stone footing", 6.5),
+        ("a tall dark-wood silo hopper with big brass gears and a three-armed thrower on top, each arm with a scoop "
+         "of bramble balls, overgrown with thick thorn vines and a few red rose-hip berries", 8.0)]),
+}
+for kind, (what, levels) in NEW_TOWERS.items():
+    for level, (design, h) in enumerate(levels, start=1):
+        add(f"tower_{kind}_l{level}", group="loadout", kind="tower", height=h, new=True,
+            what=f"{what}, level {level} of 3",
+            brief=design + ". One solid building on its own footing, no people or creatures. Same hand-painted look, "
+            "palette and building materials as the game's other towers (fieldstone, dark wood, brass, cream)."
+            + (" The last picture is this same tower at level 1: this is its upgraded form, so keep its shapes, "
+               "colours and materials and make it clearly bigger and richer." if level > 1 else ""),
+            # (levels 2 and 3 see the level 1 painting, so the three read as one tower growing)
+            style_refs=[os.path.join(REF, "tower_storm_l2.png"), os.path.join(REF, "tower_ranger_l2.png")]
+            + ([os.path.join(ROOT, "art", "tripo", f"tower_{kind}_l1", "hero.png")] if level > 1 else []))
+
 # --- pets (remakes of the batch2 paintings) ---
 for pet in ("babydragon", "crystalowl", "emberfox", "glowbug", "leafling", "minigolem", "mosskitten", "phoenix",
             "slimey", "starunicorn", "stonepup", "voiddrake"):

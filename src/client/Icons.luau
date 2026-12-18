@@ -154,7 +154,7 @@ DRAW.HexLantern = function(box, c) -- a hanging lantern: hook ring, cap, glowing
 end
 
 -- The new defenders' cards (2026-12-18): drawn stand-ins until their paintings are made. Each reads by one shape.
-DRAW.ManaWell = function(box, c) -- a round well with a little roof
+DRAW.tower_manawell = function(box, c) -- a round well with a little roof
 	local stone = Color3.fromRGB(150, 144, 136)
 	frame(box, { Position = UDim2.fromScale(0.16, 0.1), Size = UDim2.fromScale(0.68, 0.12), BackgroundColor3 = c:Lerp(Color3.new(0, 0, 0), 0.35) }, SOFT)
 	frame(box, { Position = UDim2.fromScale(0.24, 0.2), Size = UDim2.fromScale(0.07, 0.34), BackgroundColor3 = Color3.fromRGB(120, 85, 50) })
@@ -162,7 +162,7 @@ DRAW.ManaWell = function(box, c) -- a round well with a little roof
 	frame(box, { Position = UDim2.fromScale(0.14, 0.52), Size = UDim2.fromScale(0.72, 0.36), BackgroundColor3 = stone }, SOFT)
 	frame(box, { Position = UDim2.fromScale(0.24, 0.48), Size = UDim2.fromScale(0.52, 0.16), BackgroundColor3 = c }, ROUND)
 end
-DRAW.WarDrum = function(box, c) -- a drum seen from the side, two sticks crossed over it
+DRAW.tower_wardrum = function(box, c) -- a drum seen from the side, two sticks crossed over it
 	frame(box, { Position = UDim2.fromScale(0.18, 0.4), Size = UDim2.fromScale(0.64, 0.46), BackgroundColor3 = c }, SOFT)
 	frame(box, { Position = UDim2.fromScale(0.14, 0.32), Size = UDim2.fromScale(0.72, 0.16), BackgroundColor3 = Color3.fromRGB(235, 220, 185) }, ROUND)
 	for _, turn in { -35, 35 } do
@@ -170,7 +170,7 @@ DRAW.WarDrum = function(box, c) -- a drum seen from the side, two sticks crossed
 			Rotation = turn, BackgroundColor3 = Color3.fromRGB(120, 85, 50) }, ROUND)
 	end
 end
-DRAW.BoulderCatapult = function(box, c) -- a throwing arm on a frame, a boulder at its tip
+DRAW.tower_catapult = function(box, c) -- a throwing arm on a frame, a boulder at its tip
 	local wood = Color3.fromRGB(120, 85, 50)
 	frame(box, { Position = UDim2.fromScale(0.12, 0.76), Size = UDim2.fromScale(0.76, 0.12), BackgroundColor3 = wood }, SOFT)
 	frame(box, { Position = UDim2.fromScale(0.44, 0.44), Size = UDim2.fromScale(0.1, 0.36), BackgroundColor3 = wood })
@@ -178,7 +178,7 @@ DRAW.BoulderCatapult = function(box, c) -- a throwing arm on a frame, a boulder 
 		Rotation = -32, BackgroundColor3 = wood:Lerp(Color3.new(1, 1, 1), 0.15) }, ROUND)
 	frame(box, { Position = UDim2.fromScale(0.62, 0.08), Size = UDim2.fromScale(0.28, 0.28), BackgroundColor3 = c }, ROUND)
 end
-DRAW.VenomBloom = function(box, c) -- a flower: four petals round a bulb, on a stalk
+DRAW.tower_venom = function(box, c) -- a flower: four petals round a bulb, on a stalk
 	frame(box, { Position = UDim2.fromScale(0.46, 0.5), Size = UDim2.fromScale(0.08, 0.42), BackgroundColor3 = Color3.fromRGB(70, 130, 55) })
 	for _, turn in { 0, 90, 45, 135 } do
 		frame(box, { Position = UDim2.fromScale(0.5, 0.34), Size = UDim2.fromScale(0.62, 0.2), AnchorPoint = Vector2.new(0.5, 0.5),
@@ -186,7 +186,7 @@ DRAW.VenomBloom = function(box, c) -- a flower: four petals round a bulb, on a s
 	end
 	frame(box, { Position = UDim2.fromScale(0.36, 0.2), Size = UDim2.fromScale(0.28, 0.28), BackgroundColor3 = c }, ROUND)
 end
-DRAW.ThornSower = function(box, c) -- three thorns fanned out of a low mound
+DRAW.tower_thorn = function(box, c) -- three thorns fanned out of a low mound
 	for _, turn in { -28, 0, 28 } do
 		frame(box, { Position = UDim2.fromScale(0.5 + turn * 0.006, 0.42), Size = UDim2.fromScale(0.1, 0.56), AnchorPoint = Vector2.new(0.5, 0.5),
 			Rotation = turn, BackgroundColor3 = c }, ROUND)

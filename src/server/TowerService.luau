@@ -1079,6 +1079,15 @@ function TowerService.Upgrade(_player, model, branchId)
 	model:SetAttribute("Spent", t.spent)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	setLevelLabel(model, t.level)
+	-- a branch you can tell from the run camera while both branches still wear the same level 3 model: a flat slate
+	-- rim round the foot in the branch's colour (the Oak Barricade has a look per branch)
+	if branching and not t.wall and not (BRANCH_LOOKS[t.type] and BRANCH_LOOKS[t.type][branchId]) then
+		local radius = (FOOT[t.type] or 2.5) + 0.9
+		newPart(model, { Name = "BranchRim", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.3, radius * 2, radius * 2),
+			CFrame = CFrame.new(t.position + Vector3.new(0, 0.12, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+			Color = Config.TowerBranch(t.type, branchId).Color, Material = Enum.Material.Slate, CanCollide = false,
+			CanQuery = false, CastShadow = false })
+	end
 	local base = model.PrimaryPart
 	local name, height, muzzle = lookFor(t.type, t.level, t.branch)
 	local oldLook = model:FindFirstChild("Look")
@@ -1939,8 +1948,10 @@ local function shoot(t, now, model)
 		end
 	elseif t.type == "BoulderCatapult" then
 		-- aimed at where the target will be when the boulder lands (its walk for Flight seconds, slows counted as now)
-		local flight = stats.Flight or 1.1
-		local lead = first.distance and EnemyService.PathPoint(first.distance + EnemyService.SpeedOf(first) * flight) or first.position
+		-- (Flight is game time: on 2x speed the boulder flies twice as fast, so it still lands where it was aimed)
+		local gameFlight = stats.Flight or 1.1
+		local lead = first.distance and EnemyService.PathPoint(first.distance + EnemyService.SpeedOf(first) * gameFlight) or first.position
+		local flight = gameFlight / math.max(Clock.scale, 0.25)
 		local count = stats.Boulders or 1
 		for i = 1, count do
 			local spot = lead

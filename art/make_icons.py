@@ -10,6 +10,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "icons")
+MODEL = os.environ.get("CODEX_MODEL", "gpt-6.2-sol")
+EFFORT = os.environ.get("CODEX_EFFORT", "medium")
 
 STYLE = ("Painted fantasy game icon in a warm, friendly style for kids: soft painterly shading, bold readable "
          "silhouette, light from the top-left with a gentle rim light, palette of dark wood (#46301E), brass "
@@ -38,6 +40,18 @@ ICONS = {
     "tower_frost": "a tall pale-blue ice crystal on a frosty stone base, accent frost blue",
     "tower_storm": "a dark stone obelisk with a crackling purple orb on top, accent storm purple",
     "tower_ballista": "a wooden ballista loaded with a big bolt, brass fittings",
+    # the loadout batch (2026-12-18): income, aura, siege, poison and road-trap defenders
+    "tower_manawell": "a small round stone well with a little dark-wood roof on two posts and a brass crank, filled to "
+                      "the brim with glowing violet mana that rises as a few soft light motes, accent mana violet (#AA96FF)",
+    "tower_wardrum": "a big war drum of dark wood with a cream hide skin and brass rivets on a low wooden stand, two "
+                     "drumsticks crossed on top and a small red pennant on a pole behind it, accent warm red",
+    "tower_catapult": "a sturdy wooden siege catapult on four small wooden wheels with a long throwing arm pulled back, "
+                      "one big round grey boulder in its scoop, brass fittings, rope windings",
+    "tower_venom": "a big fantasy plant in a round wooden planter with brass bands: a fat closed bulb flower, purple "
+                   "outside and bright green inside its puckered mouth, one glowing green drop hanging from it, two "
+                   "broad leaves, accent poison green (#7CD64A)",
+    "tower_thorn": "a wooden seed thrower: a stout barrel base with brass bands and a short wooden arm ending in a "
+                   "scoop that is heaped with dark green spiky bramble balls, one bramble ball lying beside it, accent nature green",
     "tower_barricade": "a short square wall of stacked oak logs between two thick wooden posts with iron bands and "
                        "sharpened pencil tops, a round wooden shield with a polished brass rim and boss in the middle "
                        "(the Oak Barricade's level 2 look), accent oak brown",
@@ -109,11 +123,16 @@ def main():
         prompt = (STYLE + ICONS[name] + f". Use your image generation tool and save the image as {name}.png in the "
                   "current folder. Reply only with the file path.")
         try:
-            subprocess.run([codex, "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", prompt],
-                           cwd=OUT, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=900)
+            # (the model is named in every log: CLAUDE.md)
+            # (the prompt on stdin, like art/tripo/pipeline.py: as an argument this Codex waited 15 minutes, 2026-12-18)
+            r = subprocess.run([codex, "exec", "-m", MODEL, "-c", f"model_reasoning_effort={EFFORT}", "--skip-git-repo-check",
+                                "--sandbox", "workspace-write", "-C", OUT, "-"], input=prompt,
+                               cwd=OUT, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=900)
+            if not os.path.exists(target):
+                print((r.stdout or "")[-600:], (r.stderr or "")[-600:], flush=True)
         except subprocess.TimeoutExpired:
             pass
-        print("made" if os.path.exists(target) else "FAILED", name, flush=True)
+        print("made" if os.path.exists(target) else "FAILED", name, "(" + MODEL + ", " + EFFORT + ")", flush=True)
 
 
 if __name__ == "__main__":

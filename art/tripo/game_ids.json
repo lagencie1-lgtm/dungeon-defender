@@ -1234,5 +1234,29 @@
  "gear_greave_suncrest": {
   "paint": "126668760936533",
   "model": "102460108250192"
+ },
+ "raid_goblin_warlord": {
+  "paint": "115983188901660",
+  "model": "98168029749449"
+ },
+ "raid_forge_colossus": {
+  "paint": "106716002191535",
+  "model": "109926339539377"
+ },
+ "raid_prism_matriarch": {
+  "paint": "80826886551709",
+  "model": "125297930773588"
+ },
+ "raid_tempest_wyrm": {
+  "paint": "98612018850781",
+  "model": "86081004499508"
+ },
+ "raid_bone_tyrant": {
+  "paint": "88022509342212",
+  "model": "72652954318755"
+ },
+ "raid_seal": {
+  "paint": "97194792997844",
+  "model": "109216545839395"
  }
 }

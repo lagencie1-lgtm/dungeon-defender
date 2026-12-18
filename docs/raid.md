@@ -75,3 +75,17 @@ In order of what a player sees first:
   two-player live test of the Seals (both heroes, the 6 s window).
 - Tune after real play: Raid.Health, Raid.BossHealth, Seals.Window. The test bot can't play the Seals, so a full
   bot raid run will lose; that is expected.
+
+## Making the raid art (Lemp 2026-12-17: "use codex and tripo for the new bosses")
+Codex paints only (Sol 6.2, medium); Claude judges every step blind. Tripo: account 2 (`tripo2`) first. One Codex job
+at a time. Plan, about 9 Codex calls (15 at most with 2 repaints per piece):
+1. `python art/tripo/pipeline.py concepts raid_goblin_warlord raid_forge_colossus raid_prism_matriarch raid_tempest_wyrm raid_bone_tyrant raid_seal`
+   (1 call, a 3x2 sheet cropped into each `<id>/hero.png`). Claude checks each concept; a weak one gets one repaint
+   alone (`pipeline.py hero <id>`).
+2. `python art/tripo/pipeline.py views <id>` for each passed concept (6 calls), then Tripo multiview per model.
+3. `python art/tripo/pipeline.py post <id> <glb> tripo`: renders only; Claude scores them blind (the Codex judge only
+   with `CODEX_JUDGE=1`). Rig like the map bosses.
+4. `python art/tripo/pipeline.py flat raid_items` and `flat raid_banners` (2 calls): chest picture, shield texture,
+   2 capes, 5 banners, in `art/tripo/_flat/<sheet>/`.
+5. Upload (only on Lemp's typed go), wire ids (`game_upload.py wire`), then the small hookups for shield, banners and
+   capes.

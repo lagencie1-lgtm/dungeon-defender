@@ -77,6 +77,15 @@ Art.Icons = {
 	hero_hunter = "77953179182389",
 	hero_mage = "99257200114899",
 	hero_engineer = "124423861529707",
+	chest_raid = "124090883132784",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_shield = "103277729864340",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	cape_raid = "88594258178211",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	cape_raid_legend = "96243591118146",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_kingscourt = "125035616299870",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_golemforge = "123837985843426",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_queenshall = "106184959657073",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_rocseyrie = "77534954405907",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_bonevault = "140171893078153",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
 }
 
 -- 3D models built in Blender (art/blender), uploaded by scripts/upload_models.py
@@ -456,6 +465,12 @@ Art.Models = {
 	gear_amulet_suncrest = "109879761549520",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	gear_boot_suncrest = "130747743623997",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	gear_cuisse_suncrest = "80937163533642",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	raid_goblin_warlord = "98168029749449",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_forge_colossus = "109926339539377",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_prism_matriarch = "125297930773588",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_tempest_wyrm = "86081004499508",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_bone_tyrant = "72652954318755",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_seal = "109216545839395",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -923,6 +938,12 @@ Art.Textures = {
 	paint_gear_amulet_suncrest = "91037799430149",   -- (2026-12-08: the Tripo model's paint)
 	paint_gear_boot_suncrest = "131001356582236",   -- (2026-12-08: the Tripo model's paint)
 	paint_gear_cuisse_suncrest = "103574718102138",   -- (2026-12-08: the Tripo model's paint)
+	paint_raid_goblin_warlord = "115983188901660",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_forge_colossus = "106716002191535",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_prism_matriarch = "80826886551709",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_tempest_wyrm = "98612018850781",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_bone_tyrant = "88022509342212",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_seal = "97194792997844",   -- (2026-12-18: the raid Tripo model's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

@@ -23,6 +23,7 @@ local function goblinMesh(model, body, stats)
 	-- (a raid boss's own model, once uploaded; until then the model it was cloned from: Config raidBoss)
 	local own = stats.OwnModel
 	local template = own and (ArtService.Model(own .. "_rigged") or ArtService.Model(own)) or nil
+	local ownLook = template ~= nil -- (its own painted model keeps its colours: the Raid Seal's stone was tinted gold)
 	template = template or ArtService.Model(base .. "_rigged") or ArtService.Model(base)
 	if not template then
 		return nil
@@ -52,7 +53,7 @@ local function goblinMesh(model, body, stats)
 		elseif part.Name == "Body" and not template:FindFirstChild(SKIN_MARKER) then
 			-- an image-to-3D model has its colours painted in: the plain kind keeps them, the variants
 			-- (Runner, Brute, Loot Goblin...) get a tint of their own colour over the whole model
-			local plain = stats.Model ~= nil or PLAIN_KIND[stats.DisplayName or "Goblin"] -- the one the model was painted as
+			local plain = stats.Model ~= nil or ownLook or PLAIN_KIND[stats.DisplayName or "Goblin"] -- the one the model was painted as
 			part.Color = plain and Color3.new(1, 1, 1) or Color3.new(1, 1, 1):Lerp(stats.Color, 0.55)
 			skin.painted = skin.painted or {}
 			skin.painted[part] = part.Color -- its own tint, to come back to after freeze / burn colours

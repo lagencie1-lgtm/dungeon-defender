@@ -19,6 +19,7 @@ local ShopLooks = require(script.Parent.ShopLooks)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Mastery = require(ReplicatedStorage.Shared.Mastery)
+local Art = require(ReplicatedStorage.Shared.Art)
 local MarketplaceService = game:GetService("MarketplaceService")
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
@@ -776,6 +777,22 @@ for i, mode in Config.Modes do
 			or mode.Short or mode.Text, TextWrapped = true,
 		TextScaled = false, TextSize = 20, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM,
 		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22, Parent = b })
+	if mode.Raid then
+		-- this week's painted raid banner behind the card's words (once uploaded: raid_banner_<raid id>), darkened so
+		-- the text reads
+		local bannerName = "raid_banner_" .. require(ReplicatedStorage.Shared.Raid).ThisWeek().Id
+		local banner = make("ImageLabel", { Name = "RaidBanner", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+			ScaleType = Enum.ScaleType.Crop, ImageColor3 = Color3.fromRGB(120, 110, 100), ImageTransparency = 0.15,
+			ZIndex = 21, Parent = b }, { corner(10) })
+		local function showBanner()
+			banner.Image = Art.Image(bannerName) or ""
+		end
+		showBanner()
+		local images = ReplicatedStorage:FindFirstChild("ArtImages")
+		if images then
+			images:GetAttributeChangedSignal(string.lower(bannerName)):Connect(showBanner)
+		end
+	end
 	b.Activated:Connect(function()
 		Remotes.PickMode:FireServer(mode.Id)
 	end)

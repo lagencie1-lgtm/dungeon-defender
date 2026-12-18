@@ -186,6 +186,13 @@ Art.Models = {
 	keep_forge = "123892425710102",
 	hub_training_dummy = "99649754151446",   -- (2026-12-16: the Training Knight, Tripo account 1 text-to-model, art/tripo/training_dummy)
 	keep_smith = "103791984289933",   -- (2026-12-17: the Outpost blacksmith, Tripo account 1 text-to-model, art/tripo/keep_smith)
+	-- the five bosses' own weapons (Items.WeaponTypes Model; Tripo, art/tripo/items.py; Lemp 2026-12-18 card: "All 5
+	-- boss weapons"): not uploaded yet, the plain sword of their look shows until then
+	gear_boss_kingscleaver = "",
+	gear_boss_cindermaul = "",
+	gear_boss_nightglass = "",
+	gear_boss_stormcaller = "",
+	gear_boss_gravelight = "",
 	keep_chest = "109768702355772",
 	keep_beacon = "116605308399964",
 	keep_watchtower = "78800391689943",

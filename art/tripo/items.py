@@ -249,6 +249,36 @@ for kind, what, brief, h in [
     add(f"gear_{kind}", group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + pose, height=h, new=True,
         style_refs=GEAR_STYLE, live=[os.path.join(BL, "gear.py"), "{fbx}", kind])
 
+# --- all five boss weapons (blind check 2026-12-18: chase loot for every map; Lemp's card: "All 5 boss weapons").
+# Items.WeaponTypes Model; the Swordmaster holds the model once Art.Models has its id, the plain sword of its look
+# until then. Twin weapons: one blade is modelled, the hero holds two. ---
+for id, what, brief, h in [
+    ("gear_boss_kingscleaver", "the King's Cleaver, the Goblin King's own two-handed cleaver",
+     "A huge crude goblin-king cleaver: a long grip wrapped in red cloth and rope, a pommel shaped like a small gold "
+     "crown, a heavy wide chopping blade of dark iron with a squared-off notched tip, big riveted iron patches, a row "
+     "of three goblin-tooth spikes along the back edge and a GLOWING crack-shaped rune near the edge.", 6.6),
+    ("gear_boss_cindermaul", "the Cinder Maul, the Molten Golem's own two-handed maul",
+     "A huge two-handed war maul: a long dark iron haft wrapped in scorched leather, a massive blocky head of black "
+     "volcanic rock bound with hammered copper bands, GLOWING molten cracks running through the rock, and a small "
+     "copper spike on top.", 6.6),
+    ("gear_boss_nightglass", "one of the Nightglass Blades, the Shadow Queen's own twin daggers",
+     "A short elegant curved blade of dark violet crystal glass: a slim grip wrapped in black silk, a small silver "
+     "crescent-moon guard, the see-through dark crystal blade with a GLOWING thin line of light along its edge and a "
+     "tiny star-shaped crystal as the pommel.", 3.4),
+    ("gear_boss_stormcaller", "the Stormcaller Blade, the Storm Roc's own longsword",
+     "A storm-forged longsword: dark slate-blue leather grip wound with thin brass wire, a pommel shaped like a curled "
+     "roc talon holding a small storm crystal, a crossguard of two swept-back brass FEATHER WINGS, a broad steel blade "
+     "with a jagged lightning-bolt shaped GLOWING inlay running down its middle and a few small cloud-white feathers "
+     "tied below the guard.", 4.6),
+    ("gear_boss_gravelight", "the Gravelight Greatblade, the Bone King's own two-handed greatsword",
+     "A huge two-handed crypt greatsword: a long grip of dark wood bound with old ivory bone rings, a small horned skull "
+     "as the pommel, a wide crossguard made of two curved RIB BONES capped in dull gold, a very wide dark-iron blade "
+     "with a small iron LANTERN CAGE set into its base just above the guard holding a GLOWING flame, and a thin GLOWING "
+     "line of grave runes down the blade.", 6.6),
+]:
+    add(id, group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + "standing upright with the handle at the bottom.",
+        height=h, new=True, style_refs=GEAR_STYLE)
+
 # --- faction gear sets (Lemp 2026-12-07: "build a lot more gear ... for all the skins"): one set per GearLooks.Sets
 # faction, 8 pieces each. Codex paints one set sheet per faction (art/tripo/sets/<Set>/sheet.png), each piece is cut
 # from it as that piece's painting (hero.png), then Tripo models it and gear_finish.py makes it game-ready ---

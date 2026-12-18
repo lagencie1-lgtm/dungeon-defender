@@ -27,8 +27,9 @@ DL = {'Normal': 3, 'Hard': 9, 'Insane': 16}
 LUCK = {'Normal': 1, 'Hard': 1.8, 'Insane': 3.2}
 DROPS = {'Normal': 1, 'Hard': 1.2, 'Insane': 1.5}
 FILL = {'Normal': 2, 'Hard': 3, 'Insane': 4, 'Mythic': 4}
-MAPL = {'Forest': 0, 'Magma': 6, 'Caves': 10}
-BOSS = {'Forest': 'GoblinKing', 'Magma': 'MoltenGolem', 'Caves': 'ShadowQueen'}
+MAPL = {'Forest': 0, 'Magma': 6, 'Caves': 10, 'Storm': 14, 'Crypt': 18}
+BOSS = {'Forest': 'GoblinKing', 'Magma': 'MoltenGolem', 'Caves': 'ShadowQueen', 'Storm': 'StormRoc',
+        'Crypt': 'BoneKing'}
 MYTHIC_LEVEL, MYTHIC_LUCK = 8, 0.5
 
 # --- the new numbers (keep in step with src/shared/Loot.luau) ---
@@ -41,7 +42,9 @@ AWAKEN_STEPS = 3
 # the slot of each named Legendary (Loot.Named)
 NAMED_SLOT = {('Forest', 'Normal'): 'Boots', ('Forest', 'Hard'): 'Trinket', ('Forest', 'Insane'): 'Weapon',
               ('Magma', 'Normal'): 'Boots', ('Magma', 'Hard'): 'Armor', ('Magma', 'Insane'): 'Weapon',
-              ('Caves', 'Normal'): 'Helmet', ('Caves', 'Hard'): 'Armor', ('Caves', 'Insane'): 'Weapon'}
+              ('Caves', 'Normal'): 'Helmet', ('Caves', 'Hard'): 'Armor', ('Caves', 'Insane'): 'Weapon',
+              ('Storm', 'Normal'): 'Helmet', ('Storm', 'Hard'): 'Trinket', ('Storm', 'Insane'): 'Weapon',
+              ('Crypt', 'Normal'): 'Boots', ('Crypt', 'Hard'): 'Helmet', ('Crypt', 'Insane'): 'Weapon'}
 METER, BOSS_LUCK = 8, 0.08  # Config.BossRewards (unchanged)
 
 WAVES = [(1, 8, 0, 0, 1), (2, 14, 0, 0, 0), (3, 16, 0, 1, 0), (4, 15, 2, 0, 0), (5, 24, 0, 0, 0), (6, 20, 4, 1, 0),
@@ -188,10 +191,11 @@ def summarize(out, steps, label, check=True):
 
 if __name__ == '__main__':
     random.seed(1)
-    climb = [(m, d, 0) for d in ('Normal', 'Hard', 'Insane') for m in ('Forest', 'Magma', 'Caves') for _ in range(5)]
+    maps = ('Forest', 'Magma', 'Caves', 'Storm', 'Crypt')
+    climb = [(m, d, 0) for d in ('Normal', 'Hard', 'Insane') for m in maps for _ in range(4)]
     for t in range(1, 4):
-        climb += [(m, 'Insane', t) for m in ('Forest', 'Magma', 'Caves', 'Forest', 'Magma')]
-    ok = summarize(ladder(climb), climb, 'Climb: 5 runs per map and difficulty, then Mythic 1-3 (60 runs)')
+        climb += [(m, 'Insane', t) for m in maps]
+    ok = summarize(ladder(climb), climb, 'Climb: 4 runs per map and difficulty on all 5 maps, then Mythic 1-3 (75 runs)')
     stay = [('Forest', 'Normal', 0)] * 30
     summarize(ladder(stay), stay, 'Stays on Forest Normal (30 runs, for comparison: not part of the check)')
     print('\nCHECK', 'PASS' if ok else 'FAIL')

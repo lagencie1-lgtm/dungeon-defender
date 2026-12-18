@@ -65,10 +65,29 @@ Loot.Named = {
 	Starshard = { Name = "Starshard Blades", Slot = "Weapon", Base = "TwinBlades", Map = "CrystalCaves", Difficulty = "Insane",
 		Stats = { "Power", "Command", "Crit" }, Color = Color3.fromRGB(200, 170, 255),
 		Perk = { Kind = "Chain", Count = 4, Targets = 2, Share = 0.5 }, Text = "Every 4th hit jumps to 2 more enemies" },
+	-- Maps 4 and 5 (blind check 2026-12-18: they had no chase loot)
+	Gustguard = { Name = "Gustguard Helm", Slot = "Helmet", Base = "Helm", Map = "StormspireCliffs", Difficulty = "Normal",
+		Stats = { "Command", "Crit", "Power" }, Color = Color3.fromRGB(150, 200, 240),
+		Perk = { Kind = "Pulse", Every = 5, Share = 0.5, Radius = 7 }, Text = "Every 5 s a hit sends out a gust that hurts the enemies around" },
+	Thunderbound = { Name = "Thunderbound Ring", Slot = "Trinket", Base = "Ring", Map = "StormspireCliffs", Difficulty = "Hard",
+		Stats = { "GoldFind", "Crit", "Power" }, Color = Color3.fromRGB(120, 170, 255),
+		Perk = { Kind = "Chain", Count = 5, Targets = 2, Share = 0.4 }, Text = "Every 5th hit jumps as lightning to 2 more enemies" },
+	Skyrender = { Name = "Skyrender Greatsword", Slot = "Weapon", Base = "Greatsword", Map = "StormspireCliffs", Difficulty = "Insane",
+		Stats = { "Power", "Crit", "Engineering" }, Color = Color3.fromRGB(110, 150, 255),
+		Perk = { Kind = "Blast", Share = 0.5, Radius = 7 }, Text = "Critical hits call thunder down on the enemies around" },
+	Gravedust = { Name = "Gravedust Sandals", Slot = "Boots", Base = "Sandals", Map = "SunkenCrypt", Difficulty = "Normal",
+		Stats = { "Crit", "Command", "Power" }, Color = Color3.fromRGB(200, 210, 170),
+		Perk = { Kind = "Root", Every = 3.5, Time = 0.8 }, Text = "Every 3.5 s a hit makes bony hands grab the enemy" },
+	Lichward = { Name = "Lichward Crown", Slot = "Helmet", Base = "Crown", Map = "SunkenCrypt", Difficulty = "Hard",
+		Stats = { "Command", "Engineering", "Power" }, Color = Color3.fromRGB(130, 230, 210),
+		Perk = { Kind = "Echo", Count = 5, Share = 0.6 }, Text = "Every 5th hit, a ghost blade strikes again" },
+	Souldrinker = { Name = "Souldrinker Blades", Slot = "Weapon", Base = "TwinBlades", Map = "SunkenCrypt", Difficulty = "Insane",
+		Stats = { "Power", "Command", "Crit" }, Color = Color3.fromRGB(110, 240, 200),
+		Perk = { Kind = "Leech", Heal = 0.04 }, Text = "Your hero's kills drink a little health back" },
 }
 -- the book's order: map by map, easiest first
 Loot.NamedOrder = { "Bramblehide", "Hollowbark", "Wildheart", "Cinderstep", "Forgeheart", "Magmaw", "Glimmerhood",
-	"Echoplate", "Starshard" }
+	"Echoplate", "Starshard", "Gustguard", "Thunderbound", "Skyrender", "Gravedust", "Lichward", "Souldrinker" }
 
 -- the named Legendary of a map and difficulty (nil: none, e.g. Easy)
 function Loot.NamedFor(mapId, difficultyId)
@@ -120,6 +139,14 @@ function Loot.BossWeaponValue(weapon, key, awaken)
 		return weapon.Quake.Slow - 0.05 * awaken -- 65% down to 50% speed
 	elseif key == "MarkBonus" then
 		return weapon.Mark.Bonus + 0.05 * awaken -- 25% up to 40%
+	elseif key == "SkyboltEvery" then
+		return weapon.Skybolt.Every - 0.3 * awaken -- 3 down to 2.1 s
+	elseif key == "SkyboltShare" then
+		return weapon.Skybolt.Share + 0.1 * awaken -- 60% up to 90% of the hit
+	elseif key == "GravelightRadius" then
+		return weapon.Gravelight.Radius + 2 * awaken -- 12 up to 18 studs
+	elseif key == "GravelightTime" then
+		return weapon.Gravelight.Time + 0.5 * awaken -- 3 up to 4.5 s
 	end
 	return nil
 end
@@ -151,8 +178,9 @@ function Loot.SourceText(id)
 end
 
 -- each boss's map (its weapon drops there)
-Loot.BossMaps = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves" }
-Loot.BossOrder = { "GoblinKing", "MoltenGolem", "ShadowQueen" }
+Loot.BossMaps = { GoblinKing = "CursedForest", MoltenGolem = "MagmaFortress", ShadowQueen = "CrystalCaves",
+	StormRoc = "StormspireCliffs", BoneKing = "SunkenCrypt" }
+Loot.BossOrder = { "GoblinKing", "MoltenGolem", "ShadowQueen", "StormRoc", "BoneKing" }
 function Loot.BossSource(bossName)
 	local map = Config.Maps[Loot.BossMaps[bossName] or ""]
 	return (map and map.Name or "Its map") .. ": first boss win, then every full boss meter"

@@ -156,6 +156,7 @@ add("keep_smith", group="hub", kind="monster", what="the Outpost blacksmith, a f
 RAID_VIEW_NOTES = {
     "raid_goblin_warlord": "- make the plume a solid sculpted crest; the war banner is a thick short standard fixed flat to his back\n",
     "raid_forge_colossus": "- no smoke: each chimney ends in a solid glowing cap; the chains are thick and fixed flat to the belt\n",
+    "raid_prism_matriarch": "- the crystals of her crown are clearly CYAN-BLUE (not the purple of her stone body), so the crown reads from above\n",
     "raid_bone_tyrant": "- the rib cage is closed by an armoured chest plate; the green chains are thick and joined to his wrists\n",
 }
 # --- Raid of the Week bosses (Lemp 2026-12-16, card: "brand-new raid bosses"; docs/raid.md). Each takes its map boss's
@@ -182,12 +183,13 @@ for id, what, brief, rig, h in [
      "stone shoulders, thick arms with big crystal-tipped hands, a wide heavy flared skirt of stone and crystal reaching "
      "the ground. Mysterious, chunky, kid-friendly menace. " + POSE, "biped", 12.0),
     ("raid_tempest_wyrm", "the Tempest Wyrm, the flying raid boss of the Stormspire Cliffs",
-     # (round 2: open wing membranes and a loose bolt tail would break in 3D)
-     "A great chunky flying storm dragon: a thick slate-blue armoured body with a pale belly, a horned head with a mane "
-     "of solid glowing electric-blue crystals, big THICK SOLID wings (no holes, no see-through parts) of dark storm-blue "
-     "leather with glowing lightning lines painted ON them, four clawed legs with golden talons, a thick tail ending in a "
-     "solid spade-shaped crystal blade firmly joined to the tail, glowing electric-blue eyes. Majestic, kid-friendly "
-     "menace. " + WINGS, "avian", 15.0),
+     # (round 3, 2026-12-18: round 2 read as a friendly ICE dragon, crystals like the Matriarch's, thin wing sheets)
+     "A fierce chunky STORM dragon (not ice, no crystals): a thick slate-blue armoured body with a pale belly, a horned "
+     "head with a mean scowling brow and glowing electric-blue eyes, a row of THICK yellow-white lightning-bolt shaped "
+     "fins down its neck, back and tail, big wings with THICK rounded edges and solid dark storm-blue membranes (no "
+     "holes) with glowing yellow-white lightning lines painted on them, four clawed legs with golden talons, a thick tail "
+     "ending in a solid lightning-bolt shaped fin firmly joined to it. Menacing boss, still kid-friendly. " + WINGS,
+     "avian", 15.0),
     ("raid_bone_tyrant", "the Bone Tyrant, the raid boss of the Sunken Crypt",
      "A giant armoured skeleton tyrant, bigger than the Bone King: thick ivory bones, a horned skull with glowing "
      "teal-green eyes, a heavy jagged dark-iron crown, a rib cage armoured with dull gold and dark iron plates, a "

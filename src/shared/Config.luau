@@ -1245,6 +1245,11 @@ Config.BossRewards = {
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	-- Maps 4 and 5 (blind check 2026-12-18: they had no chase loot)
+	StormRoc = { Item = "Stormcaller", They = "It", Them = "it", Rarity = 5, Stats = { "Power", "Crit", "Engineering" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	BoneKing = { Item = "GravelightBlade", Rarity = 5, Stats = { "Command", "Power", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
 
 -- Reasons to come back (Lemp 2026-11-23: "increase the player return rate"). All of it is earned by playing.

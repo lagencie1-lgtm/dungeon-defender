@@ -236,6 +236,23 @@ for kind, what, brief, h in [
     add(f"gear_{kind}", group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + pose, height=h, new=True,
         style_refs=GEAR_STYLE, live=[os.path.join(BL, "gear.py"), "{fbx}", kind])
 
+# --- boss weapons of Maps 4 and 5 (blind check 2026-12-18: chase loot for every map). Items.WeaponTypes Model; the
+# Swordmaster holds the model once Art.Models has its id, the plain sword of its look until then ---
+for id, what, brief, h in [
+    ("gear_boss_stormcaller", "the Stormcaller Blade, the Storm Roc's own longsword",
+     "A storm-forged longsword: dark slate-blue leather grip wound with thin brass wire, a pommel shaped like a curled "
+     "roc talon holding a small storm crystal, a crossguard of two swept-back brass FEATHER WINGS, a broad steel blade "
+     "with a jagged lightning-bolt shaped GLOWING inlay running down its middle and a few small cloud-white feathers "
+     "tied below the guard.", 4.6),
+    ("gear_boss_gravelight", "the Gravelight Greatblade, the Bone King's own two-handed greatsword",
+     "A huge two-handed crypt greatsword: a long grip of dark wood bound with old ivory bone rings, a small horned skull "
+     "as the pommel, a wide crossguard made of two curved RIB BONES capped in dull gold, a very wide dark-iron blade "
+     "with a small iron LANTERN CAGE set into its base just above the guard holding a GLOWING flame, and a thin GLOWING "
+     "line of grave runes down the blade.", 6.6),
+]:
+    add(id, group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + "standing upright with the handle at the bottom.",
+        height=h, new=True, style_refs=GEAR_STYLE)
+
 # --- faction gear sets (Lemp 2026-12-07: "build a lot more gear ... for all the skins"): one set per GearLooks.Sets
 # faction, 8 pieces each. Codex paints one set sheet per faction (art/tripo/sets/<Set>/sheet.png), each piece is cut
 # from it as that piece's painting (hero.png), then Tripo models it and gear_finish.py makes it game-ready ---

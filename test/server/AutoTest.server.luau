@@ -1284,7 +1284,8 @@ end)
 step("golem and queen rewards", function()
 	local profile = DataService.Get(player)
 	profile.BossFirst, profile.BossMeter = profile.BossFirst or {}, profile.BossMeter or {}
-	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades" } do
+	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades", StormRoc = "Stormcaller",
+		BoneKing = "GravelightBlade" } do
 		profile.BossFirst[bossName] = nil
 		profile.BossMeter[bossName] = nil
 		for i = #profile.Items, 1, -1 do
@@ -1299,6 +1300,36 @@ step("golem and queen rewards", function()
 			item.stats.Engineering, item.stats.Crit, "meter max", player:GetAttribute("BossMeterMax_" .. bossName))
 		assert(#profile.Items == count + 1 and item.base == base, "the first win against " .. bossName .. " didn't give " .. base)
 	end
+end)
+
+-- chase loot on every map (blind check 2026-12-18: Maps 4 and 5 had none): each map's final boss carries its own
+-- weapon, and each map has a named Legendary on Normal, Hard and Insane in the Legends book
+step("chase loot on every map", function()
+	local Shared = game:GetService("ReplicatedStorage").Shared
+	local Loot = require(Shared.Loot)
+	local Items = require(Shared.Items)
+	for _, mapId in Config.MapOrder do
+		for _, difficultyId in Loot.HuntDifficulties do
+			assert(Loot.NamedFor(mapId, difficultyId), mapId .. " " .. difficultyId .. " has no named Legendary")
+		end
+		local bossName = nil
+		for _, wave in Config.Maps[mapId].Waves do
+			for _, group in ipairs(wave) do
+				if Config.Enemies[group.Enemy] and Config.Enemies[group.Enemy].Boss then
+					bossName = group.Enemy
+				end
+			end
+		end
+		assert(bossName, mapId .. " has no boss")
+		local reward = Config.BossRewards[bossName]
+		assert(reward and Items.WeaponTypes[reward.Item] and Items.WeaponLooks[reward.Item], bossName .. " carries no weapon")
+		assert(Loot.BossMaps[bossName] == mapId and table.find(Loot.BossOrder, bossName), bossName .. " is not in the book")
+	end
+	for _, id in Loot.NamedOrder do
+		local n = Loot.Named[id]
+		assert(Items.WeaponTypes[n.Base] or table.find(Items.ArmorNames[n.Slot] or {}, n.Base), id .. ": unknown base " .. n.Base)
+	end
+	log("chase loot:", #Loot.NamedOrder, "named Legendaries,", #Loot.BossOrder, "boss weapons")
 end)
 
 -- a run on a map with one Ranger beside the path (for the boss job tests)

@@ -47,11 +47,23 @@ Items.WeaponTypes = {
 	NightglassBlades = { Name = "Nightglass Blades", Short = "marks for defenders", Damage = 0.6, Cooldown = 0.25, Range = 9, Targets = 1,
 		Mark = { Time = 3, Bonus = 0.25 },
 		Text = "Shadow mark: enemies you hit take 25% more damage from your defenders for 3 s" },
+	-- the Storm Roc's (Stormspire Cliffs, map 4, Config.BossRewards): Skybolt = every Every seconds a hit calls lightning
+	-- down on up to Targets enemies within Radius of the one you hit, flyers first, for Share of the hit (the hero's
+	-- answer to the Thunder Rocs that fly out of the walls' and the Flame Cannon's reach)
+	-- Model: its own Tripo model (art/tripo/items.py), shown once Art.Models has an id; until then the plain sword
+	Stormcaller = { Name = "Stormcaller Blade", Short = "strikes flyers", Model = "gear_boss_stormcaller", Damage = 1.05, Cooldown = 0.5, Range = 11, Targets = 3,
+		Skybolt = { Every = 3, Radius = 18, Targets = 2, Share = 0.6 },
+		Text = "Skybolt: every 3 s a hit calls lightning on 2 more enemies, flyers first" },
+	-- the Bone King's (Sunken Crypt, map 5, Config.BossRewards): Gravelight = every hit lights up the veiled enemies
+	-- within Radius for Time seconds, so every defender can aim at them (a Hex Lantern you carry)
+	GravelightBlade = { Name = "Gravelight Greatblade", Short = "reveals veiled", Model = "gear_boss_gravelight", Damage = 1.6, Cooldown = 0.8, Range = 13, Targets = 5,
+		Gravelight = { Radius = 12, Time = 3 },
+		Text = "Grave light: your hits show veiled enemies near them to your defenders for 3 s" },
 }
 Items.WeaponTypeOrder = { "Longsword", "Greatsword", "TwinBlades" }
 -- how each weapon is drawn in the Swordmaster's hand: Long, Great or Twin (both hands)
 Items.WeaponLooks = { Longsword = "Long", Greatsword = "Great", TwinBlades = "Twin", KingsCleaver = "Great",
-	CinderMaul = "Great", NightglassBlades = "Twin" }
+	CinderMaul = "Great", NightglassBlades = "Twin", Stormcaller = "Long", GravelightBlade = "Great" }
 Items.ArmorNames = { Helmet = { "Helm", "Hood", "Crown" }, Armor = { "Chestplate", "Tunic", "Mail" },
 	Boots = { "Boots", "Sandals", "Greaves" }, Trinket = { "Amulet", "Ring", "Charm" } }
 

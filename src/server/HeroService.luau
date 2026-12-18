@@ -211,9 +211,13 @@ local function damageFor(player, base)
 end
 
 local nextQuake = {} -- [player] = when the Cinder Maul can shake the ground again
+local nextSkybolt = {} -- [player] = when the Stormcaller Blade can call lightning again
+local nextGravelight = {} -- [player] = when the Gravelight Greatblade's ring may show again
 local perkClock = {} -- [player] = { [perk kind] = when it can fire again, Hits = hit count }
 Players.PlayerRemoving:Connect(function(player)
 	nextQuake[player] = nil
+	nextSkybolt[player] = nil
+	nextGravelight[player] = nil
 	perkClock[player] = nil
 end)
 
@@ -380,9 +384,57 @@ local function hit(player, enemy, base, knock)
 		enemy.markedUntil = Clock.now + mark.Time
 		enemy.markBonus = Loot.BossWeaponValue(weapon, "MarkBonus", awaken)
 	end
+	-- the Gravelight Greatblade (the Bone King's): every hit lights up the veiled enemies around it for the defenders
+	local gravelight = weapon and weapon.Gravelight
+	if gravelight and not enemy.stats.Dummy then
+		local radius = Loot.BossWeaponValue(weapon, "GravelightRadius", awaken)
+		local untilTime = Clock.now + Loot.BossWeaponValue(weapon, "GravelightTime", awaken)
+		local lit = 0
+		for _, e in EnemyService.InRange(enemy.position, radius) do
+			if e.stats.Veil and not e.dead then
+				e.shownUntil = math.max(e.shownUntil or 0, untilTime)
+				lit += 1
+			end
+		end
+		if lit > 0 and Clock.now >= (nextGravelight[player] or 0) then
+			-- (the ring at most every 2 s: 6A, effects rare and small)
+			nextGravelight[player] = Clock.now + 2
+			Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), radius, Color3.fromRGB(150, 240, 210), 0.3)
+		end
+	end
 	local damage, crit = damageFor(player, base)
 	if not enemy.stats.Dummy then
 		Telemetry.First(player, "FirstHeroHit")
+	end
+	-- the Stormcaller Blade (the Storm Roc's): now and then a hit calls lightning on more enemies, flyers first
+	local skybolt = weapon and weapon.Skybolt
+	if skybolt and Clock.now >= (nextSkybolt[player] or 0) then
+		nextSkybolt[player] = Clock.now + Loot.BossWeaponValue(weapon, "SkyboltEvery", awaken)
+		local share = Loot.BossWeaponValue(weapon, "SkyboltShare", awaken)
+		if enemy.stats.Dummy then
+			Effects.Text(enemy.position + Vector3.new(0, enemy.stats.Size * 1.3, 0), "Skybolt", Color3.fromRGB(170, 210, 255), 0.8)
+		else
+			local targets = {}
+			for _, e in EnemyService.InRange(enemy.position, skybolt.Radius) do
+				if e ~= enemy and not e.dead and not e.stats.Ward then
+					table.insert(targets, e)
+				end
+			end
+			-- flyers first (walls and the Flame Cannon can't touch them), then the nearest
+			table.sort(targets, function(a, b)
+				local fa, fb = a.stats.Flying == true, b.stats.Flying == true
+				if fa ~= fb then
+					return fa
+				end
+				return (a.position - enemy.position).Magnitude < (b.position - enemy.position).Magnitude
+			end)
+			for i = 1, math.min(skybolt.Targets, #targets) do
+				local e = targets[i]
+				local to = e.position + Vector3.new(0, e.stats.Size * 0.6, 0)
+				Effects.Lightning(to + Vector3.new(0, 14, 0), to, Color3.fromRGB(170, 210, 255))
+				EnemyService.Damage(e, damage * share, player, true, false, enemy.position)
+			end
+		end
 	end
 	local root = rootOf(player)
 	local wasAlive = not enemy.dead
@@ -1182,18 +1234,26 @@ local function giveWeapon(player, character)
 		end
 		return
 	elseif heroId == "Swordmaster" and not skin.Baguette then
-		local weaponLook = Items.WeaponLooks[player:GetAttribute("WeaponType") or "Longsword"] or "Long"
+		local weaponType = player:GetAttribute("WeaponType") or "Longsword"
+		local weaponLook = Items.WeaponLooks[weaponType] or "Long"
 		local model, length = "gear_sword_long", 4.6
 		if weaponLook == "Great" then
 			model, length = "gear_sword_great", 6.6
 		elseif weaponLook == "Twin" then
 			model, length = "gear_sword_twin", 3.4
 		end
-		if attachGear(character, hand, model, up * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, skin) then
+		-- a boss weapon's own model (Items.WeaponTypes Model, made in Tripo: art/tripo/items.py), once it is uploaded;
+		-- until then the plain sword of its look. Its own model is never swapped for a faction skin's sword.
+		local ownModel = Items.WeaponTypes[weaponType] and Items.WeaponTypes[weaponType].Model
+		local gearSkin = skin
+		if ownModel and ArtService.Model(ownModel) then
+			model, gearSkin = ownModel, {}
+		end
+		if attachGear(character, hand, model, up * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, gearSkin) then
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
 			if weaponLook == "Twin" and left then
 				local leftUp = left.CFrame * CFrame.new(0, -left.Size.Y / 2, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
-				attachGear(character, left, model, leftUp * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, skin)
+				attachGear(character, left, model, leftUp * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, gearSkin)
 			end
 			return
 		end

@@ -171,6 +171,10 @@ Art.Models = {
 	keep_forge = "123892425710102",
 	hub_training_dummy = "99649754151446",   -- (2026-12-16: the Training Knight, Tripo account 1 text-to-model, art/tripo/training_dummy)
 	keep_smith = "", -- the Outpost blacksmith (Tripo, art/tripo/items.py keep_smith): not uploaded yet
+	-- the Storm Roc's and the Bone King's own weapons (Items.WeaponTypes Model; Tripo, art/tripo/items.py): not uploaded
+	-- yet, the plain sword of their look shows until then
+	gear_boss_stormcaller = "",
+	gear_boss_gravelight = "",
 	keep_chest = "109768702355772",
 	keep_beacon = "116605308399964",
 	keep_watchtower = "78800391689943",

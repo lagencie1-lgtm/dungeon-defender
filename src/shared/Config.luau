@@ -141,7 +141,7 @@ end
 -- wave), Start wave also calls the next wave on top of the one still running: that counts as skipping the whole
 -- break plus Overlap seconds. More mana now, more monsters at once: a real risk. No bonus before wave FromWave (the
 -- first build phase is for learning).
-Config.EarlyCall = { PerSecond = 2, Overlap = 10, FromWave = 2 }
+Config.EarlyCall = { PerSecond = 1.5, Overlap = 10, FromWave = 2 } -- (1.5, not 2: the Mana Well income defender adds ~19% mana)
 function Config.EarlyCallBonus(nextWave, secondsLeft, duringWave)
 	local rules = Config.EarlyCall
 	if (nextWave or 0) < rules.FromWave then

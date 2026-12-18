@@ -26,6 +26,9 @@ FORCED = {k: "mv35" for k in ("plaza_ship", "plaza_lighthouse", "plaza_gate", "p
 # Lemp's pick B on 2026-12-13: the stall try 1 and the lighthouse try 1 (both 6.5, below the 7 bar) go in as NEW
 # assets; the lighthouse replaces the live mv35 (6.17). Both were posted with TRIPO_TURN=90 (front the right way).
 FORCED.update({"plaza_stall": "mv35r3", "plaza_lighthouse": "mv35r3"})
+# Lemp's "upload" on 2026-12-17: the round 5 lectern with its base warmed to the live sandstone (mv35r5w; mv35r5 beat
+# the live mv35 on Claude's blind judge 6.5 vs 5.9) goes in as NEW assets in place of the live mv35.
+FORCED["plaza_lectern"] = "mv35r5w"
 # the stall's awning colours (art/plaza/stall_colours.py): extra paints of the same stall model, one per colour
 COLOURS = ("red", "green", "blue", "purple", "rose")
 

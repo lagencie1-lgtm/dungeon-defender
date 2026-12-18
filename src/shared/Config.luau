@@ -605,7 +605,7 @@ do
 		Throw = { Below = 0.5, First = 3, Every = 13, Rocks = 2, Range = 50, Windup = 1, Fly = 1.2, Radius = 5, Stun = 4,
 			BlockDamage = 12, Say = "The Matriarch fires crystal shards at your %s! Stand in the circle to block them",
 			Short = "Crystal shards: stand in the circle!", Color = Color3.fromRGB(150, 220, 255) },
-		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 7.5,
+		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 9, -- (x1.2: the blind check, 2026-12-18)
 		Phase2 = "The Prism Matriarch splits the light: chains and shards together!" })
 	-- Stormspire Cliffs: a flyer that charges from the air, three lightning bolts, young Rocs
 	Config.Enemies.TempestWyrm = raidBoss("StormRoc", { DisplayName = "The Tempest Wyrm", OwnModel = "raid_tempest_wyrm",
@@ -613,12 +613,12 @@ do
 			BlockDamage = 15, Say = "The Tempest Wyrm calls lightning on your %s! Stand in the circles to block it",
 			Short = "Lightning: stand in the circles!", Color = Color3.fromRGB(150, 200, 255) },
 		Charge = { First = 9, Every = 16, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
-		Size = 8, Phase2 = "The Tempest Wyrm dives lower! Break its charges" })
+		Size = 10.4, Phase2 = "The Tempest Wyrm dives lower! Break its charges" }) -- (x1.3: thin from the side)
 	-- Sunken Crypt: charges, chains held by anchors, and Veiled Skeletons (bring a Hex Lantern)
 	Config.Enemies.BoneTyrant = raidBoss("BoneKing", { DisplayName = "The Bone Tyrant", OwnModel = "raid_bone_tyrant",
 		Bind = { First = 10, Every = 18, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
 			Below = 0.5, Phase2Binds = 2, Phase2Every = 15 },
-		Size = 8, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" })
+		Size = 9.2, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" }) -- (x1.15: small beside the others)
 end
 
 -------------------------------------------------------------------------------

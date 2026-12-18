@@ -1281,19 +1281,42 @@ Config.GemsForWin = 40
 -- Sounds. The rbxasset ones come with Roblox. You can swap in sounds from
 -- the Creator Store later: "rbxassetid://123456".
 -------------------------------------------------------------------------------
-Config.Sounds = {
-	Explosion = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.35 },
-	GoblinDie = { Id = "rbxasset://sounds/oof.ogg", Volume = 0.35, Pitch = { 1.4, 1.9 } },
-	BossDie = { Id = "rbxasset://sounds/oof.ogg", Volume = 1, Pitch = { 0.5, 0.5 } },
-	PortalHit = { Id = "rbxasset://sounds/ouch.ogg", Volume = 0.6, Pitch = { 0.9, 1.1 } },
-	Swing = { Id = "rbxasset://sounds/action_jump.mp3", Volume = 0.5, Pitch = { 1.8, 2.2 } },
-	Build = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.8, Pitch = { 0.8, 0.9 } },
-	Frost = { Id = "rbxasset://sounds/impact_water.mp3", Volume = 0.25, Pitch = { 1.6, 1.8 } },
-	Zap = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.2, Pitch = { 2.5, 3 } },
-	Click = { Id = "rbxasset://sounds/volume_slider.ogg", Volume = 0.5, Pitch = { 1, 1.1 } },
-	Coin = { Id = "rbxasset://sounds/volume_slider.ogg", Volume = 0.6, Pitch = { 1.8, 2.1 } },
-	Sneak = { Id = "rbxasset://sounds/action_footsteps_plastic.mp3", Volume = 0.9, Pitch = { 1.7, 1.8 } }, -- quick feet
-	Land = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 1, Pitch = { 0.6, 0.7 } },
+-- The game's sounds (2026-12-17, Lemp: "the sounds are still extremely bad in the whole game"). Until then every one
+-- was a Roblox engine file (goblins said "oof", coins were the volume-slider tick). Now each is a free CC0 recording,
+-- cut and levelled for phone speakers by art/sounds/sfx.py (all files the same loudness: the mix is Volume here),
+-- uploaded by scripts/upload_sounds.py, which writes the ids into shared/SoundIds.luau.
+--   File = the uploaded file's name (art/sounds/<File>.ogg); Old = the engine file used until it is uploaded
+--   (a sound with neither is left out: nothing plays, nothing fails the sound check)
+--   Pitch = a random playback speed in this range for every play (the same file never sounds twice the same)
+--   Gap = seconds before the same sound may play again anywhere (default 0.07): many towers, one clear sound
+-- Where they play: Ui.playSound (buttons, this device), SoundBank.PlayAt (a spot in the world, this device; the
+-- server's Sound.Play sends it to every player), Sfx.client (wave start, victory, defeat), TowerLife (shots).
+local SoundIds = require(script.Parent.SoundIds)
+local SOUNDS = {
+	-- buttons and rewards
+	Click = { File = "click", Old = "rbxasset://sounds/volume_slider.ogg", Volume = 0.35, Pitch = { 0.97, 1.05 } },
+	Coin = { File = "coin", Old = "rbxasset://sounds/volume_slider.ogg", Volume = 0.4, Pitch = { 0.95, 1.08 } },
+	Sell = { File = "sell", Volume = 0.5, Pitch = { 0.96, 1.04 } },
+	Upgrade = { File = "upgrade", Volume = 0.5, Pitch = { 0.98, 1.02 } },
+	-- the fight
+	Swing = { File = "swing", Old = "rbxasset://sounds/action_jump.mp3", Volume = 0.45, Pitch = { 0.92, 1.08 } },
+	Build = { File = "build", Old = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.6, Pitch = { 0.94, 1.04 } },
+	Land = { File = "land", Old = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.6, Pitch = { 0.9, 1.0 } },
+	Explosion = { File = "explosion", Old = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.42, Pitch = { 0.9, 1.06 }, Gap = 0.15 },
+	CannonShot = { File = "cannon_shot", Volume = 0.28, Pitch = { 0.92, 1.06 }, Gap = 0.15 },
+	ArrowShot = { File = "arrow_shot", Volume = 0.28, Pitch = { 0.92, 1.1 }, Gap = 0.12 },
+	BallistaShot = { File = "ballista_shot", Volume = 0.45, Pitch = { 0.94, 1.04 }, Gap = 0.15 },
+	Frost = { File = "frost", Old = "rbxasset://sounds/impact_water.mp3", Volume = 0.32, Pitch = { 0.94, 1.08 }, Gap = 0.2 },
+	Zap = { File = "zap", Old = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.38, Pitch = { 0.92, 1.08 }, Gap = 0.15 },
+	PortalHit = { File = "portal_hit", Old = "rbxasset://sounds/ouch.ogg", Volume = 0.7, Pitch = { 0.97, 1.03 }, Gap = 0.3 },
+	GoblinDie = { File = "goblin_die", Old = "rbxasset://sounds/oof.ogg", Volume = 0.3, Pitch = { 0.95, 1.2 }, Gap = 0.1 },
+	BossRoar = { File = "boss_roar", Volume = 0.9, Pitch = { 0.95, 1.0 }, Gap = 2 },
+	BossDie = { File = "boss_die", Old = "rbxasset://sounds/oof.ogg", Volume = 0.9, Pitch = { 0.95, 1.0 }, Gap = 1 },
+	Sneak = { File = "sneak", Old = "rbxasset://sounds/action_footsteps_plastic.mp3", Volume = 0.6, Pitch = { 1.0, 1.15 }, Gap = 0.25 },
+	-- the run's big moments (this device only)
+	WaveStart = { File = "wave_start", Volume = 0.5 },
+	Victory = { File = "victory", Volume = 0.6 },
+	Defeat = { File = "defeat", Volume = 0.6 },
 	-- pet moves (made from code: art/sounds/pet_sounds.py; played by PetFollow at the pet, quiet, a few times a minute)
 	PetPounce = { Id = "rbxassetid://108573592683800", Volume = 0.45, Pitch = { 0.96, 1.04 } },
 	PetRally = { Id = "rbxassetid://138761381729872", Volume = 0.3, Pitch = { 0.96, 1.04 } },
@@ -1301,6 +1324,14 @@ Config.Sounds = {
 	PetSpark = { Id = "rbxassetid://107579833673360", Volume = 0.3, Pitch = { 0.96, 1.04 } },
 	PetDig = { Id = "rbxassetid://73012526581803", Volume = 0.4, Pitch = { 0.96, 1.04 } },
 }
+Config.Sounds = {}
+for name, info in SOUNDS do
+	local id = info.Id or (info.File and SoundIds[info.File]) or info.Old
+	if id then
+		info.Id = id
+		Config.Sounds[name] = info
+	end
+end
 
 -- the nearest spot on the middle line of the path: { Distance = studs walked from the start to it, Point = the spot
 -- (y = 0), Dir = the way enemies walk there, Offset = how far `pos` is from it, Length = the whole path,

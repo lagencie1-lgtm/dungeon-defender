@@ -38,6 +38,10 @@ if RunService:IsServer() then
 	if not folder:FindFirstChild("CombatFx") then
 		Instance.new("UnreliableRemoteEvent", folder).Name = "CombatFx"
 	end
+	-- (a sound at a spot: the server's Sound.Play, each player's device plays it; a lost one is only a missed sound)
+	if not folder:FindFirstChild("Sfx") then
+		Instance.new("UnreliableRemoteEvent", folder).Name = "Sfx"
+	end
 	folder.Parent = ReplicatedStorage
 else
 	folder = ReplicatedStorage:WaitForChild("Remotes")
@@ -50,5 +54,6 @@ for _, name in FUNCTIONS do
 	Remotes[name] = folder:WaitForChild(name)
 end
 Remotes.CombatFx = folder:WaitForChild("CombatFx")
+Remotes.Sfx = folder:WaitForChild("Sfx")
 
 return Remotes

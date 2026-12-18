@@ -153,4 +153,78 @@ function SoundBank.Summary(report)
 	return line
 end
 
+-- plays `name` (Config.Sounds) on this device: at `position` in the world (louder the closer the camera is), or
+-- flat when no position is given. The copy loaded by CheckAll is cloned, so it starts at once.
+-- Rules (6A restraint, the sound pass 2026-12-17): the same sound at most once per Gap seconds here too (several
+-- towers firing together make one clear sound, not a smear), at most MAX_VOICES world sounds at the same time, and a
+-- random pitch in the sound's Pitch range for each play.
+local Debris = game:GetService("Debris")
+local MAX_VOICES = 6
+local voices = 0
+local lastAt = {}
+local anchor = nil -- (an invisible anchored part in workspace that holds the attachments the world sounds sit on)
+
+local function holder()
+	if anchor and anchor.Parent then
+		return anchor
+	end
+	anchor = Instance.new("Part")
+	anchor.Name = "HTD_SoundSpots"
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.one * 0.1
+	anchor.CFrame = CFrame.new()
+	anchor.Parent = workspace
+	return anchor
+end
+
+function SoundBank.PlayAt(name, position)
+	local info = Config.Sounds[name]
+	local base = info and SoundBank.Get(name)
+	if not base then
+		return
+	end
+	local now = os.clock()
+	if lastAt[name] and now - lastAt[name] < (info.Gap or 0.07) then
+		return
+	end
+	if position and voices >= MAX_VOICES then
+		return
+	end
+	lastAt[name] = now
+	local s = base:Clone()
+	s.Volume = info.Volume or 0.5
+	if info.Pitch then
+		s.PlaybackSpeed = info.Pitch[1] + math.random() * (info.Pitch[2] - info.Pitch[1])
+	end
+	if position then
+		local spot = Instance.new("Attachment")
+		spot.Parent = holder()
+		spot.WorldPosition = position
+		s.RollOffMode = Enum.RollOffMode.InverseTapered
+		s.RollOffMinDistance = 40
+		s.RollOffMaxDistance = 260
+		s.Parent = spot
+		voices += 1
+		local freed = false
+		local function free()
+			if not freed then
+				freed = true
+				voices -= 1
+				spot:Destroy()
+			end
+		end
+		s.Ended:Once(free)
+		s:Play()
+		task.delay(4, free) -- (a sound is at most ~2 s: whatever is left by then goes)
+	else
+		s.Parent = folder
+		s:Play()
+		Debris:AddItem(s, 4)
+	end
+end
+
 return SoundBank

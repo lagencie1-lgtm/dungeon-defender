@@ -1,7 +1,10 @@
 -- Plays sounds at a spot in the world (or for everybody if no spot is given).
-local Debris = game:GetService("Debris")
+-- (2026-12-17, sound pass: the server no longer makes a Sound and a holder part for every play, which every player
+-- then had to receive and load before it could start, so sounds came late or not at all. It sends the name and the
+-- spot; each device plays its own preloaded copy, SoundBank.PlayAt.)
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local Sound = {}
 local lastPlayed = {}
@@ -11,39 +14,13 @@ function Sound.Play(name, position)
 	if not info then
 		return
 	end
-	-- don't play the same sound more than ~15 times a second
+	-- the same sound at most once per Gap seconds (Config.Sounds; ~15 a second by default)
 	local now = os.clock()
-	if lastPlayed[name] and now - lastPlayed[name] < 0.07 then
+	if lastPlayed[name] and now - lastPlayed[name] < (info.Gap or 0.07) then
 		return
 	end
 	lastPlayed[name] = now
-
-	local s = Instance.new("Sound")
-	s.SoundId = info.Id
-	s.Volume = info.Volume or 0.5
-	if info.Pitch then
-		s.PlaybackSpeed = info.Pitch[1] + math.random() * (info.Pitch[2] - info.Pitch[1])
-	end
-	if position then
-		local holder = Instance.new("Part")
-		holder.Anchored = true
-		holder.CanCollide = false
-		holder.CanQuery = false
-		holder.CanTouch = false
-		holder.Transparency = 1
-		holder.Size = Vector3.one * 0.1
-		holder.Position = position
-		holder.Parent = workspace:FindFirstChild("Effects") or workspace
-		s.RollOffMinDistance = 30
-		s.RollOffMaxDistance = 250
-		s.Parent = holder
-		s:Play()
-		Debris:AddItem(holder, 4)
-	else
-		s.Parent = workspace
-		s:Play()
-		Debris:AddItem(s, 4)
-	end
+	Remotes.Sfx:FireAllClients(name, position)
 end
 
 return Sound

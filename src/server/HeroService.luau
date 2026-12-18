@@ -493,16 +493,26 @@ local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 -- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
 local SHIN_BELOW = 0.06   -- (round 3 at 0.14: it came out through the heel; the "band" was the avatar's own black shoe top)
 local SHIN_OUTER = 1.03
-local THIGH_BELOW = 0.04
+local THIGH_BELOW = 0.04   -- (2026-12-17 boot rounds 2-3 at 0.12 and 0.2 for "trouser at the back of the knee": judge
+-- 7-8 either way; 0.2 also broke the sets film's length check, 1.16)
 local THIGH_OUTER = 1.04   -- (round 3 at 1.1: "a dark band / step at the knee")
 -- (2026-12-17, coordinator: "boots and amulet ... plain blocks and can't be sold yet") a set's Tripo boot REPLACES the
 -- foot like a bracer the forearm: its outside BOOT_OUTER times the foot's width and depth, its sole on the foot's sole,
 -- BOOT_HIGH foot heights tall so its cuff reaches over the shin guard's lower edge
+-- (boots round 1, Claude judge 7-8 on all 8 sets: "a little oversized and blocky", "the tops flare wider than the shin
+-- guard": 1.06 / 1.1 / 1.55 before)
+-- Tried 1.0 / 1.02 / 1.5 (round 2) and 0.96 / 0.98 / 1.4 (round 3): Claude judge 6-8 and 7-8, the same as 7-8 here; the
+-- flaws left are "the boot and the shin guard are one colour and run together", which is paint, not size.
 local BOOT_OUTER = 1.06
 local BOOT_DEEP = 1.1
 local BOOT_HIGH = 1.55
 -- its Tripo amulet hangs on the chest, AMULET_HIGH torso widths tall
+-- (round 1, Claude judge 6-8: "sits low, near mid-chest", "small, blends into the chest armour": 0.3 and its top
+-- 0.06 + 0.35 of its height below the cord's knot before)
+-- Tried 0.36 high hung 0.2 and 0.05 of it below a knot raised 0.03 and 0.1 torso widths (rounds 2-3): 6-8 every time;
+-- the flaw left is "the same colour as the chest emblem, reads as part of the armour", which is paint, not place.
 local AMULET_HIGH = 0.3
+local AMULET_DROP = 0.35
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -611,7 +621,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		look:ScaleTo(look:GetScale() * minWidth.unit * AMULET_HIGH / fitted.Y)
 		box, fitted = look:GetBoundingBox()
 		-- its back on the chest's front (the armour's, when worn)
-		look:PivotTo(minWidth.mount * CFrame.new(0, -fitted.Y * 0.35, -fitted.Z * 0.45) * box:ToObjectSpace(look:GetPivot()))
+		look:PivotTo(minWidth.mount * CFrame.new(0, -fitted.Y * AMULET_DROP, -fitted.Z * 0.45) * box:ToObjectSpace(look:GetPivot()))
 	elseif cavity and minWidth.bracer then
 		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
 		-- a helm round the head (until bracer cycle 4: its measured inside, bracer_centre.py, round the arm)

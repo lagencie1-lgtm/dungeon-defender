@@ -1,0 +1,817 @@
+{
+ "Moonstone": [
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "the shin guards look a little bulky and flared at the knee in the leg close-ups",
+    "a small, slightly darker gap shows between the thigh guard and the shin guard at the back of the knee on some avatars"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "the boot toes look oversized and rounded compared with the shin guard on some avatars"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "the amulet is hard to tell apart from the chest plate and blends into the armour trim"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "at phone size the thigh and shin plates blur together into one silver mass, so the knee break is hard to read",
+    "the front-on leg view (column 3) shows a slight lighter seam at the knee on some avatars"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "the boots look slightly oversized and bulbous compared to the shin guards in the feet close-up",
+    "where the boot meets the shin guard, the colour change from blue to silver makes the join look like a step"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the amulet is hard to tell apart from the chest armour's central boss; it reads as part of the breastplate",
+    "it sits a little low, at mid-chest instead of upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thin dark gaps at the knee between the thigh and shin guards in the legs-front views",
+    "in the mid-stride side view, the thigh and shin plates read as one silver mass, so the knee bend is hard to see"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boot tops blend into the shin guard, so the boot is hard to read as its own piece on a phone",
+    "toes look slightly bulky and rounded in the feet close-ups"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant is small and the same silver as the breastplate, so it barely stands out",
+    "it sits a little low, near mid-chest rather than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "at phone size the thigh and shin guards blur into one silver mass, so it is hard to tell the knee joint apart",
+    "small dark gaps may show at the back of the knee in the mid-stride side view"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "the boots look slightly bulky next to the shin guard on the smaller avatars"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "small and low-contrast against the silver chest armour, so it is hard to read on a phone"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin plates blend into one busy silhouette at phone size, so it is hard to tell the plate edges apart",
+    "small dark gaps between the thigh and shin guards at the knee in the side mid-stride view"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boot tops merge with the shin guards, so you can't see where the boot ends and the guard starts",
+    "boots look slightly oversized and bulbous in the close foot views"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "the pendant is small and hard to read against the busy chest plate",
+    "it sits slightly low, near the mid-chest instead of the upper chest"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Riftkeeper": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh guards read bulky and blocky at the hip, so they merge with the body armour skirt instead of reading as separate pieces",
+    "back view (legsback) shows a slight gap at the knee between the thigh guard and the shin guard on some avatars",
+    "mid-stride the shin guards look stiff and a little wide on the bent knee"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots are oversized round lumps, wider than the shin guard on the feet close-up",
+    "toe shape is vague, so the facing direction is hard to read from the front"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "amulet is hard to make out against the same-colour purple chest plate, so it reads as part of the armour",
+    "it sits slightly low on the chest, near the middle of the torso instead of the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the shin guards look bulky and bell-shaped near the ankle on some avatars",
+    "the back view has a small seam between the thigh and shin guards at the knee",
+    "in mid-stride the guards look stiff and blocky and don't follow the knee bend smoothly"
+   ],
+   "boots": 6,
+   "boots_flaws": [
+    "the boots are oversized, round pale toe caps that look too big for the feet",
+    "the toe cap shape reads as a blob instead of a boot on some avatars",
+    "the join with the shin guard bulges outward instead of meeting it cleanly"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "it blends into the purple chest armour, so it is hard to read on a phone",
+    "it sits slightly low, closer to the middle of the chest than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin guards look like one smooth tube with little shape, so they read as a single block on a phone",
+    "small gap at the knee in the side mid-stride view on some avatars"
+   ],
+   "boots": 6,
+   "boots_flaws": [
+    "boots look like oversized rounded blobs, wider than the shin guard",
+    "toe shape is hard to read, so it is unclear which way the foot points in the front close-ups",
+    "boot colour is almost the same as the shin guard, so the boot and the guard blur together"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "the pendant is hard to tell apart from the chest armour gems, so it barely reads as an amulet",
+    "it sits low on the chest, closer to the stomach than the upper chest, on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "sheet too small to confirm small knee and back-of-knee gaps; thigh and shin plates look a bit bulky and blocky on the bighead/longhair rows",
+    "a darker line between the thigh and shin plates at the back in some rows"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and rounded, like domes, in the close-up on the feet",
+    "rows look nearly the same; no clear tilt or misplaced toe can be made out at this size"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant blends into the purple chest armour and is hard to read as a separate piece on a phone",
+    "it looks pressed flat into the chest plate rather than resting on it"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh-to-shin join looks bulky and stacked in the side stride view, so the knee reads as blocky",
+    "in the back leg views the shin guard looks slightly loose and wide around the calf on some avatars"
+   ],
+   "boots": 6,
+   "boots_flaws": [
+    "boots are oversized rounded blobs, wider than the feet in the close foot view",
+    "boot top blends into the shin guard with a visible step and no clear cuff",
+    "the toe shape reads as rounded with no clear direction, so it's hard to tell which way it points"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "the pendant hard to tell apart from the chest armour's gem pattern; it looks sunk into the breastplate instead of resting on it",
+    "small for a phone screen; not clearly read as a separate amulet"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Rimewarden": [
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "chain-mail texture shows between the thigh and shin plates at the knee in the front leg views, so the plates look slightly short",
+    "shin plates look a little narrow on the wider-bodied avatar (row 5), with less coverage at the sides"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "boot tops sit slightly wide against the shin guard edge in the close feet view, with a small visible step"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the round snowflake pendant sits low (mid chest, not upper chest) and blends into the chest plate, so on a phone it hardly reads as a separate amulet"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh guards read as loose chainmail and blend into the trousers, so on a phone the upper leg barely looks guarded on smaller avatars",
+    "small gap and a step where the thigh guard meets the shin guard at the knee in the leg close-ups on some avatars"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "boots look slightly oversized and bulky next to the shin guard on the smaller-bodied avatars"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "medallion sits mid-chest close to the belt instead of on the upper chest",
+    "large for a pendant; reads as part of the breastplate rather than a separate amulet"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "thigh and shin guards blend into the chainmail trousers, so the plate edges are hard to read at phone size",
+    "on the wider-bodied avatar the shin guards look a little narrow at the back"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "bulky boot toes look slightly oversized on the smaller avatars"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "pendant disc is large and merges with the chest plate emblem, so it does not read as a separate amulet",
+    "sits slightly low, toward the middle of the chest rather than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "small chainmail gap at the back of the knee between thigh and shin guards in the from-behind view"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "boot tops slightly wider than the shin guard on the bighead-style avatar, so the boots look a bit bulky"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "snowflake disc sits flat in the chest plate and reads more as an armour emblem than a hanging pendant"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "the chainmail thigh and the shin plate look like separate pieces with a slight seam at the knee in the back view on some avatars",
+    "the guards look a little bulky against the thin avatar legs in the mid-stride side view"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "the boots look slightly oversized and rounded at the toe on the close foot view"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant is large and blends into the chest plate emblem, so it is hard to read as a separate amulet",
+    "it sits low, at mid-chest rather than the upper chest, on the bighead avatar"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Lanternwood": [
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "on the bulkier avatar (row 5) the thigh guards look slightly loose and blocky at the hips compared to the other avatars"
+   ],
+   "boots": 8,
+   "boots_flaws": [],
+   "amulet": 8,
+   "amulet_flaws": [],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the leg guards and the avatar's trousers are both orange-brown, so it is hard to tell whether the leg is fully covered at the knee and thigh joins",
+    "on the bulkier last avatar the thigh plates look wider and blockier than the leg, so they stand off the leg in the front and back close-ups",
+    "mid-stride, the thigh guard at the back of the hip seems to cut into the skirt of the body armour"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots look a little oversized and round on the slimmer avatars",
+    "the line where the boot meets the shin guard is hard to see because they are the same colour; it may hide a small mismatch"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "the amulet is small and gets lost against the matching chest armour on a phone"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "the thigh guards look wide and bulky next to the hips on the last avatar (row 5)",
+    "the sheet is low resolution, so small gaps behind the knees can't be ruled out"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "the boots look slightly oversized and chunky for the feet in the close foot views"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "on the row 5 avatar the amulet sits a little low, near the belly rather than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 8,
+   "legs_flaws": [
+    "small gap at the knee between the thigh and shin guards in the walk view on some avatars",
+    "the thigh guards sit slightly wide at the hip on the bulkier avatars"
+   ],
+   "boots": 8,
+   "boots_flaws": [
+    "the boots look a little oversized next to the shin guards in the close feet view"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "the amulet sits slightly low, towards mid-chest, on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin guards look bulky and blocky on the slimmer avatars, so the gear reads oversized there",
+    "at the knee, small gaps between the thigh and shin plates show in the back view on some avatars",
+    "mid-stride, the front of the thigh guard pokes slightly into the belt and skirt of the chest armour"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots are oversized and bulbous compared with the feet on several avatars",
+    "in the close shots on the feet, the boot tops overlap the shin guards a lot, so the two pieces look merged rather than fitted"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "on the bigger avatar (row 5), the amulet sits slightly low on the chest plate"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Suncrest": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the gap between thigh and shin guards shows a little at the knee in the back view on some avatars",
+    "the guards look bulky and blocky in the mid-stride side view; the shin guard does not follow the bent knee closely"
+   ],
+   "boots": 6,
+   "boots_flaws": [
+    "the toe caps are pale and round, so on a phone they read like bare avatar feet",
+    "the boots look oversized and stubby in the feet close-ups",
+    "where boot meets shin guard is hard to see; looks like a small step at the ankle"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the sun pendant blends into the chest armour emblem, so it is hard to tell apart",
+    "it sits slightly low, near mid-chest, instead of on the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh guards look bulky and slightly flared at the hip on the wider avatars",
+    "small band of different-tone trouser visible at the knee between thigh and shin guard in the back view on some avatars"
+   ],
+   "boots": 6,
+   "boots_flaws": [
+    "toe caps look oversized and rounded like pale blobs in the close foot view",
+    "boot colour reads separate from the shin guard, so the join looks like a step rather than one piece"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "pendant is hard to tell apart from the sun emblem on the chest plate at phone size",
+    "sits slightly low, near mid-chest rather than upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thin strips of plain trouser show at the knee between the thigh and shin guards in the back views on some avatars",
+    "the thigh guards look a little bulky and flare out at the hip in the front close-ups",
+    "in mid-stride the back thigh guard bunches against the body armour skirt"
+   ],
+   "boots": 6,
+   "boots_flaws": [
+    "the boots read as rounded pale blobs with a weak toe shape, so the facing direction is hard to see on a phone",
+    "the boots look slightly oversized next to the shin guards",
+    "a darker band at the boot top shows a small seam between boot and shin guard on some avatars"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "the pendant blends into the sun emblem on the breastplate, so it is hard to read as a separate amulet",
+    "it sits low and flat on the chest plate instead of resting on the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the thigh guards look a little loose and blocky around the hips on the bigger-bodied avatars",
+    "a thin strip of plain leg shows at the back of the knee in the rear close-ups",
+    "the guards are the same colour as the body armour, so in the mid-stride shot it is hard to tell where they start and end"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots look big and rounded, a bit like clown shoes in the foot close-ups",
+    "the toe caps are pale and look like separate pieces from the shin guard on some avatars"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "the pendant blends into the sun badge on the chest armour, so it hard to read as a separate amulet",
+    "it sits low on the chest, near the middle of the body instead of the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin pieces blend into one bulky tube, so the knee joint reads poorly in the back view",
+    "a small gap at the knee on the bent leg mid-stride in a few rows"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boot toes are oversized, rounded blobs that look a bit swollen in the feet close-up",
+    "the back foot mid-stride looks slightly lifted off the ground line"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the sun pendant sits low and merges into the chest-plate emblem, so it hardly reads as a separate amulet",
+    "it looks slightly sunk into the breastplate on the bighead avatar"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Cinderforge": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "hard to read at phone size: the thigh and shin guards blend into the same brown body armour, so the guard edges are unclear",
+    "slight bulky overlap at the knee between the thigh and shin guards in the feet close-up on the last avatar"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look chunky and rounded on the last avatar's feet close-up",
+    "the boot-to-shin-guard joint is hard to make out in the side mid-stride view"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "blends into the chest plate of the same colour, so it reads as part of the armour rather than a pendant"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "small dark gap behind the knee between thigh and shin guards in the back view on some avatars",
+    "back of the thigh guards reads thin and flat compared to the front",
+    "mid-stride knee guard overlaps the thigh guard a little on the forward leg"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots blend into the shin guards at phone size, so the boot outline is hard to read",
+    "the toes look short and stubby in the close-up of the feet on some avatars"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant is large and merges with the chest plate emblem, so it reads as part of the armour rather than a separate amulet",
+    "hard to tell from the front whether it rests on the plate or sits slightly in front of it"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the leg guards are the same dark rust colour as the trousers, so it is hard to tell where the coverage ends in the front and back leg close-ups",
+    "the stride view shows a small gap at the back of the knee between the thigh guard and the shin guard"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots are hard to pick out from the shin guards in the feet close-up; there is no clear sole line on the ground",
+    "in the last row's feet close-up the boot sits slightly bulky and wide against the shin guard"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant blends into the chest plate emblem, so it reads as part of the armour rather than a separate amulet",
+    "on the last avatar it sits a little low, toward the middle of the chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin plates look bulky and blocky on the last avatar, with a large knee cap sticking out in the back and feet close-ups",
+    "small dark gaps between the thigh and shin guards at the knee in the mid-stride side view",
+    "at phone size the guards blend into the brown body armour, so it is hard to see where each guard begins and ends"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots blend into the shin guards so the boot outline is hard to read in the feet close-ups",
+    "the boots look slightly oversized and flat-toed on the last avatar"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant sits low, on the mid-chest rather than the upper chest",
+    "the pendant blends into the chest-plate pattern and reads as part of the armour, not as a separate amulet"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "dark trouser shows at the knee between thigh and shin guards in the front and back leg close-ups on most avatars",
+    "thigh guards look bulky and blocky on the last avatar, wider than the leg"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boot top blends into the shin guard with a slight dark band at the ankle on some avatars",
+    "boots look oversized and rounded on the last avatar in the feet close-up"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "amulet sits flat inside the chest plate design and reads as part of the armour rather than a separate pendant"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Brambleguard": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin plates look bulky and blocky on some avatars, so the knee area reads as a lumpy stack rather than one fitted guard",
+    "small darker gaps are visible between the thigh and shin plates at the back of the knee in the rear views"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and round-toed compared with the slim legs, like clown shoes in the close feet views",
+    "mid-stride the trailing boot seems to sit slightly above the ground line"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "pendant is small and blends into the same-coloured chest armour, so it is hard to see on a phone"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin guards look bulky and blocky, wider than the leg in the front close-ups",
+    "at phone size the gap at the knee between thigh guard and shin guard is hard to read; it looks like a dark seam on some avatars"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and round compared with the feet",
+    "boot top merges into the shin guard with a slight step instead of a clean join"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "pendant is small and blends into the same-coloured chest armour, so it is hard to see on a phone"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "the guards look bulky and blocky, so the legs read wider than the body on the slimmer avatars",
+    "in the back view of rows 2 and 4 the seam between the thigh and shin guards is unclear: it may be a small gap behind the knee",
+    "mid-stride the thigh guards bunch against the lower body armour (slight overlap at the hip)"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots are oversized, rounded domes, a bit too big for the feet",
+    "the boot tops sit close to the shin guards but the two pieces don't clearly meet; the line between them is blurry"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the round pendant blends into the chest plate, so it is hard to read on a phone",
+    "on the big-head avatar (row 2) the pendant sits low, closer to the belly than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh guards look bulky and a little wide of the leg on the larger avatars",
+    "the back view shows a few darker trouser-coloured strips between the thigh and shin plates at the knee",
+    "the plates are hard to tell apart from the body armour at phone size, so the knee overlap looks a bit cluttered mid-stride"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and rounded, like clogs, compared with the foot",
+    "a small darker seam between the shin guard and boot top shows on some avatars"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant blends into the busy chest armour pattern and is hard to read at phone size",
+    "it sits slightly low on the chest on some avatars, nearer the belt than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "leg guards look bulky and blocky at the knee in the stride view, so the knee bend is hard to read",
+    "the thigh guard top meets the body armour hem with no clear transition in the back view on some avatars"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and round-toed next to the legs in the close foot view",
+    "small dark seam between the shin guard and the boot cuff in some back views"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant blends into the chest armour emblem, so it is hard to read as a separate amulet on a phone"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Hearthwatch": [
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh guards look bulky and blocky, standing off the leg in the side and back views",
+    "a little plain trouser shows at the knee gap between the thigh and shin guards in the mid-stride views",
+    "the back view on the last avatar looks wider and looser than on the others"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots look oversized and rounded compared with the feet in the close foot views",
+    "the boot top merges into the shin guard bulkily instead of meeting it cleanly"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "the pendant is hard to tell apart from the flame emblem on the chest plate at phone size",
+    "it sits slightly low, on the mid-chest instead of the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "small strip of plain darker trouser shows between thigh and shin guards at the knee in the back views",
+    "thigh plates sit slightly wide and bulky on the bighead/longhair avatars"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and rounded compared with the shin guards in the close foot views",
+    "slight gap between boot top and shin guard on the back legs mid-stride"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant is hard to tell apart from the flame emblem on the breastplate at phone size",
+    "it sits low on the chest instead of the upper chest on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh and shin guards blend into the same orange-red as the trousers, so at phone size it is hard to tell where the guards stop and the gaps are",
+    "small gap at the knee between the thigh and shin guards in the close leg views on some avatars",
+    "on the last avatar the shin guards look slightly too wide and boxy compared with the leg"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look a little oversized and bulbous for the feet in the close feet view",
+    "in the walk view the boot top and the shin guard bottom read as one blob, so whether they meet properly is unclear"
+   ],
+   "amulet": 5,
+   "amulet_flaws": [
+    "the amulet is hard to make out against the flame emblem on the breastplate; the chest view does not show a clear separate pendant",
+    "it may be partly sunk into the chest armour on some avatars"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "dark gap shows at the knee between the thigh and shin guards in the front and back leg views",
+    "the thigh guards look slightly bulky and sit wide of the leg on some avatars"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "the boots look oversized and rounded compared with the feet in the close foot view",
+    "the boot top meets the shin guard with a small visible seam in the mid-stride view"
+   ],
+   "amulet": 6,
+   "amulet_flaws": [
+    "hard to tell apart from the flame emblem on the chest plate at phone size",
+    "sits low, on the mid-chest rather than the upper chest"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 7,
+   "legs_flaws": [
+    "thigh plates look slightly bulky and bunched at the hip in the back view on some avatars",
+    "small gap with plain trouser showing at the knee on the back view in rows 3-4",
+    "the shin guard reads a little wide next to the boot mid-stride on the last avatar"
+   ],
+   "boots": 7,
+   "boots_flaws": [
+    "boots look oversized and bulbous on the last avatar (row 5)",
+    "the boot top sits slightly apart from the shin guard edge in some close foot views"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "the pendant blends into the flame chest emblem, so it is hard to read as a separate amulet",
+    "it sits slightly low, near the middle of the chest, on some avatars"
+   ],
+   "model": "claude"
+  }
+ ],
+ "Calibration": [
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "boots": 4,
+   "boots_flaws": [
+    "boots are small round orange domes, much smaller than the feet",
+    "only the toe shows under the grey leg, so they read as blobs, not boots",
+    "no visible shaft meeting a shin guard",
+    "mid-stride the boot is mostly hidden under the leg"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "sits slightly low on the chest on some avatars",
+    "a bit large on the wide-body avatar (row 5)"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "boots": 3,
+   "boots_flaws": [
+    "boots far too small: small orange caps under each foot, not covering the feet",
+    "plain grey foot and lower leg show above and around the boot on every avatar",
+    "boot does not reach the shin, leaving a large gap",
+    "mid-stride the boots look like stubs under the feet, not shoes"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "slightly large and sits a bit low on the bulky avatar (row 5)"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": 4,
+   "legs_flaws": [
+    "no distinct thigh or shin guard shapes: the legs read as plain grey blocks the same as trousers on every avatar",
+    "guards are flat boxes, the same size as the leg with no visible thickness or edge, so the front and back look unarmoured",
+    "in the stride and back views on rows 3 and 5, dark patches show through on the back of the leg"
+   ],
+   "boots": 3,
+   "boots_flaws": [
+    "the boots are small orange domes, much smaller than the foot",
+    "they sit only at the front of the foot like toe caps, and the grey leg or shoe block reaches the ground around them",
+    "they don't cover the whole foot on any avatar",
+    "in the stride view the boot is hard to see and doesn't read as going with the foot"
+   ],
+   "amulet": 7,
+   "amulet_flaws": [
+    "on the row 5 bulky avatar the pendant looks oversized and stands slightly off the chest plate",
+    "it sits a little low, near mid-chest, on rows 2 and 4"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "boots": 3,
+   "boots_flaws": [
+    "boots are small orange caps, much smaller than the feet",
+    "plain grey foot/leg block shows around and above the boots",
+    "boots look like separate blobs under the leg, not worn around the foot",
+    "no shin guard for the boot to meet; plain grey leg continues straight into the boot",
+    "in the mid-stride views the boots barely read as boots"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "sits a little low, on the mid chest instead of the upper chest, on some avatars",
+    "on the last avatar it looks large compared with the chest in the close view"
+   ],
+   "model": "claude"
+  },
+  {
+   "legs": null,
+   "legs_flaws": [],
+   "boots": 3,
+   "boots_flaws": [
+    "boots are small orange caps at the toe, far smaller than the foot",
+    "most of each grey foot and lower leg is uncovered around the boot",
+    "the boot looks like a blob, not a shoe, in the close feet view",
+    "no shin guard for the boot to meet, so the plain leg shows straight down to the cap"
+   ],
+   "amulet": 8,
+   "amulet_flaws": [
+    "sits a little low, closer to mid-chest than upper chest, on some avatars",
+    "looks slightly large on the narrow avatar (row 5)"
+   ],
+   "model": "claude"
+  }
+ ]
+}

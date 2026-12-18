@@ -1140,6 +1140,27 @@ end)
 
 -- The training knight in the Outpost (EnemyService.SpawnDummy): stands, never falls, doesn't hold up a wave; armor
 -- takes a bite out of every hit unless a King's Cleaver cracked it.
+-- The Outpost blacksmith (HubLayout.Smith, Lemp 2026-12-17 "make the smith"): his model stands at the anvil, about
+-- Smith.Height tall, facing the plaza.
+step("the blacksmith stands at the forge", function()
+	local HubLayout = require(game:GetService("ReplicatedStorage").Shared.HubLayout)
+	local smith = nil
+	for _ = 1, 90 do
+		local hub = workspace:FindFirstChild("Outpost")
+		smith = hub and hub:FindFirstChild(HubLayout.Smith.Model, true)
+		if smith then
+			break
+		end
+		task.wait(0.5)
+	end
+	assert(smith, "no blacksmith in the Outpost")
+	local box, size = smith:GetBoundingBox()
+	local want = Config.OutpostCenter + HubLayout.Smith.At
+	local off = Vector3.new(box.Position.X - want.X, 0, box.Position.Z - want.Z).Magnitude
+	log("blacksmith: height", math.floor(size.Y * 10) / 10, "off his spot by", math.floor(off * 10) / 10)
+	assert(math.abs(size.Y - HubLayout.Smith.Height) < 0.3 and off < 2, "the blacksmith is the wrong size or in the wrong place")
+end)
+
 step("training knight and the cleaver's crack", function()
 	local EnemyService = require(Server.EnemyService)
 	for _ = 1, 60 do

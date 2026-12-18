@@ -659,8 +659,38 @@ local runButton = button({ Name = "StartRun", Size = UDim2.fromOffset(240, isTou
 local eventLabel = label({ Size = UDim2.fromOffset(760, 24), Position = UDim2.new(0.5, 0, 1, isTouch and -96 or -80), AnchorPoint = Vector2.new(0.5, 1),
 	Text = "This week: " .. Config.WeeklyEvent().Name .. " · " .. Config.WeeklyEvent().Text, Visible = false,
 	TextColor3 = Color3.fromRGB(255, 200, 120), TextStrokeTransparency = 0.2, Parent = root })
-local mapButton = button({ Name = "PickMap", Size = UDim2.fromOffset(260, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
+local mapButton = button({ Name = "PickMap", Size = UDim2.new(0.5, 0, 0, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
 	Text = "Map and difficulty", LayoutOrder = 2, Parent = lobbyBar })
+
+-- The third menu row reaches the map selector on small phones. The two screens
+-- scale separately, so measure the open dock in pixels before moving the bar.
+if isTouch then
+	local dock = player.PlayerGui.SideMenu.Root.Dock
+	local hudScale = root:FindFirstChildOfClass("UIScale")
+	local function fitLobbyBar()
+		local scale = hudScale.Scale
+		if scale <= 0 or root.AbsoluteSize.X <= 0 then return end
+		local width, offset = 520, 24
+		local barTop = root.AbsolutePosition.Y + root.AbsoluteSize.Y - (HUD_TAP + 14) * scale
+		if dock.Visible and mapButton.Visible
+			and dock.AbsolutePosition.Y + dock.AbsoluteSize.Y > barTop - 8 then
+			local left = dock.AbsolutePosition.X + dock.AbsoluteSize.X - root.AbsolutePosition.X + 10
+			local available = root.AbsoluteSize.X
+			-- Share the remaining width on narrow screens. Both buttons keep their full tap height.
+			width = math.clamp(math.floor((available - left - 10) / scale), 220, width)
+			offset = math.max(offset, math.ceil((left - available / 2) / scale + width / 2))
+		end
+		lobbyBar.Size = UDim2.fromOffset(width, HUD_TAP)
+		lobbyBar.Position = UDim2.new(0.5, offset, 1, -14)
+	end
+	dock:GetPropertyChangedSignal("Visible"):Connect(fitLobbyBar)
+	dock:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitLobbyBar)
+	dock:GetPropertyChangedSignal("AbsolutePosition"):Connect(fitLobbyBar)
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitLobbyBar)
+	hudScale:GetPropertyChangedSignal("Scale"):Connect(fitLobbyBar)
+	mapButton:GetPropertyChangedSignal("Visible"):Connect(fitLobbyBar)
+	fitLobbyBar()
+end
 
 -- the modes: a grid of two columns beside the maps, each as tall as a map card (rows 36 high were 21 px on a phone)
 local MODE_COLUMNS = 2
@@ -1645,7 +1675,8 @@ local function refreshTop()
 	local plaza = inPlaza()
 	mapButton.Visible = not plaza
 	runButton.Text = plaza and "Back to Outpost" or loading and "Preparing battlefield…" or "Start run"
-	runButton.Size = UDim2.fromOffset(plaza and 300 or 240, isTouch and 76 or 60)
+	runButton.Size = plaza and UDim2.fromOffset(300, isTouch and HUD_TAP or 60)
+		or UDim2.new(0.5, -20, 0, isTouch and HUD_TAP or 60)
 	runButton.Interactable = not loading
 	mapButton.Interactable = not loading
 	if isTouch then

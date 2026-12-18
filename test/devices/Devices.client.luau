@@ -141,6 +141,21 @@ local function measure(step)
 		end
 		problems[check].n = (problems[check].n or 0) + 1
 	end
+	-- A corner of the map selector covered the Guild caption on the A06
+	-- without reaching the general 20% button overlap threshold.
+	if step == "Menu" and INPUT == "touch" then
+		local dock = gui.SideMenu.Root.Dock
+		for _, name in { "PickMap", "StartRun" } do
+			local action = gui.RealmGuardiansHud.Root:FindFirstChild(name, true)
+			if action and shown(action) then
+				local gapX = action.AbsolutePosition.X - dock.AbsolutePosition.X - dock.AbsoluteSize.X
+				local gapY = action.AbsolutePosition.Y - dock.AbsolutePosition.Y - dock.AbsoluteSize.Y
+				if math.max(gapX, gapY) < 6 then
+					add("Overlap", name .. " within 6 px of the open menu")
+				end
+			end
+		end
+	end
 	local zones = INPUT == "touch" and touchZones(viewport) or {}
 	for name, z in zones do
 		outline(name, z[1], z[2], Color3.fromRGB(90, 170, 255))

@@ -18,6 +18,8 @@ local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "Sel
 
 -- (added on their own lines, so the lists above stay as other branches edit them)
 table.insert(FUNCTIONS, "GetRaid") -- the Raid of the Week screen (RaidService)
+table.insert(EVENTS, "Here") -- co-op: "I am playing" (State: away players get no mana share)
+table.insert(FUNCTIONS, "GiveMana") -- co-op: give some of your run mana to a teammate (State)
 
 local Remotes = {}
 

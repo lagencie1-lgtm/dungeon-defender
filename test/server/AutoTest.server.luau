@@ -870,6 +870,41 @@ step("tower target choice", function()
 	model:Destroy()
 	log("target choice: First, Strongest, Flying pick right")
 end)
+-- Co-op (docs/coop.md, Config.Coop): each player has their own mana and Build Points; the team earns more with more
+-- players (like the monsters' health) and each one gets a fair share; numbers a solo test can check
+step("co-op shares, own mana and build points", function()
+	local near = function(a, b)
+		return math.abs(a - b) < 1e-6
+	end
+	assert(near(State.Share(1), 1), "solo must keep the whole solo economy")
+	assert(near(State.Share(2), 1.35 / 2) and near(State.Share(4), 2.05 / 4), "co-op share isn't (1 + 0.35 x extra) / players")
+	local bp = {}
+	for n = 1, 4 do
+		bp[n] = math.ceil(Config.BuildLimit * State.Share(n) - 1e-6)
+	end
+	log("build points each with 1-4 players:", table.concat(bp, " / "))
+	assert(bp[1] == 30 and bp[2] == 21 and bp[3] == 17 and bp[4] == 15, "build point shares changed")
+	-- your own mana: a spend comes off your pile, the team total follows, a team payout comes back in full solo
+	local was = player:GetAttribute("Mana")
+	State.Set("Gold", 500)
+	assert(player:GetAttribute("Mana") == 500 and State.Get("Gold") == 500 * #Players:GetPlayers(), "team mana total wrong")
+	assert(State.TrySpend(120, player) and player:GetAttribute("Mana") == 380, "a spend didn't come off your own mana")
+	assert(not State.TrySpend(1000, player), "spent more mana than you have")
+	if #Players:GetPlayers() == 1 then
+		State.AddGold(37)
+		assert(player:GetAttribute("Mana") == 417, "a solo payout wasn't paid in full")
+		assert(not State.IsAway(player), "a solo player must never count as away")
+	end
+	-- your own Build Points
+	local used = player:GetAttribute("BuildUsed") or 0
+	local ok = State.BuildRoom(player, (player:GetAttribute("BuildMax") or 0) - used + 1)
+	assert(not ok, "built past your own Build Points")
+	State.AddBuild(player, 2)
+	assert(player:GetAttribute("BuildUsed") == used + 2, "your Build Points didn't count")
+	State.AddBuild(player, -2)
+	State.Set("Gold", was or 0)
+	log("co-op: own mana, own build points, shares 30/21/17/15 OK")
+end)
 -- Summoned defenders (shared/Units, Lemp 2026-12-10: paid summons "better than those games"): the odds on screen add
 -- up to 100 on every banner and pity, pity summons give only what they promise and reset, featured units come more
 -- often, no unit is weaker than its plain defender, copies add stars then pay Crests, every summon pays a Crest, gem

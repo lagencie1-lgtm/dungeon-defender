@@ -1497,4 +1497,14 @@ function Config.GuildName(n1, n2, n3)
 	return g.Words1[n1] .. " " .. g.Words2[n2] .. " " .. g.Words3[n3]
 end
 
+-- Co-op (docs/coop.md): own mana, own Build Points, own defenders. The team earns TeamExtra more per extra
+-- player (the same as the monsters' extra health, HealthPerExtraPlayer), split evenly between the players who are
+-- playing. Each player's Build Points = BuildLimit x that share (30 solo, 21 / 17 / 15 each with 2 / 3 / 4 players).
+Config.Coop = {
+	TeamExtra = 0.35,
+	MinStartShare = 0.6, -- start mana never below 60% of solo (120 of 200: everyone can build at once)
+	AwayAfter = 120, -- seconds without input or moving: no mana share until they are back
+	Give = 50, -- one tap on a teammate gives them this much of your mana
+}
+
 return Config

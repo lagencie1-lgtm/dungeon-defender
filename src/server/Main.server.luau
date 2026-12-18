@@ -25,6 +25,7 @@ local BookService = require(script.Parent.BookService)
 
 require(script.Parent.Telemetry).Start()
 DataService.Start()
+require(script.Parent.State).Start() -- (co-op: own mana and Build Points, who is away)
 EnemyService.Start()
 TowerService.Start()
 HeroService.Start()

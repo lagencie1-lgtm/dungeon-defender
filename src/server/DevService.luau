@@ -87,7 +87,7 @@ local function grant(player, id)
 		if state ~= "Wave" and state ~= "Break" then
 			return false, "Mana only works during a run"
 		end
-		State.AddGold(1000)
+		State.GiveMana(player, 1000)
 	elseif id == "HeroLevel" then
 		local level = player:GetAttribute("HeroLevel") or 1
 		if level >= Config.HeroMaxLevel then

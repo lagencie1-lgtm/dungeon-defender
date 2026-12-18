@@ -1532,7 +1532,7 @@ end)
 -------------------------------------------------------------------------------
 -- keep the screen up to date
 -------------------------------------------------------------------------------
-local lastGold = GameState:GetAttribute("Gold") or 0
+local lastGold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 local lastPortal = GameState:GetAttribute("PortalHealth") or 100
 local lastWave = GameState:GetAttribute("Wave") or 0
 local lastBoss = GameState:GetAttribute("BossAlert") or 0
@@ -1543,9 +1543,11 @@ local clearedJson, clearedMaps
 local GOAL_SECONDS = 5
 local goalShownText, goalHideAt = nil, 0
 local function refreshTop()
-	local gold = GameState:GetAttribute("Gold") or 0
+	local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 	goldLabel.Text = math.floor(gold) .. " mana"
-	local used, maxBuild = GameState:GetAttribute("BuildUsed") or 0, GameState:GetAttribute("BuildMax") or Config.BuildLimit
+	-- (co-op: your own mana and Build Points, State on the server; the team's totals before the run sets them)
+	local used = player:GetAttribute("BuildUsed") or GameState:GetAttribute("BuildUsed") or 0
+	local maxBuild = player:GetAttribute("BuildMax") or GameState:GetAttribute("BuildMax") or Config.BuildLimit
 	buildLabel.Text = "Build Points " .. used .. "/" .. maxBuild
 	buildLabel.TextColor3 = used >= maxBuild and Ui.BAD or Ui.TEXT_DIM
 	if gold > lastGold then
@@ -1776,6 +1778,11 @@ local function queueTop()
 end
 GameState.AttributeChanged:Connect(queueTop)
 player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
+player.AttributeChanged:Connect(function(name)
+	if name == "Mana" or name == "BuildUsed" or name == "BuildMax" then
+		queueTop()
+	end
+end)
 ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
 infoPanel:GetPropertyChangedSignal("Visible"):Connect(refreshTop) -- (the goal line hides under it on phones)
 refreshTop()
@@ -1908,8 +1915,8 @@ end
 
 -- same rules as the server, so the ghost shows green or red
 local function buildPointsFull()
-	return (GameState:GetAttribute("BuildUsed") or 0) + (Config.BuildPoints[placing] or 0)
-		> (GameState:GetAttribute("BuildMax") or Config.BuildLimit)
+	return (player:GetAttribute("BuildUsed") or GameState:GetAttribute("BuildUsed") or 0) + (Config.BuildPoints[placing] or 0)
+		> (player:GetAttribute("BuildMax") or GameState:GetAttribute("BuildMax") or Config.BuildLimit)
 end
 
 -- a path defender (the Oak Barricade): on the path, snapped to its middle (same rule as TowerService.CanPlaceOnPath)
@@ -2069,7 +2076,7 @@ local function startPlacing(towerType)
 		showMessage(Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName, Ui.GOLD)
 		return
 	end
-	if (GameState:GetAttribute("Gold") or 0) < info.Cost then
+	if (player:GetAttribute("Mana") or (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)) < info.Cost then
 		showMessage("Not enough mana for a " .. info.DisplayName, Ui.BAD)
 		return
 	end
@@ -2309,7 +2316,10 @@ local function refreshInfo()
 		masteryFill.Size = UDim2.fromScale(1, 1)
 	end
 	-- (a wall on the path shoots nothing: no Target button)
-	local mode = not info.OnPath and selected:GetAttribute("Target") or nil
+	-- (co-op: someone else's defender: no Target, no Sell; you can chip in on its upgrade with your own mana)
+	local ownerId = selected:GetAttribute("Owner")
+	local builder = not mine and ownerId and Players:GetPlayerByUserId(ownerId) or nil
+	local mode = not info.OnPath and not builder and selected:GetAttribute("Target") or nil
 	layoutInfo(mode ~= nil, masteryRow.Visible and MASTERY_ROW or 0)
 	if mode then
 		targetButton.Text = "Target: " .. mode
@@ -2322,7 +2332,7 @@ local function refreshInfo()
 		local choice = branching and info.Branches[i]
 		b.Visible = choice ~= nil and choice ~= false
 		if choice then
-			local gold = GameState:GetAttribute("Gold") or 0
+			local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 			b.Text = choice.Name .. "\n" .. nextLevel.Cost .. " mana"
 			b.BackgroundColor3 = gold >= nextLevel.Cost and choice.Color:Lerp(Color3.new(0, 0, 0), 0.35) or Color3.fromRGB(70, 70, 80)
 		end
@@ -2349,7 +2359,7 @@ local function refreshInfo()
 	preview.Visible = nextImage ~= nil and not broken
 	if broken then
 		-- a broken barricade: the main button rebuilds it (Config.Barricade.RebuildCost, RebuildTime of game time)
-		local gold = GameState:GetAttribute("Gold") or 0
+		local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 		local cost = Config.Barricade.RebuildCost
 		if selected:GetAttribute("Rebuilding") == true then
 			upgradeButton.Text = "Rebuilding..."
@@ -2359,8 +2369,8 @@ local function refreshInfo()
 			upgradeButton.BackgroundColor3 = gold >= cost and Color3.fromRGB(60, 130, 60) or Color3.fromRGB(70, 70, 80)
 		end
 	elseif nextLevel then
-		local gold = GameState:GetAttribute("Gold") or 0
-		upgradeButton.Text = "Upgrade (" .. nextLevel.Cost .. " mana)"
+		local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
+		upgradeButton.Text = (builder and "Chip in (" or "Upgrade (") .. nextLevel.Cost .. " mana)"
 		upgradeButton.BackgroundColor3 = gold >= nextLevel.Cost and Color3.fromRGB(60, 130, 60) or Color3.fromRGB(70, 70, 80)
 	else
 		upgradeButton.Text = "Max level"
@@ -2368,7 +2378,11 @@ local function refreshInfo()
 	end
 	local full = (GameState:GetAttribute("Wave") or 0) == 0
 		or workspace:GetServerTimeNow() < (selected:GetAttribute("FullRefundUntil") or 0)
-	sellButton.Text = "Sell (+" .. math.floor((selected:GetAttribute("Spent") or 0) * (full and 1 or Config.SellRefund)) .. " mana)"
+	-- (your own part only: what teammates chipped in goes back to them, HelpSpent)
+	local ownPart = (selected:GetAttribute("Spent") or 0) - (selected:GetAttribute("HelpSpent") or 0)
+	sellButton.Text = builder and (builder.DisplayName .. "'s defender")
+		or ("Sell (+" .. math.floor(ownPart * (full and 1 or Config.SellRefund)) .. " mana)")
+	sellButton.BackgroundColor3 = builder and Color3.fromRGB(70, 70, 80) or Color3.fromRGB(140, 50, 50)
 	local base = selected.PrimaryPart and selected.PrimaryPart.Position or Vector3.zero
 	if info.OnPath then
 		-- a wall has no range ring (Rootwall's slowed lane shows on the road itself)
@@ -2443,7 +2457,12 @@ sellButton.Activated:Connect(function()
 	if not selected then
 		return
 	end
-	Remotes.SellTower:InvokeServer(selected)
+	local ok, why = Remotes.SellTower:InvokeServer(selected)
+	if not ok and why then
+		-- (a teammate's defender: say whose, keep the panel)
+		showMessage(why, Ui.BAD)
+		return
+	end
 	closeInfo()
 end)
 
@@ -2636,8 +2655,8 @@ GameState:GetAttributeChangedSignal("State"):Connect(function()
 	end
 end)
 
--- keep the info panel right when gold changes
-GameState:GetAttributeChangedSignal("Gold"):Connect(function()
+-- keep the info panel right when your mana changes
+player:GetAttributeChangedSignal("Mana"):Connect(function()
 	if selected then
 		refreshInfo()
 	end

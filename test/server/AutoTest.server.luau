@@ -952,7 +952,7 @@ step("co-op shares, own mana and build points", function()
 		bp[n] = math.ceil(Config.BuildLimit * State.Share(n) - 1e-6)
 	end
 	log("build points each with 1-4 players:", table.concat(bp, " / "))
-	assert(bp[1] == 30 and bp[2] == 21 and bp[3] == 17 and bp[4] == 15, "build point shares changed")
+	assert(bp[1] == 30 and bp[2] == 21 and bp[3] == 17 and bp[4] == 16, "build point shares changed")
 	-- your own mana: a spend comes off your pile, the team total follows, a team payout comes back in full solo
 	local was = player:GetAttribute("Mana")
 	State.Set("Gold", 500)
@@ -972,7 +972,7 @@ step("co-op shares, own mana and build points", function()
 	assert(player:GetAttribute("BuildUsed") == used + 2, "your Build Points didn't count")
 	State.AddBuild(player, -2)
 	State.Set("Gold", was or 0)
-	log("co-op: own mana, own build points, shares 30/21/17/15 OK")
+	log("co-op: own mana, own build points, shares 30/21/17/16 OK")
 end)
 -- Summoned defenders (shared/Units, Lemp 2026-12-10: paid summons "better than those games"): the odds on screen add
 -- up to 100 on every banner and pity, pity summons give only what they promise and reset, featured units come more

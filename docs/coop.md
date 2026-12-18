@@ -10,7 +10,7 @@ Simulator and Tower Defense X give each player their own cash and their own towe
   `1 + 0.35 x (players - 1)` times a solo run's mana. That is the same +35% per extra player that the monsters get in
   health (`Config.HealthPerExtraPlayer`). The payout is split evenly, so there's no kill stealing.
 - **Start mana** is the same share, but never below 60% of solo: 200 solo, 135 each for 2 players, 120 each for 3 or 4.
-- **Own Build Points.** Each player gets `BuildLimit x share`: 30 solo, and 21 / 17 / 15 each with 2 / 3 / 4 players.
+- **Own Build Points.** Each player gets `BuildLimit x share`: 30 solo, and 21 / 17 / 16 each with 2 / 3 / 4 players.
   The team totals are 30 / 42 / 51 / 60.
 - **Own defenders.** Only the builder can sell a defender or change its target. A teammate's defender shows
   "Name's defender" on the Sell button.

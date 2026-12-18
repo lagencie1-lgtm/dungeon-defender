@@ -1,6 +1,9 @@
 """The Tripo batch, per model (Lemp 2026-12-06; the steps of art/tripo/ballista_l3, made general):
 
   python art/tripo/pipeline.py hero  <id>          Codex paints the hero painting from the brief (new models only)
+  python art/tripo/pipeline.py concepts <id> <id>...  Codex paints the hero paintings of several new models as ONE grid
+                                                   sheet (saves calls), cropped into each <id>/hero.png
+  python art/tripo/pipeline.py flat <sheet>        Codex paints a sheet of flat pictures (items.FLAT_SHEETS), cropped
   python art/tripo/pipeline.py views <id> [note]   Codex paints ONE 2x2 sheet front/right/back/left from the painting,
                                                    cropped to view_*.png (square, plain background)
   python art/tripo/pipeline.py live  <id>          builds the live model (art/models/<id>.fbx) where a builder exists
@@ -119,6 +122,81 @@ def cmd_hero(id):
     refs = it.get("style_refs", [])
     model = codex_image(HERO.format(n=len(refs), what=it["what"], brief=it["brief"]), refs, os.path.join(d, "hero.png"), d)
     log(id, f"hero painting by {model}")
+
+
+# ---------------------------------------------------------------- several concept paintings in one call
+# (Lemp 2026-12-17: save Codex tokens. Every call costs about 18k tokens of overhead, so the concepts of a batch are
+# painted as one grid sheet and cropped into each model's hero.png; only concepts that pass Claude's check go on to
+# their own views sheet.)
+CONCEPTS = """Pictures 1-{n} are concept paintings from our friendly hand-painted fantasy tower defence game for 9-13 year
+olds. Match their look exactly: soft painterly shading, chunky readable shapes, warm saturated colours, light from the
+top-left with a gentle rim light, clean stylised forms (not photo-real, not glossy plastic, no thin fiddly parts).
+
+Use your image generation tool to paint ONE image: a grid of {cols} columns and {rows} rows of equal square panels, no
+borders, no gaps, plain white background in every panel. Each panel is ONE new original concept painting in that style
+(not a copy of any existing game's character), centred, whole body in frame with a margin, three-quarter front view
+from slightly above, no ground, no shadow, no text or labels, a bold silhouette that reads at phone size.
+Panels, left to right, top to bottom:
+{panels}
+Save the image as concepts_sheet.png in the current folder. Reply only with the file path."""
+
+
+def grid_of(n):
+    cols = min(3, n)
+    return cols, (n + cols - 1) // cols
+
+
+def crop_grid(sheet, n, targets, size=1024):
+    im = Image.open(sheet).convert("RGB")
+    cols, rows = grid_of(n)
+    w, h = im.size
+    for i, target in enumerate(targets):
+        cx, cy = i % cols, i // cols
+        v = im.crop((cx * w // cols, cy * h // rows, (cx + 1) * w // cols, (cy + 1) * h // rows))
+        m = max(4, v.size[0] // 100)
+        v = v.crop((m, m, v.size[0] - m, v.size[1] - m)).resize((size, size), Image.LANCZOS)
+        v.save(target)
+
+
+def cmd_concepts(ids):
+    items = [ITEMS[i] for i in ids]
+    refs = items[0].get("style_refs", [])
+    cols, rows = grid_of(len(items))
+    panels = "\n".join(f"{k + 1}. {it['what']}: {it['brief']}" for k, it in enumerate(items))
+    batch = os.path.join(HERE, "_batches", "_".join(i.replace("raid_", "") for i in ids)[:60])
+    os.makedirs(batch, exist_ok=True)
+    model = codex_image(CONCEPTS.format(n=len(refs), cols=cols, rows=rows, panels=panels), refs,
+                        os.path.join(batch, "concepts_sheet.png"), batch)
+    crop_grid(os.path.join(batch, "concepts_sheet.png"), len(items), [os.path.join(folder(i), "hero.png") for i in ids])
+    for i in ids:
+        log(i, f"hero painting by {model} (one concepts sheet with {len(ids)} models: {batch})")
+
+
+# ---------------------------------------------------------------- flat pictures (2D art) in one call
+FLAT = """Pictures 1-{n} are paintings from our friendly hand-painted fantasy tower defence game for 9-13 year olds
+(painted wood, parchment and brass UI). Match their look exactly: soft painterly shading, warm saturated colours, chunky
+readable shapes, no thin fiddly lines.
+
+Use your image generation tool to paint ONE image: a grid of {cols} columns and {rows} rows of equal square panels, no
+borders, no gaps, no text, letters or labels anywhere. Each panel:
+{panels}
+Save the image as flat_sheet.png in the current folder. Reply only with the file path."""
+
+
+def cmd_flat(sheet_id):
+    from items import FLAT_SHEETS  # noqa: E402
+    sheet = FLAT_SHEETS[sheet_id]
+    cols, rows = grid_of(len(sheet["panels"]))
+    d = os.path.join(HERE, "_flat", sheet_id)
+    os.makedirs(d, exist_ok=True)
+    panels = "\n".join(f"{k + 1}. {p['brief']}" for k, p in enumerate(sheet["panels"]))
+    model = codex_image(FLAT.format(n=len(sheet["refs"]), cols=cols, rows=rows, panels=panels), sheet["refs"],
+                        os.path.join(d, "flat_sheet.png"), d)
+    crop_grid(os.path.join(d, "flat_sheet.png"), len(sheet["panels"]),
+              [os.path.join(d, p["name"] + ".png") for p in sheet["panels"]])
+    with open(os.path.join(d, "log.md"), "a", encoding="utf-8") as f:
+        f.write(f"- {time.strftime('%Y-%m-%d %H:%M')} flat sheet by {model}\n")
+    print("painted", d)
 
 
 # ---------------------------------------------------------------- four views
@@ -321,7 +399,11 @@ def cmd_post(id, glb, label):
     json.dump(dict(id=id, label=label, tris=tri, kit=kit[0], live=bool(live)),
               open(os.path.join(d, f"{label}_renders.json"), "w"), indent=1)
     log(id, f"renders {label}: {tri} tris")
-    cmd_judge(id, label)
+    # (Lemp 2026-12-15: all blind scoring is done by Claude, Codex only paints; CODEX_JUDGE=1 brings the Codex judge back)
+    if os.environ.get("CODEX_JUDGE") == "1":
+        cmd_judge(id, label)
+    else:
+        print(f"renders ready for Claude's blind check: {sheet}, {label}_phone360.png, {label}_turntable16_paint.png")
 
 
 def cmd_judge(id, label):
@@ -348,6 +430,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "hero":
         cmd_hero(sys.argv[2])
+    elif cmd == "concepts":
+        cmd_concepts(sys.argv[2:])
+    elif cmd == "flat":
+        cmd_flat(sys.argv[2])
     elif cmd == "views":
         cmd_views(sys.argv[2], " ".join(sys.argv[3:]))
     elif cmd == "crop":

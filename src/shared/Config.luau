@@ -49,6 +49,32 @@ Config.FirstBreakTime = 35
 Config.WaveHealthGrowth = 0.12 -- enemies get 12% more health each wave
 Config.WaveBonusGold = 40 -- gold for clearing a wave
 Config.Speeds = { 1, 2 } -- the speed button switches between these
+-- (blind check 2026-12-18, both judges) the speed button speeds up the whole fight, the hero too: hero cooldowns run
+-- on game time (2x speed = cooldowns half as long in real seconds), and the hero walks faster. Walk = how much of
+-- the extra speed the walk gets: 0.5 = 1.5x walk at 2x speed, 2x walk at 3x (a full 2x/3x walk overshoots on a
+-- phone thumbstick; with the hero's longer reach the hero still keeps pace: autotest "hero keeps up at 2x")
+Config.HeroSpeedUp = { Walk = 0.5 }
+function Config.HeroWalkScale(speed)
+	return 1 + math.max(0, (speed or 1) - 1) * Config.HeroSpeedUp.Walk
+end
+
+-- (blind check 2026-12-18, point 7: "the hero's normal waves are flat") a Goblin Captain leads every normal wave
+-- from wave FromWave on (no boss in the wave, Campaign and Endless only). Defenders only do TowerShare of their
+-- damage to it, a hero (or the hero's own turret, or pet) does full damage: hunting it is the hero's job. Every
+-- hero who hit it gets one Boon pick (Config.Boons) when it falls. It is the map's heaviest normal monster with
+-- Health x the wave's health growth; it comes Delay seconds into the wave. Leaking it costs Leak portal health.
+Config.Captain = { FromWave = 2, Health = 220, TowerShare = 0.3, Delay = 5, Mana = 30, Leak = 6,
+	Color = Color3.fromRGB(255, 215, 90) }
+
+-- Boons: the hero grows during a run. One pick of two for each Captain the hero helped beat, shown in the next
+-- break (and kept until picked). Gone when the run ends. Max stacks each; Per = what one stack adds.
+Config.Boons = {
+	{ Id = "Edge", Name = "Sharp Edge", Per = 0.2, Max = 3, Text = "+20% hero damage" },
+	{ Id = "Quick", Name = "Quick Hands", Per = 0.12, Max = 3, Text = "Hero cooldowns 12% shorter" },
+	{ Id = "Rally", Name = "Rally", Per = 0.15, Max = 3, Radius = 20, Text = "Defenders near you shoot 15% faster" },
+	{ Id = "Hunter", Name = "Captain Hunter", Per = 0.4, Max = 3, Text = "+40% damage to Captains and bosses" },
+	{ Id = "Bounty", Name = "Bounty", Per = 3, Max = 3, Text = "+3 mana for each monster your hero finishes" },
+}
 
 -------------------------------------------------------------------------------
 -- Difficulty: picked before wave 1. Harder = tougher goblins, more gems.
@@ -58,9 +84,9 @@ Config.Difficulties = {
 		Color = Color3.fromRGB(90, 200, 110) },
 	{ Id = "Normal", Name = "Normal", Subtitle = "The real game", Health = 1, Gems = 1, Gold = 1,
 		Color = Color3.fromRGB(240, 190, 70) },
-	{ Id = "Hard", Name = "Hard", Subtitle = "No cap, it's hard", Health = 1.6, Gems = 1.8, Gold = 1.5, Unlock = "Normal",
+	{ Id = "Hard", Name = "Hard", Subtitle = "Elite monsters and ambushes", Health = 1.45, Gems = 1.8, Gold = 1.5, Unlock = "Normal",
 		Color = Color3.fromRGB(230, 80, 80) },
-	{ Id = "Insane", Name = "Insane", Subtitle = "Bring gear, pets and upgrades", Health = 2.6, Gems = 3, Gold = 2.2, Unlock = "Hard",
+	{ Id = "Insane", Name = "Insane", Subtitle = "More elites, monsters from other lands", Health = 2.3, Gems = 3, Gold = 2.2, Unlock = "Hard",
 		Color = Color3.fromRGB(180, 60, 220) },
 	{ Id = "Mythic", Name = "Mythic", Subtitle = "Endless tiers. Tap again for the next", Health = 2.6, Gems = 3, Gold = 2.2,
 		Unlock = "Insane", Tiers = true, Color = Color3.fromRGB(255, 70, 120) },
@@ -71,6 +97,85 @@ Config.DefaultDifficulty = "Normal"
 -- winning a Campaign run on a tier opens the next one, for the whole account. Per tier: monsters' health x HealthGrowth
 -- (it compounds, so somewhere the wall comes), item level +ItemLevel, rarity luck +Luck, gems and gold a bit more.
 Config.Mythic = { HealthGrowth = 1.2, ItemLevel = 8, Luck = 0.5, Gems = 0.25, Gold = 0.15 }
+
+-- Harder difficulties play differently, not only with more health (2026-12-18 blind check, Claude and Codex agreed:
+-- "difficulty = HP only, same waves Easy to Mythic 10"). Each one adds its own twists to the map's waves
+-- (shared/Twists builds them, GameService spawns them; Campaign and Endless only, the raid and challenges keep theirs):
+--   Elite   from wave From, every Every-th monster of the wave's toughest group is an Elite (Config.Elite)
+--   Ambush  in these waves the last group jumps out at the middle of the road (a banner says so first)
+--   Guests  in these waves monsters from another land join at the end (Config.MapGuests): a new puzzle per map
+--   Affixes Mythic only: two rules from Config.MythicAffixes, a different pair on every tier (Twists.Affixes)
+-- Hard and Insane lost some plain health for this (1.6 -> 1.45, 2.6 -> 2.3): harder through puzzles, not sponges.
+Config.DifficultyTwists = {
+	Hard = { Elite = { From = 3, Every = 6 }, Ambush = { 4, 7 } },
+	Insane = { Elite = { From = 2, Every = 4 }, Ambush = { 3, 6, 8 }, Guests = { 4, 6, 8, 9 } },
+	Mythic = { Elite = { From = 2, Every = 3 }, Ambush = { 3, 6, 8 }, Guests = { 3, 5, 7, 9 }, Affixes = 2 },
+}
+-- an Elite: tougher, a bit bigger, armored, with a gold health bar shown from the start (readable on a phone before
+-- it is hurt) and a better payout. Bosses, Loot Goblins and the rescue Sneak never turn Elite.
+Config.Elite = { Health = 2.5, Armor = 3, Size = 1.2, Gold = 3, DropChance = 3, GemChance = 0.5,
+	BarColor = Color3.fromRGB(255, 175, 40) }
+-- who visits each map on Insane and Mythic (taken in turn), and how many: Count + wave // 2.
+-- Each one asks a new question: Shades blink past a choke, Thunder Rocs fly over walls and out of the Flame Cannon's
+-- reach, Magma Slimes split, Obsidian Knights shrug off fast small hits. No Veiled guests: the Hex Lantern is
+-- Sunken Crypt's only.
+Config.MapGuests = {
+	CursedForest = { "Shade", "ThunderRoc" },
+	MagmaFortress = { "ThunderRoc", "Shade" },
+	CrystalCaves = { "ThunderRoc", "MagmaSlime" },
+	StormspireCliffs = { "ObsidianKnight", "Shade" },
+	SunkenCrypt = { "ThunderRoc", "MagmaSlime" },
+}
+Config.GuestGroup = { Count = 3, Gap = 0.9, Delay = 2 }
+-- Mythic affixes: every tier uses a different pair (10 pairs, then they come round again), shown on the difficulty
+-- card before the run ("Tier 4 · Swift + Brood"), so each tier is a new puzzle and the next one is a visible goal.
+Config.MythicAffixes = {
+	{ Id = "Swift", Name = "Swift", Text = "Monsters run 15% faster", Speed = 1.15 },
+	{ Id = "Ironhide", Name = "Ironhide", Text = "Every monster has +3 armor", Armor = 3 },
+	{ Id = "Regrowth", Name = "Regrowth", Text = "Monsters heal when nobody hits them for 3 s",
+		Regen = { After = 3, PerSecond = 0.03 } },
+	{ Id = "Brood", Name = "Brood", Text = "Big monsters burst into 2 Gloomlings",
+		Split = { MinHealth = 100, Into = "Gloomling", Count = 2 } },
+	{ Id = "Stormfront", Name = "Stormfront", Text = "Thunder Rocs join every wave from wave 3", Flyers = { From = 3, Count = 2 } },
+}
+
+-- Leaks (2026-12-18 blind check: "a goblin costs 1 of 100, a boss all 100: all or nothing"). What a monster that
+-- reaches the portal costs: its Damage x the difficulty's Scale, and Hurt of that depends on the health it still has
+-- (a nearly dead goblin costs less than a fresh one). A boss's cost follows its health all the way (BossHurt = 1),
+-- but never less than BossMin: a boss at 30% health costs about 30 on Normal, not the whole portal.
+-- Normal's full-health numbers are unchanged; harder difficulties make every leak count more.
+Config.Leak = {
+	Hurt = 0.5, BossHurt = 1, BossMin = 15,
+	Scale = { Easy = 0.5, Normal = 1, Hard = 1.5, Insane = 2, Mythic = 2 },
+}
+function Config.LeakDamage(stats, healthShare, difficultyId)
+	local rules = Config.Leak
+	local hurt = stats.Boss and rules.BossHurt or rules.Hurt
+	local share = math.clamp(healthShare or 1, 0, 1)
+	local damage = (stats.Damage or 0) * (rules.Scale[difficultyId or "Normal"] or 1) * ((1 - hurt) + hurt * share)
+	if damage <= 0 then
+		return 0
+	end
+	if stats.Boss then
+		damage = math.max(damage, rules.BossMin)
+	end
+	return math.max(1, math.ceil(damage - 1e-6))
+end
+
+-- Calling a wave early (2026-12-18 blind check: no economy choice). Pressing Start wave during a break pays
+-- PerSecond mana for every second skipped (Kingdom Rush style). Once every monster of a wave is out (not the last
+-- wave), Start wave also calls the next wave on top of the one still running: that counts as skipping the whole
+-- break plus Overlap seconds. More mana now, more monsters at once: a real risk. No bonus before wave FromWave (the
+-- first build phase is for learning).
+Config.EarlyCall = { PerSecond = 1.5, Overlap = 10, FromWave = 2 } -- (1.5, not 2: the Mana Well income defender adds ~19% mana)
+function Config.EarlyCallBonus(nextWave, secondsLeft, duringWave)
+	local rules = Config.EarlyCall
+	if (nextWave or 0) < rules.FromWave then
+		return 0
+	end
+	local seconds = duringWave and (Config.BreakTime + rules.Overlap) or math.max(0, secondsLeft or 0)
+	return math.floor(seconds * rules.PerSecond)
+end
 
 -- Might ranks: how grand a hero looks, from the Might of the gear it wears (Items.Might). Colours follow the rarities.
 -- 6A: every step is small and quiet on its own; together they read "this one is strong" from across the map.
@@ -605,7 +710,7 @@ do
 		Throw = { Below = 0.5, First = 3, Every = 13, Rocks = 2, Range = 50, Windup = 1, Fly = 1.2, Radius = 5, Stun = 4,
 			BlockDamage = 12, Say = "The Matriarch fires crystal shards at your %s! Stand in the circle to block them",
 			Short = "Crystal shards: stand in the circle!", Color = Color3.fromRGB(150, 220, 255) },
-		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 7.5,
+		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 9, -- (x1.2: the blind check, 2026-12-18)
 		Phase2 = "The Prism Matriarch splits the light: chains and shards together!" })
 	-- Stormspire Cliffs: a flyer that charges from the air, three lightning bolts, young Rocs
 	Config.Enemies.TempestWyrm = raidBoss("StormRoc", { DisplayName = "The Tempest Wyrm", OwnModel = "raid_tempest_wyrm",
@@ -613,12 +718,12 @@ do
 			BlockDamage = 15, Say = "The Tempest Wyrm calls lightning on your %s! Stand in the circles to block it",
 			Short = "Lightning: stand in the circles!", Color = Color3.fromRGB(150, 200, 255) },
 		Charge = { First = 9, Every = 16, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
-		Size = 8, Phase2 = "The Tempest Wyrm dives lower! Break its charges" })
+		Size = 10.4, Phase2 = "The Tempest Wyrm dives lower! Break its charges" }) -- (x1.3: thin from the side)
 	-- Sunken Crypt: charges, chains held by anchors, and Veiled Skeletons (bring a Hex Lantern)
 	Config.Enemies.BoneTyrant = raidBoss("BoneKing", { DisplayName = "The Bone Tyrant", OwnModel = "raid_bone_tyrant",
 		Bind = { First = 10, Every = 18, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
 			Below = 0.5, Phase2Binds = 2, Phase2Every = 15 },
-		Size = 8, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" })
+		Size = 9.2, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" }) -- (x1.15: small beside the others)
 end
 
 -------------------------------------------------------------------------------
@@ -1245,6 +1350,11 @@ Config.BossRewards = {
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	-- Maps 4 and 5 (blind check 2026-12-18: they had no chase loot)
+	StormRoc = { Item = "Stormcaller", They = "It", Them = "it", Rarity = 5, Stats = { "Power", "Crit", "Engineering" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	BoneKing = { Item = "GravelightBlade", Rarity = 5, Stats = { "Command", "Power", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
 
 -- Reasons to come back (Lemp 2026-11-23: "increase the player return rate"). All of it is earned by playing.
@@ -1496,5 +1606,15 @@ function Config.GuildName(n1, n2, n3)
 	end
 	return g.Words1[n1] .. " " .. g.Words2[n2] .. " " .. g.Words3[n3]
 end
+
+-- Co-op (docs/coop.md): own mana, own Build Points, own defenders. The team earns TeamExtra more per extra
+-- player (the same as the monsters' extra health, HealthPerExtraPlayer), split evenly between the players who are
+-- playing. Each player's Build Points = BuildLimit x that share (30 solo, 21 / 17 / 16 each with 2 / 3 / 4 players).
+Config.Coop = {
+	TeamExtra = 0.35,
+	MinStartShare = 0.6, -- start mana never below 60% of solo (120 of 200: everyone can build at once)
+	AwayAfter = 120, -- seconds without input or moving: no mana share until they are back
+	Give = 50, -- one tap on a teammate gives them this much of your mana
+}
 
 return Config

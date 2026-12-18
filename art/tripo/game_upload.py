@@ -76,6 +76,16 @@ def manifest():
             parts = [k for k in json.load(open(pj))["parts"] if k.startswith("Skin_")]
             out.append({"name": n, "fbx": os.path.join(g, "final.fbx"), "paint": os.path.join(g, "tripo_paint.png"),
                         "keys": ["paint_" + n] + ["paint_%s_%s" % (n, k[5:].lower()) for k in sorted(parts)]})
+    # hub props (Lemp 2026-12-16): the Training Knight by the forge (Config.Enemies.TrainingKnight Model)
+    g = os.path.join(HERE, "training_dummy", "game")
+    if os.path.exists(os.path.join(g, "t2m.fbx")):
+        out.append({"name": "hub_training_dummy", "fbx": os.path.join(g, "t2m.fbx"),
+                    "paint": os.path.join(g, "t2m_paint.png"), "keys": ["paint_hub_training_dummy"]})
+    # the Outpost blacksmith at the forge's anvil (Lemp 2026-12-17 "make the smith"; HubLayout.Smith)
+    g = os.path.join(HERE, "keep_smith", "game")
+    if os.path.exists(os.path.join(g, "t2m.fbx")):
+        out.append({"name": "keep_smith", "fbx": os.path.join(g, "t2m.fbx"),
+                    "paint": os.path.join(g, "t2m_paint.png"), "keys": ["paint_keep_smith"]})
     # summoned units' own looks (Lemp 2026-12-16 "upload them now"): art/tripo/units/<Unit>/<level look>, made like the
     # skins; "<level look>_<unit id lower>" (Units.LookName), the same parts as the level look
     d = os.path.join(HERE, "units")
@@ -103,6 +113,13 @@ def manifest():
     for n, lab in (("thunder_roc", "beast"), ("cliff_ogre", "img5"), ("crypt_skeleton", "img5")):
         g = os.path.join(HERE, n, "game")
         out.append({"name": n, "fbx": os.path.join(g, lab + ".fbx"), "paint": os.path.join(g, lab + "_paint_1024.png"),
+                    "keys": ["paint_" + n]})
+    # the Raid of the Week (Lemp 2026-12-18 "upload the raid models and pictures"): the five raid bosses and the Raid
+    # Seal, solid (one painted Body, like the Storm Roc). Config's OwnModel names them; a "_rigged" one would win later.
+    for n in ("raid_goblin_warlord", "raid_forge_colossus", "raid_prism_matriarch", "raid_tempest_wyrm",
+              "raid_bone_tyrant", "raid_seal"):
+        g = os.path.join(HERE, n, "game")
+        out.append({"name": n, "fbx": os.path.join(g, "tripo.fbx"), "paint": os.path.join(g, "tripo_paint_1024.png"),
                     "keys": ["paint_" + n]})
     return out
 
@@ -227,7 +244,7 @@ def wire():
         if e["name"] in UNWIRED:
             continue   # (uploaded, ids in game_ids.json; no map has them yet, so phones don't load them)
         unit = e["name"].startswith("unit_banner") or os.sep + "units" + os.sep in e["fbx"]
-        day = "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-16" if unit or e["name"].startswith("tower_lantern") else "2026-12-08"
+        day = "2026-12-18" if e["name"].startswith("raid_") else "2026-12-13" if e["name"] == "ranger_archer" else "2026-12-16" if unit or e["name"].startswith("tower_lantern") else "2026-12-08"
         what = "the unit look, Tripo model" if unit else "the Tripo model"
         set_in("Art.Models", e["name"], rec["model"], "(%s: %s, art/tripo/game_ids.json)" % (day, what))
         for k in e["keys"]:

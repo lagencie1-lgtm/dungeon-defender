@@ -851,6 +851,75 @@ step("first-wave rescue", function()
 	task.wait(2)
 end)
 
+-- (blind check 2026-12-18) 2x speed must not make the hero weaker: cooldowns run on game time, the hero walks faster
+step("hero keeps up at 2x", function()
+	local HeroService = require(Server.HeroService)
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	Clock.scale = 2
+	HeroService.ApplySpeed()
+	local walk = humanoid and humanoid.WalkSpeed
+	player:SetAttribute("WhirlwindReadyAt", 0)
+	HeroService.UseAbility(player, "E")
+	local span = player:GetAttribute("WhirlwindReadyAtSpan")
+	local full = player:GetAttribute("CooldownE")
+	Clock.scale = 1
+	HeroService.ApplySpeed()
+	player:SetAttribute("WhirlwindReadyAt", 0)
+	log("hero at 2x: walk", walk, "(1x", Config.Hero.WalkSpeed, ") second ability cooldown", span, "of", full)
+	assert(not humanoid or math.abs(walk - Config.Hero.WalkSpeed * Config.HeroWalkScale(2)) < 0.01, "the hero doesn't walk faster at 2x")
+	assert(humanoid == nil or humanoid.WalkSpeed == Config.Hero.WalkSpeed, "the walk didn't go back to 1x")
+	-- (an ability that needs a target nearby gives no span here: then only the walk is checked)
+	assert(span == nil or math.abs(span - full / 2) < 0.05, "the cooldown at 2x is not half as long")
+end)
+
+-- (blind check 2026-12-18, point 7) the wave's Goblin Captain: defenders do TowerShare, heroes full; a hero who hit it
+-- gets a boon pick of two; picking adds a stack; a new run clears the boons
+step("goblin captain and boons", function()
+	local EnemyService = require(Server.EnemyService)
+	local BoonService = require(Server.BoonService)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	BoonService.Reset(player)
+	local captain = GameService.MakeCaptain("Brute", 1)
+	assert(captain.maxHealth == Config.Captain.Health, "Captain health " .. captain.maxHealth)
+	local before = captain.health
+	EnemyService.Damage(captain, 100, nil)
+	local fromTower = before - captain.health
+	before = captain.health
+	EnemyService.Damage(captain, 20, player)
+	local fromHero = before - captain.health
+	log("captain: 100 from a defender does", fromTower, ", 20 from the hero does", fromHero)
+	assert(math.abs(fromTower - 100 * Config.Captain.TowerShare) < 0.01, "defenders hurt the Captain too much or too little")
+	assert(math.abs(fromHero - 20) < 0.01, "the hero doesn't do full damage to the Captain")
+	local gold = State.Get("Gold")
+	EnemyService.Damage(captain, 99999, nil)
+	local offer = player:GetAttribute("BoonOffer")
+	log("captain down: mana", gold, "->", State.Get("Gold"), "offer", offer)
+	assert(captain.dead, "the Captain didn't fall")
+	assert(type(offer) == "string" and #string.split(offer, ",") == 2, "no pick of two boons after the Captain fell")
+	local id = string.split(offer, ",")[1]
+	assert(BoonService.Pick(player, id), "picking a boon on offer failed")
+	assert(not BoonService.Pick(player, id), "picked twice from one offer")
+	assert(player:GetAttribute("Boon_" .. id) == 1 and player:GetAttribute("BoonOffer") == nil, "the pick didn't count")
+	-- a Captain only the defenders hit gives no pick
+	local second = GameService.MakeCaptain("Brute", 1)
+	EnemyService.Damage(second, 99999, nil)
+	assert(player:GetAttribute("BoonOffer") == nil, "a boon for a Captain the hero never touched")
+	GameService.EndGame(false)
+	assert(player:GetAttribute("Boon_" .. id) == nil, "boons outlived the run")
+	GameService.ToOutpost()
+	task.wait(2)
+end)
+
 -- The Target button (Config.TargetModes): First = furthest along the path, Strongest = most health, Flying = flyers
 -- first; the Ballista starts on Strongest (what it always did), the Frost Crystal has no choice, a bad name is refused.
 step("tower target choice", function()
@@ -869,6 +938,41 @@ step("tower target choice", function()
 	assert(pick(model, { front, tough }) == front, "Flying with no flyer didn't fall back to First")
 	model:Destroy()
 	log("target choice: First, Strongest, Flying pick right")
+end)
+-- Co-op (docs/coop.md, Config.Coop): each player has their own mana and Build Points; the team earns more with more
+-- players (like the monsters' health) and each one gets a fair share; numbers a solo test can check
+step("co-op shares, own mana and build points", function()
+	local near = function(a, b)
+		return math.abs(a - b) < 1e-6
+	end
+	assert(near(State.Share(1), 1), "solo must keep the whole solo economy")
+	assert(near(State.Share(2), 1.35 / 2) and near(State.Share(4), 2.05 / 4), "co-op share isn't (1 + 0.35 x extra) / players")
+	local bp = {}
+	for n = 1, 4 do
+		bp[n] = math.ceil(Config.BuildLimit * State.Share(n) - 1e-6)
+	end
+	log("build points each with 1-4 players:", table.concat(bp, " / "))
+	assert(bp[1] == 30 and bp[2] == 21 and bp[3] == 17 and bp[4] == 16, "build point shares changed")
+	-- your own mana: a spend comes off your pile, the team total follows, a team payout comes back in full solo
+	local was = player:GetAttribute("Mana")
+	State.Set("Gold", 500)
+	assert(player:GetAttribute("Mana") == 500 and State.Get("Gold") == 500 * #Players:GetPlayers(), "team mana total wrong")
+	assert(State.TrySpend(120, player) and player:GetAttribute("Mana") == 380, "a spend didn't come off your own mana")
+	assert(not State.TrySpend(1000, player), "spent more mana than you have")
+	if #Players:GetPlayers() == 1 then
+		State.AddGold(37)
+		assert(player:GetAttribute("Mana") == 417, "a solo payout wasn't paid in full")
+		assert(not State.IsAway(player), "a solo player must never count as away")
+	end
+	-- your own Build Points
+	local used = player:GetAttribute("BuildUsed") or 0
+	local ok = State.BuildRoom(player, (player:GetAttribute("BuildMax") or 0) - used + 1)
+	assert(not ok, "built past your own Build Points")
+	State.AddBuild(player, 2)
+	assert(player:GetAttribute("BuildUsed") == used + 2, "your Build Points didn't count")
+	State.AddBuild(player, -2)
+	State.Set("Gold", was or 0)
+	log("co-op: own mana, own build points, shares 30/21/17/16 OK")
 end)
 -- Summoned defenders (shared/Units, Lemp 2026-12-10: paid summons "better than those games"): the odds on screen add
 -- up to 100 on every banner and pity, pity summons give only what they promise and reset, featured units come more
@@ -1140,6 +1244,27 @@ end)
 
 -- The training knight in the Outpost (EnemyService.SpawnDummy): stands, never falls, doesn't hold up a wave; armor
 -- takes a bite out of every hit unless a King's Cleaver cracked it.
+-- The Outpost blacksmith (HubLayout.Smith, Lemp 2026-12-17 "make the smith"): his model stands at the anvil, about
+-- Smith.Height tall, facing the plaza.
+step("the blacksmith stands at the forge", function()
+	local HubLayout = require(game:GetService("ReplicatedStorage").Shared.HubLayout)
+	local smith = nil
+	for _ = 1, 90 do
+		local hub = workspace:FindFirstChild("Outpost")
+		smith = hub and hub:FindFirstChild(HubLayout.Smith.Model, true)
+		if smith then
+			break
+		end
+		task.wait(0.5)
+	end
+	assert(smith, "no blacksmith in the Outpost")
+	local box, size = smith:GetBoundingBox()
+	local want = Config.OutpostCenter + HubLayout.Smith.At
+	local off = Vector3.new(box.Position.X - want.X, 0, box.Position.Z - want.Z).Magnitude
+	log("blacksmith: height", math.floor(size.Y * 10) / 10, "off his spot by", math.floor(off * 10) / 10)
+	assert(math.abs(size.Y - HubLayout.Smith.Height) < 0.3 and off < 2, "the blacksmith is the wrong size or in the wrong place")
+end)
+
 step("training knight and the cleaver's crack", function()
 	local EnemyService = require(Server.EnemyService)
 	for _ = 1, 60 do
@@ -1284,7 +1409,8 @@ end)
 step("golem and queen rewards", function()
 	local profile = DataService.Get(player)
 	profile.BossFirst, profile.BossMeter = profile.BossFirst or {}, profile.BossMeter or {}
-	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades" } do
+	for bossName, base in { MoltenGolem = "CinderMaul", ShadowQueen = "NightglassBlades", StormRoc = "Stormcaller",
+		BoneKing = "GravelightBlade" } do
 		profile.BossFirst[bossName] = nil
 		profile.BossMeter[bossName] = nil
 		for i = #profile.Items, 1, -1 do
@@ -1299,6 +1425,36 @@ step("golem and queen rewards", function()
 			item.stats.Engineering, item.stats.Crit, "meter max", player:GetAttribute("BossMeterMax_" .. bossName))
 		assert(#profile.Items == count + 1 and item.base == base, "the first win against " .. bossName .. " didn't give " .. base)
 	end
+end)
+
+-- chase loot on every map (blind check 2026-12-18: Maps 4 and 5 had none): each map's final boss carries its own
+-- weapon, and each map has a named Legendary on Normal, Hard and Insane in the Legends book
+step("chase loot on every map", function()
+	local Shared = game:GetService("ReplicatedStorage").Shared
+	local Loot = require(Shared.Loot)
+	local Items = require(Shared.Items)
+	for _, mapId in Config.MapOrder do
+		for _, difficultyId in Loot.HuntDifficulties do
+			assert(Loot.NamedFor(mapId, difficultyId), mapId .. " " .. difficultyId .. " has no named Legendary")
+		end
+		local bossName = nil
+		for _, wave in Config.Maps[mapId].Waves do
+			for _, group in ipairs(wave) do
+				if Config.Enemies[group.Enemy] and Config.Enemies[group.Enemy].Boss then
+					bossName = group.Enemy
+				end
+			end
+		end
+		assert(bossName, mapId .. " has no boss")
+		local reward = Config.BossRewards[bossName]
+		assert(reward and Items.WeaponTypes[reward.Item] and Items.WeaponLooks[reward.Item], bossName .. " carries no weapon")
+		assert(Loot.BossMaps[bossName] == mapId and table.find(Loot.BossOrder, bossName), bossName .. " is not in the book")
+	end
+	for _, id in Loot.NamedOrder do
+		local n = Loot.Named[id]
+		assert(Items.WeaponTypes[n.Base] or table.find(Items.ArmorNames[n.Slot] or {}, n.Base), id .. ": unknown base " .. n.Base)
+	end
+	log("chase loot:", #Loot.NamedOrder, "named Legendaries,", #Loot.BossOrder, "boss weapons")
 end)
 
 -- a run on a map with one Ranger beside the path (for the boss job tests)
@@ -1500,6 +1656,44 @@ step("flyers, veiled monsters and the Hex Lantern", function()
 		task.wait(0.2)
 		assert(far.shown, "a hero's hit doesn't show a veiled monster")
 	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
+-- harder difficulties play differently (2026-12-18 blind check, shared/Twists): an Elite is tougher with its gold bar
+-- showing, Mythic Regrowth heals a monster nobody hits, and a leak costs what Config.LeakDamage says (Insane goblin 2)
+step("elites, regrowth and fair leaks", function()
+	local EnemyService = bossRun("CursedForest")
+	local ok, err = pcall(function()
+		local regrowth = Config.FindById(Config.MythicAffixes, "Regrowth")
+		local elite = EnemyService.Spawn("Goblin", 1, 20, { Elite = true, Affixes = { regrowth } })
+		elite.stats.Speed = 0 -- (its own copy: the goblin table stays as it is)
+		task.wait(0.3)
+		local bar = elite.model:FindFirstChild("HealthBar")
+		log("elite: health", elite.maxHealth, "armor", elite.stats.Armor, "bar shown", bar and bar.Enabled, "goblin speed",
+			Config.Enemies.Goblin.Speed)
+		assert(elite.stats.Elite and elite.maxHealth == math.floor(Config.Enemies.Goblin.Health * Config.Elite.Health),
+			"the elite isn't tougher")
+		assert(bar and bar.Enabled, "an elite's gold bar is hidden")
+		assert(Config.Enemies.Goblin.Speed > 0 and not Config.Enemies.Goblin.Elite, "the elite changed every goblin")
+		EnemyService.Damage(elite, 40, player, false, false)
+		local hurt = elite.health
+		Clock.scale = 3
+		assert(waitFor(6, function()
+			return elite.health > hurt + 1
+		end), "Regrowth didn't heal a monster nobody hits")
+		Clock.scale = 1
+		log("regrowth:", string.format("%.0f -> %.0f", hurt, elite.health))
+		State.Set("Difficulty", "Insane")
+		local before = State.Get("PortalHealth")
+		EnemyService.Spawn("Goblin", 1, EnemyService.PathLength() - 0.5)
+		assert(waitFor(4, function()
+			return State.Get("PortalHealth") < before
+		end), "the leaking goblin never reached the portal")
+		log("insane goblin leak:", before - State.Get("PortalHealth"))
+		assert(before - State.Get("PortalHealth") == Config.LeakDamage(Config.Enemies.Goblin, 1, "Insane"), "leak damage is off")
+	end)
+	State.Set("Difficulty", "Normal")
 	endBossRun()
 	assert(ok, err)
 end)

@@ -1,0 +1,6 @@
+- 2026-12-18 00:49 hero painting by gpt-6.2-sol (one concepts sheet with 6 models: C:\Projekte\dd-raid-art\art\tripo\_batches\goblin_warlord_forge_colossus_prism_matriarch_tempest_wyrm_b)
+- 2026-12-18 00:54 hero painting by gpt-6.2-sol (one concepts sheet with 2 models: C:\Projekte\dd-raid-art\art\tripo\_batches\prism_matriarch_tempest_wyrm)
+- 2026-12-18 01:04 hero painting by gpt-6.2-sol
+- 2026-12-18 01:22 views sheet by gpt-6.2-sol
+- 2026-12-18 01:23 Tripo account 1 (tripo2 refused: insufficient_balance), multiview_to_model HD v3.5-20261108, face_limit 20000, triangles, texture detailed, pbr off, views front/back, task 01a28688-82ae-7dcd-8eca-2f5b21be5e93. Left out right and left: both side views curl the tail backwards with a sideways zigzag bolt tip, while front and back hang it straight down with a downward arrow tip (wings and fins agree in all four)
+- 2026-12-18 01:28 renders tripo: 19900 tris

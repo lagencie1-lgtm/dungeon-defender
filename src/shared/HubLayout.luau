@@ -63,7 +63,7 @@ HubLayout.Dummy = Vector3.new(-28, 0, -1)
 -- the blacksmith at the forge's anvil, facing the plaza (Lemp 2026-12-15: a Tripo smith beside the smithy, the
 -- training knight stays out front). Placed by OutpostKeep only once Art.Models.keep_smith has an id: until then
 -- nothing stands there (never a block stand-in). Model brief: art/tripo/items.py keep_smith.
-HubLayout.Smith = { Model = "keep_smith", At = Vector3.new(-29, 0, -20), Height = 6.5 }
+HubLayout.Smith = { Model = "keep_smith", At = Vector3.new(-31, 0, -13), Height = 6.5 }
 
 -- life: keepers stand beside their stations and turn to whoever comes close
 HubLayout.Keepers = {

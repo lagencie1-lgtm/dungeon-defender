@@ -342,7 +342,13 @@ local function stateOf(character)
 	return st
 end
 
-local function play(st, name, layer)
+-- how far into the move it is: a move plays faster when its cooldown is shorter than usual (2x speed, Quick Hands),
+-- so the next press doesn't cut it off halfway (rate, from the watch below; 1 otherwise)
+local function moveTime(a, now)
+	return (now - a.start) * (a.rate or 1)
+end
+
+local function play(st, name, layer, rate)
 	-- (a hero may have its own version of a shared move: "RuneMage:raise" before "raise")
 	local heroId = st.player and st.player:GetAttribute("HeroId")
 	local clip = heroId and clips[heroId .. ":" .. name] or clips[name]
@@ -352,7 +358,7 @@ local function play(st, name, layer)
 	if layer == "react" then
 		st.react = { clip = clip, start = clockNow, from = wrapped(st.reactPose), name = name }
 	else
-		st.action = { clip = clip, start = clockNow, from = wrapped(st.actionPose), name = name }
+		st.action = { clip = clip, start = clockNow, from = wrapped(st.actionPose), name = name, rate = rate }
 		st.lastMove = clockNow
 		st.stepFrom, st.stepFromAt = table.clone(st.stepOff), clockNow
 	end
@@ -391,6 +397,9 @@ local function watchCharacter(player, character)
 		play(st, "death", "action")
 	end)
 end
+
+-- each move's usual cooldown, as the server writes it (HeroService)
+local USUAL = { AttackReadyAt = "AttackCooldown", WhirlwindReadyAt = "CooldownE", LeapReadyAt = "CooldownR" }
 
 local function watch(player)
 	for _, attr in { "AttackReadyAt", "WhirlwindReadyAt", "LeapReadyAt" } do
@@ -432,7 +441,11 @@ local function watch(player)
 					root.CFrame = CFrame.lookAt(root.Position, root.Position + flat)
 				end
 			end
-			play(st, move, "action")
+			-- (the usual length of this cooldown over this one's: 2 at 2x speed; at most 2, never slower than written)
+			local usual = player:GetAttribute(USUAL[attr]) or 0
+			local span = player:GetAttribute(attr .. "Span") or usual
+			local rate = (usual > 0 and span > 0) and math.clamp(usual / span, 1, 2) or 1
+			play(st, move, "action", rate)
 		end)
 	end
 	if player.Character then
@@ -517,7 +530,7 @@ local function stepNow(st, key, now)
 	local from = st.stepFrom[key]
 	local pts = a and a.clip.steps and a.clip.steps[key]
 	if pts then
-		return sampleTrack(pts, from or (typeof(pts[1].v) == "number" and 0 or ZERO), now - a.start)
+		return sampleTrack(pts, from or (typeof(pts[1].v) == "number" and 0 or ZERO), moveTime(a, now))
 	end
 	if not from then
 		return nil
@@ -744,7 +757,7 @@ local function animate(st, dt, now)
 
 	-- the move and the flinch
 	if st.action then
-		local pose, done = sample(st.action.clip, st.action.from, now - st.action.start)
+		local pose, done = sample(st.action.clip, st.action.from, moveTime(st.action, now))
 		st.actionPose = pose
 		if done and not st.dead then
 			if st.action.clip.endsInStance then
@@ -825,7 +838,7 @@ local function animate(st, dt, now)
 	local action = st.action
 	local shudder = action and action.clip.shudder
 	if shudder then
-		local t = now - action.start
+		local t = moveTime(action, now)
 		if t >= shudder.From and t <= shudder.To then
 			local s = math.sin(t * HeroMoves.ShudderHz * 2 * math.pi) * shudder.Deg
 			pose[shudder.Joint] += Vector3.new(s, 0, s * 0.5)
@@ -925,7 +938,7 @@ local function animate(st, dt, now)
 	-- a weapon pointed at the target (Aim: a staff, a bow) and a bow string drawn to the cheek (Draw)
 	local clip = st.action and st.action.clip
 	if clip and (clip.aim or clip.draw) and j.Waist then
-		local t = now - st.action.start
+		local t = moveTime(st.action, now)
 		local look = root.CFrame.LookVector
 		local aim = Vector3.new(look.X, 0, look.Z).Unit
 		local function window(spec)
@@ -976,7 +989,7 @@ local function animate(st, dt, now)
 	-- two hands on the hilt (clips with TwoHand): the left arm reaches the handle just below the right fist (after the
 	-- aim, so the left hand follows a staff that is pointed)
 	if st.action and st.action.clip.twoHand and j.LShoulder and j.LElbow and j.LWrist and j.RWrist and j.Waist then
-		local t = now - st.action.start
+		local t = moveTime(st.action, now)
 		local w = math.clamp(t / 0.04, 0, 1) * math.clamp((st.action.clip.length - t) / 0.18, 0, 1)
 		if w > 0.001 then
 			local ls, le, lw = twoHandGrip(st, root, j)

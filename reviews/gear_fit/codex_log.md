@@ -26,3 +26,5 @@ One line per Codex call (Lemp 2026-12-17: count them). Paints only; all judging 
 | 2026-12-18 00:57 | raid_forge_colossus | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-18 00:58 | raid_bone_tyrant | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-18 01:00 | raid_seal | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 01:04 | raid_tempest_wyrm hero round 3 (storm brief) | hero | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 01:06 | raid_prism_matriarch | 4 views | 1 | 1254x1254 | gpt-6.2-sol medium | painted |

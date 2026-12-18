@@ -1,2 +1,4 @@
 - 2026-12-18 00:49 hero painting by gpt-6.2-sol (one concepts sheet with 6 models: C:\Projekte\dd-raid-art\art\tripo\_batches\goblin_warlord_forge_colossus_prism_matriarch_tempest_wyrm_b)
 - 2026-12-18 00:55 views sheet by gpt-6.2-sol
+- 2026-12-18 01:05 Tripo account 1 (MCP tripo; tripo2 refused: insufficient_balance), multiview_to_model HD v3.5-20261108, face_limit 20000, triangles, texture detailed, pbr off, views front/right/left, task 01a28676-bbb5-7301-9c8c-7fa39e0217af
+- 2026-12-18 01:11 renders tripo: 19744 tris

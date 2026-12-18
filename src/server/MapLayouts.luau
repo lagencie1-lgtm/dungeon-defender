@@ -362,8 +362,9 @@ MapLayouts.Storm = {
 		-- trees in clumps, wind-bent at the cliff's edges, never one by one
 		{ Name = "The north wood", Why = "behind the first stretch, at the foot of the north cliff",
 			Grove = { { At = v(-64, 0, -76), H = 17 }, { At = v(-56, 0, -78), H = 14 }, { At = v(-72, 0, -78), H = 19 } } },
+		-- (on the stream's west bank since the North Pass, 2026-12-18: its bend at (18, -70) took the east bank)
 		{ Name = "The notch wood", Why = "where the stream comes down the north cliff",
-			Grove = { { At = v(12, 0, -74), H = 16 }, { At = v(17, 0, -79), H = 13 }, { At = v(9, 0, -80), H = 18 } } },
+			Grove = { { At = v(-10, 0, -74), H = 16 }, { At = v(-5, 0, -80), H = 13 }, { At = v(-15, 0, -79), H = 18 } } },
 		{ Name = "The south wood", Why = "between the south stretch and the cliff",
 			Grove = { { At = v(-60, 0, 55), H = 17 }, { At = v(-52, 0, 57), H = 14 }, { At = v(-44, 0, 54), H = 18 } } },
 		{ Name = "The east wood", Why = "below the east cliff, beside the long climb to the portal",

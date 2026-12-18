@@ -202,11 +202,13 @@ for _, mapId in Config.MapOrder do
 		local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
 		local problems = {}
 		local nearest = math.huge
-		for i = 1, #Config.Path - 1 do
-			local a, b = Config.Path[i], Config.Path[i + 1]
-			for d = 0, (b - a).Magnitude, 4 do
-				local pos = a + (b - a).Unit * d
-				nearest = math.min(nearest, -MapLayouts.Outside(layout, pos.X, pos.Z))
+		for _, road in Config.Roads or { Config.Path } do
+			for i = 1, #road - 1 do
+				local a, b = road[i], road[i + 1]
+				for d = 0, (b - a).Magnitude, 4 do
+					local pos = a + (b - a).Unit * d
+					nearest = math.min(nearest, -MapLayouts.Outside(layout, pos.X, pos.Z))
+				end
 			end
 		end
 		if nearest < 10 then
@@ -258,43 +260,41 @@ for _, mapId in Config.MapOrder do
 		end
 	end
 
-	-- 2. the lane: continuous ground
-	local length = 0
-	for i = 2, #Config.Path do
-		length += (Config.Path[i] - Config.Path[i - 1]).Magnitude
-	end
-	local laneY = function()
-		return 0
-	end
-	if MapLayouts then
-		laneY = select(2, MapLayouts.LaneProfile(layout, Config.Path))
-	end
-	local worstStep, worstOff, previous = 0, 0, nil
-	local travelled = 0
-	local lowLane, highLane = math.huge, -math.huge
-	for i = 1, #Config.Path - 1 do
-		local a, b = Config.Path[i], Config.Path[i + 1]
-		local segment = (b - a).Magnitude
-		for d = 0, segment, 2 do
-			local pos = a + (b - a).Unit * d
-			local y = (Ground.At(pos.X, pos.Z))
-			if previous then
-				worstStep = math.max(worstStep, math.abs(y - previous))
-			end
-			previous = y
-			worstOff = math.max(worstOff, math.abs(y - laneY(travelled + d)))
-			lowLane, highLane = math.min(lowLane, y), math.max(highLane, y)
+	-- 2. the lane: continuous ground (every road: a second road's own stretch, laid from its own plan)
+	for r, road in Config.Roads or { Config.Path } do
+		local laneY = function()
+			return 0
 		end
-		travelled += segment
-	end
-	local laneNote = string.format("%s lane: ground %.2f..%.2f, biggest step %.2f per 2 studs, furthest from the plan %.2f",
-		mapId, lowLane, highLane, worstStep, worstOff)
-	-- (the step is the rule that matters: enemies walk the real ground. "From the plan" may reach 1.4 where a long
-	-- ramp is cut into raised ground and the terrain's own smoothing rounds the cut)
-	if worstStep > 1.2 or worstOff > 1.6 then
-		fail(laneNote)
-	else
-		log("ok", laneNote)
+		if MapLayouts then
+			laneY = select(2, MapLayouts.LaneProfile(layout, road))
+		end
+		local worstStep, worstOff, previous = 0, 0, nil
+		local travelled = 0
+		local lowLane, highLane = math.huge, -math.huge
+		for i = 1, #road - 1 do
+			local a, b = road[i], road[i + 1]
+			local segment = (b - a).Magnitude
+			for d = 0, segment, 2 do
+				local pos = a + (b - a).Unit * d
+				local y = (Ground.At(pos.X, pos.Z))
+				if previous then
+					worstStep = math.max(worstStep, math.abs(y - previous))
+				end
+				previous = y
+				worstOff = math.max(worstOff, math.abs(y - laneY(travelled + d)))
+				lowLane, highLane = math.min(lowLane, y), math.max(highLane, y)
+			end
+			travelled += segment
+		end
+		local laneNote = string.format("%s %s: ground %.2f..%.2f, biggest step %.2f per 2 studs, furthest from the plan %.2f",
+			mapId, r == 1 and "lane" or ("road " .. r), lowLane, highLane, worstStep, worstOff)
+		-- (the step is the rule that matters: enemies walk the real ground. "From the plan" may reach 1.4 where a long
+		-- ramp is cut into raised ground and the terrain's own smoothing rounds the cut)
+		if worstStep > 1.2 or worstOff > 1.6 then
+			fail(laneNote)
+		else
+			log("ok", laneNote)
+		end
 	end
 
 	-- 3. how much of the field takes a defender (and why not), on a 4-stud grid
@@ -346,9 +346,16 @@ for _, mapId in Config.MapOrder do
 	end
 	table.sort(names)
 	local n = 0
-	for d = 6, length - 10, 13 do
-		n += 1
-		EnemyService.Spawn(names[n % #names + 1], 1000, d)
+	for r, road in Config.Roads or { Config.Path } do
+		local length = 0
+		for i = 2, #road do
+			length += (road[i] - road[i - 1]).Magnitude
+		end
+		-- (a second road: its own stretch, the shared rest is the first road's)
+		for d = 6, length - (r == 1 and 10 or 2), 13 do
+			n += 1
+			EnemyService.Spawn(names[n % #names + 1], 1000, d, r)
+		end
 	end
 	task.wait(0.3)
 	for _, e in EnemyService.GetActive() do

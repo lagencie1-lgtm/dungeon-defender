@@ -605,12 +605,12 @@ function TowerService.AddKills(player, towerType, amount)
 	countKills(player, towerType, amount)
 end
 
--- where the path defenders stand, as studs along the path (Config.CanPlaceOnPath)
+-- where the path defenders stand, as studs along each road they stand on (Config.CanPlaceOnPath)
 local function pathDistances()
 	local list = {}
 	for _, t in towers do
 		if t.wall then
-			table.insert(list, t.wall.Distance)
+			table.insert(list, t.wall.At or t.wall.Distance)
 		end
 	end
 	return list
@@ -1741,10 +1741,12 @@ end
 function TowerService.AddWall(model, t, spot)
 	wallKeys += 1
 	local stats = wallStats(t)
-	local wall = { Key = wallKeys, Distance = spot.Distance, Depth = 1.2, Dir = spot.Dir, Health = stats.Health,
+	local wall = { Key = wallKeys, Distance = spot.Distance, At = spot.At, Depth = 1.2, Dir = spot.Dir, Health = stats.Health,
 		MaxHealth = stats.Health, count = 0 }
 	t.model = model
-	model:SetAttribute("PathDistance", spot.Distance) -- (the build preview keeps barricades apart with it)
+	-- (the build preview keeps barricades apart with these: studs along road PathRoute)
+	model:SetAttribute("PathDistance", spot.Distance)
+	model:SetAttribute("PathRoute", spot.Route or 1)
 	t.wall = wall
 	wall.OnHit = function(enemy, dt)
 		TowerService.HurtWall(t, Config.WallHit(enemy.name, enemy.healthMultiplier) * dt)
@@ -1799,7 +1801,8 @@ runWall = function(t, dt)
 	local stats = wallStats(t)
 	if stats.Slow and stats.Range and stats.Range > 0 then
 		for _, e in EnemyService.GetActive() do
-			if not e.dead and not e.stats.Flying and e.distance <= wall.Distance and e.distance >= wall.Distance - stats.Range then
+			local at = EnemyService.WallAt(wall, e.route)
+			if not e.dead and not e.stats.Flying and at and e.distance <= at and e.distance >= at - stats.Range then
 				EnemyService.Slow(e, stats.Slow, 0.3)
 			end
 		end

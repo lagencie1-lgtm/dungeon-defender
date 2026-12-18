@@ -851,6 +851,75 @@ step("first-wave rescue", function()
 	task.wait(2)
 end)
 
+-- (blind check 2026-12-18) 2x speed must not make the hero weaker: cooldowns run on game time, the hero walks faster
+step("hero keeps up at 2x", function()
+	local HeroService = require(Server.HeroService)
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	Clock.scale = 2
+	HeroService.ApplySpeed()
+	local walk = humanoid and humanoid.WalkSpeed
+	player:SetAttribute("WhirlwindReadyAt", 0)
+	HeroService.UseAbility(player, "E")
+	local span = player:GetAttribute("WhirlwindReadyAtSpan")
+	local full = player:GetAttribute("CooldownE")
+	Clock.scale = 1
+	HeroService.ApplySpeed()
+	player:SetAttribute("WhirlwindReadyAt", 0)
+	log("hero at 2x: walk", walk, "(1x", Config.Hero.WalkSpeed, ") second ability cooldown", span, "of", full)
+	assert(not humanoid or math.abs(walk - Config.Hero.WalkSpeed * Config.HeroWalkScale(2)) < 0.01, "the hero doesn't walk faster at 2x")
+	assert(humanoid == nil or humanoid.WalkSpeed == Config.Hero.WalkSpeed, "the walk didn't go back to 1x")
+	-- (an ability that needs a target nearby gives no span here: then only the walk is checked)
+	assert(span == nil or math.abs(span - full / 2) < 0.05, "the cooldown at 2x is not half as long")
+end)
+
+-- (blind check 2026-12-18, point 7) the wave's Goblin Captain: defenders do TowerShare, heroes full; a hero who hit it
+-- gets a boon pick of two; picking adds a stack; a new run clears the boons
+step("goblin captain and boons", function()
+	local EnemyService = require(Server.EnemyService)
+	local BoonService = require(Server.BoonService)
+	for _ = 1, 60 do
+		if State.Get("State") == "Lobby" then
+			break
+		end
+		task.wait(0.5)
+	end
+	State.Set("Map", "CursedForest")
+	State.Set("Mode", "Campaign")
+	State.Set("Difficulty", "Normal")
+	GameService.StartRun()
+	task.wait(2)
+	BoonService.Reset(player)
+	local captain = GameService.MakeCaptain("Brute", 1)
+	assert(captain.maxHealth == Config.Captain.Health, "Captain health " .. captain.maxHealth)
+	local before = captain.health
+	EnemyService.Damage(captain, 100, nil)
+	local fromTower = before - captain.health
+	before = captain.health
+	EnemyService.Damage(captain, 20, player)
+	local fromHero = before - captain.health
+	log("captain: 100 from a defender does", fromTower, ", 20 from the hero does", fromHero)
+	assert(math.abs(fromTower - 100 * Config.Captain.TowerShare) < 0.01, "defenders hurt the Captain too much or too little")
+	assert(math.abs(fromHero - 20) < 0.01, "the hero doesn't do full damage to the Captain")
+	local gold = State.Get("Gold")
+	EnemyService.Damage(captain, 99999, nil)
+	local offer = player:GetAttribute("BoonOffer")
+	log("captain down: mana", gold, "->", State.Get("Gold"), "offer", offer)
+	assert(captain.dead, "the Captain didn't fall")
+	assert(type(offer) == "string" and #string.split(offer, ",") == 2, "no pick of two boons after the Captain fell")
+	local id = string.split(offer, ",")[1]
+	assert(BoonService.Pick(player, id), "picking a boon on offer failed")
+	assert(not BoonService.Pick(player, id), "picked twice from one offer")
+	assert(player:GetAttribute("Boon_" .. id) == 1 and player:GetAttribute("BoonOffer") == nil, "the pick didn't count")
+	-- a Captain only the defenders hit gives no pick
+	local second = GameService.MakeCaptain("Brute", 1)
+	EnemyService.Damage(second, 99999, nil)
+	assert(player:GetAttribute("BoonOffer") == nil, "a boon for a Captain the hero never touched")
+	GameService.EndGame(false)
+	assert(player:GetAttribute("Boon_" .. id) == nil, "boons outlived the run")
+	GameService.ToOutpost()
+	task.wait(2)
+end)
+
 -- The Target button (Config.TargetModes): First = furthest along the path, Strongest = most health, Flying = flyers
 -- first; the Ballista starts on Strongest (what it always did), the Frost Crystal has no choice, a bad name is refused.
 step("tower target choice", function()

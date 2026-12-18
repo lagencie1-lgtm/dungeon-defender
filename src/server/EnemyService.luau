@@ -544,9 +544,20 @@ end
 -- showNumber shows a floating damage number.
 -- from is optional: where the blow came from (the hero, the tower, the blast), so a rigged monster rocks away from it
 -- tower is optional: the tower record that hit it (TowerService), so a killing hit counts for its mastery.
-function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, tower)
+-- owner is optional: the hero whose own tool hit it (the Engineer's turret): counts as that hero's hit on a Captain.
+function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, tower, owner)
 	if enemy.dead then
 		return
+	end
+	-- a Goblin Captain (GameService, Config.Captain): the defenders barely scratch it, heroes do full damage, and every
+	-- hero who hit it is remembered for a Boon
+	if enemy.captain then
+		local hero = player or owner
+		if hero then
+			enemy.captain[hero] = true
+		elseif amount > 0 then
+			amount *= Config.Captain.TowerShare
+		end
 	end
 	-- the Shadow Queen's anchor (BossService) counts hero hits, not damage; the defenders can't hit it
 	if enemy.stats.Ward then

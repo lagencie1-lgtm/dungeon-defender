@@ -200,10 +200,19 @@ end
 -- damage
 -------------------------------------------------------------------------------
 -- level, Power and a chance to crit (double damage)
+local BOON = {}
+for _, boon in Config.Boons do
+	BOON[boon.Id] = boon
+end
+-- what this run's boons add (BoonService): stacks x Per
+local function boon(player, id)
+	return (player:GetAttribute("Boon_" .. id) or 0) * BOON[id].Per
+end
+
 local function damageFor(player, base)
 	local level = player:GetAttribute("HeroLevel") or 1
 	local power = (player:GetAttribute("BonusPower") or 0) / 100
-	local damage = base * (1 + (level - 1) * Config.DamagePerHeroLevel) * (1 + power)
+	local damage = base * (1 + (level - 1) * Config.DamagePerHeroLevel) * (1 + power) * (1 + boon(player, "Edge"))
 	if math.random() * 100 < (player:GetAttribute("BonusCrit") or 0) then
 		return damage * 2, true
 	end
@@ -381,6 +390,10 @@ local function hit(player, enemy, base, knock)
 		enemy.markBonus = Loot.BossWeaponValue(weapon, "MarkBonus", awaken)
 	end
 	local damage, crit = damageFor(player, base)
+	-- the Captain Hunter boon: more against the wave's Captain and the bosses
+	if enemy.captain or enemy.stats.Boss then
+		damage *= 1 + boon(player, "Hunter")
+	end
 	if not enemy.stats.Dummy then
 		Telemetry.First(player, "FirstHeroHit")
 	end
@@ -1336,7 +1349,7 @@ end
 local function onCharacter(player, character)
 	local humanoid = character:WaitForChild("Humanoid", 10)
 	if humanoid then
-		humanoid.WalkSpeed = Hero.WalkSpeed
+		humanoid.WalkSpeed = Hero.WalkSpeed * Config.HeroWalkScale(Clock.scale)
 		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None -- we draw our own name tag
 	end
 	character:WaitForChild("RightHand", 5)
@@ -1377,12 +1390,16 @@ end
 -------------------------------------------------------------------------------
 -- abilities: F (slot 1), E (slot 2), R (slot 3)
 -------------------------------------------------------------------------------
+-- cooldowns run on game time (2x speed: half as long in real seconds, Config.HeroSpeedUp) and the Quick Hands boon
+-- shortens them. "<attr>Span" is the real length of this cooldown, for the buttons' shade (Hud).
 local function ready(player, attr, cooldown)
 	local now = workspace:GetServerTimeNow()
 	if now < (player:GetAttribute(attr) or 0) then
 		return false
 	end
-	player:SetAttribute(attr, now + cooldown)
+	local span = cooldown * (1 - boon(player, "Quick")) / math.max(1, Clock.scale)
+	player:SetAttribute(attr .. "Span", span)
+	player:SetAttribute(attr, now + span)
 	QuestService.Add(player, "Abilities", 1)
 	return true
 end
@@ -1775,6 +1792,7 @@ local function abilityCooldowns(heroId)
 	return Hero.Whirlwind.Cooldown, Hero.Leap.Cooldown
 end
 
+-- slot "F", "E" or "R" (public for the autotest)
 local function useAbility(player, slot)
 	local root = rootOf(player)
 	if not root then
@@ -1898,6 +1916,19 @@ end
 -------------------------------------------------------------------------------
 -- start
 -------------------------------------------------------------------------------
+-- the speed button changed (GameService): heroes walk faster with the fight (Config.HeroSpeedUp)
+HeroService.UseAbility = useAbility
+
+function HeroService.ApplySpeed()
+	local walk = Hero.WalkSpeed * Config.HeroWalkScale(Clock.scale)
+	for _, player in Players:GetPlayers() do
+		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid.WalkSpeed = walk
+		end
+	end
+end
+
 function HeroService.Start()
 	Remotes.HeroAttack.OnServerEvent:Connect(function(player)
 		useAbility(player, "F")

@@ -1189,6 +1189,22 @@ local function faceTarget(t, targetPos)
 	end
 end
 
+-- the Rally boon (Config.Boons, BoonService): the biggest bonus of any hero standing near this spot, 0 when none.
+-- (read from each hero's "Boon_Rally" attribute; the hero list is short, at most 4)
+local RALLY = Config.FindById(Config.Boons, "Rally")
+local function rallyNear(position)
+	local best = 0
+	for _, player in Players:GetPlayers() do
+		local stacks = player:GetAttribute("Boon_Rally") or 0
+		local character = stacks > 0 and player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root and (flat(root.Position) - flat(position)).Magnitude <= RALLY.Radius then
+			best = math.max(best, stacks * RALLY.Per)
+		end
+	end
+	return best
+end
+
 -- the owner's gear and stat points (Command = damage, Engineering = speed and range),
 -- plus the Engineer's Overclock
 local function boosted(t)
@@ -1208,6 +1224,8 @@ local function boosted(t)
 	if t.petSparkUntil and Clock.now < t.petSparkUntil then
 		overclock *= 1 + t.petSpark
 	end
+	-- a hero's Rally boon (Config.Boons): defenders near that hero shoot faster
+	overclock *= 1 + rallyNear(t.position)
 	local eventDamage = Config.WeeklyEvent().TowerDamage or 1
 	if command == 0 and engineering == 0 and overclock == 1 and eventDamage == 1 then
 		return base
@@ -1298,7 +1316,7 @@ local function runTurrets(now)
 				tur.head.CFrame = CFrame.lookAt(from, Vector3.new(to.X, from.Y, to.Z))
 				Effects.Bolt(from, to, Color3.fromRGB(255, 200, 90), 0.25, 0.1)
 				local command = tur.owner.Parent and (tur.owner:GetAttribute("BonusCommand") or 0) / 100 or 0
-				EnemyService.Damage(target, tur.info.Damage * (1 + command), nil, nil, nil, tur.position)
+				EnemyService.Damage(target, tur.info.Damage * (1 + command), nil, nil, nil, tur.position, nil, tur.owner)
 			end
 		end
 	end

@@ -41,15 +41,16 @@ local function rootOf(player)
 	return nil
 end
 
--- a small warm diamond over the Sneak, drawn on top of trees and walls (no Highlight: those crash weak phones, 6A)
-local function mark(enemy)
+-- a small warm diamond over the Sneak, drawn on top of trees and walls (no Highlight: those crash weak phones, 6A).
+-- The wave's Goblin Captain (GameService) wears the same shape in gold, a little bigger.
+function RescueService.Mark(enemy, color, name, size)
 	local head = enemy.head
 	if not head or not head.Parent then
 		return
 	end
 	local gui = Instance.new("BillboardGui")
-	gui.Name = "RescueMark"
-	gui.Size = UDim2.fromOffset(18, 18)
+	gui.Name = name or "RescueMark"
+	gui.Size = UDim2.fromOffset(size or 18, size or 18)
 	gui.StudsOffset = Vector3.new(0, enemy.stats.Size * 1.1 + 1.6, 0)
 	gui.AlwaysOnTop = true
 	gui.MaxDistance = 400
@@ -58,7 +59,7 @@ local function mark(enemy)
 	diamond.Position = UDim2.fromScale(0.5, 0.5)
 	diamond.Size = UDim2.fromScale(0.72, 0.72)
 	diamond.Rotation = 45
-	diamond.BackgroundColor3 = MARK_COLOR
+	diamond.BackgroundColor3 = color or MARK_COLOR
 	diamond.BorderSizePixel = 0
 	local outline = Instance.new("UIStroke")
 	outline.Color = Color3.fromRGB(70, 35, 10)
@@ -70,14 +71,16 @@ end
 
 -- where this hero can still get in front of the Sneak: the first point ahead on its path that the hero reaches
 -- (running straight, a little slower for turns and stairs) before the Sneak does. nil when there is none.
+-- In real seconds: on 2x speed the Sneak runs twice as fast and the hero walks Config.HeroWalkScale faster.
 local function catchSpot(enemy, root)
-	local speed = enemy.stats.Speed * (enemy.speedMult or 1)
+	local speed = enemy.stats.Speed * (enemy.speedMult or 1) * Clock.scale
+	local heroSpeed = Config.Rescue.HeroSpeed * Config.HeroWalkScale(Clock.scale)
 	local length = EnemyService.PathLength()
 	local d = enemy.distance + 4
 	while d < length do
 		local at = EnemyService.PathPoint(d)
 		local heroTime = (Vector3.new(at.X, 0, at.Z) - Vector3.new(root.Position.X, 0, root.Position.Z)).Magnitude
-			/ Config.Rescue.HeroSpeed
+			/ heroSpeed
 		if heroTime + Config.Rescue.Margin <= (d - enemy.distance) / speed then
 			return at
 		end
@@ -108,7 +111,7 @@ function RescueService.Spawned(enemy)
 	end
 	local state = { escaped = false, born = Clock.now }
 	watching[enemy] = state
-	mark(enemy)
+	RescueService.Mark(enemy)
 	Effects.Burst(enemy.position + Vector3.new(0, 1.5, 0), 3, MARK_COLOR, 0.3)
 	Sound.Play("Sneak", enemy.position)
 	task.spawn(function()

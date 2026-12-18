@@ -22,6 +22,7 @@ local PetService = require(script.Parent.PetService)
 local SeasonService = require(script.Parent.SeasonService)
 local AtlasService = require(script.Parent.AtlasService)
 local RescueService = require(script.Parent.RescueService)
+local BoonService = require(script.Parent.BoonService)
 local Telemetry = require(script.Parent.Telemetry)
 local BossService = require(script.Parent.BossService)
 local RaidService = require(script.Parent.RaidService)
@@ -64,11 +65,42 @@ local function difficulty()
 	return Config.DifficultyFor(State.Get("Difficulty"), State.Get("Tier"))
 end
 
+-- a Goblin Captain fell (Config.Captain): its mana, and a Boon pick for every hero who hit it
+local function captainDown(enemy, player)
+	State.AddGold(Config.Captain.Mana)
+	local heroes = {}
+	for p in enemy.captain do
+		if p.Parent then
+			table.insert(heroes, p)
+			BoonService.Grant(p)
+		end
+	end
+	if #heroes == 0 then
+		notify("Your defenders beat the Captain. Hit it with your hero next time to earn a boon", Color3.fromRGB(225, 205, 175))
+		return
+	end
+	-- (each hero hears it once, on their own screen; the pick card itself shows in the next break)
+	for _, p in heroes do
+		Remotes.Notify:FireClient(p, (player == p and "You beat the Captain!" or "The Captain is down!")
+			.. " Pick a boon in the break", Config.Captain.Color)
+	end
+end
+
 local function onKilled(enemy, player)
 	RescueService.Killed(enemy, player)
 	local stats = enemy.stats
 	local event = Config.WeeklyEvent()
 	State.AddGold(math.floor(stats.Gold * (event.Mana or 1) + 0.5))
+	if enemy.captain then
+		captainDown(enemy, player)
+	end
+	-- the Bounty boon: mana for every monster the hero finishes
+	if player and not stats.Dummy then
+		local bounty = (player:GetAttribute("Boon_Bounty") or 0) * Config.FindById(Config.Boons, "Bounty").Per
+		if bounty > 0 then
+			State.AddGold(bounty)
+		end
+	end
 	State.Set("Kills", (State.Get("Kills") or 0) + 1)
 	-- 6A: the payout shows once, in the mana counter; only big ones float up in the world
 	if stats.Gold >= 10 then
@@ -120,9 +152,14 @@ local function onLeaked(enemy)
 		return
 	end
 	-- what it costs follows the difficulty and how much health it still has (Config.LeakDamage: Easy halves it,
-	-- a nearly dead monster costs less, a boss costs its health share, at least Config.Leak.BossMin)
+	-- a nearly dead monster costs less, a boss costs its health share, at least Config.Leak.BossMin).
+	-- A Captain that gets through hits harder (at least Config.Captain.Leak).
 	local damage = Config.LeakDamage(enemy.stats, enemy.health / math.max(1, enemy.maxHealth), difficulty().Id)
-	local health = math.max(0, State.Get("PortalHealth") - damage)
+	if enemy.captain then
+		damage = math.max(damage, Config.Captain.Leak)
+		notify("The Captain reached the portal", Color3.fromRGB(255, 150, 120))
+	end
+	local health = math.max(0, State.Get("PortalHealth") - math.ceil(damage))
 	State.Set("PortalHealth", health)
 	local portal = workspace.Map:FindFirstChild("Portal")
 	if portal then
@@ -193,9 +230,11 @@ function GameService.EndGame(won)
 	lastRunEndedAt = os.clock()
 	State.Set("Speed", 1)
 	Clock.scale = 1
+	HeroService.ApplySpeed()
 	EnemyService.Clear()
 	RescueService.Clear()
 	BossService.Clear()
+	BoonService.ResetAll() -- (a run's boons end with it)
 	-- the Raid of the Week: its chest, weekly track and board (RaidService); on its own, a fault never costs the rest
 	if (State.Get("Mode") or "") == "Raid" then
 		local okRaid, errRaid = pcall(RaidService.RunEnded, won)
@@ -334,6 +373,56 @@ function GameService.EndGame(won)
 	end
 end
 
+-- the Goblin Captain's body: the heaviest normal monster in this run's waves (no boss, flyer, ghost or splitter)
+local function captainKind(waves)
+	local best, bestHealth = nil, 0
+	for _, wave in waves do
+		for _, group in ipairs(wave) do
+			local s = Config.Enemies[group.Enemy]
+			if s and not (s.Boss or s.Loot or s.Rescue or s.Ward or s.Dummy or s.Flying or s.Veil or s.SplitInto or s.Blink)
+				and s.Health > bestHealth then
+				best, bestHealth = group.Enemy, s.Health
+			end
+		end
+	end
+	return best
+end
+
+-- which runs have Captains: not Hands Off (the hero can't attack), not Boss Rush or the raid (their own waves)
+local function captainsOn(modeNow)
+	return not (modeNow and (modeNow.BossRush or modeNow.Raid or modeNow.Id == "Pacifist"))
+end
+
+-- one Captain leads this wave: marked with a gold diamond, tough for defenders, fair game for heroes
+-- (public for the autotest)
+function GameService.MakeCaptain(kind, healthMultiplier)
+	local stats = Config.Enemies[kind]
+	local captain = EnemyService.Spawn(kind, healthMultiplier * Config.Captain.Health / stats.Health)
+	captain.healthMultiplier = healthMultiplier -- (its wall hits and splits stay a normal monster's of this wave)
+	captain.speedMult = Config.WeeklyEvent().Speed or 1
+	captain.captain = {} -- the heroes who hit it (EnemyService.Damage)
+	captain.model:SetAttribute("Captain", true)
+	RescueService.Mark(captain, Config.Captain.Color, "CaptainMark", 22)
+	Effects.Burst(captain.position + Vector3.new(0, 1.5, 0), 3, Config.Captain.Color, 0.3)
+	return captain
+end
+
+local captainSaid = false
+local function spawnCaptain(myRun, kind, healthMultiplier, wave)
+	Clock.Wait(Config.Captain.Delay)
+	if myRun ~= runId or isOver() or State.Get("State") ~= "Wave" then
+		return
+	end
+	GameService.MakeCaptain(kind, healthMultiplier)
+	if not captainSaid then
+		captainSaid = true
+		notify("A Goblin Captain leads this wave. Defenders barely scratch it: your hero beats it for a boon!",
+			Config.Captain.Color)
+	else
+		notify("Wave " .. wave .. " Captain incoming", Config.Captain.Color)
+	end
+end
+
 local function runGame(myRun)
 	local waves = Config.Waves
 	local modeNow = Config.FindById(Config.Modes, State.Get("Mode") or "Campaign")
@@ -350,6 +439,8 @@ local function runGame(myRun)
 	local eliteMods = { Elite = true, Affixes = affixes }
 	local endless = State.Get("Mode") == "Endless"
 	State.Set("MaxWave", endless and 0 or #waves)
+	local captainBody = captainsOn(modeNow) and captainKind(waves) or nil
+	captainSaid = false
 	local wave = 0
 	while true do
 		wave += 1
@@ -400,6 +491,14 @@ local function runGame(myRun)
 		local healthMultiplier = (1 + ((waveInfo.Level or wave) - 1) * Config.WaveHealthGrowth) * difficulty().Health
 			* (1 + extraPlayers * Config.HealthPerExtraPlayer) * mapInfo.Health * (Config.WeeklyEvent().Health or 1)
 			* ((modeNow and modeNow.Raid) and Raid.Health or 1)
+		-- the wave's Captain (not with a boss: the boss is the hero's job then)
+		local hasBoss = false
+		for _, group in ipairs(waveInfo) do
+			hasBoss = hasBoss or Config.Enemies[group.Enemy].Boss == true
+		end
+		if captainBody and wave >= Config.Captain.FromWave and not hasBoss then
+			task.spawn(spawnCaptain, myRun, captainBody, healthMultiplier, wave)
+		end
 		for _, group in ipairs(waveInfo) do
 			local enemyStats = Config.Enemies[group.Enemy]
 			if enemyStats.Boss then
@@ -481,8 +580,10 @@ local function cleanUp()
 	TowerService.Clear()
 	LootService.Clear()
 	ItemService.LeaveBehindAll() -- loot you didn't pick up stays on the battlefield
+	BoonService.ResetAll() -- a new run: every hero starts plain again
 	Clock.scale = 1
 	State.Set("Speed", 1)
+	HeroService.ApplySpeed()
 end
 
 -- the trophy wall in the hub: the best players on this server
@@ -725,6 +826,7 @@ function GameService.Start()
 		if allowed and (State.Get("State") == "Break" or State.Get("State") == "Wave") then
 			Clock.scale = speed
 			State.Set("Speed", speed)
+			HeroService.ApplySpeed() -- (the hero speeds up with the fight: Config.HeroSpeedUp)
 		end
 	end)
 	-- difficulty and map can only be changed before the first wave

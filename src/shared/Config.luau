@@ -49,6 +49,32 @@ Config.FirstBreakTime = 35
 Config.WaveHealthGrowth = 0.12 -- enemies get 12% more health each wave
 Config.WaveBonusGold = 40 -- gold for clearing a wave
 Config.Speeds = { 1, 2 } -- the speed button switches between these
+-- (blind check 2026-12-18, both judges) the speed button speeds up the whole fight, the hero too: hero cooldowns run
+-- on game time (2x speed = cooldowns half as long in real seconds), and the hero walks faster. Walk = how much of
+-- the extra speed the walk gets: 0.5 = 1.5x walk at 2x speed, 2x walk at 3x (a full 2x/3x walk overshoots on a
+-- phone thumbstick; with the hero's longer reach the hero still keeps pace: autotest "hero keeps up at 2x")
+Config.HeroSpeedUp = { Walk = 0.5 }
+function Config.HeroWalkScale(speed)
+	return 1 + math.max(0, (speed or 1) - 1) * Config.HeroSpeedUp.Walk
+end
+
+-- (blind check 2026-12-18, point 7: "the hero's normal waves are flat") a Goblin Captain leads every normal wave
+-- from wave FromWave on (no boss in the wave, Campaign and Endless only). Defenders only do TowerShare of their
+-- damage to it, a hero (or the hero's own turret, or pet) does full damage: hunting it is the hero's job. Every
+-- hero who hit it gets one Boon pick (Config.Boons) when it falls. It is the map's heaviest normal monster with
+-- Health x the wave's health growth; it comes Delay seconds into the wave. Leaking it costs Leak portal health.
+Config.Captain = { FromWave = 2, Health = 220, TowerShare = 0.3, Delay = 5, Mana = 30, Leak = 6,
+	Color = Color3.fromRGB(255, 215, 90) }
+
+-- Boons: the hero grows during a run. One pick of two for each Captain the hero helped beat, shown in the next
+-- break (and kept until picked). Gone when the run ends. Max stacks each; Per = what one stack adds.
+Config.Boons = {
+	{ Id = "Edge", Name = "Sharp Edge", Per = 0.2, Max = 3, Text = "+20% hero damage" },
+	{ Id = "Quick", Name = "Quick Hands", Per = 0.12, Max = 3, Text = "Hero cooldowns 12% shorter" },
+	{ Id = "Rally", Name = "Rally", Per = 0.15, Max = 3, Radius = 20, Text = "Defenders near you shoot 15% faster" },
+	{ Id = "Hunter", Name = "Captain Hunter", Per = 0.4, Max = 3, Text = "+40% damage to Captains and bosses" },
+	{ Id = "Bounty", Name = "Bounty", Per = 3, Max = 3, Text = "+3 mana for each monster your hero finishes" },
+}
 
 -------------------------------------------------------------------------------
 -- Difficulty: picked before wave 1. Harder = tougher goblins, more gems.

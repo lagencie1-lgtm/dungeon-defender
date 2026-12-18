@@ -1885,7 +1885,9 @@ task.spawn(function()
 		for _, cooldown in cooldowns do
 			local shade, ready, duration, fallback = table.unpack(cooldown)
 			local left = (player:GetAttribute(ready) or 0) - now
-			local fill = left > 0 and math.clamp(left / (player:GetAttribute(duration) or fallback), 0, 1) or 0
+			-- (the real length of this cooldown: shorter on 2x speed and with Quick Hands, HeroService ready())
+			local span = player:GetAttribute(ready .. "Span") or player:GetAttribute(duration) or fallback
+			local fill = left > 0 and math.clamp(left / span, 0, 1) or 0
 			if shade.Size.Y.Scale ~= fill then
 				shade.Size = UDim2.fromScale(1, fill)
 			end
@@ -2604,8 +2606,63 @@ speedButton.Activated:Connect(nextSpeed)
 playAgainButton.Activated:Connect(function()
 	Remotes.PlayAgain:FireServer()
 end)
-attackButton.Activated:Connect(function()
+-- Hold to keep attacking (blind check 2026-12-18: 120-170 taps a minute on the attack button). The press itself
+-- attacks on the press frame (6A input), then while the button, F or RT stays down the next attack goes out the
+-- moment the cooldown ends. Any input that ends the hold (finger up, slid off, key up) stops it.
+local attackHolds = {} -- [input object or key name] = true while held
+local holdLoop = false
+local function attackHeld()
+	return next(attackHolds) ~= nil
+end
+local function startAttackHold(key)
+	attackHolds[key] = true
 	Remotes.HeroAttack:FireServer()
+	if holdLoop then
+		return
+	end
+	holdLoop = true
+	task.spawn(function()
+		local since = os.clock()
+		while attackHeld() do
+			task.wait(0.03)
+			-- (a short tap stays one attack: repeating starts after 0.22 s of holding)
+			if attackHeld() and os.clock() - since >= 0.22
+				and workspace:GetServerTimeNow() >= (player:GetAttribute("AttackReadyAt") or 0) then
+				Remotes.HeroAttack:FireServer()
+				task.wait(0.08) -- (the server's answer moves AttackReadyAt on; don't send twice meanwhile)
+			end
+		end
+		holdLoop = false
+	end)
+end
+local function stopAttackHold(key)
+	attackHolds[key] = nil
+end
+attackButton.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+		startAttackHold(input)
+	end
+end)
+attackButton.InputEnded:Connect(function(input)
+	stopAttackHold(input)
+end)
+attackButton.MouseLeave:Connect(function()
+	table.clear(attackHolds)
+end)
+-- a controller's A on the highlighted attack button (rare: it has its own RT)
+attackButton.Activated:Connect(function(input)
+	if input and input.UserInputType and input.UserInputType.Name:sub(1, 7) == "Gamepad" then
+		Remotes.HeroAttack:FireServer()
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	if input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.ButtonR2 then
+		stopAttackHold(input.KeyCode.Name)
+	end
+end)
+-- (a finger that slid off the button and lifted somewhere else: the button never hears it end)
+UserInputService.TouchEnded:Connect(function(touch)
+	stopAttackHold(touch)
 end)
 whirlButton.Activated:Connect(doWhirl)
 leapButton.Activated:Connect(doLeap)
@@ -2629,7 +2686,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		shopPanel.Visible = false
 		dailyPanel.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.F then
-		Remotes.HeroAttack:FireServer()
+		startAttackHold("F")
 	elseif input.KeyCode == Enum.KeyCode.E then
 		doWhirl()
 	elseif input.KeyCode == Enum.KeyCode.R then
@@ -2827,7 +2884,7 @@ Gamepad.Bind("PickDefender", { Enum.KeyCode.ButtonY }, function()
 	return true
 end)
 Gamepad.Bind("Attack", { Enum.KeyCode.ButtonR2 }, function()
-	Remotes.HeroAttack:FireServer()
+	startAttackHold("ButtonR2")
 	return true
 end)
 Gamepad.Bind("Whirl", { Enum.KeyCode.ButtonR1 }, function()

@@ -18,6 +18,7 @@ local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "Sel
 
 -- (added on their own lines, so the lists above stay as other branches edit them)
 table.insert(FUNCTIONS, "GetRaid") -- the Raid of the Week screen (RaidService)
+table.insert(EVENTS, "PickBoon") -- a hero takes one of the two boons on offer (BoonService)
 
 local Remotes = {}
 

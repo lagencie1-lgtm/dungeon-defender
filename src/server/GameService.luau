@@ -26,6 +26,7 @@ local Telemetry = require(script.Parent.Telemetry)
 local BossService = require(script.Parent.BossService)
 local RaidService = require(script.Parent.RaidService)
 local Raid = require(ReplicatedStorage.Shared.Raid)
+local Twists = require(ReplicatedStorage.Shared.Twists)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Units = require(ReplicatedStorage.Shared.Units)
@@ -48,6 +49,7 @@ local GameService = {}
 local runId = 0 -- goes up on every new game, so an old game's loop knows to stop
 local runStartedAt, lastRunEndedAt = nil, nil -- (os.clock, for Telemetry)
 local skipBreak = false
+local callNow = false -- Start wave pressed while the last monsters of a wave are still out (Config.EarlyCall)
 
 local function notify(text, color)
 	Remotes.Notify:FireAllClients(text, color or Color3.new(1, 1, 1))
@@ -117,14 +119,19 @@ local function onLeaked(enemy)
 		notify("The Loot Goblin escaped with the gems...", Color3.fromRGB(255, 200, 80))
 		return
 	end
-	-- Easy is for fun: the portal only takes half damage
-	local damage = enemy.stats.Damage * ((State.Get("Difficulty") == "Easy") and 0.5 or 1)
-	local health = math.max(0, State.Get("PortalHealth") - math.ceil(damage))
+	-- what it costs follows the difficulty and how much health it still has (Config.LeakDamage: Easy halves it,
+	-- a nearly dead monster costs less, a boss costs its health share, at least Config.Leak.BossMin)
+	local damage = Config.LeakDamage(enemy.stats, enemy.health / math.max(1, enemy.maxHealth), difficulty().Id)
+	local health = math.max(0, State.Get("PortalHealth") - damage)
 	State.Set("PortalHealth", health)
 	local portal = workspace.Map:FindFirstChild("Portal")
 	if portal then
 		Effects.Burst(portal.Position, 10, Color3.fromRGB(255, 60, 60), 0.4)
 		Sound.Play("PortalHit", portal.Position)
+		-- (a big leak says what it cost, small and over the portal: the bar alone hides a 30-point boss leak)
+		if damage >= 5 then
+			Effects.Text(portal.Position + Vector3.new(0, 6, 0), "-" .. damage, Color3.fromRGB(255, 110, 110), 1)
+		end
 	end
 	if health <= 0 then
 		GameService.EndGame(false)
@@ -334,7 +341,13 @@ local function runGame(myRun)
 		waves = modeNow.Waves -- Boss Rush has its own waves
 	elseif modeNow and modeNow.Raid then
 		waves = RaidService.Waves() -- this week's raid (shared/Raid)
+	else
+		-- the map's waves with the difficulty's twists: elites, ambushes, visitors, Mythic affixes (shared/Twists)
+		waves = Twists.Waves(waves, difficulty().Id, State.Get("Tier"), State.Get("Map"))
 	end
+	local affixes = (modeNow and (modeNow.Waves or modeNow.Raid)) and {} or Twists.Affixes(difficulty().Id, State.Get("Tier"))
+	local mods = #affixes > 0 and { Affixes = affixes } or nil
+	local eliteMods = { Elite = true, Affixes = affixes }
 	local endless = State.Get("Mode") == "Endless"
 	State.Set("MaxWave", endless and 0 or #waves)
 	local wave = 0
@@ -345,7 +358,9 @@ local function runGame(myRun)
 		end
 		-- break before the wave: build and upgrade defenders
 		State.Set("State", "Break")
-		skipBreak = false
+		local calledDuringWave = callNow
+		callNow = false
+		skipBreak = calledDuringWave
 		local breakTime = wave == 1 and Config.FirstBreakTime or Config.BreakTime
 		local endsAt = Clock.now + breakTime
 		while Clock.now < endsAt and not skipBreak do
@@ -354,6 +369,12 @@ local function runGame(myRun)
 			if myRun ~= runId then
 				return
 			end
+		end
+		-- called early: mana for the time skipped (Config.EarlyCall), flown to the mana counter by ManaFly
+		local early = skipBreak and Config.EarlyCallBonus(wave, endsAt - Clock.now, calledDuringWave) or 0
+		if early > 0 then
+			State.AddGold(early)
+			notify("Called early! +" .. early .. " mana", Color3.fromRGB(170, 150, 255))
 		end
 
 		-- the wave itself
@@ -364,8 +385,10 @@ local function runGame(myRun)
 			local round = (wave - 1) // #waves
 			waveInfo = { Title = "Endless wave " .. wave .. ": " .. (base.Title or "") }
 			for _, group in ipairs(base) do
-				table.insert(waveInfo, { Enemy = group.Enemy, Gap = group.Gap / (1 + round * 0.3),
-					Count = Config.Enemies[group.Enemy].Boss and group.Count or math.ceil(group.Count * (1 + round * 0.5)) })
+				local more = table.clone(group) -- (keeps the twists: Elite, ambush corner, visitors)
+				more.Gap = group.Gap / (1 + round * 0.3)
+				more.Count = Config.Enemies[group.Enemy].Boss and group.Count or math.ceil(group.Count * (1 + round * 0.5))
+				table.insert(waveInfo, more)
 			end
 		end
 		State.Set("Wave", wave)
@@ -397,16 +420,21 @@ local function runGame(myRun)
 				end
 			elseif enemyStats.Loot then
 				notify("A Loot Goblin appeared! Catch it for gems!", Color3.fromRGB(255, 210, 60))
+			elseif group.Ambush then
+				notify("Ambush! " .. enemyStats.DisplayName .. "s jump out halfway down the road", Color3.fromRGB(255, 150, 90))
+			elseif group.Guest and not group.Affix then
+				notify(enemyStats.DisplayName .. "s from another land join the wave!", Color3.fromRGB(255, 190, 120))
 			end
 			if group.Delay then
 				Clock.Wait(group.Delay)
 			end
-			for _ = 1, group.Count do
+			for n = 1, group.Count do
 				if myRun ~= runId or isOver() then
 					return
 				end
+				local elite = group.EliteEvery and n % group.EliteEvery == 0
 				local spawned = EnemyService.Spawn(group.Enemy, healthMultiplier,
-					group.StartCorner and EnemyService.CornerDistance(group.StartCorner) or nil)
+					group.StartCorner and EnemyService.CornerDistance(group.StartCorner) or nil, elite and eliteMods or mods)
 				spawned.speedMult = Config.WeeklyEvent().Speed or 1
 				if group.Raid then
 					RaidService.BossSpawned(spawned)
@@ -415,13 +443,16 @@ local function runGame(myRun)
 				Clock.Wait(group.Gap)
 			end
 		end
-		-- wait until every goblin of this wave is gone
-		while EnemyService.Count() > 0 do
+		-- wait until every goblin of this wave is gone, or Start wave calls the next one on top (not after the last)
+		State.Set("CanCallEarly", endless or wave < #waves)
+		while EnemyService.Count() > 0 and not callNow do
 			task.wait(0.2)
 			if myRun ~= runId or isOver() then
+				State.Set("CanCallEarly", false)
 				return
 			end
 		end
+		State.Set("CanCallEarly", false)
 
 		local bonus = Config.WaveBonusGold + wave * 10
 		State.AddGold(bonus)
@@ -432,7 +463,9 @@ local function runGame(myRun)
 		elseif wave == 5 then
 			SeasonService.FunnelAll(5)
 		end
-		notify("Wave " .. wave .. " cleared! +" .. bonus .. " mana", Color3.fromRGB(120, 255, 120))
+		if not callNow then -- (called early: the "Called early" line comes instead, one banner at a time)
+			notify("Wave " .. wave .. " cleared! +" .. bonus .. " mana", Color3.fromRGB(120, 255, 120))
+		end
 	end
 	GameService.EndGame(true)
 end
@@ -440,6 +473,8 @@ end
 -- clears everything from the last run
 local function cleanUp()
 	runId += 1
+	callNow = false
+	State.Set("CanCallEarly", false)
 	EnemyService.Clear()
 	RescueService.Clear()
 	BossService.Clear()
@@ -681,6 +716,8 @@ function GameService.Start()
 	Remotes.StartWave.OnServerEvent:Connect(function()
 		if State.Get("State") == "Break" then
 			skipBreak = true
+		elseif State.Get("State") == "Wave" and State.Get("CanCallEarly") then
+			callNow = true -- the next wave comes on top of this one (Config.EarlyCall)
 		end
 	end)
 	Remotes.SetSpeed.OnServerEvent:Connect(function(_player, speed)

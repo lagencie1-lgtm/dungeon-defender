@@ -1673,7 +1673,19 @@ local function refreshTop()
 	towerBar.Visible = not inLobby and not (smallPhone and infoPanel.Visible)
 	top.Visible = not inLobby
 	portalBack.Visible = not inLobby
-	startButton.Visible = s == "Break"
+	-- Start wave: in a break, or on top of a wave once all its monsters are out (Config.EarlyCall); it says the mana
+	-- that calling early pays, so the choice is visible
+	startButton.Visible = s == "Break" or (s == "Wave" and GameState:GetAttribute("CanCallEarly") == true)
+	if startButton.Visible then
+		local bonus = Config.EarlyCallBonus((GameState:GetAttribute("Wave") or 0) + 1, GameState:GetAttribute("NextWaveIn"), s == "Wave")
+		if s == "Wave" then
+			startButton.Text = isTouch and ("Next wave +" .. bonus) or ("Call next wave · +" .. bonus .. " mana")
+		elseif bonus > 0 then
+			startButton.Text = isTouch and ("Start +" .. bonus) or ("Start wave now · +" .. bonus .. " mana")
+		else
+			startButton.Text = isTouch and "Start wave" or "Start wave now"
+		end
+	end
 	speedButton.Visible = s == "Break" or s == "Wave"
 	local speed = GameState:GetAttribute("Speed") or 1
 	speedButton.Text = isTouch and (speed .. "x speed") or ("Speed " .. speed .. "x")
@@ -1715,7 +1727,10 @@ local function refreshTop()
 				sub.Text = "Locked: beat " .. d.Unlock .. " here first"
 			elseif d.Tiers then
 				local top = (player:GetAttribute("MythicBest") or 0) + 1
-				sub.Text = id == currentDiff and string.format("Tier %d of %d · tap for the next", GameState:GetAttribute("Tier") or 1, top)
+				-- the picked tier's two affixes (shared/Twists): every tier is its own puzzle, named before the run
+				local tierNow = GameState:GetAttribute("Tier") or 1
+				local affixLine = require(ReplicatedStorage.Shared.Twists).AffixLine(id, id == currentDiff and tierNow or top)
+				sub.Text = id == currentDiff and string.format("Tier %d of %d · %s", tierNow, top, affixLine or "tap for the next")
 					or string.format("Endless tiers · %d open", top)
 			else
 				sub.Text = d.Subtitle .. " · gems x" .. d.Gems

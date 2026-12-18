@@ -58,9 +58,9 @@ Config.Difficulties = {
 		Color = Color3.fromRGB(90, 200, 110) },
 	{ Id = "Normal", Name = "Normal", Subtitle = "The real game", Health = 1, Gems = 1, Gold = 1,
 		Color = Color3.fromRGB(240, 190, 70) },
-	{ Id = "Hard", Name = "Hard", Subtitle = "No cap, it's hard", Health = 1.6, Gems = 1.8, Gold = 1.5, Unlock = "Normal",
+	{ Id = "Hard", Name = "Hard", Subtitle = "Elite monsters and ambushes", Health = 1.45, Gems = 1.8, Gold = 1.5, Unlock = "Normal",
 		Color = Color3.fromRGB(230, 80, 80) },
-	{ Id = "Insane", Name = "Insane", Subtitle = "Bring gear, pets and upgrades", Health = 2.6, Gems = 3, Gold = 2.2, Unlock = "Hard",
+	{ Id = "Insane", Name = "Insane", Subtitle = "More elites, monsters from other lands", Health = 2.3, Gems = 3, Gold = 2.2, Unlock = "Hard",
 		Color = Color3.fromRGB(180, 60, 220) },
 	{ Id = "Mythic", Name = "Mythic", Subtitle = "Endless tiers. Tap again for the next", Health = 2.6, Gems = 3, Gold = 2.2,
 		Unlock = "Insane", Tiers = true, Color = Color3.fromRGB(255, 70, 120) },
@@ -71,6 +71,85 @@ Config.DefaultDifficulty = "Normal"
 -- winning a Campaign run on a tier opens the next one, for the whole account. Per tier: monsters' health x HealthGrowth
 -- (it compounds, so somewhere the wall comes), item level +ItemLevel, rarity luck +Luck, gems and gold a bit more.
 Config.Mythic = { HealthGrowth = 1.2, ItemLevel = 8, Luck = 0.5, Gems = 0.25, Gold = 0.15 }
+
+-- Harder difficulties play differently, not only with more health (2026-12-18 blind check, Claude and Codex agreed:
+-- "difficulty = HP only, same waves Easy to Mythic 10"). Each one adds its own twists to the map's waves
+-- (shared/Twists builds them, GameService spawns them; Campaign and Endless only, the raid and challenges keep theirs):
+--   Elite   from wave From, every Every-th monster of the wave's toughest group is an Elite (Config.Elite)
+--   Ambush  in these waves the last group jumps out at the middle of the road (a banner says so first)
+--   Guests  in these waves monsters from another land join at the end (Config.MapGuests): a new puzzle per map
+--   Affixes Mythic only: two rules from Config.MythicAffixes, a different pair on every tier (Twists.Affixes)
+-- Hard and Insane lost some plain health for this (1.6 -> 1.45, 2.6 -> 2.3): harder through puzzles, not sponges.
+Config.DifficultyTwists = {
+	Hard = { Elite = { From = 3, Every = 6 }, Ambush = { 4, 7 } },
+	Insane = { Elite = { From = 2, Every = 4 }, Ambush = { 3, 6, 8 }, Guests = { 4, 6, 8, 9 } },
+	Mythic = { Elite = { From = 2, Every = 3 }, Ambush = { 3, 6, 8 }, Guests = { 3, 5, 7, 9 }, Affixes = 2 },
+}
+-- an Elite: tougher, a bit bigger, armored, with a gold health bar shown from the start (readable on a phone before
+-- it is hurt) and a better payout. Bosses, Loot Goblins and the rescue Sneak never turn Elite.
+Config.Elite = { Health = 2.5, Armor = 3, Size = 1.2, Gold = 3, DropChance = 3, GemChance = 0.5,
+	BarColor = Color3.fromRGB(255, 175, 40) }
+-- who visits each map on Insane and Mythic (taken in turn), and how many: Count + wave // 2.
+-- Each one asks a new question: Shades blink past a choke, Thunder Rocs fly over walls and out of the Flame Cannon's
+-- reach, Magma Slimes split, Obsidian Knights shrug off fast small hits. No Veiled guests: the Hex Lantern is
+-- Sunken Crypt's only.
+Config.MapGuests = {
+	CursedForest = { "Shade", "ThunderRoc" },
+	MagmaFortress = { "ThunderRoc", "Shade" },
+	CrystalCaves = { "ThunderRoc", "MagmaSlime" },
+	StormspireCliffs = { "ObsidianKnight", "Shade" },
+	SunkenCrypt = { "ThunderRoc", "MagmaSlime" },
+}
+Config.GuestGroup = { Count = 3, Gap = 0.9, Delay = 2 }
+-- Mythic affixes: every tier uses a different pair (10 pairs, then they come round again), shown on the difficulty
+-- card before the run ("Tier 4 · Swift + Brood"), so each tier is a new puzzle and the next one is a visible goal.
+Config.MythicAffixes = {
+	{ Id = "Swift", Name = "Swift", Text = "Monsters run 15% faster", Speed = 1.15 },
+	{ Id = "Ironhide", Name = "Ironhide", Text = "Every monster has +3 armor", Armor = 3 },
+	{ Id = "Regrowth", Name = "Regrowth", Text = "Monsters heal when nobody hits them for 3 s",
+		Regen = { After = 3, PerSecond = 0.03 } },
+	{ Id = "Brood", Name = "Brood", Text = "Big monsters burst into 2 Gloomlings",
+		Split = { MinHealth = 100, Into = "Gloomling", Count = 2 } },
+	{ Id = "Stormfront", Name = "Stormfront", Text = "Thunder Rocs join every wave from wave 3", Flyers = { From = 3, Count = 2 } },
+}
+
+-- Leaks (2026-12-18 blind check: "a goblin costs 1 of 100, a boss all 100: all or nothing"). What a monster that
+-- reaches the portal costs: its Damage x the difficulty's Scale, and Hurt of that depends on the health it still has
+-- (a nearly dead goblin costs less than a fresh one). A boss's cost follows its health all the way (BossHurt = 1),
+-- but never less than BossMin: a boss at 30% health costs about 30 on Normal, not the whole portal.
+-- Normal's full-health numbers are unchanged; harder difficulties make every leak count more.
+Config.Leak = {
+	Hurt = 0.5, BossHurt = 1, BossMin = 15,
+	Scale = { Easy = 0.5, Normal = 1, Hard = 1.5, Insane = 2, Mythic = 2 },
+}
+function Config.LeakDamage(stats, healthShare, difficultyId)
+	local rules = Config.Leak
+	local hurt = stats.Boss and rules.BossHurt or rules.Hurt
+	local share = math.clamp(healthShare or 1, 0, 1)
+	local damage = (stats.Damage or 0) * (rules.Scale[difficultyId or "Normal"] or 1) * ((1 - hurt) + hurt * share)
+	if damage <= 0 then
+		return 0
+	end
+	if stats.Boss then
+		damage = math.max(damage, rules.BossMin)
+	end
+	return math.max(1, math.ceil(damage - 1e-6))
+end
+
+-- Calling a wave early (2026-12-18 blind check: no economy choice). Pressing Start wave during a break pays
+-- PerSecond mana for every second skipped (Kingdom Rush style). Once every monster of a wave is out (not the last
+-- wave), Start wave also calls the next wave on top of the one still running: that counts as skipping the whole
+-- break plus Overlap seconds. More mana now, more monsters at once: a real risk. No bonus before wave FromWave (the
+-- first build phase is for learning).
+Config.EarlyCall = { PerSecond = 2, Overlap = 10, FromWave = 2 }
+function Config.EarlyCallBonus(nextWave, secondsLeft, duringWave)
+	local rules = Config.EarlyCall
+	if (nextWave or 0) < rules.FromWave then
+		return 0
+	end
+	local seconds = duringWave and (Config.BreakTime + rules.Overlap) or math.max(0, secondsLeft or 0)
+	return math.floor(seconds * rules.PerSecond)
+end
 
 -- Might ranks: how grand a hero looks, from the Might of the gear it wears (Items.Might). Colours follow the rarities.
 -- 6A: every step is small and quiet on its own; together they read "this one is strong" from across the map.

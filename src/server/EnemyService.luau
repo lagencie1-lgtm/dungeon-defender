@@ -10,6 +10,7 @@ local Sound = require(script.Parent.Sound)
 local Clock = require(script.Parent.Clock)
 local ArtService = require(script.Parent.ArtService)
 local Ground = require(ReplicatedStorage.Shared.Ground)
+local Twists = require(ReplicatedStorage.Shared.Twists)
 
 -- the Blender goblin, scaled to a goblin's size and painted in its colour.
 -- Returns the skin parts (for hit flashes) or nil when the model isn't loaded.
@@ -52,7 +53,7 @@ local function goblinMesh(model, body, stats)
 		elseif part.Name == "Body" and not template:FindFirstChild(SKIN_MARKER) then
 			-- an image-to-3D model has its colours painted in: the plain kind keeps them, the variants
 			-- (Runner, Brute, Loot Goblin...) get a tint of their own colour over the whole model
-			local plain = stats.Model ~= nil or PLAIN_KIND[stats.DisplayName or "Goblin"] -- the one the model was painted as
+			local plain = stats.Model ~= nil or PLAIN_KIND[stats.BaseName or stats.DisplayName or "Goblin"] -- the one the model was painted as
 			part.Color = plain and Color3.new(1, 1, 1) or Color3.new(1, 1, 1):Lerp(stats.Color, 0.55)
 			skin.painted = skin.painted or {}
 			skin.painted[part] = part.Color -- its own tint, to come back to after freeze / burn colours
@@ -177,8 +178,9 @@ function EnemyService.HealthBar(model, head, stats)
 	gui.AlwaysOnTop = true
 	gui.MaxDistance = 150
 	gui.Adornee = head
-	-- small bars only once a monster is hurt (EnemyService.Damage shows it); bosses always show theirs
-	gui.Enabled = stats.Boss == true
+	-- small bars only once a monster is hurt (EnemyService.Damage shows it); bosses always show theirs, and an
+	-- Elite its gold one (so a phone player sees which one is tougher before it is hit)
+	gui.Enabled = stats.Boss == true or stats.Elite == true
 	gui.Parent = model
 	local back = Instance.new("Frame")
 	back.Size = stats.Boss and UDim2.new(1, 0, 0, 14) or UDim2.fromScale(1, 1)
@@ -191,6 +193,7 @@ function EnemyService.HealthBar(model, head, stats)
 	fill.Size = UDim2.fromScale(1, 1)
 	fill.BackgroundColor3 = stats.Boss and Color3.fromRGB(200, 60, 255)
 		or stats.Loot and Color3.fromRGB(255, 210, 60)
+		or stats.Elite and Config.Elite.BarColor
 		or Color3.fromRGB(80, 220, 80)
 	fill.BorderSizePixel = 0
 	fill.Parent = back
@@ -434,8 +437,11 @@ local function makeGoblin(name, stats)
 	return model, EnemyService.HealthBar(model, head, stats), head, skin
 end
 
-function EnemyService.Spawn(name, healthMultiplier, startDistance)
-	local stats = Config.Enemies[name]
+-- mods (optional, harder difficulties: shared/Twists): { Elite = true, Affixes = { ... } } turn this one Elite and
+-- give it the Mythic tier's affixes (its own copy of the stats)
+function EnemyService.Spawn(name, healthMultiplier, startDistance, mods)
+	local stats, twistHealth = Twists.Stats(name, mods)
+	healthMultiplier = (healthMultiplier or 1) * twistHealth
 	local model, fill, head, skin = makeGoblin(name, stats)
 	-- a soft dark blob under the feet: separates the monster from the grass on a phone even with shadows off
 	-- (no Highlight outlines: they crash weak phones, 6A)
@@ -478,6 +484,7 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance)
 		dead = false,
 		rigged = model:GetAttribute("Rigged") == true,
 		lift = lift, -- studs over the road (flyers)
+		spawnedAt = Clock.now,
 	}
 	table.insert(active, enemy)
 	if stats.Veil then
@@ -621,6 +628,9 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		amount = math.max(0, enemy.health - enemy.shieldFloor)
 	end
 	enemy.health -= amount
+	if amount > 0 then
+		enemy.lastHitAt = Clock.now -- (Mythic Regrowth heals only a monster nobody is hitting)
+	end
 	enemy.model:SetAttribute("Health", enemy.health)
 	enemy.fill.Size = UDim2.fromScale(math.max(enemy.health / enemy.maxHealth, 0), 1)
 	local bar = enemy.model:FindFirstChild("HealthBar")
@@ -954,6 +964,13 @@ function EnemyService.Start()
 				-- mastery when a tower lit it)
 				local owner = e.burnPlayer
 				EnemyService.Damage(e, e.burnDps * dt, owner and owner.Parent and owner or nil, nil, nil, nil, e.burnBy)
+			end
+			-- Mythic Regrowth (Config.MythicAffixes): heals while nobody has hit it for a moment
+			local regen = e.stats.Regen
+			if regen and not e.dead and e.health < e.maxHealth and now - (e.lastHitAt or e.spawnedAt or now) >= regen.After then
+				e.health = math.min(e.maxHealth, e.health + e.maxHealth * regen.PerSecond * dt)
+				e.model:SetAttribute("Health", e.health)
+				e.fill.Size = UDim2.fromScale(math.max(e.health / e.maxHealth, 0), 1)
 			end
 			if e.dead then
 				table.remove(active, i)

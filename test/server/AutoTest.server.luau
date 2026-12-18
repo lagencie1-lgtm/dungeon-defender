@@ -1504,6 +1504,44 @@ step("flyers, veiled monsters and the Hex Lantern", function()
 	assert(ok, err)
 end)
 
+-- harder difficulties play differently (2026-12-18 blind check, shared/Twists): an Elite is tougher with its gold bar
+-- showing, Mythic Regrowth heals a monster nobody hits, and a leak costs what Config.LeakDamage says (Insane goblin 2)
+step("elites, regrowth and fair leaks", function()
+	local EnemyService = bossRun("CursedForest")
+	local ok, err = pcall(function()
+		local regrowth = Config.FindById(Config.MythicAffixes, "Regrowth")
+		local elite = EnemyService.Spawn("Goblin", 1, 20, { Elite = true, Affixes = { regrowth } })
+		elite.stats.Speed = 0 -- (its own copy: the goblin table stays as it is)
+		task.wait(0.3)
+		local bar = elite.model:FindFirstChild("HealthBar")
+		log("elite: health", elite.maxHealth, "armor", elite.stats.Armor, "bar shown", bar and bar.Enabled, "goblin speed",
+			Config.Enemies.Goblin.Speed)
+		assert(elite.stats.Elite and elite.maxHealth == math.floor(Config.Enemies.Goblin.Health * Config.Elite.Health),
+			"the elite isn't tougher")
+		assert(bar and bar.Enabled, "an elite's gold bar is hidden")
+		assert(Config.Enemies.Goblin.Speed > 0 and not Config.Enemies.Goblin.Elite, "the elite changed every goblin")
+		EnemyService.Damage(elite, 40, player, false, false)
+		local hurt = elite.health
+		Clock.scale = 3
+		assert(waitFor(6, function()
+			return elite.health > hurt + 1
+		end), "Regrowth didn't heal a monster nobody hits")
+		Clock.scale = 1
+		log("regrowth:", string.format("%.0f -> %.0f", hurt, elite.health))
+		State.Set("Difficulty", "Insane")
+		local before = State.Get("PortalHealth")
+		EnemyService.Spawn("Goblin", 1, EnemyService.PathLength() - 0.5)
+		assert(waitFor(4, function()
+			return State.Get("PortalHealth") < before
+		end), "the leaking goblin never reached the portal")
+		log("insane goblin leak:", before - State.Get("PortalHealth"))
+		assert(before - State.Get("PortalHealth") == Config.LeakDamage(Config.Enemies.Goblin, 1, "Insane"), "leak damage is off")
+	end)
+	State.Set("Difficulty", "Normal")
+	endBossRun()
+	assert(ok, err)
+end)
+
 for _, run in RUNS do
 	local mapId, mode, seconds = run[1], run[2], run[3]
 	step("run " .. mapId .. " " .. mode, function()

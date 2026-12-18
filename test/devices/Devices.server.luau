@@ -286,7 +286,7 @@ local ok, err = pcall(function()
 	end
 	for _ = 2, #Config.Towers.Barricade.Levels - 1 do
 		State.Set("Gold", 5000)
-		TowerService.Upgrade(player, model)
+		TowerService.Upgrade(player, model, Config.DefaultBranch(model:GetAttribute("TowerType")))
 	end
 	local flat2 = Vector3.new(rootPart.Position.X - wall.X, 0, rootPart.Position.Z - wall.Z)
 	local away2 = flat2.Magnitude > 0.5 and flat2.Unit or Vector3.xAxis

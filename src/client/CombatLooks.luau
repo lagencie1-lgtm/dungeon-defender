@@ -223,4 +223,56 @@ function Effects.Lightning(from, to, color)
 	end
 end
 
+-- A lobbed boulder (the Boulder Catapult): a slate ball on a high arc, and a thin ring on the ground where it will
+-- land, shown from the moment it leaves (the telegraph: the hero can see what the catapult aims at). The arc is a
+-- parabola stepped every frame, never a tween: it rises and falls with weight.
+function Effects.Lob(from, to, time, size, color, radius)
+	local RunService = game:GetService("RunService")
+	local ball = fxPart({ Shape = Enum.PartType.Ball, Size = Vector3.one * (size or 2), Position = from, Color = color,
+		Material = Enum.Material.Slate })
+	local ring = fxPart({ Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.12, 1, 1),
+		CFrame = CFrame.new(to + Vector3.new(0, 0.15, 0)) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(235, 220, 190),
+		Transparency = 0.75 })
+	local height = math.max(8, (to - from).Magnitude * 0.3)
+	local started = os.clock()
+	local connection
+	connection = RunService.Heartbeat:Connect(function()
+		local a = math.min(1, (os.clock() - started) / time)
+		ball.Position = from:Lerp(to, a) + Vector3.new(0, 4 * height * a * (1 - a), 0)
+		-- the ring closes in on the landing spot: wide at the throw, the blast's size at the hit
+		local r = (radius or 8) * (1.6 - 0.6 * a)
+		ring.Size = Vector3.new(0.12, r * 2, r * 2)
+		if a >= 1 then
+			connection:Disconnect()
+			ball:Destroy()
+			ring:Destroy()
+			Effects.Shards(to, (radius or 8) * 0.5, color, 6, Enum.Material.Slate)
+		end
+	end)
+end
+
+-- Burning ground (a Wildfire Flame Cannon): a low, see-through patch of embers for `time` seconds. Small and quiet:
+-- the fire that matters is the one on the goblins.
+function Effects.GroundFire(position, radius, time)
+	local patch = fxPart({ Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.15, radius * 2, radius * 2),
+		CFrame = CFrame.new(position + Vector3.new(0, 0.12, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+		Color = Color3.fromRGB(255, 130, 50), Transparency = 0.82 })
+	if tier < 2 then
+		local e = Instance.new("ParticleEmitter")
+		e.Texture = "rbxasset://textures/particles/fire_main.dds"
+		e.Color = ColorSequence.new(Color3.fromRGB(255, 190, 90), Color3.fromRGB(255, 80, 30))
+		e.Size = NumberSequence.new(1.2, 0.2)
+		e.Transparency = NumberSequence.new(0.3, 1)
+		e.Lifetime = NumberRange.new(0.4, 0.7)
+		e.Speed = NumberRange.new(2, 4)
+		e.Rate = tier == 0 and 14 or 7
+		e.EmissionDirection = Enum.NormalId.Right -- (the cylinder lies on its side: Right is up)
+		e.Shape = Enum.ParticleEmitterShape.Cylinder
+		e.Parent = patch
+	end
+	TweenService:Create(patch, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, math.max(0, time - 0.5)),
+		{ Transparency = 1 }):Play()
+	Debris:AddItem(patch, time)
+end
+
 return Effects

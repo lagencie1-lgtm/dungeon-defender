@@ -3,6 +3,7 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      "$attributes": { "StandIns": true },
       "Shared": { "$path": "../src/shared" }
     },
     "ServerScriptService": {

@@ -168,6 +168,9 @@ Store.SkinThemes = {
 for _, theme in { "frostfall", "scrapworks" } do
 	local t = Store.SkinThemes[theme]
 	for _, target in Config.TowerOrder do
+		if Config.Towers[target].StandIn then
+			continue -- (no themed skin for a defender whose own look is not made yet)
+		end
 		local id = target .. t.Name
 		Store.Skins[id] = { Target = target, Theme = theme, Name = t.Name .. " " .. Config.Towers[target].DisplayName,
 			Tier = "Epic", Price = 0, Robux = Store.ThemeSkinRobux, Product = "Skin" .. id, TokenPrice = Store.ThemeTokens.Price,

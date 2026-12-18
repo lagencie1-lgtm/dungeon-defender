@@ -27,8 +27,8 @@ for _ in $(seq 1 90); do
 	[ -n "$log" ] && break
 	sleep 1
 done
-# wait until the play test ends (or about 35 minutes: with guilds, the Atlas and the raid the test outgrew 18)
-for _ in $(seq 1 2100); do
+# wait until the play test ends (or about 45 minutes: with guilds, the Atlas, the raid and the loadout steps the test outgrew 35)
+for _ in $(seq 1 2700); do
 	# (wait for the test's own last line: the plugin's "play test finished" line can come the moment the play test
 	# STARTS, and Studio was then closed before the test had run)
 	grep -q "AUTOTEST. DONE" "$log" && break

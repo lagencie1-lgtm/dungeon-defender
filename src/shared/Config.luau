@@ -788,7 +788,7 @@ function Config.LookOf(map)
 end
 
 -- flyers (Config.Enemies Flying): how high they ride over the road, and the defenders that can't reach them
-Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true } }
+Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true, BoulderCatapult = true, ThornSower = true } }
 -- Veiled monsters (Config.Enemies Veil): defenders skip them outside a Hex Lantern's light; how see-through they
 -- are hidden and shown, and how long a hero's hit shows one to everyone
 Config.Veil = { Hidden = 0.82, HitShow = 1.5 }
@@ -822,6 +822,14 @@ Config.Towers = {
 			{ Cost = 70, Damage = 14, Range = 32, Cooldown = 0.7 },
 			{ Cost = 130, Damage = 24, Range = 36, Cooldown = 0.55 },
 		},
+		-- (2026-12-18, both blind checks: "towers are too shallow". Every defender now picks one of two branches at
+		-- level 3, like the Oak Barricade. A branch changes what the defender does, not only how hard it hits.)
+		Branches = {
+			{ Id = "Hawkeye", Short = "far, sees veiled", Name = "Hawkeye", Text = "Shoots much further and sees veiled monsters",
+				Color = Color3.fromRGB(120, 190, 200), Range = 46, Damage = 28, SeesVeil = true },
+			{ Id = "Volley", Short = "each arrow hits 3", Name = "Volley", Text = "Each arrow also hits 2 goblins next to it",
+				Color = Color3.fromRGB(200, 170, 90), Trait = { Kind = "Splash", Radius = 7, Share = 0.7, Max = 2 } },
+		},
 	},
 	FlameCannon = {
 		DisplayName = "Flame Cannon",
@@ -833,6 +841,13 @@ Config.Towers = {
 			{ Cost = 110, Damage = 16, Range = 22, Cooldown = 1.4, Radius = 8, BurnDps = 7, BurnTime = 3 },
 			{ Cost = 190, Damage = 26, Range = 24, Cooldown = 1.2, Radius = 10, BurnDps = 12, BurnTime = 4 },
 		},
+		-- GroundFire: the blast leaves the road burning for Time seconds; whatever walks in catches fire (Dps)
+		Branches = {
+			{ Id = "Wildfire", Short = "road keeps burning", Name = "Wildfire", Text = "Leaves the road burning for 5 seconds",
+				Color = Color3.fromRGB(255, 150, 50), GroundFire = { Time = 5, Dps = 10, Radius = 7 } },
+			{ Id = "BigBlast", Short = "wider, heavier", Name = "Big Blast", Text = "A much wider, heavier blast",
+				Color = Color3.fromRGB(170, 70, 40), Radius = 13, Damage = 36, Cooldown = 1.4 },
+		},
 	},
 	FrostCrystal = {
 		DisplayName = "Frost Crystal",
@@ -843,6 +858,13 @@ Config.Towers = {
 			{ Damage = 2, Range = 16, Cooldown = 1.0, Slow = 0.6, SlowTime = 1.5 },
 			{ Cost = 80, Damage = 4, Range = 18, Cooldown = 0.9, Slow = 0.5, SlowTime = 1.8 },
 			{ Cost = 150, Damage = 7, Range = 21, Cooldown = 0.8, Slow = 0.35, SlowTime = 2.2, FreezeChance = 0.12 },
+		},
+		-- Brittle: a chilled monster takes Bonus more damage from every defender for Time seconds
+		Branches = {
+			{ Id = "DeepFreeze", Short = "slows and freezes more", Name = "Deep Freeze", Text = "A much stronger slow that freezes more often",
+				Color = Color3.fromRGB(70, 130, 230), Slow = 0.22, FreezeChance = 0.25 },
+			{ Id = "Shatter", Short = "chilled take +25%", Name = "Shatter", Text = "Chilled monsters take 25% more damage from defenders",
+				Color = Color3.fromRGB(200, 235, 255), Brittle = { Bonus = 0.25, Time = 2.5 } },
 		},
 	},
 	StormObelisk = {
@@ -856,19 +878,33 @@ Config.Towers = {
 			{ Cost = 140, Damage = 18, Range = 24, Cooldown = 1.15, Chains = 4 },
 			{ Cost = 240, Damage = 28, Range = 26, Cooldown = 1.0, Chains = 6 },
 		},
+		-- StunEvery: every StunEvery-th strike stops each monster it hits for StunTime seconds (never a boss)
+		Branches = {
+			{ Id = "ChainStorm", Short = "9 jumps", Name = "Chain Storm", Text = "Lightning jumps 9 times",
+				Color = Color3.fromRGB(120, 150, 255), Chains = 9, Damage = 26 },
+			{ Id = "Thunderclap", Short = "4th strike stuns", Name = "Thunderclap", Text = "Every 4th strike stuns what it hits",
+				Color = Color3.fromRGB(230, 210, 120), StunEvery = 4, StunTime = 1.2 },
+		},
 	},
 	-- the detector (maps with Veiled monsters only, Config.Towers.HexLantern.Maps): no shot of its own. Its light
 	-- (Reveal, studs) shows Veiled monsters to every defender, and Hexes every monster in it: they take Hex x damage
 	HexLantern = {
 		DisplayName = "Hex Lantern",
-		Description = "Shows veiled monsters to your defenders",
+		Description = "Shows veiled monsters. Monsters in its light take more damage",
 		Cost = 70,
-		Maps = { SunkenCrypt = true },
+		-- (2026-12-18: on every map now. With a loadout the bar never has more than Config.Loadout.Size cards, and
+		-- its Hex makes it a support defender where nothing is veiled)
 		Color = Color3.fromRGB(120, 240, 210),
 		Levels = {
 			{ Reveal = 22, Hex = 1.1 },
 			{ Cost = 80, Reveal = 27, Hex = 1.15 },
 			{ Cost = 140, Reveal = 32, Hex = 1.25 },
+		},
+		Branches = {
+			{ Id = "Beacon", Short = "much wider light", Name = "Beacon", Text = "A much wider light",
+				Color = Color3.fromRGB(170, 250, 230), Reveal = 44 },
+			{ Id = "Curse", Short = "+40% damage in light", Name = "Curse", Text = "Monsters in its light take 40% more damage",
+				Color = Color3.fromRGB(170, 110, 220), Reveal = 30, Hex = 1.4 },
 		},
 	},
 	Ballista = {
@@ -882,8 +918,136 @@ Config.Towers = {
 			{ Cost = 170, Damage = 120, Range = 44, Cooldown = 2.7, BossBonus = 1.75 },
 			{ Cost = 300, Damage = 210, Range = 48, Cooldown = 2.4, BossBonus = 2 },
 		},
+		-- ArmorPierce: its hits ignore armor
+		Branches = {
+			{ Id = "GiantSlayer", Short = "more boss damage", Name = "Giant Slayer", Text = "Even more damage to bosses",
+				Color = Color3.fromRGB(200, 80, 60), BossBonus = 2.6 },
+			{ Id = "Piercer", Short = "goes through, no armor", Name = "Piercer", Text = "The bolt goes through 2 more goblins and ignores armor",
+				Color = Color3.fromRGB(160, 170, 190), ArmorPierce = true, Trait = { Kind = "Splash", Radius = 8, Share = 0.6, Max = 2 } },
+		},
 	},
 }
+
+-------------------------------------------------------------------------------
+-- The new defenders (2026-12-18, Lemp: "add a lot of towers ... income towers ... ideas from Bloons TD and other
+-- games"; plan: the doc "Tower roster and loadout plan"). Each has its own job, not only its own numbers.
+-- UnlockDifficulty = the map must be won on this difficulty or a harder one (Config.TowerUnlocked).
+-------------------------------------------------------------------------------
+-- The Mana Well (the Farm of Tower Defense Simulator, the Banana Farm of Bloons): no attack. It pays Income mana
+-- after every cleared wave (GameService, TowerService.PayWells). Built before wave 1 it costs half the starting mana
+-- and has paid for itself after wave 4. Config.TowerLimit: at most 2 per player.
+-- Lucky Well: KillMana extra mana for every kill within Range of it.
+Config.Towers.ManaWell = {
+	DisplayName = "Mana Well", StandIn = true,
+	Description = "No attack. Pays mana after every wave",
+	Cost = 100,
+	Color = Color3.fromRGB(120, 160, 255),
+	Levels = {
+		{ Income = 25, Range = 0 },
+		{ Cost = 90, Income = 50, Range = 0 },
+		{ Cost = 180, Income = 70, Range = 0 },
+	},
+	Branches = {
+		{ Id = "DeepWell", Short = "biggest payout", Name = "Deep Well", Text = "The biggest payout after every wave",
+			Color = Color3.fromRGB(80, 110, 230), Income = 90 },
+		{ Id = "LuckyWell", Short = "+1 mana per kill near", Name = "Lucky Well", Text = "A smaller payout, but every kill near it pays 1 mana more",
+			Color = Color3.fromRGB(240, 200, 90), Income = 55, KillMana = 1, Range = 22 },
+	},
+}
+-- The War Drum (Commander in Tower Defense Simulator, the Monkey Village in Bloons): no attack. Defenders within Aura
+-- studs shoot Speed faster. Drums don't stack: the best one in reach counts (TowerService.refreshAuras).
+-- War Horn: also AuraDamage more damage. Scout Drum: also AuraRange more range, and the defenders in its reach see
+-- veiled monsters (AuraSees).
+Config.Towers.WarDrum = {
+	DisplayName = "War Drum", StandIn = true,
+	Description = "Defenders near it shoot faster",
+	Cost = 140,
+	UnlockMap = "CursedForest", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(200, 90, 70),
+	Levels = {
+		{ Aura = 16, Speed = 0.15 },
+		{ Cost = 120, Aura = 18, Speed = 0.2 },
+		{ Cost = 200, Aura = 20, Speed = 0.25 },
+	},
+	Branches = {
+		{ Id = "WarHorn", Short = "+20% damage too", Name = "War Horn", Text = "Defenders near it also deal 20% more damage",
+			Color = Color3.fromRGB(220, 170, 80), AuraDamage = 0.2 },
+		{ Id = "ScoutDrum", Short = "range, sees veiled", Name = "Scout Drum", Text = "Defenders near it reach further and see veiled monsters",
+			Color = Color3.fromRGB(110, 200, 180), Aura = 24, AuraRange = 0.15, AuraSees = true },
+	},
+}
+-- The Boulder Catapult (the Mortar of Bloons, the Artillery of Kingdom Rush): throws a boulder at where its target
+-- will be when it lands (Flight seconds), hurting everything within Radius. Ignores armor. It can't hit what stands
+-- closer than MinRange, and it can't hit flyers (Config.Flying.GroundOnly).
+-- Rockslide: Boulders smaller rocks scattered Scatter studs around the spot. Mountain Breaker: Stun seconds (no boss).
+Config.Towers.BoulderCatapult = {
+	DisplayName = "Boulder Catapult", StandIn = true,
+	Description = "Very long range, big splash, crushes armor. Can't hit close or flying",
+	Cost = 180,
+	UnlockMap = "CrystalCaves",
+	Color = Color3.fromRGB(150, 140, 125),
+	Levels = {
+		{ Damage = 45, Range = 52, MinRange = 14, Cooldown = 4.0, Radius = 8, Flight = 1.1, ArmorPierce = true },
+		{ Cost = 150, Damage = 75, Range = 56, MinRange = 14, Cooldown = 3.6, Radius = 9, Flight = 1.1, ArmorPierce = true },
+		{ Cost = 260, Damage = 120, Range = 60, MinRange = 14, Cooldown = 3.2, Radius = 10, Flight = 1.1, ArmorPierce = true },
+	},
+	Branches = {
+		{ Id = "Rockslide", Short = "three boulders", Name = "Rockslide", Text = "Throws three smaller boulders at once",
+			Color = Color3.fromRGB(175, 150, 110), Boulders = 3, Scatter = 7, Damage = 55, Radius = 7 },
+		{ Id = "MountainBreaker", Short = "one boulder, stuns", Name = "Mountain Breaker", Text = "One huge boulder that stuns what it hits",
+			Color = Color3.fromRGB(110, 105, 120), Damage = 140, Stun = 1.0 },
+	},
+}
+-- The Venom Bloom (Glue and Alchemist in Bloons): a poison plant. Each hit adds a stack of poison (Poison damage a
+-- second per stack, up to MaxStacks, for PoisonTime seconds since the last hit). Poison ignores armor; bosses take
+-- Config.PoisonBossShare of it. It aims at the strongest monster by default.
+-- Rot: a poisoned monster has no armor. Spore Cloud: a poisoned monster that dies gives Spread.Stacks stacks to
+-- everything within Spread.Radius.
+Config.Towers.VenomBloom = {
+	DisplayName = "Venom Bloom", StandIn = true,
+	Description = "Poison that stacks and ignores armor. Eats the toughest monsters",
+	Cost = 110,
+	UnlockMap = "StormspireCliffs",
+	Color = Color3.fromRGB(140, 210, 70),
+	Levels = {
+		{ Damage = 3, Range = 20, Cooldown = 1.2, Poison = 6, PoisonTime = 5, MaxStacks = 3 },
+		{ Cost = 100, Damage = 4, Range = 22, Cooldown = 1.1, Poison = 9, PoisonTime = 5, MaxStacks = 4 },
+		{ Cost = 180, Damage = 5, Range = 24, Cooldown = 1.0, Poison = 12, PoisonTime = 5, MaxStacks = 5 },
+	},
+	Branches = {
+		{ Id = "Rot", Short = "poison strips armor", Name = "Rot", Text = "Poisoned monsters lose their armor",
+			Color = Color3.fromRGB(150, 120, 60), Rot = true },
+		{ Id = "SporeCloud", Short = "poison spreads", Name = "Spore Cloud", Text = "A poisoned monster that dies poisons its neighbours",
+			Color = Color3.fromRGB(190, 230, 110), Spread = { Radius = 9, Stacks = 2 } },
+	},
+}
+Config.PoisonBossShare = 0.5
+-- The Thorn Sower (the Spike Factory of Bloons): throws thorn piles onto the road within Range, also between waves,
+-- up to MaxPiles at once. A pile hurts each monster that walks over it once (Damage) and is used up after Hits
+-- monsters. Flyers pass over. It needs road in reach to be built.
+-- Bramble Carpet: many small piles that also slow (PileSlow x speed for PileSlowTime). Iron Caltrops: few piles that
+-- hit hard and ignore armor.
+Config.Towers.ThornSower = {
+	DisplayName = "Thorn Sower", StandIn = true,
+	Description = "Throws thorn piles on the road. They stay and catch what slips past",
+	Cost = 130,
+	UnlockMap = "MagmaFortress", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(110, 140, 80),
+	Levels = {
+		{ Damage = 12, Range = 18, Cooldown = 2.6, Hits = 3, MaxPiles = 6 },
+		{ Cost = 110, Damage = 18, Range = 20, Cooldown = 2.4, Hits = 4, MaxPiles = 8 },
+		{ Cost = 190, Damage = 26, Range = 22, Cooldown = 2.2, Hits = 5, MaxPiles = 10 },
+	},
+	Branches = {
+		{ Id = "BrambleCarpet", Short = "many piles, slow", Name = "Bramble Carpet", Text = "Many more piles that also slow",
+			Color = Color3.fromRGB(90, 170, 90), Cooldown = 1.4, MaxPiles = 16, PileSlow = 0.7, PileSlowTime = 1 },
+		{ Id = "IronCaltrops", Short = "few piles, hit hard", Name = "Iron Caltrops", Text = "Fewer piles that hit hard and ignore armor",
+			Color = Color3.fromRGB(150, 155, 165), Damage = 70, Hits = 4, MaxPiles = 6, ArmorPierce = true },
+	},
+}
+Config.ThornPile = { Reach = 2.6, FromPortal = 8, FromStart = 10 } -- studs: how close a monster must come; road kept free at both ends
+-- how many of one defender a single player may have standing (the Mana Well: income must stay a choice, not a wall of wells)
+Config.TowerLimit = { ManaWell = 2 }
 -- Which goblin a defender shoots (2026-11-30, Lemp's roadmap: a Target button on the defender panel).
 -- The button cycles through Order; Text is the one line under it that says what the choice does.
 -- First = furthest along the path, Strongest = the most health left, Flying = flyers first (maps 4 and 5 bring them;
@@ -895,8 +1059,9 @@ Config.TargetModes = {
 		Strongest = "Shoots the goblin with the most health",
 		Flying = "Shoots flyers first, then the first goblin",
 	},
-	Default = { Ballista = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
-	None = { FrostCrystal = true, Barricade = true, HexLantern = true }, -- (the Barricade blocks, the Lantern shows; they never aim)
+	Default = { Ballista = "Strongest", VenomBloom = "Strongest", BoulderCatapult = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
+	-- (the Barricade blocks, the Lantern shows, the Well pays, the Drum drums, the Sower throws at the road; they never aim)
+	None = { FrostCrystal = true, Barricade = true, HexLantern = true, ManaWell = true, WarDrum = true, ThornSower = true },
 }
 
 -- How a defender's shot moves (Lemp 2026-11-27: the shooting animations need polish; src/client/TowerLife.client.luau).
@@ -953,9 +1118,9 @@ Config.Towers.Barricade = {
 		{ Cost = 140, Health = 950, Range = 0 },
 	},
 	Branches = {
-		{ Id = "Thornwall", Name = "Thornwall", Text = "Hurts every enemy that hits it",
+		{ Id = "Thornwall", Short = "hurts attackers", Name = "Thornwall", Text = "Hurts every enemy that hits it",
 			Color = Color3.fromRGB(196, 110, 70), Thorns = 9 },
-		{ Id = "Rootwall", Name = "Rootwall", Text = "Enemies near it walk at half speed",
+		{ Id = "Rootwall", Short = "slows the lane", Name = "Rootwall", Text = "Enemies near it walk at half speed",
 			Color = Color3.fromRGB(120, 170, 80), Health = 1060, Range = 12, Slow = 0.5 },
 	},
 }
@@ -1005,7 +1170,7 @@ function Config.TowerStats(towerType, level, branchId)
 		if branch.Id == branchId then
 			local merged = table.clone(stats)
 			for k, v in branch do
-				if k ~= "Id" and k ~= "Name" and k ~= "Text" and k ~= "Color" then
+				if k ~= "Id" and k ~= "Name" and k ~= "Text" and k ~= "Color" and k ~= "Short" then
 					merged[k] = v
 				end
 			end
@@ -1013,6 +1178,12 @@ function Config.TowerStats(towerType, level, branchId)
 		end
 	end
 	return stats
+end
+
+-- a branch to take when nobody chooses (the test runs and films upgrade defenders by themselves): the first one
+function Config.DefaultBranch(towerType)
+	local info = Config.Towers[towerType]
+	return info and info.Branches and info.Branches[1].Id or nil
 end
 
 function Config.TowerBranch(towerType, branchId)
@@ -1027,42 +1198,150 @@ end
 
 -- Build Points: every defender uses some, each map has a limit for the whole team
 Config.BuildLimit = 30
-Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2, HexLantern = 2 }
+Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2, HexLantern = 2,
+	ManaWell = 2, WarDrum = 3, BoulderCatapult = 4, VenomBloom = 3, ThornSower = 3 }
 -- more players = tougher goblins (+35% health for each extra player)
 Config.HealthPerExtraPlayer = 0.35
 
 -- which painted icon belongs to which defender / hero (src/shared/Art.luau)
 Config.TowerIcons = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
-	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern" }
+	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern",
+	-- (drawn icons until their paintings are made: client/Icons)
+	ManaWell = "ManaWell", WarDrum = "WarDrum", BoulderCatapult = "BoulderCatapult", VenomBloom = "VenomBloom", ThornSower = "ThornSower" }
 Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunter", RuneMage = "hero_mage",
 	Engineer = "hero_engineer" }
 
-Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade", "HexLantern" }
--- is this defender on this map's build bar? (the Hex Lantern only where Veiled monsters come)
+Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade", "HexLantern",
+	"ManaWell", "WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower" }
+-- may this defender be built on this map at all? (a defender with a Maps list only there; none has one today)
 function Config.TowerOnMap(towerType, mapId)
 	local info = Config.Towers[towerType]
-	return info ~= nil and (not info.Maps or info.Maps[mapId] == true)
+	return info ~= nil and Config.TowerShown(towerType) and (not info.Maps or info.Maps[mapId] == true)
+end
+
+-------------------------------------------------------------------------------
+-- The loadout (2026-12-18, Lemp: "the loadout idea is great"): every player brings Size defenders into a run, picked
+-- in the Summon screen's "My defenders" tab and saved (profile.Loadout). The build bar shows only those cards, so a
+-- phone's cards are bigger than with all seven. In a party each player brings their own.
+-- Default: the order a loadout is filled in when nothing (or too little) is picked: a new player's first run has
+-- Ranger, Flame Cannon, Frost Crystal, Oak Barricade and Mana Well without choosing anything.
+-- It can be changed in the Outpost and until the first wave of a run starts.
+-------------------------------------------------------------------------------
+Config.Loadout = {
+	Size = 5,
+	Default = { "Ranger", "FlameCannon", "FrostCrystal", "Barricade", "ManaWell", "Ballista", "StormObelisk", "HexLantern",
+		"WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower" },
+}
+-- the loadout a player really has: their saved picks that are (still) unlocked, in their order; with no pick, the
+-- first Size unlocked defenders of Default. saved = a list of tower ids or nil. Server and screens both ask this.
+function Config.LoadoutFor(saved, cleared, ownedTowers)
+	local list, seen = {}, {}
+	local function add(towerType)
+		if #list < Config.Loadout.Size and type(towerType) == "string" and Config.Towers[towerType] and not seen[towerType]
+			and Config.TowerUnlocked(towerType, cleared, ownedTowers) then
+			seen[towerType] = true
+			table.insert(list, towerType)
+		end
+	end
+	for _, towerType in (type(saved) == "table" and saved or {}) do
+		add(towerType)
+	end
+	if #list > 0 then
+		return list -- (a player who picked gets exactly their picks: a slot they emptied stays empty until they fill it)
+	end
+	for _, towerType in Config.Loadout.Default do
+		add(towerType)
+	end
+	return list
+end
+-- a player's loadout as the server published it (the "Loadout" attribute: ids joined by commas), in card order
+function Config.LoadoutOf(player)
+	local list = {}
+	for towerType in string.gmatch(player and player:GetAttribute("Loadout") or "", "[^,]+") do
+		if Config.Towers[towerType] then
+			table.insert(list, towerType)
+		end
+	end
+	if #list == 0 then
+		return Config.LoadoutFor(nil, nil, nil)
+	end
+	return list
+end
+function Config.InLoadout(player, towerType)
+	return table.find(Config.LoadoutOf(player), towerType) ~= nil
+end
+-- does a veiled monster walk this map (in a wave, or raised by its boss)? Then a loadout wants a defender that sees
+-- them: GameService says so once in the first break of the run.
+function Config.MapHasVeil(mapId)
+	local map = Config.Maps[mapId]
+	for _, wave in map and map.Waves or {} do
+		for _, group in ipairs(wave) do
+			local enemy = Config.Enemies[group.Enemy]
+			local raised = enemy and enemy.Summon and Config.Enemies[enemy.Summon.Enemy]
+			if enemy and (enemy.Veil or (raised and raised.Veil)) then
+				return true
+			end
+		end
+	end
+	return false
+end
+-- what a loadout can do about veiled monsters: "Lantern" (a Hex Lantern lights them for everyone), "Branch" (a Ranger
+-- can become a Hawkeye, a War Drum a Scout Drum, both at level 3) or nil (nothing sees them: only a hero's hit)
+function Config.LoadoutSees(list)
+	if table.find(list, "HexLantern") then
+		return "Lantern"
+	end
+	return (table.find(list, "Ranger") or table.find(list, "WarDrum")) and "Branch" or nil
+end
+
+-- StandIn = true (Config.Towers): the defender plays, but its painted icon and models are not made yet. It is in the
+-- game only where ReplicatedStorage has the attribute StandIns = true (the test builds set it; the live game does
+-- not), so a merge can never put a part-built defender in front of players. Take StandIn off a defender when its art
+-- is uploaded. A hidden defender is not in the shop list, not in a loadout and has no skins.
+function Config.TowerShown(towerType)
+	local info = Config.Towers[towerType]
+	return info ~= nil and (not info.StandIn or game:GetService("ReplicatedStorage"):GetAttribute("StandIns") == true)
 end
 
 -- can this player build the tower? cleared = profile.Cleared ([mapId][difficultyId] = true), ownedTowers =
 -- profile.Owned.Towers (towers bought with gems before 2026-11-30 stay unlocked). Server and client both ask this.
 function Config.TowerUnlocked(towerType, cleared, ownedTowers)
 	local info = Config.Towers[towerType]
-	if not info then
+	if not info or not Config.TowerShown(towerType) then
 		return false
 	end
 	if not info.UnlockMap or (ownedTowers and ownedTowers[towerType] == true) then
 		return true
 	end
 	local won = cleared and cleared[info.UnlockMap]
-	return type(won) == "table" and next(won) ~= nil
+	if type(won) ~= "table" or next(won) == nil then
+		return false
+	end
+	if not info.UnlockDifficulty then
+		return true
+	end
+	-- won on that difficulty or a harder one
+	local need
+	for i, d in Config.Difficulties do
+		if d.Id == info.UnlockDifficulty then
+			need = i
+		end
+		if need and won[d.Id] then
+			return true
+		end
+	end
+	return false
 end
 
 -- the short line that says how to unlock a locked tower ("Win Cursed Forest")
 function Config.TowerUnlockText(towerType)
 	local info = Config.Towers[towerType]
 	local map = info and info.UnlockMap and Config.Maps[info.UnlockMap]
-	return map and ("Win " .. map.Name) or ""
+	if not map then
+		return ""
+	end
+	local d = info.UnlockDifficulty and Config.FindById(Config.Difficulties, info.UnlockDifficulty)
+	return "Win " .. map.Name .. (d and (" on " .. d.Name) or "")
 end
 
 -- Tower mastery (Lemp's skins doc, "Play: tower mastery"): kills made by your towers of one type unlock that type's

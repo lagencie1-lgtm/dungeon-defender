@@ -258,7 +258,7 @@ local function placeTowers()
 	for i, model in workspace.Towers:GetChildren() do
 		if i % 2 == 0 then
 			TowerService.Upgrade(player, model)
-			TowerService.Upgrade(player, model)
+			TowerService.Upgrade(player, model, Config.DefaultBranch(model:GetAttribute("TowerType"))) -- (level 3 is a choice of two branches now)
 		end
 	end
 	log("placed", placed, "build points", State.Get("BuildUsed"), "/", State.Get("BuildMax"))
@@ -1456,8 +1456,6 @@ step("flyers, veiled monsters and the Hex Lantern", function()
 		log("flyer: lift", roc.lift, "over the road", string.format("%.1f", feet), "ranger aims", forRanger, "flame aims", forFlame)
 		assert(roc.lift > 0 and feet > roc.lift, "the Thunder Roc doesn't fly")
 		assert(forRanger and not forFlame, "flyer targeting is wrong")
-		local placedHere = TowerService.Place(player, "HexLantern", Config.Path[2] + Vector3.new(0, 0, 12))
-		assert(not placedHere, "a Hex Lantern was built on a map without veiled monsters")
 		local storm = EnemyService.Spawn("StormRoc", 1, 0)
 		storm.stats = table.clone(storm.stats)
 		storm.stats.Throw = table.clone(storm.stats.Throw)
@@ -1503,6 +1501,461 @@ step("flyers, veiled monsters and the Hex Lantern", function()
 	endBossRun()
 	assert(ok, err)
 end)
+
+-- Loadouts, level 3 branches on every defender, the income defender, three ways to see veiled monsters and the first
+-- four new defenders (Lemp 2026-12-18: "the loadout idea is great, lets make this and add a lot of towers ... invisible
+-- detection, income towers"). The new defenders play with stand-in shapes until their art is made (Config StandIn).
+do
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local EnemyService = require(Server.EnemyService)
+	local UnitService = require(Server.UnitService)
+
+	-- the middle of the map's longest straight stretch, as a distance along the road
+	local function straight()
+		local pts = Config.Path
+		local best, bestLength = 1, 0
+		for i = 1, #pts - 1 do
+			local length = (pts[i + 1] - pts[i]).Magnitude
+			if length > bestLength then
+				best, bestLength = i, length
+			end
+		end
+		return EnemyService.CornerDistance(best) + bestLength / 2, bestLength
+	end
+	-- builds a defender beside the road at `distance` along it: its model and the road point there
+	local function build(towerType, distance, offsets)
+		local at = EnemyService.PathPoint(distance)
+		local ahead = EnemyService.PathPoint(distance + 2)
+		local dir = Vector3.new(ahead.X - at.X, 0, ahead.Z - at.Z).Unit
+		local side = Vector3.new(-dir.Z, 0, dir.X)
+		local before = {}
+		for _, m in workspace.Towers:GetChildren() do
+			before[m] = true
+		end
+		local why
+		for _, k in offsets or { 11, -11, 14, -14, 17, -17 } do
+			local ok, reason = TowerService.Place(player, towerType, at + side * k)
+			if ok then
+				for _, m in workspace.Towers:GetChildren() do
+					if not before[m] then
+						return m, at
+					end
+				end
+			end
+			why = reason
+		end
+		error("no " .. towerType .. " beside the road at " .. math.floor(distance) .. ": " .. tostring(why))
+	end
+	local function sellAll()
+		for _, m in workspace.Towers:GetChildren() do
+			TowerService.Sell(player, m)
+		end
+		task.wait(0.1)
+	end
+	-- a monster that stands still on the road at `distance`, with `health` times its health
+	local function still(name, distance, health)
+		local e = EnemyService.Spawn(name, health or 1, distance)
+		e.stats = table.clone(e.stats)
+		e.stats.Speed = 0
+		return e
+	end
+	local function toLevel3(model, branchId)
+		State.Set("Gold", 100000)
+		assert(TowerService.Upgrade(player, model), "level 2 refused")
+		local bare, why = TowerService.Upgrade(player, model)
+		assert(bare == false and tostring(why):find("branch"), "level 3 without a branch: " .. tostring(why))
+		local ok, reason = TowerService.Upgrade(player, model, branchId)
+		assert(ok, "branch " .. branchId .. " refused: " .. tostring(reason))
+		assert(model:GetAttribute("Branch") == branchId, "the defender doesn't carry its branch " .. branchId)
+	end
+	local function lobby()
+		for _ = 1, 60 do
+			if State.Get("State") == "Lobby" and not State.Get("LoadingRun") then
+				return
+			end
+			task.wait(0.5)
+		end
+	end
+
+	step("defender list: two branches each, numbers in range", function()
+		local count = 0
+		for _, towerType in Config.TowerOrder do
+			local info = Config.Towers[towerType]
+			count += 1
+			assert(info.Branches and #info.Branches == 2, towerType .. " doesn't end in a choice of two")
+			assert(Config.BuildPoints[towerType], towerType .. " has no Build Points")
+			assert(Config.TowerIcons[towerType], towerType .. " has no icon")
+			assert(table.find(Config.Loadout.Default, towerType), towerType .. " is missing in the default loadout order")
+			for _, branch in info.Branches do
+				assert(branch.Id and branch.Color, towerType .. " has a branch without id or colour")
+				assert(#branch.Name <= 16, towerType .. ": branch name too long for a phone button: " .. branch.Name)
+				assert(branch.Short and #branch.Short <= 26, towerType .. ": the short line of " .. branch.Name .. " is too long")
+				assert(#branch.Text <= 70, towerType .. ": the text of " .. branch.Name .. " is too long")
+				-- the branch changes a number or adds an effect
+				local plain, with = Config.TowerStats(towerType, #info.Levels, nil), Config.TowerStats(towerType, #info.Levels, branch.Id)
+				local differs = false
+				for key, value in with do
+					if plain[key] ~= value then
+						differs = true
+					end
+				end
+				assert(differs, towerType .. ": " .. branch.Name .. " changes nothing")
+			end
+		end
+		-- the Mana Well's promise (Config): built before wave 1 it has paid for itself after wave 4; two wells from the
+		-- start give 15 to 25% more mana over a campaign; the greediest line (two Deep Wells as early as the mana allows)
+		-- nets under 25% of a run's mana, so a team without wells is never out of the race
+		local well = Config.Towers.ManaWell
+		assert(well.Cost / well.Levels[1].Income <= 4, "a Mana Well needs more than 4 waves to pay for itself")
+		assert(Config.TowerLimit.ManaWell == 2, "the Mana Well limit changed")
+		for mapId, map in Config.Maps do
+			local total = Config.StartGold
+			for wave = 1, #map.Waves - 1 do
+				total += Config.WaveBonusGold + wave * 10
+				for _, group in ipairs(map.Waves[wave]) do
+					total += group.Count * (Config.Enemies[group.Enemy].Gold or 0)
+				end
+			end
+			local two = 2 * well.Levels[1].Income * (#map.Waves - 1)
+			local deep = Config.TowerStats("ManaWell", 3, "DeepWell").Income
+			local greedy = 2 * (well.Levels[1].Income + well.Levels[2].Income * 2 + deep * (#map.Waves - 4))
+				- 2 * (well.Cost + well.Levels[2].Cost + well.Levels[3].Cost)
+			log(string.format("mana %s: run %d, two wells +%d%%, greedy net +%d%%", mapId, total, two / total * 100, greedy / total * 100))
+			assert(two / total >= 0.15 and two / total <= 0.25, mapId .. ": two Mana Wells give " .. math.floor(two / total * 100) .. "% more mana")
+			assert(greedy / total <= 0.25, mapId .. ": two Deep Wells net " .. math.floor(greedy / total * 100) .. "% of the run's mana")
+		end
+		assert(count >= 12, "only " .. count .. " defenders")
+		log("defenders:", count, "all with two branches")
+	end)
+
+	step("stand-in defenders stay out of the live game", function()
+		local on = ReplicatedStorage:GetAttribute("StandIns")
+		assert(on == true, "the test build doesn't show the stand-in defenders")
+		ReplicatedStorage:SetAttribute("StandIns", nil)
+		local ok, err = pcall(function()
+			local all = {}
+			for mapId in Config.Maps do
+				all[mapId] = { Hard = true, Insane = true }
+			end
+			local hidden = 0
+			for towerType, info in Config.Towers do
+				if info.StandIn then
+					hidden += 1
+					assert(not Config.TowerShown(towerType), towerType .. " is shown without its art")
+					assert(not Config.TowerUnlocked(towerType, all, {}), towerType .. " can be unlocked without its art")
+					assert(not Config.TowerOnMap(towerType, "CursedForest"), towerType .. " can be built without its art")
+				end
+			end
+			for _, towerType in Config.LoadoutFor(nil, all, {}) do
+				assert(not Config.Towers[towerType].StandIn, towerType .. " is in a live loadout without its art")
+			end
+			assert(#Config.LoadoutFor(nil, {}, {}) >= 4, "a new player's live loadout is too small")
+			local placed = TowerService.Place(player, "ManaWell", Vector3.new(0, 0, 0))
+			assert(not placed, "a stand-in defender was built in the live game")
+			log("stand-ins hidden live:", hidden, "live loadout of a new player:", table.concat(Config.LoadoutFor(nil, {}, {}), ","))
+		end)
+		ReplicatedStorage:SetAttribute("StandIns", on)
+		assert(ok, err)
+	end)
+
+	step("towers that unlock on Hard", function()
+		assert(not Config.TowerUnlocked("WarDrum", { CursedForest = { Easy = true, Normal = true } }, {}), "War Drum open before Hard")
+		assert(Config.TowerUnlocked("WarDrum", { CursedForest = { Hard = true } }, {}), "War Drum locked after a Hard win")
+		assert(Config.TowerUnlocked("WarDrum", { CursedForest = { Insane = true } }, {}), "War Drum locked after an Insane win")
+		assert(not Config.TowerUnlocked("WarDrum", { MagmaFortress = { Hard = true } }, {}), "War Drum open after the wrong map")
+		assert(Config.TowerUnlockText("WarDrum") == "Win Cursed Forest on Hard", "unlock text: " .. Config.TowerUnlockText("WarDrum"))
+		assert(Config.TowerUnlocked("ManaWell", {}, {}), "the Mana Well is locked for a new player")
+		assert(Config.TowerUnlocked("HexLantern", {}, {}) or Config.Towers.HexLantern.UnlockMap ~= nil, "Hex Lantern has no way in")
+		assert(Config.TowerOnMap("HexLantern", "CursedForest"), "the Hex Lantern is still a Sunken Crypt only defender")
+		assert(Config.MapHasVeil("SunkenCrypt") and not Config.MapHasVeil("CursedForest"), "veiled monsters on the wrong maps")
+		assert(Config.LoadoutSees({ "Ranger", "FlameCannon" }) == "Branch" and Config.LoadoutSees({ "HexLantern" }) == "Lantern"
+			and Config.LoadoutSees({ "FlameCannon", "Ballista" }) == nil, "what a loadout sees is wrong")
+	end)
+
+	step("loadout: five defenders a run", function()
+		local p = DataService.Get(player)
+		local saved = p.Loadout
+		local inRun = false
+		local ok, err = pcall(function()
+			lobby()
+			local fresh = Config.LoadoutFor(nil, {}, {})
+			log("loadout of a new player:", table.concat(fresh, ","))
+			assert(#fresh == Config.Loadout.Size, "a new player's loadout has " .. #fresh .. " defenders")
+			assert(fresh[1] == "Ranger" and table.find(fresh, "ManaWell"), "a new player's loadout misses the Ranger or the Mana Well")
+			local cleaned = Config.LoadoutFor({ "Ranger", "Nope", "Ranger", "Ballista", 7 }, {}, {})
+			assert(#cleaned == 1 and cleaned[1] == "Ranger", "a saved loadout keeps junk: " .. table.concat(cleaned, ","))
+			p.Loadout = nil
+			DataService.Publish(player)
+			local mine = Config.LoadoutOf(player)
+			assert(#mine == Config.Loadout.Size and player:GetAttribute("LoadoutPicked") == false, "the default loadout isn't published")
+			local out = mine[#mine]
+			local spare
+			for _, towerType in Config.TowerOrder do
+				if not table.find(mine, towerType) and Config.TowerUnlocked(towerType, p.Cleared, p.Owned.Towers) then
+					spare = towerType
+					break
+				end
+			end
+			assert(spare, "no sixth defender unlocked for this check")
+			local okFull, whyFull = UnitService.SetLoadout(player, spare, true)
+			assert(okFull == false and tostring(whyFull):find("Loadout full"), "a sixth defender went into the loadout: " .. tostring(whyFull))
+			assert(UnitService.SetLoadout(player, out, false), "couldn't take a defender out")
+			assert(not Config.InLoadout(player, out) and #Config.LoadoutOf(player) == Config.Loadout.Size - 1, "the defender is still in")
+			assert(UnitService.SetLoadout(player, spare, true), "couldn't put a defender in")
+			assert(Config.InLoadout(player, spare) and player:GetAttribute("LoadoutPicked") == true, "the pick isn't published")
+			assert(type(p.Loadout) == "table" and #p.Loadout == Config.Loadout.Size, "the pick isn't saved on the profile")
+			-- a locked defender
+			local cleared, owned = p.Cleared, p.Owned.Towers
+			p.Cleared, p.Owned.Towers = {}, {}
+			p.Loadout = { "Ranger" }
+			local okLocked, whyLocked = UnitService.SetLoadout(player, "Ballista", true)
+			p.Cleared, p.Owned.Towers = cleared, owned
+			assert(okLocked == false and tostring(whyLocked):find("Win Cursed Forest"), "a locked defender went in: " .. tostring(whyLocked))
+			-- never empty
+			local okEmpty, whyEmpty = UnitService.SetLoadout(player, "Ranger", false)
+			assert(okEmpty == false and tostring(whyEmpty):find("at least one"), "the loadout can be emptied")
+			-- in a run: only the loadout's defenders from the build bar; no swap while one stands or after wave 1 began
+			p.Loadout = { "Ranger", "ManaWell" }
+			DataService.Publish(player)
+			bossRun("CursedForest")
+			inRun = true
+			State.Set("Gold", 100000)
+			local middle = straight()
+			local at = EnemyService.PathPoint(middle)
+			local ahead = EnemyService.PathPoint(middle + 2)
+			local side = Vector3.new(-(ahead.Z - at.Z), 0, ahead.X - at.X).Unit
+			local okOut, whyOut = TowerService.PlaceFromBar(player, "FlameCannon", at + side * 12)
+			assert(okOut == false and tostring(whyOut):find("not in your loadout"), "the bar built a defender from outside the loadout: " .. tostring(whyOut))
+			local okIn, whyIn = TowerService.PlaceFromBar(player, "Ranger", at + side * 12)
+			assert(okIn, "the bar refused a loadout defender: " .. tostring(whyIn))
+			assert(UnitService.SetLoadout(player, "FlameCannon", true), "no swap in the first break")
+			local okStand, whyStand = UnitService.SetLoadout(player, "Ranger", false)
+			assert(okStand == false and tostring(whyStand):find("Sell your"), "a defender left the loadout while it stands: " .. tostring(whyStand))
+			State.Set("Wave", 1)
+			local okLate, whyLate = UnitService.SetLoadout(player, "FrostCrystal", true)
+			State.Set("Wave", 0)
+			assert(okLate == false and tostring(whyLate):find("run has started"), "the loadout changed after wave 1 began: " .. tostring(whyLate))
+			log("loadout: full, locked, empty, standing and late changes refused; the bar builds only the loadout")
+		end)
+		if inRun then
+			endBossRun()
+		end
+		p.Loadout = saved
+		DataService.Publish(player)
+		assert(ok, err)
+	end)
+
+	step("mana well, war drum and seeing veiled monsters", function()
+		bossRun("CursedForest")
+		local ok, err = pcall(function()
+			sellAll()
+			State.Set("Gold", 100000)
+			local middle = straight()
+			-- the Mana Well
+			local well = build("ManaWell", middle - 20)
+			local before = State.Get("Gold")
+			assert(TowerService.PayWells() == 25 and State.Get("Gold") == before + 25, "a Mana Well doesn't pay 25")
+			local second = build("ManaWell", middle - 28)
+			local okThird, whyThird = TowerService.Place(player, "ManaWell", EnemyService.PathPoint(middle - 36) + Vector3.new(0, 0, 13))
+			assert(okThird == false and tostring(whyThird):find("Only 2"), "a third Mana Well: " .. tostring(whyThird))
+			toLevel3(well, "DeepWell")
+			assert(TowerService.PayWells() == 90 + 25, "a Deep Well and a new well don't pay 115")
+			toLevel3(second, "LuckyWell")
+			assert(TowerService.PayWells() == 90 + 55, "a Deep Well and a Lucky Well don't pay 145")
+			local luckyAt = second:GetPivot().Position
+			assert(TowerService.KillMana(luckyAt + Vector3.new(10, 0, 0)) == 1, "a kill near a Lucky Well pays nothing more")
+			assert(TowerService.KillMana(luckyAt + Vector3.new(60, 0, 0)) == 0, "a far kill pays Lucky Well mana")
+			sellAll()
+			assert(TowerService.PayWells() == 0, "sold wells still pay")
+			-- the War Drum: the Ranger beside it shoots faster; drums don't boost themselves
+			local ranger, road = build("Ranger", middle, { 11, 14 })
+			assert(ranger:GetAttribute("AuraSpeed") == nil and ranger:GetAttribute("SeesVeil") == nil, "a lone Ranger has a drum")
+			local drum = build("WarDrum", middle + 8, { 11, 14 })
+			assert(ranger:GetAttribute("AuraSpeed") == 0.15, "the War Drum doesn't reach the Ranger: " .. tostring(ranger:GetAttribute("AuraSpeed")))
+			assert(drum:GetAttribute("AuraSpeed") == nil, "the War Drum drums for itself")
+			-- nobody sees a veiled monster yet
+			Clock.scale = 3
+			local veiled = still("VeiledSkeleton", middle, 400)
+			local full = veiled.health
+			task.wait(2)
+			assert(veiled.health == full and not table.find(EnemyService.TowerTargets(road, 6, "Ranger"), veiled), "a plain Ranger shot a veiled monster")
+			-- the Scout Drum: the defenders in its reach see veiled monsters and reach further
+			local range = ranger:GetAttribute("Range")
+			toLevel3(drum, "ScoutDrum")
+			assert(ranger:GetAttribute("AuraSpeed") == 0.25 and ranger:GetAttribute("SeesVeil") == true, "the Scout Drum doesn't reach the Ranger")
+			assert(math.abs(ranger:GetAttribute("Range") - range * 1.15) < 0.01, "the Scout Drum adds no range")
+			assert(table.find(EnemyService.TowerTargets(road, 6, "Ranger", true), veiled), "a seeing defender can't aim at a veiled monster")
+			assert(waitFor(8, function()
+				return veiled.health < full
+			end), "a Ranger near a Scout Drum doesn't shoot a veiled monster")
+			TowerService.Sell(player, drum)
+			task.wait(0.5)
+			assert(ranger:GetAttribute("AuraSpeed") == nil and ranger:GetAttribute("SeesVeil") == nil, "a sold drum still drums")
+			full = veiled.health
+			task.wait(2)
+			assert(veiled.health == full, "the Ranger still sees the veiled monster without the drum")
+			-- the Hawkeye Ranger sees them by himself
+			toLevel3(ranger, "Hawkeye")
+			assert(ranger:GetAttribute("SeesVeil") == true, "a Hawkeye doesn't see veiled monsters")
+			assert(waitFor(8, function()
+				return veiled.health < full
+			end), "a Hawkeye Ranger doesn't shoot a veiled monster")
+			log("wells pay, the drum reaches, Scout Drum and Hawkeye see the veiled")
+		end)
+		endBossRun()
+		assert(ok, err)
+	end)
+
+	step("branches: wildfire, shatter, thunderclap", function()
+		bossRun("CursedForest")
+		local ok, err = pcall(function()
+			sellAll()
+			local middle = straight()
+			Clock.scale = 3
+			-- Shatter: a hit monster takes 25% more from the defenders for a moment
+			local brute = still("Brute", middle + 30, 100)
+			local before = brute.health
+			EnemyService.Damage(brute, 100, nil, false, false)
+			local plain = before - brute.health
+			EnemyService.Brittle(brute, 0.25, 2.5)
+			before = brute.health
+			EnemyService.Damage(brute, 100, nil, false, false)
+			assert(math.abs((before - brute.health) - plain * 1.25) < 0.5, "a brittle monster doesn't take 25% more")
+			brute.health = 0.01
+			EnemyService.Damage(brute, 10, nil, false, false)
+			-- Wildfire: the ground burns on after the shot; a monster that walks in later catches fire
+			local cannon = build("FlameCannon", middle)
+			toLevel3(cannon, "Wildfire")
+			local first = still("Brute", middle, 400)
+			assert(waitFor(10, function()
+				return first.burnUntil > 0
+			end), "the Flame Cannon never hit")
+			TowerService.Sell(player, cannon)
+			local late = still("Brute", middle, 400)
+			assert(waitFor(3, function()
+				return late.burnUntil > 0
+			end), "the Wildfire's ground doesn't burn a monster that comes later")
+			-- Thunderclap: every 4th strike stuns
+			sellAll()
+			local obelisk = build("StormObelisk", middle)
+			toLevel3(obelisk, "Thunderclap")
+			local target = still("Brute", middle + 3, 2000)
+			assert(waitFor(20, function()
+				return target.frozenUntil > Clock.now
+			end), "the Thunderclap never stunned")
+			log("shatter +25%, wildfire burns on, thunderclap stuns")
+		end)
+		endBossRun()
+		assert(ok, err)
+	end)
+
+	step("boulder catapult, venom bloom and thorn sower", function()
+		bossRun("CursedForest")
+		local ok, err = pcall(function()
+			sellAll()
+			State.Set("Gold", 100000)
+			local middle = straight()
+			Clock.scale = 3
+			-- the Boulder Catapult: nothing close, nothing that flies, armor doesn't help, the boulder hits an area
+			local catapult, road = build("BoulderCatapult", middle - 20)
+			local at = catapult:GetPivot().Position
+			local close = still("Brute", middle - 20, 400)
+			local far = still("ObsidianKnight", middle + 12, 400)
+			local beside = still("Brute", middle + 16, 400)
+			local closeFull, farFull, besideFull = close.health, far.health, beside.health
+			assert((Vector3.new(close.position.X - at.X, 0, close.position.Z - at.Z)).Magnitude < Config.Towers.BoulderCatapult.Levels[1].MinRange,
+				"the close monster isn't inside the catapult's blind ring")
+			assert(waitFor(12, function()
+				return far.health < farFull
+			end), "the Boulder Catapult never hit a monster in its reach")
+			task.wait(0.3)
+			local boulder = Config.Towers.BoulderCatapult.Levels[1]
+			log("boulder: far lost", farFull - far.health, "beside lost", besideFull - beside.health, "close lost", closeFull - close.health)
+			assert(farFull - far.health >= boulder.Damage, "armor took a bite out of a boulder: " .. (farFull - far.health))
+			assert(beside.health < besideFull, "the boulder doesn't hit the monster 4 studs beside its target")
+			assert(close.health == closeFull, "the catapult hit a monster inside its blind ring")
+			local roc = EnemyService.Spawn("ThunderRoc", 50, middle + 12)
+			task.wait(0.2)
+			assert(not table.find(EnemyService.TowerTargets(roc.position, 4, "BoulderCatapult"), roc), "the catapult aims at a flyer")
+			assert(table.find(EnemyService.TowerTargets(roc.position, 4, "Ranger"), roc), "a Ranger can't aim at the flyer")
+			sellAll()
+			-- poison: stacks up to the cap, eats health over time, rot takes the armor away, a Spore Cloud passes it on
+			local knight = still("ObsidianKnight", middle + 40, 400)
+			for _ = 1, 5 do
+				EnemyService.Poison(knight, 6, 5, 3, nil)
+			end
+			assert(knight.poisonStacks == 3, "poison stacks past its cap: " .. tostring(knight.poisonStacks))
+			local start, startedAt = knight.health, Clock.now
+			task.wait(1)
+			local eaten, seconds = start - knight.health, Clock.now - startedAt
+			log(string.format("poison: %.1f health in %.1f s (18 a second expected)", eaten, seconds))
+			assert(math.abs(eaten - 18 * seconds) < 18 * seconds * 0.35 + 3, "three stacks of 6 don't eat 18 a second")
+			local armored = knight.health
+			EnemyService.Damage(knight, 20, nil, false, false)
+			local bitten = armored - knight.health
+			EnemyService.Poison(knight, 6, 5, 3, nil, true)
+			armored = knight.health
+			EnemyService.Damage(knight, 20, nil, false, false)
+			assert(bitten < 19 and armored - knight.health >= 19.5, "rot doesn't take the armor away: " .. bitten .. " then " .. (armored - knight.health))
+			local carrier = still("Goblin", middle + 60, 1)
+			local neighbour = still("Brute", middle + 63, 400)
+			EnemyService.Poison(carrier, 6, 5, 3, nil, false, { Radius = 9, Stacks = 2 })
+			EnemyService.Damage(carrier, 100000, nil, false, false)
+			task.wait(0.2)
+			assert(carrier.dead and (neighbour.poisonStacks or 0) >= 1, "a Spore Cloud death doesn't poison the neighbour")
+			-- the Venom Bloom itself
+			local bloom = build("VenomBloom", middle - 20)
+			local victim = still("Brute", middle - 20, 400)
+			assert(waitFor(10, function()
+				return (victim.poisonStacks or 0) >= 2
+			end), "the Venom Bloom doesn't stack poison")
+			assert(victim.poisonStacks <= Config.Towers.VenomBloom.Levels[1].MaxStacks, "the Venom Bloom stacks past its cap")
+			toLevel3(bloom, "Rot")
+			sellAll()
+			-- the Thorn Sower: needs road in reach, lays piles up to its cap, a monster that walks over one is hurt
+			local seen = false
+			local roadAt, ahead = EnemyService.PathPoint(middle), EnemyService.PathPoint(middle + 2)
+			local side = Vector3.new(-(ahead.Z - roadAt.Z), 0, ahead.X - roadAt.X).Unit
+			for _, k in { 24, -24, 30, -30, 36, -36, 44, -44 } do
+				local spot = roadAt + side * k
+				if #TowerService.RoadSpots(spot, Config.Towers.ThornSower.Levels[1].Range) == 0 then
+					local placed, why = TowerService.Place(player, "ThornSower", spot)
+					assert(not placed, "a Thorn Sower was built with no road in reach")
+					seen = seen or why == "Too far from the road"
+				end
+			end
+			log("thorn sower far from the road refused with its own reason:", seen)
+			local sower = build("ThornSower", middle)
+			local effects = workspace:FindFirstChild("Effects") or workspace
+			local function piles()
+				local n = 0
+				for _, d in effects:GetChildren() do
+					if d.Name == "ThornPile" then
+						n += 1
+					end
+				end
+				return n
+			end
+			local cap = Config.Towers.ThornSower.Levels[1].MaxPiles
+			assert(waitFor(40, function()
+				return piles() >= cap
+			end), "the Thorn Sower laid only " .. piles() .. " piles")
+			task.wait(3)
+			assert(piles() == cap, "the Thorn Sower laid " .. piles() .. " piles, its cap is " .. cap)
+			local walker = EnemyService.Spawn("Brute", 400, middle - 26)
+			local walkerFull = walker.health
+			assert(waitFor(30, function()
+				return walker.health < walkerFull
+			end), "a monster walked over the thorn piles unhurt")
+			TowerService.Sell(player, sower)
+			task.wait(0.3)
+			assert(piles() == 0, "a sold Thorn Sower leaves its piles")
+			log("catapult, poison and thorn piles work; walker lost", walkerFull - walker.health)
+		end)
+		endBossRun()
+		assert(ok, err)
+	end)
+end
 
 for _, run in RUNS do
 	local mapId, mode, seconds = run[1], run[2], run[3]

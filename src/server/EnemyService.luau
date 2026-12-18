@@ -530,6 +530,22 @@ local function kill(enemy, player, tower)
 		Sound.Play("GoblinDie", center)
 	end
 	EnemyService.OnKilled(enemy, player)
+	-- Spore Cloud (Venom Bloom branch): a poisoned monster that dies poisons what stands near it
+	local spread = enemy.poisonSpread
+	if spread and enemy.poisonUntil and Clock.now < enemy.poisonUntil then
+		local caught = 0
+		for _, other in EnemyService.InRange(enemy.position, spread.Radius) do
+			if other ~= enemy and not other.dead and not other.stats.Ward then
+				caught += 1
+				for _ = 1, spread.Stacks do
+					EnemyService.Poison(other, enemy.poisonDps, enemy.poisonTime or 5, enemy.poisonMax or spread.Stacks, enemy.poisonBy, enemy.rotted, spread)
+				end
+			end
+		end
+		if caught > 0 then
+			Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), spread.Radius, Color3.fromRGB(150, 220, 70), 0.4)
+		end
+	end
 	-- slimes split into smaller slimes
 	local split = enemy.stats.SplitInto
 	if split and Config.Enemies[split] then
@@ -571,6 +587,12 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 	end
 	if enemy.openUntil and Clock.now < enemy.openUntil then
 		armor = nil -- the Molten Golem's core is open (BossService)
+	end
+	if tower and tower.ignoreArmor then
+		armor = nil -- a defender whose hits ignore armor (Config ArmorPierce: Boulder Catapult, Ballista Piercer, Iron Caltrops)
+	end
+	if enemy.rotted and enemy.poisonUntil and Clock.now < enemy.poisonUntil then
+		armor = nil -- poisoned by a Venom Bloom on its Rot branch: no armor while the poison lasts
 	end
 	-- marked by the Nightglass Blades: more damage from the defenders (no player) for a moment
 	if not player and enemy.markedUntil and Clock.now < enemy.markedUntil then
@@ -756,6 +778,49 @@ function EnemyService.Burn(enemy, dps, seconds, player, tower)
 	enemy.burnPlayer = player or enemy.burnPlayer
 end
 
+-- Shatter (Frost Crystal branch): the monster takes `bonus` more damage from defenders for a while. It shares the
+-- Nightglass Blades' mark (the bigger bonus counts).
+function EnemyService.Brittle(enemy, bonus, seconds)
+	local now = Clock.now
+	if not enemy.markedUntil or now >= enemy.markedUntil or bonus >= (enemy.markBonus or 0) then
+		enemy.markBonus = bonus
+	end
+	enemy.markedUntil = math.max(enemy.markedUntil or 0, now + seconds)
+end
+
+-- Poison (the Venom Bloom): each call adds a stack, up to maxStacks; every stack eats `dps` a second until `seconds`
+-- after the last hit. Ticks are small, so armor never bites them (like a burn); bosses take Config.PoisonBossShare.
+-- rot = true: no armor while poisoned. spread = { Radius, Stacks }: on death its neighbours are poisoned too.
+function EnemyService.Poison(enemy, dps, seconds, maxStacks, tower, rot, spread)
+	if enemy.dead or enemy.stats.Ward then
+		return
+	end
+	enemy.poisonStacks = math.min((Clock.now < (enemy.poisonUntil or 0) and enemy.poisonStacks or 0) + 1, maxStacks or 1)
+	enemy.poisonDps = math.max(Clock.now < (enemy.poisonUntil or 0) and enemy.poisonDps or 0, dps)
+	enemy.poisonUntil = Clock.now + seconds
+	enemy.poisonTime = seconds
+	enemy.poisonMax = maxStacks or 1
+	enemy.poisonBy = tower or enemy.poisonBy
+	enemy.rotted = rot or enemy.rotted
+	enemy.poisonSpread = spread or enemy.poisonSpread
+end
+
+-- how fast it walks right now, studs a second of game time (the Boulder Catapult leads its throw by this)
+function EnemyService.SpeedOf(enemy)
+	local now = Clock.now
+	if enemy.frozenUntil and now < enemy.frozenUntil then
+		return 0
+	end
+	local speed = enemy.stats.Speed * (enemy.speedMult or 1) * (enemy.enraged and 1.4 or 1)
+	if enemy.slowUntil and now < enemy.slowUntil then
+		speed *= enemy.slowFactor or 1
+	end
+	if enemy.wall then
+		return 0
+	end
+	return speed
+end
+
 -- where a shot at this enemy should land: `f` of its height up, plus a flyer's height over the road
 function EnemyService.Aim(enemy, f)
 	return enemy.position + Vector3.new(0, enemy.stats.Size * (f or 0.6) + (enemy.lift or 0), 0)
@@ -803,12 +868,13 @@ end
 
 -- the same for defenders: the Shadow Queen's anchors are left out (only heroes can break them), and so are Veiled
 -- monsters no lantern shows and, for the defenders in Config.Flying.GroundOnly (towerType), flyers
-function EnemyService.TowerTargets(position, radius, towerType)
+-- sees = true: a defender that sees Veiled monsters by itself (Ranger Hawkeye, a Scout Drum's neighbours)
+function EnemyService.TowerTargets(position, radius, towerType, sees)
 	local found = EnemyService.InRange(position, radius)
 	local ground = towerType and Config.Flying.GroundOnly[towerType]
 	for i = #found, 1, -1 do
 		local e = found[i]
-		if e.stats.Ward or (e.veilParts and not e.shown) or (ground and e.stats.Flying) then
+		if e.stats.Ward or (e.veilParts and not e.shown and not sees) or (ground and e.stats.Flying) then
 			table.remove(found, i)
 		end
 	end
@@ -954,6 +1020,13 @@ function EnemyService.Start()
 				-- mastery when a tower lit it)
 				local owner = e.burnPlayer
 				EnemyService.Damage(e, e.burnDps * dt, owner and owner.Parent and owner or nil, nil, nil, nil, e.burnBy)
+			end
+			if not e.dead and e.poisonUntil then
+				if now < e.poisonUntil then
+					EnemyService.Damage(e, e.poisonDps * e.poisonStacks * dt * (e.stats.Boss and Config.PoisonBossShare or 1), nil, nil, nil, nil, e.poisonBy)
+				else
+					e.poisonUntil, e.poisonStacks = nil, 0
+				end
 			end
 			if e.dead then
 				table.remove(active, i)
@@ -1197,6 +1270,8 @@ function EnemyService.Start()
 					tint = e.stats.Color:Lerp(Color3.fromRGB(255, 120, 30), 0.5)
 				elseif now < e.slowUntil then
 					tint = e.stats.Color:Lerp(Color3.fromRGB(120, 200, 255), 0.4)
+				elseif e.poisonUntil and now < e.poisonUntil then
+					tint = e.stats.Color:Lerp(Color3.fromRGB(140, 220, 60), 0.45) -- green when poisoned (Venom Bloom)
 				end
 				if e.tint ~= tint then
 					e.tint = tint

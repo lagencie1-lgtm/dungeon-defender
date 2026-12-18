@@ -27,6 +27,10 @@ local TowerService = {}
 local towers = {}
 local turrets = {} -- the Engineer's mini turrets
 local runWall -- (the path defenders' heartbeat, below)
+local refreshAuras -- (the War Drums' reach, below)
+local clearPiles -- (a Thorn Sower's piles, below)
+local boostedOf -- (a defender's numbers right now, below)
+local fires = {} -- burning ground left by a Wildfire Flame Cannon: { position, radius, dps, until, tower }
 
 local function newPart(model, props)
 	local p = Instance.new("Part")
@@ -136,6 +140,84 @@ local BUILDERS = {
 		end
 		return Vector3.new(0, 3, 0), nil, nil
 	end,
+	-- The new defenders (2026-12-18): part-built shapes until their painted models are made (the usual art route:
+	-- painting, Tripo model, level looks). Each reads by its outline: a well, a drum, a throwing arm, a flower, a cart.
+	ManaWell = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(5, 0.8, 5), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(96, 92, 88), Material = Enum.Material.Cobblestone })
+		newPart(model, { Name = "Ring", Shape = Enum.PartType.Cylinder, Size = Vector3.new(2.2, 4.2, 4.2),
+			CFrame = at * CFrame.new(0, 1.9, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(120, 114, 106),
+			Material = Enum.Material.Cobblestone })
+		local water = newPart(model, { Name = "Water", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.3, 3.2, 3.2),
+			CFrame = at * CFrame.new(0, 3.0, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = color, Material = Enum.Material.Neon,
+			CanCollide = false })
+		for _, x in { -1.9, 1.9 } do
+			newPart(model, { Name = "Post", Size = Vector3.new(0.5, 4.4, 0.5), CFrame = at * CFrame.new(x, 5.0, 0),
+				Color = Color3.fromRGB(110, 75, 45), Material = Enum.Material.WoodPlanks })
+		end
+		newPart(model, { Name = "Roof", Size = Vector3.new(5.2, 0.5, 3.4), CFrame = at * CFrame.new(0, 7.4, 0),
+			Color = Color3.fromRGB(70, 90, 150), Material = Enum.Material.Slate })
+		return Vector3.new(0, 3.2, 0), water, nil
+	end,
+	WarDrum = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(5, 0.8, 5), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(96, 80, 64), Material = Enum.Material.WoodPlanks })
+		local drum = newPart(model, { Name = "Drum", Shape = Enum.PartType.Cylinder, Size = Vector3.new(3.2, 4.4, 4.4),
+			CFrame = at * CFrame.new(0, 2.4, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = color, Material = Enum.Material.Wood })
+		newPart(model, { Name = "Skin", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.25, 4.1, 4.1),
+			CFrame = at * CFrame.new(0, 4.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(230, 215, 180),
+			Material = Enum.Material.Fabric })
+		newPart(model, { Name = "Pole", Size = Vector3.new(0.4, 7.5, 0.4), CFrame = at * CFrame.new(-2.1, 4.5, 2.1),
+			Color = Color3.fromRGB(90, 60, 35), Material = Enum.Material.Wood })
+		newPart(model, { Name = "Flag", Size = Vector3.new(0.15, 2.2, 2.6), CFrame = at * CFrame.new(-2.1, 7.0, 0.7),
+			Color = color:Lerp(Color3.new(1, 1, 1), 0.15), Material = Enum.Material.Fabric, CanCollide = false })
+		return Vector3.new(0, 4.4, 0), drum, nil
+	end,
+	BoulderCatapult = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(5.5, 0.9, 6), CFrame = at * CFrame.new(0, 0.45, 0),
+			Color = Color3.fromRGB(100, 72, 46), Material = Enum.Material.WoodPlanks })
+		for _, x in { -2.0, 2.0 } do
+			newPart(model, { Name = "Frame", Size = Vector3.new(0.7, 4.2, 0.7), CFrame = at * CFrame.new(x, 3.0, 0.6),
+				Color = Color3.fromRGB(90, 60, 35), Material = Enum.Material.Wood })
+		end
+		newPart(model, { Name = "Axle", Size = Vector3.new(4.8, 0.6, 0.6), CFrame = at * CFrame.new(0, 4.9, 0.6),
+			Color = Color3.fromRGB(70, 62, 58), Material = Enum.Material.Metal })
+		local arm = newPart(model, { Name = "Arm", Size = Vector3.new(0.7, 0.7, 7.5),
+			CFrame = at * CFrame.new(0, 5.3, 0.6) * CFrame.Angles(math.rad(-28), 0, 0), Color = Color3.fromRGB(120, 85, 50),
+			Material = Enum.Material.Wood })
+		newPart(model, { Name = "Boulder", Shape = Enum.PartType.Ball, Size = Vector3.one * 1.9,
+			CFrame = at * CFrame.new(0, 7.6, 3.6), Color = color, Material = Enum.Material.Slate, CanCollide = false })
+		return Vector3.new(0, 7.6, 3.6), arm, nil
+	end,
+	VenomBloom = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(4.6, 0.8, 4.6), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(84, 70, 52), Material = Enum.Material.Ground })
+		newPart(model, { Name = "Stalk", Size = Vector3.new(1.0, 5.0, 1.0), CFrame = at * CFrame.new(0, 3.3, 0),
+			Color = Color3.fromRGB(70, 120, 50), Material = Enum.Material.Grass })
+		for i = 0, 3 do
+			newPart(model, { Name = "Petal", Size = Vector3.new(0.5, 1.2, 2.8),
+				CFrame = at * CFrame.new(0, 6.2, 0) * CFrame.Angles(0, i * math.pi / 2, 0) * CFrame.new(0, 0, -1.6) * CFrame.Angles(math.rad(25), 0, 0),
+				Color = Color3.fromRGB(150, 70, 160), Material = Enum.Material.Fabric, CanCollide = false })
+		end
+		local bulb = newPart(model, { Name = "Bulb", Shape = Enum.PartType.Ball, Size = Vector3.one * 2.2,
+			CFrame = at * CFrame.new(0, 6.6, 0), Color = color, Material = Enum.Material.SmoothPlastic })
+		return Vector3.new(0, 6.8, 0), bulb, nil
+	end,
+	ThornSower = function(model, at, color)
+		newPart(model, { Name = "Base", Size = Vector3.new(5, 0.8, 5), CFrame = at * CFrame.new(0, 0.4, 0),
+			Color = Color3.fromRGB(96, 80, 64), Material = Enum.Material.WoodPlanks })
+		newPart(model, { Name = "Cart", Size = Vector3.new(4, 2.2, 3.4), CFrame = at * CFrame.new(0, 2.1, 0),
+			Color = Color3.fromRGB(110, 78, 48), Material = Enum.Material.WoodPlanks })
+		for i = 0, 4 do
+			newPart(model, { Name = "Thorn", Size = Vector3.new(0.35, 2.4, 0.35),
+				CFrame = at * CFrame.new(-1.4 + i * 0.7, 3.8, (i % 2) * 0.8 - 0.4) * CFrame.Angles(math.rad(12 * (i - 2)), 0, math.rad(8 * (i - 2))),
+				Color = color, Material = Enum.Material.Wood, CanCollide = false })
+		end
+		local scoop = newPart(model, { Name = "Scoop", Size = Vector3.new(1.6, 0.4, 4.4),
+			CFrame = at * CFrame.new(0, 4.2, -1.4) * CFrame.Angles(math.rad(20), 0, 0), Color = Color3.fromRGB(90, 60, 35),
+			Material = Enum.Material.Wood })
+		return Vector3.new(0, 5.2, -2.6), scoop, nil
+	end,
 	-- while its Tripo look (LEVEL_LOOKS.HexLantern) is still loading or failed to load: a stone post with a
 	-- lantern of sea-green glass on a hook. Its light is the gameplay (EnemyService.Revealers), so the glow stays small
 	HexLantern = function(model, at, color)
@@ -164,7 +246,7 @@ local BUILDERS = {
 -- Returns true when the model was used (otherwise the part-built look is used).
 -- heights and shot origins of the hand-built models (art/blender/towers_hand.py prints each HEIGHT)
 local MODEL_HEIGHT = { Ranger = 15.65, FlameCannon = 5.5, FrostCrystal = 8.28, StormObelisk = 13.08, Ballista = 5.93, Barricade = 4.65,
-	HexLantern = 8 }
+	HexLantern = 8, ManaWell = 7.6, WarDrum = 8.2, BoulderCatapult = 8.5, VenomBloom = 7.7, ThornSower = 5.2 }
 local MODEL_NAME = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
 	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade_l1" }
 local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector3.new(0, 4.6, -3.2), FrostCrystal = Vector3.new(0, 6.6, 0),
@@ -794,6 +876,18 @@ function TowerService.Place(player, towerType, position)
 	if not Config.TowerOnMap(towerType, State.Get("Map")) then
 		return false, "The " .. info.DisplayName .. " isn't needed on this map"
 	end
+	local limit = Config.TowerLimit[towerType]
+	if limit then
+		local mine = 0
+		for _, other in towers do
+			if other.type == towerType and other.owner == player then
+				mine += 1
+			end
+		end
+		if mine >= limit then
+			return false, "Only " .. limit .. " " .. info.DisplayName .. "s each"
+		end
+	end
 	if info.UnlockMap then
 		local profile = DataService.Get(player)
 		if not Config.TowerUnlocked(towerType, profile and profile.Cleared, profile and profile.Owned.Towers) then
@@ -829,6 +923,10 @@ function TowerService.Place(player, towerType, position)
 		end
 		position = Vector3.new(position.X, height, position.Z)
 		low = select(2, Ground.Footprint(position, FOOT[towerType] or 2.5))
+	end
+	-- a Thorn Sower needs road in its reach, or it has nowhere to throw
+	if info.Levels[1].MaxPiles and #TowerService.RoadSpots(position, info.Levels[1].Range) == 0 then
+		return false, "Too far from the road"
 	end
 	local points = Config.BuildPoints[towerType] or 0
 	local used = State.Get("BuildUsed") or 0
@@ -880,7 +978,7 @@ function TowerService.Place(player, towerType, position)
 	model:SetAttribute("TowerType", towerType)
 	model:SetAttribute("Level", 1)
 	local firstStats = Units.Stats(info.Levels[1], unitId, stars)
-	model:SetAttribute("Range", firstStats.Range or firstStats.Reveal)
+	model:SetAttribute("Range", firstStats.Aura or firstStats.Range or firstStats.Reveal)
 	model:SetAttribute("Spent", info.Cost)
 	-- (a full refund until then: Config.RefundWindow; server time, so the screen can show it too)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
@@ -919,6 +1017,7 @@ function TowerService.Place(player, towerType, position)
 		TowerService.AddWall(model, towers[model], spot)
 	end
 	TowerService.SetLight(model, towers[model])
+	refreshAuras()
 	freePlayers(model)
 	setMasteryMark(model, towers[model])
 	Effects.Ring(position + Vector3.new(0, 0.3, 0), 6, Color3.fromRGB(255, 230, 150), 0.4)
@@ -930,6 +1029,18 @@ function TowerService.Place(player, towerType, position)
 		Telemetry.First(player, "FirstTower")
 	end
 	return true
+end
+
+-- A player's own build press (the PlaceTower remote): only the defenders in their loadout (Config.Loadout).
+-- Rangers Only lends everyone the Ranger. (TowerService.Place itself has no loadout rule: the server's own callers and
+-- the test films build whatever they need; ReplicatedStorage's FreeLoadout attribute opens the remote for the films.)
+function TowerService.PlaceFromBar(player, towerType, position)
+	local info = Config.Towers[towerType]
+	if info and not Config.InLoadout(player, towerType) and not (State.Get("Mode") == "RangersOnly" and towerType == "Ranger")
+		and not ReplicatedStorage:GetAttribute("FreeLoadout") then
+		return false, "The " .. info.DisplayName .. " is not in your loadout"
+	end
+	return TowerService.Place(player, towerType, position)
 end
 
 function TowerService.Upgrade(_player, model, branchId)
@@ -962,8 +1073,9 @@ function TowerService.Upgrade(_player, model, branchId)
 	t.spent += nextLevel.Cost
 	model:SetAttribute("Level", t.level)
 	local levelStats = Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars)
-	model:SetAttribute("Range", levelStats.Range or levelStats.Reveal)
+	model:SetAttribute("Range", levelStats.Aura or levelStats.Range or levelStats.Reveal)
 	TowerService.SetLight(model, t)
+	refreshAuras()
 	model:SetAttribute("Spent", t.spent)
 	model:SetAttribute("FullRefundUntil", workspace:GetServerTimeNow() + Config.RefundWindow)
 	setLevelLabel(model, t.level)
@@ -1079,7 +1191,9 @@ function TowerService.Sell(_player, model)
 		EnemyService.Blockers[t.wall.Key] = nil
 	end
 	EnemyService.Revealers[model] = nil
+	clearPiles(t)
 	towers[model] = nil
+	refreshAuras()
 	model:Destroy()
 	return true, refund
 end
@@ -1160,9 +1274,11 @@ function TowerService.Unjam(model)
 end
 
 function TowerService.Clear()
-	for model in towers do
+	for model, t in towers do
+		clearPiles(t)
 		model:Destroy()
 	end
+	table.clear(fires)
 	table.clear(towers)
 	table.clear(EnemyService.Blockers)
 	table.clear(EnemyService.Revealers)
@@ -1193,7 +1309,8 @@ end
 -- plus the Engineer's Overclock
 local function boosted(t)
 	-- (a summoned unit's own numbers and stars first, shared/Units)
-	local base = Units.Stats(Config.Towers[t.type].Levels[t.level], t.unit, t.stars)
+	-- (with the level 3 branch merged in: Config.TowerStats)
+	local base = Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars)
 	local owner = t.owner
 	local command, engineering = 0, 0
 	if owner and owner.Parent then
@@ -1209,15 +1326,35 @@ local function boosted(t)
 		overclock *= 1 + t.petSpark
 	end
 	local eventDamage = Config.WeeklyEvent().TowerDamage or 1
-	if command == 0 and engineering == 0 and overclock == 1 and eventDamage == 1 then
+	-- a War Drum in reach (refreshAuras): faster shots, and by its branch more damage or more range
+	local aura = t.aura
+	local auraDamage, auraRange = 1, 1
+	if aura then
+		overclock *= 1 + aura.Speed
+		auraDamage += aura.Damage
+		auraRange += aura.Range
+	end
+	if command == 0 and engineering == 0 and overclock == 1 and eventDamage == 1 and not aura then
 		return base
 	end
 	local stats = table.clone(base)
-	stats.Damage = base.Damage * (1 + command) * eventDamage
-	stats.Cooldown = base.Cooldown / (1 + engineering) / overclock
-	stats.Range = base.Range * (1 + engineering / 2)
+	-- (a well, a drum and a lantern have no shot: only the numbers they have are boosted)
+	if base.Damage then
+		stats.Damage = base.Damage * (1 + command) * eventDamage * auraDamage
+	end
+	if base.Poison then
+		stats.Poison = base.Poison * (1 + command) * eventDamage * auraDamage
+	end
+	if base.Cooldown then
+		stats.Cooldown = base.Cooldown / (1 + engineering) / overclock
+	end
+	if base.Range then
+		stats.Range = base.Range * (1 + engineering / 2) * auraRange
+	end
 	return stats
 end
+
+boostedOf = boosted
 
 -- Engineer's Overclock: defenders near a spot shoot faster for a while
 function TowerService.Overclock(position, radius, speed, seconds)
@@ -1306,9 +1443,7 @@ end
 
 -- a summoned unit's trick on every hit it lands (shared/Units Trait). Small and short on screen (6A): the burn and
 -- the slow use the goblin's own looks, a splash is one small ring, a chain one thin bolt per jump.
-local function unitTrait(t, e, amount)
-	local unit = t.unit and Units.ById[t.unit]
-	local trait = unit and unit.Trait
+local function applyTrait(t, e, amount, trait)
 	if not trait or amount <= 0 or not e.position then
 		return
 	end
@@ -1332,7 +1467,7 @@ local function unitTrait(t, e, amount)
 			end
 		end
 		if count > 0 then
-			Effects.Ring(e.position + Vector3.new(0, 0.3, 0), trait.Radius * 0.5, Units.ById[t.unit].Base == "Ranger"
+			Effects.Ring(e.position + Vector3.new(0, 0.3, 0), trait.Radius * 0.5, t.type == "Ranger"
 				and Color3.fromRGB(235, 220, 170) or Color3.fromRGB(205, 190, 160), 0.25)
 		end
 	elseif trait.Kind == "Chain" then
@@ -1359,10 +1494,199 @@ local function unitTrait(t, e, amount)
 	end
 end
 
--- a defender's hit on a goblin: the damage, then its unit's trick (if it has one)
+-- a defender's hit on a goblin: the damage, then its unit's trick and its branch's trick (if it has them)
 local function hit(t, e, amount, showNumber, from)
 	EnemyService.Damage(e, amount, nil, showNumber, nil, from, t)
-	unitTrait(t, e, amount)
+	local unit = t.unit and Units.ById[t.unit]
+	applyTrait(t, e, amount, unit and unit.Trait)
+	local branch = t.branch and Config.TowerBranch(t.type, t.branch)
+	applyTrait(t, e, amount, branch and branch.Trait)
+end
+
+-- what a defender's level and branch switch on, read by EnemyService on every hit (t is the `tower` it gets):
+-- ignoreArmor (Config ArmorPierce). Set when it is placed and upgraded.
+local function setFlags(t)
+	local stats = Config.TowerStats(t.type, t.level, t.branch)
+	t.ignoreArmor = stats and stats.ArmorPierce or nil
+end
+
+-- The War Drums (Config.Towers.WarDrum): every defender takes the best drum in reach, by its Speed. Worked out when
+-- a defender is placed, upgraded or sold, never per shot.
+refreshAuras = function()
+	local drums = {}
+	for _, t in towers do
+		local stats = Config.TowerStats(t.type, t.level, t.branch)
+		if stats and stats.Aura then
+			table.insert(drums, { t = t, stats = stats })
+		end
+		setFlags(t)
+	end
+	for model, t in towers do
+		local best
+		for _, drum in drums do
+			if drum.t ~= t and not Config.TowerStats(t.type, t.level, t.branch).Aura
+				and (Vector3.new(drum.t.position.X - t.position.X, 0, drum.t.position.Z - t.position.Z)).Magnitude <= drum.stats.Aura
+				and (not best or drum.stats.Speed > best.Speed or (drum.stats.Speed == best.Speed and (drum.stats.AuraDamage or drum.stats.AuraSees) and not (best.AuraDamage or best.AuraSees))) then
+				best = drum.stats
+			end
+		end
+		t.aura = best and { Speed = best.Speed or 0, Damage = best.AuraDamage or 0, Range = best.AuraRange or 0, Sees = best.AuraSees } or nil
+		-- (the panel shows "War Drum: +20% speed" on a defender in reach)
+		model:SetAttribute("AuraSpeed", best and best.Speed or nil)
+		-- (true on a defender that aims at veiled monsters: a Hawkeye, or any defender near a Scout Drum)
+		local own = Config.TowerStats(t.type, t.level, t.branch)
+		model:SetAttribute("SeesVeil", ((own and own.SeesVeil) or (best and best.AuraSees)) and true or nil)
+		local shown = Units.Stats(Config.TowerStats(t.type, t.level, t.branch), t.unit, t.stars)
+		if best and shown.Range and shown.Range > 0 and (best.AuraRange or 0) > 0 then
+			model:SetAttribute("Range", shown.Range * (1 + best.AuraRange))
+		elseif shown.Range and not shown.Aura then
+			model:SetAttribute("Range", shown.Range)
+		end
+	end
+end
+
+-- The Mana Wells (Config.Towers.ManaWell): GameService calls this when a wave is cleared. Each well pays its Income
+-- into the team's mana; one small "+25" rises from each well (the wave banner names the total once).
+function TowerService.PayWells()
+	local total = 0
+	for _, t in towers do
+		local stats = Config.TowerStats(t.type, t.level, t.branch)
+		if stats and stats.Income then
+			total += stats.Income
+			Effects.Text(t.position + Vector3.new(0, 8, 0), "+" .. stats.Income, Color3.fromRGB(170, 150, 255))
+		end
+	end
+	if total > 0 then
+		State.AddGold(total)
+	end
+	return total
+end
+
+-- a Lucky Well's extra mana for a kill at `position` (GameService.onKilled): the best well in reach counts
+function TowerService.KillMana(position)
+	local best = 0
+	for _, t in towers do
+		local stats = Config.TowerStats(t.type, t.level, t.branch)
+		if stats and stats.KillMana and (Vector3.new(position.X - t.position.X, 0, position.Z - t.position.Z)).Magnitude <= (stats.Range or 0) then
+			best = math.max(best, stats.KillMana)
+		end
+	end
+	return best
+end
+
+-- the middle of the road within `range` of a spot, every 2 studs (for the Thorn Sower's piles): { Vector3 }
+-- (not right at the monsters' start or at the portal: Config.ThornPile)
+function TowerService.RoadSpots(position, range)
+	local spots = {}
+	local length = EnemyService.PathLength()
+	local rules = Config.ThornPile
+	for d = rules.FromStart, length - rules.FromPortal, 2 do
+		local point = EnemyService.PathPoint(d)
+		if (Vector3.new(point.X - position.X, 0, point.Z - position.Z)).Magnitude <= range then
+			table.insert(spots, point)
+		end
+	end
+	return spots
+end
+
+-- A Thorn Sower's piles (Config.Towers.ThornSower): t.piles = { { position, left, part, struck = { [enemy] = true } } }
+clearPiles = function(t)
+	for _, pile in t.piles or {} do
+		pile.part:Destroy()
+	end
+	t.piles = nil
+end
+
+local function throwPile(t, stats)
+	local spots = TowerService.RoadSpots(t.position, stats.Range)
+	if #spots == 0 then
+		return
+	end
+	t.piles = t.piles or {}
+	-- a spot with no pile of this sower within 3 studs, tried a few times; the road's width gives each some side room
+	local spot
+	for _ = 1, 6 do
+		local try = spots[math.random(#spots)] + Vector3.new((math.random() - 0.5) * (Config.PathWidth - 4), 0, (math.random() - 0.5) * 2)
+		local free = true
+		for _, pile in t.piles do
+			if (pile.position - try).Magnitude < 3 then
+				free = false
+				break
+			end
+		end
+		if free then
+			spot = try
+			break
+		end
+	end
+	if not spot then
+		return
+	end
+	local branch = t.branch and Config.TowerBranch(t.type, t.branch)
+	local part = Instance.new("Part")
+	part.Name = "ThornPile"
+	part.Shape = Enum.PartType.Cylinder
+	part.Size = Vector3.new(0.5, 3.4, 3.4)
+	part.CFrame = CFrame.new(spot + Vector3.new(0, 0.3, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+	part.Color = branch and branch.Color or Config.Towers.ThornSower.Color
+	part.Material = Enum.Material.Wood
+	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = true, false, false, false, false
+	part.Transparency = 1
+	part.Parent = workspace:FindFirstChild("Effects") or workspace
+	local pile = { position = spot, left = stats.Hits, part = part, struck = {} }
+	table.insert(t.piles, pile)
+	-- the throw: a small clump flies from the scoop and the pile shows where it lands
+	Effects.Projectile(t.muzzle, spot + Vector3.new(0, 0.4, 0), part.Color, 1.1, 0.45, function()
+		if part.Parent then
+			part.Transparency = 0
+		end
+	end)
+end
+
+-- every monster that walks over a pile takes its damage once; a pile is used up after its Hits
+local function runPiles(t)
+	if not t.piles or #t.piles == 0 then
+		return
+	end
+	local stats = boostedOf(t)
+	for i = #t.piles, 1, -1 do
+		local pile = t.piles[i]
+		if pile.part.Transparency == 0 then
+			for _, e in EnemyService.TowerTargets(pile.position, Config.ThornPile.Reach, t.type, true) do
+				if not pile.struck[e] and pile.left > 0 then
+					pile.struck[e] = true
+					pile.left -= 1
+					hit(t, e, stats.Damage, nil, pile.position)
+					if stats.PileSlow then
+						EnemyService.Slow(e, stats.PileSlow, stats.PileSlowTime or 1)
+					end
+				end
+			end
+			if pile.left <= 0 then
+				pile.part:Destroy()
+				table.remove(t.piles, i)
+			end
+		end
+	end
+end
+
+-- burning ground (a Wildfire Flame Cannon): whatever stands in it catches fire, checked twice a second
+local nextFireTick = 0
+local function runFires(now)
+	if #fires == 0 or now < nextFireTick then
+		return
+	end
+	nextFireTick = now + 0.5
+	for i = #fires, 1, -1 do
+		local fire = fires[i]
+		if now >= fire.untilTime then
+			table.remove(fires, i)
+		else
+			for _, e in EnemyService.TowerTargets(fire.position, fire.radius, "FlameCannon") do
+				EnemyService.Burn(e, fire.dps, 1.2, nil, fire.tower)
+			end
+		end
+	end
 end
 
 -- a Hex Lantern's light (Config.Towers.HexLantern): its Reveal radius and Hex, for EnemyService (nil for the rest)
@@ -1378,7 +1702,29 @@ local function shoot(t, now, model)
 		return -- (a lantern shines, it never shoots)
 	end
 	local stats = boosted(t)
-	local targets = EnemyService.TowerTargets(t.position, stats.Range, t.type)
+	if not stats.Cooldown then
+		return -- (a Mana Well pays, a War Drum drums: neither shoots)
+	end
+	if stats.MaxPiles then
+		-- the Thorn Sower throws at the road, with or without monsters, until its piles are all out
+		if #(t.piles or {}) < stats.MaxPiles then
+			t.nextShot = now + stats.Cooldown
+			throwPile(t, stats)
+		end
+		return
+	end
+	-- sees veiled monsters by itself (Ranger Hawkeye) or through a Scout Drum in reach
+	local sees = stats.SeesVeil or (t.aura and t.aura.Sees) or nil
+	local targets = EnemyService.TowerTargets(t.position, stats.Range, t.type, sees)
+	if stats.MinRange then
+		-- the Boulder Catapult can't hit what stands close to it
+		for i = #targets, 1, -1 do
+			local e = targets[i]
+			if (Vector3.new(e.position.X - t.position.X, 0, e.position.Z - t.position.Z)).Magnitude < stats.MinRange then
+				table.remove(targets, i)
+			end
+		end
+	end
 	if #targets == 0 then
 		return
 	end
@@ -1466,6 +1812,18 @@ local function shoot(t, now, model)
 						hit(t, e, share, nil, aim)
 						EnemyService.Burn(e, stats.BurnDps, stats.BurnTime, nil, t)
 					end
+					-- Wildfire: the road keeps burning (one fire per cannon: a new blast moves it)
+					if stats.GroundFire then
+						for k = #fires, 1, -1 do
+							if fires[k].tower == t then
+								table.remove(fires, k)
+							end
+						end
+						local spot = Vector3.new(aim.X, t.position.Y, aim.Z)
+						table.insert(fires, { position = spot, radius = stats.GroundFire.Radius, dps = stats.GroundFire.Dps,
+							untilTime = Clock.now + stats.GroundFire.Time, tower = t })
+						Remotes.CombatFx:FireAllClients("GroundFire", spot, stats.GroundFire.Radius, stats.GroundFire.Time)
+					end
 				end)
 			end)
 		end
@@ -1496,6 +1854,9 @@ local function shoot(t, now, model)
 					end
 					hit(t, e, stats.Damage, nil, t.position)
 					EnemyService.Slow(e, stats.Slow, stats.SlowTime)
+					if stats.Brittle then
+						EnemyService.Brittle(e, stats.Brittle.Bonus, stats.Brittle.Time)
+					end
 					if stats.FreezeChance and math.random() < stats.FreezeChance and not e.stats.Boss then
 						EnemyService.Freeze(e, 1)
 					end
@@ -1522,11 +1883,20 @@ local function shoot(t, now, model)
 			-- (struck, not hit: a table named hit hid the hit() function and every zap errored, autotest 2026-12-10)
 			local struck = {}
 			local from = t.muzzle
+			-- Thunderclap: every StunEvery-th strike stuns what it hits
+			local clap = false
+			if stats.StunEvery then
+				t.strikes = (t.strikes or 0) + 1
+				clap = t.strikes % stats.StunEvery == 0
+			end
 			for _ = 1, stats.Chains do
 				struck[current] = true
 				local to = EnemyService.Aim(current, 0.6)
-				Effects.Lightning(from, to, Color3.fromRGB(190, 170, 255))
+				Effects.Lightning(from, to, clap and Color3.fromRGB(255, 235, 150) or Color3.fromRGB(190, 170, 255))
 				hit(t, current, stats.Damage, true, from)
+				if clap and not current.stats.Boss then
+					EnemyService.Freeze(current, stats.StunTime)
+				end
 				from = to
 				local nextOne = nil
 				for _, e in EnemyService.TowerTargets(current.position, 14, t.type) do
@@ -1567,6 +1937,44 @@ local function shoot(t, now, model)
 				end)
 			end)
 		end
+	elseif t.type == "BoulderCatapult" then
+		-- aimed at where the target will be when the boulder lands (its walk for Flight seconds, slows counted as now)
+		local flight = stats.Flight or 1.1
+		local lead = first.distance and EnemyService.PathPoint(first.distance + EnemyService.SpeedOf(first) * flight) or first.position
+		local count = stats.Boulders or 1
+		for i = 1, count do
+			local spot = lead
+			if count > 1 then
+				local turn = (i - 1) / count * math.pi * 2 + math.random() * 0.8
+				spot = lead + Vector3.new(math.cos(turn), 0, math.sin(turn)) * (stats.Scatter or 6) * (0.4 + math.random() * 0.6)
+			end
+			spot = Vector3.new(spot.X, lead.Y, spot.Z)
+			task.delay((i - 1) * 0.12, function()
+				Remotes.CombatFx:FireAllClients("Lob", t.muzzle, spot, flight, count > 1 and 1.5 or 2.2, Color3.fromRGB(120, 112, 104), stats.Radius)
+				task.delay(flight, function()
+					Effects.Ring(spot + Vector3.new(0, 0.3, 0), stats.Radius, Color3.fromRGB(190, 175, 150), 0.35)
+					Sound.Play("Explosion", spot)
+					for _, e in EnemyService.TowerTargets(spot, stats.Radius, t.type, sees) do
+						hit(t, e, stats.Damage, nil, spot)
+						if stats.Stun and not e.stats.Boss then
+							EnemyService.Freeze(e, stats.Stun)
+						end
+					end
+				end)
+			end)
+		end
+	elseif t.type == "VenomBloom" then
+		-- a spit of venom: a small hit now, and a stack of poison that keeps eating (EnemyService.Poison)
+		local target = first
+		local aim = EnemyService.Aim(target, 0.6)
+		local travel = math.max((aim - t.muzzle).Magnitude / 45, 0.2)
+		Effects.Projectile(t.muzzle, aim, Color3.fromRGB(150, 220, 70), 0.8, travel, function()
+			if target.dead or not target.health or target.health <= 0 then
+				return
+			end
+			hit(t, target, stats.Damage, nil, t.position)
+			EnemyService.Poison(target, stats.Poison, stats.PoisonTime, stats.MaxStacks, t, stats.Rot, stats.Spread)
+		end)
 	end
 end
 
@@ -1813,7 +2221,7 @@ runWall = function(t, dt)
 end
 
 function TowerService.Start()
-	Remotes.PlaceTower.OnServerInvoke = TowerService.Place
+	Remotes.PlaceTower.OnServerInvoke = TowerService.PlaceFromBar
 	Remotes.UpgradeTower.OnServerInvoke = TowerService.Upgrade
 	Remotes.SellTower.OnServerInvoke = TowerService.Sell
 	EnemyService.OnTowerKill = onTowerKill
@@ -1822,6 +2230,7 @@ function TowerService.Start()
 	RunService.Heartbeat:Connect(function(realDt)
 		local now = Clock.now
 		runTurrets(now)
+		runFires(now)
 		for model, t in towers do
 			if not model.Parent then
 				towers[model] = nil
@@ -1833,6 +2242,7 @@ function TowerService.Start()
 				runWall(t, realDt * Clock.scale)
 			else
 				shoot(t, now, model)
+				runPiles(t)
 			end
 		end
 	end)

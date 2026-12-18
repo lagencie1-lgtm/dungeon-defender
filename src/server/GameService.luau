@@ -66,7 +66,8 @@ local function onKilled(enemy, player)
 	RescueService.Killed(enemy, player)
 	local stats = enemy.stats
 	local event = Config.WeeklyEvent()
-	State.AddGold(math.floor(stats.Gold * (event.Mana or 1) + 0.5))
+	-- (a Lucky Well in reach pays a little more: Config.Towers.ManaWell)
+	State.AddGold(math.floor(stats.Gold * (event.Mana or 1) + 0.5) + ((stats.Gold or 0) > 0 and TowerService.KillMana(enemy.position) or 0))
 	State.Set("Kills", (State.Get("Kills") or 0) + 1)
 	-- 6A: the payout shows once, in the mana counter; only big ones float up in the world
 	if stats.Gold >= 10 then
@@ -151,15 +152,20 @@ function GameService.RecordMapWin(player, mapId, diff, campaign)
 		player:SetAttribute("MythicBest", profile.MythicBest)
 		Remotes.Notify:FireClient(player, "Mythic " .. (diff.Tier + 1) .. " unlocked!", diff.Color)
 	end
-	-- the first win on this map (any difficulty) unlocks the towers that wait for it
-	if next(cleared) == nil then
+	-- a win unlocks the towers that wait for it: for this map on any difficulty, or on this difficulty or a harder
+	-- one (UnlockDifficulty). Said once: only towers that were locked before this win.
+	do
+		local after = table.clone(profile.Cleared)
+		after[mapId] = table.clone(cleared)
+		after[mapId][diff.Id] = true
 		for _, towerType in Config.TowerOrder do
 			local tower = Config.Towers[towerType]
-			if tower.UnlockMap == mapId and not (profile.Owned.Towers or {})[towerType] then
+			if tower.UnlockMap == mapId and not Config.TowerUnlocked(towerType, profile.Cleared, profile.Owned.Towers)
+				and Config.TowerUnlocked(towerType, after, profile.Owned.Towers) then
 				-- (after the difficulty line has faded: a phone shows one message at a time)
 				task.delay(3.6, function()
 					if player.Parent then
-						Remotes.Notify:FireClient(player, tower.DisplayName .. " unlocked! Build it in your next run", Color3.fromRGB(255, 215, 120))
+						Remotes.Notify:FireClient(player, tower.DisplayName .. " unlocked! Put it in your loadout (Summon, My defenders)", Color3.fromRGB(255, 215, 120))
 					end
 				end)
 			end
@@ -425,6 +431,8 @@ local function runGame(myRun)
 
 		local bonus = Config.WaveBonusGold + wave * 10
 		State.AddGold(bonus)
+		-- the Mana Wells pay now (each shows its own small "+25"; the banner names the sum once)
+		local wells = TowerService.PayWells()
 		QuestService.AddAll("Waves", 1)
 		SeasonService.AddXpAll(Store.Season.XpPerWave)
 		if wave == 1 then
@@ -432,7 +440,8 @@ local function runGame(myRun)
 		elseif wave == 5 then
 			SeasonService.FunnelAll(5)
 		end
-		notify("Wave " .. wave .. " cleared! +" .. bonus .. " mana", Color3.fromRGB(120, 255, 120))
+		notify("Wave " .. wave .. " cleared! +" .. (bonus + wells) .. " mana" .. (wells > 0 and (" (" .. wells .. " from your wells)") or ""),
+			Color3.fromRGB(120, 255, 120))
 	end
 	GameService.EndGame(true)
 end
@@ -619,6 +628,38 @@ function GameService.StartRun()
 		Color3.fromRGB(200, 200, 255))
 	local event = Config.WeeklyEvent()
 	notify("This week: " .. event.Name .. " (" .. event.Text .. ")", Color3.fromRGB(255, 200, 120))
+	-- the loadout (Config.Loadout), one line a player, after the two above have faded: on a map with veiled monsters
+	-- what their five can do about them; otherwise, once per save, that a run takes five defenders and where to swap
+	local veil = Config.MapHasVeil(mapId) and State.Get("Mode") ~= "RangersOnly"
+	local startedRun = runId
+	task.delay(7, function()
+		if startedRun ~= runId or (State.Get("Wave") or 0) > 0 then
+			return
+		end
+		for _, player in Players:GetPlayers() do
+			local profile = DataService.Get(player)
+			local list = Config.LoadoutOf(player)
+			local sees = Config.LoadoutSees(list)
+			if veil and sees ~= "Lantern" then
+				Remotes.Notify:FireClient(player, sees == "Branch"
+					and "Veiled monsters walk here. A Hawkeye Ranger or a Scout Drum (level 3) sees them"
+					or "Veiled monsters walk here and your defenders can't see them. Bring a Hex Lantern or a Ranger",
+					Color3.fromRGB(190, 160, 255))
+			elseif profile and not profile.LoadoutTold then
+				local unlocked = 0
+				for _, towerType in Config.TowerOrder do
+					if Config.TowerUnlocked(towerType, profile.Cleared, profile.Owned.Towers) then
+						unlocked += 1
+					end
+				end
+				if unlocked > Config.Loadout.Size then
+					profile.LoadoutTold = true
+					Remotes.Notify:FireClient(player, "A run takes " .. Config.Loadout.Size
+						.. " defenders. Swap them before wave 1: Summon, My defenders", Color3.fromRGB(255, 215, 120))
+				end
+			end
+		end
+	end)
 	task.spawn(runGame, runId)
 end
 

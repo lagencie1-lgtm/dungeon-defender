@@ -311,11 +311,13 @@ end)
 -------------------------------------------------------------------------------
 -- (touch: six cards fit between the thumbstick and the jump button on the iPhone SE and the old iPad; fitTaps
 -- below centres the bar in the room between them, device pass 2026-12-12)
-local BUTTON_W = isTouch and 90 or 112
+-- (2026-12-18, the loadout: the bar has Config.Loadout.Size cards, so a phone's card is 106 wide instead of 90 in the
+-- same room: 5 x 112 = 560 against 6 x 96 = 576)
+local BUTTON_W = isTouch and 106 or 112
 local BAR_GAP = isTouch and 6 or 8
 local towerBar = make("Frame", {
 	Name = "TowerBar",
-	Size = UDim2.fromOffset(#Config.TowerOrder * (BUTTON_W + BAR_GAP), 100),
+	Size = UDim2.fromOffset(Config.Loadout.Size * (BUTTON_W + BAR_GAP), 100),
 	Position = UDim2.new(0.5, 0, 1, isTouch and -14 or -10),
 	AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundTransparency = 1,
@@ -338,7 +340,7 @@ for i, towerType in Config.TowerOrder do
 		-- (touch: the mana price alone, at a readable size; "160 mana · 4 bp" shrank to 6 px on a phone)
 		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
-	if not isTouch and i <= 5 then -- (keys 1-5 build: NUMBER_KEYS; the cards after them had a number no key pressed)
+	if not isTouch then -- (keys 1-5 build the loadout's cards in their order: the number is set with the loadout, refreshTop)
 		label({ Name = "KeyHint", Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -18, 0, -8), Text = tostring(i),
 			BackgroundTransparency = 0, BackgroundColor3 = Color3.fromRGB(90, 70, 130), ZIndex = 3, Parent = b }, {})
 	end
@@ -887,9 +889,9 @@ local function nextGoal()
 			return "Next: win a run to unlock the Engineer"
 		end
 		for _, towerType in Config.TowerOrder do
-			if not isUnlocked(towerType) then
-				local map = Config.Maps[Config.Towers[towerType].UnlockMap]
-				return "Next: win " .. (map and map.Name or "a map") .. " to unlock the " .. Config.Towers[towerType].DisplayName
+			if Config.TowerShown(towerType) and not isUnlocked(towerType) then
+				return "Next: " .. string.lower(string.sub(Config.TowerUnlockText(towerType), 1, 1)) .. string.sub(Config.TowerUnlockText(towerType), 2)
+					.. " to unlock the " .. Config.Towers[towerType].DisplayName
 			end
 		end
 		if player:GetAttribute("FirstWinReady") then
@@ -1029,8 +1031,10 @@ local function shopItems(kind)
 		-- every defender and how it is earned (none is sold: they unlock by winning maps)
 		for _, towerType in Config.TowerOrder do
 			local info = Config.Towers[towerType]
-			table.insert(items, { Id = towerType, Name = info.DisplayName, Text = info.Description, Color = info.Color,
-				Unlocked = isUnlocked(towerType), UnlockText = Config.TowerUnlockText(towerType) })
+			if Config.TowerShown(towerType) then
+				table.insert(items, { Id = towerType, Name = info.DisplayName, Text = info.Description, Color = info.Color,
+					Unlocked = isUnlocked(towerType), UnlockText = Config.TowerUnlockText(towerType) })
+			end
 		end
 	else
 		for _, t in Config.Titles do
@@ -1747,12 +1751,24 @@ local function refreshTop()
 	end
 
 	do
+		-- the loadout (Config.Loadout): only the cards this player brought, in their order, numbered 1-5 for the keys
+		-- (Rangers Only lends everyone the Ranger)
 		local mapId, shown = GameState:GetAttribute("Map") or "CursedForest", 0
+		local loadout = Config.LoadoutOf(player)
+		if GameState:GetAttribute("Mode") == "RangersOnly" then
+			loadout = { "Ranger" }
+		end
 		for towerType, t in towerButtons do
-			t.button.Visible = Config.TowerOnMap(towerType, mapId)
+			local slot = table.find(loadout, towerType)
+			t.button.Visible = slot ~= nil and Config.TowerOnMap(towerType, mapId)
+			t.button.LayoutOrder = slot or 99
+			local hint = t.button:FindFirstChild("KeyHint")
+			if hint then
+				hint.Text = tostring(slot or "")
+			end
 			shown += t.button.Visible and 1 or 0
 		end
-		towerBar.CardFit.Scale = (isTouch and shown > 6) and 6 / shown or 1
+		towerBar.CardFit.Scale = (isTouch and shown > Config.Loadout.Size) and Config.Loadout.Size / shown or 1
 	end
 	for towerType, t in towerButtons do
 		local unlocked = isUnlocked(towerType)
@@ -1776,6 +1792,7 @@ local function queueTop()
 end
 GameState.AttributeChanged:Connect(queueTop)
 player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
+player:GetAttributeChangedSignal("Loadout"):Connect(queueTop) -- (the build bar's cards: Config.LoadoutOf)
 ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
 infoPanel:GetPropertyChangedSignal("Visible"):Connect(refreshTop) -- (the goal line hides under it on phones)
 refreshTop()
@@ -2275,15 +2292,29 @@ local function refreshInfo()
 		local health = selected:GetAttribute("Health") or stats.Health
 		infoStats.Text = "Health " .. health .. "/" .. (selected:GetAttribute("MaxHealth") or stats.Health)
 			.. (branch and (" · " .. branch.Text) or " · Rebuild it for mana when it breaks")
+	elseif info.Branches and level + 1 == #info.Levels then
+		-- the level before the choice: what each branch does, one short line each (the buttons below carry the names)
+		infoStats.Text = info.Branches[1].Name .. ": " .. info.Branches[1].Short .. "\n" .. info.Branches[2].Name .. ": " .. info.Branches[2].Short
 	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
 	elseif stats.Reveal then
 		-- the Hex Lantern shoots nothing: what its light does
 		infoStats.Text = "Light " .. stats.Reveal .. " · shows veiled monsters · they take +"
 			.. math.floor((stats.Hex - 1) * 100 + 0.5) .. "% damage"
+	elseif stats.Income then
+		infoStats.Text = "Pays " .. stats.Income .. " mana after every wave" .. (stats.KillMana and (" · +" .. stats.KillMana .. " per kill near it") or "")
+	elseif stats.Aura then
+		infoStats.Text = "Defenders within " .. stats.Aura .. " shoot " .. math.floor(stats.Speed * 100 + 0.5) .. "% faster"
+			.. (branch and (" · " .. branch.Short) or "")
+	elseif stats.MaxPiles then
+		infoStats.Text = "Up to " .. stats.MaxPiles .. " thorn piles · each hurts " .. stats.Hits .. " monsters for " .. stats.Damage
 	elseif os.clock() < targetHelpUntil then
 		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
+	elseif stats.Poison then
+		infoStats.Text = "Poison " .. stats.Poison .. " a second, up to " .. stats.MaxStacks .. " stacks · Range " .. stats.Range
 	else
 		infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+			.. (selected:GetAttribute("AuraSpeed") and " · War Drum near" or "")
+			.. (selected:GetAttribute("SeesVeil") and " · sees veiled" or "")
 	end
 	-- tower mastery: your own towers show the next look's goal; at the top, the tier's name in its colour. The row
 	-- stays empty while no tier of this tower has its art in the game (shared/Mastery: nothing unseen is promised)
@@ -2609,8 +2640,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			openShop()
 		end
 	elseif NUMBER_KEYS[input.KeyCode] then
-		local towerType = Config.TowerOrder[NUMBER_KEYS[input.KeyCode]]
-		if towerType then
+		local towerType = Config.LoadoutOf(player)[NUMBER_KEYS[input.KeyCode]]
+		if towerType and towerButtons[towerType].button.Visible then
 			if placing == towerType then
 				stopPlacing()
 			else
@@ -2748,12 +2779,22 @@ Gamepad.Bind("TowerStep", { Enum.KeyCode.DPadLeft, Enum.KeyCode.DPadRight }, fun
 		return false
 	end
 	local step = keyCode == Enum.KeyCode.DPadRight and 1 or -1
-	-- (over the cards this map shows: Config.TowerOnMap)
-	for _ = 1, #Config.TowerOrder do
-		padIndex = (padIndex - 1 + step) % #Config.TowerOrder + 1
-		if towerButtons[Config.TowerOrder[padIndex]].button.Visible then
-			break
+	-- (over the loadout's cards, in the order they stand on the bar: LayoutOrder is the loadout slot)
+	do
+		local cards = {}
+		for i, kind in Config.TowerOrder do
+			if towerButtons[kind].button.Visible then
+				table.insert(cards, i)
+			end
 		end
+		table.sort(cards, function(a, b)
+			return towerButtons[Config.TowerOrder[a]].button.LayoutOrder < towerButtons[Config.TowerOrder[b]].button.LayoutOrder
+		end)
+		if #cards == 0 then
+			return false
+		end
+		local at = table.find(cards, padIndex) or (step > 0 and 0 or 1)
+		padIndex = cards[(at - 1 + step) % #cards + 1]
 	end
 	showPadCards()
 	local towerType = Config.TowerOrder[padIndex]
@@ -2766,6 +2807,11 @@ end)
 Gamepad.Bind("Build", { Enum.KeyCode.ButtonX }, function()
 	if not towerBar.Visible or panelOpen() then
 		return false -- (in the Outpost X belongs to the station prompts)
+	end
+	-- (the framed card must be one of the loadout's: the first of them when it is not)
+	if not towerButtons[Config.TowerOrder[padIndex]].button.Visible then
+		padIndex = table.find(Config.TowerOrder, Config.LoadoutOf(player)[1]) or padIndex
+		showPadCards()
 	end
 	local towerType = Config.TowerOrder[padIndex]
 	if placing == towerType then

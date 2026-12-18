@@ -29,6 +29,8 @@ TOWERS = ["tower_ranger_l1", "tower_ranger_l2", "tower_ranger_l3", "tower_ballis
           "tower_lantern_l1", "tower_lantern_l2", "tower_lantern_l3"]
 # (2026-12-18, Lemp "add a lot of towers to our game": the loadout batch's fifteen Tripo looks, Body only)
 TOWERS += ["tower_%s_l%d" % (k, l) for k in ("well", "drum", "catapult", "bloom", "sower") for l in (1, 2, 3)]
+# (the second batch: the Sun Prism's three looks; the Gale Totem, Hornet Hive and Guard Post wait for Tripo credits)
+TOWERS += ["tower_prism_l%d" % l for l in (1, 2, 3)]
 # the moving part of each tower (it wears the same paint: ArtService paints a Skin_ part only with its own entry)
 TOWER_PART = {"tower_ballista_l1": "barrel", "tower_ballista_l2": "barrel", "tower_flame_l1": "barrel",
               "tower_flame_l2": "barrel", "tower_flame_l3": "barrel", "tower_frost_l1": "roof", "tower_frost_l2": "roof",

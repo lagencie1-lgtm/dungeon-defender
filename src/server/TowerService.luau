@@ -417,6 +417,14 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_sower_l2", Height = 6.50, Mark = Vector3.new(-4.32, -0.20, 0.51), Muzzle = Vector3.new(2.46, 6.20, 1.13) },
 		{ Name = "tower_sower_l3", Height = 8.00, Mark = Vector3.new(-3.92, -0.20, 0.47), Muzzle = Vector3.new(-2.64, 7.70, 1.96) },
 	},
+	-- (2026-12-18) the Sun Prism's Tripo looks (the second batch; heights from their briefs, 4.5 to 6.1 studs wide).
+	-- Muzzle: the crystal on top, where the beam leaves. Light: the crystal's own small warm glow (the judge read the
+	-- baked crystal as dull amber)
+	SunPrism = {
+		{ Name = "tower_prism_l1", Height = 6.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 5.40, 0), Light = Vector3.new(0, 5.40, 0) },
+		{ Name = "tower_prism_l2", Height = 7.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 6.30, 0), Light = Vector3.new(0, 6.30, 0) },
+		{ Name = "tower_prism_l3", Height = 8.50, Mark = Vector3.new(-4.05, -0.20, 0.48), Muzzle = Vector3.new(0, 7.65, 0), Light = Vector3.new(0, 7.65, 0) },
+	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
 	Barricade = {
@@ -606,6 +614,7 @@ local STAND_IN = {
 	BoulderCatapult = { body = Color3.fromRGB(205, 185, 150), top = Color3.fromRGB(130, 80, 45), weapon = Color3.fromRGB(130, 125, 120), taper = 0.8 },
 	VenomBloom = { body = Color3.fromRGB(125, 80, 50), top = Color3.fromRGB(110, 150, 60), weapon = Color3.fromRGB(170, 80, 200), taper = 0.6 },
 	ThornSower = { body = Color3.fromRGB(205, 185, 150), top = Color3.fromRGB(135, 80, 45), weapon = Color3.fromRGB(110, 140, 60), taper = 0.75 },
+	SunPrism = { body = Color3.fromRGB(215, 190, 160), top = Color3.fromRGB(215, 165, 60), weapon = Color3.fromRGB(255, 215, 90), taper = 0.6 },
 }
 
 local function setStandIn(model, towerType, at, height)

@@ -1,0 +1,26 @@
+{
+ "id": "tower_prism_l2",
+ "label": "tripo",
+ "tris": 19844,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.7,
+   "shape": 8.0,
+   "colour": 5.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The crystal looks like dull amber stone. Add saturated golden-yellow emission, brighter facet edges and stronger orange contrast to convey concentrated sunlight.",
+  "The reflectors read as wooden cups from several angles. Strengthen their golden surfaces, widen the rims and adjust their tilt for better readability from the gameplay camera.",
+  "Excessive empty space diminishes the tower at phone size. Increase its rendered height from roughly 68% to 82% of the frame while keeping the entire base visible.",
+  "The crystal looks like dull amber stone. Increase yellow saturation, add a luminous core and strengthen facet contrast.",
+  "The reflectors overlap the crystal heavily at gameplay angles. Move them slightly outward and angle them toward the crystal.",
+  "The model occupies too little of the frame, wasting considerable space above it. Increase its projected size and center it vertically."
+ ],
+ "kit": "KIT tripo tris 19844 texture (4096, 4096) scale 7.0 size (4.585, 4.767, 7.0)",
+ "keep": true
+}

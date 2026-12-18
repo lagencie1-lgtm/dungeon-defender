@@ -482,6 +482,9 @@ Art.Models = {
 	tower_sower_l1 = "112049152936310",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_sower_l2 = "138674472278673",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_sower_l3 = "89194873982516",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_prism_l1 = "77740294444712",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_prism_l2 = "140516313226169",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_prism_l3 = "85795859465429",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -964,6 +967,9 @@ Art.Textures = {
 	paint_tower_sower_l1 = "71624840446422",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_sower_l2 = "121480114406572",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_sower_l3 = "102606808889235",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_prism_l1 = "70383431466969",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_prism_l2 = "125640285907842",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_prism_l3 = "88997231247918",   -- (2026-12-08: the Tripo model's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

@@ -1,0 +1,26 @@
+{
+ "id": "tower_prism_l1",
+ "label": "tripo",
+ "tris": 19346,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 5.7,
+   "shape": 8.0,
+   "colour": 5.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The crystal looks like dull amber metal instead of radiant sunlight. Increase yellow saturation, add a luminous core and sharpen the facet highlights.",
+  "An ugly olive-green blotch appears near the crystal base from multiple angles. Remove the baked shading artifact and restore clean golden facets.",
+  "The tower sits too low and occupies only about 66% of the render height. Recenter it and increase its on-screen size by roughly 20% while preserving the complete silhouette.",
+  "The crystal looks like dull amber instead of concentrated sunlight. Restore a saturated golden-yellow core, luminous facets and bright orange edges.",
+  "Dark olive stains on the crystal resemble dirt. Remove the baked colour artifacts across all faces.",
+  "The tower occupies only half the phone preview. Increase its screen-space size by roughly 30% while keeping the entire silhouette visible."
+ ],
+ "kit": "KIT tripo tris 19346 texture (4096, 4096) scale 6.0 size (4.266, 4.466, 6.0)",
+ "keep": true
+}

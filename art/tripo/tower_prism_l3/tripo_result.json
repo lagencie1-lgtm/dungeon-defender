@@ -1,0 +1,26 @@
+{
+ "id": "tower_prism_l3",
+ "label": "tripo",
+ "tris": 19832,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.7,
+   "shape": 7.3,
+   "colour": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The crystal looks like dull amber stone. Increase its golden-yellow emission, brighten the facets and preserve strong orange edge contrast.",
+  "The rear reflector is oversized and competes with the crystal. Reduce its diameter by 20% and lower its mounting position.",
+  "The tower looks too slender and vertically stretched. Widen the lower body by 10% and strengthen the contrast of the glowing sun symbols for phone readability.",
+  "The crystal looks like dull amber stone. Give it vivid yellow emission, orange facets and bright white-gold highlights.",
+  "The oversized rear reflector obscures the crystal from several angles. Lower and shrink it by 20% to preserve the central crystal silhouette.",
+  "The tower appears too slender and top-heavy. Widen the body by 10% and enlarge the glowing sun runes for better phone readability."
+ ],
+ "kit": "KIT tripo tris 19832 texture (4096, 4096) scale 8.5 size (6.12, 6.038, 8.5)",
+ "keep": true
+}

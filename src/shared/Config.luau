@@ -1054,7 +1054,7 @@ Config.ThornPile = { Reach = 2.6, FromPortal = 8, FromStart = 10 } -- studs: how
 -- the same monster. A new target starts at 1 again: weak against a crowd, the best there is against one tough monster.
 -- Sun Lance: a much higher ramp. Split Prism: Beams beams, each with its own ramp.
 Config.Towers.SunPrism = {
-	DisplayName = "Sun Prism", StandIn = true,
+	DisplayName = "Sun Prism",
 	Description = "A beam that gets stronger the longer it burns one monster",
 	Cost = 220,
 	UnlockMap = "SunkenCrypt",

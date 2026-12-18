@@ -80,6 +80,9 @@ local ok, err = pcall(function()
 		step("Clear-Run")
 		UnitService.SetSquad(player, "Ranger", nil)
 		State.Set("Map", "CursedForest")
+		-- (the whole route stays in the first break: with waves running, the wave banner and the next-goal chip came
+		-- up under three of the defender pictures and the Road and Cut checks counted them, 2026-12-18)
+		Config.FirstBreakTime = 100000
 		GameService.StartRun()
 		waitFor(function() return State.Get("State") == "Break" end, 60, "the run")
 		-- (the one-time line "A run takes 5 defenders..." comes 7 s into the run and stays 4 s: on the Xbox preset it and
@@ -91,14 +94,20 @@ local ok, err = pcall(function()
 		local spot = require(ReplicatedStorage.Shared.MapOutline).Start.Forest.FirstSpot
 		-- a defender on the nearest free ground to `near`, the hero 11 studs from it (Y picks the nearest defender)
 		local function buildAt(towerType, near)
-			for _, distance in { 0, 6, 10, 14, 18 } do
-				for i = 0, (distance == 0 and 0 or 7) do
-					local at = near + Vector3.new(math.cos(i * math.pi / 4) * distance, 0, math.sin(i * math.pi / 4) * distance)
+			local why
+			-- (rings 3 studs apart out to 45, a try every 15 degrees: the sixth defender of the group found no free
+			-- ground on the coarser rings, between the road, the edge and the five before it)
+			for ring = 0, 15 do
+				local distance = ring * 3
+				for i = 0, (distance == 0 and 0 or 23) do
+					local at = near + Vector3.new(math.cos(i * math.pi / 12) * distance, 0, math.sin(i * math.pi / 12) * distance)
 					local before = {}
 					for _, m in workspace.Towers:GetChildren() do
 						before[m] = true
 					end
-					if TowerService.Place(player, towerType, at) then
+					local placed, reason = TowerService.Place(player, towerType, at)
+					why = reason or why
+					if placed then
 						for _, m in workspace.Towers:GetChildren() do
 							if not before[m] then
 								return m, at
@@ -107,7 +116,7 @@ local ok, err = pcall(function()
 					end
 				end
 			end
-			error("could not build a " .. towerType .. " near the spawn")
+			error("could not build a " .. towerType .. " near the spawn: " .. tostring(why))
 		end
 		local function standBy(at)
 			local flat = Vector3.new(rootPart.Position.X - at.X, 0, rootPart.Position.Z - at.Z)
@@ -129,6 +138,27 @@ local ok, err = pcall(function()
 		standBy(wellAt)
 		task.wait(2)
 		step("Well_Defender")
+		-- each new defender with its panel, at level 1 and at level 3 with its first branch (their Tripo looks:
+		-- TowerService LEVEL_LOOKS). One at a time on the same ground, the hero 11 studs from it like the steps above:
+		-- the panel that opens is the nearest defender's (with the whole group standing, the Drum pictures showed the
+		-- Mana Well's panel, and from the group's outer side the camera looked through the defender).
+		for _, m in workspace.Towers:GetChildren() do
+			TowerService.Sell(player, m)
+		end
+		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" } } do
+			State.Set("Gold", 50000)
+			profile.Owned.Towers[entry[1]] = true -- (most of them unlock on later maps)
+			local model, at = buildAt(entry[1], spot)
+			standBy(at)
+			task.wait(2)
+			step(entry[2] .. "1_Defender")
+			assert(TowerService.Upgrade(player, model), entry[1] .. " level 2")
+			assert(TowerService.Upgrade(player, model, Config.DefaultBranch(entry[1])), entry[1] .. " level 3")
+			task.wait(2)
+			step(entry[2] .. "3_Defender")
+			TowerService.Sell(player, model)
+			task.wait(0.5)
+		end
 		return
 	end
 	if ReplicatedStorage:FindFirstChild("Maps45Pass") then

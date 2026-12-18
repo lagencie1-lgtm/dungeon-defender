@@ -1894,7 +1894,10 @@ local selected = nil -- the defender model whose info panel is open
 local rangeCircle = nil
 
 local function makeDisc(radius, color)
-	return make("Part", {
+	-- (a far-reaching defender, the Boulder Catapult with 52 studs and more, gets a much fainter disc and a thin
+	-- bright edge: at 0.75 its disc turned the whole phone screen pale, phone pass 2026-12-18)
+	local far = radius > 30
+	local disc = make("Part", {
 		Shape = Enum.PartType.Cylinder,
 		Size = Vector3.new(0.15, radius * 2, radius * 2),
 		Anchored = true,
@@ -1904,8 +1907,15 @@ local function makeDisc(radius, color)
 		CastShadow = false,
 		Material = Enum.Material.Neon,
 		Color = color,
-		Transparency = 0.75,
+		Transparency = far and 0.94 or 0.75,
 	})
+	if far then
+		-- (the part's round axis is X, the adornment's is Z)
+		make("CylinderHandleAdornment", { Name = "Edge", Adornee = disc, Height = 0.22, Radius = radius,
+			InnerRadius = radius - 0.45, Color3 = color, Transparency = 0.3, CFrame = CFrame.Angles(0, math.pi / 2, 0),
+			Parent = disc })
+	end
+	return disc
 end
 
 local function screenRay(screenPos, include)
@@ -2114,7 +2124,7 @@ local function startPlacing(towerType)
 	local range = math.max(info.Levels[1].Range or info.Levels[1].Reveal or 0, 1)
 	local disc = makeDisc(range, Color3.fromRGB(120, 255, 120))
 	disc.Name = "Range"
-	disc.Transparency = info.OnPath and 1 or 0.85
+	disc.Transparency = info.OnPath and 1 or math.max(disc.Transparency, 0.85)
 	disc.Parent = ghost
 	local tagHolder = ghostPart({ Name = "TagHolder", Size = Vector3.one * 0.2, Transparency = 1 })
 	local tag = make("BillboardGui", { Name = "Tag", Size = UDim2.fromOffset(260, 34), StudsOffset = Vector3.new(0, 7, 0),
@@ -2410,18 +2420,26 @@ local function refreshInfo()
 		or workspace:GetServerTimeNow() < (selected:GetAttribute("FullRefundUntil") or 0)
 	sellButton.Text = "Sell (+" .. math.floor((selected:GetAttribute("Spent") or 0) * (full and 1 or Config.SellRefund)) .. " mana)"
 	local base = selected.PrimaryPart and selected.PrimaryPart.Position or Vector3.zero
-	if info.OnPath then
-		-- a wall has no range ring (Rootwall's slowed lane shows on the road itself)
+	-- the ring shows what the defender reaches: its shots, a War Drum's beat, a Hex Lantern's light
+	-- (2026-12-18: a Mana Well has no reach at all and a War Drum only its Aura; "stats.Range * 2" stopped this
+	-- function with an error on both, found by the phone pass's Well1 and Drum1 steps)
+	local reach = stats.Range or stats.Aura or stats.Reveal
+	if info.OnPath or not reach then
+		-- a wall has no range ring (Rootwall's slowed lane shows on the road itself), and neither has a Mana Well
 		if rangeCircle then
 			rangeCircle:Destroy()
 			rangeCircle = nil
 		end
 		return
 	end
-	if not rangeCircle then
-		rangeCircle = makeDisc(stats.Range, Color3.fromRGB(150, 200, 255))
+	if rangeCircle and rangeCircle:GetAttribute("Reach") ~= reach then
+		rangeCircle:Destroy() -- (another defender, or this one grew: the disc and its edge are made for one reach)
+		rangeCircle = nil
 	end
-	rangeCircle.Size = Vector3.new(0.15, stats.Range * 2, stats.Range * 2)
+	if not rangeCircle then
+		rangeCircle = makeDisc(reach, Color3.fromRGB(150, 200, 255))
+		rangeCircle:SetAttribute("Reach", reach)
+	end
 	rangeCircle.CFrame = CFrame.new(base.X, base.Y + 0.2, base.Z) * CFrame.Angles(0, 0, math.pi / 2)
 	rangeCircle.Parent = workspace
 end

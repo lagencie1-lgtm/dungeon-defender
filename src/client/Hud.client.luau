@@ -19,7 +19,6 @@ local ShopLooks = require(script.Parent.ShopLooks)
 local Store = require(ReplicatedStorage.Shared.Store)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Mastery = require(ReplicatedStorage.Shared.Mastery)
-local Art = require(ReplicatedStorage.Shared.Art)
 local MarketplaceService = game:GetService("MarketplaceService")
 local GameState = ReplicatedStorage:WaitForChild("GameState")
 
@@ -785,7 +784,7 @@ for i, mode in Config.Modes do
 			ScaleType = Enum.ScaleType.Crop, ImageColor3 = Color3.fromRGB(120, 110, 100), ImageTransparency = 0.15,
 			ZIndex = 21, Parent = b }, { corner(10) })
 		local function showBanner()
-			banner.Image = Art.Image(bannerName) or ""
+			banner.Image = require(ReplicatedStorage.Shared.Art).Image(bannerName) or ""
 		end
 		showBanner()
 		local images = ReplicatedStorage:FindFirstChild("ArtImages")
@@ -2628,45 +2627,45 @@ end)
 -- Hold to keep attacking (blind check 2026-12-18: 120-170 taps a minute on the attack button). The press itself
 -- attacks on the press frame (6A input), then while the button, F or RT stays down the next attack goes out the
 -- moment the cooldown ends. Any input that ends the hold (finger up, slid off, key up) stops it.
-local attackHolds = {} -- [input object or key name] = true while held
-local holdLoop = false
-local function attackHeld()
-	return next(attackHolds) ~= nil
+-- (one table, not five locals: the HUD's main chunk sits at Luau's 200-local limit)
+local AttackHold = { holds = {}, loop = false } -- holds: [input object or key name] = true while held
+function AttackHold.held()
+	return next(AttackHold.holds) ~= nil
 end
-local function startAttackHold(key)
-	attackHolds[key] = true
+function AttackHold.start(key)
+	AttackHold.holds[key] = true
 	Remotes.HeroAttack:FireServer()
-	if holdLoop then
+	if AttackHold.loop then
 		return
 	end
-	holdLoop = true
+	AttackHold.loop = true
 	task.spawn(function()
 		local since = os.clock()
-		while attackHeld() do
+		while AttackHold.held() do
 			task.wait(0.03)
 			-- (a short tap stays one attack: repeating starts after 0.22 s of holding)
-			if attackHeld() and os.clock() - since >= 0.22
+			if AttackHold.held() and os.clock() - since >= 0.22
 				and workspace:GetServerTimeNow() >= (player:GetAttribute("AttackReadyAt") or 0) then
 				Remotes.HeroAttack:FireServer()
 				task.wait(0.08) -- (the server's answer moves AttackReadyAt on; don't send twice meanwhile)
 			end
 		end
-		holdLoop = false
+		AttackHold.loop = false
 	end)
 end
-local function stopAttackHold(key)
-	attackHolds[key] = nil
+function AttackHold.stop(key)
+	AttackHold.holds[key] = nil
 end
 attackButton.InputBegan:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
-		startAttackHold(input)
+		AttackHold.start(input)
 	end
 end)
 attackButton.InputEnded:Connect(function(input)
-	stopAttackHold(input)
+	AttackHold.stop(input)
 end)
 attackButton.MouseLeave:Connect(function()
-	table.clear(attackHolds)
+	table.clear(AttackHold.holds)
 end)
 -- a controller's A on the highlighted attack button (rare: it has its own RT)
 attackButton.Activated:Connect(function(input)
@@ -2676,12 +2675,12 @@ attackButton.Activated:Connect(function(input)
 end)
 UserInputService.InputEnded:Connect(function(input)
 	if input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.ButtonR2 then
-		stopAttackHold(input.KeyCode.Name)
+		AttackHold.stop(input.KeyCode.Name)
 	end
 end)
 -- (a finger that slid off the button and lifted somewhere else: the button never hears it end)
 UserInputService.TouchEnded:Connect(function(touch)
-	stopAttackHold(touch)
+	AttackHold.stop(touch)
 end)
 whirlButton.Activated:Connect(doWhirl)
 leapButton.Activated:Connect(doLeap)
@@ -2705,7 +2704,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		shopPanel.Visible = false
 		dailyPanel.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.F then
-		startAttackHold("F")
+		AttackHold.start("F")
 	elseif input.KeyCode == Enum.KeyCode.E then
 		doWhirl()
 	elseif input.KeyCode == Enum.KeyCode.R then
@@ -2903,7 +2902,7 @@ Gamepad.Bind("PickDefender", { Enum.KeyCode.ButtonY }, function()
 	return true
 end)
 Gamepad.Bind("Attack", { Enum.KeyCode.ButtonR2 }, function()
-	startAttackHold("ButtonR2")
+	AttackHold.start("ButtonR2")
 	return true
 end)
 Gamepad.Bind("Whirl", { Enum.KeyCode.ButtonR1 }, function()

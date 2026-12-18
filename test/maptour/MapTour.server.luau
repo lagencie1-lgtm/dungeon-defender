@@ -436,6 +436,42 @@ for _, mapId in Config.MapOrder do
 	repeat
 		task.wait(0.2)
 	until done == mapId or os.clock() > wait
+	-- a map with a second road (map_tour.py --wave N): wave N's groups sent down their roads at once, each road's
+	-- groups one after another as a run sends them, then views of both roads busy (the frozen line cleared first)
+	local waveNo = tonumber(ReplicatedStorage:GetAttribute("TourWave"))
+	if waveNo and Config.Roads and #Config.Roads > 1 and Config.Waves[waveNo] then
+		EnemyService.Clear()
+		local roads = {}
+		for _, group in ipairs(Config.Waves[waveNo]) do
+			local road = math.clamp(group.Road or 1, 1, EnemyService.RoadCount())
+			roads[road] = roads[road] or {}
+			table.insert(roads[road], group)
+		end
+		for road, groups in roads do
+			task.spawn(function()
+				for _, group in groups do
+					for _ = 1, group.Count do
+						if not Config.Enemies[group.Enemy].Boss then
+							EnemyService.Spawn(group.Enemy, 1000, nil, road)
+						end
+						task.wait(group.Gap)
+					end
+				end
+			end)
+		end
+		task.wait(tonumber(ReplicatedStorage:GetAttribute("TourWaveWait")) or 6)
+		local count = {}
+		for _, e in EnemyService.GetActive() do
+			count[e.route or 1] = (count[e.route or 1] or 0) + 1
+		end
+		log(mapId, "wave", waveNo, "on the roads:", count[1] or 0, "on road 1,", count[2] or 0, "on road 2")
+		done = nil
+		cue:FireClient(player, mapId, "wave")
+		local waitWave = os.clock() + 60
+		repeat
+			task.wait(0.2)
+		until done == mapId or os.clock() > waitWave
+	end
 	EnemyService.Clear()
 	GameService.EndGame(false)
 	GameService.ToOutpost()

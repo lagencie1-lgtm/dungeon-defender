@@ -35,16 +35,16 @@ Items.WeaponTypes = {
 	-- the bosses' own weapons (Config.BossRewards): never rolled at random, only from their boss.
 	-- the Goblin King's:
 	-- ArmorBreak = seconds an armored enemy you hit takes full damage, from you AND from every defender
-	KingsCleaver = { Name = "King's Cleaver", Short = "cracks armor", Damage = 1.3, Cooldown = 0.65, Range = 12, Targets = 4, ArmorBreak = 3,
+	KingsCleaver = { Name = "King's Cleaver", Short = "cracks armor", Model = "gear_boss_kingscleaver", Damage = 1.3, Cooldown = 0.65, Range = 12, Targets = 4, ArmorBreak = 3,
 		Text = "Cracks armor: armored enemies you hit take full damage from you and your defenders for 3 s" },
 	-- the Molten Golem's (Config.BossRewards): Quake = your hits shake the ground every Every seconds: enemies within
 	-- Radius of the one you hit walk at Slow x speed for Time seconds (crowd control for the lane)
-	CinderMaul = { Name = "Cinder Maul", Short = "slows crowds", Damage = 1.5, Cooldown = 0.8, Range = 12, Targets = 5,
+	CinderMaul = { Name = "Cinder Maul", Short = "slows crowds", Model = "gear_boss_cindermaul", Damage = 1.5, Cooldown = 0.8, Range = 12, Targets = 5,
 		Quake = { Every = 2.5, Radius = 10, Slow = 0.65, Time = 2 },
 		Text = "Quakes: every 2.5 s a hit slows the enemies around it to 65% speed for 2 s" },
 	-- the Shadow Queen's (Config.BossRewards): Mark = enemies you hit take Bonus more damage from your defenders for
 	-- Time seconds (the hero picks the target, the defenders finish it)
-	NightglassBlades = { Name = "Nightglass Blades", Short = "marks for defenders", Damage = 0.6, Cooldown = 0.25, Range = 9, Targets = 1,
+	NightglassBlades = { Name = "Nightglass Blades", Short = "marks for defenders", Model = "gear_boss_nightglass", Damage = 0.6, Cooldown = 0.25, Range = 9, Targets = 1,
 		Mark = { Time = 3, Bonus = 0.25 },
 		Text = "Shadow mark: enemies you hit take 25% more damage from your defenders for 3 s" },
 	-- the Storm Roc's (Stormspire Cliffs, map 4, Config.BossRewards): Skybolt = every Every seconds a hit calls lightning

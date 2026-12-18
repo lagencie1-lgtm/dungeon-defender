@@ -211,11 +211,11 @@ end
 
 -- where Seal i stands: on the road's side, Spread[i] studs from the boss along the road
 local function sealSpot(boss, i)
-	local length = EnemyService.PathLength()
+	local length = EnemyService.PathLength(boss.route)
 	local d = math.clamp(boss.distance + SEALS.Spread[i], 8, math.max(8, length - 12))
-	local here = EnemyService.PathPoint(d)
-	local ahead = EnemyService.PathPoint(math.min(length, d + 2))
-	local behind = EnemyService.PathPoint(math.max(0, d - 2))
+	local here = EnemyService.PathPoint(d, boss.route)
+	local ahead = EnemyService.PathPoint(math.min(length, d + 2), boss.route)
+	local behind = EnemyService.PathPoint(math.max(0, d - 2), boss.route)
 	local dir = flat(ahead - behind)
 	dir = dir.Magnitude > 0.01 and dir.Unit or Vector3.new(1, 0, 0)
 	local side = Vector3.new(-dir.Z, 0, dir.X) * ((i % 2 == 1) and 1 or -1) * SEALS.Side
@@ -250,6 +250,7 @@ local function placeSeal(boss, s)
 	ward.health, ward.maxHealth = SEALS.Hits, SEALS.Hits
 	-- (heroes aim at the monster furthest along: the Seals rank ahead of the shielded boss)
 	ward.distance = math.max(s.road, boss.distance + 1)
+	ward.route = boss.route
 	ward.model:SetAttribute("Health", SEALS.Hits)
 	ward.model:SetAttribute("MaxHealth", SEALS.Hits)
 	ward.model:SetAttribute("RaidSeal", true)

@@ -27,6 +27,16 @@ local SPOTS = {
 		{ name = "gatewest", hero = v(-4, 0, 64), toward = v(15, 0, 64) }, -- the south curtain from the west
 		{ name = "gateeast", hero = v(34, 0, 64), toward = v(15, 0, 64) }, -- and from the east
 	},
+	-- (the second road, 2026-12-18: the North Pass from its camp to the join with the cliff road)
+	StormspireCliffs = {
+		{ name = "passcamp", hero = v(28, 0, -64), toward = v(54, 0, -76) }, -- the camp gate and the start of the pass
+		{ name = "passfromcamp", hero = v(48, 0, -64), toward = v(16, 0, -74) }, -- the pass leaving the camp, west
+		{ name = "passbend", hero = v(30, 0, -78), toward = v(16, 0, -40) }, -- the bend at (18, -74), the pass south
+		{ name = "passstream", hero = v(28, 0, -34), toward = v(16, 0, 0) }, -- the pass beside the stream
+		{ name = "passjoin", hero = v(8, 0, -10), toward = v(26, 0, 8) }, -- the join with the cliff road at (18, 4)
+		{ name = "passstart", hero = v(40, 0, -74), toward = v(18, 0, -74) }, -- the run camera of a hero at the pass start
+		{ name = "fromportal", hero = v(96, 0, -46), toward = v(52, 0, -74) }, -- from the portal north-west to the camp
+	},
 }
 local function hold(mapId, name, cframe, fov)
 	camera.CameraType = Enum.CameraType.Scriptable
@@ -69,7 +79,37 @@ if MOOD then
 	end)
 end
 
-cue.OnClientEvent:Connect(function(mapId)
+-- (a map's extra views of every road at once: the whole map from high over its south-east)
+local ROADS_VIEW = { StormspireCliffs = { from = v(70, 175, 120), to = v(10, 0, -15) } }
+cue.OnClientEvent:Connect(function(mapId, what)
+	if what == "wave" then
+		-- a wave on both roads (MapTour.server, --wave): the run camera on the pass and at the join while the
+		-- goblins stream through (short holds: a goblin walks the pass in about 15 s), then both roads from high
+		local h, m = HOLD, MARK
+		HOLD, MARK = 2.6, 1.6
+		local pitch = math.rad(42)
+		for _, spot in { { "wavepass", v(28, 0, -50), v(16, 0, -20) }, { "wavejoin", v(8, 0, -10), v(26, 0, 8) } } do
+			local hero = Vector3.new(spot[2].X, (Ground.At(spot[2].X, spot[2].Z)) + 3, spot[2].Z)
+			local look = ((spot[3] - hero) * Vector3.new(1, 0, 1)).Unit
+			local eye = hero - look * 20.5 * math.cos(pitch) + Vector3.new(0, 20.5 * math.sin(pitch), 0)
+			hold(mapId, spot[1], CFrame.lookAt(eye, hero))
+		end
+		local Lighting = game:GetService("Lighting")
+		local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+		local density = atmosphere and atmosphere.Density
+		if atmosphere then
+			atmosphere.Density = 0
+		end
+		local view = ROADS_VIEW[mapId] or { from = v(-30, 150, 170), to = v(0, 0, 10) }
+		hold(mapId, "waveroads", CFrame.lookAt(view.from, view.to), 60)
+		if atmosphere then
+			atmosphere.Density = density
+		end
+		HOLD, MARK = h, m
+		camera.CameraType = Enum.CameraType.Custom
+		cue:FireServer(mapId)
+		return
+	end
 	Config.SetMap(mapId)
 	task.wait(MOOD and 6 or 1.5) -- (mood: the air has had time to fill)
 	-- the run camera as the game sets it at the hero's start
@@ -92,9 +132,18 @@ cue.OnClientEvent:Connect(function(mapId)
 		atmosphere.Density = 0
 	end
 	Lighting.FogEnd = 100000
+	-- (--mood --wave: the clean, larger take of a map's roads: the plan and the roads view too)
+	local ROADS = MOOD and ReplicatedStorage:GetAttribute("TourWave") ~= nil and ROADS_VIEW[mapId] ~= nil
+	if ROADS then
+		hold(mapId, "plan", CFrame.lookAt(Vector3.new(0, 300, 0), Vector3.zero, Vector3.new(0, 0, -1)), 50)
+		hold(mapId, "roads", CFrame.lookAt(ROADS_VIEW[mapId].from, ROADS_VIEW[mapId].to), 60)
+	end
 	if not MOOD then
 		hold(mapId, "plan", CFrame.lookAt(Vector3.new(0, 300, 0), Vector3.zero, Vector3.new(0, 0, -1)), 50)
 		hold(mapId, "overview", CFrame.lookAt(Vector3.new(-30, 150, 170), Vector3.new(0, 0, 10)), 60)
+		if ROADS_VIEW[mapId] then
+			hold(mapId, "roads", CFrame.lookAt(ROADS_VIEW[mapId].from, ROADS_VIEW[mapId].to), 60)
+		end
 	end
 	if atmosphere then
 		atmosphere.Density = density
@@ -155,7 +204,7 @@ cue.OnClientEvent:Connect(function(mapId)
 	end
 	-- the places a map's design is about (Lemp's map audit), at the run camera's angle: the hero stands at `hero`
 	-- and looks towards `toward`
-	for _, view in not MOOD and SPOTS[mapId] or {} do
+	for _, view in (not MOOD or ROADS) and SPOTS[mapId] or {} do
 		local hero = Vector3.new(view.hero.X, (Ground.At(view.hero.X, view.hero.Z)) + 3, view.hero.Z)
 		local look = ((view.toward - hero) * Vector3.new(1, 0, 1)).Unit
 		local eye = hero - look * 20.5 * math.cos(pitch) + Vector3.new(0, 20.5 * math.sin(pitch), 0)

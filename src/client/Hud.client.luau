@@ -1918,7 +1918,9 @@ local function canPlaceOnPath(position)
 	for _, tower in workspace.Towers:GetChildren() do
 		local d = tower:GetAttribute("PathDistance")
 		if d then
-			table.insert(others, d)
+			-- (on a map with two roads: every road through that barricade's spot)
+			local spot = Config.PathSpot((Config.RoutePoint(tower:GetAttribute("PathRoute") or 1, d)))
+			table.insert(others, spot and spot.At or d)
 		end
 	end
 	local ok, reason, spot = Config.CanPlaceOnPath(position, others)

@@ -14,7 +14,14 @@ done
 echo "autotest $(date -Is)" > "$LOCK"
 trap 'rm -f "$LOCK"' EXIT
 STUDIO=$(ls -t "$LOCALAPPDATA"/Roblox/Versions/*/RobloxStudioBeta.exe | head -1)
-tools/rojo.exe build test.project.json -o tools/htd-autotest.rbxl || exit 1
+# AUTOTEST_ONLY="step name|other step": run only those steps (the gamepad test is skipped too)
+PROJECT=test.project.json
+if [ -n "$AUTOTEST_ONLY" ]; then
+	PROJECT=test-only.project.json
+	python -c "import json,sys; p=json.load(open('test.project.json',encoding='utf-8')); p['tree']['ReplicatedStorage']['\$attributes']={'AutoTestOnly':sys.argv[1]}; json.dump(p,open('test-only.project.json','w',encoding='utf-8'),indent=2)" "$AUTOTEST_ONLY"
+fi
+tools/rojo.exe build $PROJECT -o tools/htd-autotest.rbxl || exit 1
+[ -n "$AUTOTEST_ONLY" ] && rm -f test-only.project.json
 LOGDIR="$LOCALAPPDATA/Roblox/logs"
 # (every log that exists now: with another Studio open, the newest log can be that Studio's, and its old
 # "AUTOTEST DONE" line ended this run at once, 2026-11-25)
@@ -39,6 +46,10 @@ grep -E "AUTOTEST|SOUNDCHECK|CreatorError|Info: Script '" "$log" | grep -v "spen
 powershell -NoProfile -Command "Get-Process RobloxStudioBeta -ErrorAction SilentlyContinue | Where-Object { \$_.MainWindowTitle -like '*htd-autotest*' } | Stop-Process -Force"
 # then the controller test (test/gamepad: every screen and button reachable with a gamepad)
 rm -f "$LOCK"
+if [ -n "$AUTOTEST_ONLY" ]; then
+	! grep -q "FAILED" "$log"
+	exit
+fi
 powershell -ExecutionPolicy Bypass -File scripts/studio_test.ps1 -Project test/gamepad.project.json -Tag GAMEPAD | tee tools/gamepad-test.log
 # a failed step anywhere makes the whole run fail
 ! grep -q "FAILED" "$log" tools/gamepad-test.log

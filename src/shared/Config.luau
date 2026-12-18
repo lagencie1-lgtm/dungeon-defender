@@ -691,8 +691,7 @@ local CaveWaves = {
 }
 
 -- (Road = 2: the group comes down the north pass, the map's second road, at the same time as the groups on the cliff
--- road; the first two waves teach the cliff road alone, wave 3 opens the pass. From wave 7 the pass groups wait
--- Delay seconds first: the pass is 244 studs shorter, and with no wait the test bot lost at wave 9 where it won before)
+-- road; the first two waves teach the cliff road alone, wave 3 opens the pass)
 local StormWaves = {
 	{ Title = "Windy with a chance of goblins", { Enemy = "CliffGoblin", Count = 12, Gap = 0.9 } },
 	{ Title = "Birds aren't real (these are)", { Enemy = "CliffGoblin", Count = 10, Gap = 0.8 }, { Enemy = "ThunderRoc", Count = 4, Gap = 1.6 } },
@@ -700,12 +699,12 @@ local StormWaves = {
 	{ Title = "Look up", { Enemy = "ThunderRoc", Count = 10, Gap = 1, Road = 2 }, { Enemy = "LootGoblin", Count = 1, Gap = 1 } },
 	{ Title = "Rush hour on the north pass", { Enemy = "Runner", Count = 16, Gap = 0.4, Road = 2 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.5 } },
 	{ Title = "Heavy weather", { Enemy = "CliffOgre", Count = 6, Gap = 2, Road = 2 }, { Enemy = "ThunderRoc", Count = 8, Gap = 0.9 } },
-	{ Title = "Flock party", { Enemy = "ThunderRoc", Count = 16, Gap = 0.6 }, { Enemy = "CliffGoblin", Count = 20, Gap = 0.4, Road = 2, Delay = 10 },
+	{ Title = "Flock party", { Enemy = "ThunderRoc", Count = 16, Gap = 0.6 }, { Enemy = "CliffGoblin", Count = 20, Gap = 0.4, Road = 2 },
 		{ Enemy = "LootGoblin", Count = 1, Gap = 1 } },
-	{ Title = "Ogre and out", { Enemy = "CliffOgre", Count = 10, Gap = 1.5 }, { Enemy = "Runner", Count = 14, Gap = 0.4, Road = 2, Delay = 10 } },
-	{ Title = "The whole storm", { Enemy = "CliffGoblin", Count = 25, Gap = 0.35 }, { Enemy = "ThunderRoc", Count = 14, Gap = 0.6, Road = 2, Delay = 10 },
-		{ Enemy = "CliffOgre", Count = 6, Gap = 1.4, Road = 2, Delay = 10 } },
-	{ Title = "FINAL BOSS: the Storm Roc", { Enemy = "CliffGoblin", Count = 10, Gap = 0.5, Road = 2, Delay = 10 }, { Enemy = "StormRoc", Count = 1, Gap = 2 },
+	{ Title = "Ogre and out", { Enemy = "CliffOgre", Count = 10, Gap = 1.5 }, { Enemy = "Runner", Count = 14, Gap = 0.4, Road = 2 } },
+	{ Title = "The whole storm", { Enemy = "CliffGoblin", Count = 25, Gap = 0.35 }, { Enemy = "ThunderRoc", Count = 14, Gap = 0.6, Road = 2 },
+		{ Enemy = "CliffOgre", Count = 6, Gap = 1.4, Road = 2 } },
+	{ Title = "FINAL BOSS: the Storm Roc", { Enemy = "CliffGoblin", Count = 10, Gap = 0.5, Road = 2 }, { Enemy = "StormRoc", Count = 1, Gap = 2 },
 		{ Enemy = "CliffOgre", Count = 5, Gap = 1.5 } },
 }
 

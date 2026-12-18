@@ -20,3 +20,7 @@ One line per Codex call (Lemp 2026-12-17: count them). Paints only; all judging 
 | 2026-12-17 20:59 | Hearthwatch | feet | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-17 21:01 | Lanternwood | feet | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
 | 2026-12-17 21:02 | Moonstone | feet | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 00:41 | Suncrest+Cinderforge | amulets | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 00:43 | Brambleguard+Rimewarden | amulets | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 00:44 | Riftkeeper+Hearthwatch | amulets | 1 | 1254x1254 | gpt-6.2-sol medium | painted |
+| 2026-12-18 00:45 | Lanternwood+Moonstone | amulets | 1 | 1254x1254 | gpt-6.2-sol medium | painted |

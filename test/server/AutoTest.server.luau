@@ -9,6 +9,11 @@ local function log(...)
 end
 
 local function step(name, fn)
+	-- (a focused run: ReplicatedStorage's AutoTestOnly attribute lists the steps to run, separated by "|")
+	local only = game:GetService("ReplicatedStorage"):GetAttribute("AutoTestOnly")
+	if only and not table.find(string.split(only, "|"), name) then
+		return true
+	end
 	local ok, err = pcall(fn)
 	log(name, ok and "OK" or ("FAILED: " .. tostring(err)))
 	return ok
@@ -1564,7 +1569,10 @@ step("second road: the north pass", function()
 		-- a barricade on the pass stops a goblin on the pass
 		local okPass, whyPass = TowerService.Place(player, "Barricade", Vector3.new(18, 0, -40))
 		assert(okPass, "no barricade on the pass: " .. tostring(whyPass))
-		local onPass = EnemyService.Spawn("Goblin", 60, 14, 2)
+		-- (16 studs before it, like the two at the shared wall: their 60-times hits break a wall in a few seconds, so
+		-- a goblin that starts far back reached its wall only after the others had smashed theirs, 2026-12-18)
+		local passAt = Config.PathSpot(Vector3.new(18, 0, -40)).At[2]
+		local onPass = EnemyService.Spawn("Goblin", 60, passAt - 16, 2)
 		-- and one on the shared stretch stops both roads
 		local shared = Config.PathSpot(Vector3.new(30, 0, 30))
 		local okShared, whyShared = TowerService.Place(player, "Barricade", Vector3.new(30, 0, 30))
@@ -1579,7 +1587,7 @@ step("second road: the north pass", function()
 			fromCliff.wall ~= nil, "and pass", fromPass.wall ~= nil, "same wall", fromCliff.wall == fromPass.wall)
 		assert(held, "a barricade did not stop its road")
 		assert(fromCliff.wall == fromPass.wall, "the shared barricade is two walls")
-		assert(onPass.distance < 56 and fromPass.distance < shared.At[2], "a goblin walked through a barricade")
+		assert(onPass.distance < passAt and fromPass.distance < shared.At[2], "a goblin walked through a barricade")
 		EnemyService.Clear()
 		Clock.scale = 1
 	end)

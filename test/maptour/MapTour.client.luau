@@ -34,6 +34,8 @@ local SPOTS = {
 		{ name = "passbend", hero = v(30, 0, -78), toward = v(16, 0, -40) }, -- the bend at (18, -74), the pass south
 		{ name = "passstream", hero = v(28, 0, -34), toward = v(16, 0, 0) }, -- the pass beside the stream
 		{ name = "passjoin", hero = v(8, 0, -10), toward = v(26, 0, 8) }, -- the join with the cliff road at (18, 4)
+		{ name = "passstart", hero = v(40, 0, -74), toward = v(18, 0, -74) }, -- the run camera of a hero at the pass start
+		{ name = "fromportal", hero = v(96, 0, -46), toward = v(52, 0, -74) }, -- from the portal north-west to the camp
 	},
 }
 local function hold(mapId, name, cframe, fov)

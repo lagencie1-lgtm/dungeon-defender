@@ -268,14 +268,14 @@ local function shieldShell(boss, color)
 	local picture = Art.Image("raid_shield")
 	if picture then
 		shell.Material = Enum.Material.SmoothPlastic
-		shell.Transparency = 0.82
+		shell.Transparency = 0.92
 		for _, face in Enum.NormalId:GetEnumItems() do
 			local t = Instance.new("Texture")
 			t.Texture = picture
 			t.Face = face
 			t.StudsPerTileU, t.StudsPerTileV = d / 3, d / 3
 			t.Color3 = color
-			t.Transparency = 0.35
+			t.Transparency = 0.68
 			t.Parent = shell
 		end
 	end

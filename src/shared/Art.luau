@@ -55,6 +55,12 @@ Art.Icons = {
 	item_ring = "130395016899573",
 	item_charm = "78421445971314",
 	chest_open = "132261927551790",
+	book = "103629695412900",
+	guild = "129911159294231",
+	hexlantern = "74332329439184",
+	looks = "138676369212201",
+	summon = "90828179659117",
+	trade = "129509274763875",
 	shop = "87928469399792",
 	daily = "101791243220867",
 	backpack = "123399618508905",
@@ -67,7 +73,7 @@ Art.Icons = {
 	mana = "98616273109384",
 	scrap = "124525701613671",
 	lock = "93238414154162",
-	tower_ranger = "137781142830567",
+	tower_ranger = "121330132367421",
 	tower_flame = "84677455373197",
 	tower_frost = "140456354843254",
 	tower_storm = "138499479214660",
@@ -88,6 +94,15 @@ Art.Icons = {
 	hero_hunter = "77953179182389",
 	hero_mage = "99257200114899",
 	hero_engineer = "124423861529707",
+	chest_raid = "124090883132784",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_shield = "103277729864340",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	cape_raid = "88594258178211",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	cape_raid_legend = "96243591118146",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_kingscourt = "125035616299870",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_golemforge = "123837985843426",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_queenshall = "106184959657073",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_rocseyrie = "77534954405907",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
+	raid_banner_bonevault = "140171893078153",   -- (2026-12-18: raid art, art/raid_pictures, painted by Codex)
 }
 
 -- 3D models built in Blender (art/blender), uploaded by scripts/upload_models.py
@@ -181,7 +196,14 @@ Art.Models = {
 	keep_hero = "106266594445058",
 	keep_forge = "123892425710102",
 	hub_training_dummy = "99649754151446",   -- (2026-12-16: the Training Knight, Tripo account 1 text-to-model, art/tripo/training_dummy)
-	keep_smith = "", -- the Outpost blacksmith (Tripo, art/tripo/items.py keep_smith): not uploaded yet
+	keep_smith = "103791984289933",   -- (2026-12-17: the Outpost blacksmith, Tripo account 1 text-to-model, art/tripo/keep_smith)
+	-- the five bosses' own weapons (Items.WeaponTypes Model; Tripo, art/tripo/items.py; Lemp 2026-12-18 card: "All 5
+	-- boss weapons"): not uploaded yet, the plain sword of their look shows until then
+	gear_boss_kingscleaver = "",
+	gear_boss_cindermaul = "",
+	gear_boss_nightglass = "",
+	gear_boss_stormcaller = "",
+	gear_boss_gravelight = "",
 	keep_chest = "109768702355772",
 	keep_beacon = "116605308399964",
 	keep_watchtower = "78800391689943",
@@ -495,6 +517,12 @@ Art.Models = {
 	tower_guard_l2 = "120012216564961",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_guard_l3 = "124678336437171",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	guard_post_guard = "114407778773850",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	raid_goblin_warlord = "98168029749449",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_forge_colossus = "109926339539377",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_prism_matriarch = "125297930773588",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_tempest_wyrm = "86081004499508",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_bone_tyrant = "72652954318755",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
+	raid_seal = "109216545839395",   -- (2026-12-18: the raid boss Tripo model, solid, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -990,6 +1018,13 @@ Art.Textures = {
 	paint_tower_guard_l2 = "86615616177372",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_guard_l3 = "86438270738337",   -- (2026-12-08: the Tripo model's paint)
 	paint_guard_post_guard = "79974494519823",   -- (2026-12-08: the Tripo model's paint)
+	paint_raid_goblin_warlord = "115983188901660",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_forge_colossus = "106716002191535",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_prism_matriarch = "80826886551709",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_tempest_wyrm = "98612018850781",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_bone_tyrant = "88022509342212",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_raid_seal = "97194792997844",   -- (2026-12-18: the raid Tripo model's paint)
+	paint_keep_smith = "97502783958279",   -- (2026-12-17: the blacksmith's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

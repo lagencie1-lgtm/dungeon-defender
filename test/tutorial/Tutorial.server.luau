@@ -1,7 +1,8 @@
 -- Only in the tutorial pass builds (scripts/tutorial_pass.py): a brand-new player (saves are off in Studio) walks
 -- through every tutorial step; at each one the device-pass client measures the screen and the runner takes a picture.
 -- Steps: Outpost (walk to the circle), Build (Ranger card glows), BuildPick (Ranger picked: arrow on the spot),
--- StartWave (Start wave glows), Sword (wave 1: Sword glows), End (the last line).
+-- StartWave (Start wave glows), Sword (wave 1: Sword glows), Upgrade (after wave 1: arrow over the Ranger),
+-- UpgradePick (Ranger picked: Upgrade glows), End (upgraded: the last line).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Server = game:GetService("ServerScriptService").Server
@@ -70,6 +71,12 @@ local ok, err = pcall(function()
 		end
 	end
 	assert(placed, "could not build a Ranger")
+	local ranger
+	for _, m in workspace:WaitForChild("Towers"):GetChildren() do
+		if m:GetAttribute("Owner") == player.UserId then
+			ranger = m
+		end
+	end
 	task.wait(1)
 	step("StartWave")
 	step("Clear-Wave") -- (the helper client presses Start wave)
@@ -80,6 +87,20 @@ local ok, err = pcall(function()
 		local s = State.Get("State")
 		return (s == "Break" and (State.Get("Wave") or 0) >= 1) or s == "Won" or s == "Lost"
 	end, 180, "the end of wave 1")
+	if State.Get("State") == "Break" then
+		-- the upgrade lesson: enough mana, the hero beside the Ranger
+		State.Set("Gold", math.max(State.Get("Gold") or 0, 500))
+		task.wait(1)
+		step("Upgrade")
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if root and ranger then
+			root.CFrame = CFrame.new(ranger:GetPivot().Position + Vector3.new(5, 3, 0))
+		end
+		task.wait(1)
+		step("UpgradePick") -- (the helper client picks the nearest defender, the way a controller does)
+		assert(TowerService.Upgrade(player, ranger), "could not upgrade the Ranger")
+		task.wait(1)
+	end
 	step("End")
 end)
 if not ok then

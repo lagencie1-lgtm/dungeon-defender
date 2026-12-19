@@ -246,6 +246,13 @@ add("keep_smith", group="hub", kind="monster", what="the Outpost blacksmith, a f
     "beside his right foot (not raised, not in front of the body). Warm, welcoming, kid-friendly. " + POSE,
     rig="biped", height=6.5, new=True, style_refs=MONSTER_STYLE)
 
+# blind check of the round-1 concepts (2026-12-17): small fixes the views sheet makes (3D-safe parts)
+RAID_VIEW_NOTES = {
+    "raid_goblin_warlord": "- make the plume a solid sculpted crest; the war banner is a thick short standard fixed flat to his back\n",
+    "raid_forge_colossus": "- no smoke: each chimney ends in a solid glowing cap; the chains are thick and fixed flat to the belt\n",
+    "raid_prism_matriarch": "- the crystals of her crown are clearly CYAN-BLUE (not the purple of her stone body), so the crown reads from above\n",
+    "raid_bone_tyrant": "- the rib cage is closed by an armoured chest plate; the green chains are thick and joined to his wrists\n",
+}
 # --- Raid of the Week bosses (Lemp 2026-12-16, card: "brand-new raid bosses"; docs/raid.md). Each takes its map boss's
 # place in the raid and must read at a glance as BIGGER and GRANDER than that map's normal boss, in the map's own
 # colours. Config.Enemies OwnModel = these ids; until uploaded the raid boss wears its map boss's model. ---
@@ -263,15 +270,20 @@ for id, what, brief, rig, h in [
      "in a giant blacksmith hammer, chains of glowing links hanging from the belt. Heavy, slow, imposing. " + POSE,
      "biped", 15.0),
     ("raid_prism_matriarch", "the Prism Matriarch, the raid boss of the Crystal Caves",
-     "A tall regal crystal sorceress queen, grander than the Shadow Queen: a body of dark violet stone and flowing "
-     "midnight robes, a high crown of big glowing prism crystals that split pale blue and pink light, crystal shards "
-     "floating in a ring behind her shoulders, long elegant crystal-tipped fingers, glowing pale-blue eyes, a wide "
-     "flared crystal-studded robe hem. Mysterious, elegant, kid-friendly menace. " + POSE, "biped", 12.0),
+     # (round 2, 2026-12-17: the floating shards would melt in 3D and the slim figure read as a smear from above)
+     "A big chunky crystal golem-queen, wide and heavy like a boss, not slim: a body of dark violet stone with thick "
+     "glowing pale-blue and pink crystal clusters GROWING OUT OF her shoulders and back (attached, nothing floating), a "
+     "tall solid crystal crown fused to her head, a simple stylised toy-like face with big glowing pale-blue eyes, broad "
+     "stone shoulders, thick arms with big crystal-tipped hands, a wide heavy flared skirt of stone and crystal reaching "
+     "the ground. Mysterious, chunky, kid-friendly menace. " + POSE, "biped", 12.0),
     ("raid_tempest_wyrm", "the Tempest Wyrm, the flying raid boss of the Stormspire Cliffs",
-     "A great flying storm dragon, bigger and wilder than the Storm Roc: a long slate-blue armoured body with a pale "
-     "belly, a horned head with a glowing electric-blue mane of crackling crystals, huge bat-like wings whose membranes "
-     "are dark thunder-cloud with lightning veins, four clawed legs with golden talons, a long tail ending in a "
-     "lightning-crystal blade, glowing electric-blue eyes. Majestic, kid-friendly menace. " + WINGS, "avian", 15.0),
+     # (round 3, 2026-12-18: round 2 read as a friendly ICE dragon, crystals like the Matriarch's, thin wing sheets)
+     "A fierce chunky STORM dragon (not ice, no crystals): a thick slate-blue armoured body with a pale belly, a horned "
+     "head with a mean scowling brow and glowing electric-blue eyes, a row of THICK yellow-white lightning-bolt shaped "
+     "fins down its neck, back and tail, big wings with THICK rounded edges and solid dark storm-blue membranes (no "
+     "holes) with glowing yellow-white lightning lines painted on them, four clawed legs with golden talons, a thick tail "
+     "ending in a solid lightning-bolt shaped fin firmly joined to it. Menacing boss, still kid-friendly. " + WINGS,
+     "avian", 15.0),
     ("raid_bone_tyrant", "the Bone Tyrant, the raid boss of the Sunken Crypt",
      "A giant armoured skeleton tyrant, bigger than the Bone King: thick ivory bones, a horned skull with glowing "
      "teal-green eyes, a heavy jagged dark-iron crown, a rib cage armoured with dull gold and dark iron plates, a "
@@ -280,12 +292,13 @@ for id, what, brief, rig, h in [
      "biped", 13.0),
 ]:
     add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
-        style_refs=MONSTER_STYLE)
+        style_refs=MONSTER_STYLE, extra=RAID_VIEW_NOTES.get(id, ""))
 add("raid_seal", group="monster", kind="prop", what="a Raid Seal, a magic rune stone the heroes break during a raid",
     brief="A waist-high standing rune stone, a rough grey-blue monolith with a rounded top, wrapped in a thin brass band, "
           "deep carved runes down its front that GLOW a clean near-white (the game tints the glow per raid), a bright "
           "glowing crack running down its middle, a few small rubble stones at its base. Chunky, readable from high "
-          "above, kid-friendly. Shown on its own, standing upright.", height=4.0, new=True, style_refs=MONSTER_STYLE)
+          "above, kid-friendly. Shown on its own, standing upright.", height=4.0, new=True, style_refs=MONSTER_STYLE,
+    extra="- a glowing rune and the glowing crack also show on the TOP surface (the game camera looks down)\n")
 
 # --- hero gear (remakes of the primitive Blender gear, art/blender/gear.py; Codex paints the reference first) ---
 GEAR_STYLE = [os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")]
@@ -330,6 +343,36 @@ for kind, what, brief, h in [
     add(f"gear_{kind}", group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + pose, height=h, new=True,
         style_refs=GEAR_STYLE, live=[os.path.join(BL, "gear.py"), "{fbx}", kind])
 
+# --- all five boss weapons (blind check 2026-12-18: chase loot for every map; Lemp's card: "All 5 boss weapons").
+# Items.WeaponTypes Model; the Swordmaster holds the model once Art.Models has its id, the plain sword of its look
+# until then. Twin weapons: one blade is modelled, the hero holds two. ---
+for id, what, brief, h in [
+    ("gear_boss_kingscleaver", "the King's Cleaver, the Goblin King's own two-handed cleaver",
+     "A huge crude goblin-king cleaver: a long grip wrapped in red cloth and rope, a pommel shaped like a small gold "
+     "crown, a heavy wide chopping blade of dark iron with a squared-off notched tip, big riveted iron patches, a row "
+     "of three goblin-tooth spikes along the back edge and a GLOWING crack-shaped rune near the edge.", 6.6),
+    ("gear_boss_cindermaul", "the Cinder Maul, the Molten Golem's own two-handed maul",
+     "A huge two-handed war maul: a long dark iron haft wrapped in scorched leather, a massive blocky head of black "
+     "volcanic rock bound with hammered copper bands, GLOWING molten cracks running through the rock, and a small "
+     "copper spike on top.", 6.6),
+    ("gear_boss_nightglass", "one of the Nightglass Blades, the Shadow Queen's own twin daggers",
+     "A short elegant curved blade of dark violet crystal glass: a slim grip wrapped in black silk, a small silver "
+     "crescent-moon guard, the see-through dark crystal blade with a GLOWING thin line of light along its edge and a "
+     "tiny star-shaped crystal as the pommel.", 3.4),
+    ("gear_boss_stormcaller", "the Stormcaller Blade, the Storm Roc's own longsword",
+     "A storm-forged longsword: dark slate-blue leather grip wound with thin brass wire, a pommel shaped like a curled "
+     "roc talon holding a small storm crystal, a crossguard of two swept-back brass FEATHER WINGS, a broad steel blade "
+     "with a jagged lightning-bolt shaped GLOWING inlay running down its middle and a few small cloud-white feathers "
+     "tied below the guard.", 4.6),
+    ("gear_boss_gravelight", "the Gravelight Greatblade, the Bone King's own two-handed greatsword",
+     "A huge two-handed crypt greatsword: a long grip of dark wood bound with old ivory bone rings, a small horned skull "
+     "as the pommel, a wide crossguard made of two curved RIB BONES capped in dull gold, a very wide dark-iron blade "
+     "with a small iron LANTERN CAGE set into its base just above the guard holding a GLOWING flame, and a thin GLOWING "
+     "line of grave runes down the blade.", 6.6),
+]:
+    add(id, group="gear", kind="gear", what=what, brief=brief + GLOWNOTE + "standing upright with the handle at the bottom.",
+        height=h, new=True, style_refs=GEAR_STYLE)
+
 # --- faction gear sets (Lemp 2026-12-07: "build a lot more gear ... for all the skins"): one set per GearLooks.Sets
 # faction, 8 pieces each. Codex paints one set sheet per faction (art/tripo/sets/<Set>/sheet.png), each piece is cut
 # from it as that piece's painting (hero.png), then Tripo models it and gear_finish.py makes it game-ready ---
@@ -368,3 +411,51 @@ ORDER = [k for k in ITEMS if k.startswith("tower_") and "lantern" not in k] + ["
     [k for k in ITEMS if "lantern" in k] + [k for k in ITEMS if k.startswith("pet_")] + \
     [k for k in ITEMS if k.startswith("gear_")] + \
     [k for k in ITEMS if ITEMS[k]["group"] == "monster"]
+
+
+# --- flat pictures painted as one sheet each (pipeline.py flat <sheet>; Lemp 2026-12-17: several pieces per Codex call)
+UI_STYLE = [os.path.join(ROOT, "art", "ref3d", "boss_goblin_king.png")]
+FLAT_SHEETS = {
+    # the Raid of the Week (docs/raid.md): the chest reveal, the boss's shield, the two raid capes
+    "raid_items": dict(refs=UI_STYLE, panels=[
+        dict(name="chest_raid", brief="An open treasure chest for a raid reward, seen from the front and slightly "
+             "above: dark iron-bound wood with heavy gold corners, a red banner cloth draped over its front with a gold "
+             "trim, a warm golden glow and a few gold coins and gems spilling out. Centred, plain white background."),
+        dict(name="raid_shield", brief="A seamless square texture of a magic shield surface: a soft honeycomb of "
+             "pale glowing hexagon cells, near-white with gentle light edges on a mid-grey ground (the game tints and "
+             "makes it see-through). Even all over, tiles left-right and top-bottom, no centre object."),
+        dict(name="cape_raid", brief="A flat cape pattern, the cloth seen straight on filling the panel: deep "
+             "crimson cloth with a broad gold border at the bottom and a gold raid crest (crossed swords over a "
+             "shield) in the upper middle, soft painted folds."),
+        dict(name="cape_raid_legend", brief="A flat cape pattern, the cloth seen straight on filling the panel: "
+             "near-black midnight cloth with rich gold embroidery along the bottom, a glowing gold crown-and-sword "
+             "crest in the upper middle, faint gold star flecks, soft painted folds."),
+    ]),
+    # one wide banner picture per raid for its mode card and the Raid screen (no words: the game writes the name)
+    "raid_banners": dict(refs=UI_STYLE, panels=[
+        dict(name="raid_banner_KingsCourt", brief="A painted scene: a goblin war camp in a dark cursed forest at dusk, "
+             "tents with red goblin flags, a big horned war helm on a pole in the middle, warm torch light."),
+        dict(name="raid_banner_GolemForge", brief="A painted scene: a giant black-iron forge inside a volcano, rivers "
+             "of glowing orange lava, a huge anvil and hammer, sparks in the air."),
+        dict(name="raid_banner_QueensHall", brief="A painted scene: a grand crystal hall in a cave, tall violet and "
+             "pale blue prism crystals splitting light into soft beams, a crystal throne in the middle."),
+        dict(name="raid_banner_RocsEyrie", brief="A painted scene: a stormy mountain peak with a giant nest of "
+             "broken stones, dark thunder clouds, bright blue lightning in the sky."),
+        dict(name="raid_banner_BoneVault", brief="A painted scene: a sunken crypt vault with cold teal-green ghost "
+             "light, a big bone throne with a dark iron crown resting on it, chains and old stone pillars."),
+    ]),
+}
+# --- the Outpost's training dummy (Lemp 2026-12-16: "next to the smithy is a weird looking thing, give it a tripo
+# model"): the Training Knight (Config.Enemies.TrainingKnight) wore the Obsidian Knight tinted tan. Its own prop now:
+# a practice dummy the forge's armour hangs on. Static, no rig (it never walks) ---
+add("training_dummy", group="hub", kind="prop", what="the Training Knight, a wooden practice dummy in the hub "
+    "beside the blacksmith's forge, which players hit to try out new weapons",
+    brief="A sturdy wooden practice dummy for sword training: a thick round dark-wood post standing on a heavy "
+          "cross-shaped wooden foot with iron brackets; a plump burlap sack body stuffed with straw (a few straw tufts "
+          "poking out at the seams, tied with rope at the waist); two short thick wooden arm beams sticking out "
+          "straight to the sides, the left one holding a small round wooden shield with a red and cream target ring "
+          "painted on it; it wears a dented old iron knight's bucket helmet with a visor slit and a battered iron "
+          "breastplate held by leather straps, a few hammered dents and rivets. A sack-cloth head under the helmet. "
+          "Friendly and a bit comical, clearly a training dummy, not a monster: no eyes, no face, no glow. Warm "
+          "browns, straw yellow, worn grey iron, a touch of red. Standing upright, facing the viewer.",
+    height=6.0, new=True, style_refs=[os.path.join(REF, "goblin.png"), os.path.join(REF, "tower_ranger_l2.png")])

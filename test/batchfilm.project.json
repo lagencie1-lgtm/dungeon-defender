@@ -3,6 +3,7 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      "$attributes": { "FreeLoadout": true },
       "Shared": { "$path": "../src/shared" },
       "FilmCue": { "$className": "RemoteEvent" }
     },

@@ -1,0 +1,26 @@
+{
+ "id": "tower_guard_l1",
+ "label": "tripo",
+ "tris": 19228,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.3,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The single spear and undersized shield weaken the Guard Post identity. Restore the paired spears, horizontal weapon rack and larger gold-rimmed shield from the painting.",
+  "The rear opening exposes an unfinished-looking hollow beneath the railing, while the opposite side is a blank wooden slab. Add lower plank infill, cross-bracing and visible timber divisions.",
+  "The gold looks dull, the wood is uniformly orange-brown and the roof lacks painted texture. Restore bright golden highlights, deeper brown shadows, visible wood grain and warm shingle edge highlights.",
+  "The oversized roof dominates the phone view and obscures the guard opening. Reduce its overhang by 12% and raise the eaves slightly.",
+  "The twin-spear rack has become a single spear beside a largely blank wall, weakening the defender identity. Restore both spears and the full-width wooden mounting rails, and enlarge the shield by 15%.",
+  "The wood looks uniformly orange-brown and the gold looks dull. Deepen the timber shadows, add painted grain and warm edge highlights, and restore bright yellow-gold reflections on the fittings."
+ ],
+ "kit": "KIT tripo tris 19228 texture (4096, 4096) scale 5.5 size (3.387, 3.566, 5.5)",
+ "keep": true
+}

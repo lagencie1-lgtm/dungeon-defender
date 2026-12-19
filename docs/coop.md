@@ -38,3 +38,9 @@ Simulator and Tower Defense X give each player their own cash and their own towe
 ## Still to check on the PC
 A 2-player Studio test (Test > Clients and Servers, 2 players): build, chip in, sell, give, leave mid-run. Also a
 phone pass for the pills beside Ping on the iPhone SE preset, and a controller check that the pills can be selected.
+
+## Loadout defenders (2026-12-19)
+
+- A Mana Well pays its owner's own mana after every wave (TowerService.PayWells); the wave line names each player's own wells. A Lucky Well's extra kill mana goes into the team's kill payout.
+- A teammate can chip in on the levels of your defender, but the level 3 branch is its owner's choice.
+- The Mana Well limit (Config.TowerLimit) and the loadout of five are per player.

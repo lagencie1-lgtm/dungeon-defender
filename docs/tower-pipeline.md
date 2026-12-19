@@ -219,3 +219,35 @@ The Veteran and Champion marks (Config.TowerMastery, PR #10) are one small prop 
   `test/mastery/BannerMesh_<tier>.luau` (`art/blender/mastery_dump.py`) and runs the real placement code on every
   tower, level and tier (`scripts/studio_test.ps1 -Project test/mastery.project.json -Tag MASTERY`).
 - **Phone view:** `art/blender/mastery_phone.py` (the run camera, a phone-shaped frame, a level 1 Ranger).
+
+## Picture check of defenders in the game (2026-12-19)
+
+Lemp 2026-12-19: graphical checks run on Codex `gpt-6.3-astra`, every other Codex job on `gpt-6.2-sol`
+(`JUDGE_MODEL` and `MODELS` in `art/tripo/pipeline.py`).
+
+- **Frames:** `python scripts/device_pass.py --loadout iphone_se` builds each of the nine loadout defenders and five
+  older ones (Ranger, Flame Cannon, Frost Crystal, Storm Obelisk, Ballista) alone, at level 1 and level 3, opens its
+  panel and takes a phone frame with a fixed camera: 26 studs away like the hero's camera, on the defender's front,
+  from the first direction with a free view (the log says `shot camera <step> free view`).
+- **Judge:** `python scripts/defender_frame_judge.py` shows Astra each frame beside the defender's icon, 3 runs, and
+  scores reads / icon / world / panel from 1 to 10. Results in `reviews/defender_frames/` (scores.json, judge.md).
+  The older defenders are the bar: compare means, not single frames (one frame moves about 1 point between runs).
+- **Rule:** the new defenders' mean total is within 2 points of the older ones' (of 40). First run: new 19.5, older
+  22.3. After making the new ones up to 30% bigger, a thin range ring in place of the pale disc and less glow on the
+  Sun Prism: new 21.1, older 22.9 (`reviews/defender_frames/before-after.jpg`).
+- **Still open, model work:** Astra names the same things on most level 3 looks: they read orange and gold in the
+  game's warm light, and the part that says what the defender is stays small (Gale Totem's face and wind curls,
+  Hornet Hive's hornets, Guard Post's roof and shield, Thorn Sower's scoop, Venom Bloom's spitting mouth).
+
+### Remake of the five weakest looks (2026-12-19, Lemp "go remake the 5")
+
+Guard Post 3, Gale Totem 1 and 3, Hornet Hive 3 and Thorn Sower 3 were painted again from new designs (`REMAKES` in
+`art/tripo/items.py`): fewer, bigger parts in the colours of the defender's button icon, which is the last style
+picture of the painting (`art/tripo/<id>/icon_ref.png`). Tripo multiview v3.5 on account 2, one try each, Astra
+model judge keep=True for all five. In the game on the phone the five went from a mean of 18.2 to 22.5 of 40, all
+nine new defenders from 21.1 to 22.3 against 22.9 for the older ones (`reviews/defender_frames/remake-before-after.jpg`).
+Hornet Hive 3 stands 9.4 studs tall, not 10.4: the new look is 7.1 wide at 8 studs and has to stay inside 8.4.
+A remake uploads as new assets: take the look's entry out of `art/tripo/game_ids.json` first (`upload` skips names it
+already knows), the old ids stay in Art.luau's "(was ...)" notes.
+The shot camera of the device pass now also wants 12 free studs in front of the lens and logs its direction: one
+pass had put a house roof over the left third of the frame.

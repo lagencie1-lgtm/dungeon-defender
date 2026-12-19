@@ -61,6 +61,114 @@ local ok, err = pcall(function()
 		end
 		return
 	end
+	if ReplicatedStorage:FindFirstChild("LoadoutPass") then
+		-- (device_pass.py --loadout, 2026-12-18) the loadout: My defenders with its Bring / Leave at home buttons, a
+		-- run's build bar with the five cards, a Ranger's panel, the Ranger one level before its two branches, and a
+		-- Mana Well's panel (a defender without a shot)
+		local DataService = require(Server.DataService)
+		local UnitService = require(Server.UnitService)
+		local profile = DataService.Get(player)
+		profile.Loadout = nil
+		profile.Owned.Towers.Ballista = true
+		profile.Owned.Towers.StormObelisk = true
+		DataService.Publish(player)
+		local volley = UnitService.Give(player, "VolleyRanger")
+		UnitService.Give(player, "RimeCrystal")
+		UnitService.SetSquad(player, "Ranger", volley.id)
+		Remotes.OpenPanel:FireClient(player, "Summon", "Mine")
+		step("Units")
+		step("Clear-Run")
+		UnitService.SetSquad(player, "Ranger", nil)
+		State.Set("Map", "CursedForest")
+		-- (the whole route stays in the first break: with waves running, the wave banner and the next-goal chip came
+		-- up under three of the defender pictures and the Road and Cut checks counted them, 2026-12-18)
+		Config.FirstBreakTime = 100000
+		GameService.StartRun()
+		waitFor(function() return State.Get("State") == "Break" end, 60, "the run")
+		-- (the one-time line "A run takes 5 defenders..." comes 7 s into the run and stays 4 s: on the Xbox preset it and
+		-- the Next line covered 22% of the road box, before wave 1. The picture is taken once it has faded.)
+		task.wait(12)
+		State.Set("Gold", 5000)
+		local rootPart = player.Character:WaitForChild("HumanoidRootPart")
+		local y = rootPart.Position.Y
+		local spot = require(ReplicatedStorage.Shared.MapOutline).Start.Forest.FirstSpot
+		-- a defender on the nearest free ground to `near`, the hero 11 studs from it (Y picks the nearest defender)
+		local function buildAt(towerType, near)
+			local why
+			-- (rings 3 studs apart out to 45, a try every 15 degrees: the sixth defender of the group found no free
+			-- ground on the coarser rings, between the road, the edge and the five before it)
+			for ring = 0, 15 do
+				local distance = ring * 3
+				for i = 0, (distance == 0 and 0 or 23) do
+					local at = near + Vector3.new(math.cos(i * math.pi / 12) * distance, 0, math.sin(i * math.pi / 12) * distance)
+					local before = {}
+					for _, m in workspace.Towers:GetChildren() do
+						before[m] = true
+					end
+					local placed, reason = TowerService.Place(player, towerType, at)
+					why = reason or why
+					if placed then
+						for _, m in workspace.Towers:GetChildren() do
+							if not before[m] then
+								return m, at
+							end
+						end
+					end
+				end
+			end
+			error("could not build a " .. towerType .. " near the spawn: " .. tostring(why))
+		end
+		local function standBy(at)
+			local flat = Vector3.new(rootPart.Position.X - at.X, 0, rootPart.Position.Z - at.Z)
+			local away = flat.Magnitude > 0.5 and flat.Unit or Vector3.xAxis
+			rootPart.CFrame = CFrame.lookAt(Vector3.new(at.X, y, at.Z) + away * 11, Vector3.new(at.X, y, at.Z))
+			rootPart.AssemblyLinearVelocity = Vector3.zero
+		end
+		local ranger, rangerAt = buildAt("Ranger", spot)
+		standBy(rangerAt)
+		task.wait(6) -- (on phones the next-goal chip shows for 5 s when a run starts)
+		step("Run")
+		step("Defender")
+		State.Set("Gold", 5000)
+		assert(TowerService.Upgrade(player, ranger), "the Ranger's level 2")
+		task.wait(1)
+		step("Branch_Defender")
+		TowerService.Sell(player, ranger)
+		local _, wellAt = buildAt("ManaWell", spot)
+		standBy(wellAt)
+		task.wait(2)
+		step("Well_Defender")
+		-- each new defender with its panel, at level 1 and at level 3 with its first branch (their Tripo looks:
+		-- TowerService LEVEL_LOOKS). One at a time on the same ground, the hero 11 studs from it like the steps above:
+		-- the panel that opens is the nearest defender's (with the whole group standing, the Drum pictures showed the
+		-- Mana Well's panel, and from the group's outer side the camera looked through the defender).
+		for _, m in workspace.Towers:GetChildren() do
+			TowerService.Sell(player, m)
+		end
+		-- (the hero crosses to the other side of the building ground once: the camera keeps its direction, so from
+		-- here the defender stands beyond the hero, whole in the picture, instead of cut off at the bottom edge)
+		do
+			local p = rootPart.Position
+			rootPart.CFrame = CFrame.new(2 * spot.X - p.X, p.Y, 2 * spot.Z - p.Z)
+		end
+		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" }, { "GaleTotem", "Gale" }, { "HornetHive", "Hive" }, { "GuardPost", "Guard" },
+			-- (the five older defenders the same way: the picture judge needs them as the bar to compare with)
+			{ "Ranger", "Ranger" }, { "FlameCannon", "Flame" }, { "FrostCrystal", "Frost" }, { "StormObelisk", "Storm" }, { "Ballista", "Ballista" } } do
+			State.Set("Gold", 50000)
+			profile.Owned.Towers[entry[1]] = true -- (most of them unlock on later maps)
+			local model, at = buildAt(entry[1], spot)
+			standBy(at)
+			task.wait(2)
+			step(entry[2] .. "1_Defender")
+			assert(TowerService.Upgrade(player, model), entry[1] .. " level 2")
+			assert(TowerService.Upgrade(player, model, Config.DefaultBranch(entry[1])), entry[1] .. " level 3")
+			task.wait(2)
+			step(entry[2] .. "3_Defender")
+			TowerService.Sell(player, model)
+			task.wait(0.5)
+		end
+		return
+	end
 	if ReplicatedStorage:FindFirstChild("Maps45Pass") then
 		-- (device_pass.py --maps45, 2026-12-16) what v90 added: the Summon screen, the Pets screen with an egg hatch,
 		-- the map table, and a run on Map 4 (Stormspire Cliffs: flyers) and Map 5 (Sunken Crypt: Hex Lantern)
@@ -286,7 +394,7 @@ local ok, err = pcall(function()
 	end
 	for _ = 2, #Config.Towers.Barricade.Levels - 1 do
 		State.Set("Gold", 5000)
-		TowerService.Upgrade(player, model)
+		TowerService.Upgrade(player, model, Config.DefaultBranch(model:GetAttribute("TowerType")))
 	end
 	local flat2 = Vector3.new(rootPart.Position.X - wall.X, 0, rootPart.Position.Z - wall.Z)
 	local away2 = flat2.Magnitude > 0.5 and flat2.Unit or Vector3.xAxis

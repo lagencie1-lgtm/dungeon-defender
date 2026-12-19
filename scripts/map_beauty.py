@@ -1,7 +1,7 @@
 """How beautiful are the battle maps? (Lemp 2026-12-08: "we need the maps to be visually beautiful")
 
   python scripts/map_beauty.py judge <take> [--runs 2] [--only CursedForest]
-      Blind Codex judge (gpt-6.2-sol, medium) on five phone stills of a map tour take
+      Blind Codex judge (pipeline.JUDGE_MODEL: gpt-6.3-astra, medium) on five phone stills of a map tour take
       (reviews/maps/img/<take>-<Map>-<view>.jpg): spawn view, first lane view, overview, mid-fight view, portal
       approach. Scores 1-10 per aspect; the weakest aspect is the grade. Writes reviews/maps/beauty/<take>.json,
       a sheet per map and appends scores.md.

@@ -129,7 +129,7 @@ end
 
 local function measure(step)
 	-- (device_pass.py --maps45: "Map4_Run" is the Run step on Map 4)
-	local kind = string.match(step, "^Map%d_(.+)$") or step
+	local kind = string.match(step, "^%w+_(.+)$") or step -- ("Branch_Defender" is a Defender step too)
 	local viewport = workspace.CurrentCamera.ViewportSize
 	local inset = GuiService:GetGuiInset()
 	local problems = {} -- check -> list
@@ -340,7 +340,7 @@ local function run()
 		probe:FireServer(step, 0)
 		return
 	end
-	local kind = string.match(step, "^Map%d_(.+)$") or step
+	local kind = string.match(step, "^%w+_(.+)$") or step -- ("Branch_Defender" is a Defender step too)
 	local ok, result = pcall(function()
 		if step == "Outpost" or kind == "Run" then
 			closeAll()
@@ -397,6 +397,74 @@ local function run()
 			RunService:BindToRenderStep("DeviceShotCam", Enum.RenderPriority.Last.Value, function()
 				camera.CFrame = shotCam
 			end)
+		elseif string.match(step, "^%a+%d_Defender$") then
+			-- (2026-12-19, the Astra picture check: with the hero's own camera each new defender stood cut off at
+			-- the bottom edge. A fixed camera for these steps, as far away as the hero's camera (26 studs), on the
+			-- defender's front where the view is free (models face -Z), the defender left of the
+			-- info panel and whole in the picture)
+			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			local nearest, best = nil, math.huge
+			for _, m in workspace:WaitForChild("Towers"):GetChildren() do
+				local d = root and (m:GetPivot().Position - root.Position).Magnitude or math.huge
+				if d < best then
+					nearest, best = m, d
+				end
+			end
+			pcall(RunService.UnbindFromRenderStep, RunService, "DeviceShotCam")
+			if nearest then
+				local at = nearest:GetPivot().Position
+				-- (the first direction with a free view of defender and hero, starting at the front's three-quarter
+				-- views: straight from -Z the camera stood inside the brick house next to the building ground)
+				local ground = Vector3.new(at.X, root.Position.Y - 3, at.Z)
+				local params = RaycastParams.new()
+				params.FilterType = Enum.RaycastFilterType.Exclude
+				params.FilterDescendantsInstances = { workspace.Towers, player.Character }
+				-- (only what a player sees blocks the view: zones and other invisible parts are skipped)
+				local skipped = { workspace.Towers, player.Character }
+				local function blocked(from, direction)
+					for _ = 1, 12 do
+						params.FilterDescendantsInstances = skipped
+						local hit = workspace:Raycast(from, direction, params)
+						if not hit then
+							return false
+						elseif hit.Instance.Transparency < 0.9 then
+							return true
+						end
+						table.insert(skipped, hit.Instance)
+					end
+					return true
+				end
+				local eye = ground + Vector3.new(9, 14, -20)
+				local free = false
+				for _, degrees in { 25, -25, 60, -60, 0, 95, -95, 130, -130, 180 } do
+					local flat = CFrame.Angles(0, math.rad(degrees), 0) * Vector3.new(0, 0, -22)
+					local try = ground + flat + Vector3.new(0, 14, 0)
+					local toDefender = ground + Vector3.new(0, 4, 0) - try
+					local toHero = root.Position - try
+					-- (both ways: a ray that starts inside a wall does not hit that wall)
+					-- (and nothing close in front of the shifted camera: on 2026-12-19 a house roof filled the frame's
+					-- left third, 12 studs toward the middle and the four corners of the picture)
+					local look = CFrame.lookAt(try, Vector3.new(at.X, root.Position.Y, at.Z))
+					local shifted = look + look.RightVector * 5
+					local near = false
+					for _, corner in { Vector3.new(0, 0, -1), Vector3.new(-0.9, -0.45, -1), Vector3.new(0.9, -0.45, -1),
+						Vector3.new(-0.9, 0.45, -1), Vector3.new(0.9, 0.45, -1) } do
+						near = near or blocked(shifted.Position, shifted:VectorToWorldSpace(corner.Unit) * 12)
+					end
+					if not near and not blocked(try, toDefender) and not blocked(try, toHero)
+						and not blocked(try + toDefender, -toDefender) and not blocked(root.Position, -toHero) then
+						eye = try
+						free = degrees
+						break
+					end
+				end
+				print("[DEVICES] shot camera", step, free and "free view at " .. free .. " degrees" or "NO FREE VIEW")
+				local aim = CFrame.lookAt(eye, Vector3.new(at.X, root.Position.Y, at.Z))
+				local fixed = CFrame.lookAt(eye + aim.RightVector * 5, aim.Position + aim.LookVector * 26 + aim.RightVector * 5)
+				RunService:BindToRenderStep("DeviceShotCam", Enum.RenderPriority.Last.Value, function()
+					camera.CFrame = fixed
+				end)
+			end
 		else
 			pcall(RunService.UnbindFromRenderStep, RunService, "DeviceShotCam")
 		end

@@ -7,7 +7,7 @@ scores 9 or more.
   python scripts/hero_anim_round.py ab     <dir> <capture A> <capture B> <label>   blind A/B per move
   python scripts/hero_anim_round.py sheet  <dir> <before dir> <now dir> <label>   target | before | now per move
 
-Codex model and effort come from art/tripo/pipeline.py (gpt-6.2-sol, medium); every score line names the model.
+Codex model and effort come from art/tripo/pipeline.py (the judge: gpt-6.3-astra, medium); every score line names the model.
 """
 import json
 import os

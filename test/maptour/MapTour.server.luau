@@ -388,7 +388,7 @@ for _, mapId in Config.MapOrder do
 						if m:GetAttribute("TowerType") == "HexLantern" and m:GetAttribute("Level") == 1
 							and (m:GetPivot().Position - pos).Magnitude < 6 then
 							for _ = 2, (built // 3 - 1) % 3 + 1 do
-								TowerService.Upgrade(player, m)
+								TowerService.Upgrade(player, m, Config.DefaultBranch(m:GetAttribute("TowerType")))
 							end
 						end
 					end

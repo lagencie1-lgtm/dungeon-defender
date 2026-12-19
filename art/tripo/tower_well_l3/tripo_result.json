@@ -1,0 +1,26 @@
+{
+ "id": "tower_well_l3",
+ "label": "tripo",
+ "tris": 19846,
+ "scores": {
+  "tripo": {
+   "phone": 5.0,
+   "framing": 7.3,
+   "shape": 7.0,
+   "colour": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The oversized roof hides nearly the entire mana orb from the gameplay camera. Reduce the roof radius by 15%, raise the eaves and enlarge the opening between the posts.",
+  "The luminous violet mana pool has become a muddy brown surface. Repaint it saturated purple with bright lavender concentric swirls and subtle emissive highlights.",
+  "The orb and crystals look pale and lifeless, while the gold lacks the painting's brilliance. Deepen violet shadows, add pink-white crystalline highlights and sharpen warm golden edge reflections.",
+  "The oversized roof hides the mana orb from the gameplay camera. Reduce roof diameter by 15%, raise the eaves and widen the opening between supports.",
+  "The mana pool is muddy brown instead of luminous violet, destroying the defender's identity. Restore saturated purple swirling water, a bright emissive orb and violet reflected light.",
+  "The roof has uneven, protruding shingle sections and an inconsistent silhouette across rotations. Rebuild the tiers as concentric, evenly spaced overlapping shingles with a continuous lower edge."
+ ],
+ "kit": "KIT tripo tris 19846 texture (4096, 4096) scale 8.0 size (5.972, 6.804, 8.0)",
+ "keep": true
+}

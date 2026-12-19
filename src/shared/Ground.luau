@@ -8,7 +8,8 @@ Ground.MaxBump = 0.6 -- a defender's footprint may rise at most this much; its p
 Ground.Feet = 0.05 -- enemies' feet float this much over the ground (never in it)
 -- how wide each defender stands: the radius of ground it needs
 Ground.Foot = { Ranger = 2.5, FlameCannon = 2.75, FrostCrystal = 2.5, StormObelisk = 2.5, Ballista = 3, Barricade = 2.5,
-	HexLantern = 2.2 }
+	HexLantern = 2.2, ManaWell = 2.6, WarDrum = 2.6, BoulderCatapult = 3, VenomBloom = 2.4, ThornSower = 2.6,
+	SunPrism = 2.5, GaleTotem = 2.3, HornetHive = 2.4, GuardPost = 2.6 }
 
 local params = RaycastParams.new()
 params.FilterType = Enum.RaycastFilterType.Include

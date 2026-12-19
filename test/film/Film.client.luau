@@ -204,14 +204,14 @@ if ranger then
 			task.wait(1.2)
 		end
 	end
-	Remotes.UpgradeTower:InvokeServer(ranger)
+	Remotes.UpgradeTower:InvokeServer(ranger, "Volley")
 	mark("upgrade ranger")
 	task.wait(1.6)
 	closeUp("ranger level 2")
 	task.wait(1.2)
 	archerShot("archer level 2", 6.5)
 	task.wait(1.4)
-	Remotes.UpgradeTower:InvokeServer(ranger)
+	Remotes.UpgradeTower:InvokeServer(ranger, "Volley")
 	task.wait(1.6)
 	closeUp("ranger level 3")
 	task.wait(1.6)
@@ -581,7 +581,7 @@ for _, kind in { "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Ran
 				game:GetService("RunService"):UnbindFromRenderStep("FilmShots")
 			end
 			if level < 3 then
-				Remotes.UpgradeTower:InvokeServer(tower)
+				Remotes.UpgradeTower:InvokeServer(tower, Config.DefaultBranch(tower:GetAttribute("TowerType")))
 				task.wait(1.0)
 			end
 		end

@@ -1,0 +1,26 @@
+{
+ "id": "tower_catapult_l1",
+ "label": "tripo",
+ "tris": 18406,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.7,
+   "shape": 5.7,
+   "colour": 8.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The throwing arm projects toward the camera, foreshortening the catapult and making the boulder obscure its mechanism. Reverse the arm direction relative to the front banner and steepen its resting angle to match the painting.",
+  "The winch floats between disconnected gold bearings, especially obvious from the front and rear. Build a continuous wooden axle through the rope coil and seat both ends inside the bearings.",
+  "The model looks squat and underfills the phone frame, with excessive empty space above it. Raise the A-frame and throwing arm, then enlarge and vertically recenter the complete tower within its camera bounds.",
+  "The throwing arm points toward the banner instead of away from it, foreshortening the silhouette and hiding the mechanism. Reverse the throwing assembly relative to the decorated front and raise the arm to match the painting.",
+  "The central winch floats between disconnected gold bearings, leaving conspicuous gaps from multiple angles. Rebuild a continuous wooden axle through both bearings with tightly wrapped rope around its centre.",
+  "The boulder is pale and rounded, while the gold fittings look muted and dull. Darken the rock, sharpen its broad facets and restore the painting's saturated amber gold with bright painted edge highlights."
+ ],
+ "kit": "KIT tripo tris 18406 texture (4096, 4096) scale 7.0 size (6.338, 6.34, 7.0)",
+ "keep": true
+}

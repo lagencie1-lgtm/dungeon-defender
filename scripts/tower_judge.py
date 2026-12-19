@@ -2,7 +2,8 @@
 phone view before and after a change, A and B in an order set by a coin flip, with the painting for reference; Codex
 is not told which is new. The Codex call is the one from scripts/tree_judge.py (claude/project-thread-le4t28).
   python scripts/tower_judge.py <painting.png> <before.png> <after.png> "<what the tower is>" [out.md]
-  (JUDGE_MODEL=gpt-6.2-astra for the second judge; the default stays gpt-6.1-terra so scores stay comparable)
+  (the judge is gpt-6.3-astra since 2026-12-19, Lemp: graphical checks on Astra 6.3; older scores came from gpt-6.1-terra;
+  JUDGE_MODEL=<id> picks another one)
 Prints the verdict and which picture was which; appends both to out.md (default reviews/towers/judge.md)."""
 import glob
 import json
@@ -28,7 +29,7 @@ def codex(prompt, images, model=None, cwd=None, sandbox="read-only"):
     pattern = os.path.join(os.path.expanduser("~"), ".vscode", "extensions", "openai.chatgpt-*", "bin", "windows-x86_64", "codex.exe")
     exe = sorted(glob.glob(pattern))[-1]
     listed = [m["slug"] for m in json.load(open(os.path.expanduser("~/.codex/models_cache.json"), encoding="utf-8")).get("models", [])]
-    models = [model] if model else ["gpt-6.1-terra"] + [m for m in listed if m.startswith("gpt-") and "reserve" not in m and m != "gpt-6.1-terra"]
+    models = [model] if model else ["gpt-6.3-astra", "gpt-6.1-terra"] + [m for m in listed if m.startswith("gpt-") and "reserve" not in m and m not in ("gpt-6.3-astra", "gpt-6.1-terra")]
     # (2026-11-29: one answer file per call; four judges run at once shared one file and swapped answers)
     out = os.path.join(tempfile.gettempdir(), f"tower_judge_answer_{os.getpid()}_{random.randrange(10**9)}.txt")
     last = ""

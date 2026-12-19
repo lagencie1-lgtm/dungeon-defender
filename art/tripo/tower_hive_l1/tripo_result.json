@@ -1,0 +1,26 @@
+{
+ "id": "tower_hive_l1",
+ "label": "tripo",
+ "tris": 19808,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.3,
+   "shape": 8.3,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The hive entrance faces too far downward and becomes a shallow dark crescent at the gameplay angle. Tilt the opening upward and enlarge its dark interior by 20%.",
+  "The hive looks pale peach and cream instead of rich honey gold. Increase yellow-orange saturation, deepen the amber shadows and restore bright golden ridge highlights.",
+  "The wood and brass have lost the painting's crisp material distinction. Darken the timber, sharpen its grain and bevels, and give the brass stronger golden highlights and darker contact shadows.",
+  "The entrance sits too low and becomes a foreshortened dark slit from the game camera. Raise it by 10% of the hive height, enlarge it slightly and angle it upward.",
+  "The hive looks like stacked pancakes from the sides and rear. Break up the horizontal bands with stronger asymmetric folds, varying thickness and a more tapered bottom.",
+  "The materials look muted and airbrushed compared with the painting. Restore saturated honey-orange shadows, creamy yellow wax highlights, darker timber and sharper painted gold reflections."
+ ],
+ "kit": "KIT tripo tris 19808 texture (4096, 4096) scale 5.5 size (2.861, 3.968, 5.5)",
+ "keep": true
+}

@@ -1,0 +1,7 @@
+- 2026-12-18 12:10 hero painting by gpt-6.2-sol
+- 2026-12-18 12:11 views sheet by gpt-6.2-sol
+- 2026-12-19 15:37 Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a28ebc-7350-79cc-8606-b4b0b1d3bc56
+- 2026-12-19 15:39 Tripo model 01a28ebd-a16d-7c1c-ab13-bfc95690a71b, GLB downloaded (2568512 bytes)
+- 2026-12-19 15:48 renders tripo: 19228 tris
+- 2026-12-19 15:49 post tripo: 19228 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 5.3, 'shape': 6.7, 'colour': 6.7}}, keep=True
+- 2026-12-19 17:12 post tripo: 19228 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.3, 'shape': 7.0, 'colour': 7.0}}, keep=True

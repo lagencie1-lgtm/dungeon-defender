@@ -27,6 +27,10 @@ TOWERS = ["tower_ranger_l1", "tower_ranger_l2", "tower_ranger_l3", "tower_ballis
           "tower_storm_l1", "tower_storm_l2", "tower_storm_l3",
           # (2026-12-16, Lemp "yes do all": the Hex Lantern's three Tripo looks from the 2026-12-06 batch, Body only)
           "tower_lantern_l1", "tower_lantern_l2", "tower_lantern_l3"]
+# (2026-12-18, Lemp "add a lot of towers to our game": the loadout batch's fifteen Tripo looks, Body only)
+TOWERS += ["tower_%s_l%d" % (k, l) for k in ("well", "drum", "catapult", "bloom", "sower") for l in (1, 2, 3)]
+# (the second batch: Sun Prism, Gale Totem, Hornet Hive and Guard Post, three looks each)
+TOWERS += ["tower_%s_l%d" % (k, l) for k in ("prism", "gale", "hive", "guard") for l in (1, 2, 3)]
 # the moving part of each tower (it wears the same paint: ArtService paints a Skin_ part only with its own entry)
 TOWER_PART = {"tower_ballista_l1": "barrel", "tower_ballista_l2": "barrel", "tower_flame_l1": "barrel",
               "tower_flame_l2": "barrel", "tower_flame_l3": "barrel", "tower_frost_l1": "roof", "tower_frost_l2": "roof",
@@ -110,7 +114,8 @@ def manifest():
     a = os.path.join(HERE, "ranger_archer", "game", "split")
     out.append({"name": "ranger_archer", "fbx": os.path.join(a, "grip.fbx"), "paint": os.path.join(a, "split_paint_1024.png"),
                 "keys": ["paint_ranger_archer_" + p for p in ("head", "body", "arml", "armr", "quiver", "bow")]})
-    for n, lab in (("thunder_roc", "beast"), ("cliff_ogre", "img5"), ("crypt_skeleton", "img5")):
+    # (2026-12-19) the Guard Post's guard: one static figure, the kit as it comes from the post step
+    for n, lab in (("thunder_roc", "beast"), ("cliff_ogre", "img5"), ("crypt_skeleton", "img5"), ("guard_post_guard", "tripo")):
         g = os.path.join(HERE, n, "game")
         out.append({"name": n, "fbx": os.path.join(g, lab + ".fbx"), "paint": os.path.join(g, lab + "_paint_1024.png"),
                     "keys": ["paint_" + n]})

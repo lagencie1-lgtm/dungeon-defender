@@ -1,0 +1,26 @@
+{
+ "id": "tower_hive_l2",
+ "label": "tripo",
+ "tris": 19266,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The roof dominates the phone view and obscures the smaller hive's mounting hardware. Reduce roof depth by 15% and raise the eaves slightly.",
+  "Both hive entrances sit too low and become invisible from behind. Tilt them upward by 15 degrees and deepen their dark recessed openings for better camera readability.",
+  "The gold looks dull and the wax bands look pale beige. Restore saturated amber shadows, bright yellow wax edges and sharp golden highlights on the metal fittings and honey drop.",
+  "The roof crowds the crossbeam and obscures its gold fittings from the gameplay camera. Raise the roof supports and reduce the front overhang by 15%.",
+  "The hives overlap heavily at oblique angles, making the smaller hive disappear. Increase their horizontal separation and offset their hanging positions slightly in depth.",
+  "The honeycomb, metal and honey drip look muted and matte compared with the painting. Restore saturated amber shadows, bright yellow highlights and sharper painted reflections on the gold and honey."
+ ],
+ "kit": "KIT tripo tris 19266 texture (4096, 4096) scale 6.5 size (3.265, 4.518, 6.5)",
+ "keep": true
+}

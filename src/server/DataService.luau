@@ -65,6 +65,10 @@ local function defaultProfile()
 		-- free summons (Scrolls: from map wins, never sold; new and old saves start with Units.WelcomeScrolls) and Crests
 		Units = {},
 		Squad = {},
+		-- the defenders this player brings into a run (Config.Loadout): a list of tower ids, nil until they pick
+		-- (then it is filled from Config.Loadout.Default)
+		Loadout = nil,
+		LoadoutTold = nil, -- true once the "a run takes 5 defenders" line was shown (GameService.StartRun)
 		UnitPity = { Legend = 0, Mythic = 0 },
 		Scrolls = Units.WelcomeScrolls,
 		Crests = 0,
@@ -266,6 +270,9 @@ local function publish(player)
 	player:SetAttribute("MythicBest", p.MythicBest or 0)
 	player:SetAttribute("FirstWinReady", p.FirstWinDay ~= Config.Today())
 	player:SetAttribute("Cleared", HttpService:JSONEncode(p.Cleared or {}))
+	-- the build bar's cards (Config.LoadoutOf): the saved picks that are unlocked, filled up from the default order
+	player:SetAttribute("Loadout", table.concat(Config.LoadoutFor(p.Loadout, p.Cleared, p.Owned.Towers), ","))
+	player:SetAttribute("LoadoutPicked", type(p.Loadout) == "table")
 	for _, towerType in Config.TowerOrder do
 		player:SetAttribute("TowerKills" .. towerType, p.TowerKills[towerType] or 0)
 	end

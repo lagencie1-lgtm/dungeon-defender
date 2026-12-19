@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l2",
+ "label": "tripo",
+ "tris": 19922,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 9.0,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The anemometer has extra, unevenly spaced cups and overlapping arms, making the wind symbol look tangled. Rebuild it with four identical hollow cups on evenly spaced arms around a straight spindle.",
+  "The teal ribbons form bulky closed loops in side views, hiding the upper tower and losing the painting's flowing silhouette. Remove the rear connections and sculpt two thinner, freely curling tails with visible gold edging.",
+  "The gold reads as dull tan and the carved faces lose contrast at phone size. Restore saturated amber gold with bright painted bevel highlights, deepen the eye sockets and mouth interiors, and brighten the cheeks and eye whites.",
+  "The wind spinner has six irregularly oriented cups instead of four, creating a confusing silhouette from above. Rebuild it with four equally spaced arms and consistently oriented hollow cups.",
+  "The teal scarf forms bulky closed loops on both sides, losing the painting's flowing ribbon silhouette. Remove the rear connections and sculpt two thinner, tapered, independently curling tails.",
+  "The gold bands and spinner look like dull orange clay, while the wood lacks the painting's rich contrast. Paint saturated golden highlights, darker amber recesses and deeper reddish-brown wood shadows to separate the materials at phone size."
+ ],
+ "kit": "KIT tripo tris 19922 texture (4096, 4096) scale 6.5 size (3.568, 3.68, 6.5)",
+ "keep": true
+}

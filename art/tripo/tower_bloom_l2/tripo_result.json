@@ -1,0 +1,26 @@
+{
+ "id": "tower_bloom_l2",
+ "label": "tripo",
+ "tris": 19372,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.7,
+   "shape": 7.7,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "Both flower mouths resemble puckered human lips, weakening the poison-spitter identity. Resculpt them into flared organic nozzles with deeper openings and brighter, translucent venom drops.",
+  "The petals look angular and loosely layered, losing the painting's tightly wrapped, sweeping silhouette. Round their edges, increase overlap and sharpen the curled tips.",
+  "The palette is washed out, with dusty pink petals, mustard foliage and dull gold. Restore saturated violet-magenta petals, fresh lime-green foliage, warm golden highlights and stronger painted shadow gradients.",
+  "The petals are washed-out pink with broad, pale highlights. Restore the saturated magenta, deep violet recesses and sharp painted edge highlights of the concept.",
+  "The lower bloom overlaps the foliage and nearly disappears behind the larger bloom from several angles. Extend its stem outward and slightly upward to preserve a distinct two-headed silhouette.",
+  "The poison droplets and mouths blend into the yellow-olive foliage. Push them toward vivid acidic lime, deepen the mouth cavities and add bright white droplet glints so the poison attack reads immediately on phones."
+ ],
+ "kit": "KIT tripo tris 19372 texture (4096, 4096) scale 6.5 size (3.569, 3.864, 6.5)",
+ "keep": true
+}

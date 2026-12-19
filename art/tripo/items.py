@@ -62,6 +62,129 @@ for level, (size, base, glow, more, h) in enumerate([
         " Same hand-painted look, palette and building materials as the game's other towers (stone, dark wood, "
         "brass, cream).", style_refs=[os.path.join(REF, "tower_storm_l2.png"), os.path.join(REF, "tower_ranger_l2.png")])
 
+# --- the loadout batch (Lemp 2026-12-18: "add a lot of towers ... income towers ... keep the styling fit to our goblin
+# tower defense game"): five new defenders, three levels each; (what it is, design per level, height in studs) ---
+NEW_TOWERS = {
+    "well": ("the Mana Well, a defender that makes mana instead of attacking", [
+        ("a small round fieldstone well with a plain dark-wood crossbeam on two posts and a brass bucket on a rope, "
+         "filled to the brim with softly glowing violet mana water", 5.5),
+        ("a wider fieldstone well with a little shingled roof on two carved posts and a brass crank wheel; the violet "
+         "mana water glows brighter and three chunky violet crystals grow from the rim", 6.5),
+        ("a grand well: an octagonal cut-stone basin with brass rune bands, a pointed shingled roof with a brass "
+         "finial, one big glowing violet mana orb resting in a brass cradle over the water, and chunky violet crystals "
+         "around the base", 8.0)]),
+    "drum": ("the War Drum, a defender that makes the defenders near it shoot faster", [
+        ("one big kettle war drum of dark wood with a cream hide skin and brass rivets on a low wooden trestle, two "
+         "thick drumsticks lying on the skin, one small red pennant on a short pole behind it", 5.0),
+        ("a bigger war drum on a square stone and timber platform, with two red banners on poles at its back corners "
+         "and brass bands round the drum", 6.0),
+        ("a huge war drum on a round cut-stone dais under a carved dark-wood arch; two big curled brass war horns are "
+         "mounted on the arch and two long red banners hang from it", 7.5)]),
+    "catapult": ("the Boulder Catapult, a siege defender that lobs boulders a long way", [
+        ("a small wooden catapult bolted onto a square fieldstone footing: a stout timber frame, one throwing arm "
+         "pulled back with a round grey boulder in its wooden scoop, rope windings and brass caps", 7.0),
+        ("a sturdier catapult on a cut-stone footing with an iron-bound frame, a thick throwing arm with a brass "
+         "bound scoop holding a big boulder, and a neat stack of three boulders beside it", 8.0),
+        ("a mighty counterweight trebuchet on a wide stone bastion: a tall timber A-frame with brass fittings, a "
+         "heavy stone counterweight box, a long arm with a big boulder in its sling cup, and a boulder stack", 9.5)]),
+    "bloom": ("the Venom Bloom, a plant defender that spits poison", [
+        ("one fat closed bulb flower, purple outside with a bright green puckered mouth, on a thick green stalk with "
+         "two broad leaves, growing out of a round dark-wood planter tub with brass bands", 5.0),
+        ("a taller plant with two bulb heads on curling stalks, bright green drops on their mouths, broad leaves and "
+         "curled vines, in a bigger carved planter that stands on a ring of fieldstones", 6.5),
+        ("a towering plant with three bulb heads, the middle one opened like a star round a glowing green sac, thick "
+         "thorny vines wrapped round a stone and brass planter, and a few chunky spotted mushrooms at its foot", 8.5)]),
+    "sower": ("the Thorn Sower, a defender that throws piles of thorns onto the road", [
+        ("a wooden seed thrower: a stout barrel hopper with brass bands on a fieldstone footing, with one short "
+         "wooden throwing arm ending in a scoop heaped with dark green spiky bramble balls", 5.5),
+        ("a bigger barrel hopper wrapped in thorny bramble vines, with two throwing arms and scoops of bramble balls, "
+         "on a cut-stone footing", 6.5),
+        ("a tall dark-wood silo hopper with big brass gears and a three-armed thrower on top, each arm with a scoop "
+         "of bramble balls, overgrown with thick thorn vines and a few red rose-hip berries", 8.0)]),
+    # the second batch (2026-12-18): beam, wind, swarm and road guards
+    "prism": ("the Sun Prism, a defender that burns one monster with a sunbeam that keeps getting stronger", [
+        ("one big cut crystal prism, clear with a warm golden core, held upright in a brass ring on top of a short "
+         "round fieldstone pillar with dark-wood bracing", 6.0),
+        ("a taller cut-stone pillar with a bigger golden crystal prism in a brass gimbal ring, and two small "
+         "polished brass mirror dishes on arms that point at the prism", 7.0),
+        ("a tall stone and brass sun tower: a great golden crystal prism in a double brass ring at the top, three "
+         "polished brass mirror dishes round it, and bands of sun-gold runes down the cut-stone shaft", 8.5)]),
+    "gale": ("the Gale Totem, a defender that blows monsters back along the road with gusts of wind", [
+        ("a stout carved dark-wood totem pole with one big friendly wind-spirit face with puffed cheeks and a round "
+         "blowing mouth, brass bands and a small brass weather vane on top, on a round fieldstone footing", 5.5),
+        ("a taller totem pole with two stacked carved wind faces, teal cloth streamers tied under a brass weather "
+         "vane with four little wind cups, on a cut-stone footing", 6.5),
+        ("a tall totem of three stacked carved wind faces on a round cut-stone dais, with a pair of carved wooden "
+         "wings at its shoulders, a big brass wind wheel on top and long teal streamers", 8.0)]),
+    "hive": ("the Hornet Hive, a defender whose hornet swarm chases flying monsters first", [
+        ("one big round papery hornet hive with a dark round entrance hole, striped in honey amber and cream, "
+         "hanging from a dark-wood post with a crossbeam on a fieldstone footing", 5.5),
+        ("two round hornet hives hanging from a sturdier timber frame with brass caps and a little shingled roof, "
+         "amber honey dripping from the lower one, on a cut-stone footing", 6.5),
+        ("a hive tower: three large round hornet hives stacked round a thick tree-trunk post with brass bands, a "
+         "pointed shingled roof on top, golden honeycomb plates between the hives and a warm amber glow in the "
+         "entrance holes", 8.0)]),
+    "guard": ("the Guard Post, a defender whose guards stand on the road and hold monsters back", [
+        ("a small wooden sentry box with a pointed shingled roof and a red pennant, with a spear rack holding two "
+         "spears and one round wooden shield with a brass boss leaning against it, on a fieldstone footing", 5.5),
+        ("a sentry hut with a small railed lookout platform on its roof, two red banners, a brass bell under the "
+         "eaves and a rack of spears and round shields, on a cut-stone footing", 6.5),
+        ("a little stone guardhouse with a dark-wood upper floor and a crenellated top, a curled brass horn on the "
+         "roof, two long red banners down its front and a rack of shields and spears beside the door", 8.0)]),
+}
+# (2026-12-19, the Astra picture check in the game: these five looks scored lowest, 16 to 19 of 40 against 22.9 for
+# the older defenders. They had drifted from their button icon: orange and gold all over, and the part that says what
+# the defender is too small. Remade from these designs, with the icon as the last reference picture.)
+REMAKES = {
+    "tower_gale_l1": "a stout carved totem pole of DARK chocolate-brown wood with ONE oversized friendly wind-spirit "
+        "face filling most of it: big puffed CREAM-WHITE cheeks, cream curled eyebrows and moustache, closed smiling "
+        "eyes, a round blowing mouth, and two big pointed carved ears like little wings. Two thick solid TURQUOISE "
+        "wind curls, carved like chunky ribbons, wrap tightly round the pole and end in a big spiral at the mouth "
+        "(solid and attached to the pole, not floating). Brass bands with rivets, a chunky brass weather vane with an "
+        "arrow on top, on a low round fieldstone footing",
+    "tower_gale_l3": "a tall grand totem of DARK chocolate-brown wood: on top ONE oversized wind-spirit head, wider "
+        "than the pole, with big puffed CREAM-WHITE cheeks, cream curled eyebrows and moustache, a round blowing "
+        "mouth and two big carved wooden wings spread at its sides; below it two smaller carved cream-cheeked wind "
+        "faces. One very thick solid TURQUOISE wind ribbon spirals round the whole pole from the footing to the big "
+        "mouth and ends in a large curl (solid and attached, not floating). Brass bands, a big brass wind wheel on "
+        "top, two short teal cloth streamers, on a round cut-stone dais",
+    "tower_hive_l3": "a hornet hive tower: a sturdy DARK-wood gallows frame of a thick post and two crossbeams with "
+        "brass caps and rope windings, on a round cut-stone dais. From it hangs ONE oversized round papery hive, "
+        "striped CREAM and honey gold, with a big dark round entrance hole, clearly the biggest shape of the whole "
+        "tower; two smaller cream-and-gold hives hang beside and below it. Three big chunky hornets with bold BLACK "
+        "and YELLOW stripes and pale wings sit on the hives (attached to them, as large as a hive's entrance hole). "
+        "A few golden honeycomb plates on the post; only a very small shingled cap on the post's top",
+    "tower_sower_l3": "a thorn thrower: a wide stout DARK-wood barrel hopper with broad brass bands on a round "
+        "cut-stone footing, wrapped in a few thick green thorn vines. Out of its top rises ONE huge wooden throwing "
+        "arm, raised diagonally high above the barrel, ending in an oversized round wooden scoop heaped with big "
+        "BRIGHT leaf-green spiky bramble balls; one smaller second arm with a scoop of bramble balls on the other "
+        "side, and three big bright green spiky bramble balls lying at the barrel's foot. Simple clean shapes, no "
+        "gears, the big raised scoop is the first thing you see",
+    "tower_guard_l3": "a tall wooden guardhouse, the big grown-up version of a sentry box: a DARK timber frame with "
+        "cream plank walls and cross-braces on a low cut-stone base, an open lookout window, and a big steep peaked "
+        "roof of bright RED shingles with a large waving RED flag on a pole at its tip. On the front wall hangs ONE "
+        "very large round shield, red and white quarters with a brass boss and brass rim; a rack with three tall "
+        "spears and two smaller round red-and-white shields stands beside the door. A small brass bell under the "
+        "eaves. No stone tower, no battlements: the red roof, the flag and the big shield are what you see first",
+}
+for kind, (what, levels) in NEW_TOWERS.items():
+    for level, (design, h) in enumerate(levels, start=1):
+        id = f"tower_{kind}_l{level}"
+        remake = REMAKES.get(id)
+        add(id, group="loadout", kind="tower", height=h, new=True,
+            what=f"{what}, level {level} of 3",
+            brief=(remake or design) + ". One solid building on its own footing, no people. Same hand-painted look "
+            "and building materials as the game's other towers (fieldstone, dark wood, brass, cream)."
+            + (" The last picture is this defender's button icon: the model must be clearly that same thing, with the "
+               "icon's colours (dark wood, cream, its one accent colour), bigger and richer for a higher level. Do "
+               "not paint it orange or golden all over." if remake else
+               " The last picture is this same tower at level 1: this is its upgraded form, so keep its shapes, "
+               "colours and materials and make it clearly bigger and richer." if level > 1 else ""),
+            # (levels 2 and 3 see the level 1 painting, so the three read as one tower growing; a remake sees its icon)
+            style_refs=[os.path.join(REF, "tower_storm_l2.png"), os.path.join(REF, "tower_ranger_l2.png")]
+            + ([os.path.join(ROOT, "art", "tripo", id, "icon_ref.png")] if remake else
+               [os.path.join(ROOT, "art", "tripo", f"tower_{kind}_l1", "hero.png")] if level > 1 else []))
+
 # --- pets (remakes of the batch2 paintings) ---
 for pet in ("babydragon", "crystalowl", "emberfox", "glowbug", "leafling", "minigolem", "mosskitten", "phoenix",
             "slimey", "starunicorn", "stonepup", "voiddrake"):
@@ -141,6 +264,18 @@ for id, what, brief, rig, h in [
 ]:
     add(id, group="monster", kind="monster", what=what, brief=brief, rig=rig, height=h, new=True,
         style_refs=MONSTER_STYLE)
+
+# --- the Guard Post's guard (2026-12-18, the second loadout batch): the figure that stands on the road and holds a
+# monster. One static model, no rig: TowerService moves the whole figure (guardFigure / guardPose). ---
+add("guard_post_guard", group="loadout", kind="figure", what="a town guard of the Guard Post defender, a friendly human "
+    "soldier who blocks the road with shield and spear",
+    brief="A stocky friendly human town guard (not a monster): a round steel kettle helmet with a brass rim, a warm red "
+    "padded tabard over a chainmail shirt, a brown leather belt with a brass buckle, sturdy brown boots, a determined "
+    "but kind face. A round wooden shield with a brass boss and rim is strapped to his LEFT forearm, held at his side; "
+    "his RIGHT HAND holds a spear upright, its butt on the ground beside his right foot, its steel tip above his "
+    "head. Chunky kid-friendly proportions like the ranger archer in the style picture: big head, short strong legs. "
+    "Full body, standing straight and firm facing the viewer, feet on the ground; nothing held in front of the body.",
+    height=3.6, new=True, style_refs=[os.path.join(REF, "archer", "ranger_archer.png"), os.path.join(REF, "tower_ranger_l2.png")])
 
 # --- Outpost blacksmith (Lemp 2026-12-15, card: "Tripo smith plus dummy"): the forge keeper at the anvil, beside the
 # Forge station. HubLayout.Smith places him once Art.Models.keep_smith has an id (nothing shows until then). ---

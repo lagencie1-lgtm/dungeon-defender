@@ -14,7 +14,7 @@ local FUNCTIONS = { "GearSet", "AutoSalvage", "PlaceTower", "UpgradeTower", "Sel
 	"EquipGear", "UpgradeGear", "SalvageGear", "GetInventory", "SelectHero", "SpendPoint", "ResetPoints",
 	"ClaimQuest", "GetQuests", "Rebirth", "SpendAscension", "RedeemCode", "BuySkin", "EquipSkin", "ClaimSeason", "GetSeason", "ClaimAtlas", "GetAtlas", "GetRanked",
 	"HatchEgg", "EquipPet", "EvolvePet", "ReleasePet", "GetPets", "GetLookPreview", "FusePet", "FuseAllPets", "BuyPetWithDust",
-	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "GetUnits", "GuildAction" }
+	"TradeAction", "ClaimBook", "ClaimQuestBonus", "RerollGear", "PickReroll", "SummonUnits", "BuyUnit", "SetSquad", "SetLoadout", "GetUnits", "GuildAction" }
 
 -- (added on their own lines, so the lists above stay as other branches edit them)
 table.insert(FUNCTIONS, "GetRaid") -- the Raid of the Week screen (RaidService)

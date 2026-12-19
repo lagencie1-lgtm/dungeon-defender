@@ -1,0 +1,26 @@
+{
+ "id": "tower_sower_l1",
+ "label": "tripo",
+ "tris": 19904,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 7.7,
+   "shape": 8.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The throwing arm is foreshortened at the gameplay angle and disappears behind the barrel from several sides. Raise the scoop and lengthen the arm by 15% for a stronger silhouette.",
+  "The thorn balls are too yellow-green and their spikes blend into the foliage. Restore the deep olive bodies, enlarge the pale golden spikes and increase contrast between them.",
+  "The gold bands look like dull orange leather and the stone base looks washed out. Add brighter painted gold edge highlights, deeper contact shadows and warmer sandstone midtones.",
+  "The throwing arm visually merges with the barrel from several angles, weakening the catapult silhouette. Lengthen the arm by 15% and raise the scoop slightly to create clear negative space.",
+  "The thorn balls are too yellow, and their spikes blend into their bodies. Darken the foliage to olive green and enlarge the contrasting golden spikes by 25% for phone readability.",
+  "The brass looks dull and the stone looks pale pink compared with the painting. Restore saturated amber-gold bands, brighter painted edge highlights and warmer sandstone tones with deeper contact shadows."
+ ],
+ "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 5.6792 size (4.545, 5.679, 5.5)",
+ "keep": true
+}

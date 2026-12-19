@@ -485,6 +485,16 @@ Art.Models = {
 	tower_prism_l1 = "77740294444712",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_prism_l2 = "140516313226169",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 	tower_prism_l3 = "85795859465429",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_gale_l1 = "131710503497701",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_gale_l2 = "106390673300353",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_gale_l3 = "112489522099451",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_hive_l1 = "114634337680365",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_hive_l2 = "117002588258125",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_hive_l3 = "130353298593356",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_guard_l1 = "123112901466862",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_guard_l2 = "120012216564961",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	tower_guard_l3 = "124678336437171",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
+	guard_post_guard = "114407778773850",   -- (2026-12-08: the Tripo model, art/tripo/game_ids.json)
 }
 
 -- painted textures (Decal ids, resolved like the icons into ReplicatedStorage.ArtImages):
@@ -970,6 +980,16 @@ Art.Textures = {
 	paint_tower_prism_l1 = "70383431466969",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_prism_l2 = "125640285907842",   -- (2026-12-08: the Tripo model's paint)
 	paint_tower_prism_l3 = "88997231247918",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_gale_l1 = "124326942843846",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_gale_l2 = "105940682852733",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_gale_l3 = "76709708062312",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_hive_l1 = "81868235782851",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_hive_l2 = "79270598704204",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_hive_l3 = "129132812067513",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_guard_l1 = "81982144860793",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_guard_l2 = "86615616177372",   -- (2026-12-08: the Tripo model's paint)
+	paint_tower_guard_l3 = "86438270738337",   -- (2026-12-08: the Tripo model's paint)
+	paint_guard_post_guard = "79974494519823",   -- (2026-12-08: the Tripo model's paint)
 }
 
 -- the image for an icon name (filled in by ArtService once loaded), or nil

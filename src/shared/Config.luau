@@ -1078,7 +1078,7 @@ Config.Towers.SunPrism = {
 -- Cyclone: a harder push more often, and the pushed are slowed. Downdraft: flyers stay down long and take
 -- FlyerDamage as they hit the ground.
 Config.Towers.GaleTotem = {
-	DisplayName = "Gale Totem", StandIn = true,
+	DisplayName = "Gale Totem",
 	Description = "Blows monsters back along the road and pulls flyers to the ground",
 	Cost = 150,
 	UnlockMap = "StormspireCliffs", UnlockDifficulty = "Hard",
@@ -1101,7 +1101,7 @@ Config.Grounded = { Height = 0.6 } -- studs over the road a flyer hangs while a 
 -- they share.
 -- Great Swarm: many more hornets. Giant Hornets: few big ones whose sting slows and wrecks flyers.
 Config.Towers.HornetHive = {
-	DisplayName = "Hornet Hive", StandIn = true,
+	DisplayName = "Hornet Hive",
 	Description = "A swarm that chases flyers first. Each hornet stings its own monster",
 	Cost = 120,
 	UnlockMap = "CrystalCaves", UnlockDifficulty = "Hard",
@@ -1124,7 +1124,7 @@ Config.Towers.HornetHive = {
 -- held once per post; bosses and flyers walk through.
 -- Shield Wall: more guards who hold much longer. Spear Guard: the hold hurts a lot and ignores armor.
 Config.Towers.GuardPost = {
-	DisplayName = "Guard Post", StandIn = true,
+	DisplayName = "Guard Post",
 	Description = "Guards stand on the road. Each one stops a monster and fights it",
 	Cost = 150,
 	UnlockMap = "SunkenCrypt", UnlockDifficulty = "Hard",
@@ -1141,7 +1141,7 @@ Config.Towers.GuardPost = {
 			Color = Color3.fromRGB(210, 120, 90), Damage = 48, ArmorPierce = true },
 	},
 }
-Config.Guard = { Reach = 3.0, Spacing = 3.4, Tick = 0.5 } -- studs to grab; studs between guards along the road; seconds between hurts
+Config.Guard = { Reach = 3.0, Spacing = 3.4, Tick = 0.5, Height = 4.2 } -- studs to grab; studs between guards along the road; seconds between hurts; the painted guard's height with his spear
 -- how many of one defender a single player may have standing (the Mana Well: income must stay a choice, not a wall of wells)
 Config.TowerLimit = { ManaWell = 2 }
 -- Which goblin a defender shoots (2026-11-30, Lemp's roadmap: a Target button on the defender panel).

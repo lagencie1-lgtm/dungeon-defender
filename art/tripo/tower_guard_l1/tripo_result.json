@@ -1,0 +1,26 @@
+{
+ "id": "tower_guard_l1",
+ "label": "tripo",
+ "tris": 19228,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "framing": 5.3,
+   "shape": 6.7,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The oversized circular roof obscures the guard booth from the game camera. Reduce its diameter and restore the concept's angular roof silhouette.",
+  "The defensive identity is too weak at phone size. Add the missing second spear, enlarge both spearheads and increase the shield's prominence.",
+  "The materials look dull and muddy compared with the painting. Deepen the roof's vermilion red, brighten the gold fittings and strengthen the painted edge highlights on wood and stone.",
+  "Excessive empty space above the tower makes it too small on phones. Increase its projected size and center the silhouette.",
+  "The circular roof loses the distinctive square, angular silhouette of the concept. Rebuild it with four defined slopes and pronounced corners.",
+  "The missing second spear and subdued gold details weaken its military identity. Restore the spear pair and brighten the shield rim and metal fittings."
+ ],
+ "kit": "KIT tripo tris 19228 texture (4096, 4096) scale 5.5 size (3.387, 3.566, 5.5)",
+ "keep": true
+}

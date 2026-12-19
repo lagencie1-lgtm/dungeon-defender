@@ -1,0 +1,26 @@
+{
+ "id": "tower_hive_l1",
+ "label": "tripo",
+ "tris": 19808,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 7.0,
+   "shape": 8.0,
+   "colour": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The hive opening sits too low and is partially obscured from the gameplay camera. Raise it and angle it toward the camera for immediate recognition.",
+  "The honey-gold palette looks washed out and plastic-like. Restore saturated amber, deeper orange shadows and brighter hand-painted gold highlights.",
+  "The hive hangs too close to the stone base, weakening its suspended silhouette. Raise it slightly and restore a clear gap beneath it.",
+  "The hive entrance becomes too small and visually shallow at the gameplay angle. Enlarge it by 20% and deepen its interior shadows.",
+  "The elevated camera compresses the gap between hive and pedestal, weakening the hanging silhouette. Raise the hive slightly to restore visible clearance.",
+  "Materials look washed out and lack the painting's richness. Deepen the timber browns, strengthen the amber gradients and sharpen the golden metal highlights."
+ ],
+ "kit": "KIT tripo tris 19808 texture (4096, 4096) scale 5.5 size (2.861, 3.968, 5.5)",
+ "keep": true
+}

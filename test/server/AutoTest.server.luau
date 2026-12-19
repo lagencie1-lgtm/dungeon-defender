@@ -1689,10 +1689,11 @@ do
 			for mapId in Config.Maps do
 				all[mapId] = { Hard = true, Insane = true }
 			end
-			local hidden = 0
+			local hidden, standIn = 0, nil
 			for towerType, info in Config.Towers do
 				if info.StandIn then
 					hidden += 1
+					standIn = towerType
 					assert(not Config.TowerShown(towerType), towerType .. " is shown without its art")
 					assert(not Config.TowerUnlocked(towerType, all, {}), towerType .. " can be unlocked without its art")
 					assert(not Config.TowerOnMap(towerType, "CursedForest"), towerType .. " can be built without its art")
@@ -1702,8 +1703,11 @@ do
 				assert(not Config.Towers[towerType].StandIn, towerType .. " is in a live loadout without its art")
 			end
 			assert(#Config.LoadoutFor(nil, {}, {}) >= 4, "a new player's live loadout is too small")
-			local placed = TowerService.Place(player, "GaleTotem", Vector3.new(0, 0, 0))
-			assert(not placed, "a stand-in defender was built in the live game")
+			-- (2026-12-19: every defender has its art, so there may be no stand-in to try)
+			if standIn then
+				local placed = TowerService.Place(player, standIn, Vector3.new(0, 0, 0))
+				assert(not placed, "a stand-in defender was built in the live game")
+			end
 			log("stand-ins hidden live:", hidden, "live loadout of a new player:", table.concat(Config.LoadoutFor(nil, {}, {}), ","))
 		end)
 		ReplicatedStorage:SetAttribute("StandIns", on)

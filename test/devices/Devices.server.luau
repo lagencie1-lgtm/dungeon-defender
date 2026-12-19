@@ -145,7 +145,13 @@ local ok, err = pcall(function()
 		for _, m in workspace.Towers:GetChildren() do
 			TowerService.Sell(player, m)
 		end
-		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" } } do
+		-- (the hero crosses to the other side of the building ground once: the camera keeps its direction, so from
+		-- here the defender stands beyond the hero, whole in the picture, instead of cut off at the bottom edge)
+		do
+			local p = rootPart.Position
+			rootPart.CFrame = CFrame.new(2 * spot.X - p.X, p.Y, 2 * spot.Z - p.Z)
+		end
+		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" }, { "GaleTotem", "Gale" }, { "HornetHive", "Hive" }, { "GuardPost", "Guard" } } do
 			State.Set("Gold", 50000)
 			profile.Owned.Towers[entry[1]] = true -- (most of them unlock on later maps)
 			local model, at = buildAt(entry[1], spot)

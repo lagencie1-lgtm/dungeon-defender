@@ -1,0 +1,26 @@
+{
+ "id": "tower_hive_l3",
+ "label": "tripo",
+ "tris": 19652,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 7.3,
+   "shape": 6.7,
+   "colour": 6.3
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "An extra hive creates a crowded, ambiguous silhouette from rear angles. Keep exactly three hives at distinct heights.",
+  "The oversized roof dominates the elevated game camera and obscures structural details. Reduce its diameter by 10\u201315% and elongate the hive bodies slightly.",
+  "The materials look pale and chalky compared with the painting. Deepen the amber and terracotta colours, enrich the golden metal highlights and darken the hive entrances.",
+  "A fourth hive appears from rear angles, compromising the distinctive three-hive silhouette. Remove it and preserve the staggered arrangement.",
+  "The steep camera angle exaggerates the roof and reduces the visibility of the hive entrances. Tilt the entrances upward by 10\u201315 degrees and reduce the roof diameter slightly.",
+  "The materials look washed out compared with the painting. Deepen the amber-orange hive colours, enrich the red roof and strengthen the golden highlights and dark wood contrast."
+ ],
+ "kit": "KIT tripo tris 19652 texture (4096, 4096) scale 8.0 size (4.529, 4.818, 8.0)",
+ "keep": true
+}

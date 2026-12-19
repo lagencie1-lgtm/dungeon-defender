@@ -1,0 +1,26 @@
+{
+ "id": "tower_hive_l2",
+ "label": "tripo",
+ "tris": 19266,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 7.0,
+   "shape": 8.3,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The tower occupies too little screen space. Increase its rendered scale by 20% while keeping the entire base and roof visible.",
+  "The steep camera angle visually compresses the hive entrances, weakening its identity. Enlarge both openings and tilt them slightly upward for better gameplay readability.",
+  "The honey, brass and roof tiles look dull and chalky. Restore richer amber tones, stronger gold highlights and deeper terracotta shadows.",
+  "The roof dominates from the game camera and partially obscures the smaller hive. Reduce its diameter by 10-15% and increase the vertical separation between roof and hives.",
+  "The hive entrances and honey drip lose definition at phone size. Enlarge both entrances, strengthen their golden rims and exaggerate the glossy honey droplet.",
+  "The materials look muted and slightly plastic. Restore richer amber honey, deeper reddish-brown wood, brighter gold fittings and stronger hand-painted highlights along the edges."
+ ],
+ "kit": "KIT tripo tris 19266 texture (4096, 4096) scale 6.5 size (3.265, 4.518, 6.5)",
+ "keep": true
+}

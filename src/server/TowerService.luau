@@ -425,6 +425,25 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_prism_l2", Height = 7.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 6.30, 0), Light = Vector3.new(0, 6.30, 0) },
 		{ Name = "tower_prism_l3", Height = 8.50, Mark = Vector3.new(-4.05, -0.20, 0.48), Muzzle = Vector3.new(0, 7.65, 0), Light = Vector3.new(0, 7.65, 0) },
 	},
+	-- (2026-12-19) the Gale Totem's and the Hornet Hive's Tripo looks (heights from their briefs, 3.5 to 4.8 studs
+	-- wide). The totem's gust starts at its foot, so its Muzzle is only where labels sit. The hive's Muzzle is a
+	-- hive's entrance hole, where the stings leave (level 1 and 2: the big hanging hive; level 3: the front hive).
+	GaleTotem = {
+		{ Name = "tower_gale_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 4.95, 0) },
+		{ Name = "tower_gale_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 5.85, 0) },
+		{ Name = "tower_gale_l3", Height = 8.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 7.20, 0) },
+	},
+	HornetHive = {
+		{ Name = "tower_hive_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-0.70, 2.40, -1.10) },
+		{ Name = "tower_hive_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-1.10, 2.50, -0.90) },
+		{ Name = "tower_hive_l3", Height = 8.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 3.60, -1.20) },
+	},
+	-- the Guard Post's Tripo looks (3.6 to 5.6 studs wide); its guards are their own model (guardFigure)
+	GuardPost = {
+		{ Name = "tower_guard_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 4.95, 0) },
+		{ Name = "tower_guard_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 5.85, 0) },
+		{ Name = "tower_guard_l3", Height = 8.00, Mark = Vector3.new(-3.83, -0.20, 0.46), Muzzle = Vector3.new(0, 7.20, 0) },
+	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
 	Barricade = {
@@ -615,6 +634,9 @@ local STAND_IN = {
 	VenomBloom = { body = Color3.fromRGB(125, 80, 50), top = Color3.fromRGB(110, 150, 60), weapon = Color3.fromRGB(170, 80, 200), taper = 0.6 },
 	ThornSower = { body = Color3.fromRGB(205, 185, 150), top = Color3.fromRGB(135, 80, 45), weapon = Color3.fromRGB(110, 140, 60), taper = 0.75 },
 	SunPrism = { body = Color3.fromRGB(215, 190, 160), top = Color3.fromRGB(215, 165, 60), weapon = Color3.fromRGB(255, 215, 90), taper = 0.6 },
+	GaleTotem = { body = Color3.fromRGB(150, 80, 50), top = Color3.fromRGB(215, 165, 60), weapon = Color3.fromRGB(90, 190, 180), taper = 0.6 },
+	HornetHive = { body = Color3.fromRGB(125, 75, 45), top = Color3.fromRGB(190, 70, 50), weapon = Color3.fromRGB(240, 170, 60), taper = 0.8 },
+	GuardPost = { body = Color3.fromRGB(205, 185, 150), top = Color3.fromRGB(125, 75, 45), weapon = Color3.fromRGB(190, 50, 45), taper = 0.85 },
 }
 
 local function setStandIn(model, towerType, at, height)
@@ -1958,8 +1980,27 @@ clearGuards = function(t)
 	t.guards = nil
 end
 
--- a guard, part-built until the painted one is made: legs, a body in the post's colour, a head, a shield and a spear
+-- a guard: the painted figure (art/tripo/guard_post_guard, one static mesh; guardPose moves the whole figure), feet on
+-- `at`, facing where `at` looks. While that model is loading or failed to load: a part-built one, legs, a body in the
+-- post's colour, a head, a shield and a spear.
 local function guardFigure(at, color)
+	local template = ArtService.Model("guard_post_guard")
+	if template then
+		local painted = template:Clone()
+		painted.Name = "Guard"
+		local _, size = painted:GetBoundingBox()
+		painted:ScaleTo(painted:GetScale() * Config.Guard.Height / size.Y)
+		local box, newSize = painted:GetBoundingBox()
+		local feet = CFrame.new(box.Position - Vector3.new(0, newSize.Y / 2, 0))
+		painted:PivotTo(at * feet:Inverse() * painted:GetPivot())
+		for _, p in painted:GetDescendants() do
+			if p:IsA("BasePart") then
+				p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+			end
+		end
+		painted.Parent = workspace:FindFirstChild("Effects") or workspace
+		return painted
+	end
 	local figure = Instance.new("Model")
 	figure.Name = "Guard"
 	local function part(name, size, cf, partColor, material, shape)

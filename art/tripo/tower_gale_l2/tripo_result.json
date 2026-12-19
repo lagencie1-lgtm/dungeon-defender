@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l2",
+ "label": "tripo",
+ "tris": 19922,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 7.3,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The wind rotor has irregular, crowded cups. Rebuild it with four evenly spaced arms and consistent, clearly defined bowls.",
+  "The scarf forms bulky loops that obscure the upper face from several angles. Restore two thinner, flowing tails with distinct curled tips.",
+  "The gold looks like dull beige plastic. Restore saturated golden-orange tones, painted edge highlights and deeper amber shadows.",
+  "The wind rotor looks tangled from several angles. Use four evenly spaced cups with consistent orientation and clean silhouettes.",
+  "The scarf forms awkward oversized loops in side views. Reshape it into two flowing, tapered cloth tails.",
+  "The gold looks like dull beige plastic and the wood lacks contrast. Enrich the golden highlights, deepen the reddish wood shadows and strengthen the turquoise saturation."
+ ],
+ "kit": "KIT tripo tris 19922 texture (4096, 4096) scale 6.5 size (3.568, 3.68, 6.5)",
+ "keep": true
+}

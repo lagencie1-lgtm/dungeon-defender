@@ -88,3 +88,13 @@
 | tower_prism_l1 | tripo | 19346 | 7.0 / 5.7 / 8.0 / 5.0 | - | yes |
 | tower_prism_l2 | tripo | 19844 | 7.0 / 6.7 / 8.0 / 5.7 | - | yes |
 | tower_prism_l3 | tripo | 19832 | 7.0 / 6.7 / 7.3 / 5.3 | - | yes |
+| tower_gale_l1 | tripo | 19550 | 7.3 / 6.7 / 8.0 / 6.7 | - | yes |
+| tower_hive_l1 | tripo | 19808 | 7.3 / 7.0 / 8.0 / 6.3 | - | yes |
+| tower_gale_l2 | tripo | 19922 | 7.7 / 7.3 / 7.0 / 7.0 | - | yes |
+| tower_hive_l2 | tripo | 19266 | 7.3 / 7.0 / 8.3 / 6.7 | - | yes |
+| tower_gale_l3 | tripo | 19926 | 7.3 / 6.7 / 8.0 / 6.7 | - | yes |
+| tower_hive_l3 | tripo | 19652 | 7.3 / 7.3 / 6.7 / 6.3 | - | yes |
+| tower_guard_l1 | tripo | 19228 | 6.7 / 5.3 / 6.7 / 6.7 | - | yes |
+| tower_guard_l2 | tripo | 18824 | 6.7 / 7.0 / 6.3 / 7.0 | - | yes |
+| tower_guard_l3 | tripo | 19022 | 7.3 / 7.3 / 8.0 / 7.0 | - | yes |
+| guard_post_guard | tripo | 19850 | 7.0 / 7.3 / 6.0 / 6.7 | - | yes |

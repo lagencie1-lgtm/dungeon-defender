@@ -1,0 +1,26 @@
+{
+ "id": "guard_post_guard",
+ "label": "tripo",
+ "tris": 19850,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 7.3,
+   "shape": 6.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The shield has duplicated rims and bosses, especially visible from the side. Rebuild it as a single clean wooden shield with one gold rim and central boss.",
+  "The oversized helmet obscures the friendly face from the gameplay camera. Lower the dome, raise the front brim and enlarge the visible eyes.",
+  "The helmet and gold fittings look pale and plasticky. Restore warm bronze shadows, saturated golden highlights and stronger hand-painted material shading.",
+  "The shield appears duplicated from several angles. Replace it with a single wooden shield with one gold rim and central boss.",
+  "The oversized helmet obscures the friendly face from the game camera. Reduce the dome height and raise the front brim to reveal both eyes.",
+  "The helmet and spearhead look like pink clay. Restore the darker bronze-grey metal, warm highlights and stronger material contrast of the painting."
+ ],
+ "kit": "KIT tripo tris 19850 texture (4096, 4096) scale 3.6 size (1.364, 2.283, 3.6)",
+ "keep": true
+}

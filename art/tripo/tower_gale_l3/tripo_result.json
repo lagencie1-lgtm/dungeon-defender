@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l3",
+ "label": "tripo",
+ "tris": 19926,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 6.7,
+   "shape": 8.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Excessive empty space reduces visibility on phones. Enlarge the tower by 15% and center it vertically.",
+  "The wings are chunky and blunt, weakening the airy wind-themed silhouette. Sharpen the feather tips and deepen the curved separations.",
+  "The materials look washed out compared with the concept. Enrich the amber gold, deepen the reddish wood and strengthen hand-painted highlights and shadows.",
+  "Gold appears pale and dull. Use richer golden-orange tones, brighter edge highlights and deeper amber shadows.",
+  "The three carved faces lack definition at phone size. Deepen the mouth cavities and strengthen contrast around the eyes and eyebrows.",
+  "The steep camera angle compresses the wind wheel and obscures the facial expressions. Tilt the model slightly toward the camera and tighten the framing."
+ ],
+ "kit": "KIT tripo tris 19926 texture (4096, 4096) scale 8.0 size (4.184, 4.458, 8.0)",
+ "keep": true
+}

@@ -1,0 +1,26 @@
+{
+ "id": "tower_guard_l3",
+ "label": "tripo",
+ "tris": 19022,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 7.3,
+   "shape": 8.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "The horn and flag lose their distinctive silhouette at the gameplay angle. Enlarge both by 20% and rotate the horn slightly outward.",
+  "The materials look muted and mechanically shaded. Deepen the red, enrich the golden metal and add broader hand-painted highlights to the wood and stone.",
+  "The guard equipment becomes visually insignificant at phone size. Enlarge the shields and spearheads and strengthen their contrast against the stone base.",
+  "The horn and flag lose their distinctive silhouettes at the gameplay angle. Enlarge the horn's spiral and rotate the flag toward the camera.",
+  "The timber gallery becomes a dark, visually cluttered band. Brighten the beams and strengthen their painted edge highlights.",
+  "The stone, banners and brass look muted compared with the concept. Restore warmer sandstone, richer crimson and brighter golden highlights."
+ ],
+ "kit": "KIT tripo tris 19022 texture (4096, 4096) scale 8.0 size (5.34, 5.628, 8.0)",
+ "keep": true
+}

@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l1",
+ "label": "tripo",
+ "tris": 19550,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 6.7,
+   "shape": 8.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.2-sol"
+ ],
+ "flaws": [
+  "Excessive empty space above the tower makes it unnecessarily small on phones. Tighten the framing and increase its screen coverage by 20%.",
+  "The eyes are too recessed and the blowing mouth loses prominence at the gameplay angle. Enlarge both features and deepen their contrast.",
+  "The brass looks dull and the wood muddy compared with the painting. Restore saturated golden highlights, warmer wood tones and stronger painted material definition.",
+  "The steep camera angle obscures the eyes and weakens the blowing expression. Enlarge the eyes and tilt the facial features slightly upward.",
+  "The tower looks too slender and occupies too little screen space. Widen the body by 10% and increase its overall scale by 15%.",
+  "The brass looks dull and beige, while the wood is muddy reddish-brown. Restore saturated golden-orange brass, crisp painted highlights and stronger contrast between the wooden planks."
+ ],
+ "kit": "KIT tripo tris 19550 texture (4096, 4096) scale 5.5 size (3.386, 3.52, 5.5)",
+ "keep": true
+}

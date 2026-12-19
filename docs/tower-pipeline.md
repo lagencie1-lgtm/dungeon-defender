@@ -238,3 +238,16 @@ Lemp 2026-12-19: graphical checks run on Codex `gpt-6.3-astra`, every other Code
 - **Still open, model work:** Astra names the same things on most level 3 looks: they read orange and gold in the
   game's warm light, and the part that says what the defender is stays small (Gale Totem's face and wind curls,
   Hornet Hive's hornets, Guard Post's roof and shield, Thorn Sower's scoop, Venom Bloom's spitting mouth).
+
+### Remake of the five weakest looks (2026-12-19, Lemp "go remake the 5")
+
+Guard Post 3, Gale Totem 1 and 3, Hornet Hive 3 and Thorn Sower 3 were painted again from new designs (`REMAKES` in
+`art/tripo/items.py`): fewer, bigger parts in the colours of the defender's button icon, which is the last style
+picture of the painting (`art/tripo/<id>/icon_ref.png`). Tripo multiview v3.5 on account 2, one try each, Astra
+model judge keep=True for all five. In the game on the phone the five went from a mean of 18.2 to 22.5 of 40, all
+nine new defenders from 21.1 to 22.3 against 22.9 for the older ones (`reviews/defender_frames/remake-before-after.jpg`).
+Hornet Hive 3 stands 9.4 studs tall, not 10.4: the new look is 7.1 wide at 8 studs and has to stay inside 8.4.
+A remake uploads as new assets: take the look's entry out of `art/tripo/game_ids.json` first (`upload` skips names it
+already knows), the old ids stay in Art.luau's "(was ...)" notes.
+The shot camera of the device pass now also wants 12 free studs in front of the lens and logs its direction: one
+pass had put a house roof over the left third of the frame.

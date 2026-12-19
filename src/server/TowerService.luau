@@ -444,7 +444,7 @@ local LEVEL_LOOKS = {
 	ThornSower = {
 		{ Name = "tower_sower_l1", Height = 6.16, Mark = Vector3.new(-3.98, -0.20, 0.48), Muzzle = Vector3.new(-2.44, 5.82, 0.43) },
 		{ Name = "tower_sower_l2", Height = 7.28, Mark = Vector3.new(-4.71, -0.20, 0.56), Muzzle = Vector3.new(2.76, 6.94, 1.27) },
-		{ Name = "tower_sower_l3", Height = 8.96, Mark = Vector3.new(-4.26, -0.20, 0.51), Muzzle = Vector3.new(-2.96, 8.62, 2.20) },
+		{ Name = "tower_sower_l3", Height = 8.96, Mark = Vector3.new(-4.83, -0.20, 0.57), Muzzle = Vector3.new(-0.35, 8.30, 2.00) },
 	},
 	-- (2026-12-18) the Sun Prism's Tripo looks (the second batch; heights from their briefs, 4.5 to 6.1 studs wide).
 	-- Muzzle: the crystal on top, where the beam leaves. Light: the crystal's own small warm glow (the judge read the
@@ -465,7 +465,7 @@ local LEVEL_LOOKS = {
 	HornetHive = {
 		{ Name = "tower_hive_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-0.91, 3.12, -1.43) },
 		{ Name = "tower_hive_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-1.43, 3.25, -1.17) },
-		{ Name = "tower_hive_l3", Height = 10.40, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 4.68, -1.56) },
+		{ Name = "tower_hive_l3", Height = 9.40, Mark = Vector3.new(-5.20, -0.20, 0.62), Muzzle = Vector3.new(-0.30, 4.40, -1.90) },
 	},
 	-- the Guard Post's Tripo looks (3.6 to 5.6 studs wide); its guards are their own model (guardFigure)
 	GuardPost = {

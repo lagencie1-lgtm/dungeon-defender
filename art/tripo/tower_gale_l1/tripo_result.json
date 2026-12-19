@@ -1,12 +1,12 @@
 {
  "id": "tower_gale_l1",
  "label": "tripo",
- "tris": 19550,
+ "tris": 19236,
  "scores": {
   "tripo": {
    "phone": 8.0,
-   "framing": 8.3,
-   "shape": 9.0,
+   "framing": 8.7,
+   "shape": 8.0,
    "colour": 7.0
   }
  },
@@ -14,13 +14,13 @@
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The eyes are too small and deeply recessed at the gameplay angle, weakening the angry expression. Enlarge the visible eye whites by 25% and lift the brows slightly.",
-  "The gold bands and weather vane look like dull orange clay. Increase yellow saturation, deepen the amber shadows and paint sharper pale-gold edge highlights.",
-  "The weather vane is too small and thin to communicate wind reliably on phones. Widen the arrow by 20%, thicken its shaft and enlarge the forked tail.",
-  "The eyes disappear beneath the brows and inflated cheeks at the gameplay angle, weakening the angry expression. Enlarge the visible eye whites by 30%, raise the brows slightly and aim the eyes upward toward the camera.",
-  "The brass looks like muted yellow clay instead of polished honey-gold metal. Increase golden saturation, deepen amber recesses and paint sharper pale-yellow highlights along bevels and rivets.",
-  "The rear half reads as a plain wooden barrel, losing the wind identity from several directions. Add shallow, sweeping spiral carvings across the rear and side planks, matching the forehead curl and preserving the silhouette."
+  "The wind curls look like thick, solid toothpaste, especially from the side and rear. Flatten their cross-sections, taper the tips and deepen the spiral cutouts.",
+  "The camera angle compresses the face, making the closed eyes and blowing mouth harder to read. Enlarge the eye openings, raise the brows and tilt the facial features slightly upward.",
+  "The materials lack the painting's richness. Deepen the reddish wood shadows, add painted grain, restore bright yellow-gold edge highlights and increase the turquoise contrast in the wind.",
+  "The mint gust looks like a thick solid horn from side angles. Thin its cross-section, sharpen the taper and open up the spiral to convey moving air.",
+  "The oversized blocky ears dominate the silhouette from the game camera. Reduce their depth by 30% and taper the outer edges into the painting's swept wing shapes.",
+  "The gold looks dull orange and the wood lacks the painting's rich contrast. Restore bright yellow-gold edge highlights, deepen the timber shadows and paint stronger turquoise gradients into the gusts."
  ],
- "kit": "KIT tripo tris 19550 texture (4096, 4096) scale 5.5 size (3.386, 3.52, 5.5)",
+ "kit": "KIT tripo tris 19236 texture (4096, 4096) scale 5.5 size (2.919, 3.198, 5.5)",
  "keep": true
 }

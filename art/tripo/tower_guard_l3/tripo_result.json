@@ -1,12 +1,12 @@
 {
  "id": "tower_guard_l3",
  "label": "tripo",
- "tris": 19022,
+ "tris": 18644,
  "scores": {
   "tripo": {
-   "phone": 7.7,
-   "framing": 8.7,
-   "shape": 8.0,
+   "phone": 8.0,
+   "framing": 8.3,
+   "shape": 7.0,
    "colour": 7.0
   }
  },
@@ -14,13 +14,13 @@
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The flag collapses into an awkward upright spike from the gameplay camera. Reshape the cloth into a broader, shallower wave that keeps its red silhouette visible from above.",
-  "The stone looks pale and chalky, the timber overly orange, and the gold dull compared with the painting. Restore warm honey-coloured stone, richer chestnut shadows and bright golden edge highlights.",
-  "The horn loses its distinctive spiral silhouette from the gameplay angle and reads as a cannon. Rotate the bell outward, enlarge the spiral opening and increase separation between the curled tube and its mounting.",
-  "The flag disappears edge-on at the game camera and the horn reads as a dark hole. Rotate the rooftop assembly 30 degrees toward the concept's profile and broaden the flag.",
-  "The red roof has uneven, overlapping shingles that protrude awkwardly on both sides. Rebuild the eaves as a continuous circular skirt with consistent tile lengths and spacing.",
-  "The stone looks pale and grey, the timber overly orange and the gold dull. Restore warm honey-coloured masonry, darker walnut beams, richer crimson banners and bright painted gold highlights."
+  "The roof dominates the gameplay view and crowds the lookout opening. Reduce roof depth by 12% and raise the eaves slightly to expose more of the guard platform.",
+  "The weapon rack has lost one of its two shields, weakening the level-three military identity. Widen the rack, restore both shields and enlarge the spearheads for phone readability.",
+  "The materials look washed out and plasticky compared with the painting. Deepen the crimson shingles, darken the timber, restore warm gold highlights and add painted grain and contact shadows.",
+  "The roof reads as a rounded cone with awkward projecting side flaps instead of a broad, four-sided shingled canopy. Rebuild the tiers around a square footprint with continuous, gently flared eaves.",
+  "The lookout is cramped and dark, with solid side walls replacing the open timber structure. Open all four sides, increase the clearance beneath the roof and restore the curved golden braces.",
+  "The colours look washed out and plasticky beside the painting. Deepen the crimson shingles and flag, darken the timber, restore warm ivory plaster and add sharper painted gold highlights."
  ],
- "kit": "KIT tripo tris 19022 texture (4096, 4096) scale 8.0 size (5.34, 5.628, 8.0)",
+ "kit": "KIT tripo tris 18644 texture (4096, 4096) scale 8.0 size (3.959, 4.966, 8.0)",
  "keep": true
 }

@@ -1,12 +1,12 @@
 {
  "id": "tower_hive_l3",
  "label": "tripo",
- "tris": 19652,
+ "tris": 19800,
  "scores": {
   "tripo": {
-   "phone": 8.0,
-   "framing": 8.3,
-   "shape": 7.3,
+   "phone": 7.0,
+   "framing": 8.0,
+   "shape": 8.0,
    "colour": 7.0
   }
  },
@@ -14,13 +14,13 @@
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The hive entrances disappear from most rear angles, making the nests look like hanging fruit. Add recessed secondary entrances on the reverse sides and deepen the dark interiors.",
-  "The roof dominates the elevated phone view and crowds the upper hive. Reduce its diameter by 12% and increase clearance beneath the eaves.",
-  "The nests look pale and the gold fittings look dull compared with the painting. Restore saturated amber shadows, golden-yellow bands and sharper painted metallic highlights.",
-  "Hive entrances point too far downward and lose their dark, circular silhouette at the gameplay angle. Tilt them upward 20 degrees, enlarge them 15% and deepen the interior shadows.",
-  "The honey shells look pale and plasticky compared with the painting's rich amber layers. Increase orange saturation, narrow the cream bands and paint stronger shadows beneath each overlapping ridge.",
-  "Gold fittings look dull and the timber lacks painted definition. Add bright yellow edge highlights, deeper brown recesses and distinct wood grain across the support beams."
+  "The hornets look squat and tangled, with indistinct eyes and legs. Enlarge their dark almond-shaped eyes, taper their abdomens and spread their wings into clearer silhouettes.",
+  "The two smaller hives overlap the main hive from the gameplay camera, obscuring their entrances. Extend the supporting beams and rotate the entrances toward the camera to establish three distinct nests.",
+  "The wax looks pale and chalky, while the honey bands and metal fittings lack the painting's richness. Deepen the amber bands, warm the cream highlights and add sharper golden edge highlights.",
+  "The two smaller hive entrances are almost hidden at the gameplay angle, weakening the three-hive upgrade silhouette. Rotate both satellite hives toward the camera and tilt their entrances slightly upward.",
+  "The hornets look squat and tangled, with indistinct eyes, legs and wings. Enlarge their dark oval eyes, taper their striped abdomens and separate the wings into clear, sweeping silhouettes.",
+  "The wax looks pale and chalky, while the gold fittings lack the painting's richness. Deepen the honey-orange recesses, warm the cream ridges and add sharper golden highlights with darker edge shading."
  ],
- "kit": "KIT tripo tris 19652 texture (4096, 4096) scale 8.0 size (4.529, 4.818, 8.0)",
+ "kit": "KIT tripo tris 19800 texture (4096, 4096) scale 8.0 size (3.662, 7.11, 8.0)",
  "keep": true
 }

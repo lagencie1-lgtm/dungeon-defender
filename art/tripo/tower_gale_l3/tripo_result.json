@@ -1,12 +1,12 @@
 {
  "id": "tower_gale_l3",
  "label": "tripo",
- "tris": 19926,
+ "tris": 19914,
  "scores": {
   "tripo": {
-   "phone": 8.0,
-   "framing": 9.0,
-   "shape": 8.0,
+   "phone": 7.7,
+   "framing": 8.7,
+   "shape": 7.3,
    "colour": 7.0
   }
  },
@@ -14,13 +14,13 @@
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The gold reads as dull beige brass, losing the painting's luminous yellow highlights. Increase gold saturation, deepen amber shadows and paint crisp highlights along bevels and rivets.",
-  "The three faces lose expression at phone size, especially the upper two. Enlarge the visible eye whites and pupils, sharpen the eyebrows and deepen the mouth interiors.",
-  "The wings look like thick wooden blocks from side angles. Taper the feather tips, reduce their depth and deepen the separations between overlapping feathers.",
-  "The gold looks like matte yellow plastic. Restore the painting's saturated amber shadows, bright golden edges and sharp highlights on the rivets and turbine.",
-  "The carved faces lose expression at phone size, especially the upper two. Enlarge the visible eye whites, darken the pupils and deepen the separation between brows, cheeks and mouths.",
-  "The wings look thick and blocky from oblique and side views. Taper the feather tips, sharpen their overlapping edges and carve deeper gaps between feather layers."
+  "The mint wind spirals look like thick, rigid tubing, especially from behind. Taper their ends, vary their thickness and carve sharper flowing ridges to suggest moving air.",
+  "The main blowing face loses prominence from the elevated camera, while the two smaller faces become clutter. Enlarge the main face and mouth, tilt them slightly upward and simplify the smaller carvings.",
+  "The gold looks dull and the wind is washed out compared with the painting. Restore saturated amber shadows, bright golden edge highlights and deeper turquoise undersides with creamy mint crests.",
+  "The spiral wind ribbon has blunt, disconnected ends visible from the side and rear. Rebuild it as a continuous, tapering helix with deliberate curled ends.",
+  "The wings look thick and blocky in profile, losing the painting's graceful feather silhouette. Thin the outer feathers, sharpen their tips and deepen the separation between layers.",
+  "The gold looks dull and the wind looks like pale solid plastic. Restore saturated amber shadows and bright gold highlights, then give the wind richer turquoise undersides and luminous cream streaks."
  ],
- "kit": "KIT tripo tris 19926 texture (4096, 4096) scale 8.0 size (4.184, 4.458, 8.0)",
+ "kit": "KIT tripo tris 19914 texture (4096, 4096) scale 8.0 size (3.831, 4.984, 8.0)",
  "keep": true
 }

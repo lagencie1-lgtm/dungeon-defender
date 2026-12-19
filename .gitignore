@@ -50,3 +50,4 @@ art/tripo/units/*/*/*_flat.png
 art/sounds/sfx/out/*.ogg
 reviews/defender_frames/*.jpg
 !reviews/defender_frames/before-after.jpg
+!reviews/defender_frames/remake-before-after.jpg

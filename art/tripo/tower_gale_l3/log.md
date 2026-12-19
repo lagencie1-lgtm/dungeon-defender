@@ -5,3 +5,9 @@
 - 2026-12-19 15:45 renders tripo: 19926 tris
 - 2026-12-19 15:46 post tripo: 19926 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.3, 'framing': 6.7, 'shape': 8.0, 'colour': 6.7}}, keep=True
 - 2026-12-19 17:10 post tripo: 19926 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 9.0, 'shape': 8.0, 'colour': 7.0}}, keep=True
+- 2026-12-19 22:47 hero painting by gpt-6.2-sol
+- 2026-12-19 22:54 views sheet by gpt-6.2-sol (note: the turquoise wind ribbon is thick, solid and attached to the pole all the way, in every panel; the wings stay spread to the sides)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2904f-b8f1-7ee3-bf91-98b9bc3ed6ce (remake 2026-12-19)
+- 2026-12-19 23:00 Tripo model 01a29050-cc6d-756c-aa7a-e3bdffe59484, GLB downloaded (2928224 bytes)
+- 2026-12-19 23:04 renders tripo: 19914 tris
+- 2026-12-19 23:05 post tripo: 19914 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.7, 'framing': 8.7, 'shape': 7.3, 'colour': 7.0}}, keep=True

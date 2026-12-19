@@ -132,17 +132,58 @@ NEW_TOWERS = {
         ("a little stone guardhouse with a dark-wood upper floor and a crenellated top, a curled brass horn on the "
          "roof, two long red banners down its front and a rack of shields and spears beside the door", 8.0)]),
 }
+# (2026-12-19, the Astra picture check in the game: these five looks scored lowest, 16 to 19 of 40 against 22.9 for
+# the older defenders. They had drifted from their button icon: orange and gold all over, and the part that says what
+# the defender is too small. Remade from these designs, with the icon as the last reference picture.)
+REMAKES = {
+    "tower_gale_l1": "a stout carved totem pole of DARK chocolate-brown wood with ONE oversized friendly wind-spirit "
+        "face filling most of it: big puffed CREAM-WHITE cheeks, cream curled eyebrows and moustache, closed smiling "
+        "eyes, a round blowing mouth, and two big pointed carved ears like little wings. Two thick solid TURQUOISE "
+        "wind curls, carved like chunky ribbons, wrap tightly round the pole and end in a big spiral at the mouth "
+        "(solid and attached to the pole, not floating). Brass bands with rivets, a chunky brass weather vane with an "
+        "arrow on top, on a low round fieldstone footing",
+    "tower_gale_l3": "a tall grand totem of DARK chocolate-brown wood: on top ONE oversized wind-spirit head, wider "
+        "than the pole, with big puffed CREAM-WHITE cheeks, cream curled eyebrows and moustache, a round blowing "
+        "mouth and two big carved wooden wings spread at its sides; below it two smaller carved cream-cheeked wind "
+        "faces. One very thick solid TURQUOISE wind ribbon spirals round the whole pole from the footing to the big "
+        "mouth and ends in a large curl (solid and attached, not floating). Brass bands, a big brass wind wheel on "
+        "top, two short teal cloth streamers, on a round cut-stone dais",
+    "tower_hive_l3": "a hornet hive tower: a sturdy DARK-wood gallows frame of a thick post and two crossbeams with "
+        "brass caps and rope windings, on a round cut-stone dais. From it hangs ONE oversized round papery hive, "
+        "striped CREAM and honey gold, with a big dark round entrance hole, clearly the biggest shape of the whole "
+        "tower; two smaller cream-and-gold hives hang beside and below it. Three big chunky hornets with bold BLACK "
+        "and YELLOW stripes and pale wings sit on the hives (attached to them, as large as a hive's entrance hole). "
+        "A few golden honeycomb plates on the post; only a very small shingled cap on the post's top",
+    "tower_sower_l3": "a thorn thrower: a wide stout DARK-wood barrel hopper with broad brass bands on a round "
+        "cut-stone footing, wrapped in a few thick green thorn vines. Out of its top rises ONE huge wooden throwing "
+        "arm, raised diagonally high above the barrel, ending in an oversized round wooden scoop heaped with big "
+        "BRIGHT leaf-green spiky bramble balls; one smaller second arm with a scoop of bramble balls on the other "
+        "side, and three big bright green spiky bramble balls lying at the barrel's foot. Simple clean shapes, no "
+        "gears, the big raised scoop is the first thing you see",
+    "tower_guard_l3": "a tall wooden guardhouse, the big grown-up version of a sentry box: a DARK timber frame with "
+        "cream plank walls and cross-braces on a low cut-stone base, an open lookout window, and a big steep peaked "
+        "roof of bright RED shingles with a large waving RED flag on a pole at its tip. On the front wall hangs ONE "
+        "very large round shield, red and white quarters with a brass boss and brass rim; a rack with three tall "
+        "spears and two smaller round red-and-white shields stands beside the door. A small brass bell under the "
+        "eaves. No stone tower, no battlements: the red roof, the flag and the big shield are what you see first",
+}
 for kind, (what, levels) in NEW_TOWERS.items():
     for level, (design, h) in enumerate(levels, start=1):
-        add(f"tower_{kind}_l{level}", group="loadout", kind="tower", height=h, new=True,
+        id = f"tower_{kind}_l{level}"
+        remake = REMAKES.get(id)
+        add(id, group="loadout", kind="tower", height=h, new=True,
             what=f"{what}, level {level} of 3",
-            brief=design + ". One solid building on its own footing, no people or creatures. Same hand-painted look, "
-            "palette and building materials as the game's other towers (fieldstone, dark wood, brass, cream)."
-            + (" The last picture is this same tower at level 1: this is its upgraded form, so keep its shapes, "
+            brief=(remake or design) + ". One solid building on its own footing, no people. Same hand-painted look "
+            "and building materials as the game's other towers (fieldstone, dark wood, brass, cream)."
+            + (" The last picture is this defender's button icon: the model must be clearly that same thing, with the "
+               "icon's colours (dark wood, cream, its one accent colour), bigger and richer for a higher level. Do "
+               "not paint it orange or golden all over." if remake else
+               " The last picture is this same tower at level 1: this is its upgraded form, so keep its shapes, "
                "colours and materials and make it clearly bigger and richer." if level > 1 else ""),
-            # (levels 2 and 3 see the level 1 painting, so the three read as one tower growing)
+            # (levels 2 and 3 see the level 1 painting, so the three read as one tower growing; a remake sees its icon)
             style_refs=[os.path.join(REF, "tower_storm_l2.png"), os.path.join(REF, "tower_ranger_l2.png")]
-            + ([os.path.join(ROOT, "art", "tripo", f"tower_{kind}_l1", "hero.png")] if level > 1 else []))
+            + ([os.path.join(ROOT, "art", "tripo", id, "icon_ref.png")] if remake else
+               [os.path.join(ROOT, "art", "tripo", f"tower_{kind}_l1", "hero.png")] if level > 1 else []))
 
 # --- pets (remakes of the batch2 paintings) ---
 for pet in ("babydragon", "crystalowl", "emberfox", "glowbug", "leafling", "minigolem", "mosskitten", "phoenix",

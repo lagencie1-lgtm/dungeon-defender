@@ -442,14 +442,23 @@ local function run()
 					local toDefender = ground + Vector3.new(0, 4, 0) - try
 					local toHero = root.Position - try
 					-- (both ways: a ray that starts inside a wall does not hit that wall)
-					if not blocked(try, toDefender) and not blocked(try, toHero)
+					-- (and nothing close in front of the shifted camera: on 2026-12-19 a house roof filled the frame's
+					-- left third, 12 studs toward the middle and the four corners of the picture)
+					local look = CFrame.lookAt(try, Vector3.new(at.X, root.Position.Y, at.Z))
+					local shifted = look + look.RightVector * 5
+					local near = false
+					for _, corner in { Vector3.new(0, 0, -1), Vector3.new(-0.9, -0.45, -1), Vector3.new(0.9, -0.45, -1),
+						Vector3.new(-0.9, 0.45, -1), Vector3.new(0.9, 0.45, -1) } do
+						near = near or blocked(shifted.Position, shifted:VectorToWorldSpace(corner.Unit) * 12)
+					end
+					if not near and not blocked(try, toDefender) and not blocked(try, toHero)
 						and not blocked(try + toDefender, -toDefender) and not blocked(root.Position, -toHero) then
 						eye = try
-						free = true
+						free = degrees
 						break
 					end
 				end
-				print("[DEVICES] shot camera", step, free and "free view" or "NO FREE VIEW")
+				print("[DEVICES] shot camera", step, free and "free view at " .. free .. " degrees" or "NO FREE VIEW")
 				local aim = CFrame.lookAt(eye, Vector3.new(at.X, root.Position.Y, at.Z))
 				local fixed = CFrame.lookAt(eye + aim.RightVector * 5, aim.Position + aim.LookVector * 26 + aim.RightVector * 5)
 				RunService:BindToRenderStep("DeviceShotCam", Enum.RenderPriority.Last.Value, function()

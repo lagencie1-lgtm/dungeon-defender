@@ -1,11 +1,11 @@
 {
  "id": "tower_sower_l3",
  "label": "tripo",
- "tris": 19760,
+ "tris": 19764,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 9.0,
+   "phone": 8.0,
+   "framing": 8.7,
    "shape": 7.0,
    "colour": 7.0
   }
@@ -14,13 +14,13 @@
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The rotor looks crooked from the side, with uneven arm heights and tilted baskets. Level the hub, space the arms evenly at 120 degrees and align all three basket rims horizontally.",
-  "The thorn ammunition reads as lumpy green fruit at phone size. Enlarge and separate the thorn balls, sharpen their golden spikes and increase contrast against the basket interiors.",
-  "The gold fittings look muted and sandy, while the timber lacks the painting's rich depth. Restore saturated amber gold, crisp painted edge highlights and deeper reddish-brown plank shadows.",
-  "The rotor tilts noticeably in side views, making the baskets look unbalanced. Level the hub and place all three basket rims at equal height.",
-  "The thorn piles read as soft green blobs at phone size. Enlarge the individual seed pods and give them fewer, longer, sharper golden spikes.",
-  "The brass looks dull and beige compared with the painting's luminous gold. Increase yellow-orange saturation, deepen the amber shadows and paint crisp highlights along the rims, rivets and gears."
+  "The main throwing arm is too short and upright, losing the painting's powerful diagonal silhouette. Lengthen it by 25% and lower its resting angle by 15 degrees.",
+  "The thorn pods look like dull olive fruit at phone size. Deepen the green cores, brighten the spikes to vivid yellow-green and enlarge individual spikes by 25%.",
+  "The gold bands and axle look like pale tan wood. Restore saturated amber-gold midtones, darker orange shadows and crisp yellow highlights to distinguish metal from timber.",
+  "The main throwing arm is too short and upright, making the loaded scoop sit almost directly above the pivot. Lengthen the arm by 25% and lower its resting angle to restore the sweeping diagonal silhouette.",
+  "The thorn pods look like muted olive fruit, with small, blunt spikes that disappear at phone size. Enlarge and sharpen the spikes by 30%, deepen the green cores and brighten the tips to vivid yellow-green.",
+  "The brass bands and axle look like pale orange clay, while the timber lacks the painting's rich contrast. Restore saturated golden highlights, darker amber undersides and deeper brown plank seams to separate metal from wood."
  ],
- "kit": "KIT tripo tris 19760 texture (4096, 4096) scale 8.0 size (6.078, 7.035, 8.0)",
+ "kit": "KIT tripo tris 19764 texture (4096, 4096) scale 8.0 size (6.244, 7.007, 8.0)",
  "keep": true
 }

@@ -1,7 +1,7 @@
 {
  "id": "tower_gale_l1",
  "label": "tripo",
- "tris": 19550,
- "kit": "KIT tripo tris 19550 texture (4096, 4096) scale 5.5 size (3.386, 3.52, 5.5)",
+ "tris": 19236,
+ "kit": "KIT tripo tris 19236 texture (4096, 4096) scale 5.5 size (2.919, 3.198, 5.5)",
  "live": false
 }

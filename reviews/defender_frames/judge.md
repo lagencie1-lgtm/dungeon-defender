@@ -66,3 +66,17 @@
 | Ballista1 | 4.7 / 5.0 / 6.0 / 6.0 | gpt-6.3-astra | The ballista reads as a squat pile of orange wood, so widen its curved bow arms and enlarge the gold-tipped bolt to make the crossbow silhouette unmistakable at phone size. |
 | Ballista3 | 3.7 / 3.0 / 5.3 / 6.0 | gpt-6.3-astra | The oversized red-and-gold pedestal overwhelms the tiny crossbow, so shrink the pedestal and enlarge the sweeping wooden bow arms, taut rope and golden bolt until the ballista silhouette reads instantly. |
 | mean of 40 | new 21.1, older 22.9 | | |
+
+## 2026-12-19 23:31 (effort medium; reads / icon / world / panel, mean of 3 runs)
+
+| frame | scores | judge | first flaw |
+|---|---|---|---|
+| Gale1 | 4.0 / 4.7 / 6.0 / 5.0 | gpt-6.3-astra | The totem reads as a cluttered brown stack at phone size, so enlarge its carved face and give it a bold, unmistakable turquoise gust curling out of its mouth. |
+| Gale3 | 5.0 / 6.3 / 6.0 / 4.3 | gpt-6.3-astra | The totem's expressive blowing face disappears into a clutter of gold trim and wind spirals, so enlarge the carved face, simplify the trim and give it one bold turquoise gust from the mouth. |
+| Hive1 | 5.0 / 6.0 / 6.0 / 6.0 | gpt-6.3-astra | The hive blends into the warm scenery and its signature hornets are nearly invisible, so enlarge the cream-and-gold nest and give it two oversized, clearly striped hovering hornets. |
+| Hive3 | 5.3 / 7.3 / 6.3 / 5.7 | gpt-6.3-astra | The hornets look like tiny brown clumps at phone size, so enlarge them and give them bold yellow-and-black stripes and distinct pale wings. |
+| Sower1 | 4.0 / 5.0 / 6.0 / 6.3 | gpt-6.3-astra | The throwing arm and thorn ammunition merge into the wooden base at phone size, so lengthen and raise the arm and enlarge the bright green spiked balls to give the catapult a distinctive silhouette. |
+| Sower3 | 5.0 / 6.7 / 6.0 / 5.7 | gpt-6.3-astra | The raised throwing arm disappears into the busy scenery, making the defender look like a barrel of fruit; enlarge the arm and separate its thorn-filled scoop from the base with a stronger dark silhouette. |
+| Guard1 | 4.0 / 6.0 / 5.3 / 4.7 | gpt-6.3-astra | The Guard Post disappears into the orange hero and brown tree behind it, so enlarge its red roof and front shield and give the silhouette a stronger dark outline. |
+| Guard3 | 5.7 / 7.7 / 5.7 / 4.3 | gpt-6.3-astra | The guard post blends into the orange hero and busy scenery, so darken its timber, strengthen the red roof silhouette and give it more visual separation from the hero. |
+| mean of 40 | new 22.3, older 22.9 | | |

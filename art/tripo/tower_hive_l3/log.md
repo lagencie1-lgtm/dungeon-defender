@@ -5,3 +5,9 @@
 - 2026-12-19 15:47 renders tripo: 19652 tris
 - 2026-12-19 15:47 post tripo: 19652 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.3, 'framing': 7.3, 'shape': 6.7, 'colour': 6.3}}, keep=True
 - 2026-12-19 17:11 post tripo: 19652 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.3, 'shape': 7.3, 'colour': 7.0}}, keep=True
+- 2026-12-19 22:49 hero painting by gpt-6.2-sol
+- 2026-12-19 22:55 views sheet by gpt-6.2-sol (note: the three hornets sit on the hives and touch them in every panel; the big hive's dark entrance hole faces the FRONT)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2904f-bee8-7b2a-8bd5-e101ef547af7 (remake 2026-12-19)
+- 2026-12-19 23:00 Tripo model 01a29051-17fa-780f-919f-b283bdd02bb3, GLB downloaded (2811004 bytes)
+- 2026-12-19 23:06 renders tripo: 19800 tris
+- 2026-12-19 23:07 post tripo: 19800 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.0, 'framing': 8.0, 'shape': 8.0, 'colour': 7.0}}, keep=True

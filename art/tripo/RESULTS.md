@@ -126,3 +126,8 @@
 | tower_guard_l2 | tripo | 18824 | 7.0 / 8.3 / 6.7 / 7.0 | - | yes |
 | tower_guard_l3 | tripo | 19022 | 7.7 / 8.7 / 8.0 / 7.0 | - | yes |
 | guard_post_guard | tripo | 19850 | 8.0 / 9.0 / 6.0 / 7.0 | - | yes |
+| tower_gale_l1 | tripo | 19236 | 8.0 / 8.7 / 8.0 / 7.0 | - | yes |
+| tower_gale_l3 | tripo | 19914 | 7.7 / 8.7 / 7.3 / 7.0 | - | yes |
+| tower_hive_l3 | tripo | 19800 | 7.0 / 8.0 / 8.0 / 7.0 | - | yes |
+| tower_sower_l3 | tripo | 19764 | 8.0 / 8.7 / 7.0 / 7.0 | - | yes |
+| tower_guard_l3 | tripo | 18644 | 8.0 / 8.3 / 7.0 / 7.0 | - | yes |

@@ -1,7 +1,7 @@
 {
  "id": "tower_guard_l3",
  "label": "tripo",
- "tris": 19022,
- "kit": "KIT tripo tris 19022 texture (4096, 4096) scale 8.0 size (5.34, 5.628, 8.0)",
+ "tris": 18644,
+ "kit": "KIT tripo tris 18644 texture (4096, 4096) scale 8.0 size (3.959, 4.966, 8.0)",
  "live": false
 }

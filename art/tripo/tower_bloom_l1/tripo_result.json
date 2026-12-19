@@ -4,22 +4,22 @@
  "tris": 19880,
  "scores": {
   "tripo": {
-   "phone": 5.0,
-   "framing": 6.7,
+   "phone": 5.3,
+   "framing": 8.0,
    "shape": 7.0,
    "colour": 6.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The gameplay camera hides the poison-spitting mouth, making the defender look like an ordinary flower. Rotate its default orientation by approximately 135 degrees to expose the nozzle in a three-quarter view.",
-  "The petals are too blunt and rounded, losing the concept's elegantly curled, overlapping silhouette. Sharpen the petal tips and deepen the separation between layers.",
-  "The textures look muted and patchy. Restore richer violet petals, brighter lime-green foliage and warmer gold bands, with more controlled hand-painted highlights and deeper crevice shadows.",
-  "The poison-spitting mouth is almost completely hidden at the gameplay camera angle. Rotate the model 180 degrees and tilt the mouth slightly upward.",
-  "The flower head feels compressed and the leaves overcrowd the barrel. Enlarge the bud by 10% and simplify the foliage into two distinct sweeping leaves.",
-  "The pink highlights are blotchy, the green is muddy, and the gold looks dull. Repaint with saturated violet petals, lime-green foliage, warm golden bands and more deliberate brushstroke highlights."
+  "The gameplay camera hides the poison nozzle, making the defender read as a closed flower. Rotate the model roughly 100 degrees toward the camera so the nozzle and its dark opening are clearly visible.",
+  "The petals are too rounded and blunt, losing the painting's sharp, sweeping silhouette. Taper the outer petals into lifted points and deepen the overlapping seams.",
+  "The pink petals, yellowish foliage and dull brass look washed out. Restore saturated violet petals, deeper olive-green leaves, a luminous lime nozzle and stronger golden edge highlights.",
+  "The poison-spitting mouth is almost completely hidden at the gameplay angle, making the defender look like an ordinary flower bud. Rotate the head toward the camera and tilt the muzzle upward so its dark opening and lime rim remain visible.",
+  "The head is too spherical, with broad, blunt petals that lose the painting's sharp, overlapping silhouette. Elongate the bud toward the muzzle and sculpt more pronounced swept-back petal tips with deeper separations.",
+  "The petals are washed-out pink, the foliage is mustard-yellow, and the gold lacks sparkle. Restore saturated violet-magenta petals, greener lime foliage, and stronger hand-painted highlights and contact shadows on the brass bands and rivets."
  ],
  "kit": "KIT tripo tris 19880 texture (4096, 4096) scale 5.0 size (3.009, 3.167, 5.0)",
  "keep": true

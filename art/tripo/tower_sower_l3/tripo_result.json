@@ -4,22 +4,22 @@
  "tris": 19760,
  "scores": {
   "tripo": {
-   "phone": 7.0,
-   "framing": 7.7,
-   "shape": 8.0,
+   "phone": 7.3,
+   "framing": 9.0,
+   "shape": 7.0,
    "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "Thorn piles read as green vegetables at phone size. Enlarge the golden spikes and strengthen their contrast against the green pods.",
-  "The foreground bowl obscures too much of the tower's upper mechanism. Rotate the throwing assembly to improve separation between the bowls and central hub.",
-  "The brass looks dull and beige. Restore the painting's richer golden tones, brighter edge highlights and stronger contrast against the reddish wood.",
-  "The foreground bowl obscures too much of the tower's upper silhouette. Extend the arms slightly and adjust their orientation for the game camera.",
-  "The thorn piles resemble muddy green lumps. Use fewer, larger, sharper golden spikes to communicate the weapon at phone size.",
-  "The brass is dull and the wood overly reddish. Restore brighter golden highlights, warmer wood tones and stronger material contrast."
+  "The rotor looks crooked from the side, with uneven arm heights and tilted baskets. Level the hub, space the arms evenly at 120 degrees and align all three basket rims horizontally.",
+  "The thorn ammunition reads as lumpy green fruit at phone size. Enlarge and separate the thorn balls, sharpen their golden spikes and increase contrast against the basket interiors.",
+  "The gold fittings look muted and sandy, while the timber lacks the painting's rich depth. Restore saturated amber gold, crisp painted edge highlights and deeper reddish-brown plank shadows.",
+  "The rotor tilts noticeably in side views, making the baskets look unbalanced. Level the hub and place all three basket rims at equal height.",
+  "The thorn piles read as soft green blobs at phone size. Enlarge the individual seed pods and give them fewer, longer, sharper golden spikes.",
+  "The brass looks dull and beige compared with the painting's luminous gold. Increase yellow-orange saturation, deepen the amber shadows and paint crisp highlights along the rims, rivets and gears."
  ],
  "kit": "KIT tripo tris 19760 texture (4096, 4096) scale 8.0 size (6.078, 7.035, 8.0)",
  "keep": true

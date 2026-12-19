@@ -151,7 +151,9 @@ local ok, err = pcall(function()
 			local p = rootPart.Position
 			rootPart.CFrame = CFrame.new(2 * spot.X - p.X, p.Y, 2 * spot.Z - p.Z)
 		end
-		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" }, { "GaleTotem", "Gale" }, { "HornetHive", "Hive" }, { "GuardPost", "Guard" } } do
+		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" }, { "GaleTotem", "Gale" }, { "HornetHive", "Hive" }, { "GuardPost", "Guard" },
+			-- (the five older defenders the same way: the picture judge needs them as the bar to compare with)
+			{ "Ranger", "Ranger" }, { "FlameCannon", "Flame" }, { "FrostCrystal", "Frost" }, { "StormObelisk", "Storm" }, { "Ballista", "Ballista" } } do
 			State.Set("Gold", 50000)
 			profile.Owned.Towers[entry[1]] = true -- (most of them unlock on later maps)
 			local model, at = buildAt(entry[1], spot)

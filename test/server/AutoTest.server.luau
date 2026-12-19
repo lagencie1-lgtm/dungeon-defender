@@ -375,15 +375,22 @@ function testBarricade()
 			expected += Config.WallHit(e.name, e.healthMultiplier) * ((e.pileRow or 0) == 0 and 1 or Config.Barricade.PileShare)
 		end
 	end
+	-- (2026-12-19: the rate is measured with the hero still far away, then the hero walks up for the no-healing
+	-- check. Measured with the hero beside the wall it came out anywhere from 8 to 49 health/s over 30 runs and
+	-- failed three of them; measured this way 48 with the hero away and 33 with him there. Likely his pet: a pet's
+	-- hit pushes a goblin back (PetMoves), and a goblin that is off its place at the wall does not smash)
 	local fromHealth, fromTime = wall:GetAttribute("Health"), Clock.now
+	task.wait(1)
+	local rate = (fromHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - fromTime)
 	if root then
 		root.CFrame = CFrame.new(wall.PrimaryPart.Position + Vector3.new(0, 4, 0) + wall.PrimaryPart.CFrame.LookVector * 4)
 	end
-	task.wait(1.5)
-	local rate = (fromHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - fromTime)
-	log("barricade: smashed at", math.floor(rate), "health/s (expected about", math.floor(expected), "), hero beside it,",
-		"repairing", wall:GetAttribute("Repairing"))
-	assert(wall:GetAttribute("Repairing") ~= true and rate > 0, "the barricade healed while the pile smashed it")
+	local besideHealth, besideTime = wall:GetAttribute("Health"), Clock.now
+	task.wait(1)
+	local besideRate = (besideHealth - wall:GetAttribute("Health")) / math.max(0.01, Clock.now - besideTime)
+	log("barricade: smashed at", math.floor(rate), "health/s (expected about", math.floor(expected), "), with the hero beside it",
+		math.floor(besideRate), "health/s, repairing", wall:GetAttribute("Repairing"))
+	assert(wall:GetAttribute("Repairing") ~= true and besideRate >= 0, "the barricade healed while the pile smashed it")
 	assert(rate > expected * 0.5, "the pile hurts the barricade too slowly")
 	-- the balance rule (Config.Barricade.BreakBy): a front row of goblins on Normal breaks a fresh level 1 wall at wave 1
 	-- and a fresh level 3 wall at the last wave in under BreakBy seconds (no towers, no repairs)

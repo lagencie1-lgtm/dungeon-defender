@@ -4,22 +4,22 @@
  "tris": 18824,
  "scores": {
   "tripo": {
-   "phone": 6.7,
-   "framing": 7.0,
-   "shape": 6.3,
+   "phone": 7.0,
+   "framing": 8.3,
+   "shape": 6.7,
    "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The missing shields and spears make it read as a generic bell tower. Add two oversized gold-rimmed shields and three chunky spearheads to the side wall for a clear military identity.",
-  "The roof dominates the steep camera view and hides the guard station. Reduce its overhang, enlarge the window opening and increase the model's on-screen size by 20%.",
-  "The materials look muted and muddy compared with the painting. Deepen the roof reds, brighten the gold fittings and strengthen the painted highlights along wooden edges.",
-  "Missing shields and spears destroy the defender's visual identity. Add two oversized gold-rimmed shields and three prominent spearheads to the side facing the gameplay camera.",
-  "The tower feels too narrow and tall, with excessive roof coverage obscuring the guard window. Widen the lower structure by 15% and reduce the roof overhang.",
-  "The colours look muted and muddy compared with the concept. Restore saturated vermilion roof tiles, brighter golden fittings and warm painted highlights along the timber edges."
+  "Both side walls are bare, losing the distinctive shields and spears that identify a guard post. Add two large gold-rimmed shields and three spearheads on a wooden rack, matching the painting.",
+  "The oversized roof overhang obscures the bell and guard opening from the gameplay camera. Reduce roof depth by 12% and raise the eaves slightly to expose the front silhouette.",
+  "The gold looks dull orange, the roof is washed-out coral, and the recessed timber is nearly black. Restore saturated crimson shingles, bright yellow-gold highlights and warmer lifted wood shadows.",
+  "Missing spear rack and round shields leave both side walls bare and weaken the Guard Post identity. Restore three chunky steel spears and two gold-rimmed wooden shields on the visible flank.",
+  "The oversized roof overhang obscures the bell and compresses the opening from the gameplay camera. Reduce roof depth by 12% and lower the bell slightly to expose its silhouette.",
+  "Gold fittings look dull orange, wood lacks painted contrast, and the stone base looks washed out. Add brighter yellow-gold highlights, deeper warm timber shadows and creamy sandstone edge highlights."
  ],
  "kit": "KIT tripo tris 18824 texture (4096, 4096) scale 6.5 size (4.124, 4.376, 6.5)",
  "keep": true

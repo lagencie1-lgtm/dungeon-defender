@@ -5,21 +5,21 @@
  "scores": {
   "tripo": {
    "phone": 7.3,
-   "framing": 5.7,
-   "shape": 6.3,
-   "colour": 7.0
+   "framing": 7.7,
+   "shape": 6.0,
+   "colour": 7.3
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The flags sit in front of the drum, obscuring its signature silhouette. Move both flagpoles behind the drum and enlarge the pennants.",
-  "The model appears undersized and sits too low in the frame. Increase its projected size and center it vertically.",
-  "The drumskin looks grey and the gold fittings look muted. Use warm honey-coloured leather, richer golden highlights and stronger hand-painted shading.",
-  "Front-mounted flagpoles obscure the drum and mallets. Move both poles to the rear corners.",
-  "The drum is too narrow and the front banner is undersized. Widen the drum by 15% and enlarge the banner.",
-  "The gold looks dull and the wood lacks painted depth. Use richer golden highlights, warmer wood tones and stronger hand-painted shading."
+  "Both flagpoles sit in front of the drum, obscuring its silhouette and mallets. Move them to the rear corners and make both flags stream in the same direction as in the painting.",
+  "The rear has malformed gold fittings and a dangling strip that look unfinished. Replace them with clean, symmetrical riveted timber detailing.",
+  "The drumhead and gold fittings look muted and plasticky. Restore the warm parchment colour, richer amber gold, and deliberately painted highlights and shadows.",
+  "Both flagpoles sit at the front, obscuring the drum and breaking its silhouette. Move them to the rear corners and make both flags fly in the same direction.",
+  "The drum is too small relative to the bulky platform, and the mallets appear reversed and splayed. Enlarge the drum by 15%, align the mallets parallel and point their heads towards the front.",
+  "The gold looks dull and the timber lacks painted grain and depth. Restore saturated amber highlights, deeper brown shadows and broad hand-painted wood strokes that survive phone-scale rendering."
  ],
  "kit": "KIT tripo tris 19062 texture (4096, 4096) scale 6.0339 size (6.034, 5.325, 6.0)",
  "keep": true

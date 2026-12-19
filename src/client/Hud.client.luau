@@ -1965,8 +1965,9 @@ local selected = nil -- the defender model whose info panel is open
 local rangeCircle = nil
 
 local function makeDisc(radius, color)
-	-- (a far-reaching defender, the Boulder Catapult with 52 studs and more, gets a much fainter disc and a thin
-	-- bright edge: at 0.75 its disc turned the whole phone screen pale, phone pass 2026-12-18)
+	-- a faint fill and a thin bright edge: the edge says where the reach ends. (2026-12-18: at 0.75 the Boulder
+	-- Catapult's disc turned the whole phone screen pale. 2026-12-19, the Astra picture check: at 0.75 every disc
+	-- turned pale paving white and washed out the defender standing on it, so every disc is built this way now.)
 	local far = radius > 30
 	local disc = make("Part", {
 		Shape = Enum.PartType.Cylinder,
@@ -1978,14 +1979,12 @@ local function makeDisc(radius, color)
 		CastShadow = false,
 		Material = Enum.Material.Neon,
 		Color = color,
-		Transparency = far and 0.94 or 0.75,
+		Transparency = far and 0.94 or 0.9,
 	})
-	if far then
-		-- (the part's round axis is X, the adornment's is Z)
-		make("CylinderHandleAdornment", { Name = "Edge", Adornee = disc, Height = 0.22, Radius = radius,
-			InnerRadius = radius - 0.45, Color3 = color, Transparency = 0.3, CFrame = CFrame.Angles(0, math.pi / 2, 0),
-			Parent = disc })
-	end
+	-- (the part's round axis is X, the adornment's is Z)
+	make("CylinderHandleAdornment", { Name = "Edge", Adornee = disc, Height = 0.22, Radius = radius,
+		InnerRadius = radius - (far and 0.45 or 0.3), Color3 = color, Transparency = 0.3, CFrame = CFrame.Angles(0, math.pi / 2, 0),
+		Parent = disc })
 	return disc
 end
 
@@ -2196,6 +2195,7 @@ local function startPlacing(towerType)
 	local disc = makeDisc(range, Color3.fromRGB(120, 255, 120))
 	disc.Name = "Range"
 	disc.Transparency = info.OnPath and 1 or math.max(disc.Transparency, 0.85)
+	disc.Edge.Visible = not info.OnPath -- (a path defender shows no reach while it is placed)
 	disc.Parent = ghost
 	local tagHolder = ghostPart({ Name = "TagHolder", Size = Vector3.one * 0.2, Transparency = 1 })
 	local tag = make("BillboardGui", { Name = "Tag", Size = UDim2.fromOffset(260, 34), StudsOffset = Vector3.new(0, 7, 0),
@@ -2264,6 +2264,7 @@ local function refreshPlacement(pos)
 	ghost.Foot.Transparency = spot and 1 or 0.25
 	ghost.Range.CFrame = CFrame.new(pos + Vector3.new(0, 0.12, 0)) * CFrame.Angles(0, 0, math.pi / 2)
 	ghost.Range.Color = color
+	ghost.Range.Edge.Color3 = color
 	ghost.TagHolder.CFrame = CFrame.new(pos)
 	ghost.TagHolder.Tag.Text.Text = reason or ""
 	confirmButton.BackgroundColor3 = ok and Color3.fromRGB(60, 140, 60) or Color3.fromRGB(84, 72, 69)

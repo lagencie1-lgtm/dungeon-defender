@@ -35,10 +35,14 @@ from items import ITEMS  # noqa: E402
 
 BLENDER = sorted(glob.glob(r"C:\Program Files\Blender Foundation\Blender 5.*\blender.exe"))[-1]
 # Codex for paintings and judges: Sol 6.2 at medium effort (Lemp 2026-12-07: "more than enough, no need to blast
-# with astra"). Astra only by hand: CODEX_MODEL=gpt-6.2-astra CODEX_EFFORT=high python ...
+# with astra").
+# Graphical checks (every judge that looks at pictures: JUDGE_MODEL) run on Astra 6.3, everything else stays on
+# Sol 6.2 (Lemp 2026-12-19: "make the graphical checks with codex astra 6.3, normal other checks with sol 6.2").
+# By hand: CODEX_MODEL / CODEX_JUDGE_MODEL / CODEX_EFFORT. If Astra gives no answer, codex_text falls back to
+# MODELS and the log names the model that really answered.
 MODELS = [os.environ.get("CODEX_MODEL", "gpt-6.2-sol")]
 EFFORT = os.environ.get("CODEX_EFFORT", "medium")
-JUDGE_MODEL = MODELS[0]
+JUDGE_MODEL = os.environ.get("CODEX_JUDGE_MODEL", "gpt-6.3-astra")
 BG = "#D8D8D8"
 
 

@@ -19801,6 +19801,426 @@
      ]
     },
     "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ranger1_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Ranger1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 22 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ranger3_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Ranger3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Flame1_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Flame1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Flame3_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Flame3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Frost1_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Frost1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Frost3_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Frost3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Storm1_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Storm1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Storm3_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Storm3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ballista1_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Ballista1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ballista3_Defender": {
+    "viewport": [
+     666,
+     374
+    ],
+    "size_line": "[DEVICES] SIZE iphone_se_loadout Ballista3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
    }
   },
   "lines": [
@@ -19867,6 +20287,7 @@
    "[DEVICES] CHECK iphone_se_loadout Well_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Well_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Well_Defender",
+   "[DEVICES] shot camera Well1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Well1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Well1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Well1_Defender TV safe 0",
@@ -19877,6 +20298,7 @@
    "[DEVICES] CHECK iphone_se_loadout Well1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Well1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Well1_Defender",
+   "[DEVICES] shot camera Well3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Well3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Well3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Well3_Defender TV safe 0",
@@ -19887,6 +20309,7 @@
    "[DEVICES] CHECK iphone_se_loadout Well3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Well3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Well3_Defender",
+   "[DEVICES] shot camera Drum1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Drum1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Drum1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Drum1_Defender TV safe 0",
@@ -19897,6 +20320,7 @@
    "[DEVICES] CHECK iphone_se_loadout Drum1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Drum1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Drum1_Defender",
+   "[DEVICES] shot camera Drum3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Drum3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Drum3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Drum3_Defender TV safe 0",
@@ -19907,6 +20331,7 @@
    "[DEVICES] CHECK iphone_se_loadout Drum3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Drum3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Drum3_Defender",
+   "[DEVICES] shot camera Catapult1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Catapult1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
    "[DEVICES] CHECK iphone_se_loadout Catapult1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Catapult1_Defender TV safe 0",
@@ -19917,6 +20342,7 @@
    "[DEVICES] CHECK iphone_se_loadout Catapult1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Catapult1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Catapult1_Defender",
+   "[DEVICES] shot camera Catapult3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Catapult3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
    "[DEVICES] CHECK iphone_se_loadout Catapult3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Catapult3_Defender TV safe 0",
@@ -19927,6 +20353,7 @@
    "[DEVICES] CHECK iphone_se_loadout Catapult3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Catapult3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Catapult3_Defender",
+   "[DEVICES] shot camera Bloom1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Bloom1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
    "[DEVICES] CHECK iphone_se_loadout Bloom1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Bloom1_Defender TV safe 0",
@@ -19937,6 +20364,7 @@
    "[DEVICES] CHECK iphone_se_loadout Bloom1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Bloom1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Bloom1_Defender",
+   "[DEVICES] shot camera Bloom3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Bloom3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
    "[DEVICES] CHECK iphone_se_loadout Bloom3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Bloom3_Defender TV safe 0",
@@ -19947,6 +20375,7 @@
    "[DEVICES] CHECK iphone_se_loadout Bloom3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Bloom3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Bloom3_Defender",
+   "[DEVICES] shot camera Sower1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Sower1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Sower1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Sower1_Defender TV safe 0",
@@ -19957,6 +20386,7 @@
    "[DEVICES] CHECK iphone_se_loadout Sower1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Sower1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Sower1_Defender",
+   "[DEVICES] shot camera Sower3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Sower3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Sower3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Sower3_Defender TV safe 0",
@@ -19967,6 +20397,7 @@
    "[DEVICES] CHECK iphone_se_loadout Sower3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Sower3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Sower3_Defender",
+   "[DEVICES] shot camera Prism1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Prism1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
    "[DEVICES] CHECK iphone_se_loadout Prism1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Prism1_Defender TV safe 0",
@@ -19977,6 +20408,7 @@
    "[DEVICES] CHECK iphone_se_loadout Prism1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Prism1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Prism1_Defender",
+   "[DEVICES] shot camera Prism3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Prism3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
    "[DEVICES] CHECK iphone_se_loadout Prism3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Prism3_Defender TV safe 0",
@@ -19987,6 +20419,7 @@
    "[DEVICES] CHECK iphone_se_loadout Prism3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Prism3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Prism3_Defender",
+   "[DEVICES] shot camera Gale1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Gale1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Gale1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Gale1_Defender TV safe 0",
@@ -19997,6 +20430,7 @@
    "[DEVICES] CHECK iphone_se_loadout Gale1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Gale1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Gale1_Defender",
+   "[DEVICES] shot camera Gale3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Gale3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Gale3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Gale3_Defender TV safe 0",
@@ -20007,6 +20441,7 @@
    "[DEVICES] CHECK iphone_se_loadout Gale3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Gale3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Gale3_Defender",
+   "[DEVICES] shot camera Hive1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Hive1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Hive1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Hive1_Defender TV safe 0",
@@ -20017,6 +20452,7 @@
    "[DEVICES] CHECK iphone_se_loadout Hive1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Hive1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Hive1_Defender",
+   "[DEVICES] shot camera Hive3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Hive3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Hive3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Hive3_Defender TV safe 0",
@@ -20027,6 +20463,7 @@
    "[DEVICES] CHECK iphone_se_loadout Hive3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Hive3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Hive3_Defender",
+   "[DEVICES] shot camera Guard1_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Guard1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Guard1_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Guard1_Defender TV safe 0",
@@ -20037,6 +20474,7 @@
    "[DEVICES] CHECK iphone_se_loadout Guard1_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Guard1_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Guard1_Defender",
+   "[DEVICES] shot camera Guard3_Defender free view",
    "[DEVICES] SIZE iphone_se_loadout Guard3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
    "[DEVICES] CHECK iphone_se_loadout Guard3_Defender Cut 0",
    "[DEVICES] CHECK iphone_se_loadout Guard3_Defender TV safe 0",
@@ -20047,7 +20485,117 @@
    "[DEVICES] CHECK iphone_se_loadout Guard3_Defender Overlap 0",
    "[DEVICES] CHECK iphone_se_loadout Guard3_Defender Road 0",
    "[DEVICES] SHOT iphone_se_loadout Guard3_Defender",
-   "[DEVICES] DONE iphone_se_loadout 25 steps, 0 problems"
+   "[DEVICES] shot camera Ranger1_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Ranger1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 22 texts",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger1_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Ranger1_Defender",
+   "[DEVICES] shot camera Ranger3_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Ranger3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ranger3_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Ranger3_Defender",
+   "[DEVICES] shot camera Flame1_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Flame1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame1_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Flame1_Defender",
+   "[DEVICES] shot camera Flame3_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Flame3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Flame3_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Flame3_Defender",
+   "[DEVICES] shot camera Frost1_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Frost1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost1_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Frost1_Defender",
+   "[DEVICES] shot camera Frost3_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Frost3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 8 buttons, 20 texts",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Frost3_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Frost3_Defender",
+   "[DEVICES] shot camera Storm1_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Storm1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm1_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Storm1_Defender",
+   "[DEVICES] shot camera Storm3_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Storm3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Storm3_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Storm3_Defender",
+   "[DEVICES] shot camera Ballista1_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Ballista1_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista1_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Ballista1_Defender",
+   "[DEVICES] shot camera Ballista3_Defender free view",
+   "[DEVICES] SIZE iphone_se_loadout Ballista3_Defender viewport 666x374 inset 0,58 touch true pad false hud scale 0.66, 9 buttons, 21 texts",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Cut 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender TV safe 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Thumbs 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Tap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Text 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Fits 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Overlap 0",
+   "[DEVICES] CHECK iphone_se_loadout Ballista3_Defender Road 0",
+   "[DEVICES] SHOT iphone_se_loadout Ballista3_Defender",
+   "[DEVICES] DONE iphone_se_loadout 35 steps, 0 problems"
   ],
   "plaza": "loadout"
  },
@@ -21067,6 +21615,426 @@
      ]
     },
     "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ranger1_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Ranger1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 22 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ranger3_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Ranger3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Flame1_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Flame1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Flame3_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Flame3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Frost1_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Frost1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Frost3_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Frost3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Storm1_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Storm1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Storm3_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Storm3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ballista1_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Ballista1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ballista3_Defender": {
+    "viewport": [
+     705,
+     338
+    ],
+    "size_line": "[DEVICES] SIZE android_old_loadout Ballista3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
    }
   },
   "lines": [
@@ -21133,6 +22101,7 @@
    "[DEVICES] CHECK android_old_loadout Well_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Well_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Well_Defender",
+   "[DEVICES] shot camera Well1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Well1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Well1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Well1_Defender TV safe 0",
@@ -21143,6 +22112,7 @@
    "[DEVICES] CHECK android_old_loadout Well1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Well1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Well1_Defender",
+   "[DEVICES] shot camera Well3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Well3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Well3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Well3_Defender TV safe 0",
@@ -21153,6 +22123,7 @@
    "[DEVICES] CHECK android_old_loadout Well3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Well3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Well3_Defender",
+   "[DEVICES] shot camera Drum1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Drum1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Drum1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Drum1_Defender TV safe 0",
@@ -21163,6 +22134,7 @@
    "[DEVICES] CHECK android_old_loadout Drum1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Drum1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Drum1_Defender",
+   "[DEVICES] shot camera Drum3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Drum3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Drum3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Drum3_Defender TV safe 0",
@@ -21173,6 +22145,7 @@
    "[DEVICES] CHECK android_old_loadout Drum3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Drum3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Drum3_Defender",
+   "[DEVICES] shot camera Catapult1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Catapult1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
    "[DEVICES] CHECK android_old_loadout Catapult1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Catapult1_Defender TV safe 0",
@@ -21183,6 +22156,7 @@
    "[DEVICES] CHECK android_old_loadout Catapult1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Catapult1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Catapult1_Defender",
+   "[DEVICES] shot camera Catapult3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Catapult3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
    "[DEVICES] CHECK android_old_loadout Catapult3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Catapult3_Defender TV safe 0",
@@ -21193,6 +22167,7 @@
    "[DEVICES] CHECK android_old_loadout Catapult3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Catapult3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Catapult3_Defender",
+   "[DEVICES] shot camera Bloom1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Bloom1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
    "[DEVICES] CHECK android_old_loadout Bloom1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Bloom1_Defender TV safe 0",
@@ -21203,6 +22178,7 @@
    "[DEVICES] CHECK android_old_loadout Bloom1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Bloom1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Bloom1_Defender",
+   "[DEVICES] shot camera Bloom3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Bloom3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
    "[DEVICES] CHECK android_old_loadout Bloom3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Bloom3_Defender TV safe 0",
@@ -21213,6 +22189,7 @@
    "[DEVICES] CHECK android_old_loadout Bloom3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Bloom3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Bloom3_Defender",
+   "[DEVICES] shot camera Sower1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Sower1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Sower1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Sower1_Defender TV safe 0",
@@ -21223,6 +22200,7 @@
    "[DEVICES] CHECK android_old_loadout Sower1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Sower1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Sower1_Defender",
+   "[DEVICES] shot camera Sower3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Sower3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Sower3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Sower3_Defender TV safe 0",
@@ -21233,6 +22211,7 @@
    "[DEVICES] CHECK android_old_loadout Sower3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Sower3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Sower3_Defender",
+   "[DEVICES] shot camera Prism1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Prism1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
    "[DEVICES] CHECK android_old_loadout Prism1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Prism1_Defender TV safe 0",
@@ -21243,6 +22222,7 @@
    "[DEVICES] CHECK android_old_loadout Prism1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Prism1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Prism1_Defender",
+   "[DEVICES] shot camera Prism3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Prism3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
    "[DEVICES] CHECK android_old_loadout Prism3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Prism3_Defender TV safe 0",
@@ -21253,6 +22233,7 @@
    "[DEVICES] CHECK android_old_loadout Prism3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Prism3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Prism3_Defender",
+   "[DEVICES] shot camera Gale1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Gale1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Gale1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Gale1_Defender TV safe 0",
@@ -21263,6 +22244,7 @@
    "[DEVICES] CHECK android_old_loadout Gale1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Gale1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Gale1_Defender",
+   "[DEVICES] shot camera Gale3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Gale3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Gale3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Gale3_Defender TV safe 0",
@@ -21273,6 +22255,7 @@
    "[DEVICES] CHECK android_old_loadout Gale3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Gale3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Gale3_Defender",
+   "[DEVICES] shot camera Hive1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Hive1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Hive1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Hive1_Defender TV safe 0",
@@ -21283,6 +22266,7 @@
    "[DEVICES] CHECK android_old_loadout Hive1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Hive1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Hive1_Defender",
+   "[DEVICES] shot camera Hive3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Hive3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Hive3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Hive3_Defender TV safe 0",
@@ -21293,6 +22277,7 @@
    "[DEVICES] CHECK android_old_loadout Hive3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Hive3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Hive3_Defender",
+   "[DEVICES] shot camera Guard1_Defender free view",
    "[DEVICES] SIZE android_old_loadout Guard1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Guard1_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Guard1_Defender TV safe 0",
@@ -21303,6 +22288,7 @@
    "[DEVICES] CHECK android_old_loadout Guard1_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Guard1_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Guard1_Defender",
+   "[DEVICES] shot camera Guard3_Defender free view",
    "[DEVICES] SIZE android_old_loadout Guard3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
    "[DEVICES] CHECK android_old_loadout Guard3_Defender Cut 0",
    "[DEVICES] CHECK android_old_loadout Guard3_Defender TV safe 0",
@@ -21313,7 +22299,117 @@
    "[DEVICES] CHECK android_old_loadout Guard3_Defender Overlap 0",
    "[DEVICES] CHECK android_old_loadout Guard3_Defender Road 0",
    "[DEVICES] SHOT android_old_loadout Guard3_Defender",
-   "[DEVICES] DONE android_old_loadout 25 steps, 0 problems"
+   "[DEVICES] shot camera Ranger1_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Ranger1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 22 texts",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Ranger1_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Ranger1_Defender",
+   "[DEVICES] shot camera Ranger3_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Ranger3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Ranger3_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Ranger3_Defender",
+   "[DEVICES] shot camera Flame1_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Flame1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Flame1_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Flame1_Defender",
+   "[DEVICES] shot camera Flame3_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Flame3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Flame3_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Flame3_Defender",
+   "[DEVICES] shot camera Frost1_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Frost1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Frost1_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Frost1_Defender",
+   "[DEVICES] shot camera Frost3_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Frost3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 8 buttons, 20 texts",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Frost3_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Frost3_Defender",
+   "[DEVICES] shot camera Storm1_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Storm1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Storm1_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Storm1_Defender",
+   "[DEVICES] shot camera Storm3_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Storm3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Storm3_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Storm3_Defender",
+   "[DEVICES] shot camera Ballista1_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Ballista1_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Ballista1_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Ballista1_Defender",
+   "[DEVICES] shot camera Ballista3_Defender free view",
+   "[DEVICES] SIZE android_old_loadout Ballista3_Defender viewport 705x338 inset 0,58 touch true pad false hud scale 0.58, 9 buttons, 21 texts",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Cut 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender TV safe 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Thumbs 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Tap 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Text 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Fits 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Overlap 0",
+   "[DEVICES] CHECK android_old_loadout Ballista3_Defender Road 0",
+   "[DEVICES] SHOT android_old_loadout Ballista3_Defender",
+   "[DEVICES] DONE android_old_loadout 35 steps, 0 problems"
   ],
   "plaza": "loadout"
  },
@@ -22333,6 +23429,426 @@
      ]
     },
     "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ranger1_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Ranger1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 53 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ranger3_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Ranger3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Flame1_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Flame1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Flame3_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Flame3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Frost1_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Frost1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Frost3_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Frost3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Storm1_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Storm1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Storm3_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Storm3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ballista1_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Ballista1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
+   },
+   "Ballista3_Defender": {
+    "viewport": [
+     1919,
+     1079
+    ],
+    "size_line": "[DEVICES] SIZE xbox_1080_loadout Ballista3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+    "checks": {
+     "Cut": [
+      0,
+      ""
+     ],
+     "TV safe": [
+      0,
+      ""
+     ],
+     "Thumbs": [
+      0,
+      ""
+     ],
+     "Tap": [
+      0,
+      ""
+     ],
+     "Text": [
+      0,
+      ""
+     ],
+     "Fits": [
+      0,
+      ""
+     ],
+     "Overlap": [
+      0,
+      ""
+     ],
+     "Road": [
+      0,
+      ""
+     ]
+    },
+    "shot": "printwindow (this device's Studio is not on the connector)"
    }
   },
   "lines": [
@@ -22399,6 +23915,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Well_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Well_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Well_Defender",
+   "[DEVICES] shot camera Well1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Well1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Well1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Well1_Defender TV safe 0",
@@ -22409,6 +23926,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Well1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Well1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Well1_Defender",
+   "[DEVICES] shot camera Well3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Well3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Well3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Well3_Defender TV safe 0",
@@ -22419,6 +23937,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Well3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Well3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Well3_Defender",
+   "[DEVICES] shot camera Drum1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Drum1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Drum1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Drum1_Defender TV safe 0",
@@ -22429,6 +23948,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Drum1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Drum1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Drum1_Defender",
+   "[DEVICES] shot camera Drum3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Drum3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Drum3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Drum3_Defender TV safe 0",
@@ -22439,6 +23959,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Drum3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Drum3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Drum3_Defender",
+   "[DEVICES] shot camera Catapult1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Catapult1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
    "[DEVICES] CHECK xbox_1080_loadout Catapult1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Catapult1_Defender TV safe 0",
@@ -22449,6 +23970,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Catapult1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Catapult1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Catapult1_Defender",
+   "[DEVICES] shot camera Catapult3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Catapult3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
    "[DEVICES] CHECK xbox_1080_loadout Catapult3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Catapult3_Defender TV safe 0",
@@ -22459,6 +23981,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Catapult3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Catapult3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Catapult3_Defender",
+   "[DEVICES] shot camera Bloom1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Bloom1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
    "[DEVICES] CHECK xbox_1080_loadout Bloom1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Bloom1_Defender TV safe 0",
@@ -22469,6 +23992,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Bloom1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Bloom1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Bloom1_Defender",
+   "[DEVICES] shot camera Bloom3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Bloom3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
    "[DEVICES] CHECK xbox_1080_loadout Bloom3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Bloom3_Defender TV safe 0",
@@ -22479,6 +24003,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Bloom3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Bloom3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Bloom3_Defender",
+   "[DEVICES] shot camera Sower1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Sower1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Sower1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Sower1_Defender TV safe 0",
@@ -22489,6 +24014,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Sower1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Sower1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Sower1_Defender",
+   "[DEVICES] shot camera Sower3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Sower3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Sower3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Sower3_Defender TV safe 0",
@@ -22499,6 +24025,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Sower3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Sower3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Sower3_Defender",
+   "[DEVICES] shot camera Prism1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Prism1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
    "[DEVICES] CHECK xbox_1080_loadout Prism1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Prism1_Defender TV safe 0",
@@ -22509,6 +24036,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Prism1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Prism1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Prism1_Defender",
+   "[DEVICES] shot camera Prism3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Prism3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
    "[DEVICES] CHECK xbox_1080_loadout Prism3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Prism3_Defender TV safe 0",
@@ -22519,6 +24047,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Prism3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Prism3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Prism3_Defender",
+   "[DEVICES] shot camera Gale1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Gale1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Gale1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Gale1_Defender TV safe 0",
@@ -22529,6 +24058,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Gale1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Gale1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Gale1_Defender",
+   "[DEVICES] shot camera Gale3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Gale3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Gale3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Gale3_Defender TV safe 0",
@@ -22539,6 +24069,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Gale3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Gale3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Gale3_Defender",
+   "[DEVICES] shot camera Hive1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Hive1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Hive1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Hive1_Defender TV safe 0",
@@ -22549,6 +24080,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Hive1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Hive1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Hive1_Defender",
+   "[DEVICES] shot camera Hive3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Hive3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Hive3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Hive3_Defender TV safe 0",
@@ -22559,6 +24091,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Hive3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Hive3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Hive3_Defender",
+   "[DEVICES] shot camera Guard1_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Guard1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Guard1_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Guard1_Defender TV safe 0",
@@ -22569,6 +24102,7 @@
    "[DEVICES] CHECK xbox_1080_loadout Guard1_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Guard1_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Guard1_Defender",
+   "[DEVICES] shot camera Guard3_Defender free view",
    "[DEVICES] SIZE xbox_1080_loadout Guard3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
    "[DEVICES] CHECK xbox_1080_loadout Guard3_Defender Cut 0",
    "[DEVICES] CHECK xbox_1080_loadout Guard3_Defender TV safe 0",
@@ -22579,7 +24113,117 @@
    "[DEVICES] CHECK xbox_1080_loadout Guard3_Defender Overlap 0",
    "[DEVICES] CHECK xbox_1080_loadout Guard3_Defender Road 0",
    "[DEVICES] SHOT xbox_1080_loadout Guard3_Defender",
-   "[DEVICES] DONE xbox_1080_loadout 25 steps, 0 problems"
+   "[DEVICES] shot camera Ranger1_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Ranger1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 53 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger1_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Ranger1_Defender",
+   "[DEVICES] shot camera Ranger3_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Ranger3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ranger3_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Ranger3_Defender",
+   "[DEVICES] shot camera Flame1_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Flame1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame1_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Flame1_Defender",
+   "[DEVICES] shot camera Flame3_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Flame3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Flame3_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Flame3_Defender",
+   "[DEVICES] shot camera Frost1_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Frost1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost1_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Frost1_Defender",
+   "[DEVICES] shot camera Frost3_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Frost3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 24 buttons, 51 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Frost3_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Frost3_Defender",
+   "[DEVICES] shot camera Storm1_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Storm1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm1_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Storm1_Defender",
+   "[DEVICES] shot camera Storm3_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Storm3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Storm3_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Storm3_Defender",
+   "[DEVICES] shot camera Ballista1_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Ballista1_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista1_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Ballista1_Defender",
+   "[DEVICES] shot camera Ballista3_Defender free view",
+   "[DEVICES] SIZE xbox_1080_loadout Ballista3_Defender viewport 1919x1079 inset 0,87 touch false pad true hud scale 1.38, 25 buttons, 52 texts",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Cut 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender TV safe 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Thumbs 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Tap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Text 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Fits 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Overlap 0",
+   "[DEVICES] CHECK xbox_1080_loadout Ballista3_Defender Road 0",
+   "[DEVICES] SHOT xbox_1080_loadout Ballista3_Defender",
+   "[DEVICES] DONE xbox_1080_loadout 35 steps, 0 problems"
   ],
   "plaza": "loadout"
  }

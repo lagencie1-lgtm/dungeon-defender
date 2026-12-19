@@ -4,22 +4,22 @@
  "tris": 19514,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 6.7,
+   "phone": 8.0,
+   "framing": 9.0,
    "shape": 8.3,
-   "colour": 6.0
+   "colour": 6.7
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The mana looks like flat purple paint. Add luminous violet swirls, brighter highlights and subtle purple light on surrounding stones.",
-  "The wooden posts obscure the bucket and mana pool from several angles. Reduce their depth by roughly 15% to improve readability.",
-  "Excessive empty space weakens the silhouette at phone size. Increase the rendered subject size by approximately 15% and center it vertically.",
-  "Mana looks like dull purple paint. Add luminous violet gradients, broad magical swirls and subtle purple rim lighting.",
-  "The foreground pillar obscures too much of the well. Rotate the model 15 degrees toward the front for clearer gameplay readability.",
-  "The materials lack the painting's richness. Strengthen amber highlights, warm stone tones and broad hand-painted shading that survives phone-scale rendering."
+  "The mana looks like flat pink plastic. Restore the saturated violet glow, luminous swirling highlights and purple light spilling onto the inner stones.",
+  "The oversized bucket obscures too much of the mana pool from the gameplay camera. Reduce its diameter by 15% and raise it slightly to expose more liquid.",
+  "The stonework and foliage look muted and repetitive. Restore warm golden sandstone highlights, stronger painted facet variation and fresher yellow-green leaves.",
+  "The mana looks like flat pink liquid. Restore saturated violet, luminous lavender swirls and a bright inner glow in both the well and bucket.",
+  "The bucket casts a heavy dark shadow across the mana, obscuring the defender's defining feature. Use an emissive liquid material that retains its brightness under shadows.",
+  "The stonework looks uniformly peach and softly moulded. Add stronger warm cream highlights, angular painted facets and deeper warm-brown joints to match the concept."
  ],
  "kit": "KIT tripo tris 19514 texture (4096, 4096) scale 5.9191 size (5.333, 5.919, 5.5)",
  "keep": true

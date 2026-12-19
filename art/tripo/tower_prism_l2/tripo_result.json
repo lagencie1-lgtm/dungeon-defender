@@ -4,22 +4,22 @@
  "tris": 19844,
  "scores": {
   "tripo": {
-   "phone": 7.0,
-   "framing": 6.7,
+   "phone": 8.0,
+   "framing": 8.7,
    "shape": 8.0,
-   "colour": 5.7
+   "colour": 6.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The crystal looks like dull amber stone. Add saturated golden-yellow emission, brighter facet edges and stronger orange contrast to convey concentrated sunlight.",
-  "The reflectors read as wooden cups from several angles. Strengthen their golden surfaces, widen the rims and adjust their tilt for better readability from the gameplay camera.",
-  "Excessive empty space diminishes the tower at phone size. Increase its rendered height from roughly 68% to 82% of the frame while keeping the entire base visible.",
-  "The crystal looks like dull amber stone. Increase yellow saturation, add a luminous core and strengthen facet contrast.",
-  "The reflectors overlap the crystal heavily at gameplay angles. Move them slightly outward and angle them toward the crystal.",
-  "The model occupies too little of the frame, wasting considerable space above it. Increase its projected size and center it vertically."
+  "The crystal looks like dull amber rather than concentrated sunlight. Restore the saturated yellow core, near-white facet highlights and vivid orange edges with a painted emissive gradient.",
+  "The reflector dishes overlap the crystal and disappear behind each other from side angles. Extend their arms outward and tilt the dishes upward to preserve a clearer silhouette from the gameplay camera.",
+  "The masonry and gold fittings look muted and brown, weakening material separation at phone size. Lighten the sandstone to warm cream, deepen the timber shadows and add sharper yellow-gold highlights to the metal.",
+  "The crystal looks like dull amber stone instead of concentrated sunlight. Add a luminous yellow-white core, saturated orange facets and crisp golden edge highlights.",
+  "The reflector dishes lose their bright golden interiors and become dark brown bowls from several angles. Paint stronger yellow reflections inside both dishes and brighten their rims.",
+  "The crystal appears too narrow and irregular from side angles, weakening its dominant silhouette. Widen it slightly, regularise its facets and preserve the sharp, symmetrical apex throughout the rotation."
  ],
  "kit": "KIT tripo tris 19844 texture (4096, 4096) scale 7.0 size (4.585, 4.767, 7.0)",
  "keep": true

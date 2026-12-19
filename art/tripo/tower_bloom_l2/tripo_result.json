@@ -4,22 +4,22 @@
  "tris": 19372,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 5.7,
-   "shape": 7.0,
-   "colour": 5.7
+   "phone": 7.7,
+   "framing": 8.7,
+   "shape": 7.7,
+   "colour": 6.7
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "Excessive empty space weakens phone readability. Increase rendered subject size by approximately 30%.",
-  "Petals look angular and rigid. Round their edges and recreate the concept's sweeping, layered curvature.",
-  "Colours are muted, particularly the poison mouths. Intensify the lime green and magenta, deepen purple shadows and add glossy highlights to the venom droplets.",
-  "Excessive empty space weakens phone readability. Increase rendered subject size by 30% while keeping the entire tower visible.",
-  "Petals look flattened and angular, while the poison mouths point too far downward. Sculpt fuller overlapping petals and orient the mouths outward.",
-  "Colours are washed out. Restore saturated magenta petals, vivid lime-green poison, richer wood tones and stronger golden highlights."
+  "Both flower mouths resemble puckered human lips, weakening the poison-spitter identity. Resculpt them into flared organic nozzles with deeper openings and brighter, translucent venom drops.",
+  "The petals look angular and loosely layered, losing the painting's tightly wrapped, sweeping silhouette. Round their edges, increase overlap and sharpen the curled tips.",
+  "The palette is washed out, with dusty pink petals, mustard foliage and dull gold. Restore saturated violet-magenta petals, fresh lime-green foliage, warm golden highlights and stronger painted shadow gradients.",
+  "The petals are washed-out pink with broad, pale highlights. Restore the saturated magenta, deep violet recesses and sharp painted edge highlights of the concept.",
+  "The lower bloom overlaps the foliage and nearly disappears behind the larger bloom from several angles. Extend its stem outward and slightly upward to preserve a distinct two-headed silhouette.",
+  "The poison droplets and mouths blend into the yellow-olive foliage. Push them toward vivid acidic lime, deepen the mouth cavities and add bright white droplet glints so the poison attack reads immediately on phones."
  ],
  "kit": "KIT tripo tris 19372 texture (4096, 4096) scale 6.5 size (3.569, 3.864, 6.5)",
  "keep": true

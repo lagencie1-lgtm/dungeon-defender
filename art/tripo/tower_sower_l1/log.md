@@ -9,3 +9,4 @@
 - 2026-12-18 11:45 Tripo model 01a288bf-6f1b-7aa0-a6b6-daa24a98a0e7, GLB downloaded (2587796 bytes)
 - 2026-12-18 11:47 renders tripo: 19904 tris
 - 2026-12-18 11:48 post tripo: 19904 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.3, 'framing': 6.0, 'shape': 7.7, 'colour': 6.7}}, keep=True
+- 2026-12-19 17:05 post tripo: 19904 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 7.7, 'shape': 8.0, 'colour': 7.0}}, keep=True

@@ -48,3 +48,5 @@ art/tripo/units/*/*/game/*_paint.png
 art/tripo/units/*/*/game/*_plain.glb
 art/tripo/units/*/*/*_flat.png
 art/sounds/sfx/out/*.ogg
+reviews/defender_frames/*.jpg
+!reviews/defender_frames/before-after.jpg

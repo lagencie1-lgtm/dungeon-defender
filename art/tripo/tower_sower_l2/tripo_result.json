@@ -5,21 +5,21 @@
  "scores": {
   "tripo": {
    "phone": 6.3,
-   "framing": 7.3,
-   "shape": 6.7,
-   "colour": 6.0
+   "framing": 8.0,
+   "shape": 6.3,
+   "colour": 6.7
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The throwing arms overlap the barrel at the game camera angle. Rotate their alignment and extend them outward for a wider, clearer silhouette.",
-  "The thorn pods look like lumpy green fruit. Enlarge and sharpen their golden spikes to communicate danger at phone size.",
-  "The materials look dull and washed out. Restore richer amber wood, deeper olive greens and saturated golden metal with stronger painted highlights.",
-  "The throwing arms overlap the barrel at the gameplay angle, weakening the dual-catapult silhouette. Rotate the model 20\u201330 degrees to expose both arms.",
-  "The barrel is too tall and narrow compared with the chunky concept. Widen it by 15% and enlarge both throwing bowls.",
-  "The gold looks like beige plastic and the wood lacks contrast. Restore saturated golden bands, darker wood grooves and richer olive-green thorn pods."
+  "The near throwing arm disappears behind its bowl at the game camera angle, destroying the twin-catapult silhouette. Rotate the arm mounts outward and widen their spread so both shafts remain visible.",
+  "The thorn balls merge into a muddy yellow-green mass at phone size. Enlarge the individual balls and spikes, deepen the green shadows and brighten the golden thorn tips.",
+  "The gold bands look like pale tan leather, and the wood lacks the painting's rich contrast. Restore saturated amber gold, sharper painted highlights and darker reddish-brown plank seams.",
+  "The throwing arms are badly misaligned. One bowl overlaps the barrel while the other towers above it. Rebuild both arms as mirrored assemblies with matching pivot heights, lengths and outward angles.",
+  "The thorn ammunition reads as soft green blobs at phone size. Enlarge the individual pods, reduce their number and give them longer, sharper golden spikes with stronger separation.",
+  "The materials look washed out compared with the painting. Deepen the wood shadows, enrich the orange-gold bands, darken the olive foliage and restore crisp painted edge highlights."
  ],
  "kit": "KIT tripo tris 19936 texture (4096, 4096) scale 7.4603 size (5.735, 7.46, 6.5)",
  "keep": true

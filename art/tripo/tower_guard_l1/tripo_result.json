@@ -4,22 +4,22 @@
  "tris": 19228,
  "scores": {
   "tripo": {
-   "phone": 6.7,
-   "framing": 5.3,
-   "shape": 6.7,
-   "colour": 6.7
+   "phone": 8.0,
+   "framing": 8.3,
+   "shape": 7.0,
+   "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The oversized circular roof obscures the guard booth from the game camera. Reduce its diameter and restore the concept's angular roof silhouette.",
-  "The defensive identity is too weak at phone size. Add the missing second spear, enlarge both spearheads and increase the shield's prominence.",
-  "The materials look dull and muddy compared with the painting. Deepen the roof's vermilion red, brighten the gold fittings and strengthen the painted edge highlights on wood and stone.",
-  "Excessive empty space above the tower makes it too small on phones. Increase its projected size and center the silhouette.",
-  "The circular roof loses the distinctive square, angular silhouette of the concept. Rebuild it with four defined slopes and pronounced corners.",
-  "The missing second spear and subdued gold details weaken its military identity. Restore the spear pair and brighten the shield rim and metal fittings."
+  "The single spear and undersized shield weaken the Guard Post identity. Restore the paired spears, horizontal weapon rack and larger gold-rimmed shield from the painting.",
+  "The rear opening exposes an unfinished-looking hollow beneath the railing, while the opposite side is a blank wooden slab. Add lower plank infill, cross-bracing and visible timber divisions.",
+  "The gold looks dull, the wood is uniformly orange-brown and the roof lacks painted texture. Restore bright golden highlights, deeper brown shadows, visible wood grain and warm shingle edge highlights.",
+  "The oversized roof dominates the phone view and obscures the guard opening. Reduce its overhang by 12% and raise the eaves slightly.",
+  "The twin-spear rack has become a single spear beside a largely blank wall, weakening the defender identity. Restore both spears and the full-width wooden mounting rails, and enlarge the shield by 15%.",
+  "The wood looks uniformly orange-brown and the gold looks dull. Deepen the timber shadows, add painted grain and warm edge highlights, and restore bright yellow-gold reflections on the fittings."
  ],
  "kit": "KIT tripo tris 19228 texture (4096, 4096) scale 5.5 size (3.387, 3.566, 5.5)",
  "keep": true

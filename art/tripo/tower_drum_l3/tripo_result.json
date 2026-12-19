@@ -4,22 +4,22 @@
  "tris": 19152,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 6.3,
+   "phone": 8.0,
+   "framing": 8.3,
    "shape": 8.0,
-   "colour": 6.7
+   "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "Excessive empty space above the tower. Increase its rendered scale by 20% and center it vertically.",
-  "The crest is too bulky and the horns dominate the drum at the gameplay angle. Slim the crest and angle both horns further outward.",
-  "Gold looks pale, wood looks muddy, and the drumhead lacks painted texture. Restore saturated amber metals, warm orange-brown wood, and subtle parchment brushwork.",
-  "The camera angle partly hides the drumsticks behind the arch. Shift them forward and enlarge their padded heads by 15%.",
-  "The tower occupies too little of the frame. Increase its rendered scale by 20% while keeping the entire stone base visible.",
-  "The materials look pale and washed out. Deepen the wood tones, enrich the golden metal, and strengthen the painted highlights and shadows."
+  "The arch crowds the drumhead from the gameplay camera, obscuring the mallet handles. Move the arch behind the drum and raise it slightly to restore clear negative space.",
+  "The gold fittings look muted and sandy compared with the painting's luminous amber metal. Deepen orange shadows and paint sharper yellow-white edge highlights.",
+  "The drum shell and supports lack the painting's pronounced wood grain and rich tonal separation. Add broader hand-painted grain strokes, darker stave seams and warm highlights along bevels.",
+  "The arch obscures the mallet handles from the gameplay camera. Move the arch backward and shift both mallets toward the front of the drumhead.",
+  "The gold looks dull and beige compared with the painting. Increase golden-orange saturation, deepen amber shadows and paint stronger yellow highlights along the rims and studs.",
+  "The rear banners and central shield lose their leaf emblems, making the back look unfinished. Add matching gold emblems to the reverse faces and simplify the doubled banner silhouette."
  ],
  "kit": "KIT tripo tris 19152 texture (4096, 4096) scale 7.5 size (6.194, 7.05, 7.5)",
  "keep": true

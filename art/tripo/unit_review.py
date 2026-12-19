@@ -1,5 +1,5 @@
 """Review of a summoned unit's own looks (unit_looks.py; models in art/tripo/units/<UnitId>/<look>/):
-  python art/tripo/unit_review.py judge <UnitId> [look..]   Codex (pipeline.py's Sol, medium) scores each model 3 times
+  python art/tripo/unit_review.py judge <UnitId> [look..]   Codex (pipeline.JUDGE_MODEL, medium) scores each model 3x
                                                             alone against its painting (pipeline JUDGE_ONE: phone,
                                                             framing, shape, colour) -> units/<UnitId>/scores.json
   python art/tripo/unit_review.py floor <UnitId>            Ranger looks: the archers' floor and eave on the new model

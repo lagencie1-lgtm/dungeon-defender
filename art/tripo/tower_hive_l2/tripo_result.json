@@ -4,22 +4,22 @@
  "tris": 19266,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 7.0,
-   "shape": 8.3,
-   "colour": 6.7
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The tower occupies too little screen space. Increase its rendered scale by 20% while keeping the entire base and roof visible.",
-  "The steep camera angle visually compresses the hive entrances, weakening its identity. Enlarge both openings and tilt them slightly upward for better gameplay readability.",
-  "The honey, brass and roof tiles look dull and chalky. Restore richer amber tones, stronger gold highlights and deeper terracotta shadows.",
-  "The roof dominates from the game camera and partially obscures the smaller hive. Reduce its diameter by 10-15% and increase the vertical separation between roof and hives.",
-  "The hive entrances and honey drip lose definition at phone size. Enlarge both entrances, strengthen their golden rims and exaggerate the glossy honey droplet.",
-  "The materials look muted and slightly plastic. Restore richer amber honey, deeper reddish-brown wood, brighter gold fittings and stronger hand-painted highlights along the edges."
+  "The roof dominates the phone view and obscures the smaller hive's mounting hardware. Reduce roof depth by 15% and raise the eaves slightly.",
+  "Both hive entrances sit too low and become invisible from behind. Tilt them upward by 15 degrees and deepen their dark recessed openings for better camera readability.",
+  "The gold looks dull and the wax bands look pale beige. Restore saturated amber shadows, bright yellow wax edges and sharp golden highlights on the metal fittings and honey drop.",
+  "The roof crowds the crossbeam and obscures its gold fittings from the gameplay camera. Raise the roof supports and reduce the front overhang by 15%.",
+  "The hives overlap heavily at oblique angles, making the smaller hive disappear. Increase their horizontal separation and offset their hanging positions slightly in depth.",
+  "The honeycomb, metal and honey drip look muted and matte compared with the painting. Restore saturated amber shadows, bright yellow highlights and sharper painted reflections on the gold and honey."
  ],
  "kit": "KIT tripo tris 19266 texture (4096, 4096) scale 6.5 size (3.265, 4.518, 6.5)",
  "keep": true

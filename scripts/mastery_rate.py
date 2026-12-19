@@ -16,7 +16,7 @@ from tower_judge import codex  # noqa: E402
 PARTS = ["pole, spike and foot", "cap (and finial)", "crossbar, plate and rope loops", "cloth shape (torn foot / swallowtail)",
          "emblem (star and chevron)", "wear or gold trim (what makes the tier)"]
 RUNS = int(os.environ.get("MASTERY_RUNS", "3"))
-MODEL = os.environ.get("MASTERY_MODEL", "gpt-6-astra")
+MODEL = os.environ.get("MASTERY_MODEL", "gpt-6.3-astra")
 
 PROMPT = """You are a harsh, independent art director for stylised fantasy tower defence games (Kingdom Rush,
 hand-painted Roblox games). The asset is a small {tier} banner a player earns for a tower type: it is planted on the

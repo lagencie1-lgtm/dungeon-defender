@@ -4,22 +4,22 @@
  "tris": 19904,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 6.0,
-   "shape": 7.7,
-   "colour": 6.7
+   "phone": 8.0,
+   "framing": 7.7,
+   "shape": 8.0,
+   "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The tower occupies too little of the phone frame, with excessive empty space above it. Increase its projected size and center it vertically.",
-  "The throwing arm is too short and the scoop sits too close to the barrel. Extend the arm outward and upward by roughly 20% for a stronger silhouette.",
-  "The materials look washed out and the thorn spikes lack contrast. Restore the saturated golden brass, richer brown wood and deeper green thorn bodies with brighter yellow spikes.",
-  "The throwing arm is too short and shallow. Extend it outward and raise the scoop to strengthen the catapult silhouette.",
-  "The gold bands look like beige painted wood. Increase golden saturation and add stronger edge highlights and deeper amber shadows.",
-  "The thorn ammunition is too pale and rounded. Darken the green bodies and enlarge the sharp yellow thorns for clearer phone-scale readability."
+  "The throwing arm is foreshortened at the gameplay angle and disappears behind the barrel from several sides. Raise the scoop and lengthen the arm by 15% for a stronger silhouette.",
+  "The thorn balls are too yellow-green and their spikes blend into the foliage. Restore the deep olive bodies, enlarge the pale golden spikes and increase contrast between them.",
+  "The gold bands look like dull orange leather and the stone base looks washed out. Add brighter painted gold edge highlights, deeper contact shadows and warmer sandstone midtones.",
+  "The throwing arm visually merges with the barrel from several angles, weakening the catapult silhouette. Lengthen the arm by 15% and raise the scoop slightly to create clear negative space.",
+  "The thorn balls are too yellow, and their spikes blend into their bodies. Darken the foliage to olive green and enlarge the contrasting golden spikes by 25% for phone readability.",
+  "The brass looks dull and the stone looks pale pink compared with the painting. Restore saturated amber-gold bands, brighter painted edge highlights and warmer sandstone tones with deeper contact shadows."
  ],
  "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 5.6792 size (4.545, 5.679, 5.5)",
  "keep": true

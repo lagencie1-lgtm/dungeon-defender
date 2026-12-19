@@ -39,7 +39,7 @@ def codex(prompt, images):
     # (the first model in Codex's list is not always served for a ChatGPT login: try them in turn, the one that
     # judged before first)
     listed = [m["slug"] for m in json.load(open(os.path.expanduser("~/.codex/models_cache.json"), encoding="utf-8")).get("models", [])]
-    models = ["gpt-6.1-terra"] + [m for m in listed if m.startswith("gpt-") and "reserve" not in m and m != "gpt-6.1-terra"]
+    models = ["gpt-6.3-astra", "gpt-6.1-terra"] + [m for m in listed if m.startswith("gpt-") and "reserve" not in m and m not in ("gpt-6.3-astra", "gpt-6.1-terra")]
     out = os.path.join(tempfile.gettempdir(), "tree_judge_answer.txt")
     last = ""
     for model in models:

@@ -4,22 +4,22 @@
  "tris": 19732,
  "scores": {
   "tripo": {
-   "phone": 7.7,
-   "framing": 6.0,
-   "shape": 7.7,
-   "colour": 6.7
+   "phone": 8.3,
+   "framing": 8.0,
+   "shape": 7.3,
+   "colour": 7.3
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The model occupies barely half the phone viewport. Increase its displayed size by roughly 35% and center it vertically.",
-  "The front-facing support leg obstructs the golden band and drum body. Rotate the model toward its symmetrical two-leg view for a cleaner silhouette.",
-  "The materials look muted and mechanically shaded. Restore warmer golden highlights, richer brown wood grain and irregular hand-painted shading across the drumskin and stones.",
-  "The tower occupies too little of the frame. Increase its rendered size by around 20% for stronger mobile readability.",
-  "The flag is undersized and the drum body looks shallow. Enlarge the flag by 30% and deepen the rounded drum body for a stronger silhouette.",
-  "The materials look muted and overly smooth. Restore the warm golden drumskin, richer wood tones, brighter brass highlights and visible hand-painted brushwork."
+  "The flag droops and disappears almost entirely from side views. Give it a fuller, upward-curving silhouette with a pronounced three-dimensional wave.",
+  "The mallets appear to float above the drumhead, and their handles are too long and blunt. Shorten and round the handles, then angle them down to establish convincing contact.",
+  "The wood and gold look overly smooth and orange, losing the painting's rich material contrast. Restore dark walnut shadows, painted wood grain, brighter yellow-gold highlights and warmer ivory drumskin.",
+  "The flag is too short and droops toward the drum, weakening the silhouette. Extend it by 25% and lift the tip into the painting's broad upward curl.",
+  "The mallets are too long, widely spaced and close to the rim. Shorten the handles by 15%, bring the pair closer together and move the heads toward the centre.",
+  "The drumskin looks pale and smooth, while the gold lacks the painting's punch. Add warm honey-coloured brushwork, deeper amber shadows and sharper yellow highlights on the fittings."
  ],
  "kit": "KIT tripo tris 19732 texture (4096, 4096) scale 5.0 size (4.522, 4.347, 5.0)",
  "keep": true

@@ -4,22 +4,22 @@
  "tris": 19640,
  "scores": {
   "tripo": {
-   "phone": 6.0,
-   "framing": 7.7,
-   "shape": 7.7,
-   "colour": 5.0
+   "phone": 6.7,
+   "framing": 8.3,
+   "shape": 8.3,
+   "colour": 5.3
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "Dark water destroys the Mana Well's magical identity. Add vivid violet water with glowing spiral patterns and matching liquid inside the bucket.",
-  "The oversized roof obscures the rope and bucket from the gameplay camera. Reduce its overhang and raise it slightly.",
-  "The crystals look dull and undersized. Enlarge them, sharpen their facets and add bright violet highlights.",
-  "The nearly black water destroys the magical mana identity. Add bright violet water, luminous swirl patterns and matching glowing liquid inside the bucket.",
-  "The oversized roof obscures the rope and bucket from the gameplay camera. Reduce the roof overhang and raise it slightly to expose the well mechanism.",
-  "The crystals are squat, pale and visually weak. Make them taller, sharper and more saturated, with bright lavender highlights and subtle purple emission."
+  "The mana pool is nearly black, destroying the defender's defining visual cue. Restore the saturated violet swirl, luminous lavender highlights and purple light spilling onto the inner stones and bucket.",
+  "The oversized roof obscures much of the rope and winding mechanism from the gameplay camera. Reduce the roof depth by 15% and raise the eaves slightly to open the silhouette.",
+  "The crystals look like dull lavender rocks and the metal reads as brown clay. Sharpen the crystal facets with bright pink-white edges, deepen their violet shadows and add stronger golden highlights to the wheel, fittings and bucket.",
+  "The mana pool is nearly black and the bucket looks empty, destroying the defender's magical identity. Give both surfaces luminous violet liquid with bright lavender spiral highlights and purple reflected light.",
+  "The oversized roof dominates the gameplay view and conceals the winding mechanism. Reduce roof depth by 15% and raise the eaves slightly to expose the rope and bucket.",
+  "The crystals look like muted lavender rocks rather than radiant mana gems. Increase violet saturation, sharpen facet contrast and add bright pink-white highlights along their upper edges."
  ],
  "kit": "KIT tripo tris 19640 texture (4096, 4096) scale 6.5 size (5.697, 6.326, 6.5)",
  "keep": true

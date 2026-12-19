@@ -417,57 +417,61 @@ local LEVEL_LOOKS = {
 	-- so theirs are lower: no look is wider than 8.4 studs (the Ranger and Frost looks are 7.8 to 8.0). Mark: the look's
 	-- reach toward the banner plus 1.1 studs, never under 3.7 (art/tripo/mark_reach.py). Muzzle: where the shot leaves,
 	-- measured on the look (the boulder in its cup, a bulb's mouth, the scoop of brambles); a well and a drum never shoot
+	-- (2026-12-19, the Astra picture check on a phone: the nine loadout defenders read as "tiny" next to the older
+	-- ones, 5.5 to 8 studs tall against 7 to 14. Each is now up to 30% bigger, less where a look would get too wide
+	-- (8.4 studs; the catapult's arm may reach 9.2): well 1.23, drum 1.19, catapult 1.10, sower 1.12, the others 1.30.
+	-- Mark, Muzzle and Light moved with them.)
 	ManaWell = {
-		{ Name = "tower_well_l1", Height = 5.50, Mark = Vector3.new(-4.01, -0.20, 0.48), Muzzle = Vector3.new(0.00, 4.95, 0.00) },
-		{ Name = "tower_well_l2", Height = 6.50, Mark = Vector3.new(-4.21, -0.20, 0.50), Muzzle = Vector3.new(0.00, 5.85, 0.00) },
-		{ Name = "tower_well_l3", Height = 8.00, Mark = Vector3.new(-4.47, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.20, 0.00) },
+		{ Name = "tower_well_l1", Height = 6.76, Mark = Vector3.new(-4.68, -0.20, 0.56), Muzzle = Vector3.new(0.00, 6.09, 0.00) },
+		{ Name = "tower_well_l2", Height = 8.00, Mark = Vector3.new(-4.93, -0.20, 0.59), Muzzle = Vector3.new(0.00, 7.20, 0.00) },
+		{ Name = "tower_well_l3", Height = 9.84, Mark = Vector3.new(-5.25, -0.20, 0.62), Muzzle = Vector3.new(0.00, 8.86, 0.00) },
 	},
 	WarDrum = {
-		{ Name = "tower_drum_l1", Height = 5.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.00, 4.50, 0.00) },
-		{ Name = "tower_drum_l2", Height = 6.00, Mark = Vector3.new(-3.78, -0.20, 0.45), Muzzle = Vector3.new(0.00, 5.40, 0.00) },
-		{ Name = "tower_drum_l3", Height = 7.50, Mark = Vector3.new(-4.59, -0.20, 0.55), Muzzle = Vector3.new(0.00, 6.75, 0.00) },
+		{ Name = "tower_drum_l1", Height = 5.95, Mark = Vector3.new(-4.16, -0.20, 0.50), Muzzle = Vector3.new(0.00, 5.35, 0.00) },
+		{ Name = "tower_drum_l2", Height = 7.14, Mark = Vector3.new(-4.29, -0.20, 0.51), Muzzle = Vector3.new(0.00, 6.43, 0.00) },
+		{ Name = "tower_drum_l3", Height = 8.92, Mark = Vector3.new(-5.25, -0.20, 0.63), Muzzle = Vector3.new(0.00, 8.03, 0.00) },
 	},
 	BoulderCatapult = {
-		{ Name = "tower_catapult_l1", Height = 6.60, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.02, 6.20, -1.94) },
-		{ Name = "tower_catapult_l2", Height = 7.40, Mark = Vector3.new(-4.82, -0.20, 0.57), Muzzle = Vector3.new(0.28, 7.00, -2.25) },
-		{ Name = "tower_catapult_l3", Height = 7.80, Mark = Vector3.new(-5.23, -0.20, 0.62), Muzzle = Vector3.new(-3.29, 7.40, 0.04) },   -- (the trebuchet's sling cup, out to the side)
+		{ Name = "tower_catapult_l1", Height = 7.26, Mark = Vector3.new(-3.93, -0.20, 0.47), Muzzle = Vector3.new(0.02, 6.82, -2.13) },
+		{ Name = "tower_catapult_l2", Height = 8.14, Mark = Vector3.new(-5.19, -0.20, 0.61), Muzzle = Vector3.new(0.31, 7.70, -2.48) },
+		{ Name = "tower_catapult_l3", Height = 8.58, Mark = Vector3.new(-5.64, -0.20, 0.67), Muzzle = Vector3.new(-3.62, 8.14, 0.04) },   -- (the trebuchet's sling cup, out to the side)
 	},
 	VenomBloom = {
-		{ Name = "tower_bloom_l1", Height = 5.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.00, 3.90, -0.90) },
-		{ Name = "tower_bloom_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.37, 5.90, -0.80) },
-		{ Name = "tower_bloom_l3", Height = 8.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0.60, 7.90, 0.10) },   -- (the open middle bulb)
+		{ Name = "tower_bloom_l1", Height = 6.50, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 5.07, -1.17) },
+		{ Name = "tower_bloom_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.48, 7.67, -1.04) },
+		{ Name = "tower_bloom_l3", Height = 11.05, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.78, 10.27, 0.13) },   -- (the open middle bulb)
 	},
 	ThornSower = {
-		{ Name = "tower_sower_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-2.18, 5.20, 0.38) },
-		{ Name = "tower_sower_l2", Height = 6.50, Mark = Vector3.new(-4.32, -0.20, 0.51), Muzzle = Vector3.new(2.46, 6.20, 1.13) },
-		{ Name = "tower_sower_l3", Height = 8.00, Mark = Vector3.new(-3.92, -0.20, 0.47), Muzzle = Vector3.new(-2.64, 7.70, 1.96) },
+		{ Name = "tower_sower_l1", Height = 6.16, Mark = Vector3.new(-3.98, -0.20, 0.48), Muzzle = Vector3.new(-2.44, 5.82, 0.43) },
+		{ Name = "tower_sower_l2", Height = 7.28, Mark = Vector3.new(-4.71, -0.20, 0.56), Muzzle = Vector3.new(2.76, 6.94, 1.27) },
+		{ Name = "tower_sower_l3", Height = 8.96, Mark = Vector3.new(-4.26, -0.20, 0.51), Muzzle = Vector3.new(-2.96, 8.62, 2.20) },
 	},
 	-- (2026-12-18) the Sun Prism's Tripo looks (the second batch; heights from their briefs, 4.5 to 6.1 studs wide).
 	-- Muzzle: the crystal on top, where the beam leaves. Light: the crystal's own small warm glow (the judge read the
 	-- baked crystal as dull amber)
 	SunPrism = {
-		{ Name = "tower_prism_l1", Height = 6.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 5.40, 0), Light = Vector3.new(0, 5.40, 0) },
-		{ Name = "tower_prism_l2", Height = 7.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 6.30, 0), Light = Vector3.new(0, 6.30, 0) },
-		{ Name = "tower_prism_l3", Height = 8.50, Mark = Vector3.new(-4.05, -0.20, 0.48), Muzzle = Vector3.new(0, 7.65, 0), Light = Vector3.new(0, 7.65, 0) },
+		{ Name = "tower_prism_l1", Height = 7.80, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.02, 0.00), Light = Vector3.new(0.00, 7.02, 0.00), Glow = 0.45 },
+		{ Name = "tower_prism_l2", Height = 9.10, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 8.19, 0.00), Light = Vector3.new(0.00, 8.19, 0.00), Glow = 0.45 },
+		{ Name = "tower_prism_l3", Height = 11.05, Mark = Vector3.new(-4.94, -0.20, 0.59), Muzzle = Vector3.new(0.00, 9.95, 0.00), Light = Vector3.new(0.00, 9.95, 0.00), Glow = 0.45 },
 	},
 	-- (2026-12-19) the Gale Totem's and the Hornet Hive's Tripo looks (heights from their briefs, 3.5 to 4.8 studs
 	-- wide). The totem's gust starts at its foot, so its Muzzle is only where labels sit. The hive's Muzzle is a
 	-- hive's entrance hole, where the stings leave (level 1 and 2: the big hanging hive; level 3: the front hive).
 	GaleTotem = {
-		{ Name = "tower_gale_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 4.95, 0) },
-		{ Name = "tower_gale_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 5.85, 0) },
-		{ Name = "tower_gale_l3", Height = 8.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 7.20, 0) },
+		{ Name = "tower_gale_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 6.44, 0.00) },
+		{ Name = "tower_gale_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.60, 0.00) },
+		{ Name = "tower_gale_l3", Height = 10.40, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 9.36, 0.00) },
 	},
 	HornetHive = {
-		{ Name = "tower_hive_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-0.70, 2.40, -1.10) },
-		{ Name = "tower_hive_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(-1.10, 2.50, -0.90) },
-		{ Name = "tower_hive_l3", Height = 8.00, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 3.60, -1.20) },
+		{ Name = "tower_hive_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-0.91, 3.12, -1.43) },
+		{ Name = "tower_hive_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-1.43, 3.25, -1.17) },
+		{ Name = "tower_hive_l3", Height = 10.40, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 4.68, -1.56) },
 	},
 	-- the Guard Post's Tripo looks (3.6 to 5.6 studs wide); its guards are their own model (guardFigure)
 	GuardPost = {
-		{ Name = "tower_guard_l1", Height = 5.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 4.95, 0) },
-		{ Name = "tower_guard_l2", Height = 6.50, Mark = Vector3.new(-3.67, -0.20, 0.44), Muzzle = Vector3.new(0, 5.85, 0) },
-		{ Name = "tower_guard_l3", Height = 8.00, Mark = Vector3.new(-3.83, -0.20, 0.46), Muzzle = Vector3.new(0, 7.20, 0) },
+		{ Name = "tower_guard_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 6.44, 0.00) },
+		{ Name = "tower_guard_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.60, 0.00) },
+		{ Name = "tower_guard_l3", Height = 10.40, Mark = Vector3.new(-4.65, -0.20, 0.56), Muzzle = Vector3.new(0.00, 9.36, 0.00) },
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
 	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
@@ -612,8 +616,8 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 			glow.WorldPosition = at.Position + entry.Light
 			local light = Instance.new("PointLight")
 			light.Color = Config.Towers[towerType].Color
-			light.Range = 12
-			light.Brightness = 1.2
+			light.Range = entry.Glow and 9 or 12
+			light.Brightness = entry.Glow or 1.2 -- (the Sun Prism's paint is bright already: at 1.2 it burned out to a yellow blob)
 			light.Parent = glow
 		end
 	end
@@ -1774,7 +1778,7 @@ function TowerService.PayWells()
 			if t.owner then
 				byOwner[t.owner] = (byOwner[t.owner] or 0) + stats.Income
 			end
-			Effects.Text(t.position + Vector3.new(0, 8, 0), "+" .. stats.Income, Color3.fromRGB(170, 150, 255))
+			Effects.Text(t.position + Vector3.new(0, 11, 0), "+" .. stats.Income, Color3.fromRGB(170, 150, 255))
 		end
 	end
 	return total, byOwner

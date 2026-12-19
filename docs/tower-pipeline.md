@@ -219,3 +219,22 @@ The Veteran and Champion marks (Config.TowerMastery, PR #10) are one small prop 
   `test/mastery/BannerMesh_<tier>.luau` (`art/blender/mastery_dump.py`) and runs the real placement code on every
   tower, level and tier (`scripts/studio_test.ps1 -Project test/mastery.project.json -Tag MASTERY`).
 - **Phone view:** `art/blender/mastery_phone.py` (the run camera, a phone-shaped frame, a level 1 Ranger).
+
+## Picture check of defenders in the game (2026-12-19)
+
+Lemp 2026-12-19: graphical checks run on Codex `gpt-6.3-astra`, every other Codex job on `gpt-6.2-sol`
+(`JUDGE_MODEL` and `MODELS` in `art/tripo/pipeline.py`).
+
+- **Frames:** `python scripts/device_pass.py --loadout iphone_se` builds each of the nine loadout defenders and five
+  older ones (Ranger, Flame Cannon, Frost Crystal, Storm Obelisk, Ballista) alone, at level 1 and level 3, opens its
+  panel and takes a phone frame with a fixed camera: 26 studs away like the hero's camera, on the defender's front,
+  from the first direction with a free view (the log says `shot camera <step> free view`).
+- **Judge:** `python scripts/defender_frame_judge.py` shows Astra each frame beside the defender's icon, 3 runs, and
+  scores reads / icon / world / panel from 1 to 10. Results in `reviews/defender_frames/` (scores.json, judge.md).
+  The older defenders are the bar: compare means, not single frames (one frame moves about 1 point between runs).
+- **Rule:** the new defenders' mean total is within 2 points of the older ones' (of 40). First run: new 19.5, older
+  22.3. After making the new ones up to 30% bigger, a thin range ring in place of the pale disc and less glow on the
+  Sun Prism: new 21.1, older 22.9 (`reviews/defender_frames/before-after.jpg`).
+- **Still open, model work:** Astra names the same things on most level 3 looks: they read orange and gold in the
+  game's warm light, and the part that says what the defender is stays small (Gale Totem's face and wind curls,
+  Hornet Hive's hornets, Guard Post's roof and shield, Thorn Sower's scoop, Venom Bloom's spitting mouth).

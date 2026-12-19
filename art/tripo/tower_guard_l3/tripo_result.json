@@ -4,22 +4,22 @@
  "tris": 19022,
  "scores": {
   "tripo": {
-   "phone": 7.3,
-   "framing": 7.3,
+   "phone": 7.7,
+   "framing": 8.7,
    "shape": 8.0,
    "colour": 7.0
   }
  },
  "judge": [
-  "gpt-6.2-sol"
+  "gpt-6.3-astra"
  ],
  "flaws": [
-  "The horn and flag lose their distinctive silhouette at the gameplay angle. Enlarge both by 20% and rotate the horn slightly outward.",
-  "The materials look muted and mechanically shaded. Deepen the red, enrich the golden metal and add broader hand-painted highlights to the wood and stone.",
-  "The guard equipment becomes visually insignificant at phone size. Enlarge the shields and spearheads and strengthen their contrast against the stone base.",
-  "The horn and flag lose their distinctive silhouettes at the gameplay angle. Enlarge the horn's spiral and rotate the flag toward the camera.",
-  "The timber gallery becomes a dark, visually cluttered band. Brighten the beams and strengthen their painted edge highlights.",
-  "The stone, banners and brass look muted compared with the concept. Restore warmer sandstone, richer crimson and brighter golden highlights."
+  "The flag collapses into an awkward upright spike from the gameplay camera. Reshape the cloth into a broader, shallower wave that keeps its red silhouette visible from above.",
+  "The stone looks pale and chalky, the timber overly orange, and the gold dull compared with the painting. Restore warm honey-coloured stone, richer chestnut shadows and bright golden edge highlights.",
+  "The horn loses its distinctive spiral silhouette from the gameplay angle and reads as a cannon. Rotate the bell outward, enlarge the spiral opening and increase separation between the curled tube and its mounting.",
+  "The flag disappears edge-on at the game camera and the horn reads as a dark hole. Rotate the rooftop assembly 30 degrees toward the concept's profile and broaden the flag.",
+  "The red roof has uneven, overlapping shingles that protrude awkwardly on both sides. Rebuild the eaves as a continuous circular skirt with consistent tile lengths and spacing.",
+  "The stone looks pale and grey, the timber overly orange and the gold dull. Restore warm honey-coloured masonry, darker walnut beams, richer crimson banners and bright painted gold highlights."
  ],
  "kit": "KIT tripo tris 19022 texture (4096, 4096) scale 8.0 size (5.34, 5.628, 8.0)",
  "keep": true

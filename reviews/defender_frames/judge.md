@@ -228,3 +228,24 @@
 | level 1 mean of 40 | new 21.9, older 22.4 | | |
 | level 2 mean of 40 | new 20.3, older 20.8 | | |
 | level 3 mean of 40 | new 22.1, older 21.3 | | |
+
+## 2026-12-20 12:57 (effort medium; reads / icon / world / panel, mean of 3 runs)
+
+| frame | scores | judge | first flaw |
+|---|---|---|---|
+| Gale1 | 4.0 / 5.0 / 6.0 / 5.0 | gpt-6.3-astra | The totem reads as a cluttered brown-and-gold ornament, so enlarge its carved face and give it one bold, unmistakable turquoise wind curl like the icon. |
+| Gale2 | 4.0 / 5.3 / 6.0 / 5.0 | gpt-6.3-astra | The totem reads as a cluttered orange stack at phone size, so enlarge its carved face and simplify the gold fittings around one bold turquoise wind curl. |
+| Gale3 | 4.7 / 5.7 / 6.0 / 5.0 | gpt-6.3-astra | The totem's face disappears into a busy jumble of gold and wind effects at phone size; enlarge the carved head, exaggerate its cream cheeks and blowing mouth, and simplify the surrounding wind ribbons. |
+| Hive1 | 4.7 / 6.7 / 5.7 / 6.0 | gpt-6.3-astra | The hive blends into the pale paving and its hornets are barely visible, so enlarge the nest, deepen its amber shadows and give two oversized striped hornets clear silhouettes against the grass. |
+| Hive2 | 4.3 / 6.3 / 5.3 / 5.7 | gpt-6.3-astra | The hornets disappear into the busy scenery, so enlarge them and give them bold black-and-gold stripes and a clearly spaced flight formation around the hive. |
+| Hive3 | 4.3 / 7.0 / 5.7 / 5.7 | gpt-6.3-astra | The hornets disappear into the busy scenery, so enlarge them and give them bold yellow-and-dark-brown stripes with clear silhouettes around the hive. |
+| Sower1 | 4.0 / 5.7 / 6.0 / 6.7 | gpt-6.3-astra | The tiny thorn-filled scoop blends into the foliage and leaves the defender looking like a barrel, so enlarge the scoop and give its bright green spikes a bold, unmistakable silhouette. |
+| Sower2 | 4.0 / 6.0 / 5.7 / 5.3 | gpt-6.3-astra | The Thorn Sower reads as a tiny golden pile of foliage beside the hero; enlarge its wooden throwing arm and bowl, simplify the base and make the green spiked ammunition much more prominent. |
+| Sower3 | 5.0 / 6.7 / 6.0 / 6.0 | gpt-6.3-astra | The thorn ammunition blends into the surrounding foliage, making the launcher look like a decorative planter; enlarge the thorn balls and give them darker green bodies with bold, bright spikes. |
+| Guard1 | 4.7 / 6.3 / 5.3 / 4.3 | gpt-6.3-astra | The Guard Post reads as a tiny red hut because its shield and spears disappear at phone size; enlarge the model by 30% and exaggerate the bright shield and spear silhouettes. |
+| Guard2 | 5.7 / 6.7 / 6.0 / 4.3 | gpt-6.3-astra | The Guard Post reads as a tiny red-roofed hut because its signature shield and spears disappear at phone size, so enlarge the shield and give both spears bold silhouettes extending beyond the roofline. |
+| Guard3 | 5.7 / 8.0 / 5.7 / 4.3 | gpt-6.3-astra | The Guard Post's excessively bright orange highlights blur its wooden structure and shield together, so deepen the timber shadows and reserve bright gold for the shield rim and roof trim. |
+| mean of 40 | new 21.8, older 21.5 | | |
+| level 1 mean of 40 | new 22.2, older 22.4 | | |
+| level 2 mean of 40 | new 21.2, older 20.8 | | |
+| level 3 mean of 40 | new 22.0, older 21.3 | | |

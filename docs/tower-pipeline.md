@@ -282,3 +282,24 @@ Ballista 3 (17.6), Storm Obelisk 2 (18.0). The pass before it (camera 2 studs hi
 new 20.1, older 21.8: single numbers move about a point between passes, the order at the bottom does not.
 Guard Post, Hornet Hive, Thorn Sower and Gale Totem mix the old design (levels 1 and 2; Gale Totem only level 2)
 with the remade level 3 (`reviews/defender_frames/levels-1-2-3.jpg`, scores of the pass before).
+
+### Remake of seven looks, so each defender is one design (2026-12-20, Lemp "Yes remake them go")
+
+Guard Post 1 and 2, Hornet Hive 1 and 2, Thorn Sower 1 and 2 and Gale Totem 2 got new designs that are smaller,
+simpler forms of the remade level 3 (`REMAKES` in `art/tripo/items.py`). `REMAKE_FAMILY` gives a remake below
+level 3 the remade level 3 `hero.png` as a style picture before its icon, so shapes, colours and materials carry
+over. Paintings and view sheets by gpt-6.2-sol, Tripo multiview v3.5 from the front and back views on account 2:
+all seven worked at the first try. Model judge (gpt-6.3-astra): keep=True for all seven.
+Heights and Marks stay (every new reach + 1.1 is inside the Mark the look had; widest is Hornet Hive 2 at 7.8
+studs). New Muzzles for Thorn Sower 1 and 2 (the raised scoop) and Hornet Hive 1 and 2 (the big hive's entrance,
+found with `tools/front_bulge.py`-style front vertices and `tools/band_centroid.py`).
+
+In the game on the phone (one pass, steady camera, eye (-15, 18, -28); before = the base line above):
+the seven went from 20.1 to 21.7 of 40, the five untouched looks of the same four defenders from 22.6 to 22.3.
+Guard Post 2 17.7 to 22.7, Hornet Hive 2 19.3 to 21.6, Thorn Sower 2 18.7 to 21.0, Thorn Sower 1 21.0 to 22.4,
+Guard Post 1 19.7 to 20.6, Hornet Hive 1 22.7 to 23.1, Gale Totem 2 21.3 to 20.3 (inside the one point a frame
+moves between passes). All frames now: new 21.8, older 21.5; level 2 new 21.2, older 20.8.
+`reviews/defender_frames/scores.json` holds the base line with these twelve frames replaced;
+`reviews/defender_frames/remake7-before-after.jpg` shows the seven before and after.
+Astra's most repeated note on the new frames is size: the defender is small beside the hero on a phone, so the
+shield, the hornets and the scoop stay hard to see.

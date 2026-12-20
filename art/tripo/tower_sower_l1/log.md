@@ -10,3 +10,9 @@
 - 2026-12-18 11:47 renders tripo: 19904 tris
 - 2026-12-18 11:48 post tripo: 19904 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.3, 'framing': 6.0, 'shape': 7.7, 'colour': 6.7}}, keep=True
 - 2026-12-19 17:05 post tripo: 19904 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 7.7, 'shape': 8.0, 'colour': 7.0}}, keep=True
+- 2026-12-20 12:09 hero painting by gpt-6.2-sol
+- 2026-12-20 12:13 views sheet by gpt-6.2-sol (note: the raised arm and its scoop of bright green bramble balls stay the same size and angle in every panel; only one arm)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2932d-0e85-76ff-b6a1-6806a889d3e7 (remake 2026-12-20)
+- 2026-12-20 12:21 Tripo model 01a2932e-3174-7841-a829-615793545f8c, GLB downloaded (2516976 bytes)
+- 2026-12-20 12:31 renders tripo: 19896 tris
+- 2026-12-20 12:39 post tripo: 19896 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.7, 'shape': 6.7, 'colour': 7.3}}, keep=True

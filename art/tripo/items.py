@@ -166,7 +166,54 @@ REMAKES = {
         "very large round shield, red and white quarters with a brass boss and brass rim; a rack with three tall "
         "spears and two smaller round red-and-white shields stands beside the door. A small brass bell under the "
         "eaves. No stone tower, no battlements: the red roof, the flag and the big shield are what you see first",
+    # (2026-12-20, Lemp "Yes remake them go": the level 2 check in the game found Guard Post, Hornet Hive, Thorn Sower
+    # and Gale Totem with the old design at levels 1 and 2 beside the remade level 3. These seven are the smaller,
+    # simpler forms of the remade level 3; they see its painting, so the three read as one defender growing.)
+    "tower_guard_l1": "a small wooden sentry box, the little version of a guardhouse: a DARK timber frame with cream "
+        "plank walls on a low fieldstone base, an open front, and a steep peaked roof of bright RED shingles with a "
+        "small RED pennant on a pole at its tip. On its front hangs ONE big round shield, red and white quarters "
+        "with a brass boss and brass rim; two spears lean in a small rack beside it. No stone tower: the red roof "
+        "and the big shield are what you see first",
+    "tower_guard_l2": "a wooden guard hut, bigger than a sentry box and smaller than a guardhouse: a DARK timber "
+        "frame with cream plank walls and cross-braces on a cut-stone base, one small lookout window, a steep peaked "
+        "roof of bright RED shingles with a RED flag on a pole at its tip, and a small brass bell under the eaves. "
+        "ONE large round shield, red and white quarters with a brass boss and brass rim, hangs on the front wall; a "
+        "rack with three spears and one smaller round red-and-white shield stands beside the door. No stone tower, "
+        "no platform: the red roof, the flag and the big shield are what you see first",
+    "tower_hive_l1": "a hornet hive on a post: a sturdy DARK-wood post with one crossbeam, a brass cap and a rope "
+        "winding, on a round fieldstone footing. From the beam hangs ONE big round papery hive, striped CREAM and "
+        "honey gold, with a big dark round entrance hole, clearly the biggest shape of the whole thing. One big "
+        "chunky hornet with bold BLACK and YELLOW stripes and pale wings sits on the hive (attached to it, as large "
+        "as the entrance hole). No roof, no second hive",
+    "tower_hive_l2": "a hornet hive frame: a sturdy DARK-wood gallows of a thick post and one long crossbeam with "
+        "brass caps and rope windings, on a round cut-stone footing. From it hangs ONE large round papery hive, "
+        "striped CREAM and honey gold, with a big dark round entrance hole, clearly the biggest shape; one smaller "
+        "cream-and-gold hive hangs beside it. Two big chunky hornets with bold BLACK and YELLOW stripes and pale "
+        "wings sit on the hives (attached to them, as large as a hive's entrance hole). One golden honeycomb plate "
+        "on the post; only a very small shingled cap on the post's top",
+    "tower_sower_l1": "a small thorn thrower: a stout DARK-wood barrel hopper with two broad brass bands on a round "
+        "fieldstone footing. Out of its top rises ONE wooden throwing arm, raised diagonally above the barrel, ending "
+        "in a big round wooden scoop heaped with BRIGHT leaf-green spiky bramble balls; one bright green spiky "
+        "bramble ball lies at the barrel's foot. Simple clean shapes, no gears, no vines: the raised scoop is the "
+        "first thing you see",
+    "tower_sower_l2": "a thorn thrower: a wide stout DARK-wood barrel hopper with broad brass bands on a round "
+        "cut-stone footing, with one thick green thorn vine wound round it. Out of its top rises ONE big wooden "
+        "throwing arm, raised diagonally high above the barrel, ending in a large round wooden scoop heaped with big "
+        "BRIGHT leaf-green spiky bramble balls; two bright green spiky bramble balls lie at the barrel's foot. "
+        "Simple clean shapes, no gears, no second arm: the big raised scoop is the first thing you see",
+    "tower_gale_l2": "a carved totem pole of DARK chocolate-brown wood, taller than a one-face totem: on top ONE "
+        "oversized friendly wind-spirit head, wider than the pole, with big puffed CREAM-WHITE cheeks, cream curled "
+        "eyebrows and moustache, closed smiling eyes, a round blowing mouth and two big pointed carved ears like "
+        "little wings; below it one smaller carved cream-cheeked wind face. One thick solid TURQUOISE wind ribbon, "
+        "carved like a chunky ribbon, spirals round the pole from the footing up to the big mouth and ends in a large "
+        "curl (solid and attached to the pole, not floating). Brass bands with rivets, a brass weather vane with "
+        "four little wind cups on top, one short teal cloth streamer, on a round cut-stone footing",
 }
+# (a remake below level 3 also sees the remade level 3 painting, and Gale Totem 2 the remade level 1 too)
+REMAKE_FAMILY = {"tower_guard_l1": ["tower_guard_l3"], "tower_guard_l2": ["tower_guard_l3"],
+                 "tower_hive_l1": ["tower_hive_l3"], "tower_hive_l2": ["tower_hive_l3"],
+                 "tower_sower_l1": ["tower_sower_l3"], "tower_sower_l2": ["tower_sower_l3"],
+                 "tower_gale_l2": ["tower_gale_l1", "tower_gale_l3"]}
 for kind, (what, levels) in NEW_TOWERS.items():
     for level, (design, h) in enumerate(levels, start=1):
         id = f"tower_{kind}_l{level}"
@@ -177,12 +224,18 @@ for kind, (what, levels) in NEW_TOWERS.items():
             "and building materials as the game's other towers (fieldstone, dark wood, brass, cream)."
             + (" The last picture is this defender's button icon: the model must be clearly that same thing, with the "
                "icon's colours (dark wood, cream, its one accent colour), bigger and richer for a higher level. Do "
-               "not paint it orange or golden all over." if remake else
+               "not paint it orange or golden all over."
+               + (" The picture" + ("s" if len(REMAKE_FAMILY[id]) > 1 else "") + " before it show" + ("" if len(REMAKE_FAMILY[id]) > 1 else "s")
+                  + " this same defender at " + ("level 1 and level 3" if len(REMAKE_FAMILY[id]) > 1 else "level 3")
+                  + ": keep those shapes, colours and materials, so the levels read as one defender growing; this "
+                  "level is " + ("between the two in size and richness." if len(REMAKE_FAMILY[id]) > 1 else
+                                 "its smaller and simpler earlier form.") if id in REMAKE_FAMILY else "") if remake else
                " The last picture is this same tower at level 1: this is its upgraded form, so keep its shapes, "
                "colours and materials and make it clearly bigger and richer." if level > 1 else ""),
             # (levels 2 and 3 see the level 1 painting, so the three read as one tower growing; a remake sees its icon)
             style_refs=[os.path.join(REF, "tower_storm_l2.png"), os.path.join(REF, "tower_ranger_l2.png")]
-            + ([os.path.join(ROOT, "art", "tripo", id, "icon_ref.png")] if remake else
+            + ([os.path.join(ROOT, "art", "tripo", other, "hero.png") for other in REMAKE_FAMILY.get(id, [])]
+               + [os.path.join(ROOT, "art", "tripo", id, "icon_ref.png")] if remake else
                [os.path.join(ROOT, "art", "tripo", f"tower_{kind}_l1", "hero.png")] if level > 1 else []))
 
 # --- pets (remakes of the batch2 paintings) ---

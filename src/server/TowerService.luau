@@ -442,8 +442,8 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_bloom_l3", Height = 11.05, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.78, 10.27, 0.13) },   -- (the open middle bulb)
 	},
 	ThornSower = {
-		{ Name = "tower_sower_l1", Height = 6.16, Mark = Vector3.new(-3.98, -0.20, 0.48), Muzzle = Vector3.new(-2.44, 5.82, 0.43) },
-		{ Name = "tower_sower_l2", Height = 7.28, Mark = Vector3.new(-4.71, -0.20, 0.56), Muzzle = Vector3.new(2.76, 6.94, 1.27) },
+		{ Name = "tower_sower_l1", Height = 6.16, Mark = Vector3.new(-3.98, -0.20, 0.48), Muzzle = Vector3.new(0.05, 5.60, 1.00) },
+		{ Name = "tower_sower_l2", Height = 7.28, Mark = Vector3.new(-4.71, -0.20, 0.56), Muzzle = Vector3.new(0.08, 6.60, 1.50) },
 		{ Name = "tower_sower_l3", Height = 8.96, Mark = Vector3.new(-4.83, -0.20, 0.57), Muzzle = Vector3.new(-0.35, 8.30, 2.00) },
 	},
 	-- (2026-12-18) the Sun Prism's Tripo looks (the second batch; heights from their briefs, 4.5 to 6.1 studs wide).
@@ -463,8 +463,8 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_gale_l3", Height = 10.40, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 9.36, 0.00) },
 	},
 	HornetHive = {
-		{ Name = "tower_hive_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-0.91, 3.12, -1.43) },
-		{ Name = "tower_hive_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-1.43, 3.25, -1.17) },
+		{ Name = "tower_hive_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-1.00, 3.30, -1.70) },
+		{ Name = "tower_hive_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-0.50, 3.90, -1.35) },
 		{ Name = "tower_hive_l3", Height = 9.40, Mark = Vector3.new(-5.20, -0.20, 0.62), Muzzle = Vector3.new(-0.30, 4.40, -1.90) },
 	},
 	-- the Guard Post's Tripo looks (3.6 to 5.6 studs wide); its guards are their own model (guardFigure)

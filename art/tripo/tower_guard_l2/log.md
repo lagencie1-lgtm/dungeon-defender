@@ -5,3 +5,9 @@
 - 2026-12-19 15:51 renders tripo: 18824 tris
 - 2026-12-19 15:52 post tripo: 18824 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 7.0, 'shape': 6.3, 'colour': 7.0}}, keep=True
 - 2026-12-19 17:13 post tripo: 18824 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.0, 'framing': 8.3, 'shape': 6.7, 'colour': 7.0}}, keep=True
+- 2026-12-20 12:11 hero painting by gpt-6.2-sol
+- 2026-12-20 12:14 views sheet by gpt-6.2-sol (note: the red roof, the red flag and the big red-and-white shield on the front stay the same size in every panel; the back wall is plain planks)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2932c-dc1a-72dc-99f1-f0d544452512 (remake 2026-12-20)
+- 2026-12-20 12:21 Tripo model 01a2932e-3f3f-7767-8681-a8f0305e05b0, GLB downloaded (2604360 bytes)
+- 2026-12-20 12:25 renders tripo: 19468 tris
+- 2026-12-20 12:37 post tripo: 19468 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.0, 'framing': 8.3, 'shape': 6.3, 'colour': 7.3}}, keep=True

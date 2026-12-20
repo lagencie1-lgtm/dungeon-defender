@@ -154,28 +154,28 @@
  "Sower1": {
   "mean": {
    "reads": 4.0,
-   "icon": 5.0,
+   "icon": 5.7,
    "world": 6.0,
-   "panel": 6.0
+   "panel": 6.7
   },
-  "total": 21.0,
+  "total": 22.4,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The Thorn Sower looks like a squat pile of golden rubble, so enlarge and raise its throwing arm and give the oversized green thorn balls a clear silhouette against the scenery.",
-   "The Sower reads as a cluttered wooden stump because its throwing arm and thorn balls disappear at phone size; exaggerate the raised spoon silhouette and enlarge the vivid green spiked ammunition.",
-   "The machine reads as a cluttered brown stump because its throwing arm and green thorn balls disappear at phone size; enlarge both, simplify the base and give the thorn balls a vivid green silhouette."
+   "The tiny thorn-filled scoop blends into the foliage and leaves the defender looking like a barrel, so enlarge the scoop and give its bright green spikes a bold, unmistakable silhouette.",
+   "The tiny upright launcher reads as a decorative barrel, so enlarge the diagonal throwing arm and scoop and give the green thorn balls a bold, unmistakable silhouette matching the icon.",
+   "The throwing arm and thorn ammunition merge into a tiny orange-green clump, so enlarge the loaded scoop and extend it sideways to give the machine an unmistakable catapult silhouette."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Sower3": {
   "mean": {
    "reads": 5.0,
-   "icon": 7.0,
+   "icon": 6.7,
    "world": 6.0,
-   "panel": 5.7
+   "panel": 6.0
   },
   "total": 23.7,
   "judge": [
@@ -183,11 +183,11 @@
   ],
   "effort": "medium",
   "flaws": [
-   "The throwing arm disappears into the busy wooden base and foliage, so lengthen it and raise the thorn-filled scoop to create a clear catapult silhouette.",
-   "The thorn ammunition blends into the surrounding foliage, so enlarge the spiked balls and give them dark emerald bodies with bright lime spikes that stand out against the wooden launcher.",
-   "The thorn balls disappear into the surrounding greenery, so enlarge them and give them bright lime spikes against a darker wooden launcher."
+   "The thorn ammunition blends into the surrounding foliage, making the launcher look like a decorative planter; enlarge the thorn balls and give them darker green bodies with bold, bright spikes.",
+   "The thorn ammunition blends into the surrounding foliage, making the defender look like a potted plant; enlarge the spiked balls and give them a darker green body with bright, sharply defined yellow spikes.",
+   "The throwing arm disappears into the cluttered wooden base, so lengthen it and raise the thorn-filled scoop to create an unmistakable catapult silhouette."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Prism1": {
   "mean": {
@@ -230,28 +230,28 @@
  "Gale1": {
   "mean": {
    "reads": 4.0,
-   "icon": 5.3,
+   "icon": 5.0,
    "world": 6.0,
    "panel": 5.0
   },
-  "total": 20.3,
+  "total": 20.0,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The totem's face and wind disappear into a cluttered brown silhouette at phone size, so enlarge the carved head and give it a bold, unmistakable turquoise gust curling from its mouth.",
-   "The totem reads as a cluttered brown ornament rather than a wind-blowing face, so enlarge its carved face and give it one bold, pale turquoise gust curling outward from its mouth.",
-   "The totem's face and wind effects dissolve into a busy orange-and-turquoise blob at phone size; enlarge the carved face, simplify the gold detailing and give it one bold, pale mint gust curling from its mouth."
+   "The totem reads as a cluttered brown-and-gold ornament, so enlarge its carved face and give it one bold, unmistakable turquoise wind curl like the icon.",
+   "The totem's face and wind curls dissolve into a busy bronze blur at phone size, so enlarge the carved head and give it bold cream features and a thick turquoise gust silhouette.",
+   "The totem's tiny, cluttered silhouette loses its blowing face against the bright paving, so enlarge the carved head and give it one bold turquoise wind curl that reads instantly at phone size."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Gale3": {
   "mean": {
    "reads": 4.7,
-   "icon": 6.0,
+   "icon": 5.7,
    "world": 6.0,
-   "panel": 4.7
+   "panel": 5.0
   },
   "total": 21.4,
   "judge": [
@@ -259,17 +259,36 @@
   ],
   "effort": "medium",
   "flaws": [
-   "The totem's face and wind-blowing mouth disappear into a clutter of tiny gold and brown details, so enlarge the carved head, simplify the trim and give it one bold turquoise gust.",
-   "The totem's face disappears into a clutter of tiny details at phone size, so enlarge the carved head and blowing mouth, simplify the gold trim and give the wind a bold turquoise silhouette.",
-   "The carved face and blowing mouth disappear into a busy mass of small details, so enlarge the head, simplify the gold trim and give the mouth a bold turquoise gust that reads instantly at phone size."
+   "The totem's face disappears into a busy jumble of gold and wind effects at phone size; enlarge the carved head, exaggerate its cream cheeks and blowing mouth, and simplify the surrounding wind ribbons.",
+   "The totem's face disappears into a jumble of gold and wind ribbons at phone size, so enlarge the carved head, exaggerate its blowing mouth and simplify the surrounding swirls.",
+   "The totem's face and blowing mouth disappear into a clutter of tiny details at phone size, so enlarge the carved head and give it one bold, unmistakable turquoise gust."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Hive1": {
   "mean": {
-   "reads": 5.0,
-   "icon": 6.0,
-   "world": 6.0,
+   "reads": 4.7,
+   "icon": 6.7,
+   "world": 5.7,
+   "panel": 6.0
+  },
+  "total": 23.1,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The hive blends into the pale paving and its hornets are barely visible, so enlarge the nest, deepen its amber shadows and give two oversized striped hornets clear silhouettes against the grass.",
+   "The hornets are nearly invisible at phone size, so add two oversized, clearly striped golden hornets hovering against the darker background beside the hive.",
+   "The hive is a tiny, overbright blob against the pale paving, so enlarge it, deepen its amber shadows and make the striped hornets clearly visible."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Hive3": {
+  "mean": {
+   "reads": 4.3,
+   "icon": 7.0,
+   "world": 5.7,
    "panel": 5.7
   },
   "total": 22.7,
@@ -278,68 +297,49 @@
   ],
   "effort": "medium",
   "flaws": [
-   "The hornets disappear at phone size, leaving a generic hanging hive, so add two oversized, clearly striped hornets hovering against the darker background beside it.",
-   "The hornets are nearly invisible at phone size, making the hive look like a hanging lantern, so enlarge them and give them bold yellow-and-black stripes and bright wings that stand out against the scenery.",
-   "The hornets are nearly invisible at phone size, so enlarge them and give them bold yellow-and-dark stripes and a clear flight path around the hive."
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold yellow-and-dark-brown stripes with clear silhouettes around the hive.",
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold black-and-gold stripes and clearly separated wings that remain readable at phone size.",
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold yellow-and-black stripes with distinct dark outlines."
   ],
-  "frame_time": "2026-12-20 10:33"
- },
- "Hive3": {
-  "mean": {
-   "reads": 5.0,
-   "icon": 7.3,
-   "world": 6.0,
-   "panel": 5.7
-  },
-  "total": 24.0,
-  "judge": [
-   "gpt-6.3-astra"
-  ],
-  "effort": "medium",
-  "flaws": [
-   "The hornets blur into the hive and bright paving at phone size, so enlarge them, deepen their dark stripes and space them farther from the nest to create distinct silhouettes.",
-   "The hornets disappear into the hive and busy scenery, so enlarge them, strengthen their dark stripes and give them clearly separated flight positions against the grass.",
-   "The hornets disappear into the busy scenery, so enlarge them and give their yellow-and-black silhouettes stronger contrast to make the swarm instantly recognizable."
-  ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Guard1": {
   "mean": {
-   "reads": 4.0,
-   "icon": 5.7,
+   "reads": 4.7,
+   "icon": 6.3,
    "world": 5.3,
-   "panel": 4.7
+   "panel": 4.3
   },
-  "total": 19.7,
+  "total": 20.6,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The Guard Post blends into the orange-brown scenery and loses its iconic silhouette, so enlarge it by 30% and give it a bold red roof, prominent red flag and clearly visible red-and-gold shield.",
-   "The Guard Post blends into the orange tree trunks and nearby guards, so enlarge its red roof and give the red-and-white shield a bold, unmistakable front-facing silhouette.",
-   "The Guard Post is too small and blends into the warm scenery, so enlarge it by 35% and emphasize its bright red roof, gold trim and round shield to make its silhouette instantly recognizable."
+   "The Guard Post reads as a tiny red hut because its shield and spears disappear at phone size; enlarge the model by 30% and exaggerate the bright shield and spear silhouettes.",
+   "The Guard Post reads as a tiny red hut beside the hero, so enlarge it by 30% and exaggerate the icon\u2019s round shield, paired spears and red pennant to make its military role instantly recognizable.",
+   "The Guard Post is too small to distinguish its shield, spears and doorway at phone size, so enlarge the model by 40% and exaggerate those defining features."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Guard3": {
   "mean": {
    "reads": 5.7,
-   "icon": 7.7,
-   "world": 5.3,
-   "panel": 4.7
+   "icon": 8.0,
+   "world": 5.7,
+   "panel": 4.3
   },
-  "total": 23.4,
+  "total": 23.7,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The bright orange guards visually merge with the red-roofed post, so give them cooler steel armour and darker outlines to separate them from the building at phone size.",
-   "The guard post dissolves into a noisy orange blur at phone size; simplify the timber and gold details, deepen the doorway shadows and make the red roof and round shield larger, cleaner focal shapes.",
-   "The bright orange highlights merge the post, shield and guards into one noisy mass, so darken the wooden structure and reserve strong highlights for the red roof and distinctive round shield."
+   "The Guard Post's excessively bright orange highlights blur its wooden structure and shield together, so deepen the timber shadows and reserve bright gold for the shield rim and roof trim.",
+   "The guard post blends into the orange guards and hero, so darken its timber, simplify the gold detailing and give the red roof and shield stronger silhouettes.",
+   "The guard post dissolves into a noisy orange blur at phone size; simplify the timber details, darken the wooden supports and enlarge the red-and-white shield to create a clear silhouette."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Ranger1": {
   "mean": {
@@ -609,22 +609,22 @@
  },
  "Sower2": {
   "mean": {
-   "reads": 3.7,
-   "icon": 4.3,
+   "reads": 4.0,
+   "icon": 6.0,
    "world": 5.7,
-   "panel": 5.0
+   "panel": 5.3
   },
-  "total": 18.7,
+  "total": 21.0,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The Thorn Sower reads as a cluttered golden stump, so enlarge the projecting wooden throwing arm and oversized dark-green spiked ammunition to restore the icon's unmistakable catapult silhouette.",
-   "The defender reads as a cluttered golden stump, so enlarge the wooden throwing arm and give it a clearly silhouetted scoop filled with oversized dark-green thorn balls matching the icon.",
-   "The throwing arm and thorn balls disappear into a busy brown-and-gold silhouette, so extend the arm upward and give the scoop oversized, vivid green spiked balls like those in the icon."
+   "The Thorn Sower reads as a tiny golden pile of foliage beside the hero; enlarge its wooden throwing arm and bowl, simplify the base and make the green spiked ammunition much more prominent.",
+   "The throwing arm disappears into the busy barrel silhouette, making the defender look like a decorative stump; extend the arm diagonally sideways and enlarge the green thorn balls so the catapult reads instantly.",
+   "The throwing arm and thorn ammunition merge into a tiny brown-green cluster, so enlarge the spiked balls and extend the arm sideways to give the catapult an unmistakable silhouette."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Prism2": {
   "mean": {
@@ -647,60 +647,60 @@
  },
  "Gale2": {
   "mean": {
-   "reads": 4.3,
+   "reads": 4.0,
    "icon": 5.3,
    "world": 6.0,
-   "panel": 5.7
+   "panel": 5.0
   },
-  "total": 21.3,
+  "total": 20.3,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The totem reads as a small orange stack because its wind-blowing face and pale turquoise gusts disappear at phone size; enlarge the face and give it one bold, unmistakable curling gust.",
-   "The totem reads as a muddy orange stack rather than a wind spirit, so enlarge its carved face and give it bold cream cheeks and a prominent turquoise gust like the icon.",
-   "The totem reads as a blurry orange stump, so enlarge its carved face and give it bold cream cheeks and a much larger turquoise wind curl matching the icon."
+   "The totem reads as a cluttered orange stack at phone size, so enlarge its carved face and simplify the gold fittings around one bold turquoise wind curl.",
+   "The totem's face disappears into a clutter of tiny gold and brown details, so enlarge the head, exaggerate the cream moustache and blowing mouth, and simplify the wind into one bold turquoise curl.",
+   "The carved face disappears into a busy orange-brown silhouette, so enlarge the head and exaggerate the cream moustache and bright turquoise wind curls to make its wind-blowing power instantly recognizable."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Hive2": {
   "mean": {
-   "reads": 4.0,
-   "icon": 4.0,
-   "world": 6.0,
-   "panel": 5.3
+   "reads": 4.3,
+   "icon": 6.3,
+   "world": 5.3,
+   "panel": 5.7
   },
-  "total": 19.3,
+  "total": 21.6,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The red roof and tiny clustered nests make the defender look like a miniature pagoda, so replace them with one oversized cream-and-gold hanging hive with a dark entrance and clearly visible striped hornets.",
-   "The red roof and tiny clustered nests make the defender look like a mushroom stand, so replace them with one oversized cream-and-gold hanging hive with a bold dark entrance and clearly visible striped hornets.",
-   "The red roof dominates the tiny hives and makes the defender look like a lantern stand, so replace it with the icon's exposed wooden beam, one oversized cream-and-gold hive and three clearly visible striped hornets."
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold black-and-gold stripes and a clearly spaced flight formation around the hive.",
+   "The hornets disappear into the busy scenery, leaving the hive looking like a wooden lantern; enlarge the hornets and give them bold yellow-and-black stripes and distinct pale wings.",
+   "The hive and hornets merge into a tiny orange blur, so enlarge the cream-striped hive, deepen its dark entrance and give the hornets distinct silhouettes against the surroundings."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Guard2": {
   "mean": {
-   "reads": 4.0,
-   "icon": 4.7,
-   "world": 5.0,
-   "panel": 4.0
+   "reads": 5.7,
+   "icon": 6.7,
+   "world": 6.0,
+   "panel": 4.3
   },
-  "total": 17.7,
+  "total": 22.7,
   "judge": [
    "gpt-6.3-astra"
   ],
   "effort": "medium",
   "flaws": [
-   "The Guard Post dissolves into a noisy orange cluster beside the hero and guards, so simplify its silhouette and enlarge the iconic red roof, flag and round shield with stronger colour separation.",
-   "The Guard Post looks like a tiny red hut lost among the guards and trees; enlarge its silhouette and give it the icon's unmistakable red flag, gold-rimmed shield and twin spears.",
-   "The Guard Post gets lost among the similarly coloured hero and guards; enlarge its silhouette and give it a bold red roof, prominent flag and oversized red-and-gold shield matching the icon."
+   "The Guard Post reads as a tiny red-roofed hut because its signature shield and spears disappear at phone size, so enlarge the shield and give both spears bold silhouettes extending beyond the roofline.",
+   "The Guard Post blends into the orange hero and nearby tree, so give it a larger, cleaner red roof silhouette with a dark outline and a prominent red-and-white shield.",
+   "The Guard Post blends into the orange hero and guards, so enlarge its red roof and give the wooden walls deeper shadows to create a distinct silhouette."
   ],
-  "frame_time": "2026-12-20 10:33"
+  "frame_time": "2026-12-20 12:52"
  },
  "Ranger2": {
   "mean": {

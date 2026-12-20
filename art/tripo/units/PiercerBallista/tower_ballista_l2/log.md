@@ -1,3 +1,4 @@
-- skin PiercerBallista: views sheet by gpt-6.2-sol (medium) from tower_ballista_l2/views_sheet.png
-- 2026-12-10 18:00 PiercerBallista tower_ballista_l2 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260e3-4d1d-71b4-b703-36bcc7cef47d model 01a260e5-a83e-7af7-b52b-f9fe0cc20573 -> tripo.glb
-- game-ready: KIT tripo tris 19400 texture (4096, 4096) scale 8.4073 size (8.407, 6.481, 7.75); MUZZLE Vector3.new(0.00, 6.19, -4.09) TOP [-0.35, 7.75, -0.66] HEIGHT 7.75; 19400 tris
+- fix PiercerBallista: views sheet by Codex gpt-6.2-sol (medium) from tower_ballista_l2\views_sheet.png
+- 2026-12-20 10:12 PiercerBallista tower_ballista_l2 Tripo hd v3.5, account: tripo2 (Studio/MCP), task 01a292b7-27b3-7f21-8361-56636396f704 model 01a292b8-ed1b-75e9-b50a-9c82a0d6d6a6 -> tripo.glb
+- game-ready: KIT tripo tris 19450 texture (4096, 4096) scale 8.2715 size (8.272, 6.591, 7.75); MUZZLE Vector3.new(-0.01, 6.20, -4.01) TOP [0.24, 7.75, -0.75] HEIGHT 7.75; 19450 tris
+- 2026-12-20 blind score by Claude (phone run camera, A/B hidden; phone, tells apart from the plain tower, shape, colour): old 20/40, new 28/40 -> NEW look in the game (old one in ../_old/)

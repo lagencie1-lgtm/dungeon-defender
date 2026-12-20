@@ -1,3 +1,4 @@
-- skin BlizzardCrystal: views sheet by gpt-6.2-sol (medium) from tower_frost_l2/views_sheet.png
-- 2026-12-10 17:21 BlizzardCrystal tower_frost_l2 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260bf-443a-7678-85f9-b41753f70fa0 model 01a260c1-5853-784a-96ac-4141fc13a2a2 -> tripo.glb
-- game-ready: KIT tripo tris 19948 texture (4096, 4096) scale 9.16 size (7.066, 7.37, 9.16); MUZZLE Vector3.new(-0.00, 7.59, 0.00) TOP [-0.65, 9.16, -1.26] HEIGHT 9.16; 20330 tris
+- fix BlizzardCrystal: views sheet by Codex gpt-6.2-sol (medium) from tower_frost_l2\views_sheet.png
+- 2026-12-20 10:09 BlizzardCrystal tower_frost_l2 Tripo hd v3.5, account: tripo2 (Studio/MCP), task 01a292b4-7ca5-74e9-90ce-69dab63d4c53 model 01a292b5-efbc-72b0-a633-dd09ddc1bac7 -> tripo.glb
+- game-ready: KIT tripo tris 19650 texture (4096, 4096) scale 9.16 size (6.794, 6.792, 9.16); MUZZLE Vector3.new(-0.00, 7.61, 0.00) TOP [-0.73, 9.16, -1.23] HEIGHT 9.16; 19980 tris
+- 2026-12-20 blind score by Claude (phone run camera, A/B hidden; phone, tells apart from the plain tower, shape, colour): old 25/40, new 28/40 -> NEW look in the game (old one in ../_old/)

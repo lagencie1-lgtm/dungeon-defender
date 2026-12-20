@@ -251,3 +251,34 @@ A remake uploads as new assets: take the look's entry out of `art/tripo/game_ids
 already knows), the old ids stay in Art.luau's "(was ...)" notes.
 The shot camera of the device pass now also wants 12 free studs in front of the lens and logs its direction: one
 pass had put a house roof over the left third of the frame.
+
+### Colour pass on the paint: tried, no gain (2026-12-20, Lemp "Go")
+
+Astra's most repeated note on the models was "gold reads as dull orange clay, the timber has no dark shadows".
+`art/tripo/paint_grade.py` regrades a look's paint by hue (wood less saturated and darker, gold lighter and yellower,
+green and turquoise fuller). On the grey model renders the 27 looks of the nine new defenders looked clearly better.
+In the game on the phone they did not: levels 1 and 3 scored 21.9 of 40 with the graded paint against 22.3 before,
+while the five older defenders, untouched, moved from 22.9 to 22.7. So the old paint stays in the game
+(`reviews/defender_frames/scores-colour-pass.json` holds the graded run, the 27 graded decals are uploaded but not
+wired). What this says: on the Forest map the game's warm light decides how orange a defender reads, not its paint.
+A new design moves the score (the five remakes: 18.2 to 22.5), a colour grade of the same design does not.
+
+### Level 2 looks in a run (2026-12-20)
+
+The device pass now pictures every defender at level 1, 2 and 3, and the judge takes `--levels 2`. Two things made
+pictures of the same defender differ between passes, both fixed in `test/devices/Devices.server.luau`:
+the route built the next defender before the one before it was gone, so it could land a ring further out (it now
+waits until the building ground is empty and logs `built <type> <n> studs from the picture spot`); and the camera
+took its height from the hero, who stood on a ledge 5 studs up in every second pass (the camera's floor is now the
+defender's own Base, the hero stands at a fixed place beside the defender, and the log line names eye, defender and
+hero spots). Compare scores only between passes whose log shows the same eye.
+Judge a saved set of frames beside a running pass with `FRAMES_DIR` and `SCORES_FILE`.
+
+Base line with the live paint, all 42 frames from one pass with the steady camera (eye (-15, 18, -28),
+`reviews/defender_frames/scores.json`): new 21.5 of 40, older 21.5. Level 1: 21.9 and 22.4, level 2: 20.3 and
+20.8, level 3: 22.1 and 21.3. Lowest new looks: Guard Post 2 (17.7), Thorn Sower 2 (18.7), War Drum 2 (19.0),
+Hornet Hive 2 (19.3), Boulder Catapult 2 (19.6), Guard Post 1 (19.7). Lowest older ones: Storm Obelisk 1 (16.0),
+Ballista 3 (17.6), Storm Obelisk 2 (18.0). The pass before it (camera 2 studs higher, hero elsewhere) gave level 2
+new 20.1, older 21.8: single numbers move about a point between passes, the order at the bottom does not.
+Guard Post, Hornet Hive, Thorn Sower and Gale Totem mix the old design (levels 1 and 2; Gale Totem only level 2)
+with the remade level 3 (`reviews/defender_frames/levels-1-2-3.jpg`, scores of the pass before).

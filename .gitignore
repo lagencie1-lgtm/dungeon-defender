@@ -51,3 +51,4 @@ art/sounds/sfx/out/*.ogg
 reviews/defender_frames/*.jpg
 !reviews/defender_frames/before-after.jpg
 !reviews/defender_frames/remake-before-after.jpg
+!reviews/defender_frames/levels-1-2-3.jpg

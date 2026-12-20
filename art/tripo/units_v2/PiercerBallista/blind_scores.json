@@ -1,0 +1,74 @@
+{
+ "tower_ballista_l1": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 6,
+   "apart": 2,
+   "shape": 5,
+   "colour": 6,
+   "note": "same brown wood as the plain ballista, a little gold"
+  },
+  "B": {
+   "phone": 6,
+   "apart": 8,
+   "shape": 6,
+   "colour": 7,
+   "note": "dark steel, gold and a crimson base ring: clearly its own; dark body on dark ground is a little heavy"
+  },
+  "key": {
+   "A": "old",
+   "B": "new"
+  },
+  "old_total": 19,
+  "new_total": 27,
+  "winner": "new"
+ },
+ "tower_ballista_l2": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 6,
+   "apart": 2,
+   "shape": 6,
+   "colour": 6,
+   "note": "brown wood like the plain ballista"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 8,
+   "shape": 6,
+   "colour": 7,
+   "note": "dark steel, gold rims, crimson mark: its own"
+  },
+  "key": {
+   "A": "old",
+   "B": "new"
+  },
+  "old_total": 20,
+  "new_total": 28,
+  "winner": "new"
+ },
+ "tower_ballista_l3": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 6,
+   "apart": 3,
+   "shape": 6,
+   "colour": 6,
+   "note": "sand stone and red banners like the plain tower"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 8,
+   "shape": 6,
+   "colour": 7,
+   "note": "dark steel drum with gold bands and red bows: its own"
+  },
+  "key": {
+   "A": "old",
+   "B": "new"
+  },
+  "old_total": 21,
+  "new_total": 28,
+  "winner": "new"
+ }
+}

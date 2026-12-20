@@ -1,0 +1,3 @@
+- skin PiercerBallista: views sheet by gpt-6.2-sol (medium) from tower_ballista_l2/views_sheet.png
+- 2026-12-10 18:00 PiercerBallista tower_ballista_l2 Tripo hd v3.5, account: tripo (Studio/MCP), task 01a260e3-4d1d-71b4-b703-36bcc7cef47d model 01a260e5-a83e-7af7-b52b-f9fe0cc20573 -> tripo.glb
+- game-ready: KIT tripo tris 19400 texture (4096, 4096) scale 8.4073 size (8.407, 6.481, 7.75); MUZZLE Vector3.new(0.00, 6.19, -4.09) TOP [-0.35, 7.75, -0.66] HEIGHT 7.75; 19400 tris

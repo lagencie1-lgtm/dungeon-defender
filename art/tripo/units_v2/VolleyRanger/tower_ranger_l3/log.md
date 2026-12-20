@@ -1,0 +1,4 @@
+- fix VolleyRanger: views sheet by Codex gpt-6.2-sol (medium) from units\VolleyRanger\tower_ranger_l3\views_sheet.png
+- 2026-12-20 10:17 VolleyRanger tower_ranger_l3 Tripo hd v3.5, account: tripo2 (Studio/MCP), task 01a292bc-3c30-7146-b953-e2583a6c7515 model 01a292bd-980a-7222-bfdf-9feb5a41481b -> tripo.glb
+- game-ready: KIT tripo tris 19442 texture (4096, 4096) scale 14.12 size (8.827, 8.578, 14.12); MUZZLE Vector3.new(0.00, 12.71, 0.00) TOP [-0.05, 14.12, -0.17] HEIGHT 14.12; 19442 tris
+- 2026-12-20 blind score by Claude (phone run camera, A/B hidden; phone, tells apart from the plain tower, shape, colour): old 27/40, new 26/40 -> old look stays, this one not uploaded

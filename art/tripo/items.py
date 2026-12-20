@@ -174,6 +174,9 @@ REMAKES = {
         "small RED pennant on a pole at its tip. On its front hangs ONE big round shield, red and white quarters "
         "with a brass boss and brass rim; two spears lean in a small rack beside it. No stone tower: the red roof "
         "and the big shield are what you see first",
+    # (tower_guard_l2, 2026-12-20: a second design (open arched lookout, narrow roof, two tall corner spears) won the
+    # blind painting check 4 of 4 against this one, but in the game on the phone its model scored 19.0 of 40 against
+    # 22.2 for this hut: the wide red roof is what reads at phone size. Keep the wide roof in a later repaint.)
     "tower_guard_l2": "a wooden guard hut, bigger than a sentry box and smaller than a guardhouse: a DARK timber "
         "frame with cream plank walls and cross-braces on a cut-stone base, one small lookout window, a steep peaked "
         "roof of bright RED shingles with a RED flag on a pole at its tip, and a small brass bell under the eaves. "

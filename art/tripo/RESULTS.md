@@ -138,3 +138,4 @@
 | tower_sower_l1 | tripo | 19896 | 8.0 / 8.7 / 6.7 / 7.3 | - | yes |
 | tower_sower_l2 | tripo | 19918 | 8.0 / 9.0 / 7.3 / 7.0 | - | yes |
 | tower_gale_l2 | tripo | 19904 | 8.0 / 8.7 / 7.7 / 7.0 | - | yes |
+| tower_guard_l2 | tripo | 18662 | 7.7 / 8.7 / 8.0 / 7.0 | - | yes |

@@ -366,7 +366,7 @@ local LEVEL_LOOKS = {
 			Archers = { { Vector3.new(-0.6, 6.59, -1.9), 30, 2.3 } },   -- (floor 6.59, window 7.5-8.8, the eave from 9.0)
 			Themes = { frostfall = { Archers = { { Vector3.new(-0.6, 6.14, -1.9), 30, 2.9 } } },   -- (floor 6.14, window 7.5-9.0)
 				scrapworks = { Archers = { { Vector3.new(-0.6, 5.9, -1.9), 30, 2.95 } } },   -- (floor 5.9, window 7.2-8.8)
-				volleyranger = { Archers = { { Vector3.new(-0.6, 6.77, -1.9), 30, 2.3 } } },   -- (floor 6.77, eave 9.61)
+				volleyranger = { Archers = { { Vector3.new(-0.6, 6.88, -1.9), 30, 1.85 } } },   -- (v2 2026-12-20: floor 6.88, rail 7.16, ceiling 8.76: smaller archers)
 				starfallranger = { Archers = { { Vector3.new(-0.6, 6.1, -1.9), 30, 2.9 } } } } },   -- (floor 6.1, eave 9.54)
 		{ Name = "tower_ranger_l3", Height = 14.12, Mark = Vector3.new(-4.96, -0.20, 0.60), Muzzle = Vector3.new(0.35, 9.5, -1.95),
 			-- two archers, not mirror copies: different turns, and the game gives them different breathing

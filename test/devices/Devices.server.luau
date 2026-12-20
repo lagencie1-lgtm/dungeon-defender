@@ -510,17 +510,22 @@ local ok, err = pcall(function()
 					wrong += 1
 					continue
 				end
+				local before = nil
 				for level = 1, #Config.Towers[unit.Base].Levels do
 					if level > 1 then
-						upgrade(m, branch or nil)
+						-- (level 3 is a branch: the walls go both ways, the others the first branch)
+						upgrade(m, branch or Config.DefaultBranch(unit.Base))
 					end
 					local name, painted = lookOf(m)
 					local own = string.find(name, "_" .. string.lower(unit.Id), 1, true) ~= nil
-					if not own or painted == 0 then
+					-- (each level wears a new look: the same name twice means the upgrade did not happen)
+					local moved = name ~= before
+					before = name
+					if not own or painted == 0 or not moved then
 						wrong += 1
 					end
 					print("[DEVICES] UNITLOOK", unit.Id, "level", level, branch or "", name, "painted", painted,
-						own and "OWN" or "NOT OWN")
+						own and "OWN" or "NOT OWN", moved and "" or "NOT UPGRADED")
 				end
 			end
 		end
@@ -566,7 +571,7 @@ local ok, err = pcall(function()
 			for level = 1, 3 do
 				if level > 1 then
 					for _, p in placed do
-						upgrade(p.m, p.unit.Base == "Barricade" and (p.unit.Id == "IronoakWall" and "Thornwall" or "Rootwall") or nil)
+						upgrade(p.m, p.unit.Base == "Barricade" and (p.unit.Id == "IronoakWall" and "Thornwall" or "Rootwall") or Config.DefaultBranch(p.unit.Base))
 					end
 				end
 				task.wait(5) -- (the new look's meshes and paints load on the client)

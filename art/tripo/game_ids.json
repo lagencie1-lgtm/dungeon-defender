@@ -963,18 +963,6 @@
   "paint": "92212360483902",
   "model": "109486103573916"
  },
- "tower_frost_l1_blizzardcrystal": {
-  "paint": "100545585137484",
-  "model": "84250080738386"
- },
- "tower_frost_l2_blizzardcrystal": {
-  "paint": "133231283971333",
-  "model": "80305968460480"
- },
- "tower_frost_l3_blizzardcrystal": {
-  "paint": "128756576728289",
-  "model": "97877880603788"
- },
  "tower_flame_l1_dragonmawcannon": {
   "paint": "124259819730980",
   "model": "87214141946736"
@@ -1014,18 +1002,6 @@
  "tower_flame_l3_phoenixcannon": {
   "paint": "96435543821573",
   "model": "93301451556847"
- },
- "tower_ballista_l1_piercerballista": {
-  "paint": "90633242512788",
-  "model": "107852985354678"
- },
- "tower_ballista_l2_piercerballista": {
-  "paint": "137058383845021",
-  "model": "98454860794743"
- },
- "tower_ballista_l3_piercerballista": {
-  "paint": "110572078898525",
-  "model": "79604707905789"
  },
  "tower_storm_l1_skybreakerobelisk": {
   "paint": "93839717775337",
@@ -1078,10 +1054,6 @@
  "tower_ranger_l1_volleyranger": {
   "paint": "115134999362596",
   "model": "134302023715938"
- },
- "tower_ranger_l2_volleyranger": {
-  "paint": "114358389489537",
-  "model": "100568529319734"
  },
  "tower_ranger_l3_volleyranger": {
   "paint": "96367887232756",
@@ -1283,6 +1255,14 @@
   "paint": "94585909222253",
   "model": "96876756275095"
  },
+ "tower_sower_l2": {
+  "paint": "106742536422203",
+  "model": "119963254345148"
+ },
+ "tower_sower_l1": {
+  "paint": "105122415118345",
+  "model": "79062893707707"
+ },
  "tower_prism_l1": {
   "paint": "70383431466969",
   "model": "77740294444712"
@@ -1294,6 +1274,26 @@
  "tower_prism_l3": {
   "paint": "88997231247918",
   "model": "85795859465429"
+ },
+ "tower_gale_l2": {
+  "paint": "91720606736264",
+  "model": "110762998659895"
+ },
+ "tower_hive_l1": {
+  "paint": "74000733445141",
+  "model": "117289203353656"
+ },
+ "tower_hive_l2": {
+  "paint": "112725982869244",
+  "model": "75927110438617"
+ },
+ "tower_guard_l1": {
+  "paint": "77935120726096",
+  "model": "88505169276547"
+ },
+ "tower_guard_l2": {
+  "paint": "100811523160284",
+  "model": "131915595039530"
  },
  "guard_post_guard": {
   "paint": "79974494519823",
@@ -1351,32 +1351,32 @@
   "paint": "97634855902661",
   "model": "90970380742179"
  },
- "tower_sower_l1": {
-  "paint": "105122415118345",
-  "model": "79062893707707"
+ "tower_frost_l1_blizzardcrystal": {
+  "paint": "77923075239763",
+  "model": "92958865225289"
  },
- "tower_sower_l2": {
-  "paint": "106742536422203",
-  "model": "119963254345148"
+ "tower_frost_l2_blizzardcrystal": {
+  "paint": "123368341346387",
+  "model": "122932596687604"
  },
- "tower_gale_l2": {
-  "paint": "91720606736264",
-  "model": "110762998659895"
+ "tower_frost_l3_blizzardcrystal": {
+  "paint": "107474794502166",
+  "model": "91798976423764"
  },
- "tower_hive_l1": {
-  "paint": "74000733445141",
-  "model": "117289203353656"
+ "tower_ballista_l1_piercerballista": {
+  "paint": "136381698386491",
+  "model": "100100034189868"
  },
- "tower_hive_l2": {
-  "paint": "112725982869244",
-  "model": "75927110438617"
+ "tower_ballista_l2_piercerballista": {
+  "paint": "132581205220345",
+  "model": "91623682660771"
  },
- "tower_guard_l1": {
-  "paint": "77935120726096",
-  "model": "88505169276547"
+ "tower_ballista_l3_piercerballista": {
+  "paint": "83128080803498",
+  "model": "86262329168522"
  },
- "tower_guard_l2": {
-  "paint": "100811523160284",
-  "model": "131915595039530"
+ "tower_ranger_l2_volleyranger": {
+  "paint": "139857343166802",
+  "model": "132676120049518"
  }
 }

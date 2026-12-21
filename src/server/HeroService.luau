@@ -577,9 +577,11 @@ local BOOT_HIGH = 1.55
 -- Tried 0.36 high hung 0.2 and 0.05 of it below a knot raised 0.03 and 0.1 torso widths (rounds 2-3): 6-8 every time;
 -- the flaw left is "the same colour as the chest emblem, reads as part of the armour", which is paint, not place.
 -- (2026-12-21, amulet v2 in a metal that stands out from the armour, Claude judge 8 on all 8 sets: "a bit small",
--- "sits a little low": 0.3 and 0.35 before; with the old amulets the colour was the problem, not the size)
-local AMULET_HIGH = 0.38
-local AMULET_DROP = 0.2
+-- "sits a little low"; with the old amulets the colour was the problem, not the size). Round 2 at 0.38 high, hung
+-- 0.2 below a knot 0.04 higher: 7-8 (total 62 against 64), "too high" and "too low", "too large" and "too small" at
+-- once: back to the round 1 values.
+local AMULET_HIGH = 0.3
+local AMULET_DROP = 0.35
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -1168,7 +1170,7 @@ local function giveArmor(player, character)
 		local mount = torso.CFrame * CFrame.new(0, torso.Size.Y * 0.31, -front)
 		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
 		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,
-			{ amulet = true, name = "HeroAmulet", unit = unit, mount = mount * CFrame.new(0, -unit * 0.02, unit * 0.035) })
+			{ amulet = true, name = "HeroAmulet", unit = unit, mount = mount * CFrame.new(0, -unit * 0.06, unit * 0.035) })
 		for _, side in { -1, 1 } do
 			weld(character, torso, newPart({ Name = "HeroAmulet",
 				Size = Vector3.new(unit * 0.028, unit * 0.21, unit * 0.025), Color = amulet.Metal,

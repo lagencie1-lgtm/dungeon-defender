@@ -1,0 +1,13 @@
+- 2026-12-18 12:14 hero painting by gpt-6.2-sol
+- 2026-12-18 12:15 views sheet by gpt-6.2-sol
+- 2026-12-19 15:37 Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a28ebc-7c16-70fe-924d-dd42889775fd
+- 2026-12-19 15:39 Tripo model 01a28ebd-c894-7881-bd4f-35e156abbf9b, GLB downloaded (3156772 bytes)
+- 2026-12-19 15:54 renders tripo: 19022 tris
+- 2026-12-19 15:54 post tripo: 19022 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.3, 'framing': 7.3, 'shape': 8.0, 'colour': 7.0}}, keep=True
+- 2026-12-19 17:13 post tripo: 19022 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.7, 'framing': 8.7, 'shape': 8.0, 'colour': 7.0}}, keep=True
+- 2026-12-19 22:51 hero painting by gpt-6.2-sol
+- 2026-12-19 22:54 views sheet by gpt-6.2-sol (note: the big round red-and-white shield hangs on the FRONT wall above the door; the flag is thick like a board, not paper thin)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2904f-ccbb-781c-970e-ca8b2e156940 (remake 2026-12-19)
+- 2026-12-19 23:00 Tripo model 01a29050-eb45-7efb-a2de-91514dfcb7e9, GLB downloaded (2886728 bytes)
+- 2026-12-19 23:10 renders tripo: 18644 tris
+- 2026-12-19 23:11 post tripo: 18644 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.3, 'shape': 7.0, 'colour': 7.0}}, keep=True

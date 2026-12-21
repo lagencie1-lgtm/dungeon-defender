@@ -1,0 +1,44 @@
+{
+ "id": "tower_sower_l1",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 7.0,
+   "silhouette": 7.0,
+   "colour": 6.0,
+   "style": 8.0
+  },
+  "new": {
+   "read": 9.0,
+   "silhouette": 9.0,
+   "colour": 8.0,
+   "style": 9.0
+  }
+ },
+ "new_total": 35.0,
+ "old_total": 28.0,
+ "new_is": [
+  "Catapult that hurls thorny plant bombs",
+  "Catapult that launches explosive thorny seed pods",
+  "Catapult that launches explosive spiky plant pods"
+ ],
+ "old_is": [
+  "Catapult that launches spiky green seed bombs",
+  "Wooden catapult that hurls spiky green balls",
+  "Wooden catapult that hurls thorny seed balls"
+ ],
+ "flaws": [
+  "The barrel dominates the design. Shorten it by 20% and enlarge the throwing scoop slightly.",
+  "The vines and individual leaves become visual noise at phone size. Replace them with fewer, larger spikes and one bold leaf per bomb.",
+  "The loose bomb at the base breaks the clean foundation outline. Remove it and concentrate the green accent in the scoop.",
+  "The barrel dominates the silhouette. Shorten it by 20% and enlarge the throwing scoop.",
+  "The vines and leaves blur together at phone size. Give each seed pod one broad leaf and three oversized spikes.",
+  "The loose seed pod looks like clutter or a dropped collectible. Remove it and concentrate the green accent in the scoop."
+ ],
+ "passed": true
+}

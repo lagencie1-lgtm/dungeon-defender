@@ -1,0 +1,13 @@
+- 2026-12-18 11:58 hero painting by gpt-6.2-sol
+- 2026-12-18 11:59 views sheet by gpt-6.2-sol
+- 2026-12-19 15:35 Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a28eba-a887-78b1-83a3-81d96c993247
+- 2026-12-19 15:38 Tripo model 01a28ebb-d7df-7e8a-ab34-e1261394d8ff, GLB downloaded (2305360 bytes)
+- 2026-12-19 15:40 renders tripo: 19550 tris
+- 2026-12-19 15:41 post tripo: 19550 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.3, 'framing': 6.7, 'shape': 8.0, 'colour': 6.7}}, keep=True
+- 2026-12-19 16:57 post tripo: 19550 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.3, 'shape': 9.0, 'colour': 7.0}}, keep=True
+- 2026-12-19 22:46 hero painting by gpt-6.2-sol
+- 2026-12-19 22:53 views sheet by gpt-6.2-sol (note: the turquoise wind curls are thick solid ribbons attached to the pole all the way, in every panel)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2904f-b224-7d7f-af47-ea1320114265 (remake 2026-12-19)
+- 2026-12-19 23:00 Tripo model 01a29050-c9e3-74ae-9c3d-85239f58a523, GLB downloaded (2614104 bytes)
+- 2026-12-19 23:02 renders tripo: 19236 tris
+- 2026-12-19 23:05 post tripo: 19236 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.7, 'shape': 8.0, 'colour': 7.0}}, keep=True

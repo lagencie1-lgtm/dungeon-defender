@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l2",
+ "label": "tripo",
+ "tris": 19904,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 7.7,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The mouth gust looks like a thick, pale tube and loses the painting\u2019s crisp spiral. Flatten its profile, sharpen the curled tip and restore the bright cream streak over saturated turquoise.",
+  "The wooden wings look like chunky rectangular blocks from the sides and rear. Taper their depth toward the tips and carve a stronger separation between the two feather lobes.",
+  "The gold bands and weather vane look like dull orange plastic. Deepen the amber shadows and paint narrow yellow-gold highlights along bevels and rivets to restore the metallic finish.",
+  "The mouth gust looks like a heavy solid curl, weakening the wind attack read. Flatten its cross-section, enlarge the inner spiral and sharpen the trailing edges.",
+  "The oversized, blocky ear wings look like wooden bricks in profile. Reduce their depth by 35%, taper the tips and carve clearer feather separations.",
+  "The gold looks dull orange, the wood lacks painted highlights and the mint wind looks washed out. Restore bright yellow-gold edges, richer chestnut shadows and saturated turquoise undersides with cream highlights."
+ ],
+ "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 6.5 size (3.215, 3.951, 6.5)",
+ "keep": true
+}

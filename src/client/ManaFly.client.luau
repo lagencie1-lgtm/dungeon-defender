@@ -110,9 +110,10 @@ local function fly(from2d, target, count)
 	end
 end
 
-local shown = GameState:GetAttribute("Gold") or 0
-GameState:GetAttributeChangedSignal("Gold"):Connect(function()
-	local gold = GameState:GetAttribute("Gold") or 0
+-- (co-op: your own mana, the player's "Mana" attribute; server State)
+local shown = player:GetAttribute("Mana") or 0
+player:GetAttributeChangedSignal("Mana"):Connect(function()
+	local gold = player:GetAttribute("Mana") or 0
 	local gained = gold - shown
 	shown = gold
 	local state = GameState:GetAttribute("State")

@@ -1,0 +1,26 @@
+{
+ "id": "guard_post_guard",
+ "label": "tripo",
+ "tris": 19850,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 9.0,
+   "shape": 6.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The shield has two overlapping outward-facing discs, especially obvious from 67.5\u2013135 degrees. Rebuild it as one circular wooden shield with a single gold rim, central boss and rear grip.",
+  "The helmet brim has a broken, overlapping lip at the sides and slopes too sharply over the face. Rebuild it as one continuous flared brim and raise the front edge to expose the eyes from the gameplay camera.",
+  "The helmet and chainmail look muddy copper, while the gold lacks the painting's luminous yellow highlights. Restore warm grey steel, deepen material shadows and paint crisp golden edge highlights.",
+  "The shield has two overlapping faces, producing a conspicuous double rim and duplicate boss in profile. Rebuild it as one circular wooden shield with a single brass rim, central boss and rear grip.",
+  "The helmet brim splits into pointed flaps at the sides, breaking the painting's clean silhouette. Rebuild the brim as one continuous flared oval with uniform thickness and evenly spaced rivets.",
+  "The helmet dome and spearhead look pinkish brown, while the chainmail blends into the leather. Restore darker neutral steel tones, sharper painted metallic highlights and stronger separation between metal, wood and leather."
+ ],
+ "kit": "KIT tripo tris 19850 texture (4096, 4096) scale 3.6 size (1.364, 2.283, 3.6)",
+ "keep": true
+}

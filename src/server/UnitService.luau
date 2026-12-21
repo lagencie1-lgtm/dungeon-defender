@@ -16,6 +16,7 @@ local Items = require(ReplicatedStorage.Shared.Items)
 local Units = require(ReplicatedStorage.Shared.Units)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local DataService = require(script.Parent.DataService)
+local State = require(script.Parent.State)
 
 local UnitService = {}
 
@@ -264,6 +265,52 @@ function UnitService.SetSquad(player, towerType, id)
 	return true
 end
 
+-- the loadout (Config.Loadout): put a defender on the build bar (on = true) or take it off. It changes in the
+-- Outpost and until the first wave of a run starts; a defender this player has standing can't be taken off.
+function UnitService.SetLoadout(player, towerType, on)
+	local profile = DataService.Get(player)
+	local info = Config.Towers[towerType]
+	if not profile or not info then
+		return false, "Unknown defender"
+	end
+	local state = State.Get("State")
+	if state ~= "Lobby" and not (state == "Break" and (State.Get("Wave") or 0) == 0) then
+		return false, "The run has started. Change your loadout before the first wave"
+	end
+	local owned = profile.Owned and profile.Owned.Towers
+	local list = Config.LoadoutFor(profile.Loadout, profile.Cleared, owned)
+	local at = table.find(list, towerType)
+	if on then
+		if at then
+			return true
+		end
+		if not Config.TowerUnlocked(towerType, profile.Cleared, owned) then
+			return false, Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName
+		end
+		if #list >= Config.Loadout.Size then
+			return false, "Loadout full (" .. #list .. "/" .. Config.Loadout.Size .. "). Take one out first"
+		end
+		table.insert(list, towerType)
+	else
+		if not at then
+			return true
+		end
+		local towers = workspace:FindFirstChild("Towers")
+		for _, model in towers and towers:GetChildren() or {} do
+			if model:GetAttribute("Owner") == player.UserId and model:GetAttribute("TowerType") == towerType then
+				return false, "Sell your " .. info.DisplayName .. " first"
+			end
+		end
+		table.remove(list, at)
+	end
+	if #list == 0 then
+		return false, "Keep at least one defender"
+	end
+	profile.Loadout = list
+	DataService.Publish(player)
+	return true
+end
+
 -- copies the save's unit state onto the player again (the autotest, after it restores a save)
 function UnitService.Publish(player)
 	local profile = DataService.Get(player)
@@ -329,6 +376,12 @@ function UnitService.Start()
 			return false, "Unknown defender"
 		end
 		return UnitService.SetSquad(player, towerType, id)
+	end
+	Remotes.SetLoadout.OnServerInvoke = function(player, towerType, on)
+		if typeof(towerType) ~= "string" then
+			return false, "Unknown defender"
+		end
+		return UnitService.SetLoadout(player, towerType, on == true)
 	end
 	Remotes.GetUnits.OnServerInvoke = UnitService.GetState
 end

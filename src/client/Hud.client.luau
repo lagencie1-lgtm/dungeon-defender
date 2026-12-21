@@ -311,11 +311,13 @@ end)
 -------------------------------------------------------------------------------
 -- (touch: six cards fit between the thumbstick and the jump button on the iPhone SE and the old iPad; fitTaps
 -- below centres the bar in the room between them, device pass 2026-12-12)
-local BUTTON_W = isTouch and 90 or 112
+-- (2026-12-18, the loadout: the bar has Config.Loadout.Size cards, so a phone's card is 106 wide instead of 90 in the
+-- same room: 5 x 112 = 560 against 6 x 96 = 576)
+local BUTTON_W = isTouch and 106 or 112
 local BAR_GAP = isTouch and 6 or 8
 local towerBar = make("Frame", {
 	Name = "TowerBar",
-	Size = UDim2.fromOffset(#Config.TowerOrder * (BUTTON_W + BAR_GAP), 100),
+	Size = UDim2.fromOffset(Config.Loadout.Size * (BUTTON_W + BAR_GAP), 100),
 	Position = UDim2.new(0.5, 0, 1, isTouch and -14 or -10),
 	AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundTransparency = 1,
@@ -338,7 +340,7 @@ for i, towerType in Config.TowerOrder do
 		-- (touch: the mana price alone, at a readable size; "160 mana · 4 bp" shrank to 6 px on a phone)
 		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
-	if not isTouch and i <= 5 then -- (keys 1-5 build: NUMBER_KEYS; the cards after them had a number no key pressed)
+	if not isTouch then -- (keys 1-5 build the loadout's cards in their order: the number is set with the loadout, refreshTop)
 		label({ Name = "KeyHint", Size = UDim2.fromOffset(22, 22), Position = UDim2.new(1, -18, 0, -8), Text = tostring(i),
 			BackgroundTransparency = 0, BackgroundColor3 = Color3.fromRGB(90, 70, 130), ZIndex = 3, Parent = b }, {})
 	end
@@ -659,8 +661,38 @@ local runButton = button({ Name = "StartRun", Size = UDim2.fromOffset(240, isTou
 local eventLabel = label({ Size = UDim2.fromOffset(760, 24), Position = UDim2.new(0.5, 0, 1, isTouch and -96 or -80), AnchorPoint = Vector2.new(0.5, 1),
 	Text = "This week: " .. Config.WeeklyEvent().Name .. " · " .. Config.WeeklyEvent().Text, Visible = false,
 	TextColor3 = Color3.fromRGB(255, 200, 120), TextStrokeTransparency = 0.2, Parent = root })
-local mapButton = button({ Name = "PickMap", Size = UDim2.fromOffset(260, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
+local mapButton = button({ Name = "PickMap", Size = UDim2.new(0.5, 0, 0, isTouch and 76 or 60), BackgroundColor3 = Color3.fromRGB(120, 80, 40),
 	Text = "Map and difficulty", LayoutOrder = 2, Parent = lobbyBar })
+
+-- The third menu row reaches the map selector on small phones. The two screens
+-- scale separately, so measure the open dock in pixels before moving the bar.
+if isTouch then
+	local dock = player.PlayerGui.SideMenu.Root.Dock
+	local hudScale = root:FindFirstChildOfClass("UIScale")
+	local function fitLobbyBar()
+		local scale = hudScale.Scale
+		if scale <= 0 or root.AbsoluteSize.X <= 0 then return end
+		local width, offset = 520, 24
+		local barTop = root.AbsolutePosition.Y + root.AbsoluteSize.Y - (HUD_TAP + 14) * scale
+		if dock.Visible and mapButton.Visible
+			and dock.AbsolutePosition.Y + dock.AbsoluteSize.Y > barTop - 8 then
+			local left = dock.AbsolutePosition.X + dock.AbsoluteSize.X - root.AbsolutePosition.X + 10
+			local available = root.AbsoluteSize.X
+			-- Share the remaining width on narrow screens. Both buttons keep their full tap height.
+			width = math.clamp(math.floor((available - left - 10) / scale), 220, width)
+			offset = math.max(offset, math.ceil((left - available / 2) / scale + width / 2))
+		end
+		lobbyBar.Size = UDim2.fromOffset(width, HUD_TAP)
+		lobbyBar.Position = UDim2.new(0.5, offset, 1, -14)
+	end
+	dock:GetPropertyChangedSignal("Visible"):Connect(fitLobbyBar)
+	dock:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitLobbyBar)
+	dock:GetPropertyChangedSignal("AbsolutePosition"):Connect(fitLobbyBar)
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitLobbyBar)
+	hudScale:GetPropertyChangedSignal("Scale"):Connect(fitLobbyBar)
+	mapButton:GetPropertyChangedSignal("Visible"):Connect(fitLobbyBar)
+	fitLobbyBar()
+end
 
 -- the modes: a grid of two columns beside the maps, each as tall as a map card (rows 36 high were 21 px on a phone)
 local MODE_COLUMNS = 2
@@ -776,6 +808,22 @@ for i, mode in Config.Modes do
 			or mode.Short or mode.Text, TextWrapped = true,
 		TextScaled = false, TextSize = 20, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM,
 		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22, Parent = b })
+	if mode.Raid then
+		-- this week's painted raid banner behind the card's words (once uploaded: raid_banner_<raid id>), darkened so
+		-- the text reads
+		local bannerName = "raid_banner_" .. require(ReplicatedStorage.Shared.Raid).ThisWeek().Id
+		local banner = make("ImageLabel", { Name = "RaidBanner", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+			ScaleType = Enum.ScaleType.Crop, ImageColor3 = Color3.fromRGB(120, 110, 100), ImageTransparency = 0.15,
+			ZIndex = 21, Parent = b }, { corner(10) })
+		local function showBanner()
+			banner.Image = require(ReplicatedStorage.Shared.Art).Image(bannerName) or ""
+		end
+		showBanner()
+		local images = ReplicatedStorage:FindFirstChild("ArtImages")
+		if images then
+			images:GetAttributeChangedSignal(string.lower(bannerName)):Connect(showBanner)
+		end
+	end
 	b.Activated:Connect(function()
 		Remotes.PickMode:FireServer(mode.Id)
 	end)
@@ -887,9 +935,9 @@ local function nextGoal()
 			return "Next: win a run to unlock the Engineer"
 		end
 		for _, towerType in Config.TowerOrder do
-			if not isUnlocked(towerType) then
-				local map = Config.Maps[Config.Towers[towerType].UnlockMap]
-				return "Next: win " .. (map and map.Name or "a map") .. " to unlock the " .. Config.Towers[towerType].DisplayName
+			if Config.TowerShown(towerType) and not isUnlocked(towerType) then
+				return "Next: " .. string.lower(string.sub(Config.TowerUnlockText(towerType), 1, 1)) .. string.sub(Config.TowerUnlockText(towerType), 2)
+					.. " to unlock the " .. Config.Towers[towerType].DisplayName
 			end
 		end
 		if player:GetAttribute("FirstWinReady") then
@@ -1029,8 +1077,10 @@ local function shopItems(kind)
 		-- every defender and how it is earned (none is sold: they unlock by winning maps)
 		for _, towerType in Config.TowerOrder do
 			local info = Config.Towers[towerType]
-			table.insert(items, { Id = towerType, Name = info.DisplayName, Text = info.Description, Color = info.Color,
-				Unlocked = isUnlocked(towerType), UnlockText = Config.TowerUnlockText(towerType) })
+			if Config.TowerShown(towerType) then
+				table.insert(items, { Id = towerType, Name = info.DisplayName, Text = info.Description, Color = info.Color,
+					Unlocked = isUnlocked(towerType), UnlockText = Config.TowerUnlockText(towerType) })
+			end
 		end
 	else
 		for _, t in Config.Titles do
@@ -1514,7 +1564,12 @@ task.spawn(function()
 	task.wait(4)
 	for _ = 1, 30 do
 		local inLobby = GameState:GetAttribute("State") == "Lobby"
-		if player:GetAttribute("TutorialDone") == true and inLobby and ReplicatedStorage:GetAttribute("IsPlaza") ~= true then
+		-- (never in the Plaza: players come to trade, and on a phone the screen covers the whole plaza; the place id
+		-- too, as the server's IsPlaza flag can reach this client after the first look)
+		if ReplicatedStorage:GetAttribute("IsPlaza") == true or (Config.PlazaPlaceId ~= 0 and game.PlaceId == Config.PlazaPlaceId) then
+			return
+		end
+		if player:GetAttribute("TutorialDone") == true and inLobby then
 			if dailyReady() and not Ui.anyPanelOpen() then
 				openDaily()
 			end
@@ -1527,7 +1582,7 @@ end)
 -------------------------------------------------------------------------------
 -- keep the screen up to date
 -------------------------------------------------------------------------------
-local lastGold = GameState:GetAttribute("Gold") or 0
+local lastGold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 local lastPortal = GameState:GetAttribute("PortalHealth") or 100
 local lastWave = GameState:GetAttribute("Wave") or 0
 local lastBoss = GameState:GetAttribute("BossAlert") or 0
@@ -1538,9 +1593,11 @@ local clearedJson, clearedMaps
 local GOAL_SECONDS = 5
 local goalShownText, goalHideAt = nil, 0
 local function refreshTop()
-	local gold = GameState:GetAttribute("Gold") or 0
+	local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 	goldLabel.Text = math.floor(gold) .. " mana"
-	local used, maxBuild = GameState:GetAttribute("BuildUsed") or 0, GameState:GetAttribute("BuildMax") or Config.BuildLimit
+	-- (co-op: your own mana and Build Points, State on the server; the team's totals before the run sets them)
+	local used = player:GetAttribute("BuildUsed") or GameState:GetAttribute("BuildUsed") or 0
+	local maxBuild = player:GetAttribute("BuildMax") or GameState:GetAttribute("BuildMax") or Config.BuildLimit
 	buildLabel.Text = "Build Points " .. used .. "/" .. maxBuild
 	buildLabel.TextColor3 = used >= maxBuild and Ui.BAD or Ui.TEXT_DIM
 	if gold > lastGold then
@@ -1622,7 +1679,8 @@ local function refreshTop()
 	local plaza = inPlaza()
 	mapButton.Visible = not plaza
 	runButton.Text = plaza and "Back to Outpost" or loading and "Preparing battlefield…" or "Start run"
-	runButton.Size = UDim2.fromOffset(plaza and 300 or 240, isTouch and 76 or 60)
+	runButton.Size = plaza and UDim2.fromOffset(300, isTouch and HUD_TAP or 60)
+		or UDim2.new(0.5, -20, 0, isTouch and HUD_TAP or 60)
 	runButton.Interactable = not loading
 	mapButton.Interactable = not loading
 	if isTouch then
@@ -1668,7 +1726,19 @@ local function refreshTop()
 	towerBar.Visible = not inLobby and not (smallPhone and infoPanel.Visible)
 	top.Visible = not inLobby
 	portalBack.Visible = not inLobby
-	startButton.Visible = s == "Break"
+	-- Start wave: in a break, or on top of a wave once all its monsters are out (Config.EarlyCall); it says the mana
+	-- that calling early pays, so the choice is visible
+	startButton.Visible = s == "Break" or (s == "Wave" and GameState:GetAttribute("CanCallEarly") == true)
+	if startButton.Visible then
+		local bonus = Config.EarlyCallBonus((GameState:GetAttribute("Wave") or 0) + 1, GameState:GetAttribute("NextWaveIn"), s == "Wave")
+		if s == "Wave" then
+			startButton.Text = isTouch and ("Next wave +" .. bonus) or ("Call next wave · +" .. bonus .. " mana")
+		elseif bonus > 0 then
+			startButton.Text = isTouch and ("Start +" .. bonus) or ("Start wave now · +" .. bonus .. " mana")
+		else
+			startButton.Text = isTouch and "Start wave" or "Start wave now"
+		end
+	end
 	speedButton.Visible = s == "Break" or s == "Wave"
 	local speed = GameState:GetAttribute("Speed") or 1
 	speedButton.Text = isTouch and (speed .. "x speed") or ("Speed " .. speed .. "x")
@@ -1710,7 +1780,10 @@ local function refreshTop()
 				sub.Text = "Locked: beat " .. d.Unlock .. " here first"
 			elseif d.Tiers then
 				local top = (player:GetAttribute("MythicBest") or 0) + 1
-				sub.Text = id == currentDiff and string.format("Tier %d of %d · tap for the next", GameState:GetAttribute("Tier") or 1, top)
+				-- the picked tier's two affixes (shared/Twists): every tier is its own puzzle, named before the run
+				local tierNow = GameState:GetAttribute("Tier") or 1
+				local affixLine = require(ReplicatedStorage.Shared.Twists).AffixLine(id, id == currentDiff and tierNow or top)
+				sub.Text = id == currentDiff and string.format("Tier %d of %d · %s", tierNow, top, affixLine or "tap for the next")
 					or string.format("Endless tiers · %d open", top)
 			else
 				sub.Text = d.Subtitle .. " · gems x" .. d.Gems
@@ -1742,12 +1815,24 @@ local function refreshTop()
 	end
 
 	do
+		-- the loadout (Config.Loadout): only the cards this player brought, in their order, numbered 1-5 for the keys
+		-- (Rangers Only lends everyone the Ranger)
 		local mapId, shown = GameState:GetAttribute("Map") or "CursedForest", 0
+		local loadout = Config.LoadoutOf(player)
+		if GameState:GetAttribute("Mode") == "RangersOnly" then
+			loadout = { "Ranger" }
+		end
 		for towerType, t in towerButtons do
-			t.button.Visible = Config.TowerOnMap(towerType, mapId)
+			local slot = table.find(loadout, towerType)
+			t.button.Visible = slot ~= nil and Config.TowerOnMap(towerType, mapId)
+			t.button.LayoutOrder = slot or 99
+			local hint = t.button:FindFirstChild("KeyHint")
+			if hint then
+				hint.Text = tostring(slot or "")
+			end
 			shown += t.button.Visible and 1 or 0
 		end
-		towerBar.CardFit.Scale = (isTouch and shown > 6) and 6 / shown or 1
+		towerBar.CardFit.Scale = (isTouch and shown > Config.Loadout.Size) and Config.Loadout.Size / shown or 1
 	end
 	for towerType, t in towerButtons do
 		local unlocked = isUnlocked(towerType)
@@ -1771,6 +1856,12 @@ local function queueTop()
 end
 GameState.AttributeChanged:Connect(queueTop)
 player:GetAttributeChangedSignal("TutorialHint"):Connect(queueTop)
+player:GetAttributeChangedSignal("Loadout"):Connect(queueTop) -- (the build bar's cards: Config.LoadoutOf)
+player.AttributeChanged:Connect(function(name)
+	if name == "Mana" or name == "BuildUsed" or name == "BuildMax" then
+		queueTop()
+	end
+end)
 ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
 infoPanel:GetPropertyChangedSignal("Visible"):Connect(refreshTop) -- (the goal line hides under it on phones)
 refreshTop()
@@ -1848,7 +1939,9 @@ task.spawn(function()
 		for _, cooldown in cooldowns do
 			local shade, ready, duration, fallback = table.unpack(cooldown)
 			local left = (player:GetAttribute(ready) or 0) - now
-			local fill = left > 0 and math.clamp(left / (player:GetAttribute(duration) or fallback), 0, 1) or 0
+			-- (the real length of this cooldown: shorter on 2x speed and with Quick Hands, HeroService ready())
+			local span = player:GetAttribute(ready .. "Span") or player:GetAttribute(duration) or fallback
+			local fill = left > 0 and math.clamp(left / span, 0, 1) or 0
 			if shade.Size.Y.Scale ~= fill then
 				shade.Size = UDim2.fromScale(1, fill)
 			end
@@ -1872,7 +1965,11 @@ local selected = nil -- the defender model whose info panel is open
 local rangeCircle = nil
 
 local function makeDisc(radius, color)
-	return make("Part", {
+	-- a faint fill and a thin bright edge: the edge says where the reach ends. (2026-12-18: at 0.75 the Boulder
+	-- Catapult's disc turned the whole phone screen pale. 2026-12-19, the Astra picture check: at 0.75 every disc
+	-- turned pale paving white and washed out the defender standing on it, so every disc is built this way now.)
+	local far = radius > 30
+	local disc = make("Part", {
 		Shape = Enum.PartType.Cylinder,
 		Size = Vector3.new(0.15, radius * 2, radius * 2),
 		Anchored = true,
@@ -1882,8 +1979,13 @@ local function makeDisc(radius, color)
 		CastShadow = false,
 		Material = Enum.Material.Neon,
 		Color = color,
-		Transparency = 0.75,
+		Transparency = far and 0.94 or 0.9,
 	})
+	-- (the part's round axis is X, the adornment's is Z)
+	make("CylinderHandleAdornment", { Name = "Edge", Adornee = disc, Height = 0.22, Radius = radius,
+		InnerRadius = radius - (far and 0.45 or 0.3), Color3 = color, Transparency = 0.3, CFrame = CFrame.Angles(0, math.pi / 2, 0),
+		Parent = disc })
+	return disc
 end
 
 local function screenRay(screenPos, include)
@@ -1903,8 +2005,8 @@ end
 
 -- same rules as the server, so the ghost shows green or red
 local function buildPointsFull()
-	return (GameState:GetAttribute("BuildUsed") or 0) + (Config.BuildPoints[placing] or 0)
-		> (GameState:GetAttribute("BuildMax") or Config.BuildLimit)
+	return (player:GetAttribute("BuildUsed") or GameState:GetAttribute("BuildUsed") or 0) + (Config.BuildPoints[placing] or 0)
+		> (player:GetAttribute("BuildMax") or GameState:GetAttribute("BuildMax") or Config.BuildLimit)
 end
 
 -- a path defender (the Oak Barricade): on the path, snapped to its middle (same rule as TowerService.CanPlaceOnPath)
@@ -2064,7 +2166,7 @@ local function startPlacing(towerType)
 		showMessage(Config.TowerUnlockText(towerType) .. " to unlock the " .. info.DisplayName, Ui.GOLD)
 		return
 	end
-	if (GameState:GetAttribute("Gold") or 0) < info.Cost then
+	if (player:GetAttribute("Mana") or (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)) < info.Cost then
 		showMessage("Not enough mana for a " .. info.DisplayName, Ui.BAD)
 		return
 	end
@@ -2092,7 +2194,8 @@ local function startPlacing(towerType)
 	local range = math.max(info.Levels[1].Range or info.Levels[1].Reveal or 0, 1)
 	local disc = makeDisc(range, Color3.fromRGB(120, 255, 120))
 	disc.Name = "Range"
-	disc.Transparency = info.OnPath and 1 or 0.85
+	disc.Transparency = info.OnPath and 1 or math.max(disc.Transparency, 0.85)
+	disc.Edge.Visible = not info.OnPath -- (a path defender shows no reach while it is placed)
 	disc.Parent = ghost
 	local tagHolder = ghostPart({ Name = "TagHolder", Size = Vector3.one * 0.2, Transparency = 1 })
 	local tag = make("BillboardGui", { Name = "Tag", Size = UDim2.fromOffset(260, 34), StudsOffset = Vector3.new(0, 7, 0),
@@ -2161,6 +2264,7 @@ local function refreshPlacement(pos)
 	ghost.Foot.Transparency = spot and 1 or 0.25
 	ghost.Range.CFrame = CFrame.new(pos + Vector3.new(0, 0.12, 0)) * CFrame.Angles(0, 0, math.pi / 2)
 	ghost.Range.Color = color
+	ghost.Range.Edge.Color3 = color
 	ghost.TagHolder.CFrame = CFrame.new(pos)
 	ghost.TagHolder.Tag.Text.Text = reason or ""
 	confirmButton.BackgroundColor3 = ok and Color3.fromRGB(60, 140, 60) or Color3.fromRGB(84, 72, 69)
@@ -2270,15 +2374,38 @@ local function refreshInfo()
 		local health = selected:GetAttribute("Health") or stats.Health
 		infoStats.Text = "Health " .. health .. "/" .. (selected:GetAttribute("MaxHealth") or stats.Health)
 			.. (branch and (" · " .. branch.Text) or " · Rebuild it for mana when it breaks")
+	elseif info.Branches and level + 1 == #info.Levels then
+		-- the level before the choice: what each branch does, one short line each (the buttons below carry the names)
+		infoStats.Text = info.Branches[1].Name .. ": " .. info.Branches[1].Short .. "\n" .. info.Branches[2].Name .. ": " .. info.Branches[2].Short
 	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
 	elseif stats.Reveal then
 		-- the Hex Lantern shoots nothing: what its light does
 		infoStats.Text = "Light " .. stats.Reveal .. " · shows veiled monsters · they take +"
 			.. math.floor((stats.Hex - 1) * 100 + 0.5) .. "% damage"
+	elseif stats.Income then
+		infoStats.Text = "Pays " .. stats.Income .. " mana after every wave" .. (stats.KillMana and (" · +" .. stats.KillMana .. " per kill near it") or "")
+	elseif stats.Aura then
+		infoStats.Text = "Defenders within " .. stats.Aura .. " shoot " .. math.floor(stats.Speed * 100 + 0.5) .. "% faster"
+			.. (branch and (" · " .. branch.Short) or "")
+	elseif stats.MaxPiles then
+		infoStats.Text = "Up to " .. stats.MaxPiles .. " thorn piles · each hurts " .. stats.Hits .. " monsters for " .. stats.Damage
+	elseif stats.Push then
+		infoStats.Text = "Every " .. stats.Cooldown .. "s a gust: monsters back " .. stats.Push .. " studs · flyers down for " .. stats.GroundTime .. "s"
+	elseif stats.Hornets then
+		infoStats.Text = stats.Hornets .. " hornets · sting " .. stats.Damage .. " (x" .. stats.FlyerBonus .. " on flyers) · Range " .. stats.Range
+	elseif stats.Guards then
+		infoStats.Text = stats.Guards .. " guards on the road · each holds a monster " .. stats.Hold .. "s for " .. stats.Damage .. " a second"
 	elseif os.clock() < targetHelpUntil then
 		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
+	elseif stats.Ramp then
+		infoStats.Text = "Beam " .. math.floor(stats.Damage / stats.Cooldown + 0.5) .. " a second, growing to x" .. stats.RampMax
+			.. " on one monster · Range " .. stats.Range .. (stats.Beams and (" · " .. stats.Beams .. " beams") or "")
+	elseif stats.Poison then
+		infoStats.Text = "Poison " .. stats.Poison .. " a second, up to " .. stats.MaxStacks .. " stacks · Range " .. stats.Range
 	else
 		infoStats.Text = "Damage " .. stats.Damage .. " · Range " .. stats.Range .. " · every " .. stats.Cooldown .. "s"
+			.. (selected:GetAttribute("AuraSpeed") and " · War Drum near" or "")
+			.. (selected:GetAttribute("SeesVeil") and " · sees veiled" or "")
 	end
 	-- tower mastery: your own towers show the next look's goal; at the top, the tier's name in its colour. The row
 	-- stays empty while no tier of this tower has its art in the game (shared/Mastery: nothing unseen is promised)
@@ -2304,7 +2431,10 @@ local function refreshInfo()
 		masteryFill.Size = UDim2.fromScale(1, 1)
 	end
 	-- (a wall on the path shoots nothing: no Target button)
-	local mode = not info.OnPath and selected:GetAttribute("Target") or nil
+	-- (co-op: someone else's defender: no Target, no Sell; you can chip in on its upgrade with your own mana)
+	local ownerId = selected:GetAttribute("Owner")
+	local builder = not mine and ownerId and Players:GetPlayerByUserId(ownerId) or nil
+	local mode = not info.OnPath and not builder and selected:GetAttribute("Target") or nil
 	layoutInfo(mode ~= nil, masteryRow.Visible and MASTERY_ROW or 0)
 	if mode then
 		targetButton.Text = "Target: " .. mode
@@ -2317,7 +2447,7 @@ local function refreshInfo()
 		local choice = branching and info.Branches[i]
 		b.Visible = choice ~= nil and choice ~= false
 		if choice then
-			local gold = GameState:GetAttribute("Gold") or 0
+			local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 			b.Text = choice.Name .. "\n" .. nextLevel.Cost .. " mana"
 			b.BackgroundColor3 = gold >= nextLevel.Cost and choice.Color:Lerp(Color3.new(0, 0, 0), 0.35) or Color3.fromRGB(70, 70, 80)
 		end
@@ -2344,7 +2474,7 @@ local function refreshInfo()
 	preview.Visible = nextImage ~= nil and not broken
 	if broken then
 		-- a broken barricade: the main button rebuilds it (Config.Barricade.RebuildCost, RebuildTime of game time)
-		local gold = GameState:GetAttribute("Gold") or 0
+		local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 		local cost = Config.Barricade.RebuildCost
 		if selected:GetAttribute("Rebuilding") == true then
 			upgradeButton.Text = "Rebuilding..."
@@ -2354,8 +2484,8 @@ local function refreshInfo()
 			upgradeButton.BackgroundColor3 = gold >= cost and Color3.fromRGB(60, 130, 60) or Color3.fromRGB(70, 70, 80)
 		end
 	elseif nextLevel then
-		local gold = GameState:GetAttribute("Gold") or 0
-		upgradeButton.Text = "Upgrade (" .. nextLevel.Cost .. " mana)"
+		local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
+		upgradeButton.Text = (builder and "Chip in (" or "Upgrade (") .. nextLevel.Cost .. " mana)"
 		upgradeButton.BackgroundColor3 = gold >= nextLevel.Cost and Color3.fromRGB(60, 130, 60) or Color3.fromRGB(70, 70, 80)
 	else
 		upgradeButton.Text = "Max level"
@@ -2363,20 +2493,32 @@ local function refreshInfo()
 	end
 	local full = (GameState:GetAttribute("Wave") or 0) == 0
 		or workspace:GetServerTimeNow() < (selected:GetAttribute("FullRefundUntil") or 0)
-	sellButton.Text = "Sell (+" .. math.floor((selected:GetAttribute("Spent") or 0) * (full and 1 or Config.SellRefund)) .. " mana)"
+	-- (your own part only: what teammates chipped in goes back to them, HelpSpent)
+	local ownPart = (selected:GetAttribute("Spent") or 0) - (selected:GetAttribute("HelpSpent") or 0)
+	sellButton.Text = builder and (builder.DisplayName .. "'s defender")
+		or ("Sell (+" .. math.floor(ownPart * (full and 1 or Config.SellRefund)) .. " mana)")
+	sellButton.BackgroundColor3 = builder and Color3.fromRGB(70, 70, 80) or Color3.fromRGB(140, 50, 50)
 	local base = selected.PrimaryPart and selected.PrimaryPart.Position or Vector3.zero
-	if info.OnPath then
-		-- a wall has no range ring (Rootwall's slowed lane shows on the road itself)
+	-- the ring shows what the defender reaches: its shots, a War Drum's beat, a Hex Lantern's light
+	-- (2026-12-18: a Mana Well has no reach at all and a War Drum only its Aura; "stats.Range * 2" stopped this
+	-- function with an error on both, found by the phone pass's Well1 and Drum1 steps)
+	local reach = stats.Range or stats.Aura or stats.Reveal
+	if info.OnPath or not reach then
+		-- a wall has no range ring (Rootwall's slowed lane shows on the road itself), and neither has a Mana Well
 		if rangeCircle then
 			rangeCircle:Destroy()
 			rangeCircle = nil
 		end
 		return
 	end
-	if not rangeCircle then
-		rangeCircle = makeDisc(stats.Range, Color3.fromRGB(150, 200, 255))
+	if rangeCircle and rangeCircle:GetAttribute("Reach") ~= reach then
+		rangeCircle:Destroy() -- (another defender, or this one grew: the disc and its edge are made for one reach)
+		rangeCircle = nil
 	end
-	rangeCircle.Size = Vector3.new(0.15, stats.Range * 2, stats.Range * 2)
+	if not rangeCircle then
+		rangeCircle = makeDisc(reach, Color3.fromRGB(150, 200, 255))
+		rangeCircle:SetAttribute("Reach", reach)
+	end
 	rangeCircle.CFrame = CFrame.new(base.X, base.Y + 0.2, base.Z) * CFrame.Angles(0, 0, math.pi / 2)
 	rangeCircle.Parent = workspace
 end
@@ -2438,7 +2580,12 @@ sellButton.Activated:Connect(function()
 	if not selected then
 		return
 	end
-	Remotes.SellTower:InvokeServer(selected)
+	local ok, why = Remotes.SellTower:InvokeServer(selected)
+	if not ok and why then
+		-- (a teammate's defender: say whose, keep the panel)
+		showMessage(why, Ui.BAD)
+		return
+	end
 	closeInfo()
 end)
 
@@ -2567,8 +2714,63 @@ speedButton.Activated:Connect(nextSpeed)
 playAgainButton.Activated:Connect(function()
 	Remotes.PlayAgain:FireServer()
 end)
-attackButton.Activated:Connect(function()
+-- Hold to keep attacking (blind check 2026-12-18: 120-170 taps a minute on the attack button). The press itself
+-- attacks on the press frame (6A input), then while the button, F or RT stays down the next attack goes out the
+-- moment the cooldown ends. Any input that ends the hold (finger up, slid off, key up) stops it.
+-- (one table, not five locals: the HUD's main chunk sits at Luau's 200-local limit)
+local AttackHold = { holds = {}, loop = false } -- holds: [input object or key name] = true while held
+function AttackHold.held()
+	return next(AttackHold.holds) ~= nil
+end
+function AttackHold.start(key)
+	AttackHold.holds[key] = true
 	Remotes.HeroAttack:FireServer()
+	if AttackHold.loop then
+		return
+	end
+	AttackHold.loop = true
+	task.spawn(function()
+		local since = os.clock()
+		while AttackHold.held() do
+			task.wait(0.03)
+			-- (a short tap stays one attack: repeating starts after 0.22 s of holding)
+			if AttackHold.held() and os.clock() - since >= 0.22
+				and workspace:GetServerTimeNow() >= (player:GetAttribute("AttackReadyAt") or 0) then
+				Remotes.HeroAttack:FireServer()
+				task.wait(0.08) -- (the server's answer moves AttackReadyAt on; don't send twice meanwhile)
+			end
+		end
+		AttackHold.loop = false
+	end)
+end
+function AttackHold.stop(key)
+	AttackHold.holds[key] = nil
+end
+attackButton.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+		AttackHold.start(input)
+	end
+end)
+attackButton.InputEnded:Connect(function(input)
+	AttackHold.stop(input)
+end)
+attackButton.MouseLeave:Connect(function()
+	table.clear(AttackHold.holds)
+end)
+-- a controller's A on the highlighted attack button (rare: it has its own RT)
+attackButton.Activated:Connect(function(input)
+	if input and input.UserInputType and input.UserInputType.Name:sub(1, 7) == "Gamepad" then
+		Remotes.HeroAttack:FireServer()
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	if input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.ButtonR2 then
+		AttackHold.stop(input.KeyCode.Name)
+	end
+end)
+-- (a finger that slid off the button and lifted somewhere else: the button never hears it end)
+UserInputService.TouchEnded:Connect(function(touch)
+	AttackHold.stop(touch)
 end)
 whirlButton.Activated:Connect(doWhirl)
 leapButton.Activated:Connect(doLeap)
@@ -2592,7 +2794,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		shopPanel.Visible = false
 		dailyPanel.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.F then
-		Remotes.HeroAttack:FireServer()
+		AttackHold.start("F")
 	elseif input.KeyCode == Enum.KeyCode.E then
 		doWhirl()
 	elseif input.KeyCode == Enum.KeyCode.R then
@@ -2604,8 +2806,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			openShop()
 		end
 	elseif NUMBER_KEYS[input.KeyCode] then
-		local towerType = Config.TowerOrder[NUMBER_KEYS[input.KeyCode]]
-		if towerType then
+		local towerType = Config.LoadoutOf(player)[NUMBER_KEYS[input.KeyCode]]
+		if towerType and towerButtons[towerType].button.Visible then
 			if placing == towerType then
 				stopPlacing()
 			else
@@ -2631,8 +2833,8 @@ GameState:GetAttributeChangedSignal("State"):Connect(function()
 	end
 end)
 
--- keep the info panel right when gold changes
-GameState:GetAttributeChangedSignal("Gold"):Connect(function()
+-- keep the info panel right when your mana changes
+player:GetAttributeChangedSignal("Mana"):Connect(function()
 	if selected then
 		refreshInfo()
 	end
@@ -2743,12 +2945,22 @@ Gamepad.Bind("TowerStep", { Enum.KeyCode.DPadLeft, Enum.KeyCode.DPadRight }, fun
 		return false
 	end
 	local step = keyCode == Enum.KeyCode.DPadRight and 1 or -1
-	-- (over the cards this map shows: Config.TowerOnMap)
-	for _ = 1, #Config.TowerOrder do
-		padIndex = (padIndex - 1 + step) % #Config.TowerOrder + 1
-		if towerButtons[Config.TowerOrder[padIndex]].button.Visible then
-			break
+	-- (over the loadout's cards, in the order they stand on the bar: LayoutOrder is the loadout slot)
+	do
+		local cards = {}
+		for i, kind in Config.TowerOrder do
+			if towerButtons[kind].button.Visible then
+				table.insert(cards, i)
+			end
 		end
+		table.sort(cards, function(a, b)
+			return towerButtons[Config.TowerOrder[a]].button.LayoutOrder < towerButtons[Config.TowerOrder[b]].button.LayoutOrder
+		end)
+		if #cards == 0 then
+			return false
+		end
+		local at = table.find(cards, padIndex) or (step > 0 and 0 or 1)
+		padIndex = cards[(at - 1 + step) % #cards + 1]
 	end
 	showPadCards()
 	local towerType = Config.TowerOrder[padIndex]
@@ -2761,6 +2973,11 @@ end)
 Gamepad.Bind("Build", { Enum.KeyCode.ButtonX }, function()
 	if not towerBar.Visible or panelOpen() then
 		return false -- (in the Outpost X belongs to the station prompts)
+	end
+	-- (the framed card must be one of the loadout's: the first of them when it is not)
+	if not towerButtons[Config.TowerOrder[padIndex]].button.Visible then
+		padIndex = table.find(Config.TowerOrder, Config.LoadoutOf(player)[1]) or padIndex
+		showPadCards()
 	end
 	local towerType = Config.TowerOrder[padIndex]
 	if placing == towerType then
@@ -2790,7 +3007,7 @@ Gamepad.Bind("PickDefender", { Enum.KeyCode.ButtonY }, function()
 	return true
 end)
 Gamepad.Bind("Attack", { Enum.KeyCode.ButtonR2 }, function()
-	Remotes.HeroAttack:FireServer()
+	AttackHold.start("ButtonR2")
 	return true
 end)
 Gamepad.Bind("Whirl", { Enum.KeyCode.ButtonR1 }, function()

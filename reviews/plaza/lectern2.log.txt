@@ -1,0 +1,26 @@
+[MAPTOUR] 1797545644274 OK the plaza was built Plaza
+[MAPTOUR] 1797545644274 OK stalls 12
+[MAPTOUR] 1797545644274 OK trade counters 4
+[MAPTOUR] 1797545644274 OK gate home prompt
+[MAPTOUR] 1797545644274 OK open walk from the spawn to the gangplank 
+[MAPTOUR] 1797545644275 OK boardwalk middle at y 0 0 Boardwalk
+[MAPTOUR] 1797545644275 OK ship deck at y 8.1 8.100000381469727 ShipDeck
+[MAPTOUR] 1797545648990 OK walked from the spawn to the gangplank
+[MAPTOUR] 1797545650507 OK walked up the gangplank onto the deck 0.8819665908813477 11.09765625
+[MAPTOUR] 1797545651023 sun direction -0.45650264620780945, 0.563733696937561, -0.6883383989334106 traders 3
+[MAPTOUR] 1797545651023 checks done 0 failures
+[MAPTOUR] 1797545652657 shot Plaza spawn
+[MAPTOUR] 1797545655262 shot Plaza ship
+[MAPTOUR] 1797545657924 shot Plaza fromdeck
+[MAPTOUR] 1797545660590 shot Plaza lectern
+[MAPTOUR] 1797545663257 shot Plaza stall
+[MAPTOUR] 1797545665922 shot Plaza gate
+[MAPTOUR] 1797545668522 shot Plaza overview
+[MAPTOUR] 1797545669556 OK next-goal line shows whole Next: claim a stall or tap Trade 169.8125 156
+[MAPTOUR] 1797545669856 OK no props overlap (27 props) 
+[MAPTOUR] 1797545669856 OK nothing floats 
+[MAPTOUR] 1797545669857 OK no grey stand-ins left 
+[MAPTOUR] 1797545669857 OK no enemies in the Plaza 0
+[MAPTOUR] 1797545669857 DONE PASS 0 failures
+
+errors:

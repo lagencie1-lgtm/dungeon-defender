@@ -1,0 +1,30 @@
+{
+ "id": "plaza_ship",
+ "label": "mv35r5",
+ "tris": 17860,
+ "scores": {
+  "tripo": {
+   "phone": 5,
+   "shape": 6,
+   "paint": 7,
+   "fit": 6
+  },
+  "live": {
+   "phone": 7,
+   "shape": 7,
+   "paint": 7,
+   "fit": 7.7
+  }
+ },
+ "judge": [
+  "claude (blind subagent, 3 runs, coin-flip A/B)"
+ ],
+ "views": "phone camera + 45 deg + back at 360 px (art/plaza/judge/blind.py)",
+ "flaws": [
+  "from the game camera the new ship's sails show almost edge-on as thin slivers and lose the landmark's colour read (the live ship shows both sails broad)",
+  "sails narrower and less billowed than the painting",
+  "live ship's own flaws (it won 3 of 3): sails overlap over the middle of the deck from the camera; the gangplank lands in a cramped gap"
+ ],
+ "keep": false,
+ "replaces": "plaza_ship mv35 (live)"
+}

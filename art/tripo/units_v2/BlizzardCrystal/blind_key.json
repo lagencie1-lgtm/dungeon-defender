@@ -1,0 +1,14 @@
+{
+ "tower_frost_l1": [
+  "old",
+  "new"
+ ],
+ "tower_frost_l2": [
+  "new",
+  "old"
+ ],
+ "tower_frost_l3": [
+  "new",
+  "old"
+ ]
+}

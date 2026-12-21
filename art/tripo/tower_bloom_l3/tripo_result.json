@@ -1,0 +1,26 @@
+{
+ "id": "tower_bloom_l3",
+ "label": "tripo",
+ "tris": 19728,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.3,
+   "shape": 8.0,
+   "colour": 6.7
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The main flower looks pale and lifeless. Restore the saturated magenta petals, deep violet shadows and luminous acid-green poison core.",
+  "The camera angle hides the left spitter behind the central flower. Spread both side stems farther outward and slightly lower the buds to preserve three distinct silhouettes.",
+  "The barrel dominates at phone size while the gold bands and thorny vines look dull. Reduce the barrel height by 10%, enrich the orange-gold highlights and increase the vines' green contrast.",
+  "The main flower overlaps the far poison bud at the gameplay angle, weakening the three-headed silhouette. Extend both lateral stems outward by 15% and raise the central bloom slightly.",
+  "The venom core and spitter mouths look dull yellow instead of luminous toxic lime. Increase green saturation, deepen the core's cellular shadows and add bright yellow-green highlights.",
+  "The petals look soft and pastel, losing the painting's sharp magenta folds and curled tips. Sharpen the petal ridges, deepen the purple recesses and paint brighter pink edge highlights."
+ ],
+ "kit": "KIT tripo tris 19728 texture (4096, 4096) scale 8.5 size (4.546, 6.454, 8.5)",
+ "keep": true
+}

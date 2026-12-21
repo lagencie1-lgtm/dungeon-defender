@@ -17,3 +17,5 @@
 | plaza_ship | mv35r4 | 18300 | 6.0 / 5.0 / 6.0 / 6.3 | new piece | no |
 | plaza_lighthouse | mv35r4 | 11802 | 6.7 / 6.7 / 5.7 / 6.3 | new piece | no |
 | plaza_stall | mv35r4 | 11386 | 6.7 / 5.7 / 6.3 / 6.7 | new piece | no |
+| plaza_lectern | mv35r5 | 7400 | 7 / 5.7 / 7 / 6.3 | 4 / 6.3 / 7 / 6.3 | yes (Claude blind judge) |
+| plaza_ship | mv35r5 | 17860 | 5 / 6 / 7 / 6 | 7 / 7 / 7 / 7.7 | no (Claude blind judge) |

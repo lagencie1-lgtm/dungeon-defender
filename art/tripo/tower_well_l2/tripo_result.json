@@ -1,0 +1,26 @@
+{
+ "id": "tower_well_l2",
+ "label": "tripo",
+ "tris": 19640,
+ "scores": {
+  "tripo": {
+   "phone": 6.7,
+   "framing": 8.3,
+   "shape": 8.3,
+   "colour": 5.3
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The mana pool is nearly black, destroying the defender's defining visual cue. Restore the saturated violet swirl, luminous lavender highlights and purple light spilling onto the inner stones and bucket.",
+  "The oversized roof obscures much of the rope and winding mechanism from the gameplay camera. Reduce the roof depth by 15% and raise the eaves slightly to open the silhouette.",
+  "The crystals look like dull lavender rocks and the metal reads as brown clay. Sharpen the crystal facets with bright pink-white edges, deepen their violet shadows and add stronger golden highlights to the wheel, fittings and bucket.",
+  "The mana pool is nearly black and the bucket looks empty, destroying the defender's magical identity. Give both surfaces luminous violet liquid with bright lavender spiral highlights and purple reflected light.",
+  "The oversized roof dominates the gameplay view and conceals the winding mechanism. Reduce roof depth by 15% and raise the eaves slightly to expose the rope and bucket.",
+  "The crystals look like muted lavender rocks rather than radiant mana gems. Increase violet saturation, sharpen facet contrast and add bright pink-white highlights along their upper edges."
+ ],
+ "kit": "KIT tripo tris 19640 texture (4096, 4096) scale 6.5 size (5.697, 6.326, 6.5)",
+ "keep": true
+}

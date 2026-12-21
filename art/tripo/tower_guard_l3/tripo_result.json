@@ -1,0 +1,26 @@
+{
+ "id": "tower_guard_l3",
+ "label": "tripo",
+ "tris": 18644,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.3,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The roof dominates the gameplay view and crowds the lookout opening. Reduce roof depth by 12% and raise the eaves slightly to expose more of the guard platform.",
+  "The weapon rack has lost one of its two shields, weakening the level-three military identity. Widen the rack, restore both shields and enlarge the spearheads for phone readability.",
+  "The materials look washed out and plasticky compared with the painting. Deepen the crimson shingles, darken the timber, restore warm gold highlights and add painted grain and contact shadows.",
+  "The roof reads as a rounded cone with awkward projecting side flaps instead of a broad, four-sided shingled canopy. Rebuild the tiers around a square footprint with continuous, gently flared eaves.",
+  "The lookout is cramped and dark, with solid side walls replacing the open timber structure. Open all four sides, increase the clearance beneath the roof and restore the curved golden braces.",
+  "The colours look washed out and plasticky beside the painting. Deepen the crimson shingles and flag, darken the timber, restore warm ivory plaster and add sharper painted gold highlights."
+ ],
+ "kit": "KIT tripo tris 18644 texture (4096, 4096) scale 8.0 size (3.959, 4.966, 8.0)",
+ "keep": true
+}

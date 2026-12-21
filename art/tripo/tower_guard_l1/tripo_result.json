@@ -1,0 +1,26 @@
+{
+ "id": "tower_guard_l1",
+ "label": "tripo",
+ "tris": 18750,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "Both spears are missing, weakening the military identity. Restore the paired chunky spears with silver tips, red bindings and a wooden mounting bracket.",
+  "The side walls are solid dark planks, losing the painted cream panels and open lookout. Rebuild the sides with cream infill, timber braces and open upper arches.",
+  "The roof reads orange-red and the gold looks dull. Deepen the shingles to crimson, strengthen the dark overlaps and add brighter golden edge highlights.",
+  "Both spears are missing, weakening the Guard Post identity. Restore the paired spears with oversized steel tips, red bindings and a wooden mounting bracket.",
+  "The side and rear walls are monotonous brown boxes, and the lookout is sealed on three sides. Open the side arches and extend the cream infill and diagonal timber braces around the lower walls.",
+  "The roof reads coral-orange instead of rich crimson, while the gold and cream lack painted contrast. Deepen the reds, strengthen warm golden edge highlights and brighten the cream panels."
+ ],
+ "kit": "KIT tripo tris 18750 texture (4096, 4096) scale 5.5 size (2.705, 3.112, 5.5)",
+ "keep": true
+}

@@ -6,7 +6,7 @@ and the diff of its edits come back; nothing reaches the repo until it is applie
   python scripts/tower_astra.py level <kind> <level> <scratch dir> "<what the change is about>" [extra picture ...]
   python scripts/tower_astra.py tower <kind> <scratch dir> "<what the change is about>"   (all three levels)
   python scripts/tower_astra.py wins <scratch dir>        (the three biggest visual wins across towers and shots)
-The model is passed per call (ASTRA_MODEL, default gpt-6-astra); Lemp's Codex login and settings are not touched."""
+The model is passed per call (ASTRA_MODEL, default gpt-6.3-astra); Lemp's Codex login and settings are not touched."""
 import difflib
 import glob
 import os
@@ -18,7 +18,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from tower_judge import codex  # noqa: E402
 
-MODEL = os.environ.get("ASTRA_MODEL", "gpt-6-astra")   # (2026-11-29: gpt-6.2-astra is refused on Lemp's ChatGPT login, "not supported when using Codex with a ChatGPT account"; gpt-6-astra is the Astra it has)
+MODEL = os.environ.get("ASTRA_MODEL", "gpt-6.3-astra")   # (2026-12-19: gpt-6.3-astra answers on this login; 2026-11-29: gpt-6.2-astra is refused on Lemp's ChatGPT login, "not supported when using Codex with a ChatGPT account"; gpt-6-astra is the Astra it has)
 REVIEW = os.path.join(ROOT, "reviews", "towers", "review")
 NAMES = {"ranger": "Ranger (archer) tower", "ballista": "Ballista", "storm": "Storm Obelisk", "flame": "Flame Cannon", "frost": "Frost Crystal"}
 

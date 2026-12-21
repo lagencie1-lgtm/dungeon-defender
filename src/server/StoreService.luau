@@ -99,6 +99,17 @@ function StoreService.AttachCape(character, skin)
 	weld.Part1 = cape
 	weld.Parent = cape
 	cape.Parent = character
+	-- a painted cape (skin.Picture, e.g. the raid capes) once its picture is uploaded: on the outside, no stripe
+	local Art = require(game:GetService("ReplicatedStorage").Shared.Art)
+	local picture = skin.Picture and Art.Image(skin.Picture)
+	if picture then
+		cape.Color = Color3.new(1, 1, 1)
+		local decal = Instance.new("Decal")
+		decal.Texture = picture
+		decal.Face = Enum.NormalId.Back
+		decal.Parent = cape
+		return
+	end
 	if skin.Accent then
 		local stripe = cape:Clone()
 		stripe.Name = "HeroCape"

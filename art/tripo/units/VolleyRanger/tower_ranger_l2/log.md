@@ -1,3 +1,4 @@
-- skin VolleyRanger: views sheet by gpt-6.2-sol (medium) from tower_ranger_l2/views_sheet.png (note: the lookout's open window band (between the rail and the roof's eave) stays fully open and the same height: archers stand in it and must be seen from outside; nothing hangs into it)
-- 2026-12-10 16:47 unit VolleyRanger Tripo hd v3.5 (tripo2 had no credits), account: tripo (Studio/MCP), task 01a26093-3b18-7b90-a367-0e89aa9c07a9 model 01a26095-2482-7308-8791-4402c963db8c -> tripo.glb
-- game-ready: KIT tripo tris 19302 texture (4096, 4096) scale 14.11 size (7.592, 7.697, 14.11); MUZZLE Vector3.new(0.00, 12.70, 0.00) TOP [0.02, 14.11, -0.03] HEIGHT 14.11; 19302 tris
+- fix VolleyRanger: views sheet by Codex gpt-6.2-sol (medium) from units\VolleyRanger\tower_ranger_l2\views_sheet.png
+- 2026-12-20 10:15 VolleyRanger tower_ranger_l2 Tripo hd v3.5, account: tripo2 (Studio/MCP), task 01a292ba-1730-75cc-a3db-83f64cd46fd0 model 01a292bb-86a2-7780-a715-91b2665b8631 -> tripo.glb
+- game-ready: KIT tripo tris 19840 texture (4096, 4096) scale 14.11 size (7.478, 8.038, 14.11); MUZZLE Vector3.new(0.00, 12.70, 0.00) TOP [0.06, 14.11, 0.1] HEIGHT 14.11; 19840 tris
+- 2026-12-20 blind score by Claude (phone run camera, A/B hidden; phone, tells apart from the plain tower, shape, colour): old 24/40, new 28/40 -> NEW look in the game (old one in ../_old/)

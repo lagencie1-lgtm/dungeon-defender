@@ -1,0 +1,26 @@
+{
+ "id": "tower_sower_l2",
+ "label": "tripo",
+ "tris": 19918,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 9.0,
+   "shape": 7.3,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The throwing arm is too short and steep, crowding the bowl against the pivot. Lengthen the exposed wooden shaft by 30% and lower its resting angle by 10 degrees.",
+  "The thorn pods look like leafy fruit at phone size. Enlarge and sharpen the spikes by 30%, deepen the green cores and brighten the yellow-green tips.",
+  "The brass bands look like muted tan leather and the wood lacks painted contrast. Restore saturated golden-orange bands, bright bevel highlights and deeper reddish-brown plank shadows.",
+  "The throwing arm is too short and upright, making the scoop look perched on the barrel. Lengthen the exposed shaft by 30% and lower its angle by 12 degrees to restore the sweeping catapult silhouette.",
+  "The thorn pods look like soft green fruit, with undersized spikes that disappear against the foliage. Enlarge the spikes by 40%, sharpen their tips and expose more of each pod above the scoop rim.",
+  "The materials lack the painting's contrast and saturation. Deepen the walnut shadows, shift the pale brass toward saturated amber gold, and give the pods darker forest-green bodies with bright lime spikes."
+ ],
+ "kit": "KIT tripo tris 19918 texture (4096, 4096) scale 6.5 size (4.507, 3.886, 6.5)",
+ "keep": true
+}

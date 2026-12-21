@@ -1,0 +1,50 @@
+{
+ "tower_ranger_l2": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 6,
+   "apart": 5,
+   "shape": 6,
+   "colour": 7,
+   "note": "orange roof and gold, but no crest and no quivers to see"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 7,
+   "shape": 7,
+   "colour": 7,
+   "note": "big gold crest on the front, leather quivers with arrows on the posts, flag"
+  },
+  "key": {
+   "A": "old",
+   "B": "new"
+  },
+  "old_total": 24,
+  "new_total": 28,
+  "winner": "new"
+ },
+ "tower_ranger_l3": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 7,
+   "apart": 6,
+   "shape": 7,
+   "colour": 7,
+   "note": "quiver cases with arrows on the posts, gold crest on the front"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 6,
+   "shape": 7,
+   "colour": 6,
+   "note": "quiver cases a little taller, no crest on the front, plainer"
+  },
+  "key": {
+   "A": "old",
+   "B": "new"
+  },
+  "old_total": 27,
+  "new_total": 26,
+  "winner": "old"
+ }
+}

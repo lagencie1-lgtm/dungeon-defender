@@ -49,6 +49,32 @@ Config.FirstBreakTime = 35
 Config.WaveHealthGrowth = 0.12 -- enemies get 12% more health each wave
 Config.WaveBonusGold = 40 -- gold for clearing a wave
 Config.Speeds = { 1, 2 } -- the speed button switches between these
+-- (blind check 2026-12-18, both judges) the speed button speeds up the whole fight, the hero too: hero cooldowns run
+-- on game time (2x speed = cooldowns half as long in real seconds), and the hero walks faster. Walk = how much of
+-- the extra speed the walk gets: 0.5 = 1.5x walk at 2x speed, 2x walk at 3x (a full 2x/3x walk overshoots on a
+-- phone thumbstick; with the hero's longer reach the hero still keeps pace: autotest "hero keeps up at 2x")
+Config.HeroSpeedUp = { Walk = 0.5 }
+function Config.HeroWalkScale(speed)
+	return 1 + math.max(0, (speed or 1) - 1) * Config.HeroSpeedUp.Walk
+end
+
+-- (blind check 2026-12-18, point 7: "the hero's normal waves are flat") a Goblin Captain leads every normal wave
+-- from wave FromWave on (no boss in the wave, Campaign and Endless only). Defenders only do TowerShare of their
+-- damage to it, a hero (or the hero's own turret, or pet) does full damage: hunting it is the hero's job. Every
+-- hero who hit it gets one Boon pick (Config.Boons) when it falls. It is the map's heaviest normal monster with
+-- Health x the wave's health growth; it comes Delay seconds into the wave. Leaking it costs Leak portal health.
+Config.Captain = { FromWave = 2, Health = 220, TowerShare = 0.3, Delay = 5, Mana = 30, Leak = 6,
+	Color = Color3.fromRGB(255, 215, 90) }
+
+-- Boons: the hero grows during a run. One pick of two for each Captain the hero helped beat, shown in the next
+-- break (and kept until picked). Gone when the run ends. Max stacks each; Per = what one stack adds.
+Config.Boons = {
+	{ Id = "Edge", Name = "Sharp Edge", Per = 0.2, Max = 3, Text = "+20% hero damage" },
+	{ Id = "Quick", Name = "Quick Hands", Per = 0.12, Max = 3, Text = "Hero cooldowns 12% shorter" },
+	{ Id = "Rally", Name = "Rally", Per = 0.15, Max = 3, Radius = 20, Text = "Defenders near you shoot 15% faster" },
+	{ Id = "Hunter", Name = "Captain Hunter", Per = 0.4, Max = 3, Text = "+40% damage to Captains and bosses" },
+	{ Id = "Bounty", Name = "Bounty", Per = 3, Max = 3, Text = "+3 mana for each monster your hero finishes" },
+}
 
 -------------------------------------------------------------------------------
 -- Difficulty: picked before wave 1. Harder = tougher goblins, more gems.
@@ -58,9 +84,9 @@ Config.Difficulties = {
 		Color = Color3.fromRGB(90, 200, 110) },
 	{ Id = "Normal", Name = "Normal", Subtitle = "The real game", Health = 1, Gems = 1, Gold = 1,
 		Color = Color3.fromRGB(240, 190, 70) },
-	{ Id = "Hard", Name = "Hard", Subtitle = "No cap, it's hard", Health = 1.6, Gems = 1.8, Gold = 1.5, Unlock = "Normal",
+	{ Id = "Hard", Name = "Hard", Subtitle = "Elite monsters and ambushes", Health = 1.45, Gems = 1.8, Gold = 1.5, Unlock = "Normal",
 		Color = Color3.fromRGB(230, 80, 80) },
-	{ Id = "Insane", Name = "Insane", Subtitle = "Bring gear, pets and upgrades", Health = 2.6, Gems = 3, Gold = 2.2, Unlock = "Hard",
+	{ Id = "Insane", Name = "Insane", Subtitle = "More elites, monsters from other lands", Health = 2.3, Gems = 3, Gold = 2.2, Unlock = "Hard",
 		Color = Color3.fromRGB(180, 60, 220) },
 	{ Id = "Mythic", Name = "Mythic", Subtitle = "Endless tiers. Tap again for the next", Health = 2.6, Gems = 3, Gold = 2.2,
 		Unlock = "Insane", Tiers = true, Color = Color3.fromRGB(255, 70, 120) },
@@ -71,6 +97,85 @@ Config.DefaultDifficulty = "Normal"
 -- winning a Campaign run on a tier opens the next one, for the whole account. Per tier: monsters' health x HealthGrowth
 -- (it compounds, so somewhere the wall comes), item level +ItemLevel, rarity luck +Luck, gems and gold a bit more.
 Config.Mythic = { HealthGrowth = 1.2, ItemLevel = 8, Luck = 0.5, Gems = 0.25, Gold = 0.15 }
+
+-- Harder difficulties play differently, not only with more health (2026-12-18 blind check, Claude and Codex agreed:
+-- "difficulty = HP only, same waves Easy to Mythic 10"). Each one adds its own twists to the map's waves
+-- (shared/Twists builds them, GameService spawns them; Campaign and Endless only, the raid and challenges keep theirs):
+--   Elite   from wave From, every Every-th monster of the wave's toughest group is an Elite (Config.Elite)
+--   Ambush  in these waves the last group jumps out at the middle of the road (a banner says so first)
+--   Guests  in these waves monsters from another land join at the end (Config.MapGuests): a new puzzle per map
+--   Affixes Mythic only: two rules from Config.MythicAffixes, a different pair on every tier (Twists.Affixes)
+-- Hard and Insane lost some plain health for this (1.6 -> 1.45, 2.6 -> 2.3): harder through puzzles, not sponges.
+Config.DifficultyTwists = {
+	Hard = { Elite = { From = 3, Every = 6 }, Ambush = { 4, 7 } },
+	Insane = { Elite = { From = 2, Every = 4 }, Ambush = { 3, 6, 8 }, Guests = { 4, 6, 8, 9 } },
+	Mythic = { Elite = { From = 2, Every = 3 }, Ambush = { 3, 6, 8 }, Guests = { 3, 5, 7, 9 }, Affixes = 2 },
+}
+-- an Elite: tougher, a bit bigger, armored, with a gold health bar shown from the start (readable on a phone before
+-- it is hurt) and a better payout. Bosses, Loot Goblins and the rescue Sneak never turn Elite.
+Config.Elite = { Health = 2.5, Armor = 3, Size = 1.2, Gold = 3, DropChance = 3, GemChance = 0.5,
+	BarColor = Color3.fromRGB(255, 175, 40) }
+-- who visits each map on Insane and Mythic (taken in turn), and how many: Count + wave // 2.
+-- Each one asks a new question: Shades blink past a choke, Thunder Rocs fly over walls and out of the Flame Cannon's
+-- reach, Magma Slimes split, Obsidian Knights shrug off fast small hits. No Veiled guests: the Hex Lantern is
+-- Sunken Crypt's only.
+Config.MapGuests = {
+	CursedForest = { "Shade", "ThunderRoc" },
+	MagmaFortress = { "ThunderRoc", "Shade" },
+	CrystalCaves = { "ThunderRoc", "MagmaSlime" },
+	StormspireCliffs = { "ObsidianKnight", "Shade" },
+	SunkenCrypt = { "ThunderRoc", "MagmaSlime" },
+}
+Config.GuestGroup = { Count = 3, Gap = 0.9, Delay = 2 }
+-- Mythic affixes: every tier uses a different pair (10 pairs, then they come round again), shown on the difficulty
+-- card before the run ("Tier 4 · Swift + Brood"), so each tier is a new puzzle and the next one is a visible goal.
+Config.MythicAffixes = {
+	{ Id = "Swift", Name = "Swift", Text = "Monsters run 15% faster", Speed = 1.15 },
+	{ Id = "Ironhide", Name = "Ironhide", Text = "Every monster has +3 armor", Armor = 3 },
+	{ Id = "Regrowth", Name = "Regrowth", Text = "Monsters heal when nobody hits them for 3 s",
+		Regen = { After = 3, PerSecond = 0.03 } },
+	{ Id = "Brood", Name = "Brood", Text = "Big monsters burst into 2 Gloomlings",
+		Split = { MinHealth = 100, Into = "Gloomling", Count = 2 } },
+	{ Id = "Stormfront", Name = "Stormfront", Text = "Thunder Rocs join every wave from wave 3", Flyers = { From = 3, Count = 2 } },
+}
+
+-- Leaks (2026-12-18 blind check: "a goblin costs 1 of 100, a boss all 100: all or nothing"). What a monster that
+-- reaches the portal costs: its Damage x the difficulty's Scale, and Hurt of that depends on the health it still has
+-- (a nearly dead goblin costs less than a fresh one). A boss's cost follows its health all the way (BossHurt = 1),
+-- but never less than BossMin: a boss at 30% health costs about 30 on Normal, not the whole portal.
+-- Normal's full-health numbers are unchanged; harder difficulties make every leak count more.
+Config.Leak = {
+	Hurt = 0.5, BossHurt = 1, BossMin = 15,
+	Scale = { Easy = 0.5, Normal = 1, Hard = 1.5, Insane = 2, Mythic = 2 },
+}
+function Config.LeakDamage(stats, healthShare, difficultyId)
+	local rules = Config.Leak
+	local hurt = stats.Boss and rules.BossHurt or rules.Hurt
+	local share = math.clamp(healthShare or 1, 0, 1)
+	local damage = (stats.Damage or 0) * (rules.Scale[difficultyId or "Normal"] or 1) * ((1 - hurt) + hurt * share)
+	if damage <= 0 then
+		return 0
+	end
+	if stats.Boss then
+		damage = math.max(damage, rules.BossMin)
+	end
+	return math.max(1, math.ceil(damage - 1e-6))
+end
+
+-- Calling a wave early (2026-12-18 blind check: no economy choice). Pressing Start wave during a break pays
+-- PerSecond mana for every second skipped (Kingdom Rush style). Once every monster of a wave is out (not the last
+-- wave), Start wave also calls the next wave on top of the one still running: that counts as skipping the whole
+-- break plus Overlap seconds. More mana now, more monsters at once: a real risk. No bonus before wave FromWave (the
+-- first build phase is for learning).
+Config.EarlyCall = { PerSecond = 1.5, Overlap = 10, FromWave = 2 } -- (1.5, not 2: the Mana Well income defender adds ~19% mana)
+function Config.EarlyCallBonus(nextWave, secondsLeft, duringWave)
+	local rules = Config.EarlyCall
+	if (nextWave or 0) < rules.FromWave then
+		return 0
+	end
+	local seconds = duringWave and (Config.BreakTime + rules.Overlap) or math.max(0, secondsLeft or 0)
+	return math.floor(seconds * rules.PerSecond)
+end
 
 -- Might ranks: how grand a hero looks, from the Might of the gear it wears (Items.Might). Colours follow the rarities.
 -- 6A: every step is small and quiet on its own; together they read "this one is strong" from across the map.
@@ -605,7 +710,7 @@ do
 		Throw = { Below = 0.5, First = 3, Every = 13, Rocks = 2, Range = 50, Windup = 1, Fly = 1.2, Radius = 5, Stun = 4,
 			BlockDamage = 12, Say = "The Matriarch fires crystal shards at your %s! Stand in the circle to block them",
 			Short = "Crystal shards: stand in the circle!", Color = Color3.fromRGB(150, 220, 255) },
-		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 7.5,
+		Summon = { Every = 9, Enemy = "Gloomling", Count = 5 }, Size = 9, -- (x1.2: the blind check, 2026-12-18)
 		Phase2 = "The Prism Matriarch splits the light: chains and shards together!" })
 	-- Stormspire Cliffs: a flyer that charges from the air, three lightning bolts, young Rocs
 	Config.Enemies.TempestWyrm = raidBoss("StormRoc", { DisplayName = "The Tempest Wyrm", OwnModel = "raid_tempest_wyrm",
@@ -613,12 +718,12 @@ do
 			BlockDamage = 15, Say = "The Tempest Wyrm calls lightning on your %s! Stand in the circles to block it",
 			Short = "Lightning: stand in the circles!", Color = Color3.fromRGB(150, 200, 255) },
 		Charge = { First = 9, Every = 16, Windup = 6, Range = 45, BreakHits = 3, Knock = 6, Weak = 1.5, WeakTime = 3.5, Stun = 6 },
-		Size = 8, Phase2 = "The Tempest Wyrm dives lower! Break its charges" })
+		Size = 10.4, Phase2 = "The Tempest Wyrm dives lower! Break its charges" }) -- (x1.3: thin from the side)
 	-- Sunken Crypt: charges, chains held by anchors, and Veiled Skeletons (bring a Hex Lantern)
 	Config.Enemies.BoneTyrant = raidBoss("BoneKing", { DisplayName = "The Bone Tyrant", OwnModel = "raid_bone_tyrant",
 		Bind = { First = 10, Every = 18, Range = 50, Hold = 10, Hits = 4, Knock = 5, Weak = 1.5, WeakTime = 3.5,
 			Below = 0.5, Phase2Binds = 2, Phase2Every = 15 },
-		Size = 8, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" })
+		Size = 9.2, Phase2 = "The Bone Tyrant binds two defenders at once! Break both anchors" }) -- (x1.15: small beside the others)
 end
 
 -------------------------------------------------------------------------------
@@ -788,7 +893,7 @@ function Config.LookOf(map)
 end
 
 -- flyers (Config.Enemies Flying): how high they ride over the road, and the defenders that can't reach them
-Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true } }
+Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = true, BoulderCatapult = true, ThornSower = true, GuardPost = true } }
 -- Veiled monsters (Config.Enemies Veil): defenders skip them outside a Hex Lantern's light; how see-through they
 -- are hidden and shown, and how long a hero's hit shows one to everyone
 Config.Veil = { Hidden = 0.82, HitShow = 1.5 }
@@ -822,6 +927,14 @@ Config.Towers = {
 			{ Cost = 70, Damage = 14, Range = 32, Cooldown = 0.7 },
 			{ Cost = 130, Damage = 24, Range = 36, Cooldown = 0.55 },
 		},
+		-- (2026-12-18, both blind checks: "towers are too shallow". Every defender now picks one of two branches at
+		-- level 3, like the Oak Barricade. A branch changes what the defender does, not only how hard it hits.)
+		Branches = {
+			{ Id = "Hawkeye", Short = "far, sees veiled", Name = "Hawkeye", Text = "Shoots much further and sees veiled monsters",
+				Color = Color3.fromRGB(120, 190, 200), Range = 46, Damage = 28, SeesVeil = true },
+			{ Id = "Volley", Short = "each arrow hits 3", Name = "Volley", Text = "Each arrow also hits 2 goblins next to it",
+				Color = Color3.fromRGB(200, 170, 90), Trait = { Kind = "Splash", Radius = 7, Share = 0.7, Max = 2 } },
+		},
 	},
 	FlameCannon = {
 		DisplayName = "Flame Cannon",
@@ -833,6 +946,13 @@ Config.Towers = {
 			{ Cost = 110, Damage = 16, Range = 22, Cooldown = 1.4, Radius = 8, BurnDps = 7, BurnTime = 3 },
 			{ Cost = 190, Damage = 26, Range = 24, Cooldown = 1.2, Radius = 10, BurnDps = 12, BurnTime = 4 },
 		},
+		-- GroundFire: the blast leaves the road burning for Time seconds; whatever walks in catches fire (Dps)
+		Branches = {
+			{ Id = "Wildfire", Short = "road keeps burning", Name = "Wildfire", Text = "Leaves the road burning for 5 seconds",
+				Color = Color3.fromRGB(255, 150, 50), GroundFire = { Time = 5, Dps = 10, Radius = 7 } },
+			{ Id = "BigBlast", Short = "wider, heavier", Name = "Big Blast", Text = "A much wider, heavier blast",
+				Color = Color3.fromRGB(170, 70, 40), Radius = 13, Damage = 36, Cooldown = 1.4 },
+		},
 	},
 	FrostCrystal = {
 		DisplayName = "Frost Crystal",
@@ -843,6 +963,13 @@ Config.Towers = {
 			{ Damage = 2, Range = 16, Cooldown = 1.0, Slow = 0.6, SlowTime = 1.5 },
 			{ Cost = 80, Damage = 4, Range = 18, Cooldown = 0.9, Slow = 0.5, SlowTime = 1.8 },
 			{ Cost = 150, Damage = 7, Range = 21, Cooldown = 0.8, Slow = 0.35, SlowTime = 2.2, FreezeChance = 0.12 },
+		},
+		-- Brittle: a chilled monster takes Bonus more damage from every defender for Time seconds
+		Branches = {
+			{ Id = "DeepFreeze", Short = "slows and freezes more", Name = "Deep Freeze", Text = "A much stronger slow that freezes more often",
+				Color = Color3.fromRGB(70, 130, 230), Slow = 0.22, FreezeChance = 0.25 },
+			{ Id = "Shatter", Short = "chilled take +25%", Name = "Shatter", Text = "Chilled monsters take 25% more damage from defenders",
+				Color = Color3.fromRGB(200, 235, 255), Brittle = { Bonus = 0.25, Time = 2.5 } },
 		},
 	},
 	StormObelisk = {
@@ -856,19 +983,33 @@ Config.Towers = {
 			{ Cost = 140, Damage = 18, Range = 24, Cooldown = 1.15, Chains = 4 },
 			{ Cost = 240, Damage = 28, Range = 26, Cooldown = 1.0, Chains = 6 },
 		},
+		-- StunEvery: every StunEvery-th strike stops each monster it hits for StunTime seconds (never a boss)
+		Branches = {
+			{ Id = "ChainStorm", Short = "9 jumps", Name = "Chain Storm", Text = "Lightning jumps 9 times",
+				Color = Color3.fromRGB(120, 150, 255), Chains = 9, Damage = 26 },
+			{ Id = "Thunderclap", Short = "4th strike stuns", Name = "Thunderclap", Text = "Every 4th strike stuns what it hits",
+				Color = Color3.fromRGB(230, 210, 120), StunEvery = 4, StunTime = 1.2 },
+		},
 	},
 	-- the detector (maps with Veiled monsters only, Config.Towers.HexLantern.Maps): no shot of its own. Its light
 	-- (Reveal, studs) shows Veiled monsters to every defender, and Hexes every monster in it: they take Hex x damage
 	HexLantern = {
 		DisplayName = "Hex Lantern",
-		Description = "Shows veiled monsters to your defenders",
+		Description = "Shows veiled monsters. Monsters in its light take more damage",
 		Cost = 70,
-		Maps = { SunkenCrypt = true },
+		-- (2026-12-18: on every map now. With a loadout the bar never has more than Config.Loadout.Size cards, and
+		-- its Hex makes it a support defender where nothing is veiled)
 		Color = Color3.fromRGB(120, 240, 210),
 		Levels = {
 			{ Reveal = 22, Hex = 1.1 },
 			{ Cost = 80, Reveal = 27, Hex = 1.15 },
 			{ Cost = 140, Reveal = 32, Hex = 1.25 },
+		},
+		Branches = {
+			{ Id = "Beacon", Short = "much wider light", Name = "Beacon", Text = "A much wider light",
+				Color = Color3.fromRGB(170, 250, 230), Reveal = 44 },
+			{ Id = "Curse", Short = "+40% damage in light", Name = "Curse", Text = "Monsters in its light take 40% more damage",
+				Color = Color3.fromRGB(170, 110, 220), Reveal = 30, Hex = 1.4 },
 		},
 	},
 	Ballista = {
@@ -882,8 +1023,232 @@ Config.Towers = {
 			{ Cost = 170, Damage = 120, Range = 44, Cooldown = 2.7, BossBonus = 1.75 },
 			{ Cost = 300, Damage = 210, Range = 48, Cooldown = 2.4, BossBonus = 2 },
 		},
+		-- ArmorPierce: its hits ignore armor
+		Branches = {
+			{ Id = "GiantSlayer", Short = "more boss damage", Name = "Giant Slayer", Text = "Even more damage to bosses",
+				Color = Color3.fromRGB(200, 80, 60), BossBonus = 2.6 },
+			{ Id = "Piercer", Short = "goes through, no armor", Name = "Piercer", Text = "The bolt goes through 2 more goblins and ignores armor",
+				Color = Color3.fromRGB(160, 170, 190), ArmorPierce = true, Trait = { Kind = "Splash", Radius = 8, Share = 0.6, Max = 2 } },
+		},
 	},
 }
+
+-------------------------------------------------------------------------------
+-- The new defenders (2026-12-18, Lemp: "add a lot of towers ... income towers ... ideas from Bloons TD and other
+-- games"; plan: the doc "Tower roster and loadout plan"). Each has its own job, not only its own numbers.
+-- UnlockDifficulty = the map must be won on this difficulty or a harder one (Config.TowerUnlocked).
+-------------------------------------------------------------------------------
+-- The Mana Well (the Farm of Tower Defense Simulator, the Banana Farm of Bloons): no attack. It pays Income mana
+-- after every cleared wave (GameService, TowerService.PayWells). Built before wave 1 it costs half the starting mana
+-- and has paid for itself after wave 4. Config.TowerLimit: at most 2 per player.
+-- Lucky Well: KillMana extra mana for every kill within Range of it.
+Config.Towers.ManaWell = {
+	DisplayName = "Mana Well",
+	Description = "No attack. Pays mana after every wave",
+	Cost = 100,
+	Color = Color3.fromRGB(120, 160, 255),
+	Levels = {
+		{ Income = 25, Range = 0 },
+		{ Cost = 90, Income = 50, Range = 0 },
+		{ Cost = 180, Income = 70, Range = 0 },
+	},
+	Branches = {
+		{ Id = "DeepWell", Short = "biggest payout", Name = "Deep Well", Text = "The biggest payout after every wave",
+			Color = Color3.fromRGB(80, 110, 230), Income = 90 },
+		{ Id = "LuckyWell", Short = "+1 mana per kill near", Name = "Lucky Well", Text = "A smaller payout, but every kill near it pays 1 mana more",
+			Color = Color3.fromRGB(240, 200, 90), Income = 55, KillMana = 1, Range = 22 },
+	},
+}
+-- The War Drum (Commander in Tower Defense Simulator, the Monkey Village in Bloons): no attack. Defenders within Aura
+-- studs shoot Speed faster. Drums don't stack: the best one in reach counts (TowerService.refreshAuras).
+-- War Horn: also AuraDamage more damage. Scout Drum: also AuraRange more range, and the defenders in its reach see
+-- veiled monsters (AuraSees).
+Config.Towers.WarDrum = {
+	DisplayName = "War Drum",
+	Description = "Defenders near it shoot faster",
+	Cost = 140,
+	UnlockMap = "CursedForest", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(200, 90, 70),
+	Levels = {
+		{ Aura = 16, Speed = 0.15 },
+		{ Cost = 120, Aura = 18, Speed = 0.2 },
+		{ Cost = 200, Aura = 20, Speed = 0.25 },
+	},
+	Branches = {
+		{ Id = "WarHorn", Short = "+20% damage too", Name = "War Horn", Text = "Defenders near it also deal 20% more damage",
+			Color = Color3.fromRGB(220, 170, 80), AuraDamage = 0.2 },
+		{ Id = "ScoutDrum", Short = "range, sees veiled", Name = "Scout Drum", Text = "Defenders near it reach further and see veiled monsters",
+			Color = Color3.fromRGB(110, 200, 180), Aura = 24, AuraRange = 0.15, AuraSees = true },
+	},
+}
+-- The Boulder Catapult (the Mortar of Bloons, the Artillery of Kingdom Rush): throws a boulder at where its target
+-- will be when it lands (Flight seconds), hurting everything within Radius. Ignores armor. It can't hit what stands
+-- closer than MinRange, and it can't hit flyers (Config.Flying.GroundOnly).
+-- Rockslide: Boulders smaller rocks scattered Scatter studs around the spot. Mountain Breaker: Stun seconds (no boss).
+Config.Towers.BoulderCatapult = {
+	DisplayName = "Boulder Catapult",
+	Description = "Very long range, big splash, crushes armor. Can't hit close or flying",
+	Cost = 180,
+	UnlockMap = "CrystalCaves",
+	Color = Color3.fromRGB(150, 140, 125),
+	Levels = {
+		{ Damage = 45, Range = 52, MinRange = 14, Cooldown = 4.0, Radius = 8, Flight = 1.1, ArmorPierce = true },
+		{ Cost = 150, Damage = 75, Range = 56, MinRange = 14, Cooldown = 3.6, Radius = 9, Flight = 1.1, ArmorPierce = true },
+		{ Cost = 260, Damage = 120, Range = 60, MinRange = 14, Cooldown = 3.2, Radius = 10, Flight = 1.1, ArmorPierce = true },
+	},
+	Branches = {
+		{ Id = "Rockslide", Short = "three boulders", Name = "Rockslide", Text = "Throws three smaller boulders at once",
+			Color = Color3.fromRGB(175, 150, 110), Boulders = 3, Scatter = 7, Damage = 55, Radius = 7 },
+		{ Id = "MountainBreaker", Short = "one boulder, stuns", Name = "Mountain Breaker", Text = "One huge boulder that stuns what it hits",
+			Color = Color3.fromRGB(110, 105, 120), Damage = 140, Stun = 1.0 },
+	},
+}
+-- The Venom Bloom (Glue and Alchemist in Bloons): a poison plant. Each hit adds a stack of poison (Poison damage a
+-- second per stack, up to MaxStacks, for PoisonTime seconds since the last hit). Poison ignores armor; bosses take
+-- Config.PoisonBossShare of it. It aims at the strongest monster by default.
+-- Rot: a poisoned monster has no armor. Spore Cloud: a poisoned monster that dies gives Spread.Stacks stacks to
+-- everything within Spread.Radius.
+Config.Towers.VenomBloom = {
+	DisplayName = "Venom Bloom",
+	Description = "Poison that stacks and ignores armor. Eats the toughest monsters",
+	Cost = 110,
+	UnlockMap = "StormspireCliffs",
+	Color = Color3.fromRGB(140, 210, 70),
+	Levels = {
+		{ Damage = 3, Range = 20, Cooldown = 1.2, Poison = 6, PoisonTime = 5, MaxStacks = 3 },
+		{ Cost = 100, Damage = 4, Range = 22, Cooldown = 1.1, Poison = 9, PoisonTime = 5, MaxStacks = 4 },
+		{ Cost = 180, Damage = 5, Range = 24, Cooldown = 1.0, Poison = 12, PoisonTime = 5, MaxStacks = 5 },
+	},
+	Branches = {
+		{ Id = "Rot", Short = "poison strips armor", Name = "Rot", Text = "Poisoned monsters lose their armor",
+			Color = Color3.fromRGB(150, 120, 60), Rot = true },
+		{ Id = "SporeCloud", Short = "poison spreads", Name = "Spore Cloud", Text = "A poisoned monster that dies poisons its neighbours",
+			Color = Color3.fromRGB(190, 230, 110), Spread = { Radius = 9, Stacks = 2 } },
+	},
+}
+Config.PoisonBossShare = 0.5
+-- The Thorn Sower (the Spike Factory of Bloons): throws thorn piles onto the road within Range, also between waves,
+-- up to MaxPiles at once. A pile hurts each monster that walks over it once (Damage) and is used up after Hits
+-- monsters. Flyers pass over. It needs road in reach to be built.
+-- Bramble Carpet: many small piles that also slow (PileSlow x speed for PileSlowTime). Iron Caltrops: few piles that
+-- hit hard and ignore armor.
+Config.Towers.ThornSower = {
+	DisplayName = "Thorn Sower",
+	Description = "Throws thorn piles on the road. They stay and catch what slips past",
+	Cost = 130,
+	UnlockMap = "MagmaFortress", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(110, 140, 80),
+	Levels = {
+		{ Damage = 12, Range = 18, Cooldown = 2.6, Hits = 3, MaxPiles = 6 },
+		{ Cost = 110, Damage = 18, Range = 20, Cooldown = 2.4, Hits = 4, MaxPiles = 8 },
+		{ Cost = 190, Damage = 26, Range = 22, Cooldown = 2.2, Hits = 5, MaxPiles = 10 },
+	},
+	Branches = {
+		{ Id = "BrambleCarpet", Short = "many piles, slow", Name = "Bramble Carpet", Text = "Many more piles that also slow",
+			Color = Color3.fromRGB(90, 170, 90), Cooldown = 1.4, MaxPiles = 16, PileSlow = 0.7, PileSlowTime = 1 },
+		{ Id = "IronCaltrops", Short = "few piles, hit hard", Name = "Iron Caltrops", Text = "Fewer piles that hit hard and ignore armor",
+			Color = Color3.fromRGB(150, 155, 165), Damage = 70, Hits = 4, MaxPiles = 6, ArmorPierce = true },
+	},
+}
+Config.ThornPile = { Reach = 2.6, FromPortal = 8, FromStart = 10 } -- studs: how close a monster must come; road kept free at both ends
+-------------------------------------------------------------------------------
+-- The second batch of new defenders (2026-12-18, the same plan): a ramping beam, a wind totem, a swarm, guards.
+-------------------------------------------------------------------------------
+-- The Sun Prism (the ramp towers of other games): a beam that never lets go. It ticks every Cooldown seconds for
+-- Damage x its ramp; the ramp starts at 1 and grows by Ramp a second, up to RampMax, for as long as the beam stays on
+-- the same monster. A new target starts at 1 again: weak against a crowd, the best there is against one tough monster.
+-- Sun Lance: a much higher ramp. Split Prism: Beams beams, each with its own ramp.
+Config.Towers.SunPrism = {
+	DisplayName = "Sun Prism",
+	Description = "A beam that gets stronger the longer it burns one monster",
+	Cost = 220,
+	UnlockMap = "SunkenCrypt",
+	Color = Color3.fromRGB(255, 210, 90),
+	Levels = {
+		{ Damage = 3, Range = 22, Cooldown = 0.25, Ramp = 0.8, RampMax = 3 },
+		{ Cost = 180, Damage = 5, Range = 24, Cooldown = 0.25, Ramp = 0.8, RampMax = 3.5 },
+		{ Cost = 300, Damage = 7, Range = 26, Cooldown = 0.25, Ramp = 0.8, RampMax = 4 },
+	},
+	Branches = {
+		{ Id = "SunLance", Short = "ramps much higher", Name = "Sun Lance", Text = "One beam that keeps growing far longer",
+			Color = Color3.fromRGB(255, 240, 170), RampMax = 6.5 },
+		{ Id = "SplitPrism", Short = "three beams", Name = "Split Prism", Text = "Three beams on three monsters, each a little weaker",
+			Color = Color3.fromRGB(150, 220, 255), Beams = 3, RampMax = 2.5 },
+	},
+}
+-- The Gale Totem (the Druid and wind towers of Bloons): no damage. Every Cooldown seconds a gust pushes each monster
+-- within Range back Push studs along the road (never a boss; EnemyService.Knockback's rule holds, so gust on gust
+-- pushes less and less) and pulls every flyer in it down to the ground for GroundTime seconds: grounded flyers can
+-- be hit by ground-only defenders (Config.Flying.GroundOnly) and walk over thorn piles.
+-- Cyclone: a harder push more often, and the pushed are slowed. Downdraft: flyers stay down long and take
+-- FlyerDamage as they hit the ground.
+Config.Towers.GaleTotem = {
+	DisplayName = "Gale Totem",
+	Description = "Blows monsters back along the road and pulls flyers to the ground",
+	Cost = 150,
+	UnlockMap = "StormspireCliffs", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(150, 220, 210),
+	Levels = {
+		{ Range = 18, Cooldown = 6.0, Push = 4, GroundTime = 3 },
+		{ Cost = 120, Range = 20, Cooldown = 5.5, Push = 5, GroundTime = 4 },
+		{ Cost = 200, Range = 22, Cooldown = 5.0, Push = 6, GroundTime = 5 },
+	},
+	Branches = {
+		{ Id = "Cyclone", Short = "harder push, slows", Name = "Cyclone", Text = "A harder push more often, and the pushed are slowed",
+			Color = Color3.fromRGB(120, 170, 230), Push = 9, Cooldown = 4.0, Slow = 0.6, SlowTime = 1.5 },
+		{ Id = "Downdraft", Short = "slams flyers down", Name = "Downdraft", Text = "Flyers are slammed down, take a hit and stay down long",
+			Color = Color3.fromRGB(190, 235, 160), GroundTime = 10, FlyerDamage = 60 },
+	},
+}
+Config.Grounded = { Height = 0.6 } -- studs over the road a flyer hangs while a Gale Totem holds it down
+-- The Hornet Hive (the homing towers of other games): Hornets hornets, each stings its own monster every Cooldown
+-- seconds for Damage. They pick flyers first and hit them FlyerBonus times as hard; with fewer monsters than hornets
+-- they share.
+-- Great Swarm: many more hornets. Giant Hornets: few big ones whose sting slows and wrecks flyers.
+Config.Towers.HornetHive = {
+	DisplayName = "Hornet Hive",
+	Description = "A swarm that chases flyers first. Each hornet stings its own monster",
+	Cost = 120,
+	UnlockMap = "CrystalCaves", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(240, 190, 60),
+	Levels = {
+		{ Damage = 4, Range = 24, Cooldown = 0.5, Hornets = 2, FlyerBonus = 2 },
+		{ Cost = 100, Damage = 6, Range = 26, Cooldown = 0.5, Hornets = 3, FlyerBonus = 2 },
+		{ Cost = 180, Damage = 8, Range = 28, Cooldown = 0.5, Hornets = 4, FlyerBonus = 2 },
+	},
+	Branches = {
+		{ Id = "GreatSwarm", Short = "seven hornets", Name = "Great Swarm", Text = "Seven hornets, one monster each",
+			Color = Color3.fromRGB(250, 220, 110), Hornets = 7, Damage = 7 },
+		{ Id = "GiantHornets", Short = "big stings, slow", Name = "Giant Hornets", Text = "Three giant hornets. Their sting slows and wrecks flyers",
+			Color = Color3.fromRGB(200, 110, 50), Hornets = 3, Damage = 17, FlyerBonus = 3, StingSlow = 0.7, StingSlowTime = 1 },
+	},
+}
+-- The Guard Post (the Barracks of Kingdom Rush): Guards guards stand on the road within Range of it (it needs road
+-- in reach to be built). A guard who is free grabs one walking monster that comes within Config.Guard.Reach: the
+-- monster stands still for Hold seconds and takes Damage a second, then the guard rests for Rest seconds. A monster is
+-- held once per post; bosses and flyers walk through.
+-- Shield Wall: more guards who hold much longer. Spear Guard: the hold hurts a lot and ignores armor.
+Config.Towers.GuardPost = {
+	DisplayName = "Guard Post",
+	Description = "Guards stand on the road. Each one stops a monster and fights it",
+	Cost = 150,
+	UnlockMap = "SunkenCrypt", UnlockDifficulty = "Hard",
+	Color = Color3.fromRGB(110, 140, 200),
+	Levels = {
+		{ Range = 14, Guards = 2, Hold = 3.0, Rest = 3.5, Damage = 6 },
+		{ Cost = 130, Range = 15, Guards = 3, Hold = 3.5, Rest = 3.2, Damage = 10 },
+		{ Cost = 220, Range = 16, Guards = 3, Hold = 4.0, Rest = 3.0, Damage = 16 },
+	},
+	Branches = {
+		{ Id = "ShieldWall", Short = "four guards, long hold", Name = "Shield Wall", Text = "Four guards who hold their monster much longer",
+			Color = Color3.fromRGB(140, 170, 230), Guards = 4, Hold = 6.5 },
+		{ Id = "SpearGuard", Short = "the hold hurts", Name = "Spear Guard", Text = "The held monster takes heavy damage that ignores armor",
+			Color = Color3.fromRGB(210, 120, 90), Damage = 48, ArmorPierce = true },
+	},
+}
+Config.Guard = { Reach = 3.0, Spacing = 3.4, Tick = 0.5, Height = 4.2 } -- studs to grab; studs between guards along the road; seconds between hurts; the painted guard's height with his spear
+-- how many of one defender a single player may have standing (the Mana Well: income must stay a choice, not a wall of wells)
+Config.TowerLimit = { ManaWell = 2 }
 -- Which goblin a defender shoots (2026-11-30, Lemp's roadmap: a Target button on the defender panel).
 -- The button cycles through Order; Text is the one line under it that says what the choice does.
 -- First = furthest along the path, Strongest = the most health left, Flying = flyers first (maps 4 and 5 bring them;
@@ -895,8 +1260,10 @@ Config.TargetModes = {
 		Strongest = "Shoots the goblin with the most health",
 		Flying = "Shoots flyers first, then the first goblin",
 	},
-	Default = { Ballista = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
-	None = { FrostCrystal = true, Barricade = true, HexLantern = true }, -- (the Barricade blocks, the Lantern shows; they never aim)
+	Default = { Ballista = "Strongest", VenomBloom = "Strongest", BoulderCatapult = "Strongest", SunPrism = "Strongest" }, -- (the Ballista always aimed at the toughest goblin; everyone else First)
+	-- (the Barricade blocks, the Lantern shows, the Well pays, the Drum drums, the Sower throws at the road; they never aim)
+	None = { FrostCrystal = true, Barricade = true, HexLantern = true, ManaWell = true, WarDrum = true, ThornSower = true,
+		GaleTotem = true, HornetHive = true, GuardPost = true },   -- (the Totem blows at all, the hornets pick flyers by themselves, the guards grab what comes)
 }
 
 -- How a defender's shot moves (Lemp 2026-11-27: the shooting animations need polish; src/client/TowerLife.client.luau).
@@ -953,9 +1320,9 @@ Config.Towers.Barricade = {
 		{ Cost = 140, Health = 950, Range = 0 },
 	},
 	Branches = {
-		{ Id = "Thornwall", Name = "Thornwall", Text = "Hurts every enemy that hits it",
+		{ Id = "Thornwall", Short = "hurts attackers", Name = "Thornwall", Text = "Hurts every enemy that hits it",
 			Color = Color3.fromRGB(196, 110, 70), Thorns = 9 },
-		{ Id = "Rootwall", Name = "Rootwall", Text = "Enemies near it walk at half speed",
+		{ Id = "Rootwall", Short = "slows the lane", Name = "Rootwall", Text = "Enemies near it walk at half speed",
 			Color = Color3.fromRGB(120, 170, 80), Health = 1060, Range = 12, Slow = 0.5 },
 	},
 }
@@ -1005,7 +1372,7 @@ function Config.TowerStats(towerType, level, branchId)
 		if branch.Id == branchId then
 			local merged = table.clone(stats)
 			for k, v in branch do
-				if k ~= "Id" and k ~= "Name" and k ~= "Text" and k ~= "Color" then
+				if k ~= "Id" and k ~= "Name" and k ~= "Text" and k ~= "Color" and k ~= "Short" then
 					merged[k] = v
 				end
 			end
@@ -1013,6 +1380,12 @@ function Config.TowerStats(towerType, level, branchId)
 		end
 	end
 	return stats
+end
+
+-- a branch to take when nobody chooses (the test runs and films upgrade defenders by themselves): the first one
+function Config.DefaultBranch(towerType)
+	local info = Config.Towers[towerType]
+	return info and info.Branches and info.Branches[1].Id or nil
 end
 
 function Config.TowerBranch(towerType, branchId)
@@ -1027,42 +1400,153 @@ end
 
 -- Build Points: every defender uses some, each map has a limit for the whole team
 Config.BuildLimit = 30
-Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2, HexLantern = 2 }
+Config.BuildPoints = { Ranger = 2, FlameCannon = 3, FrostCrystal = 3, StormObelisk = 4, Ballista = 5, Barricade = 2, HexLantern = 2,
+	ManaWell = 2, WarDrum = 3, BoulderCatapult = 4, VenomBloom = 3, ThornSower = 3,
+	SunPrism = 5, GaleTotem = 3, HornetHive = 3, GuardPost = 3 }
 -- more players = tougher goblins (+35% health for each extra player)
 Config.HealthPerExtraPlayer = 0.35
 
 -- which painted icon belongs to which defender / hero (src/shared/Art.luau)
 Config.TowerIcons = { Ranger = "tower_ranger", FlameCannon = "tower_flame", FrostCrystal = "tower_frost",
-	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern" }
+	StormObelisk = "tower_storm", Ballista = "tower_ballista", Barricade = "tower_barricade", HexLantern = "HexLantern",
+	-- (painted 2026-12-18; client/Icons draws a simple shape under the same name until the painting has loaded)
+	ManaWell = "tower_manawell", WarDrum = "tower_wardrum", BoulderCatapult = "tower_catapult", VenomBloom = "tower_venom",
+	ThornSower = "tower_thorn", SunPrism = "tower_prism", GaleTotem = "tower_gale", HornetHive = "tower_hive",
+	GuardPost = "tower_guard" }
 Config.HeroIcons = { Swordmaster = "hero_swordmaster", BeastHunter = "hero_hunter", RuneMage = "hero_mage",
 	Engineer = "hero_engineer" }
 
-Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade", "HexLantern" }
--- is this defender on this map's build bar? (the Hex Lantern only where Veiled monsters come)
+Config.TowerOrder = { "Ranger", "FlameCannon", "FrostCrystal", "StormObelisk", "Ballista", "Barricade", "HexLantern",
+	"ManaWell", "WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower", "SunPrism", "GaleTotem", "HornetHive", "GuardPost" }
+-- may this defender be built on this map at all? (a defender with a Maps list only there; none has one today)
 function Config.TowerOnMap(towerType, mapId)
 	local info = Config.Towers[towerType]
-	return info ~= nil and (not info.Maps or info.Maps[mapId] == true)
+	return info ~= nil and Config.TowerShown(towerType) and (not info.Maps or info.Maps[mapId] == true)
+end
+
+-------------------------------------------------------------------------------
+-- The loadout (2026-12-18, Lemp: "the loadout idea is great"): every player brings Size defenders into a run, picked
+-- in the Summon screen's "My defenders" tab and saved (profile.Loadout). The build bar shows only those cards, so a
+-- phone's cards are bigger than with all seven. In a party each player brings their own.
+-- Default: the order a loadout is filled in when nothing (or too little) is picked: a new player's first run has
+-- Ranger, Flame Cannon, Frost Crystal, Oak Barricade and Mana Well without choosing anything.
+-- It can be changed in the Outpost and until the first wave of a run starts.
+-------------------------------------------------------------------------------
+Config.Loadout = {
+	Size = 5,
+	Default = { "Ranger", "FlameCannon", "FrostCrystal", "Barricade", "ManaWell", "Ballista", "StormObelisk", "HexLantern",
+		"WarDrum", "BoulderCatapult", "VenomBloom", "ThornSower", "SunPrism", "GaleTotem", "HornetHive", "GuardPost" },
+}
+-- the loadout a player really has: their saved picks that are (still) unlocked, in their order; with no pick, the
+-- first Size unlocked defenders of Default. saved = a list of tower ids or nil. Server and screens both ask this.
+function Config.LoadoutFor(saved, cleared, ownedTowers)
+	local list, seen = {}, {}
+	local function add(towerType)
+		if #list < Config.Loadout.Size and type(towerType) == "string" and Config.Towers[towerType] and not seen[towerType]
+			and Config.TowerUnlocked(towerType, cleared, ownedTowers) then
+			seen[towerType] = true
+			table.insert(list, towerType)
+		end
+	end
+	for _, towerType in (type(saved) == "table" and saved or {}) do
+		add(towerType)
+	end
+	if #list > 0 then
+		return list -- (a player who picked gets exactly their picks: a slot they emptied stays empty until they fill it)
+	end
+	for _, towerType in Config.Loadout.Default do
+		add(towerType)
+	end
+	return list
+end
+-- a player's loadout as the server published it (the "Loadout" attribute: ids joined by commas), in card order
+function Config.LoadoutOf(player)
+	local list = {}
+	for towerType in string.gmatch(player and player:GetAttribute("Loadout") or "", "[^,]+") do
+		if Config.Towers[towerType] then
+			table.insert(list, towerType)
+		end
+	end
+	if #list == 0 then
+		return Config.LoadoutFor(nil, nil, nil)
+	end
+	return list
+end
+function Config.InLoadout(player, towerType)
+	return table.find(Config.LoadoutOf(player), towerType) ~= nil
+end
+-- does a veiled monster walk this map (in a wave, or raised by its boss)? Then a loadout wants a defender that sees
+-- them: GameService says so once in the first break of the run.
+function Config.MapHasVeil(mapId)
+	local map = Config.Maps[mapId]
+	for _, wave in map and map.Waves or {} do
+		for _, group in ipairs(wave) do
+			local enemy = Config.Enemies[group.Enemy]
+			local raised = enemy and enemy.Summon and Config.Enemies[enemy.Summon.Enemy]
+			if enemy and (enemy.Veil or (raised and raised.Veil)) then
+				return true
+			end
+		end
+	end
+	return false
+end
+-- what a loadout can do about veiled monsters: "Lantern" (a Hex Lantern lights them for everyone), "Branch" (a Ranger
+-- can become a Hawkeye, a War Drum a Scout Drum, both at level 3) or nil (nothing sees them: only a hero's hit)
+function Config.LoadoutSees(list)
+	if table.find(list, "HexLantern") then
+		return "Lantern"
+	end
+	return (table.find(list, "Ranger") or table.find(list, "WarDrum")) and "Branch" or nil
+end
+
+-- StandIn = true (Config.Towers): the defender plays, but its painted icon and models are not made yet. It is in the
+-- game only where ReplicatedStorage has the attribute StandIns = true (the test builds set it; the live game does
+-- not), so a merge can never put a part-built defender in front of players. Take StandIn off a defender when its art
+-- is uploaded. A hidden defender is not in the shop list, not in a loadout and has no skins.
+function Config.TowerShown(towerType)
+	local info = Config.Towers[towerType]
+	return info ~= nil and (not info.StandIn or game:GetService("ReplicatedStorage"):GetAttribute("StandIns") == true)
 end
 
 -- can this player build the tower? cleared = profile.Cleared ([mapId][difficultyId] = true), ownedTowers =
 -- profile.Owned.Towers (towers bought with gems before 2026-11-30 stay unlocked). Server and client both ask this.
 function Config.TowerUnlocked(towerType, cleared, ownedTowers)
 	local info = Config.Towers[towerType]
-	if not info then
+	if not info or not Config.TowerShown(towerType) then
 		return false
 	end
 	if not info.UnlockMap or (ownedTowers and ownedTowers[towerType] == true) then
 		return true
 	end
 	local won = cleared and cleared[info.UnlockMap]
-	return type(won) == "table" and next(won) ~= nil
+	if type(won) ~= "table" or next(won) == nil then
+		return false
+	end
+	if not info.UnlockDifficulty then
+		return true
+	end
+	-- won on that difficulty or a harder one
+	local need
+	for i, d in Config.Difficulties do
+		if d.Id == info.UnlockDifficulty then
+			need = i
+		end
+		if need and won[d.Id] then
+			return true
+		end
+	end
+	return false
 end
 
 -- the short line that says how to unlock a locked tower ("Win Cursed Forest")
 function Config.TowerUnlockText(towerType)
 	local info = Config.Towers[towerType]
 	local map = info and info.UnlockMap and Config.Maps[info.UnlockMap]
-	return map and ("Win " .. map.Name) or ""
+	if not map then
+		return ""
+	end
+	local d = info.UnlockDifficulty and Config.FindById(Config.Difficulties, info.UnlockDifficulty)
+	return "Win " .. map.Name .. (d and (" on " .. d.Name) or "")
 end
 
 -- Tower mastery (Lemp's skins doc, "Play: tower mastery"): kills made by your towers of one type unlock that type's
@@ -1245,6 +1729,11 @@ Config.BossRewards = {
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 	ShadowQueen = { Item = "NightglassBlades", They = "She", Them = "her", Rarity = 5, Stats = { "Command", "Engineering", "Crit" }, Meter = 8,
 		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	-- Maps 4 and 5 (blind check 2026-12-18: they had no chase loot)
+	StormRoc = { Item = "Stormcaller", They = "It", Them = "it", Rarity = 5, Stats = { "Power", "Crit", "Engineering" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
+	BoneKing = { Item = "GravelightBlade", Rarity = 5, Stats = { "Command", "Power", "Crit" }, Meter = 8,
+		Fill = { Easy = 1, Normal = 2, Hard = 3, Insane = 4, Mythic = 4 }, DropChance = 0.08 },
 }
 
 -- Reasons to come back (Lemp 2026-11-23: "increase the player return rate"). All of it is earned by playing.
@@ -1281,19 +1770,42 @@ Config.GemsForWin = 40
 -- Sounds. The rbxasset ones come with Roblox. You can swap in sounds from
 -- the Creator Store later: "rbxassetid://123456".
 -------------------------------------------------------------------------------
-Config.Sounds = {
-	Explosion = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.35 },
-	GoblinDie = { Id = "rbxasset://sounds/oof.ogg", Volume = 0.35, Pitch = { 1.4, 1.9 } },
-	BossDie = { Id = "rbxasset://sounds/oof.ogg", Volume = 1, Pitch = { 0.5, 0.5 } },
-	PortalHit = { Id = "rbxasset://sounds/ouch.ogg", Volume = 0.6, Pitch = { 0.9, 1.1 } },
-	Swing = { Id = "rbxasset://sounds/action_jump.mp3", Volume = 0.5, Pitch = { 1.8, 2.2 } },
-	Build = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.8, Pitch = { 0.8, 0.9 } },
-	Frost = { Id = "rbxasset://sounds/impact_water.mp3", Volume = 0.25, Pitch = { 1.6, 1.8 } },
-	Zap = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.2, Pitch = { 2.5, 3 } },
-	Click = { Id = "rbxasset://sounds/volume_slider.ogg", Volume = 0.5, Pitch = { 1, 1.1 } },
-	Coin = { Id = "rbxasset://sounds/volume_slider.ogg", Volume = 0.6, Pitch = { 1.8, 2.1 } },
-	Sneak = { Id = "rbxasset://sounds/action_footsteps_plastic.mp3", Volume = 0.9, Pitch = { 1.7, 1.8 } }, -- quick feet
-	Land = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 1, Pitch = { 0.6, 0.7 } },
+-- The game's sounds (2026-12-17, Lemp: "the sounds are still extremely bad in the whole game"). Until then every one
+-- was a Roblox engine file (goblins said "oof", coins were the volume-slider tick). Now each is a free CC0 recording,
+-- cut and levelled for phone speakers by art/sounds/sfx.py (all files the same loudness: the mix is Volume here),
+-- uploaded by scripts/upload_sounds.py, which writes the ids into shared/SoundIds.luau.
+--   File = the uploaded file's name (art/sounds/<File>.ogg); Old = the engine file used until it is uploaded
+--   (a sound with neither is left out: nothing plays, nothing fails the sound check)
+--   Pitch = a random playback speed in this range for every play (the same file never sounds twice the same)
+--   Gap = seconds before the same sound may play again anywhere (default 0.07): many towers, one clear sound
+-- Where they play: Ui.playSound (buttons, this device), SoundBank.PlayAt (a spot in the world, this device; the
+-- server's Sound.Play sends it to every player), Sfx.client (wave start, victory, defeat), TowerLife (shots).
+local SoundIds = require(script.Parent.SoundIds)
+local SOUNDS = {
+	-- buttons and rewards
+	Click = { File = "click", Old = "rbxasset://sounds/volume_slider.ogg", Volume = 0.35, Pitch = { 0.97, 1.05 } },
+	Coin = { File = "coin", Old = "rbxasset://sounds/volume_slider.ogg", Volume = 0.4, Pitch = { 0.95, 1.08 } },
+	Sell = { File = "sell", Volume = 0.5, Pitch = { 0.96, 1.04 } },
+	Upgrade = { File = "upgrade", Volume = 0.5, Pitch = { 0.98, 1.02 } },
+	-- the fight
+	Swing = { File = "swing", Old = "rbxasset://sounds/action_jump.mp3", Volume = 0.45, Pitch = { 0.92, 1.08 } },
+	Build = { File = "build", Old = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.6, Pitch = { 0.94, 1.04 } },
+	Land = { File = "land", Old = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.6, Pitch = { 0.9, 1.0 } },
+	Explosion = { File = "explosion", Old = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.42, Pitch = { 0.9, 1.06 }, Gap = 0.15 },
+	CannonShot = { File = "cannon_shot", Volume = 0.28, Pitch = { 0.92, 1.06 }, Gap = 0.15 },
+	ArrowShot = { File = "arrow_shot", Volume = 0.28, Pitch = { 0.92, 1.1 }, Gap = 0.12 },
+	BallistaShot = { File = "ballista_shot", Volume = 0.45, Pitch = { 0.94, 1.04 }, Gap = 0.15 },
+	Frost = { File = "frost", Old = "rbxasset://sounds/impact_water.mp3", Volume = 0.32, Pitch = { 0.94, 1.08 }, Gap = 0.2 },
+	Zap = { File = "zap", Old = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.38, Pitch = { 0.92, 1.08 }, Gap = 0.15 },
+	PortalHit = { File = "portal_hit", Old = "rbxasset://sounds/ouch.ogg", Volume = 0.7, Pitch = { 0.97, 1.03 }, Gap = 0.3 },
+	GoblinDie = { File = "goblin_die", Old = "rbxasset://sounds/oof.ogg", Volume = 0.3, Pitch = { 0.95, 1.2 }, Gap = 0.1 },
+	BossRoar = { File = "boss_roar", Volume = 0.9, Pitch = { 0.95, 1.0 }, Gap = 2 },
+	BossDie = { File = "boss_die", Old = "rbxasset://sounds/oof.ogg", Volume = 0.9, Pitch = { 0.95, 1.0 }, Gap = 1 },
+	Sneak = { File = "sneak", Old = "rbxasset://sounds/action_footsteps_plastic.mp3", Volume = 0.6, Pitch = { 1.0, 1.15 }, Gap = 0.25 },
+	-- the run's big moments (this device only)
+	WaveStart = { File = "wave_start", Volume = 0.5 },
+	Victory = { File = "victory", Volume = 0.6 },
+	Defeat = { File = "defeat", Volume = 0.6 },
 	-- pet moves (made from code: art/sounds/pet_sounds.py; played by PetFollow at the pet, quiet, a few times a minute)
 	PetPounce = { Id = "rbxassetid://108573592683800", Volume = 0.45, Pitch = { 0.96, 1.04 } },
 	PetRally = { Id = "rbxassetid://138761381729872", Volume = 0.3, Pitch = { 0.96, 1.04 } },
@@ -1301,6 +1813,14 @@ Config.Sounds = {
 	PetSpark = { Id = "rbxassetid://107579833673360", Volume = 0.3, Pitch = { 0.96, 1.04 } },
 	PetDig = { Id = "rbxassetid://73012526581803", Volume = 0.4, Pitch = { 0.96, 1.04 } },
 }
+Config.Sounds = {}
+for name, info in SOUNDS do
+	local id = info.Id or (info.File and SoundIds[info.File]) or info.Old
+	if id then
+		info.Id = id
+		Config.Sounds[name] = info
+	end
+end
 
 -- the nearest spot on the middle line of the path: { Distance = studs walked from the start to it, Point = the spot
 -- (y = 0), Dir = the way enemies walk there, Offset = how far `pos` is from it, Length = the whole path,
@@ -1465,5 +1985,15 @@ function Config.GuildName(n1, n2, n3)
 	end
 	return g.Words1[n1] .. " " .. g.Words2[n2] .. " " .. g.Words3[n3]
 end
+
+-- Co-op (docs/coop.md): own mana, own Build Points, own defenders. The team earns TeamExtra more per extra
+-- player (the same as the monsters' extra health, HealthPerExtraPlayer), split evenly between the players who are
+-- playing. Each player's Build Points = BuildLimit x that share (30 solo, 21 / 17 / 16 each with 2 / 3 / 4 players).
+Config.Coop = {
+	TeamExtra = 0.35,
+	MinStartShare = 0.6, -- start mana never below 60% of solo (120 of 200: everyone can build at once)
+	AwayAfter = 120, -- seconds without input or moving: no mana share until they are back
+	Give = 50, -- one tap on a teammate gives them this much of your mana
+}
 
 return Config

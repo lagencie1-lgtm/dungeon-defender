@@ -9,6 +9,10 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local SoundBank = require(script.Parent.SoundBank)
+
+-- the sound of each shot, on release (2026-12-17 sound pass: the shots had none; the hit sounds stay the server's)
+local SHOT_SOUND = { Ranger = "ArrowShot", Ballista = "BallistaShot", FlameCannon = "CannonShot" }
 
 local fx = workspace:FindFirstChild("LocalCombatEffects") or Instance.new("Folder")
 fx.Name = "LocalCombatEffects"
@@ -354,6 +358,9 @@ local function towerShot(kind, from, model, index, aim, windUp, travel, shardsAt
 			start = Vector3.new(c.X + turned.X, from.Y, c.Z + turned.Z)
 		end
 		local dist = (aim - start).Magnitude
+		if SHOT_SOUND[kind] then
+			SoundBank.PlayAt(SHOT_SOUND[kind], start)
+		end
 		if kind == "FlameCannon" then
 			muzzleFlash(start)
 			table.insert(flights, { kind = "fireball", p = fireball(), from = start, to = aim, t = 0, life = math.max(travel, 0.05), arc = dist * cfg.Arc, puffAt = 0 })

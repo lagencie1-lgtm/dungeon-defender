@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l3",
+ "label": "tripo",
+ "tris": 19914,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.7,
+   "shape": 7.3,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The mint wind spirals look like thick, rigid tubing, especially from behind. Taper their ends, vary their thickness and carve sharper flowing ridges to suggest moving air.",
+  "The main blowing face loses prominence from the elevated camera, while the two smaller faces become clutter. Enlarge the main face and mouth, tilt them slightly upward and simplify the smaller carvings.",
+  "The gold looks dull and the wind is washed out compared with the painting. Restore saturated amber shadows, bright golden edge highlights and deeper turquoise undersides with creamy mint crests.",
+  "The spiral wind ribbon has blunt, disconnected ends visible from the side and rear. Rebuild it as a continuous, tapering helix with deliberate curled ends.",
+  "The wings look thick and blocky in profile, losing the painting's graceful feather silhouette. Thin the outer feathers, sharpen their tips and deepen the separation between layers.",
+  "The gold looks dull and the wind looks like pale solid plastic. Restore saturated amber shadows and bright gold highlights, then give the wind richer turquoise undersides and luminous cream streaks."
+ ],
+ "kit": "KIT tripo tris 19914 texture (4096, 4096) scale 8.0 size (3.831, 4.984, 8.0)",
+ "keep": true
+}

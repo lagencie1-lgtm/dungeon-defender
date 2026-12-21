@@ -1,0 +1,26 @@
+{
+ "id": "tower_drum_l2",
+ "label": "tripo",
+ "tris": 19062,
+ "scores": {
+  "tripo": {
+   "phone": 7.3,
+   "framing": 7.7,
+   "shape": 6.0,
+   "colour": 7.3
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "Both flagpoles sit in front of the drum, obscuring its silhouette and mallets. Move them to the rear corners and make both flags stream in the same direction as in the painting.",
+  "The rear has malformed gold fittings and a dangling strip that look unfinished. Replace them with clean, symmetrical riveted timber detailing.",
+  "The drumhead and gold fittings look muted and plasticky. Restore the warm parchment colour, richer amber gold, and deliberately painted highlights and shadows.",
+  "Both flagpoles sit at the front, obscuring the drum and breaking its silhouette. Move them to the rear corners and make both flags fly in the same direction.",
+  "The drum is too small relative to the bulky platform, and the mallets appear reversed and splayed. Enlarge the drum by 15%, align the mallets parallel and point their heads towards the front.",
+  "The gold looks dull and the timber lacks painted grain and depth. Restore saturated amber highlights, deeper brown shadows and broad hand-painted wood strokes that survive phone-scale rendering."
+ ],
+ "kit": "KIT tripo tris 19062 texture (4096, 4096) scale 6.0339 size (6.034, 5.325, 6.0)",
+ "keep": true
+}

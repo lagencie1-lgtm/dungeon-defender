@@ -1,0 +1,74 @@
+{
+ "tower_frost_l1": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 6,
+   "apart": 2,
+   "shape": 6,
+   "colour": 6,
+   "note": "brown wood band like the plain tower; only a little more gold"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 8,
+   "shape": 6,
+   "colour": 7,
+   "note": "white stone and gold, clearly not the plain tower; the crystal is small at this size"
+  },
+  "key": {
+   "A": "old",
+   "B": "new"
+  },
+  "old_total": 20,
+  "new_total": 28,
+  "winner": "new"
+ },
+ "tower_frost_l2": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 7,
+   "apart": 8,
+   "shape": 6,
+   "colour": 7,
+   "note": "white and gold all over: clearly not the plain tower"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 5,
+   "shape": 6,
+   "colour": 7,
+   "note": "snowy base and gold, but the orange-brown body still reads like the plain tower"
+  },
+  "key": {
+   "A": "new",
+   "B": "old"
+  },
+  "old_total": 25,
+  "new_total": 28,
+  "winner": "new"
+ },
+ "tower_frost_l3": {
+  "scorer": "Claude, blind (A/B order hidden), phone run camera",
+  "A": {
+   "phone": 7,
+   "apart": 8,
+   "shape": 7,
+   "colour": 7,
+   "note": "white and gold, the crystal crown reads"
+  },
+  "B": {
+   "phone": 7,
+   "apart": 5,
+   "shape": 7,
+   "colour": 7,
+   "note": "orange-brown body like the plain tower"
+  },
+  "key": {
+   "A": "new",
+   "B": "old"
+  },
+  "old_total": 26,
+  "new_total": 29,
+  "winner": "new"
+ }
+}

@@ -1,0 +1,15 @@
+- 2026-12-18 11:01 hero painting by gpt-6.2-sol
+- 2026-12-18 11:03 views sheet by gpt-6.2-sol
+- 2026-12-18 11:06 hero painting and views by gpt-6.2-sol (medium); tripo2 (account 2) is out of credits (insufficient_balance), so Tripo account 1 (MCP tripo)
+- 2026-12-18 11:06 Tripo hd v3.5 account 1 task 01a2889d-82bb-71ef-97f1-628c1dbbc115 (4 views, face_limit 20000, texture detailed, pbr off)
+- 2026-12-18 11:09 Tripo model 01a2889f-18a0-7765-8f14-b42a77198bc5, GLB downloaded (2857868 bytes)
+- 2026-12-18 11:23 renders tripo: 19936 tris
+- 2026-12-18 11:24 post tripo: 19936 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.3, 'framing': 7.3, 'shape': 6.7, 'colour': 6.0}}, keep=True
+- 2026-12-19 17:06 post tripo: 19936 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 6.3, 'framing': 8.0, 'shape': 6.3, 'colour': 6.7}}, keep=True
+- 2026-12-20 12:10 hero painting by gpt-6.2-sol
+- 2026-12-20 12:14 views sheet by gpt-6.2-sol (note: the big raised arm and its scoop of bright green bramble balls stay the same size and angle in every panel; only one arm)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2932d-13c8-77b5-a209-7af31e38ed37 (remake 2026-12-20)
+- 2026-12-20 12:21 Tripo model 01a2932e-49ec-7866-b972-946ac8512063, GLB downloaded (2743408 bytes)
+- 2026-12-20 12:33 renders tripo: 19918 tris
+- 2026-12-20 12:40 post tripo: 19918 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 9.0, 'shape': 7.3, 'colour': 7.0}}, keep=True
+- 2026-12-20 13:37 blind painting check by ['gpt-6.3-astra'] (medium): new 34.0 of 40, old 29.0, new wins 3 of 3, reads as ['Wooden catapult that launches spiky seed pods', 'Wooden catapult that flings thorny seed bombs', 'Catapult that launches spiky plant bombs']

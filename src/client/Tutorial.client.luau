@@ -4,7 +4,9 @@
 --     player's TutorialHint attribute); no box in the middle, nothing dimmed, nothing to close
 --   * the real button to press gets a slow gold glow around it (Roblox's own advice: point at the real thing)
 --   * in the world, a gold arrow over the place to go
--- It only reacts to what the player does, never forces anything, and ends after the first wave.
+-- It only reacts to what the player does, never forces anything. After the first wave it teaches the upgrade (blind
+-- check 2026-12-18: the guide stopped after wave 1 and never showed upgrading): tap your defender, then Upgrade. It
+-- ends once a defender is upgraded, or after wave UPGRADE_UNTIL_WAVE starts without one (no nagging).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -145,11 +147,49 @@ local function myTowers()
 	return n
 end
 
+-- the upgrade lesson: how long it waits for the player's first upgrade (waves), and the player's defenders
+local UPGRADE_UNTIL_WAVE = 4
+local function myTowerList()
+	local list = {}
+	local towers = workspace:FindFirstChild("Towers")
+	if towers then
+		for _, t in towers:GetChildren() do
+			if t:GetAttribute("Owner") == player.UserId then
+				table.insert(list, t)
+			end
+		end
+	end
+	return list
+end
+-- a defender of the player's that can still go up a level (the first one built), its next level's cost, and if
+-- any of the player's defenders is already upgraded
+local function upgradeTarget()
+	local upgraded, target, cost = false, nil, nil
+	for _, t in myTowerList() do
+		local level = t:GetAttribute("Level") or 1
+		if level >= 2 then
+			upgraded = true
+		end
+		local info = Config.Towers[t:GetAttribute("TowerType") or t.Name]
+		local nextLevel = info and info.Levels and info.Levels[level + 1]
+		if nextLevel and not target and not t:GetAttribute("Broken") then
+			target, cost = t, nextLevel.Cost
+		end
+	end
+	return target, cost, upgraded
+end
+-- just over the defender's head (the arrow's tip floats 1.5 studs above this)
+local function towerSpot(t)
+	local ok, box, size = pcall(t.GetBoundingBox, t)
+	return ok and box.Position + Vector3.new(0, size.Y / 2, 0) or nil
+end
+
 local finished = false
+local upgradeStep = false -- (from the first break after wave 1 until a defender is upgraded)
 while not finished do
 	local s = GameState:GetAttribute("State")
 	local wave = GameState:GetAttribute("Wave") or 0
-	if s == "Lobby" then
+	if s == "Lobby" and not upgradeStep then
 		-- (phones had no words here and only the arrow, which a new player missed: Lemp, 2026-11-28)
 		local pad = workspace:FindFirstChild("Outpost") and workspace.Outpost:FindFirstChild("StartPad")
 		show(pick("walk onto the glowing circle", "walk onto the glowing circle, or tap Start run",
@@ -170,10 +210,32 @@ while not finished do
 	elseif s == "Wave" and wave == 1 then
 		show(pick("hit goblins: " .. key(Enum.KeyCode.ButtonR2), "run to goblins, tap Sword", "hit goblins: press F"),
 			nil, isTouch and findButton("PrimaryAttack") or nil)
-	elseif (s == "Break" and wave >= 1) or s == "Won" or s == "Lost" then
-		show("keep the goblins away from the portal", nil, nil)
-		task.wait(5)
+	elseif s == "Won" or s == "Lost" or s == "Lobby" then
 		finished = true
+	elseif (s == "Break" and wave >= 1) or (upgradeStep and s == "Wave") then
+		upgradeStep = true
+		local target, cost, upgraded = upgradeTarget()
+		if upgraded or not target or wave >= UPGRADE_UNTIL_WAVE then
+			show(upgraded and "upgraded! Keep the goblins away from the portal" or "keep the goblins away from the portal", nil, nil)
+			task.wait(5)
+			finished = true
+		else
+			local upgradeButton = findButton("Upgrade")
+			local mana = GameState:GetAttribute("Gold") or 0
+			if upgradeButton and shown(upgradeButton) then
+				if mana >= cost then
+					show(pick("press " .. key(Enum.KeyCode.ButtonA) .. " on Upgrade: it hits harder", "tap Upgrade: it hits harder",
+						"click Upgrade: it hits harder"), nil, upgradeButton)
+				else
+					show("Upgrade costs " .. cost .. " mana: beat goblins for more", nil, nil)
+				end
+			elseif mana >= cost then
+				show(pick("walk to your defender, press " .. key(Enum.KeyCode.ButtonY) .. " to upgrade it",
+					"tap your defender to upgrade it", "click your defender to upgrade it"), towerSpot(target), nil)
+			else
+				show("upgrade a defender at " .. cost .. " mana", nil, nil)
+			end
+		end
 	end
 	task.wait(0.3)
 end

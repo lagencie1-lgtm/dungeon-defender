@@ -5,3 +5,10 @@
 - 2026-12-19 15:43 renders tripo: 19922 tris
 - 2026-12-19 15:43 post tripo: 19922 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 7.7, 'framing': 7.3, 'shape': 7.0, 'colour': 7.0}}, keep=True
 - 2026-12-19 17:09 post tripo: 19922 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.7, 'framing': 9.0, 'shape': 7.0, 'colour': 7.0}}, keep=True
+- 2026-12-20 12:12 hero painting by gpt-6.2-sol
+- 2026-12-20 12:15 views sheet by gpt-6.2-sol (note: the turquoise wind ribbon is a thick solid ribbon attached to the pole all the way, in every panel)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2932d-198c-77aa-961c-25fbcf83f90a (remake 2026-12-20)
+- 2026-12-20 12:21 Tripo model 01a2932e-4334-72c2-a373-9e79f5d47214, GLB downloaded (2695668 bytes)
+- 2026-12-20 12:35 renders tripo: 19904 tris
+- 2026-12-20 12:40 post tripo: 19904 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.7, 'shape': 7.7, 'colour': 7.0}}, keep=True
+- 2026-12-20 13:38 blind painting check by ['gpt-6.3-astra'] (medium): new 34.0 of 40, old 24.0, new wins 3 of 3, reads as ['Wind totem that blows enemies backwards', 'Wind spirit totem blows enemies off course', 'Wind spirit tower that blasts enemies backward']

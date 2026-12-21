@@ -131,3 +131,11 @@
 | tower_hive_l3 | tripo | 19800 | 7.0 / 8.0 / 8.0 / 7.0 | - | yes |
 | tower_sower_l3 | tripo | 19764 | 8.0 / 8.7 / 7.0 / 7.0 | - | yes |
 | tower_guard_l3 | tripo | 18644 | 8.0 / 8.3 / 7.0 / 7.0 | - | yes |
+| tower_guard_l1 | tripo | 18750 | 8.0 / 8.7 / 7.0 / 7.0 | - | yes |
+| tower_guard_l2 | tripo | 19468 | 7.0 / 8.3 / 6.3 / 7.3 | - | yes |
+| tower_hive_l1 | tripo | 19650 | 7.3 / 8.3 / 8.0 / 6.0 | - | yes |
+| tower_hive_l2 | tripo | 19322 | 8.0 / 8.3 / 8.0 / 7.0 | - | yes |
+| tower_sower_l1 | tripo | 19896 | 8.0 / 8.7 / 6.7 / 7.3 | - | yes |
+| tower_sower_l2 | tripo | 19918 | 8.0 / 9.0 / 7.3 / 7.0 | - | yes |
+| tower_gale_l2 | tripo | 19904 | 8.0 / 8.7 / 7.7 / 7.0 | - | yes |
+| tower_guard_l2 | tripo | 18662 | 7.7 / 8.7 / 8.0 / 7.0 | - | yes |

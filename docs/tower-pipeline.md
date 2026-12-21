@@ -251,3 +251,78 @@ A remake uploads as new assets: take the look's entry out of `art/tripo/game_ids
 already knows), the old ids stay in Art.luau's "(was ...)" notes.
 The shot camera of the device pass now also wants 12 free studs in front of the lens and logs its direction: one
 pass had put a house roof over the left third of the frame.
+
+### Colour pass on the paint: tried, no gain (2026-12-20, Lemp "Go")
+
+Astra's most repeated note on the models was "gold reads as dull orange clay, the timber has no dark shadows".
+`art/tripo/paint_grade.py` regrades a look's paint by hue (wood less saturated and darker, gold lighter and yellower,
+green and turquoise fuller). On the grey model renders the 27 looks of the nine new defenders looked clearly better.
+In the game on the phone they did not: levels 1 and 3 scored 21.9 of 40 with the graded paint against 22.3 before,
+while the five older defenders, untouched, moved from 22.9 to 22.7. So the old paint stays in the game
+(`reviews/defender_frames/scores-colour-pass.json` holds the graded run, the 27 graded decals are uploaded but not
+wired). What this says: on the Forest map the game's warm light decides how orange a defender reads, not its paint.
+A new design moves the score (the five remakes: 18.2 to 22.5), a colour grade of the same design does not.
+
+### Level 2 looks in a run (2026-12-20)
+
+The device pass now pictures every defender at level 1, 2 and 3, and the judge takes `--levels 2`. Two things made
+pictures of the same defender differ between passes, both fixed in `test/devices/Devices.server.luau`:
+the route built the next defender before the one before it was gone, so it could land a ring further out (it now
+waits until the building ground is empty and logs `built <type> <n> studs from the picture spot`); and the camera
+took its height from the hero, who stood on a ledge 5 studs up in every second pass (the camera's floor is now the
+defender's own Base, the hero stands at a fixed place beside the defender, and the log line names eye, defender and
+hero spots). Compare scores only between passes whose log shows the same eye.
+Judge a saved set of frames beside a running pass with `FRAMES_DIR` and `SCORES_FILE`.
+
+Base line with the live paint, all 42 frames from one pass with the steady camera (eye (-15, 18, -28),
+`reviews/defender_frames/scores.json`): new 21.5 of 40, older 21.5. Level 1: 21.9 and 22.4, level 2: 20.3 and
+20.8, level 3: 22.1 and 21.3. Lowest new looks: Guard Post 2 (17.7), Thorn Sower 2 (18.7), War Drum 2 (19.0),
+Hornet Hive 2 (19.3), Boulder Catapult 2 (19.6), Guard Post 1 (19.7). Lowest older ones: Storm Obelisk 1 (16.0),
+Ballista 3 (17.6), Storm Obelisk 2 (18.0). The pass before it (camera 2 studs higher, hero elsewhere) gave level 2
+new 20.1, older 21.8: single numbers move about a point between passes, the order at the bottom does not.
+Guard Post, Hornet Hive, Thorn Sower and Gale Totem mix the old design (levels 1 and 2; Gale Totem only level 2)
+with the remade level 3 (`reviews/defender_frames/levels-1-2-3.jpg`, scores of the pass before).
+
+### Remake of seven looks, so each defender is one design (2026-12-20, Lemp "Yes remake them go")
+
+Guard Post 1 and 2, Hornet Hive 1 and 2, Thorn Sower 1 and 2 and Gale Totem 2 got new designs that are smaller,
+simpler forms of the remade level 3 (`REMAKES` in `art/tripo/items.py`). `REMAKE_FAMILY` gives a remake below
+level 3 the remade level 3 `hero.png` as a style picture before its icon, so shapes, colours and materials carry
+over. Paintings and view sheets by gpt-6.2-sol, Tripo multiview v3.5 from the front and back views on account 2:
+all seven worked at the first try. Model judge (gpt-6.3-astra): keep=True for all seven.
+Heights and Marks stay (every new reach + 1.1 is inside the Mark the look had; widest is Hornet Hive 2 at 7.8
+studs). New Muzzles for Thorn Sower 1 and 2 (the raised scoop) and Hornet Hive 1 and 2 (the big hive's entrance,
+found with `tools/front_bulge.py`-style front vertices and `tools/band_centroid.py`).
+
+In the game on the phone (one pass, steady camera, eye (-15, 18, -28); before = the base line above):
+the seven went from 20.1 to 21.7 of 40, the five untouched looks of the same four defenders from 22.6 to 22.3.
+Guard Post 2 17.7 to 22.7, Hornet Hive 2 19.3 to 21.6, Thorn Sower 2 18.7 to 21.0, Thorn Sower 1 21.0 to 22.4,
+Guard Post 1 19.7 to 20.6, Hornet Hive 1 22.7 to 23.1, Gale Totem 2 21.3 to 20.3 (inside the one point a frame
+moves between passes). All frames now: new 21.8, older 21.5; level 2 new 21.2, older 20.8.
+`reviews/defender_frames/scores.json` holds the base line with these twelve frames replaced;
+`reviews/defender_frames/remake7-before-after.jpg` shows the seven before and after.
+Astra's most repeated note on the new frames is size: the defender is small beside the hero on a phone, so the
+shield, the hornets and the scoop stay hard to see.
+
+### Blind check of the painting before Tripo (2026-12-20, Lemp "check the picture with blind Astra before")
+
+`python art/tripo/hero_blind.py <old folder> <id..>`: gpt-6.3-astra sees the old and the new painting of a look as
+A and B in a random order (large, plus a 96 px phone thumbnail), is not told what the defender is nor which is new,
+names what it sees, scores read, silhouette, colour and style (40 in all) and picks one. 3 runs, order drawn again
+each run. A painting passes when it wins at least 2 of 3 and its guesses name the defender's job. Run it BEFORE
+the views sheet and Tripo; a painting that fails is repainted with the judge's notes in its brief.
+For the seven looks above Lemp's message arrived after Tripo had built them, so the check ran afterwards:
+six new paintings won 3 of 3 (tower_guard_l1 34.3 against 26.6; tower_hive_l1 32.0 against 29.0; tower_hive_l2 31.3 against 27.7; tower_sower_l1 35.0 against 28.0; tower_sower_l2 34.0 against 29.0; tower_gale_l2 34.0 against 24.0) and every guess named the right job.
+Guard Post 2 was a draw (new 31 against old 29, 4 wins in 9 runs; notes: closed door and broad roof read as a
+village cottage, the thin spear rack vanishes at phone size). A second design was painted (open arched lookout,
+narrower roof, two tall spears at the front corners, flag with a gap above the roof): 4 of 4 against the old
+painting (32.5 to 24.0) and 4 of 4 against the first remake (32.0 to 26.2). Tripo built it (one more model on
+account 2), model judge 31.4 of 40 (first remake 28.9), keep=True.
+In the game on the phone the second design lost: 20.0, 18.3 and 18.7 of 40 in three scorings, against 22.7, 22.0
+and 22.0 for the first remake (Guard Post 1 and 3 in the same frames stayed level, 20.4 and 22.6). It is narrower
+(4.4 studs against 6.5 at the same height), so it is smaller on screen, and the wide red roof was what read at
+phone size. The first remake stays in the game; the second is in `tools/remake7-guard2-v2/` (Roblox model
+129348423564350, paint 96391869199015, not wired).
+Lesson: the blind painting check sorts out a painting that reads as the wrong thing, but a painting that wins it
+can still lose in the game. The phone frame check stays the last word, and screen size (width at the game height)
+counts for as much as the design.

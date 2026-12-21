@@ -1,26 +1,26 @@
 {
  "id": "tower_sower_l1",
  "label": "tripo",
- "tris": 19904,
+ "tris": 19896,
  "scores": {
   "tripo": {
    "phone": 8.0,
-   "framing": 7.7,
-   "shape": 8.0,
-   "colour": 7.0
+   "framing": 8.7,
+   "shape": 6.7,
+   "colour": 7.3
   }
  },
  "judge": [
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The throwing arm is foreshortened at the gameplay angle and disappears behind the barrel from several sides. Raise the scoop and lengthen the arm by 15% for a stronger silhouette.",
-  "The thorn balls are too yellow-green and their spikes blend into the foliage. Restore the deep olive bodies, enlarge the pale golden spikes and increase contrast between them.",
-  "The gold bands look like dull orange leather and the stone base looks washed out. Add brighter painted gold edge highlights, deeper contact shadows and warmer sandstone midtones.",
-  "The throwing arm visually merges with the barrel from several angles, weakening the catapult silhouette. Lengthen the arm by 15% and raise the scoop slightly to create clear negative space.",
-  "The thorn balls are too yellow, and their spikes blend into their bodies. Darken the foliage to olive green and enlarge the contrasting golden spikes by 25% for phone readability.",
-  "The brass looks dull and the stone looks pale pink compared with the painting. Restore saturated amber-gold bands, brighter painted edge highlights and warmer sandstone tones with deeper contact shadows."
+  "The throwing arm is too short and upright, making the launcher look cramped. Lengthen it by 25% and lower its resting angle to restore the painting's sweeping diagonal.",
+  "The deep bowl hides almost all the thorn payload from behind. Lower the rear rim and raise the thorn balls so their spiky silhouettes remain visible throughout rotation.",
+  "The brass bands look pale and matte, while the wood lacks the painting's crisp grain and bevel highlights. Deepen the amber shadows, brighten golden edges and exaggerate broad painted wood facets.",
+  "The throwing arm is too short and upright, making the launcher look like a raised spoon. Lengthen the arm by 30% and tilt it outward to match the painting's extended silhouette.",
+  "The scoop has a broken, uneven rear rim and hides most of the thorn payload from behind. Rebuild the rim as a continuous smooth oval, reduce the bowl depth and raise the thorn balls above it.",
+  "The thorn balls are washed-out olive and the metal bands look dull beige. Restore deep saturated greens, bright lime spikes and rich golden-orange bands with crisp painted highlights."
  ],
- "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 5.6792 size (4.545, 5.679, 5.5)",
+ "kit": "KIT tripo tris 19896 texture (4096, 4096) scale 5.5 size (3.494, 3.359, 5.5)",
  "keep": true
 }

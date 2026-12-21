@@ -1,7 +1,7 @@
 {
  "id": "tower_hive_l1",
  "label": "tripo",
- "tris": 19808,
- "kit": "KIT tripo tris 19808 texture (4096, 4096) scale 5.5 size (2.861, 3.968, 5.5)",
+ "tris": 19650,
+ "kit": "KIT tripo tris 19650 texture (4096, 4096) scale 5.5 size (2.919, 4.138, 5.5)",
  "live": false
 }

@@ -1,26 +1,26 @@
 {
  "id": "tower_hive_l1",
  "label": "tripo",
- "tris": 19808,
+ "tris": 19650,
  "scores": {
   "tripo": {
-   "phone": 8.0,
+   "phone": 7.3,
    "framing": 8.3,
-   "shape": 8.3,
-   "colour": 7.0
+   "shape": 8.0,
+   "colour": 6.0
   }
  },
  "judge": [
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The hive entrance faces too far downward and becomes a shallow dark crescent at the gameplay angle. Tilt the opening upward and enlarge its dark interior by 20%.",
-  "The hive looks pale peach and cream instead of rich honey gold. Increase yellow-orange saturation, deepen the amber shadows and restore bright golden ridge highlights.",
-  "The wood and brass have lost the painting's crisp material distinction. Darken the timber, sharpen its grain and bevels, and give the brass stronger golden highlights and darker contact shadows.",
-  "The entrance sits too low and becomes a foreshortened dark slit from the game camera. Raise it by 10% of the hive height, enlarge it slightly and angle it upward.",
-  "The hive looks like stacked pancakes from the sides and rear. Break up the horizontal bands with stronger asymmetric folds, varying thickness and a more tapered bottom.",
-  "The materials look muted and airbrushed compared with the painting. Restore saturated honey-orange shadows, creamy yellow wax highlights, darker timber and sharper painted gold reflections."
+  "The hornet loses its identity at phone size against the busy hive and post. Enlarge it by 25%, strengthen its dark stripes and spread its wings into a clearer silhouette.",
+  "The honey bands and gold fittings look muted and sandy compared with the painting. Restore saturated amber yellows, deeper caramel shadows and crisp golden highlights.",
+  "The hive entrance sits too low for the elevated camera and becomes a flattened oval. Move it upward and angle its opening toward the camera, retaining a thick sculpted rim and dark interior.",
+  "The hive looks like pale layered pastry. Deepen the honey bands to saturated amber, warm the cream ridges and strengthen painted shadows beneath each overlapping layer.",
+  "The hornet loses its identity at phone size against the post and hive. Enlarge it by 20%, move it slightly right and strengthen the dark abdominal stripes, eyes and pointed stinger.",
+  "The entrance sits too low and appears flattened from the gameplay camera. Raise it by 10% of the hive height, tilt its opening upward and thicken the sculpted wax rim."
  ],
- "kit": "KIT tripo tris 19808 texture (4096, 4096) scale 5.5 size (2.861, 3.968, 5.5)",
+ "kit": "KIT tripo tris 19650 texture (4096, 4096) scale 5.5 size (2.919, 4.138, 5.5)",
  "keep": true
 }

@@ -55,9 +55,9 @@ MAPS45_STEPS = ["Outpost", "Summon", "Units", "SummonTen", "Dock-Pets", "Hatch",
                 "Map5_Run", "Map5_Defender", "Map5_Boss", "Map5_Victory"]
 # --loadout: the loadout picker, the build bar of five, a level 3 branch choice and a new defender's panel
 LOADOUT_STEPS = ["Outpost", "Units", "Run", "Defender", "Branch_Defender", "Well_Defender",
-                 # (each of the five new defenders with its panel, at level 1 and at level 3 with its first branch)
+                 # (each defender with its panel, at level 1, level 2 and at level 3 with its first branch)
                  ] + ["%s%d_Defender" % (name, level) for name in ("Well", "Drum", "Catapult", "Bloom", "Sower", "Prism", "Gale", "Hive", "Guard",
-                                                                           "Ranger", "Flame", "Frost", "Storm", "Ballista") for level in (1, 3)]
+                                                                           "Ranger", "Flame", "Frost", "Storm", "Ballista") for level in (1, 2, 3)]
 MODE_STEPS = {"maps45": MAPS45_STEPS, "loadout": LOADOUT_STEPS}
 SUFFIX = {"plaza": " - Trading Plaza", "maps45": " - Maps 4 and 5, summon and eggs", "loadout": " - loadout and new defenders"}
 CHECKS = ["Cut", "TV safe", "Thumbs", "Tap", "Text", "Fits", "Overlap", "Road"]

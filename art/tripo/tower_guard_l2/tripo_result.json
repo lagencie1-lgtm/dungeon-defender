@@ -1,26 +1,26 @@
 {
  "id": "tower_guard_l2",
  "label": "tripo",
- "tris": 18824,
+ "tris": 19468,
  "scores": {
   "tripo": {
    "phone": 7.0,
    "framing": 8.3,
-   "shape": 6.7,
-   "colour": 7.0
+   "shape": 6.3,
+   "colour": 7.3
   }
  },
  "judge": [
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "Both side walls are bare, losing the distinctive shields and spears that identify a guard post. Add two large gold-rimmed shields and three spearheads on a wooden rack, matching the painting.",
-  "The oversized roof overhang obscures the bell and guard opening from the gameplay camera. Reduce roof depth by 12% and raise the eaves slightly to expose the front silhouette.",
-  "The gold looks dull orange, the roof is washed-out coral, and the recessed timber is nearly black. Restore saturated crimson shingles, bright yellow-gold highlights and warmer lifted wood shadows.",
-  "Missing spear rack and round shields leave both side walls bare and weaken the Guard Post identity. Restore three chunky steel spears and two gold-rimmed wooden shields on the visible flank.",
-  "The oversized roof overhang obscures the bell and compresses the opening from the gameplay camera. Reduce roof depth by 12% and lower the bell slightly to expose its silhouette.",
-  "Gold fittings look dull orange, wood lacks painted contrast, and the stone base looks washed out. Add brighter yellow-gold highlights, deeper warm timber shadows and creamy sandstone edge highlights."
+  "The signature spear rack and secondary shield are missing, leaving the camera-facing wall blank. Restore three chunky silver-tipped spears, two wooden rails and the small red-and-cream shield.",
+  "The building is too narrow and tall, with a steep roof that dominates the gameplay view and obscures the entrance. Widen the footprint, flatten the three roof tiers and increase the visible facade area.",
+  "The roof reads as orange-red with conspicuous yellow patches, while the timber and gold look muted. Restore the painting's deep crimson shingles, dark reddish-brown beams and bright golden fittings, with stronger hand-painted edge highlights.",
+  "The missing spear rack and secondary shield leave the camera-facing wall blank and weaken the Guard Post identity. Restore three chunky spears and the small shield on a timber rack.",
+  "The building is too narrow and tall compared with the squat, sturdy painting. Widen the footprint and roof by roughly 20% while shortening the wall posts slightly.",
+  "The roof has conspicuous yellow streaks, and the timber and gold look muted and smooth. Remove the baked yellow highlights, deepen the crimson shadows and restore painted wood grain and bright gold edge highlights."
  ],
- "kit": "KIT tripo tris 18824 texture (4096, 4096) scale 6.5 size (4.124, 4.376, 6.5)",
+ "kit": "KIT tripo tris 19468 texture (4096, 4096) scale 6.5 size (4.704, 4.969, 6.5)",
  "keep": true
 }

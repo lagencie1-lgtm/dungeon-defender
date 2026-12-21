@@ -2,6 +2,7 @@
 the phone frames of a device pass (`python scripts/device_pass.py --loadout iphone_se`) next to the defender's painted
 icon and scores each frame 3 times.
   python scripts/defender_frame_judge.py [Well Drum ...]     default: all fourteen (nine new, five older ones as the bar)
+  python scripts/defender_frame_judge.py --levels 2          only the level 2 frames
 Writes reviews/defender_frames/scores.json and reviews/defender_frames/judge.md (names the model). Nothing is uploaded."""
 import json
 import os
@@ -15,7 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "art", "tripo"))
 import pipeline  # noqa: E402
 
-FRAMES = os.path.join(ROOT, "reviews", "devices", "iphone_se_loadout")
+# (FRAMES_DIR and SCORES_FILE: judge a saved set of frames into its own scores file, beside a running device pass)
+FRAMES = os.environ.get("FRAMES_DIR") or os.path.join(ROOT, "reviews", "devices", "iphone_se_loadout")
 OUT = os.path.join(ROOT, "reviews", "defender_frames")
 CROP = (467, 381, 917, 633)   # the phone's game view inside the Studio window shot
 DEFENDERS = {
@@ -52,19 +54,25 @@ Answer with JSON only: {{"reads": n, "icon": n, "world": n, "panel": n, "flaw": 
 
 
 def main():
-    names = sys.argv[1:] or list(DEFENDERS)
+    args = sys.argv[1:]
+    levels = (1, 2, 3)
+    if "--levels" in args:   # (--levels 2: only these levels, the other scores stay as they are)
+        at = args.index("--levels")
+        levels = tuple(int(n) for n in args[at + 1].split(","))
+        args = args[:at] + args[at + 2:]
+    names = args or list(DEFENDERS)
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "scores.json")
+    path = os.path.join(OUT, os.environ.get("SCORES_FILE", "scores.json"))
     scores = json.load(open(path)) if os.path.exists(path) else {}
     lines = []
     for name in names:
         icon, what = DEFENDERS[name]
-        for level in (1, 3):
+        for level in levels:
             shot = os.path.join(FRAMES, "%s%d_Defender.png" % (name, level))
             if not os.path.exists(shot):
                 print("no frame", shot)
                 continue
-            view = os.path.join(OUT, "%s%d.jpg" % (name, level))   # (git-ignored: the device pass makes them again)
+            view = os.path.join(OUT, "%s%s%d.jpg" % ("saved_" if os.environ.get("FRAMES_DIR") else "", name, level))   # (git-ignored: the device pass makes them again)
             Image.open(shot).convert("RGB").crop(CROP).resize((900, 504), Image.LANCZOS).save(view, quality=92)
             runs, who = [], set()
             for _ in range(3):
@@ -91,6 +99,12 @@ def main():
     if new and bar:
         lines.append("| mean of 40 | new %.1f, older %.1f | | |" % (statistics.mean(new), statistics.mean(bar)))
         print("mean total of 40: new %.1f (%d frames), older %.1f (%d frames)" % (statistics.mean(new), len(new), statistics.mean(bar), len(bar)))
+        for level in "123":   # (compare level with level: the level 2 looks joined on 2026-12-20)
+            a = [v["total"] for k, v in scores.items() if k[:-1] not in OLD and k[-1] == level]
+            b = [v["total"] for k, v in scores.items() if k[:-1] in OLD and k[-1] == level]
+            if a and b:
+                lines.append("| level %s mean of 40 | new %.1f, older %.1f | | |" % (level, statistics.mean(a), statistics.mean(b)))
+                print("level %s: new %.1f (%d), older %.1f (%d)" % (level, statistics.mean(a), len(a), statistics.mean(b), len(b)))
     with open(os.path.join(OUT, "judge.md"), "a", encoding="utf-8") as f:
         f.write("\n## %s (effort %s; reads / icon / world / panel, mean of 3 runs)\n\n| frame | scores | judge | first flaw |\n"
                 "|---|---|---|---|\n" % (time.strftime("%Y-%m-%d %H:%M"), pipeline.EFFORT) + "\n".join(lines) + "\n")

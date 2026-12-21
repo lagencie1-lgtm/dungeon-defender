@@ -415,7 +415,11 @@ local function run()
 				local at = nearest:GetPivot().Position
 				-- (the first direction with a free view of defender and hero, starting at the front's three-quarter
 				-- views: straight from -Z the camera stood inside the brick house next to the building ground)
-				local ground = Vector3.new(at.X, root.Position.Y - 3, at.Z)
+				-- (the floor is the defender's own base, not the hero's feet: on 2026-12-20 the hero stood on a ledge 5 studs
+				-- up in every second pass, which lifted the camera until a house roof filled the picture's left)
+				local base = nearest:FindFirstChild("Base")
+				local floor = base and base.Position.Y or root.Position.Y - 3
+				local ground = Vector3.new(at.X, floor, at.Z)
 				local params = RaycastParams.new()
 				params.FilterType = Enum.RaycastFilterType.Exclude
 				params.FilterDescendantsInstances = { workspace.Towers, player.Character }
@@ -444,7 +448,7 @@ local function run()
 					-- (both ways: a ray that starts inside a wall does not hit that wall)
 					-- (and nothing close in front of the shifted camera: on 2026-12-19 a house roof filled the frame's
 					-- left third, 12 studs toward the middle and the four corners of the picture)
-					local look = CFrame.lookAt(try, Vector3.new(at.X, root.Position.Y, at.Z))
+					local look = CFrame.lookAt(try, Vector3.new(at.X, floor + 3, at.Z))
 					local shifted = look + look.RightVector * 5
 					local near = false
 					for _, corner in { Vector3.new(0, 0, -1), Vector3.new(-0.9, -0.45, -1), Vector3.new(0.9, -0.45, -1),
@@ -458,8 +462,14 @@ local function run()
 						break
 					end
 				end
-				print("[DEVICES] shot camera", step, free and "free view at " .. free .. " degrees" or "NO FREE VIEW")
-				local aim = CFrame.lookAt(eye, Vector3.new(at.X, root.Position.Y, at.Z))
+				-- (eye, defender and hero spots in the log: on 2026-12-20 two passes with the same direction still showed
+				-- different pictures, one with a house roof at the left)
+				local function spotText(v)
+					return string.format("(%d, %d, %d)", v.X, v.Y, v.Z)
+				end
+				print("[DEVICES] shot camera", step, free and "free view at " .. free .. " degrees" or "NO FREE VIEW",
+					"eye", spotText(eye), "defender", nearest.Name, spotText(at), "hero", spotText(root.Position))
+				local aim = CFrame.lookAt(eye, Vector3.new(at.X, floor + 3, at.Z))
 				local fixed = CFrame.lookAt(eye + aim.RightVector * 5, aim.Position + aim.LookVector * 26 + aim.RightVector * 5)
 				RunService:BindToRenderStep("DeviceShotCam", Enum.RenderPriority.Last.Value, function()
 					camera.CFrame = fixed

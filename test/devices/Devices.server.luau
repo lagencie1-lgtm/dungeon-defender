@@ -110,7 +110,7 @@ local ok, err = pcall(function()
 					if placed then
 						for _, m in workspace.Towers:GetChildren() do
 							if not before[m] then
-								return m, at
+								return m, at, why
 							end
 						end
 					end
@@ -145,22 +145,30 @@ local ok, err = pcall(function()
 		for _, m in workspace.Towers:GetChildren() do
 			TowerService.Sell(player, m)
 		end
-		-- (the hero crosses to the other side of the building ground once: the camera keeps its direction, so from
-		-- here the defender stands beyond the hero, whole in the picture, instead of cut off at the bottom edge)
-		do
-			local p = rootPart.Position
-			rootPart.CFrame = CFrame.new(2 * spot.X - p.X, p.Y, 2 * spot.Z - p.Z)
-		end
 		for _, entry in { { "ManaWell", "Well" }, { "WarDrum", "Drum" }, { "BoulderCatapult", "Catapult" }, { "VenomBloom", "Bloom" }, { "ThornSower", "Sower" }, { "SunPrism", "Prism" }, { "GaleTotem", "Gale" }, { "HornetHive", "Hive" }, { "GuardPost", "Guard" },
 			-- (the five older defenders the same way: the picture judge needs them as the bar to compare with)
 			{ "Ranger", "Ranger" }, { "FlameCannon", "Flame" }, { "FrostCrystal", "Frost" }, { "StormObelisk", "Storm" }, { "Ballista", "Ballista" } } do
 			State.Set("Gold", 50000)
 			profile.Owned.Towers[entry[1]] = true -- (most of them unlock on later maps)
-			local model, at = buildAt(entry[1], spot)
-			standBy(at)
+			-- (every defender on the same spot, so every picture has the same camera: on 2026-12-20 some were built
+			-- a ring further out, behind a house roof. The spot is free once the one before is gone.)
+			for _ = 1, 30 do
+				if #workspace.Towers:GetChildren() == 0 then
+					break
+				end
+				task.wait(0.2)
+			end
+			local model, at, refused = buildAt(entry[1], spot)
+			print("[DEVICES] built", entry[1], math.round((at - spot).Magnitude), "studs from the picture spot", refused or "")
+			-- (the hero at a fixed place beside the defender, on the picture's right and a little toward the camera,
+			-- which looks along (0.42, 0, 0.90): in front of the defender the hero's back filled the foreground)
+			rootPart.CFrame = CFrame.lookAt(Vector3.new(at.X - 5.8, y, at.Z - 0.6), Vector3.new(at.X, y, at.Z))
+			rootPart.AssemblyLinearVelocity = Vector3.zero
 			task.wait(2)
 			step(entry[2] .. "1_Defender")
 			assert(TowerService.Upgrade(player, model), entry[1] .. " level 2")
+			task.wait(2)
+			step(entry[2] .. "2_Defender") -- (2026-12-20: the level 2 looks get their picture check too)
 			assert(TowerService.Upgrade(player, model, Config.DefaultBranch(entry[1])), entry[1] .. " level 3")
 			task.wait(2)
 			step(entry[2] .. "3_Defender")

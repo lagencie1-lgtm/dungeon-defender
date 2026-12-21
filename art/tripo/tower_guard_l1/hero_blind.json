@@ -1,0 +1,44 @@
+{
+ "id": "tower_guard_l1",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 6.3,
+   "silhouette": 7.0,
+   "colour": 5.3,
+   "style": 8.0
+  },
+  "new": {
+   "read": 8.3,
+   "silhouette": 8.0,
+   "colour": 9.0,
+   "style": 9.0
+  }
+ },
+ "new_total": 34.3,
+ "old_total": 26.6,
+ "new_is": [
+  "Guard tower that throws spears at enemies",
+  "Guard tower that sends spearmen into battle",
+  "Guard tower that throws spears at enemies"
+ ],
+ "old_is": [
+  "Wooden watchtower that defends the road",
+  "Wooden watchtower that deploys armed guards",
+  "Wooden watchtower that launches spears at enemies"
+ ],
+ "flaws": [
+  "The shield dominates and suggests blocking rather than attacking. Shrink it by 25% and give the weapon visual priority.",
+  "The thin spears disappear at phone size. Replace them with one oversized spear projecting beyond the tower outline.",
+  "The dark, empty firing window makes the tower look inactive. Add a chunky helmeted guard visibly aiming the spear.",
+  "Spears disappear at phone size. Double their thickness and enlarge the spearheads against a lighter backing.",
+  "The empty window makes the tower look inactive. Add a chunky helmeted guard peeking over the sill.",
+  "The roof dominates the silhouette and resembles a generic hut. Shorten it by 15% and widen the battlement opening."
+ ],
+ "passed": true
+}

@@ -1,0 +1,50 @@
+{
+ "id": "tower_guard_l2",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 6,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 7.7,
+   "silhouette": 8.5,
+   "colour": 5.7,
+   "style": 7.0
+  },
+  "new": {
+   "read": 7.3,
+   "silhouette": 6.8,
+   "colour": 8.0,
+   "style": 9.0
+  }
+ },
+ "new_total": 31.1,
+ "old_total": 28.9,
+ "new_is": [
+  "Guardhouse that sends soldiers to block enemies",
+  "Guardhouse that sends soldiers to block enemies",
+  "Barracks that sends soldiers to block enemies",
+  "Guard barracks that deploys spear soldiers",
+  "Guard barracks that sends soldiers to fight",
+  "Guard barracks that sends soldiers into battle"
+ ],
+ "old_is": [
+  "Watchtower where guards attack passing enemies",
+  "Watchtower where guards throw spears at enemies",
+  "Watchtower where guards throw spears at enemies",
+  "Guard tower where soldiers throw spears at enemies",
+  "Watchtower where guards throw spears at enemies",
+  "Watchtower where guards throw spears at enemies"
+ ],
+ "flaws": [
+  "The broad roof and closed door suggest a village cottage. Replace the tiny attic window with a prominent open guard lookout.",
+  "The spears disappear at phone size. Replace the three slender spears with two oversized spears projecting above the eaves.",
+  "The flag blends into the red roof at small size. Shorten it, raise the mast and leave a clear gap above the roof.",
+  "Looks like a village house at phone size. Replace the tiny attic window with an open guard lookout.",
+  "The oversized roof dominates the silhouette. Shrink it by 20% and broaden the building's shoulders.",
+  "The spear rack disappears at phone size. Replace three thin spears with two oversized spears projecting above the eaves."
+ ],
+ "passed": false
+}

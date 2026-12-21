@@ -1,12 +1,12 @@
 {
  "id": "tower_gale_l2",
  "label": "tripo",
- "tris": 19922,
+ "tris": 19904,
  "scores": {
   "tripo": {
-   "phone": 7.7,
-   "framing": 9.0,
-   "shape": 7.0,
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 7.7,
    "colour": 7.0
   }
  },
@@ -14,13 +14,13 @@
   "gpt-6.3-astra"
  ],
  "flaws": [
-  "The anemometer has extra, unevenly spaced cups and overlapping arms, making the wind symbol look tangled. Rebuild it with four identical hollow cups on evenly spaced arms around a straight spindle.",
-  "The teal ribbons form bulky closed loops in side views, hiding the upper tower and losing the painting's flowing silhouette. Remove the rear connections and sculpt two thinner, freely curling tails with visible gold edging.",
-  "The gold reads as dull tan and the carved faces lose contrast at phone size. Restore saturated amber gold with bright painted bevel highlights, deepen the eye sockets and mouth interiors, and brighten the cheeks and eye whites.",
-  "The wind spinner has six irregularly oriented cups instead of four, creating a confusing silhouette from above. Rebuild it with four equally spaced arms and consistently oriented hollow cups.",
-  "The teal scarf forms bulky closed loops on both sides, losing the painting's flowing ribbon silhouette. Remove the rear connections and sculpt two thinner, tapered, independently curling tails.",
-  "The gold bands and spinner look like dull orange clay, while the wood lacks the painting's rich contrast. Paint saturated golden highlights, darker amber recesses and deeper reddish-brown wood shadows to separate the materials at phone size."
+  "The mouth gust looks like a thick, pale tube and loses the painting\u2019s crisp spiral. Flatten its profile, sharpen the curled tip and restore the bright cream streak over saturated turquoise.",
+  "The wooden wings look like chunky rectangular blocks from the sides and rear. Taper their depth toward the tips and carve a stronger separation between the two feather lobes.",
+  "The gold bands and weather vane look like dull orange plastic. Deepen the amber shadows and paint narrow yellow-gold highlights along bevels and rivets to restore the metallic finish.",
+  "The mouth gust looks like a heavy solid curl, weakening the wind attack read. Flatten its cross-section, enlarge the inner spiral and sharpen the trailing edges.",
+  "The oversized, blocky ear wings look like wooden bricks in profile. Reduce their depth by 35%, taper the tips and carve clearer feather separations.",
+  "The gold looks dull orange, the wood lacks painted highlights and the mint wind looks washed out. Restore bright yellow-gold edges, richer chestnut shadows and saturated turquoise undersides with cream highlights."
  ],
- "kit": "KIT tripo tris 19922 texture (4096, 4096) scale 6.5 size (3.568, 3.68, 6.5)",
+ "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 6.5 size (3.215, 3.951, 6.5)",
  "keep": true
 }

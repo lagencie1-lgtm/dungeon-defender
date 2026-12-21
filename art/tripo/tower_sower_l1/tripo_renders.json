@@ -1,7 +1,7 @@
 {
  "id": "tower_sower_l1",
  "label": "tripo",
- "tris": 19904,
- "kit": "KIT tripo tris 19904 texture (4096, 4096) scale 5.6792 size (4.545, 5.679, 5.5)",
+ "tris": 19896,
+ "kit": "KIT tripo tris 19896 texture (4096, 4096) scale 5.5 size (3.494, 3.359, 5.5)",
  "live": false
 }

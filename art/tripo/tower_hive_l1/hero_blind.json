@@ -1,0 +1,44 @@
+{
+ "id": "tower_hive_l1",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 7.0,
+   "silhouette": 8.0,
+   "colour": 5.0,
+   "style": 9.0
+  },
+  "new": {
+   "read": 9.0,
+   "silhouette": 8.0,
+   "colour": 7.0,
+   "style": 8.0
+  }
+ },
+ "new_total": 32.0,
+ "old_total": 29.0,
+ "new_is": [
+  "Beehive tower that sends bees to sting enemies",
+  "Bee tower that sends swarms at enemies",
+  "Beehive that sends bees to sting enemies"
+ ],
+ "old_is": [
+  "Hanging wasp nest that releases attacking swarms",
+  "Hanging beehive that releases attacking bees",
+  "Hanging beehive that releases attacking bees"
+ ],
+ "flaws": [
+  "The bee blends into the hive at phone size. Enlarge it by 30%, darken its stripes and give it pale blue wings.",
+  "The hive overlaps the wooden post, weakening the silhouette. Extend the crossbeam to create a clear gap between them.",
+  "The rope knots and narrow wax ridges become visual noise. Simplify the suspension to two thick rope loops and the hive to three broad wax bands.",
+  "The bee disappears into the hive at phone size. Enlarge it by 30% and give its wings a pale blue tint.",
+  "The hive, rope and gold fittings compete in similar warm colours. Darken the timber and reserve saturated yellow for the bee and honey.",
+  "The rope strands, antennae and legs become visual noise. Simplify the rope into two chunky loops and thicken the bee's appendages."
+ ],
+ "passed": true
+}

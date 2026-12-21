@@ -5,3 +5,10 @@
 - 2026-12-19 15:48 renders tripo: 19228 tris
 - 2026-12-19 15:49 post tripo: 19228 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 5.3, 'shape': 6.7, 'colour': 6.7}}, keep=True
 - 2026-12-19 17:12 post tripo: 19228 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.3, 'shape': 7.0, 'colour': 7.0}}, keep=True
+- 2026-12-20 12:09 hero painting by gpt-6.2-sol
+- 2026-12-20 12:13 views sheet by gpt-6.2-sol (note: the red roof, the red pennant and the big red-and-white shield on the front stay the same size in every panel; the back wall is plain planks)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2932c-d667-74f9-997e-8d922aa45078 (remake 2026-12-20)
+- 2026-12-20 12:20 Tripo model 01a2932d-f162-7981-875b-ab84dddf82ff, GLB downloaded (2464472 bytes)
+- 2026-12-20 12:23 renders tripo: 18750 tris
+- 2026-12-20 12:37 post tripo: 18750 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 8.0, 'framing': 8.7, 'shape': 7.0, 'colour': 7.0}}, keep=True
+- 2026-12-20 13:35 blind painting check by ['gpt-6.3-astra'] (medium): new 34.3 of 40, old 26.6, new wins 3 of 3, reads as ['Guard tower that throws spears at enemies', 'Guard tower that sends spearmen into battle', 'Guard tower that throws spears at enemies']

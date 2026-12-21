@@ -1,0 +1,44 @@
+{
+ "id": "tower_gale_l2",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 6.0,
+   "silhouette": 5.3,
+   "colour": 5.0,
+   "style": 7.7
+  },
+  "new": {
+   "read": 9.0,
+   "silhouette": 8.3,
+   "colour": 8.7,
+   "style": 8.0
+  }
+ },
+ "new_total": 34.0,
+ "old_total": 24.0,
+ "new_is": [
+  "Wind totem that blows enemies backwards",
+  "Wind spirit totem blows enemies off course",
+  "Wind spirit tower that blasts enemies backward"
+ ],
+ "old_is": [
+  "Wooden tower that shoots blasts of air",
+  "Wooden wind tower blasts enemies backwards",
+  "Double-faced wind totem that blows enemies backward"
+ ],
+ "flaws": [
+  "The tiny lower face becomes visual noise on phones. Replace it with one bold carved wind symbol.",
+  "The weather vane has too many delicate parts. Remove the cups and thicken the arrow and mast.",
+  "The wrapping gust competes with the mouth blast. Shorten it and reserve the brightest mint for the attack.",
+  "The weather vane is too fiddly at phone size. Remove the little cups and double the arrow shaft thickness.",
+  "The second face becomes visual clutter at phone size. Replace it with one oversized cream wind spiral.",
+  "The wrapping gust competes with the attack direction. Remove the lower ribbon and enlarge the mouth gust into a bold outward sweep."
+ ],
+ "passed": true
+}

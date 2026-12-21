@@ -165,7 +165,7 @@ for _, towerType in Config.TowerOrder do
 		report(model, towerType, 1)
 		for level = 2, #Config.Towers[towerType].Levels do
 			State.Set("Gold", 100000)
-			TowerService.Upgrade(player, model)
+			TowerService.Upgrade(player, model, Config.DefaultBranch(towerType))
 			task.wait(0.5)
 			report(model, towerType, level)
 		end

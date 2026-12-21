@@ -11,6 +11,8 @@ probe:GetAttributeChangedSignal("Step"):Connect(function()
 		print("[DEVICES] pick Ranger", Gamepad.Press(Enum.KeyCode.ButtonX))
 	elseif step == "Clear-Pick" then
 		Gamepad.Back()
+	elseif step == "UpgradePick" then
+		print("[DEVICES] pick defender", Gamepad.Press(Enum.KeyCode.ButtonY))
 	elseif step == "Clear-Wave" then
 		Remotes.StartWave:FireServer()
 	end

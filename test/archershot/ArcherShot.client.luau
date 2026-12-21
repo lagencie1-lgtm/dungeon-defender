@@ -119,9 +119,9 @@ end
 Remotes.StartWave:FireServer()
 mark("wave")
 film(1)
-Remotes.UpgradeTower:InvokeServer(ranger)
+Remotes.UpgradeTower:InvokeServer(ranger, "Volley")
 film(2)
-Remotes.UpgradeTower:InvokeServer(ranger)
+Remotes.UpgradeTower:InvokeServer(ranger, "Volley")
 film(3)
 RunService:UnbindFromRenderStep("ArcherShot")
 cam.CameraType = Enum.CameraType.Custom

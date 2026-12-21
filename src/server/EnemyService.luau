@@ -10,6 +10,7 @@ local Sound = require(script.Parent.Sound)
 local Clock = require(script.Parent.Clock)
 local ArtService = require(script.Parent.ArtService)
 local Ground = require(ReplicatedStorage.Shared.Ground)
+local Twists = require(ReplicatedStorage.Shared.Twists)
 
 -- the Blender goblin, scaled to a goblin's size and painted in its colour.
 -- Returns the skin parts (for hit flashes) or nil when the model isn't loaded.
@@ -23,6 +24,7 @@ local function goblinMesh(model, body, stats)
 	-- (a raid boss's own model, once uploaded; until then the model it was cloned from: Config raidBoss)
 	local own = stats.OwnModel
 	local template = own and (ArtService.Model(own .. "_rigged") or ArtService.Model(own)) or nil
+	local ownLook = template ~= nil -- (its own painted model keeps its colours: the Raid Seal's stone was tinted gold)
 	template = template or ArtService.Model(base .. "_rigged") or ArtService.Model(base)
 	if not template then
 		return nil
@@ -52,7 +54,7 @@ local function goblinMesh(model, body, stats)
 		elseif part.Name == "Body" and not template:FindFirstChild(SKIN_MARKER) then
 			-- an image-to-3D model has its colours painted in: the plain kind keeps them, the variants
 			-- (Runner, Brute, Loot Goblin...) get a tint of their own colour over the whole model
-			local plain = stats.Model ~= nil or PLAIN_KIND[stats.DisplayName or "Goblin"] -- the one the model was painted as
+			local plain = stats.Model ~= nil or ownLook or PLAIN_KIND[stats.BaseName or stats.DisplayName or "Goblin"] -- the one the model was painted as
 			part.Color = plain and Color3.new(1, 1, 1) or Color3.new(1, 1, 1):Lerp(stats.Color, 0.55)
 			skin.painted = skin.painted or {}
 			skin.painted[part] = part.Color -- its own tint, to come back to after freeze / burn colours
@@ -197,8 +199,9 @@ function EnemyService.HealthBar(model, head, stats)
 	gui.AlwaysOnTop = true
 	gui.MaxDistance = 150
 	gui.Adornee = head
-	-- small bars only once a monster is hurt (EnemyService.Damage shows it); bosses always show theirs
-	gui.Enabled = stats.Boss == true
+	-- small bars only once a monster is hurt (EnemyService.Damage shows it); bosses always show theirs, and an
+	-- Elite its gold one (so a phone player sees which one is tougher before it is hit)
+	gui.Enabled = stats.Boss == true or stats.Elite == true
 	gui.Parent = model
 	local back = Instance.new("Frame")
 	back.Size = stats.Boss and UDim2.new(1, 0, 0, 14) or UDim2.fromScale(1, 1)
@@ -211,6 +214,7 @@ function EnemyService.HealthBar(model, head, stats)
 	fill.Size = UDim2.fromScale(1, 1)
 	fill.BackgroundColor3 = stats.Boss and Color3.fromRGB(200, 60, 255)
 		or stats.Loot and Color3.fromRGB(255, 210, 60)
+		or stats.Elite and Config.Elite.BarColor
 		or Color3.fromRGB(80, 220, 80)
 	fill.BorderSizePixel = 0
 	fill.Parent = back
@@ -454,9 +458,15 @@ local function makeGoblin(name, stats)
 	return model, EnemyService.HealthBar(model, head, stats), head, skin
 end
 
--- route = which road it walks (Config.Paths; road 1 when left out)
-function EnemyService.Spawn(name, healthMultiplier, startDistance, route)
-	local stats = Config.Enemies[name]
+-- mods (optional, harder difficulties: shared/Twists): { Elite = true, Affixes = { ... } } turn this one Elite and
+-- give it the Mythic tier's affixes (its own copy of the stats)
+-- route = which road it walks (Config.Paths; road 1 when left out). (A number in mods' place is taken as the route.)
+function EnemyService.Spawn(name, healthMultiplier, startDistance, mods, route)
+	if type(mods) == "number" then
+		mods, route = nil, mods
+	end
+	local stats, twistHealth = Twists.Stats(name, mods)
+	healthMultiplier = (healthMultiplier or 1) * twistHealth
 	local model, fill, head, skin = makeGoblin(name, stats)
 	-- a soft dark blob under the feet: separates the monster from the grass on a phone even with shadows off
 	-- (no Highlight outlines: they crash weak phones, 6A)
@@ -501,6 +511,8 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance, route)
 		dead = false,
 		rigged = model:GetAttribute("Rigged") == true,
 		lift = lift, -- studs over the road (flyers)
+		liftBase = lift, -- where it flies when nothing holds it down (EnemyService.PullDown)
+		spawnedAt = Clock.now,
 	}
 	table.insert(active, enemy)
 	if stats.Veil then
@@ -553,11 +565,27 @@ local function kill(enemy, player, tower)
 		Sound.Play("GoblinDie", center)
 	end
 	EnemyService.OnKilled(enemy, player)
+	-- Spore Cloud (Venom Bloom branch): a poisoned monster that dies poisons what stands near it
+	local spread = enemy.poisonSpread
+	if spread and enemy.poisonUntil and Clock.now < enemy.poisonUntil then
+		local caught = 0
+		for _, other in EnemyService.InRange(enemy.position, spread.Radius) do
+			if other ~= enemy and not other.dead and not other.stats.Ward then
+				caught += 1
+				for _ = 1, spread.Stacks do
+					EnemyService.Poison(other, enemy.poisonDps, enemy.poisonTime or 5, enemy.poisonMax or spread.Stacks, enemy.poisonBy, enemy.rotted, spread)
+				end
+			end
+		end
+		if caught > 0 then
+			Effects.Ring(enemy.position + Vector3.new(0, 0.3, 0), spread.Radius, Color3.fromRGB(150, 220, 70), 0.4)
+		end
+	end
 	-- slimes split into smaller slimes
 	local split = enemy.stats.SplitInto
 	if split and Config.Enemies[split] then
 		for i = 1, enemy.stats.SplitCount or 2 do
-			local bit = EnemyService.Spawn(split, enemy.healthMultiplier, math.max(0, enemy.distance - i * 2), enemy.route)
+			local bit = EnemyService.Spawn(split, enemy.healthMultiplier, math.max(0, enemy.distance - i * 2), nil, enemy.route)
 			bit.position = enemy.position
 		end
 	end
@@ -567,9 +595,20 @@ end
 -- showNumber shows a floating damage number.
 -- from is optional: where the blow came from (the hero, the tower, the blast), so a rigged monster rocks away from it
 -- tower is optional: the tower record that hit it (TowerService), so a killing hit counts for its mastery.
-function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, tower)
+-- owner is optional: the hero whose own tool hit it (the Engineer's turret): counts as that hero's hit on a Captain.
+function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, tower, owner)
 	if enemy.dead then
 		return
+	end
+	-- a Goblin Captain (GameService, Config.Captain): the defenders barely scratch it, heroes do full damage, and every
+	-- hero who hit it is remembered for a Boon
+	if enemy.captain then
+		local hero = player or owner
+		if hero then
+			enemy.captain[hero] = true
+		elseif amount > 0 then
+			amount *= Config.Captain.TowerShare
+		end
 	end
 	-- the Shadow Queen's anchor (BossService) counts hero hits, not damage; the defenders can't hit it
 	if enemy.stats.Ward then
@@ -594,6 +633,12 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 	end
 	if enemy.openUntil and Clock.now < enemy.openUntil then
 		armor = nil -- the Molten Golem's core is open (BossService)
+	end
+	if tower and tower.ignoreArmor then
+		armor = nil -- a defender whose hits ignore armor (Config ArmorPierce: Boulder Catapult, Ballista Piercer, Iron Caltrops)
+	end
+	if enemy.rotted and enemy.poisonUntil and Clock.now < enemy.poisonUntil then
+		armor = nil -- poisoned by a Venom Bloom on its Rot branch: no armor while the poison lasts
 	end
 	-- marked by the Nightglass Blades: more damage from the defenders (no player) for a moment
 	if not player and enemy.markedUntil and Clock.now < enemy.markedUntil then
@@ -644,6 +689,9 @@ function EnemyService.Damage(enemy, amount, player, showNumber, crit, from, towe
 		amount = math.max(0, enemy.health - enemy.shieldFloor)
 	end
 	enemy.health -= amount
+	if amount > 0 then
+		enemy.lastHitAt = Clock.now -- (Mythic Regrowth heals only a monster nobody is hitting)
+	end
 	enemy.model:SetAttribute("Health", enemy.health)
 	enemy.fill.Size = UDim2.fromScale(math.max(enemy.health / enemy.maxHealth, 0), 1)
 	local bar = enemy.model:FindFirstChild("HealthBar")
@@ -704,7 +752,7 @@ end
 -- entrance spamming the sword kept monsters out for good): every push makes the next one weaker (Resist), the monster
 -- shrugs that off again over a few seconds, bosses are never pushed by heroes or pets, and a monster walks again
 -- while the last bit of a push is still settling. Hero hits slow the path, the defenders hold it.
-function EnemyService.Knockback(enemy, studs)
+function EnemyService.Knockback(enemy, studs, cap)
 	if enemy.dead or not studs or studs <= 0 or enemy.stats.Boss then
 		return
 	end
@@ -714,7 +762,8 @@ function EnemyService.Knockback(enemy, studs)
 	studs *= 1 - resist
 	enemy.knockResist = math.min(1, resist + rules.ResistPerPush)
 	enemy.knockAt = now
-	enemy.knockLeft = math.min(rules.MaxStuds, (enemy.knockLeft or 0) + studs)
+	-- (cap: a Gale Totem's gust may push further than a hero's hits ever add up to)
+	enemy.knockLeft = math.min(cap or rules.MaxStuds, (enemy.knockLeft or 0) + studs)
 end
 
 -- a tiny freeze on heavy hits so they feel solid; never back to back (fast weapons can't chain it into a wall)
@@ -767,6 +816,37 @@ function EnemyService.Freeze(enemy, seconds)
 	enemy.frozenUntil = math.max(enemy.frozenUntil, Clock.now + seconds)
 end
 
+-- is it in the air right now? (a flyer that no Gale Totem holds down)
+function EnemyService.Flies(enemy)
+	return enemy.stats.Flying ~= nil and enemy.stats.Flying ~= false
+		and not (enemy.groundedUntil ~= nil and Clock.now < enemy.groundedUntil)
+end
+
+-- a Gale Totem pulls a flyer down (Config.Towers.GaleTotem): for `seconds` it hangs just over the road
+-- (Config.Grounded.Height) and the ground-only defenders may hit it. Returns true when it was up in the air until now
+function EnemyService.PullDown(enemy, seconds)
+	if enemy.dead or not enemy.stats.Flying then
+		return false
+	end
+	local wasUp = EnemyService.Flies(enemy)
+	enemy.groundedUntil = math.max(enemy.groundedUntil or 0, Clock.now + seconds)
+	return wasUp
+end
+
+-- a Guard Post's guard holds it (Config.Towers.GuardPost): it stands still for `seconds`. Never a boss, never a
+-- flyer in the air; returns whether it is held now
+function EnemyService.Hold(enemy, seconds)
+	if enemy.dead or enemy.stats.Boss or enemy.stats.Dummy or enemy.stats.Ward or EnemyService.Flies(enemy) then
+		return false
+	end
+	enemy.heldUntil = Clock.now + seconds
+	return true
+end
+
+function EnemyService.Release(enemy)
+	enemy.heldUntil = nil
+end
+
 -- player: whose pet or hero lit it (nil for a tower: it keeps an earlier owner, so a pet's or hero's burn still counts)
 -- tower: the tower record that lit it (TowerService), so a burn kill no player owns counts for that tower's mastery
 function EnemyService.Burn(enemy, dps, seconds, player, tower)
@@ -777,6 +857,49 @@ function EnemyService.Burn(enemy, dps, seconds, player, tower)
 	enemy.burnDps = math.max(enemy.burnDps, dps)
 	enemy.burnUntil = math.max(enemy.burnUntil, Clock.now + seconds)
 	enemy.burnPlayer = player or enemy.burnPlayer
+end
+
+-- Shatter (Frost Crystal branch): the monster takes `bonus` more damage from defenders for a while. It shares the
+-- Nightglass Blades' mark (the bigger bonus counts).
+function EnemyService.Brittle(enemy, bonus, seconds)
+	local now = Clock.now
+	if not enemy.markedUntil or now >= enemy.markedUntil or bonus >= (enemy.markBonus or 0) then
+		enemy.markBonus = bonus
+	end
+	enemy.markedUntil = math.max(enemy.markedUntil or 0, now + seconds)
+end
+
+-- Poison (the Venom Bloom): each call adds a stack, up to maxStacks; every stack eats `dps` a second until `seconds`
+-- after the last hit. Ticks are small, so armor never bites them (like a burn); bosses take Config.PoisonBossShare.
+-- rot = true: no armor while poisoned. spread = { Radius, Stacks }: on death its neighbours are poisoned too.
+function EnemyService.Poison(enemy, dps, seconds, maxStacks, tower, rot, spread)
+	if enemy.dead or enemy.stats.Ward then
+		return
+	end
+	enemy.poisonStacks = math.min((Clock.now < (enemy.poisonUntil or 0) and enemy.poisonStacks or 0) + 1, maxStacks or 1)
+	enemy.poisonDps = math.max(Clock.now < (enemy.poisonUntil or 0) and enemy.poisonDps or 0, dps)
+	enemy.poisonUntil = Clock.now + seconds
+	enemy.poisonTime = seconds
+	enemy.poisonMax = maxStacks or 1
+	enemy.poisonBy = tower or enemy.poisonBy
+	enemy.rotted = rot or enemy.rotted
+	enemy.poisonSpread = spread or enemy.poisonSpread
+end
+
+-- how fast it walks right now, studs a second of game time (the Boulder Catapult leads its throw by this)
+function EnemyService.SpeedOf(enemy)
+	local now = Clock.now
+	if (enemy.frozenUntil and now < enemy.frozenUntil) or (enemy.heldUntil and now < enemy.heldUntil) then
+		return 0
+	end
+	local speed = enemy.stats.Speed * (enemy.speedMult or 1) * (enemy.enraged and 1.4 or 1)
+	if enemy.slowUntil and now < enemy.slowUntil then
+		speed *= enemy.slowFactor or 1
+	end
+	if enemy.wall then
+		return 0
+	end
+	return speed
 end
 
 -- where a shot at this enemy should land: `f` of its height up, plus a flyer's height over the road
@@ -826,12 +949,13 @@ end
 
 -- the same for defenders: the Shadow Queen's anchors are left out (only heroes can break them), and so are Veiled
 -- monsters no lantern shows and, for the defenders in Config.Flying.GroundOnly (towerType), flyers
-function EnemyService.TowerTargets(position, radius, towerType)
+-- sees = true: a defender that sees Veiled monsters by itself (Ranger Hawkeye, a Scout Drum's neighbours)
+function EnemyService.TowerTargets(position, radius, towerType, sees)
 	local found = EnemyService.InRange(position, radius)
 	local ground = towerType and Config.Flying.GroundOnly[towerType]
 	for i = #found, 1, -1 do
 		local e = found[i]
-		if e.stats.Ward or (e.veilParts and not e.shown) or (ground and e.stats.Flying) then
+		if e.stats.Ward or (e.veilParts and not e.shown and not sees) or (ground and EnemyService.Flies(e)) then
 			table.remove(found, i)
 		end
 	end
@@ -989,6 +1113,20 @@ function EnemyService.Start()
 				local owner = e.burnPlayer
 				EnemyService.Damage(e, e.burnDps * dt, owner and owner.Parent and owner or nil, nil, nil, nil, e.burnBy)
 			end
+			if not e.dead and e.poisonUntil then
+				if now < e.poisonUntil then
+					EnemyService.Damage(e, e.poisonDps * e.poisonStacks * dt * (e.stats.Boss and Config.PoisonBossShare or 1), nil, nil, nil, nil, e.poisonBy)
+				else
+					e.poisonUntil, e.poisonStacks = nil, 0
+				end
+			end
+			-- Mythic Regrowth (Config.MythicAffixes): heals while nobody has hit it for a moment
+			local regen = e.stats.Regen
+			if regen and not e.dead and e.health < e.maxHealth and now - (e.lastHitAt or e.spawnedAt or now) >= regen.After then
+				e.health = math.min(e.maxHealth, e.health + e.maxHealth * regen.PerSecond * dt)
+				e.model:SetAttribute("Health", e.health)
+				e.fill.Size = UDim2.fromScale(math.max(e.health / e.maxHealth, 0), 1)
+			end
 			if e.dead then
 				table.remove(active, i)
 				-- a short fall instead of vanishing (6A: nothing just pops): the body topples backwards over 0.3 s,
@@ -1102,6 +1240,9 @@ function EnemyService.Start()
 			else
 				e.slowFactor = 1
 			end
+			if e.heldUntil and now < e.heldUntil then
+				speed = 0 -- a guard holds it (EnemyService.Hold)
+			end
 			e.distance += speed * dt
 			-- shadows teleport forward now and then
 			local blink = e.stats.Blink
@@ -1156,7 +1297,7 @@ function EnemyService.Start()
 						e.model:SetAttribute("SummonAt", workspace:GetServerTimeNow()) -- MonsterAnim: the summon tell
 					end
 					for i = 1, summon.Count do
-						EnemyService.Spawn(summon.Enemy, e.healthMultiplier, math.max(0, e.distance - i * 3), e.route)
+						EnemyService.Spawn(summon.Enemy, e.healthMultiplier, math.max(0, e.distance - i * 3), nil, e.route)
 					end
 					Effects.Ring(e.position + Vector3.new(0, 0.5, 0), 10, Color3.fromRGB(160, 80, 255), 0.5)
 				end
@@ -1211,6 +1352,11 @@ function EnemyService.Start()
 					+ (e.model:GetAttribute("FootHalfDepth") or s * 0.4) * math.abs(math.sin(lean))
 				e.hop = hop
 				-- (a flyer rides over the road with a slow bob of its own)
+				if (e.liftBase or 0) > 0 then
+					-- (a Gale Totem's hold: down to just over the road and back up, eased)
+					local want = (e.groundedUntil and now < e.groundedUntil) and Config.Grounded.Height or e.liftBase
+					e.lift += (want - e.lift) * (1 - math.exp(-7 * dt))
+				end
 				local fly = (e.lift or 0) > 0 and e.lift + math.sin(now * 2.1 + e.maxHealth) * 0.35 or 0
 				local up = Vector3.new(0, s * 0.74 + hop + tilt + Ground.Feet + fly, 0)
 				e.model:PivotTo(CFrame.lookAt(pos + up + side, pos + up + side + e.facing.Unit) * CFrame.Angles(lean, 0, waddle))
@@ -1231,6 +1377,8 @@ function EnemyService.Start()
 					tint = e.stats.Color:Lerp(Color3.fromRGB(255, 120, 30), 0.5)
 				elseif now < e.slowUntil then
 					tint = e.stats.Color:Lerp(Color3.fromRGB(120, 200, 255), 0.4)
+				elseif e.poisonUntil and now < e.poisonUntil then
+					tint = e.stats.Color:Lerp(Color3.fromRGB(140, 220, 60), 0.45) -- green when poisoned (Venom Bloom)
 				end
 				if e.tint ~= tint then
 					e.tint = tint

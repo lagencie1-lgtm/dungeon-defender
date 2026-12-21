@@ -1,0 +1,26 @@
+{
+ "id": "tower_gale_l1",
+ "label": "tripo",
+ "tris": 19236,
+ "scores": {
+  "tripo": {
+   "phone": 8.0,
+   "framing": 8.7,
+   "shape": 8.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The wind curls look like thick, solid toothpaste, especially from the side and rear. Flatten their cross-sections, taper the tips and deepen the spiral cutouts.",
+  "The camera angle compresses the face, making the closed eyes and blowing mouth harder to read. Enlarge the eye openings, raise the brows and tilt the facial features slightly upward.",
+  "The materials lack the painting's richness. Deepen the reddish wood shadows, add painted grain, restore bright yellow-gold edge highlights and increase the turquoise contrast in the wind.",
+  "The mint gust looks like a thick solid horn from side angles. Thin its cross-section, sharpen the taper and open up the spiral to convey moving air.",
+  "The oversized blocky ears dominate the silhouette from the game camera. Reduce their depth by 30% and taper the outer edges into the painting's swept wing shapes.",
+  "The gold looks dull orange and the wood lacks the painting's rich contrast. Restore bright yellow-gold edge highlights, deepen the timber shadows and paint stronger turquoise gradients into the gusts."
+ ],
+ "kit": "KIT tripo tris 19236 texture (4096, 4096) scale 5.5 size (2.919, 3.198, 5.5)",
+ "keep": true
+}

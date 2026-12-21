@@ -324,15 +324,91 @@ local function showMine()
 	-- (device pass 2026-12-16: at 20 the card lines were 10 px on a Galaxy A06, whose Summon screen is drawn at 0.5;
 	-- 22 makes 11, and the card is 16 taller for a third line of the unit's trick)
 	local CARD_H = 166 + TAP
+	-- The loadout (Config.Loadout): the defenders you bring into a run. One line on top says how many are in; every
+	-- defender's row has one button, "Bring" or "Leave at home". The ones you bring come first, in bar order.
+	local loadout = Config.LoadoutOf(player)
+	-- (phone pass 2026-12-18: on a small phone one defender's row fills the list, so the five you bring were never on
+	-- screen together. A strip on top shows them as icons in bar order; picking one leaves it at home.)
+	local STRIP = TAP + 4
+	local strip = make("Frame", { Name = "LoadoutStrip", Size = UDim2.new(1, -14, 0, STRIP), BackgroundTransparency = 1,
+		LayoutOrder = 0, ZIndex = 33, Parent = list })
+	fixed(label({ Name = "LoadoutLine", Size = UDim2.new(1, -(Config.Loadout.Size * (STRIP + 6) + 8), 1, 0), ZIndex = 33, Parent = strip,
+		Text = "Your loadout: " .. #loadout .. " of " .. Config.Loadout.Size .. ". These are the cards on your build bar",
+		TextColor3 = #loadout < Config.Loadout.Size and Ui.GOLD or Color3.new(1, 1, 1), TextXAlignment = Enum.TextXAlignment.Left }), 23)
+	for i = 1, Config.Loadout.Size do
+		local towerType = loadout[i]
+		local info = towerType and Config.Towers[towerType]
+		local slotButton = button({ Name = "Slot" .. i, Size = UDim2.fromOffset(STRIP - 2, STRIP - 2), AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -(Config.Loadout.Size - i) * (STRIP + 6), 0.5, 0), Text = info and "" or "Empty",
+			BackgroundColor3 = Ui.PANEL, BackgroundTransparency = info and 0 or 0.5, ZIndex = 34, Parent = strip })
+		local rim = slotButton:FindFirstChildOfClass("UIStroke")
+		if rim and info then
+			rim.Color, rim.Thickness = Ui.GOLD, 2
+		end
+		if info then
+			local icon = Icons.Draw(slotButton, Config.TowerIcons[towerType], info.Color,
+				{ Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5), ZIndex = 35 })
+			for _, child in icon:GetDescendants() do
+				if child:IsA("GuiObject") then
+					child.ZIndex = 35
+				end
+			end
+			slotButton.Activated:Connect(function()
+				local ok, why = Remotes.SetLoadout:InvokeServer(towerType, false)
+				message.Text = ok and (info.DisplayName .. " stays at home") or tostring(why)
+				message.TextColor3 = ok and Ui.TEXT_DIM or Ui.BAD
+				refresh()
+			end)
+		else
+			slotButton.TextColor3 = Ui.TEXT_DIM
+			slotButton.Active = false
+			slotButton.AutoButtonColor = false
+			slotButton.Selectable = false
+		end
+	end
 	for order, towerType in Config.TowerOrder do
 		local info = Config.Towers[towerType]
+		if not Config.TowerShown(towerType) then
+			continue
+		end
 		local unlocked = Config.TowerUnlocked(towerType, okCleared and cleared or {}, okOwned and ownedData and ownedData.Towers or {})
-		local group = make("Frame", { Size = UDim2.new(1, -14, 0, 34 + CARD_H), BackgroundTransparency = 1, LayoutOrder = order, ZIndex = 32,
-			Parent = list })
-		label({ Size = UDim2.new(1, 0, 0, 28), Text = info.DisplayName .. (unlocked and "" or ("  ·  " .. Config.TowerUnlockText(towerType) .. " to build it")),
-			TextColor3 = unlocked and Ui.TEXT_DIM or Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = group })
-		local row = make("Frame", { Size = UDim2.new(1, 0, 0, CARD_H), Position = UDim2.fromOffset(0, 32), BackgroundTransparency = 1,
-			ZIndex = 32, Parent = group }, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
+		local slot = table.find(loadout, towerType)
+		local units = Units.For(towerType)
+		-- (device pass 2026-12-18, Galaxy A06 at 0.49: the Bring button was 32 px tall and the line 10 px; the head row is
+		-- 4 taller, the button fills it and the line is 23, which makes 37 px and 11 px there)
+		local HEAD_ROW = TAP + 4
+		local HEAD = HEAD_ROW + 6
+		-- (in the loadout first, in bar order; then the unlocked ones; the locked ones last)
+		local group = make("Frame", { Size = UDim2.new(1, -14, 0, HEAD + (#units > 0 and CARD_H or 0)), BackgroundTransparency = 1,
+			LayoutOrder = slot or ((unlocked and 20 or 40) + order), ZIndex = 32, Parent = list })
+		local head = make("Frame", { Name = "Head_" .. towerType, Size = UDim2.new(1, 0, 0, HEAD_ROW), BackgroundColor3 = Ui.PANEL,
+			BackgroundTransparency = slot and 0 or 0.5, ZIndex = 32, Parent = group }, { corner(10), stroke(slot and Ui.GOLD or Ui.PANEL, slot and 2 or 1) })
+		local headIcon = Icons.Draw(head, Config.TowerIcons[towerType], info.Color,
+			{ Size = UDim2.fromOffset(TAP - 8, TAP - 8), Position = UDim2.fromOffset(6, 4), ZIndex = 33 })
+		for _, child in headIcon:GetDescendants() do
+			if child:IsA("GuiObject") then
+				child.ZIndex = 33
+			end
+		end
+		fixed(label({ Size = UDim2.new(1, -(TAP + 250), 1, 0), Position = UDim2.fromOffset(TAP + 6, 0), ZIndex = 33, Parent = head,
+			Text = info.DisplayName .. "  ·  " .. (unlocked and info.Description or (Config.TowerUnlockText(towerType) .. " to unlock")),
+			TextColor3 = unlocked and Color3.new(1, 1, 1) or Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left }), 23)
+		if unlocked then
+			local bring = button({ Name = "Bring", Size = UDim2.fromOffset(220, HEAD_ROW - 2), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+				Text = slot and "Leave at home" or "Bring", ZIndex = 34, Parent = head,
+				BackgroundColor3 = slot and Color3.fromRGB(110, 90, 40) or Color3.fromRGB(60, 130, 60) })
+			bring.Activated:Connect(function()
+				local ok, why = Remotes.SetLoadout:InvokeServer(towerType, not slot)
+				if not ok then
+					message.Text, message.TextColor3 = tostring(why), Ui.BAD
+				else
+					message.Text, message.TextColor3 = slot and (info.DisplayName .. " stays at home") or (info.DisplayName .. " is in your loadout"), Ui.TEXT_DIM
+				end
+				refresh()
+			end)
+		end
+		local row = make("Frame", { Size = UDim2.new(1, 0, 0, CARD_H), Position = UDim2.fromOffset(0, HEAD), BackgroundTransparency = 1,
+			Visible = #units > 0, ZIndex = 32, Parent = group }, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
 			SortOrder = Enum.SortOrder.LayoutOrder }) })
 		for i, unit in Units.For(towerType) do
 			local color = rarityColor(unit.Rarity)
@@ -412,6 +488,9 @@ refresh = function()
 end
 
 player.AttributeChanged:Connect(function(name)
+	if panel.Visible and name == "Loadout" and current == "Mine" then
+		refresh() -- (the loadout changed: the rows' order and buttons)
+	end
 	if panel.Visible and (name == "Scrolls" or name == "Crests" or name == "Gems") then
 		wallet.Text = (player:GetAttribute("Scrolls") or 0) .. " Scrolls  ·  " .. (player:GetAttribute("Crests") or 0) .. " Crests  ·  "
 			.. (player:GetAttribute("Gems") or 0) .. " gems"

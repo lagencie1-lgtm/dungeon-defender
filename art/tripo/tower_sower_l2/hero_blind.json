@@ -1,0 +1,44 @@
+{
+ "id": "tower_sower_l2",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 7.0,
+   "silhouette": 8.3,
+   "colour": 6.0,
+   "style": 7.7
+  },
+  "new": {
+   "read": 9.0,
+   "silhouette": 8.7,
+   "colour": 7.3,
+   "style": 9.0
+  }
+ },
+ "new_total": 34.0,
+ "old_total": 29.0,
+ "new_is": [
+  "Wooden catapult that launches spiky seed pods",
+  "Wooden catapult that flings thorny seed bombs",
+  "Catapult that launches spiky plant bombs"
+ ],
+ "old_is": [
+  "Double catapult that hurls thorny balls at enemies",
+  "Twin catapult that launches spiky green bombs",
+  "Twin catapult that hurls thorny seed bombs"
+ ],
+ "flaws": [
+  "The ammunition blends into the decorative vines. Give the pods a deeper emerald body and bright yellow spikes.",
+  "The loose pods at the base clutter the silhouette. Remove them and enlarge the three loaded pods.",
+  "The gold bands and rivets compete with the firing mechanism. Narrow the bands and reserve the brightest gold for the pivot.",
+  "Green bombs merge into one leafy clump at phone size. Enlarge the foremost bomb and give its spikes brighter yellow tips.",
+  "The brown throwing arm blends into the wooden base. Add a broad golden collar near the scoop and darken the pivot supports.",
+  "Loose bombs and tiny grass tufts clutter the foundation. Remove the loose bombs and consolidate the grass into three bold clusters."
+ ],
+ "passed": true
+}

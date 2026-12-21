@@ -1,0 +1,26 @@
+{
+ "id": "tower_prism_l1",
+ "label": "tripo",
+ "tris": 19346,
+ "scores": {
+  "tripo": {
+   "phone": 7.7,
+   "framing": 8.3,
+   "shape": 7.7,
+   "colour": 5.7
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The crystal looks like dull amber stone instead of a blazing sun prism. Restore a luminous yellow core, saturated orange edges and sharp cream-white facet highlights using an emissive gradient.",
+  "Dark green arch-shaped stains appear on the crystal behind the retaining brackets from multiple angles. Repaint the affected texture regions and remove baked bracket shadows from the crystal.",
+  "The side retaining brackets are broad, uneven slabs that obscure the crystal base and weaken its silhouette. Remodel them as narrower, evenly spaced tapered gold claws with crisp bevels matching the painting.",
+  "The crystal looks like dull amber rather than concentrated sunlight. Restore the saturated golden-yellow core, near-white highlights and luminous facet edges with a painted emissive gradient.",
+  "Dark olive patches baked into the crystal are conspicuous from multiple angles. Remove these false shadows from the texture and keep contact shading confined to the mounting socket.",
+  "The crystal narrows excessively in profile and the side mounting claws become broad, uneven slabs. Rebuild the crystal with balanced radial facets and give each claw a consistent tapered silhouette."
+ ],
+ "kit": "KIT tripo tris 19346 texture (4096, 4096) scale 6.0 size (4.266, 4.466, 6.0)",
+ "keep": true
+}

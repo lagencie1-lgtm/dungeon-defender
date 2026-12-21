@@ -1,0 +1,26 @@
+{
+ "id": "tower_catapult_l2",
+ "label": "tripo",
+ "tris": 19097,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 6.3,
+   "shape": 7.0,
+   "colour": 7.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The game camera shows the plain rear, hiding the green banner, rope and winch. Rotate the model 180 degrees so its decorated face is the default view.",
+  "The throwing arm is too shallow and visually merges with the crossbeam, weakening the long-range siege silhouette. Raise the arm by 15 degrees and extend it by 12% to separate the loaded cup from the frame.",
+  "The gold looks dull, the timber overly red and the recessed areas nearly black. Brighten the gold highlights, shift the wood toward warm chestnut and soften baked occlusion to recover the painting's material separation.",
+  "The gameplay camera shows the plain rear, hiding the green banner, rope drum and most of the throwing arm. Rotate the model 180 degrees to present the decorated face and raised arm.",
+  "The throwing arm looks short and nearly horizontal, weakening the long-range siege silhouette. Lengthen it by 20% and raise the loaded cup to match the painting's steep diagonal.",
+  "The gold looks dull orange, the wood overly red and the stone washed out. Paint brighter yellow-gold bevels, richer brown wood shadows and stronger warm sandstone highlights."
+ ],
+ "kit": "KIT tripo tris 19097 texture (4096, 4096) scale 8.0 size (7.581, 7.965, 8.0)",
+ "keep": true
+}

@@ -1,5 +1,5 @@
 """Blind re-judge of the Trading Plaza models (2026-12-13, the redo round): every live model and every new try is
-scored ALONE against its painting by the same Codex judge (gpt-6.2-sol, medium, 3 runs), so old and new are measured
+scored ALONE against its painting by the same Codex judge (pipeline.JUDGE_MODEL, medium, 3 runs), so old and new are measured
 the same day the same way. The stall's grey stand-in is scored from the in-game phone view.
 
   python art/plaza/rejudge.py model <id> <label>        -> <id>/<label>_rejudge.json

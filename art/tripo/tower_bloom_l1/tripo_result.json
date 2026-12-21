@@ -1,0 +1,26 @@
+{
+ "id": "tower_bloom_l1",
+ "label": "tripo",
+ "tris": 19880,
+ "scores": {
+  "tripo": {
+   "phone": 5.3,
+   "framing": 8.0,
+   "shape": 7.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The gameplay camera hides the poison nozzle, making the defender read as a closed flower. Rotate the model roughly 100 degrees toward the camera so the nozzle and its dark opening are clearly visible.",
+  "The petals are too rounded and blunt, losing the painting's sharp, sweeping silhouette. Taper the outer petals into lifted points and deepen the overlapping seams.",
+  "The pink petals, yellowish foliage and dull brass look washed out. Restore saturated violet petals, deeper olive-green leaves, a luminous lime nozzle and stronger golden edge highlights.",
+  "The poison-spitting mouth is almost completely hidden at the gameplay angle, making the defender look like an ordinary flower bud. Rotate the head toward the camera and tilt the muzzle upward so its dark opening and lime rim remain visible.",
+  "The head is too spherical, with broad, blunt petals that lose the painting's sharp, overlapping silhouette. Elongate the bud toward the muzzle and sculpt more pronounced swept-back petal tips with deeper separations.",
+  "The petals are washed-out pink, the foliage is mustard-yellow, and the gold lacks sparkle. Restore saturated violet-magenta petals, greener lime foliage, and stronger hand-painted highlights and contact shadows on the brass bands and rivets."
+ ],
+ "kit": "KIT tripo tris 19880 texture (4096, 4096) scale 5.0 size (3.009, 3.167, 5.0)",
+ "keep": true
+}

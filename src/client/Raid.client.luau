@@ -43,9 +43,13 @@ end
 
 -- left: the raid, its rules, your week, the track
 local LEFT = 16
-local nameLabel = line({ Size = UDim2.fromOffset(380, 26), Position = UDim2.fromOffset(LEFT, 50), Text = "", TextSize = 22,
+-- this week's painted banner (raid_banner_<id>, once uploaded) as a small picture right of the name
+local Art = require(ReplicatedStorage.Shared.Art)
+local bannerPicture = make("ImageLabel", { Size = UDim2.fromOffset(52, 52), Position = UDim2.fromOffset(LEFT + 380 - 52, 48),
+	BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop, ZIndex = 31, Parent = panel }, { corner(8) })
+local nameLabel = line({ Size = UDim2.fromOffset(380 - 60, 26), Position = UDim2.fromOffset(LEFT, 50), Text = "", TextSize = 22,
 	Font = Enum.Font.GothamBlack })
-local whereLabel = line({ Size = UDim2.fromOffset(380, 22), Position = UDim2.fromOffset(LEFT, 78), Text = "",
+local whereLabel = line({ Size = UDim2.fromOffset(380 - 60, 22), Position = UDim2.fromOffset(LEFT, 78), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM })
 local rules = make("Frame", { Size = UDim2.fromOffset(380, 108), Position = UDim2.fromOffset(LEFT, 106),
 	BackgroundColor3 = Ui.PANEL, ZIndex = 31, Parent = panel }, { corner(10) })
@@ -102,6 +106,7 @@ local function show(d)
 		return
 	end
 	nameLabel.Text = d.Name
+	bannerPicture.Image = Art.Image("raid_banner_" .. tostring(d.Id)) or ""
 	nameLabel.TextColor3 = d.Color
 	panel:FindFirstChildOfClass("UIStroke").Color = d.Color
 	whereLabel.Text = d.MapName .. " · Boss: " .. d.BossName

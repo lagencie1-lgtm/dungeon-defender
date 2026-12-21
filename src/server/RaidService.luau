@@ -245,6 +245,44 @@ local function shieldLabel(boss, color)
 	return gui, text
 end
 
+-- the shield: a see-through shell round the boss, in the raid's colour, with the painted honeycomb once uploaded
+-- (raid_shield); it is part of the boss's model, so it moves with it
+local function shieldShell(boss, color)
+	local body = boss.model.PrimaryPart or boss.model:FindFirstChildWhichIsA("BasePart")
+	if not body then
+		return nil
+	end
+	local _, size = boss.model:GetBoundingBox()
+	local d = math.max(size.X, size.Y, size.Z) * 1.08
+	local shell = Instance.new("Part")
+	shell.Name = "RaidShieldShell"
+	shell.Shape = Enum.PartType.Ball
+	shell.Size = Vector3.one * d
+	shell.Anchored, shell.CanCollide, shell.CanQuery, shell.CanTouch = true, false, false, false
+	shell.CastShadow = false
+	shell.Color = color
+	shell.Material = Enum.Material.ForceField
+	shell.Transparency = 0.2
+	shell.CFrame = CFrame.new(boss.model:GetBoundingBox().Position)
+	local Art = require(ReplicatedStorage.Shared.Art)
+	local picture = Art.Image("raid_shield")
+	if picture then
+		shell.Material = Enum.Material.SmoothPlastic
+		shell.Transparency = 0.92
+		for _, face in Enum.NormalId:GetEnumItems() do
+			local t = Instance.new("Texture")
+			t.Texture = picture
+			t.Face = face
+			t.StudsPerTileU, t.StudsPerTileV = d / 3, d / 3
+			t.Color3 = color
+			t.Transparency = 0.68
+			t.Parent = shell
+		end
+	end
+	shell.Parent = boss.model
+	return shell
+end
+
 local function placeSeal(boss, s)
 	local ward = EnemyService.SpawnAt("RaidSeal", s.spot, flat(boss.position) - flat(s.spot))
 	ward.health, ward.maxHealth = SEALS.Hits, SEALS.Hits
@@ -293,6 +331,9 @@ local function clearSet(boss)
 	if set.gui then
 		set.gui:Destroy()
 	end
+	if set.shell then
+		set.shell:Destroy()
+	end
 	boss.shielded = nil
 	boss.busy = false
 end
@@ -312,6 +353,7 @@ local function startSeals(boss, now)
 		table.insert(set.seals, s)
 	end
 	set.gui, set.text = shieldLabel(boss, run.info.Color)
+	set.shell = shieldShell(boss, run.info.Color)
 	updateLabel(boss)
 	Effects.Ring(boss.position + Vector3.new(0, 0.3, 0), boss.stats.Size * 1.3, run.info.Color, 0.8)
 	Sound.Play("Zap", boss.position)
@@ -437,6 +479,18 @@ function RaidService.BossSpawned(boss)
 	boss.model:SetAttribute("Health", hp)
 	boss.model:SetAttribute("MaxHealth", hp)
 	boss.model:SetAttribute("RaidBoss", true)
+	-- (image-to-3D loses a painting's glow: furnace, runes, eyes. A soft light in the raid's colour gives some back;
+	-- blind check 2026-12-18)
+	local body = boss.model.PrimaryPart or boss.model:FindFirstChildWhichIsA("BasePart")
+	if body and not body:FindFirstChild("RaidGlow") then
+		local light = Instance.new("PointLight")
+		light.Name = "RaidGlow"
+		light.Color = run.info.Color
+		light.Range = boss.stats.Size * 2.2
+		light.Brightness = 1.2
+		light.Shadows = false
+		light.Parent = body
+	end
 	boss.raid = { next = 1 }
 	boss.shieldFloor = nextFloor(boss)
 	notifyAll("RAID BOSS: when it raises its shield, split up and break the Seals together", run.info.Color)

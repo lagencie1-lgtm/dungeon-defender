@@ -1,0 +1,26 @@
+{
+ "id": "tower_prism_l3",
+ "label": "tripo",
+ "tris": 19832,
+ "scores": {
+  "tripo": {
+   "phone": 7.0,
+   "framing": 8.3,
+   "shape": 8.0,
+   "colour": 6.0
+  }
+ },
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "flaws": [
+  "The crystal looks like dull amber stone instead of a blazing solar weapon. Add a saturated golden-yellow emissive core, bright lemon facets and sharp near-white edge highlights.",
+  "The oversized rear reflector obscures most of the crystal from behind and competes with it at phone size. Lower the rear reflector and reduce its diameter by 20% so the crystal dominates every angle.",
+  "The brass fittings and sun glyphs have muted, muddy colours that blend into the sandstone. Deepen the warm orange metal shadows, brighten the polished gold rims and restore luminous yellow glyph interiors.",
+  "The crystal looks like dull amber stone instead of a blazing solar weapon. Restore saturated golden-orange facets, a luminous lemon-yellow core and sharp near-white edge highlights.",
+  "The oversized rear reflector obscures much of the crystal from behind and competes with it at the gameplay angle. Reduce its diameter by 20% and lower its mount so the crystal dominates every view.",
+  "The gold fittings, stone and solar markings blend into a muddy beige palette at phone size. Deepen the timber and bronze shadows, brighten the sandstone and give the solar glyphs saturated yellow emission."
+ ],
+ "kit": "KIT tripo tris 19832 texture (4096, 4096) scale 8.5 size (6.12, 6.038, 8.5)",
+ "keep": true
+}

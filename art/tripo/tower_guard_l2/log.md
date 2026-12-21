@@ -1,0 +1,16 @@
+- 2026-12-18 12:12 hero painting by gpt-6.2-sol
+- 2026-12-18 12:13 views sheet by gpt-6.2-sol
+- 2026-12-19 15:37 Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a28ebc-77c0-7aee-a1ff-cc2face5946f
+- 2026-12-19 15:39 Tripo model 01a28ebd-b37c-73f0-9485-bde5cb618dff, GLB downloaded (3084356 bytes)
+- 2026-12-19 15:51 renders tripo: 18824 tris
+- 2026-12-19 15:52 post tripo: 18824 tris, judge ['gpt-6.2-sol']: {'tripo': {'phone': 6.7, 'framing': 7.0, 'shape': 6.3, 'colour': 7.0}}, keep=True
+- 2026-12-19 17:13 post tripo: 18824 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.0, 'framing': 8.3, 'shape': 6.7, 'colour': 7.0}}, keep=True
+- 2026-12-20 12:11 hero painting by gpt-6.2-sol
+- 2026-12-20 12:14 views sheet by gpt-6.2-sol (note: the red roof, the red flag and the big red-and-white shield on the front stay the same size in every panel; the back wall is plain planks)
+- Tripo multiview v3.5 (front and back views, account 2, MCP tripo2), task 01a2932c-dc1a-72dc-99f1-f0d544452512 (remake 2026-12-20)
+- 2026-12-20 12:21 Tripo model 01a2932e-3f3f-7767-8681-a8f0305e05b0, GLB downloaded (2604360 bytes)
+- 2026-12-20 12:25 renders tripo: 19468 tris
+- 2026-12-20 12:37 post tripo: 19468 tris, judge ['gpt-6.3-astra']: {'tripo': {'phone': 7.0, 'framing': 8.3, 'shape': 6.3, 'colour': 7.3}}, keep=True
+- 2026-12-20 13:34 blind painting check by ['gpt-6.3-astra'] (medium): new 31.0 of 40, old 29.7, new wins 1 of 3, reads as ['Guard barracks that sends soldiers into battle', 'Guard barracks that sends soldiers to fight', 'Barracks that deploys spear soldiers to fight']
+- 2026-12-20 13:40 blind painting check by ['gpt-6.3-astra'] (medium): new 31.1 of 40, old 28.9, new wins 3 of 6, reads as ['Guardhouse that sends soldiers to block enemies', 'Guardhouse that sends soldiers to block enemies', 'Barracks that sends soldiers to block enemies', 'Guard barracks that deploys spear soldiers', 'Guard barracks that sends soldiers to fight', 'Guard barracks that sends soldiers into battle']
+- 2026-12-20 second remake tried after the blind painting check (open lookout, narrow roof, two corner spears): painting won 4 of 4 blind against the old and against this one, Tripo task 01a2937b-fcd1-76cc-8761-6ee788f462f6 (account 2), model judge 31.4 of 40 keep=True, Roblox model 129348423564350 paint 96391869199015. In the game on the phone it scored 19.0 of 40 (three scorings) against 22.2 for this look: narrower and smaller on screen. NOT used, this look stays; files in tools/remake7-guard2-v2/

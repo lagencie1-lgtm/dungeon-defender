@@ -1,0 +1,44 @@
+{
+ "id": "tower_hive_l2",
+ "judge": [
+  "gpt-6.3-astra"
+ ],
+ "effort": "medium",
+ "runs": 3,
+ "new_wins": 3,
+ "scores": {
+  "old": {
+   "read": 7.0,
+   "silhouette": 7.0,
+   "colour": 4.7,
+   "style": 9.0
+  },
+  "new": {
+   "read": 9.0,
+   "silhouette": 8.3,
+   "colour": 6.0,
+   "style": 8.0
+  }
+ },
+ "new_total": 31.3,
+ "old_total": 27.7,
+ "new_is": [
+  "Beehive tower that sends bees to sting enemies",
+  "Bee tower sends swarms to sting enemies",
+  "Beehive tower that sends bees to sting enemies"
+ ],
+ "old_is": [
+  "Honey tower that slows enemies with sticky honey",
+  "Hanging beehives drip honey to slow enemies",
+  "Honey dispenser that slows enemies with sticky honey"
+ ],
+ "flaws": [
+  "Everything melts into warm brown and gold. Repaint the roof deep teal to create a distinct colour accent.",
+  "The bees become specks at phone size. Replace both with one oversized bee with chunky wings and bold black stripes.",
+  "The rope coils and honeycomb ornament create visual clutter. Simplify the suspension into thick loops and replace the three cells with one large hexagonal badge.",
+  "Too much brown and gold. Paint the roof deep teal for a distinct colour accent.",
+  "Bees lose definition at phone size. Enlarge them and use near-black stripes and pale blue wings.",
+  "Rope twists, antennae and tiny legs create visual noise. Simplify the knots and exaggerate the bees' chunky body shapes."
+ ],
+ "passed": true
+}

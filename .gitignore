@@ -47,4 +47,15 @@ art/tripo/units/*/*/views/
 art/tripo/units/*/*/game/*_paint.png
 art/tripo/units/*/*/game/*_plain.glb
 art/tripo/units/*/*/*_flat.png
+# the second tries (art/tripo/unit_fix.py): the blind sheets and scores stay, the working files don't
+art/tripo/units_v2/*/work/
+art/tripo/units_v2/*/*/work/
+art/tripo/units_v2/*/*/views/
+art/tripo/units_v2/*/*/game/*_paint.png
+art/tripo/units_v2/*/*/game/*_plain.glb
 art/sounds/sfx/out/*.ogg
+reviews/defender_frames/*.jpg
+!reviews/defender_frames/before-after.jpg
+!reviews/defender_frames/remake-before-after.jpg
+!reviews/defender_frames/levels-1-2-3.jpg
+!reviews/defender_frames/remake7-before-after.jpg

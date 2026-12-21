@@ -1,0 +1,800 @@
+{
+ "Well1": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 5.0,
+   "world": 7.0,
+   "panel": 6.3
+  },
+  "total": 24.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The missing broad wooden shingle roof makes the well look like a small stone basin, so restore the icon\u2019s distinctive warm-brown pitched roof while keeping the glowing violet mana visible.",
+   "The missing broad wooden shingle roof destroys the icon\u2019s distinctive silhouette, so add a chunky warm-brown pitched roof while keeping the glowing violet pool clearly visible.",
+   "The missing broad wooden shingle roof makes the well look like a bare scaffold, so add the icon's distinctive peaked brown roof while keeping the glowing violet pool clearly visible."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Well3": {
+  "mean": {
+   "reads": 5.3,
+   "icon": 4.0,
+   "world": 6.0,
+   "panel": 6.3
+  },
+  "total": 21.6,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The orange roof dominates while the signature violet mana is almost invisible, so shrink the roof and expose a broad, brightly glowing purple pool with floating magical sparks.",
+   "The orange roof dominates the silhouette while the signature violet mana is almost invisible, so widen the basin, raise the glowing purple liquid to the rim and darken the roof to match the icon.",
+   "The orange roof dominates while the signature violet mana is almost invisible, so darken the roof to warm brown and expose a wider, brightly glowing purple pool with floating sparks."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Drum1": {
+  "mean": {
+   "reads": 5.3,
+   "icon": 6.0,
+   "world": 6.3,
+   "panel": 6.3
+  },
+  "total": 23.9,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The drum blends into its bright stone base and loses the icon's distinctive silhouette, so enlarge the cream drumhead, crossed mallets and red pennant to make it instantly recognizable.",
+   "The drum blends into the bright stone paving, so darken its wooden body and enlarge the red banner to give it an instantly recognizable silhouette.",
+   "The drum reads as a small golden barrel at phone size, so enlarge its cream drumhead, crossed mallets and red banner to create an unmistakable silhouette."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Drum3": {
+  "mean": {
+   "reads": 5.0,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 21.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The oversized golden horn dominates the silhouette and makes the War Drum look like a different defender, so remove it and emphasize the broad cream drumhead, crossed mallets and bold red pennant from the icon.",
+   "The oversized golden horn dominates the silhouette and makes the drum look like a different defender, so shrink the horn and enlarge the cream drumhead, crossed mallets and red banner to match the icon.",
+   "The oversized gold horns compete with the drum and obscure its identity, so shrink them and make the broad cream drumhead, crossed mallets and red flag dominate the silhouette."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Catapult1": {
+  "mean": {
+   "reads": 4.3,
+   "icon": 5.7,
+   "world": 6.0,
+   "panel": 6.3
+  },
+  "total": 22.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The throwing arm and boulder blend into the busy scenery, so enlarge the boulder and raise the arm into a bold diagonal silhouette that matches the icon.",
+   "The bright gold frame and pale boulder blend into the sunlit paving, so darken the wooden beams and enlarge the grey boulder to give the catapult a distinctive silhouette.",
+   "The catapult merges into the bright stone path and reads as a squat wooden crate, so raise and lengthen its throwing arm and enlarge the dark grey boulder to create an unmistakable silhouette."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Catapult3": {
+  "mean": {
+   "reads": 4.7,
+   "icon": 5.7,
+   "world": 6.0,
+   "panel": 6.3
+  },
+  "total": 22.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The nearly horizontal throwing arm and tiny boulder make the catapult look like a wooden scaffold, so raise the arm diagonally and enlarge the grey boulder to match the icon's unmistakable silhouette.",
+   "The throwing arm and boulder blend into the gold-heavy wooden frame, so raise and lengthen the arm and enlarge the grey boulder to create the icon's unmistakable silhouette.",
+   "The tiny boulder and short throwing arm disappear into the busy wooden frame, so enlarge the boulder and raise the arm diagonally above the frame to match the icon's unmistakable silhouette."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Bloom1": {
+  "mean": {
+   "reads": 5.3,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 6.0
+  },
+  "total": 22.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The bloom reads as a pink ball rather than a venom-spitting flower, so give it the icon\u2019s deep-purple ribbed silhouette, prominent sideways nozzle and oversized luminous green venom drop.",
+   "The bloom reads as a pink ball instead of a venom-spitting flower, so enlarge its purple head and give it a prominent sideways snout with a bright lime-green venom drop.",
+   "The flower looks like a pink ball instead of a venom-spitting bloom; enlarge the purple bud, give it a pronounced sideways nozzle and add a large glowing lime-green venom drop."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Bloom3": {
+  "mean": {
+   "reads": 5.7,
+   "icon": 3.7,
+   "world": 6.0,
+   "panel": 5.7
+  },
+  "total": 21.1,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The model looks like a decorative pink flower rather than a venom spitter, so replace the open blossoms with one oversized purple bulb with a pronounced nozzle and a luminous green venom drop matching the icon.",
+   "The open pink flowers look like decorative garden blooms, so replace them with one oversized deep-purple bulb with a pronounced spitting nozzle and a luminous green venom drop matching the icon.",
+   "The open pink flowers look ornamental rather than poisonous, so replace the main bloom with the icon's oversized purple bulb, puckered nozzle and unmistakable lime-green venom droplet."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Sower1": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 5.7,
+   "world": 6.0,
+   "panel": 6.7
+  },
+  "total": 22.4,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The tiny thorn-filled scoop blends into the foliage and leaves the defender looking like a barrel, so enlarge the scoop and give its bright green spikes a bold, unmistakable silhouette.",
+   "The tiny upright launcher reads as a decorative barrel, so enlarge the diagonal throwing arm and scoop and give the green thorn balls a bold, unmistakable silhouette matching the icon.",
+   "The throwing arm and thorn ammunition merge into a tiny orange-green clump, so enlarge the loaded scoop and extend it sideways to give the machine an unmistakable catapult silhouette."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Sower3": {
+  "mean": {
+   "reads": 5.0,
+   "icon": 6.7,
+   "world": 6.0,
+   "panel": 6.0
+  },
+  "total": 23.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The thorn ammunition blends into the surrounding foliage, making the launcher look like a decorative planter; enlarge the thorn balls and give them darker green bodies with bold, bright spikes.",
+   "The thorn ammunition blends into the surrounding foliage, making the defender look like a potted plant; enlarge the spiked balls and give them a darker green body with bright, sharply defined yellow spikes.",
+   "The throwing arm disappears into the cluttered wooden base, so lengthen it and raise the thorn-filled scoop to create an unmistakable catapult silhouette."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Prism1": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 4.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 21.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The small crystal on a bulky pedestal loses the icon's distinctive silhouette, so enlarge the faceted crystal, shorten the base and add the prominent gold mounting ring.",
+   "The undersized crystal and missing gold orbit ring make the defender look like a glowing furnace; enlarge the faceted crystal and mount it in the icon's distinctive gold ring.",
+   "The tiny yellow crystal on a bulky orange pedestal loses the icon\u2019s distinctive silhouette, so enlarge the faceted crystal, shorten the base and add the prominent gold mounting ring."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Prism3": {
+  "mean": {
+   "reads": 5.0,
+   "icon": 4.0,
+   "world": 6.0,
+   "panel": 5.3
+  },
+  "total": 20.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The oversized masonry base makes the tiny golden crystal look like a decorative rooftop, so halve the base height and enlarge the faceted white-gold prism and its circular brass frame to match the icon.",
+   "The oversized masonry base makes the defender look like a little building, so shorten it and enlarge the faceted crystal and circular gold frame to match the icon's unmistakable silhouette.",
+   "The defining crystal and gold ring collapse into a bright yellow jumble, so enlarge the faceted crystal, simplify the mounting ring and reduce the glow to restore the icon's distinctive silhouette."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Gale1": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 20.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The totem reads as a cluttered brown-and-gold ornament, so enlarge its carved face and give it one bold, unmistakable turquoise wind curl like the icon.",
+   "The totem's face and wind curls dissolve into a busy bronze blur at phone size, so enlarge the carved head and give it bold cream features and a thick turquoise gust silhouette.",
+   "The totem's tiny, cluttered silhouette loses its blowing face against the bright paving, so enlarge the carved head and give it one bold turquoise wind curl that reads instantly at phone size."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Gale3": {
+  "mean": {
+   "reads": 4.7,
+   "icon": 5.7,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 21.4,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The totem's face disappears into a busy jumble of gold and wind effects at phone size; enlarge the carved head, exaggerate its cream cheeks and blowing mouth, and simplify the surrounding wind ribbons.",
+   "The totem's face disappears into a jumble of gold and wind ribbons at phone size, so enlarge the carved head, exaggerate its blowing mouth and simplify the surrounding swirls.",
+   "The totem's face and blowing mouth disappear into a clutter of tiny details at phone size, so enlarge the carved head and give it one bold, unmistakable turquoise gust."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Hive1": {
+  "mean": {
+   "reads": 4.7,
+   "icon": 6.7,
+   "world": 5.7,
+   "panel": 6.0
+  },
+  "total": 23.1,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The hive blends into the pale paving and its hornets are barely visible, so enlarge the nest, deepen its amber shadows and give two oversized striped hornets clear silhouettes against the grass.",
+   "The hornets are nearly invisible at phone size, so add two oversized, clearly striped golden hornets hovering against the darker background beside the hive.",
+   "The hive is a tiny, overbright blob against the pale paving, so enlarge it, deepen its amber shadows and make the striped hornets clearly visible."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Hive3": {
+  "mean": {
+   "reads": 4.3,
+   "icon": 7.0,
+   "world": 5.7,
+   "panel": 5.7
+  },
+  "total": 22.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold yellow-and-dark-brown stripes with clear silhouettes around the hive.",
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold black-and-gold stripes and clearly separated wings that remain readable at phone size.",
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold yellow-and-black stripes with distinct dark outlines."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Guard1": {
+  "mean": {
+   "reads": 4.7,
+   "icon": 6.3,
+   "world": 5.3,
+   "panel": 4.3
+  },
+  "total": 20.6,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The Guard Post reads as a tiny red hut because its shield and spears disappear at phone size; enlarge the model by 30% and exaggerate the bright shield and spear silhouettes.",
+   "The Guard Post reads as a tiny red hut beside the hero, so enlarge it by 30% and exaggerate the icon\u2019s round shield, paired spears and red pennant to make its military role instantly recognizable.",
+   "The Guard Post is too small to distinguish its shield, spears and doorway at phone size, so enlarge the model by 40% and exaggerate those defining features."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Guard3": {
+  "mean": {
+   "reads": 5.7,
+   "icon": 8.0,
+   "world": 5.7,
+   "panel": 4.3
+  },
+  "total": 23.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The Guard Post's excessively bright orange highlights blur its wooden structure and shield together, so deepen the timber shadows and reserve bright gold for the shield rim and roof trim.",
+   "The guard post blends into the orange guards and hero, so darken its timber, simplify the gold detailing and give the red roof and shield stronger silhouettes.",
+   "The guard post dissolves into a noisy orange blur at phone size; simplify the timber details, darken the wooden supports and enlarge the red-and-white shield to create a clear silhouette."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Ranger1": {
+  "mean": {
+   "reads": 5.7,
+   "icon": 7.7,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 24.4,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The tiny archer disappears into the orange timber, making the defender look like scenery; enlarge the archer, brighten its green hood and give the bow a clear silhouette against a darker interior.",
+   "The archer disappears into the orange timber at phone size, so enlarge the ranger, brighten the green hood and give the bow a clear silhouette against a darker interior.",
+   "The tiny archer disappears into the orange timber, making the defender look like an ordinary watchtower; enlarge the archer and give its green hood and bow stronger contrast against a darker interior."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Ranger3": {
+  "mean": {
+   "reads": 5.0,
+   "icon": 3.0,
+   "world": 6.0,
+   "panel": 5.7
+  },
+  "total": 19.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The round stone turret looks nothing like the wooden Ranger icon, so restore its square timber frame, orange pitched roof and clearly visible green-hooded archer.",
+   "The round stone turret looks like a decorative castle tower instead of the icon's wooden archer outpost, so give it a square timber frame, a red-orange pitched roof and a clearly visible green-hooded archer with a bow.",
+   "The round stone turret looks like a castle instead of the icon\u2019s wooden archer tower; restore the square timber frame, orange pitched roof, front ladder and clearly visible green-hooded archer."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Flame1": {
+  "mean": {
+   "reads": 7.0,
+   "icon": 7.7,
+   "world": 6.3,
+   "panel": 6.0
+  },
+  "total": 27.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The muzzle reads as a glowing orange hole instead of a fire cannon, so enlarge the opening and give it a bold yellow flame silhouette inside a dark bronze rim.",
+   "The glowing muzzle reads as a bright orange dot rather than fire at phone size, so enlarge the barrel opening and give it a bold, unmistakable yellow-orange flame silhouette.",
+   "The cannon's fiery muzzle reads as a tiny white glow rather than a flame, so enlarge the barrel opening and give it a bold orange flame silhouette against a dark red interior."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Flame3": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 6.0
+  },
+  "total": 23.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The three bright orange barrels merge into a shiny cluster that loses the icon's distinctive cannon silhouette; enlarge the main barrel, darken its iron body and retain a thick bronze rim around a clearly glowing flame.",
+   "The three small, uniformly orange barrels lose the icon's distinctive cannon silhouette; enlarge the main barrel, darken its metal body and give it a bold gold rim with a blazing fire core.",
+   "The three small golden barrels blur into a bright cluster, so enlarge the main barrel, darken its body and give it a bold brass rim with a clearly visible flame like the icon."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Frost1": {
+  "mean": {
+   "reads": 6.7,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 6.0
+  },
+  "total": 23.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The ice crystal looks like a tiny blue spike on an oversized brown pedestal, so double its width and lower the base to match the icon\u2019s dominant faceted ice silhouette.",
+   "The undersized ice shard makes the defender look like a stone pillar, so double the crystal\u2019s width and height, shorten the pedestal and add bold blue facets and hanging icicles to match the icon.",
+   "The tiny ice crystal atop a tall brown pedestal reverses the icon's proportions, so double the crystal's width and shorten the pedestal until the faceted blue ice dominates the silhouette."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Frost3": {
+  "mean": {
+   "reads": 5.3,
+   "icon": 4.0,
+   "world": 6.0,
+   "panel": 6.0
+  },
+  "total": 21.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The ice crystal looks like a hollow ring of shards instead of the icon\u2019s solid pointed crystal, so replace it with one oversized, sharply faceted cyan crystal with bright icy highlights.",
+   "The ice looks like a hollow ring of shards instead of the icon\u2019s unmistakable solid crystal; replace it with one oversized, pointed cyan crystal with broad painted facets and bright icy highlights.",
+   "The hollow ring of ice shards reads as a magical portal instead of the icon's solid frost crystal, so replace it with one oversized, sharply faceted cyan crystal with bright icy edges."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Storm1": {
+  "mean": {
+   "reads": 3.0,
+   "icon": 2.0,
+   "world": 4.7,
+   "panel": 6.3
+  },
+  "total": 16.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The squat, pale stone mound looks like scenery, so give it the icon's tall dark tapered silhouette, bold gold trim and unmistakable glowing purple lightning orb.",
+   "The squat brown stone mound lacks the icon\u2019s unmistakable glowing purple lightning orb, so give it a taller tapered silhouette crowned by an oversized violet sphere with bright electric arcs.",
+   "The squat, pale crystal looks like a decorative rock instead of the icon\u2019s lightning tower, so give it a tall tapered brown stone shaft with bold gold trim and a large glowing purple orb crackling with lightning."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Storm3": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 5.7,
+   "world": 7.0,
+   "panel": 6.3
+  },
+  "total": 25.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The small, pale orb lacks the icon\u2019s unmistakable lightning silhouette, so enlarge it, deepen the violet and add bold, branching electric arcs visible at phone size.",
+   "The small pale orb lacks the icon\u2019s unmistakable lightning silhouette, so enlarge it, deepen its violet colour and add bold branching electric arcs visible at phone size.",
+   "The tiny pale orb and missing lightning make the tower look like a decorative pillar, so double the orb's size, deepen its purple and add bold violet lightning arcs matching the icon."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Ballista1": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 6.0
+  },
+  "total": 21.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The bow and bolt disappear into a cluttered orange silhouette, so widen the curved bow, enlarge the gold arrowhead and darken the wooden stand to make the crossbow instantly recognizable.",
+   "The bow and bolt disappear into the busy scenery, leaving a wooden stump silhouette, so enlarge the curved bow arms and give the oversized bolt a bright gold tip with strong dark edging.",
+   "The bow and bolt disappear into a cluttered brown silhouette, so enlarge the bow arms, thicken the gold fittings and give the arrowhead a bright, unmistakable profile."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Ballista3": {
+  "mean": {
+   "reads": 3.3,
+   "icon": 3.0,
+   "world": 5.3,
+   "panel": 6.0
+  },
+  "total": 17.6,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The oversized stone pedestal overwhelms the tiny crossbow, so shrink the pedestal and enlarge the sweeping wooden bow, gold fittings and prominent arrowhead to match the icon.",
+   "The oversized red-and-cream stone base makes the Ballista look like a turret, so shrink the base and enlarge the sweeping wooden bow, gold fittings and prominent arrowhead to match the icon.",
+   "The oversized red-and-white stone pedestal overwhelms the tiny crossbow, so shrink the pedestal and double the width of the curved wooden bow with chunky gold fittings and a prominent arrowhead matching the icon."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Well2": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 5.3,
+   "world": 6.3,
+   "panel": 5.0
+  },
+  "total": 22.6,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The well looks like ordinary scenery because its mana pool is almost black; make the entire water surface glow saturated violet with bright lavender swirls and reflected light on the stone rim.",
+   "The well looks like an ordinary red-roofed garden well because its violet mana is almost invisible; enlarge the exposed pool and give it a vivid purple swirl with bright floating sparks matching the icon.",
+   "The well looks like an ordinary red-roofed village well because its mana pool appears nearly black, so fill the opening with bright swirling violet mana and add a few large glowing purple motes to match the icon."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Drum2": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 4.3,
+   "world": 5.0,
+   "panel": 5.7
+  },
+  "total": 19.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The drum reads as a boxy wooden crate at phone size, so enlarge its round cream drumhead, exaggerate the crossed mallets and raise the red flag to match the icon's unmistakable silhouette.",
+   "The drum reads as a cluttered wooden crate, so enlarge the round cream drumhead, simplify the supports and give it unmistakable crossed mallets and a bold red flag.",
+   "The drum reads as a cluttered wooden crate at phone size, so enlarge its round cream drumhead, simplify the frame and make the crossed mallets and red flag unmistakable."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Catapult2": {
+  "mean": {
+   "reads": 4.3,
+   "icon": 4.7,
+   "world": 5.3,
+   "panel": 5.3
+  },
+  "total": 19.6,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The short throwing arm and tiny pale boulder make the catapult look like a wooden cart, so extend the arm upward and give it an oversized grey boulder in a gold-rimmed cup like the icon.",
+   "The short throwing arm and pale boulder merge into the cluttered wooden frame, so extend the arm upward and give it a larger, dark grey boulder that creates the icon\u2019s unmistakable silhouette.",
+   "The squat orange frame and tiny pale boulder make the catapult look like a pile of supplies; raise and lengthen the throwing arm, enlarge the grey boulder and darken the timber to match the icon."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Bloom2": {
+  "mean": {
+   "reads": 5.0,
+   "icon": 5.3,
+   "world": 6.0,
+   "panel": 5.7
+  },
+  "total": 22.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The two busy pink flower heads lose the icon\u2019s distinctive purple silhouette and dripping venom, so enlarge the main bud, deepen its purple and give it a clearly visible lime-green droplet.",
+   "The two busy pink flower heads lose the icon\u2019s distinctive purple venom-spitting silhouette, so enlarge the main bulb, deepen its purple and give it a clearly protruding nozzle with a bright lime-green droplet.",
+   "The two small, mottled pink blooms lose the icon\u2019s unmistakable silhouette, so enlarge the dominant purple bulb and give it a clearly projecting snout with a bright lime-green venom drop."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Sower2": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 6.0,
+   "world": 5.7,
+   "panel": 5.3
+  },
+  "total": 21.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The Thorn Sower reads as a tiny golden pile of foliage beside the hero; enlarge its wooden throwing arm and bowl, simplify the base and make the green spiked ammunition much more prominent.",
+   "The throwing arm disappears into the busy barrel silhouette, making the defender look like a decorative stump; extend the arm diagonally sideways and enlarge the green thorn balls so the catapult reads instantly.",
+   "The throwing arm and thorn ammunition merge into a tiny brown-green cluster, so enlarge the spiked balls and extend the arm sideways to give the catapult an unmistakable silhouette."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Prism2": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 5.3,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 22.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The glowing orange stand blends into the crystal and nearby sunlit stonework, so darken the wooden base and bronze supports and reserve the brightest yellow-white highlights for the crystal.",
+   "The oversized masonry base makes the Sun Prism look like a glowing furnace, so shrink the base and enlarge the faceted crystal and circular gold mounting ring to match the icon.",
+   "The oversized glowing pedestal makes the defender look like a golden building, so shorten and darken the base and enlarge the pale faceted crystal inside a clearly visible gold ring."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Gale2": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 5.3,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 20.3,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The totem reads as a cluttered orange stack at phone size, so enlarge its carved face and simplify the gold fittings around one bold turquoise wind curl.",
+   "The totem's face disappears into a clutter of tiny gold and brown details, so enlarge the head, exaggerate the cream moustache and blowing mouth, and simplify the wind into one bold turquoise curl.",
+   "The carved face disappears into a busy orange-brown silhouette, so enlarge the head and exaggerate the cream moustache and bright turquoise wind curls to make its wind-blowing power instantly recognizable."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Hive2": {
+  "mean": {
+   "reads": 4.3,
+   "icon": 6.3,
+   "world": 5.3,
+   "panel": 5.7
+  },
+  "total": 21.6,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The hornets disappear into the busy scenery, so enlarge them and give them bold black-and-gold stripes and a clearly spaced flight formation around the hive.",
+   "The hornets disappear into the busy scenery, leaving the hive looking like a wooden lantern; enlarge the hornets and give them bold yellow-and-black stripes and distinct pale wings.",
+   "The hive and hornets merge into a tiny orange blur, so enlarge the cream-striped hive, deepen its dark entrance and give the hornets distinct silhouettes against the surroundings."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Guard2": {
+  "mean": {
+   "reads": 5.7,
+   "icon": 6.7,
+   "world": 6.0,
+   "panel": 4.3
+  },
+  "total": 22.7,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The Guard Post reads as a tiny red-roofed hut because its signature shield and spears disappear at phone size, so enlarge the shield and give both spears bold silhouettes extending beyond the roofline.",
+   "The Guard Post blends into the orange hero and nearby tree, so give it a larger, cleaner red roof silhouette with a dark outline and a prominent red-and-white shield.",
+   "The Guard Post blends into the orange hero and guards, so enlarge its red roof and give the wooden walls deeper shadows to create a distinct silhouette."
+  ],
+  "frame_time": "2026-12-20 12:52"
+ },
+ "Ranger2": {
+  "mean": {
+   "reads": 5.0,
+   "icon": 3.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 19.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The tall stone cylinder makes the Ranger look like a generic castle turret; replace it with the icon's chunky timber legs, front ladder and clearly visible green-hooded archer.",
+   "The Ranger looks like a generic stone lookout rather than the wooden archer tower on its icon; replace the stone cylinder with chunky timber supports, a front ladder and a clearly visible green-hooded archer.",
+   "The round stone turret loses the icon\u2019s distinctive wooden archer silhouette, so replace it with a square timber platform, chunky supports, a pitched orange roof and a clearly visible green-hooded archer."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Flame2": {
+  "mean": {
+   "reads": 6.0,
+   "icon": 6.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 23.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The barrel blends into the orange-gold carriage, so darken it to charcoal bronze like the icon and reserve the brightest orange for the flaming muzzle.",
+   "The cannon blends into a cluttered mass of orange and gold, so darken the barrel and wooden supports and enlarge the glowing muzzle to match the icon\u2019s unmistakable silhouette.",
+   "The cannon reads as a shiny orange lump because the barrel blends into its supports, so enlarge the barrel, darken it to charcoal bronze and frame a bright yellow flame with a bold gold muzzle."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Frost2": {
+  "mean": {
+   "reads": 7.0,
+   "icon": 6.7,
+   "world": 6.0,
+   "panel": 4.3
+  },
+  "total": 24.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The panel's tiny, low-contrast description is nearly illegible on a phone; replace it with larger, bright white text and a shorter explanation of the slowing effect.",
+   "The squat cluster of icy spikes loses the icon\u2019s distinctive silhouette; replace it with one much taller, broad-faceted blue crystal and keep the smaller shards close to the base.",
+   "The upgrade descriptions are nearly illegible on a phone, so replace the tiny muted text with larger, high-contrast phrases that explain each upgrade at a glance."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Storm2": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 3.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 18.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The tiny copper tip looks like an antenna instead of a lightning weapon, so replace it with an oversized glowing violet orb cradled in gold claws and surrounded by bright lightning arcs matching the icon.",
+   "The tiny brown-and-gold tip loses the icon's defining lightning orb, so replace it with a large, luminous violet sphere cradled in gold claws and surrounded by bold electric arcs.",
+   "The tiny brown finial makes the defender look like an ordinary monument, so replace it with an oversized luminous violet orb cradled in gold prongs and surrounded by bold white-purple lightning arcs matching the icon."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ },
+ "Ballista2": {
+  "mean": {
+   "reads": 4.0,
+   "icon": 5.0,
+   "world": 6.0,
+   "panel": 5.0
+  },
+  "total": 20.0,
+  "judge": [
+   "gpt-6.3-astra"
+  ],
+  "effort": "medium",
+  "flaws": [
+   "The bow and bolt disappear into a cluttered orange silhouette, so widen the bow, enlarge the gold arrowhead and darken the wooden stand to make the crossbow instantly recognizable.",
+   "The crossbow disappears into a cluttered orange silhouette, so enlarge the bow arms and bolt, darken the wood, and restore the icon\u2019s distinct gold fittings and teal banner.",
+   "The bow and bolt blend into a cluttered orange silhouette, so enlarge the curved wooden arms and give the central bolt a bold, pale arrowhead that reads instantly at phone size."
+  ],
+  "frame_time": "2026-12-20 10:33"
+ }
+}

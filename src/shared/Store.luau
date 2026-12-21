@@ -122,10 +122,10 @@ Store.SkinOrder = { "CapeGreen", "RangerForest", "CapeRed", "CapeNight", "Ranger
 -- the raid's weekly track (shared/Raid Milestones): earned only, never sold. Colour capes on the cape model until
 -- their painted raid capes are made (raid art list, docs/raid.md).
 Store.Skins.CapeRaid = { Target = "Cape", Name = "Raider's Cape", Tier = "Rare", Price = 0, NotForSale = true,
-	Source = "Win the Raid of the Week in 4 different weeks",
+	Source = "Win the Raid of the Week in 4 different weeks", Picture = "cape_raid",
 	Primary = Color3.fromRGB(150, 40, 40), Accent = Color3.fromRGB(255, 205, 90) }
 Store.Skins.CapeRaidLegend = { Target = "Cape", Name = "Raid Legend Cape", Tier = "Rare", Price = 0, NotForSale = true,
-	Source = "Win the Raid of the Week in 12 different weeks",
+	Source = "Win the Raid of the Week in 12 different weeks", Picture = "cape_raid_legend",
 	Primary = Color3.fromRGB(30, 30, 40), Accent = Color3.fromRGB(255, 205, 90) }
 table.insert(Store.SkinOrder, "CapeRaid")
 table.insert(Store.SkinOrder, "CapeRaidLegend")
@@ -168,6 +168,9 @@ Store.SkinThemes = {
 for _, theme in { "frostfall", "scrapworks" } do
 	local t = Store.SkinThemes[theme]
 	for _, target in Config.TowerOrder do
+		if Config.Towers[target].StandIn then
+			continue -- (no themed skin for a defender whose own look is not made yet)
+		end
 		local id = target .. t.Name
 		Store.Skins[id] = { Target = target, Theme = theme, Name = t.Name .. " " .. Config.Towers[target].DisplayName,
 			Tier = "Epic", Price = 0, Robux = Store.ThemeSkinRobux, Product = "Skin" .. id, TokenPrice = Store.ThemeTokens.Price,

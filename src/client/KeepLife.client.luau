@@ -3,6 +3,7 @@
 --  * the Beacon Tower's crystal turns slowly and breathes up and down
 --  * a slow violet swirl turns inside the portal, over the picture of the picked map
 --  * a station's rune ring glows softly only while you stand near it
+--  * the blacksmith (HubLayout.Smith) turns to you while you stand near him, then back to the plaza
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
@@ -10,6 +11,9 @@ local player = Players.LocalPlayer
 local CRYSTAL = "c_150_90_255" -- the crystal, its own part in the keep_beacon model (bright violet: drawn as glowing Neon)
 local crystal, home, swirl, t = nil, nil, nil, 0
 local runes = {}
+-- the smith turns at most SMITH_TURN degrees from his home facing, to a player within SMITH_NEAR studs
+local SMITH_NEAR, SMITH_TURN = 16, 70
+local smith, smithHome, smithYaw, smithAxis = nil, nil, 0, nil
 
 local function scan()
 	local hub = workspace:FindFirstChild("Outpost")
@@ -18,7 +22,10 @@ local function scan()
 	end
 	runes = {}
 	for _, d in hub:GetDescendants() do
-		if d:IsA("BasePart") and d.Name == CRYSTAL and not crystal then
+		if d:IsA("Model") and d.Name == "keep_smith" and d ~= smith then
+			smith, smithHome, smithYaw = d, d:GetPivot(), 0
+			smithAxis = d:GetBoundingBox().Position -- (he turns on the spot, round his own middle, not his pivot)
+		elseif d:IsA("BasePart") and d.Name == CRYSTAL and not crystal then
 			crystal, home = d, d.CFrame
 		elseif d:IsA("BasePart") and d.Name == "Runes" then
 			table.insert(runes, d)
@@ -68,6 +75,25 @@ RunService.RenderStepped:Connect(function(dt)
 		swirl.Rotation = (t * 24) % 360 -- one turn every 15 s
 	end
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if smith and smith.Parent and smithHome then
+		-- the angle to you, measured from his home facing, limited; eased with 1 - exp(-k dt) (no linear turn)
+		local target = 0
+		if root then
+			local to = Vector3.new(root.Position.X - smithAxis.X, 0, root.Position.Z - smithAxis.Z)
+			if to.Magnitude < SMITH_NEAR and to.Magnitude > 0.5 then
+				local look = smithHome.LookVector
+				local yaw = math.atan2(-(look.X * to.Z - look.Z * to.X), look.X * to.X + look.Z * to.Z)
+				target = math.clamp(yaw, -math.rad(SMITH_TURN), math.rad(SMITH_TURN))
+			end
+		end
+		local step = (target - smithYaw) * (1 - math.exp(-4 * dt))
+		if math.abs(step) > 1e-4 then
+			smithYaw += step
+			smith:PivotTo(CFrame.new(smithAxis) * CFrame.Angles(0, smithYaw, 0) * CFrame.new(-smithAxis) * smithHome)
+		end
+	elseif smith and not smith.Parent then
+		smith = nil
+	end
 	for _, r in runes do
 		if r.Parent then
 			local near = root and (Vector3.new(root.Position.X, 0, root.Position.Z) - Vector3.new(r.Position.X, 0, r.Position.Z)).Magnitude < 9

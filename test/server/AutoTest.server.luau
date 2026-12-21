@@ -1784,11 +1784,13 @@ step("second road: the north pass", function()
 	endBossRun()
 	assert(ok, err)
 	-- a wave with a Road = 2 group: both roads at once
+	-- (set before the run starts: a run copies its waves when it begins, with the difficulty's twists, since v101)
+	local stormWaves = Config.Maps.StormspireCliffs.Waves
+	local saved = stormWaves[1]
+	stormWaves[1] = { Title = "Test: both roads", { Enemy = "Goblin", Count = 3, Gap = 0.4 },
+		{ Enemy = "Goblin", Count = 3, Gap = 0.4, Road = 2 } }
 	EnemyService = bossRun("StormspireCliffs")
-	local saved = Config.Waves[1]
 	ok, err = pcall(function()
-		Config.Waves[1] = { Title = "Test: both roads", { Enemy = "Goblin", Count = 3, Gap = 0.4 },
-			{ Enemy = "Goblin", Count = 3, Gap = 0.4, Road = 2 } }
 		Clock.scale = 8
 		assert(waitFor(15, function()
 			return State.Get("State") == "Wave"
@@ -1804,7 +1806,7 @@ step("second road: the north pass", function()
 		end), "the wave did not use both roads")
 		log("wave on two roads: cliff road", roads[1], "north pass", roads[2])
 	end)
-	Config.Waves[1] = saved
+	stormWaves[1] = saved
 	endBossRun()
 	assert(ok, err)
 end)

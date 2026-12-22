@@ -505,47 +505,73 @@ local function runGame(myRun)
 		if captainBody and wave >= Config.Captain.FromWave and not hasBoss then
 			task.spawn(spawnCaptain, myRun, captainBody, healthMultiplier, wave)
 		end
+		-- the groups of each road come one after another; the roads run at the same time (a map with a second road,
+		-- Config.Maps Branches: a group with Road = 2 comes down it while road 1's groups come down road 1)
+		local lanes = {}
 		for _, group in ipairs(waveInfo) do
-			local enemyStats = Config.Enemies[group.Enemy]
-			if enemyStats.Boss then
-				State.Set("BossAlert", (State.Get("BossAlert") or 0) + 1)
-				Sound.Play("BossRoar") -- (heard by everybody, with the warning)
-				notify("The " .. enemyStats.DisplayName .. " is coming! Protect the portal!", Color3.fromRGB(220, 120, 255))
-				-- what it carries, and how close each player is to it (Config.BossRewards)
-				local reward = Config.BossRewards[group.Enemy]
-				if reward then
-					local weapon = Items.WeaponTypes[reward.Item]
-					for _, p in Players:GetPlayers() do
-						local first = not p:GetAttribute("BossFirst_" .. group.Enemy)
-						local they, them = reward.They or "He", reward.Them or "him"
-						Remotes.Notify:FireClient(p, first and (they .. " carries the " .. weapon.Name .. ". Beat " .. them .. " to take it")
-							or string.format("%s carries the %s · your meter %d/%d", they, weapon.Name,
-								p:GetAttribute("BossMeter_" .. group.Enemy) or 0, reward.Meter), Color3.fromRGB(255, 200, 90))
+			local road = math.clamp(group.Road or 1, 1, EnemyService.RoadCount())
+			lanes[road] = lanes[road] or {}
+			table.insert(lanes[road], group)
+		end
+		local names = mapInfo.RoadNames
+		if lanes[2] and names and names[2] then
+			notify(lanes[1] and ("They come down " .. names[1] .. " and " .. names[2] .. "!")
+				or ("They come down " .. names[2] .. "!"), Color3.fromRGB(255, 200, 90))
+		end
+		local lanesLeft = 0
+		for road, groups in lanes do
+			lanesLeft += 1
+			task.spawn(function()
+				for _, group in groups do
+					local enemyStats = Config.Enemies[group.Enemy]
+					if enemyStats.Boss then
+						State.Set("BossAlert", (State.Get("BossAlert") or 0) + 1)
+						Sound.Play("BossRoar") -- (heard by everybody, with the warning)
+						notify("The " .. enemyStats.DisplayName .. " is coming! Protect the portal!", Color3.fromRGB(220, 120, 255))
+						-- what it carries, and how close each player is to it (Config.BossRewards)
+						local reward = Config.BossRewards[group.Enemy]
+						if reward then
+							local weapon = Items.WeaponTypes[reward.Item]
+							for _, p in Players:GetPlayers() do
+								local first = not p:GetAttribute("BossFirst_" .. group.Enemy)
+								local they, them = reward.They or "He", reward.Them or "him"
+								Remotes.Notify:FireClient(p, first and (they .. " carries the " .. weapon.Name .. ". Beat " .. them .. " to take it")
+									or string.format("%s carries the %s · your meter %d/%d", they, weapon.Name,
+										p:GetAttribute("BossMeter_" .. group.Enemy) or 0, reward.Meter), Color3.fromRGB(255, 200, 90))
+							end
+						end
+					elseif enemyStats.Loot then
+						notify("A Loot Goblin appeared! Catch it for gems!", Color3.fromRGB(255, 210, 60))
+					elseif group.Ambush then
+						notify("Ambush! " .. enemyStats.DisplayName .. "s jump out halfway down the road", Color3.fromRGB(255, 150, 90))
+					elseif group.Guest and not group.Affix then
+						notify(enemyStats.DisplayName .. "s from another land join the wave!", Color3.fromRGB(255, 190, 120))
+					end
+					if group.Delay then
+						Clock.Wait(group.Delay)
+					end
+					for n = 1, group.Count do
+						if myRun ~= runId or isOver() then
+							return
+						end
+						local elite = group.EliteEvery and n % group.EliteEvery == 0
+						local spawned = EnemyService.Spawn(group.Enemy, healthMultiplier,
+							group.StartCorner and EnemyService.CornerDistance(group.StartCorner, road) or nil, elite and eliteMods or mods, road)
+						spawned.speedMult = Config.WeeklyEvent().Speed or 1
+						if group.Raid then
+							RaidService.BossSpawned(spawned)
+						end
+						RescueService.Spawned(spawned)
+						Clock.Wait(group.Gap)
 					end
 				end
-			elseif enemyStats.Loot then
-				notify("A Loot Goblin appeared! Catch it for gems!", Color3.fromRGB(255, 210, 60))
-			elseif group.Ambush then
-				notify("Ambush! " .. enemyStats.DisplayName .. "s jump out halfway down the road", Color3.fromRGB(255, 150, 90))
-			elseif group.Guest and not group.Affix then
-				notify(enemyStats.DisplayName .. "s from another land join the wave!", Color3.fromRGB(255, 190, 120))
-			end
-			if group.Delay then
-				Clock.Wait(group.Delay)
-			end
-			for n = 1, group.Count do
-				if myRun ~= runId or isOver() then
-					return
-				end
-				local elite = group.EliteEvery and n % group.EliteEvery == 0
-				local spawned = EnemyService.Spawn(group.Enemy, healthMultiplier,
-					group.StartCorner and EnemyService.CornerDistance(group.StartCorner) or nil, elite and eliteMods or mods)
-				spawned.speedMult = Config.WeeklyEvent().Speed or 1
-				if group.Raid then
-					RaidService.BossSpawned(spawned)
-				end
-				RescueService.Spawned(spawned)
-				Clock.Wait(group.Gap)
+				lanesLeft -= 1
+			end)
+		end
+		while lanesLeft > 0 do
+			task.wait(0.2)
+			if myRun ~= runId or isOver() then
+				return
 			end
 		end
 		-- wait until every goblin of this wave is gone, or Start wave calls the next one on top (not after the last)

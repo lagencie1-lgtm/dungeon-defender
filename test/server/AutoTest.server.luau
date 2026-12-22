@@ -9,6 +9,11 @@ local function log(...)
 end
 
 local function step(name, fn)
+	-- (a focused run: ReplicatedStorage's AutoTestOnly attribute lists the steps to run, separated by "|")
+	local only = game:GetService("ReplicatedStorage"):GetAttribute("AutoTestOnly")
+	if only and not table.find(string.split(only, "|"), name) then
+		return true
+	end
 	local ok, err = pcall(fn)
 	log(name, ok and "OK" or ("FAILED: " .. tostring(err)))
 	return ok
@@ -1690,6 +1695,118 @@ step("flyers, veiled monsters and the Hex Lantern", function()
 		task.wait(0.2)
 		assert(far.shown, "a hero's hit doesn't show a veiled monster")
 	end)
+	endBossRun()
+	assert(ok, err)
+end)
+
+-- a second road (2026-12-18, blind check point 6): Stormspire Cliffs' North Pass comes from its own camp and joins
+-- the cliff road. Its pieces and camp are built, an enemy on it walks on onto the cliff road at the join, a
+-- barricade on the pass stops only the pass, one on the shared stretch stops both roads, defenders aim at whoever is
+-- closest to the portal on either road, and a wave sends its Road = 2 groups down the pass at the same time
+step("second road: the north pass", function()
+	local EnemyService = bossRun("StormspireCliffs")
+	local Ground = require(game:GetService("ReplicatedStorage").Shared.Ground)
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if root then
+		root.CFrame = CFrame.new(Config.SpawnPoint + Vector3.new(0, 8, 0)) -- (away from the goblins below: no hero hits)
+	end
+	local ok, err = pcall(function()
+		assert(EnemyService.RoadCount() == 2 and #Config.Paths == 2 and #Config.Roads == 2, "the cliffs don't have two roads")
+		local pieces = workspace.Map:FindFirstChild("Path")
+		assert(pieces and pieces:FindFirstChild("Road2Segment1"), "the north pass has no road pieces")
+		local glows = 0
+		for _, c in workspace.Map:GetChildren() do
+			if c.Name == "GateGlow" then
+				glows += 1
+			end
+		end
+		assert(glows >= 2, "one camp only (" .. glows .. " gate lights)")
+		-- the pass is laid as road: the same height as a flat stretch of the cliff road
+		local pass = (Ground.At(18, -40))
+		local cliff = (Ground.At(-70, -62))
+		log("road height: pass", string.format("%.2f", pass), "cliff road", string.format("%.2f", cliff))
+		assert(math.abs(pass - cliff) < 0.6, "the north pass is not laid like the cliff road")
+		local join = Config.PathSpot(Vector3.new(18, 0, 4))
+		local joinAt = join.At[2]
+		assert(join.At[1] and joinAt, "the join is not on both roads")
+		-- a tough goblin on the pass walks on onto the cliff road
+		local walker = EnemyService.Spawn("Goblin", 60, joinAt - 6, 2)
+		Clock.scale = 3
+		assert(waitFor(8, function()
+			return walker.distance > joinAt + 6
+		end), "the walker on the pass did not get past the join")
+		local onCliff = Config.RoutePoint(1, join.At[1] + (walker.distance - joinAt))
+		local off = (Vector3.new(walker.position.X, 0, walker.position.Z) - onCliff).Magnitude
+		log("walker past the join by", math.floor(walker.distance - joinAt), "studs,", string.format("%.2f", off), "from the cliff road")
+		assert(off < 1, "the walker left the road at the join")
+		EnemyService.Clear()
+		Clock.scale = 1
+		task.wait(0.3)
+		-- defenders aim at whoever is closest to the portal: the pass goblin (226 studs to go) before the cliff goblin
+		-- further along its own, longer road (250 to go)
+		local a = EnemyService.Spawn("Goblin", 60, joinAt + 10, 2)
+		local b = EnemyService.Spawn("Goblin", 60, join.At[1] - 14, 1)
+		for _, e in { a, b } do
+			e.stats = table.clone(e.stats)
+			e.stats.Speed = 0
+		end
+		task.wait(0.3)
+		local order = EnemyService.InRange(Vector3.new(18, 0, 4), 60)
+		log("aim order:", order[1] == a and "pass goblin first" or "cliff goblin first", "left", EnemyService.Left(a), EnemyService.Left(b))
+		assert(order[1] == a, "defenders don't aim at the goblin closest to the portal across roads")
+		EnemyService.Clear()
+		task.wait(0.3)
+		-- a barricade on the pass stops a goblin on the pass
+		local okPass, whyPass = TowerService.Place(player, "Barricade", Vector3.new(18, 0, -40))
+		assert(okPass, "no barricade on the pass: " .. tostring(whyPass))
+		-- (16 studs before it, like the two at the shared wall: their 60-times hits break a wall in a few seconds, so
+		-- a goblin that starts far back reached its wall only after the others had smashed theirs, 2026-12-18)
+		local passAt = Config.PathSpot(Vector3.new(18, 0, -40)).At[2]
+		local onPass = EnemyService.Spawn("Goblin", 60, passAt - 16, 2)
+		-- and one on the shared stretch stops both roads
+		local shared = Config.PathSpot(Vector3.new(30, 0, 30))
+		local okShared, whyShared = TowerService.Place(player, "Barricade", Vector3.new(30, 0, 30))
+		assert(okShared, "no barricade on the shared stretch: " .. tostring(whyShared))
+		local fromCliff = EnemyService.Spawn("Goblin", 60, shared.At[1] - 16, 1)
+		local fromPass = EnemyService.Spawn("Goblin", 60, shared.At[2] - 22, 2)
+		Clock.scale = 2
+		local held = waitFor(10, function()
+			return onPass.wall ~= nil and fromCliff.wall ~= nil and fromPass.wall ~= nil
+		end)
+		log("barricades: pass goblin held", onPass.wall ~= nil, "at", math.floor(onPass.distance), "; shared wall holds cliff",
+			fromCliff.wall ~= nil, "and pass", fromPass.wall ~= nil, "same wall", fromCliff.wall == fromPass.wall)
+		assert(held, "a barricade did not stop its road")
+		assert(fromCliff.wall == fromPass.wall, "the shared barricade is two walls")
+		assert(onPass.distance < passAt and fromPass.distance < shared.At[2], "a goblin walked through a barricade")
+		EnemyService.Clear()
+		Clock.scale = 1
+	end)
+	endBossRun()
+	assert(ok, err)
+	-- a wave with a Road = 2 group: both roads at once
+	-- (set before the run starts: a run copies its waves when it begins, with the difficulty's twists, since v101)
+	local stormWaves = Config.Maps.StormspireCliffs.Waves
+	local saved = stormWaves[1]
+	stormWaves[1] = { Title = "Test: both roads", { Enemy = "Goblin", Count = 3, Gap = 0.4 },
+		{ Enemy = "Goblin", Count = 3, Gap = 0.4, Road = 2 } }
+	EnemyService = bossRun("StormspireCliffs")
+	ok, err = pcall(function()
+		Clock.scale = 8
+		assert(waitFor(15, function()
+			return State.Get("State") == "Wave"
+		end), "wave 1 never started")
+		Clock.scale = 1
+		local roads = {}
+		assert(waitFor(6, function()
+			roads = {}
+			for _, e in EnemyService.GetActive() do
+				roads[e.route] = (roads[e.route] or 0) + 1
+			end
+			return (roads[1] or 0) >= 1 and (roads[2] or 0) >= 1
+		end), "the wave did not use both roads")
+		log("wave on two roads: cliff road", roads[1], "north pass", roads[2])
+	end)
+	stormWaves[1] = saved
 	endBossRun()
 	assert(ok, err)
 end)

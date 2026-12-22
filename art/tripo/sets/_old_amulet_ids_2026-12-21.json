@@ -1,0 +1,34 @@
+{
+ "gear_amulet_brambleguard": {
+  "paint": "118280841515101",
+  "model": "122616276364632"
+ },
+ "gear_amulet_cinderforge": {
+  "paint": "76828400999769",
+  "model": "125111193633847"
+ },
+ "gear_amulet_rimewarden": {
+  "paint": "94297124080179",
+  "model": "98492611870944"
+ },
+ "gear_amulet_riftkeeper": {
+  "paint": "116659595323590",
+  "model": "133942738096993"
+ },
+ "gear_amulet_hearthwatch": {
+  "paint": "96871863913455",
+  "model": "85608007009320"
+ },
+ "gear_amulet_lanternwood": {
+  "paint": "130934457427297",
+  "model": "89151698658426"
+ },
+ "gear_amulet_moonstone": {
+  "paint": "102587394100945",
+  "model": "88101484812417"
+ },
+ "gear_amulet_suncrest": {
+  "paint": "91037799430149",
+  "model": "109879761549520"
+ }
+}

@@ -415,25 +415,40 @@ function MapBuilder.BuildBattlefield(mapId)
 			CFrame = CFrame.lookAt(mid, Vector3.new(b.X, mid.Y, b.Z)), Transparency = 1, CanQuery = false, Parent = map })
 	end
 
-	-- the path, one piece between each pair of points
+	-- the path, one piece between each pair of points (every road; a second road's pieces are "Road2Segment1"...)
 	local pathFolder = folder("Path", map)
 	local points = Config.Path
-	for i = 1, #points - 1 do
-		local a, b = points[i], points[i + 1]
-		part({
-			Name = "Segment" .. i,
-			Size = Vector3.new(Config.PathWidth, 0.2, (b - a).Magnitude + Config.PathWidth),
-			CFrame = CFrame.lookAt((a + b) / 2, b) + Vector3.new(0, 0.1, 0),
-			Color = crystal and Color3.fromRGB(80, 80, 105) or magma and Color3.fromRGB(95, 70, 60) or Color3.fromRGB(110, 85, 55),
-			Material = magma and Enum.Material.Slate or Enum.Material.Ground,
-			Transparency = terrainLook and 1 or 0,
-			CanCollide = false,
-			Parent = pathFolder,
-		})
+	for r, road in Config.Roads or { points } do
+		for i = 1, #road - 1 do
+			local a, b = road[i], road[i + 1]
+			part({
+				Name = (r > 1 and ("Road" .. r) or "") .. "Segment" .. i,
+				Size = Vector3.new(Config.PathWidth, 0.2, (b - a).Magnitude + Config.PathWidth),
+				CFrame = CFrame.lookAt((a + b) / 2, b) + Vector3.new(0, 0.1, 0),
+				Color = crystal and Color3.fromRGB(80, 80, 105) or magma and Color3.fromRGB(95, 70, 60) or Color3.fromRGB(110, 85, 55),
+				Material = magma and Enum.Material.Slate or Enum.Material.Ground,
+				Transparency = terrainLook and 1 or 0,
+				CanCollide = false,
+				Parent = pathFolder,
+			})
+		end
 	end
 
-	-- where the enemies come from
-	local camp = points[1] + (points[1] - points[2]).Unit * 12
+	-- where the enemies come from: a camp 12 studs behind the start of every road (TerrainBuilder keeps clear of them)
+	local camps = {}
+	for _, road in Config.Roads or { points } do
+		table.insert(camps, road[1] + (road[1] - road[2]).Unit * 12)
+	end
+	local camp = camps[1]
+	TerrainBuilder.Camps = camps
+	local function farFromCamps(pos, reach)
+		for _, c in camps do
+			if (pos - c).Magnitude <= reach then
+				return false
+			end
+		end
+		return true
+	end
 	if magma then
 		TerrainBuilder.Magma(map, camp, mapInfo.Theme)
 	elseif forest then
@@ -443,59 +458,63 @@ function MapBuilder.BuildBattlefield(mapId)
 	end
 	-- Fresh terrain is not ready for decor raycasts until it has reached the physics engine.
 	task.wait(0.3)
-	local gateFacing = CFrame.lookAt(camp, camp + (points[1] - camp).Unit)
 	ArtService.WaitModel(magma and "map_gate" or crystal and "map_rift" or "map_camp", 8)
 	ArtService.WaitModel("map_portal", 4)
-	if magma and placeModel(map, "map_gate", gateFacing, 20) then
-		-- the Blender demon gate (with a glow from its lava maw)
-		local glowPart = part({ Name = "GateGlow", Size = Vector3.one, Position = camp + Vector3.new(0, 6, 0), Transparency = 1,
-			CanCollide = false, Parent = map })
-		local light = Instance.new("PointLight")
-		light.Color = Color3.fromRGB(255, 120, 40)
-		light.Range = 26
-		light.Brightness = 2
-		light.Parent = glowPart
-	elseif crystal and placeModel(map, "map_rift", gateFacing, 20) then
-		-- the Blender shadow rift, glowing violet
-		local glowPart = part({ Name = "GateGlow", Size = Vector3.one, Position = camp + Vector3.new(0, 7, 0), Transparency = 1,
-			CanCollide = false, Parent = map })
-		local light = Instance.new("PointLight")
-		light.Color = Color3.fromRGB(170, 90, 255)
-		light.Range = 26
-		light.Brightness = 2
-		light.Parent = glowPart
-	elseif forest and placeModel(map, "map_camp", gateFacing, 19) then
-		-- the Blender goblin camp gate, lit by its campfire
-		local glowPart = part({ Name = "GateGlow", Size = Vector3.one, Position = camp + Vector3.new(0, 3, 0), Transparency = 1,
-			CanCollide = false, Parent = map })
-		local light = Instance.new("PointLight")
-		light.Color = Color3.fromRGB(255, 160, 70)
-		light.Range = 22
-		light.Brightness = 1.6
-		light.Parent = glowPart
-		local fire = Instance.new("Fire")
-		fire.Size = 3
-		fire.Heat = 6
-		fire.Parent = glowPart
-		glowPart.Position = (gateFacing * CFrame.new(0, 1, -5)).Position
-	elseif magma then
-		part({ Name = "Gate", Size = Vector3.new(4, 16, 18), Position = camp + Vector3.new(0, 8, 0),
-			Color = Color3.fromRGB(40, 35, 40), Material = Enum.Material.Basalt, Parent = map })
-		local glow = part({ Name = "GateGlow", Size = Vector3.new(4.2, 10, 10), Position = camp + Vector3.new(0, 5, 0),
-			Color = Color3.fromRGB(255, 90, 20), Material = Enum.Material.Neon, Parent = map })
-		Instance.new("Fire", glow).Size = 8
-	else
-		part({ Name = "CampHut", Size = Vector3.new(12, 7, 12), Position = camp + Vector3.new(0, 3.5, 0),
-			Color = Color3.fromRGB(80, 50, 30), Material = Enum.Material.Wood, Parent = map })
-		part({ ClassName = "WedgePart", Name = "CampRoof", Size = Vector3.new(13, 4, 7),
-			CFrame = CFrame.new(camp + Vector3.new(0, 9, 3.25)), Color = Color3.fromRGB(60, 40, 25),
-			Material = Enum.Material.WoodPlanks, Parent = map })
-		part({ ClassName = "WedgePart", Name = "CampRoof", Size = Vector3.new(13, 4, 7),
-			CFrame = CFrame.new(camp + Vector3.new(0, 9, -3.25)) * CFrame.Angles(0, math.pi, 0),
-			Color = Color3.fromRGB(60, 40, 25), Material = Enum.Material.WoodPlanks, Parent = map })
-		local fire = part({ Name = "CampFire", Size = Vector3.new(2, 1, 2), Position = camp + Vector3.new(8, 0.5, 9),
-			Color = Color3.fromRGB(255, 120, 30), Material = Enum.Material.Neon, Parent = map })
-		Instance.new("Fire", fire).Size = 4
+	-- the gate of each road (a second road gets a camp of its own: the same model, facing down its own road)
+	for r, road in Config.Roads or { points } do
+		local camp = camps[r]
+		local gateFacing = CFrame.lookAt(camp, camp + (road[1] - camp).Unit)
+		if magma and placeModel(map, "map_gate", gateFacing, 20) then
+			-- the Blender demon gate (with a glow from its lava maw)
+			local glowPart = part({ Name = "GateGlow", Size = Vector3.one, Position = camp + Vector3.new(0, 6, 0), Transparency = 1,
+				CanCollide = false, Parent = map })
+			local light = Instance.new("PointLight")
+			light.Color = Color3.fromRGB(255, 120, 40)
+			light.Range = 26
+			light.Brightness = 2
+			light.Parent = glowPart
+		elseif crystal and placeModel(map, "map_rift", gateFacing, 20) then
+			-- the Blender shadow rift, glowing violet
+			local glowPart = part({ Name = "GateGlow", Size = Vector3.one, Position = camp + Vector3.new(0, 7, 0), Transparency = 1,
+				CanCollide = false, Parent = map })
+			local light = Instance.new("PointLight")
+			light.Color = Color3.fromRGB(170, 90, 255)
+			light.Range = 26
+			light.Brightness = 2
+			light.Parent = glowPart
+		elseif forest and placeModel(map, "map_camp", gateFacing, 19) then
+			-- the Blender goblin camp gate, lit by its campfire
+			local glowPart = part({ Name = "GateGlow", Size = Vector3.one, Position = camp + Vector3.new(0, 3, 0), Transparency = 1,
+				CanCollide = false, Parent = map })
+			local light = Instance.new("PointLight")
+			light.Color = Color3.fromRGB(255, 160, 70)
+			light.Range = 22
+			light.Brightness = 1.6
+			light.Parent = glowPart
+			local fire = Instance.new("Fire")
+			fire.Size = 3
+			fire.Heat = 6
+			fire.Parent = glowPart
+			glowPart.Position = (gateFacing * CFrame.new(0, 1, -5)).Position
+		elseif magma then
+			part({ Name = "Gate", Size = Vector3.new(4, 16, 18), Position = camp + Vector3.new(0, 8, 0),
+				Color = Color3.fromRGB(40, 35, 40), Material = Enum.Material.Basalt, Parent = map })
+			local glow = part({ Name = "GateGlow", Size = Vector3.new(4.2, 10, 10), Position = camp + Vector3.new(0, 5, 0),
+				Color = Color3.fromRGB(255, 90, 20), Material = Enum.Material.Neon, Parent = map })
+			Instance.new("Fire", glow).Size = 8
+		else
+			part({ Name = "CampHut", Size = Vector3.new(12, 7, 12), Position = camp + Vector3.new(0, 3.5, 0),
+				Color = Color3.fromRGB(80, 50, 30), Material = Enum.Material.Wood, Parent = map })
+			part({ ClassName = "WedgePart", Name = "CampRoof", Size = Vector3.new(13, 4, 7),
+				CFrame = CFrame.new(camp + Vector3.new(0, 9, 3.25)), Color = Color3.fromRGB(60, 40, 25),
+				Material = Enum.Material.WoodPlanks, Parent = map })
+			part({ ClassName = "WedgePart", Name = "CampRoof", Size = Vector3.new(13, 4, 7),
+				CFrame = CFrame.new(camp + Vector3.new(0, 9, -3.25)) * CFrame.Angles(0, math.pi, 0),
+				Color = Color3.fromRGB(60, 40, 25), Material = Enum.Material.WoodPlanks, Parent = map })
+			local fire = part({ Name = "CampFire", Size = Vector3.new(2, 1, 2), Position = camp + Vector3.new(8, 0.5, 9),
+				Color = Color3.fromRGB(255, 120, 30), Material = Enum.Material.Neon, Parent = map })
+			Instance.new("Fire", fire).Size = 4
+		end
 	end
 
 	-- the magic portal at the end (a glowing purple ring standing up)
@@ -558,7 +577,7 @@ function MapBuilder.BuildBattlefield(mapId)
 		tries += 1
 		local pos = Vector3.new(rng:NextNumber(-half.X + 5, half.X - 5), 0, rng:NextNumber(-half.Y + 5, half.Y - 5))
 		if Config.DistanceToPath(pos) > Config.PathWidth + 6 and (pos - Config.SpawnPoint).Magnitude > 14
-			and (pos - camp).Magnitude > 14 then
+			and farFromCamps(pos, 14) then
 			if crystal then
 				crystalDecor(decor, rng, pos)
 			elseif magma then
@@ -601,7 +620,7 @@ function MapBuilder.BuildBattlefield(mapId)
 			local inPlay = math.abs(pos.X) < half.X and math.abs(pos.Z) < half.Y
 			if inPlay and inside < wantInside and Config.DistanceToPath(pos) > Config.PathWidth + 10
 				and MapLayouts.Open(layout, pos, 2)
-				and (pos - Config.SpawnPoint).Magnitude > 18 and (pos - camp).Magnitude > 18 then
+				and (pos - Config.SpawnPoint).Magnitude > 18 and farFromCamps(pos, 18) then
 				plant(pos, false)
 				inside += 1
 			elseif not inPlay and outside < wantOutside then
@@ -1095,49 +1114,51 @@ function MapBuilder.BuildBattlefield(mapId)
 	task.spawn(function()
 		ArtService.WaitModel("keep_lantern", 20)
 		local Ground = require(ReplicatedStorage.Shared.Ground)
-		local pts = Config.Path
 		local n = 0
-		for i = 1, #pts - 1 do
-			local a, b = pts[i], pts[i + 1]
-			local length = (b - a).Magnitude
-			local dir = (b - a).Unit
-			local side = Vector3.new(-dir.Z, 0, dir.X)
-			for d = 14, length - 8, 28 do
-				n += 1
-				local s = (n % 2 == 0) and 1 or -1
-				local spot = a + dir * d + side * s * (Config.PathWidth / 2 + 1.8)
-				spot = Vector3.new(spot.X, (Ground.At(spot.X, spot.Z)), spot.Z)
-				local look = placeModel(decor, "keep_lantern", CFrame.lookAt(spot, spot - side * s), 6.5)
-				if look and (crystal or n % 2 == 0) then
-					local function lamp(parent)
-						local light = Instance.new("PointLight")
-						light.Color = magma and Color3.fromRGB(255, 150, 70) or Color3.fromRGB(255, 200, 120)
-						light.Range = crystal and 16 or 12
-						light.Brightness = crystal and 0.9 or 0.7
-						-- (a map's mood may give its lane lamps their own light: MapMood LaneLamp)
-						local own = MapMood.For(mapInfo.Theme) and MapMood.For(mapInfo.Theme).LaneLamp
-						if own then
-							light.Color, light.Range, light.Brightness = own.Color, own.Range, own.Brightness
+		-- (every road: a second road is dressed up to where it joins the first)
+		for _, pts in Config.Roads or { Config.Path } do
+			for i = 1, #pts - 1 do
+				local a, b = pts[i], pts[i + 1]
+				local length = (b - a).Magnitude
+				local dir = (b - a).Unit
+				local side = Vector3.new(-dir.Z, 0, dir.X)
+				for d = 14, length - 8, 28 do
+					n += 1
+					local s = (n % 2 == 0) and 1 or -1
+					local spot = a + dir * d + side * s * (Config.PathWidth / 2 + 1.8)
+					spot = Vector3.new(spot.X, (Ground.At(spot.X, spot.Z)), spot.Z)
+					local look = placeModel(decor, "keep_lantern", CFrame.lookAt(spot, spot - side * s), 6.5)
+					if look and (crystal or n % 2 == 0) then
+						local function lamp(parent)
+							local light = Instance.new("PointLight")
+							light.Color = magma and Color3.fromRGB(255, 150, 70) or Color3.fromRGB(255, 200, 120)
+							light.Range = crystal and 16 or 12
+							light.Brightness = crystal and 0.9 or 0.7
+							-- (a map's mood may give its lane lamps their own light: MapMood LaneLamp)
+							local own = MapMood.For(mapInfo.Theme) and MapMood.For(mapInfo.Theme).LaneLamp
+							if own then
+								light.Color, light.Range, light.Brightness = own.Color, own.Range, own.Brightness
+							end
+							light.Parent = parent
 						end
-						light.Parent = parent
-					end
-					local lit = false
-					for _, p in look:GetDescendants() do
-						-- (the caves: every lantern lit, a wider warm pool, so amber light traces the road through the cool
-						-- cave; map beauty 2026-12-08, the target painting)
-						if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
-							lamp(p)
-							lit = true
+						local lit = false
+						for _, p in look:GetDescendants() do
+							-- (the caves: every lantern lit, a wider warm pool, so amber light traces the road through the cool
+							-- cave; map beauty 2026-12-08, the target painting)
+							if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
+								lamp(p)
+								lit = true
+							end
 						end
-					end
-					-- a Tripo lantern or brazier is one painted mesh: its light hangs where the flame is painted, near the top
-					local body = not lit and look:FindFirstChildWhichIsA("BasePart", true)
-					if body then
-						local box, size = look:GetBoundingBox()
-						local at = Instance.new("Attachment")
-						at.Parent = body
-						at.WorldPosition = box.Position + Vector3.new(0, size.Y * (magma and 0.42 or 0.3), 0)
-						lamp(at)
+						-- a Tripo lantern or brazier is one painted mesh: its light hangs where the flame is painted, near the top
+						local body = not lit and look:FindFirstChildWhichIsA("BasePart", true)
+						if body then
+							local box, size = look:GetBoundingBox()
+							local at = Instance.new("Attachment")
+							at.Parent = body
+							at.WorldPosition = box.Position + Vector3.new(0, size.Y * (magma and 0.42 or 0.3), 0)
+							lamp(at)
+						end
 					end
 				end
 			end

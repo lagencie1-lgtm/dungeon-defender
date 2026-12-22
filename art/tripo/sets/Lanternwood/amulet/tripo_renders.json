@@ -1,7 +1,7 @@
 {
  "id": "sets/Lanternwood/amulet",
  "label": "tripo",
- "tris": 19202,
- "kit": "KIT tripo tris 19202 texture (2048, 2048) scale 0.45 size (0.156, 0.368, 0.45)",
+ "tris": 19766,
+ "kit": "KIT tripo tris 19766 texture (2048, 2048) scale 0.45 size (0.124, 0.347, 0.45)",
  "live": false
 }

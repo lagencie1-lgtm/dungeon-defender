@@ -84,7 +84,9 @@ function Ui.stroke(color, thickness)
 	})
 end
 
-function Ui.label(props)
+-- (children: like Ui.make. Until 2026-12-22 a second argument was dropped without a word, so a size cap handed over
+-- with a label never reached it)
+function Ui.label(props, children)
 	local defaults = {
 		BackgroundTransparency = 1,
 		Font = Enum.Font.GothamBold,
@@ -94,7 +96,7 @@ function Ui.label(props)
 	for k, v in props do
 		defaults[k] = v
 	end
-	return Ui.make("TextLabel", defaults)
+	return Ui.make("TextLabel", defaults, children)
 end
 
 -- local sounds for clicks (loaded and checked at the start by SoundBank, see SoundCheck.client.luau)

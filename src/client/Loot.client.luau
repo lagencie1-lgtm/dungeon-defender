@@ -1079,17 +1079,20 @@ local chestPanel = make("Frame", {
 local chestTitle = label({ Size = UDim2.new(1, -40, 0, 40), Position = UDim2.fromOffset(20, 18), Text = "VICTORY CHEST",
 	Font = Enum.Font.GothamBlack, TextColor3 = Ui.GOLD, ZIndex = 42, Parent = chestPanel })
 -- the item you got, big, in a slot in its rarity colour
-local chestSlot = make("Frame", { Size = UDim2.fromOffset(150, 150), Position = UDim2.new(0.5, 0, 0, 142),
+-- (touch: a slot of 110, so the lines under the name get 118 of height: a named Legendary's power and its numbers
+-- are four rows, 7 px in 72 on the smallest phone, maps pass 2026-12-22)
+local chestSlot = make("Frame", { Size = UDim2.fromOffset(isTouch and 110 or 150, isTouch and 110 or 150), Position = UDim2.new(0.5, 0, 0, isTouch and 122 or 142),
 	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Ui.PANEL, ZIndex = 42, Parent = chestPanel },
 	{ corner(18), stroke(Ui.GOLD, 4) })
 local chestPicture = make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -18, 1, -18),
 	Position = UDim2.fromOffset(9, 9), ScaleType = Enum.ScaleType.Fit, ZIndex = 43, Parent = chestSlot })
-local chestRarity = label({ Size = UDim2.new(1, -40, 0, 22), Position = UDim2.fromOffset(20, 226), Text = "",
+local chestRarity = label({ Size = UDim2.new(1, -40, 0, 22), Position = UDim2.fromOffset(20, isTouch and 184 or 226), Text = "",
 	ZIndex = 42, Parent = chestPanel })
-local chestName = label({ Size = UDim2.new(1, -40, 0, 36), Position = UDim2.fromOffset(20, 250), Text = "",
+local chestName = label({ Size = UDim2.new(1, -40, 0, 36), Position = UDim2.fromOffset(20, isTouch and 206 or 250), Text = "",
 	Font = Enum.Font.GothamBlack, ZIndex = 42, Parent = chestPanel })
-local chestStats = label({ Size = UDim2.new(1, -48, 0, 72), Position = UDim2.fromOffset(24, 290), Text = "",
-	Font = Enum.Font.Gotham, TextWrapped = true, ZIndex = 42, Parent = chestPanel })
+local chestStats = label({ Size = UDim2.new(1, -48, 0, isTouch and 118 or 72), Position = UDim2.fromOffset(24, isTouch and 246 or 290), Text = "",
+	Font = Enum.Font.Gotham, TextWrapped = true, ZIndex = 42, Parent = chestPanel },
+	{ make("UITextSizeConstraint", { MaxTextSize = isTouch and 26 or 100 }) }) -- (one short line stays under the name's size)
 -- (touch: 68 tall, 36 px on the smallest phone; 48 was 25 px there, device pass 2026-12-12)
 local chestOk = button({ Size = UDim2.fromOffset(200, isTouch and 68 or 48), Position = UDim2.new(0.5, 0, 1, isTouch and -12 or -24),
 	AnchorPoint = Vector2.new(0.5, 1),

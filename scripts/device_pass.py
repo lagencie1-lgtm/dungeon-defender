@@ -300,7 +300,9 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
                 continue
             # (FLog::CreatorError: every script error, also one that stops a script from compiling. A HUD script that
             # did not compile left a run with no HUD and "0 problems", fix pass 2026-12-22)
-            lines = [ln for ln in text.splitlines() if "[DEVICES]" in ln or "Script '" in ln or "FLog::CreatorError" in ln]
+            # ("Failed to upload TexturePack": Studio's own asset upload being rate limited (HTTP 429), not the game)
+            lines = [ln for ln in text.splitlines() if "[DEVICES]" in ln or "Script '" in ln
+                     or ("FLog::CreatorError" in ln and "Failed to upload TexturePack" not in ln)]
             for ln in lines[seen:]:
                 if "FLog::CreatorError" in ln:
                     result.setdefault("errors", []).append(re.sub(r"^[^\[]*\[FLog::\w+\] ", "", ln))

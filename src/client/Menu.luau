@@ -214,7 +214,9 @@ end
 -- the wallet in the top-left corner: gems and gold
 local wallet = make("Frame", {
 	Name = "Wallet",
-	Size = UDim2.fromOffset(isTouch and 142 or 250, 34),
+	-- (touch: 190 wide, and big numbers written short ("99.5k"): in 142 a number of five digits was 7-9 px on the
+	-- smallest phone, maps pass 2026-12-22)
+	Size = UDim2.fromOffset(isTouch and 190 or 250, 34),
 	Position = UDim2.fromOffset(8, isTouch and 2 or 52),
 	BackgroundColor3 = WOOD,
 	Parent = root,
@@ -227,9 +229,20 @@ local goldText = label({ Size = UDim2.new(0.5, -40, 1, -8), Position = UDim2.new
 	TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, Parent = wallet })
 local TweenService = game:GetService("TweenService")
 local shownGems = player:GetAttribute("Gems")
+-- (rounded down, so the wallet never shows more than the player has)
+local function short(n)
+	if not isTouch or n < 10000 then
+		return tostring(n)
+	elseif n < 100000 then
+		return (string.gsub(string.format("%.1fk", math.floor(n / 100) / 10), "%.0k", "k"))
+	elseif n < 1000000 then
+		return math.floor(n / 1000) .. "k"
+	end
+	return (string.gsub(string.format("%.1fM", math.floor(n / 100000) / 10), "%.0M", "M"))
+end
 local function refreshWallet()
-	gemsText.Text = tostring(shownGems or player:GetAttribute("Gems") or 0)
-	goldText.Text = tostring(player:GetAttribute("Gold") or 0)
+	gemsText.Text = short(shownGems or player:GetAttribute("Gems") or 0)
+	goldText.Text = short(player:GetAttribute("Gold") or 0)
 end
 
 -- a few gems fly from the middle of the screen into the wallet, then the number counts

@@ -113,7 +113,8 @@ local function card(parent, entry, order, onTap)
 	local function nameLine(size, position, color)
 		return label({ Name = "CardName", Size = size, Position = position, Text = name, TextColor3 = color,
 			TextWrapped = true, ZIndex = 25, Parent = b },
-			{ make("UITextSizeConstraint", { MaxTextSize = TEXT, MinTextSize = isTouch and 19 or 12 }) })
+			-- (no least size: with one, a ten-letter word that is wider than the card breaks in the middle again)
+			{ make("UITextSizeConstraint", { MaxTextSize = TEXT }) })
 	end
 	if picture then
 		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -NAME_H - 8), Position = UDim2.fromOffset(8, 3),

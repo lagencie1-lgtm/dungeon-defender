@@ -57,8 +57,8 @@ for i, heroId in Config.HeroOrder do
 	local role = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 60) or UDim2.new(1, -20, 0, 40),
 		Position = UDim2.fromOffset(Ui.isTouch and 6 or 10, 54), Text = hero.Role, Font = Enum.Font.Gotham,
 		TextColor3 = Ui.TEXT_DIM, TextWrapped = true, ZIndex = 33, Parent = b })
-	local moves = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 36) or UDim2.new(1, -20, 0, 32),
-		Position = Ui.isTouch and UDim2.fromOffset(6, 116) or UDim2.fromOffset(10, 98),
+	local moves = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 36) or UDim2.new(1, -12, 0, 38),
+		Position = Ui.isTouch and UDim2.fromOffset(6, 116) or UDim2.fromOffset(6, 95),
 		Text = hero.Abilities.F .. " · " .. hero.Abilities.E .. " · " .. hero.Abilities.R, Font = Enum.Font.Gotham,
 		TextColor3 = Color3.new(1, 1, 1), TextWrapped = true, ZIndex = 33, Parent = b })
 	local state = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 36) or UDim2.new(1, -20, 0, 36),
@@ -67,7 +67,7 @@ for i, heroId in Config.HeroOrder do
 	if Ui.isTouch then
 		make("UITextSizeConstraint", { MaxTextSize = 18, Parent = role })
 	end
-	make("UITextSizeConstraint", { MaxTextSize = Ui.isTouch and 17 or 16, Parent = moves })
+	make("UITextSizeConstraint", { MaxTextSize = Ui.isTouch and 17 or 18, Parent = moves }) -- (18: the least a 1080p TV asks)
 	make("UITextSizeConstraint", { MaxTextSize = Ui.isTouch and 22 or 20, Parent = state })
 	b.Activated:Connect(function()
 		Ui.playSound("Click")

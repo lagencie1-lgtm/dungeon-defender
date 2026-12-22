@@ -121,8 +121,11 @@ local goldLabel = label({ Size = UDim2.fromOffset(200, 28), Position = UDim2.fro
 	TextColor3 = Ui.GOLD, ZIndex = 31, Parent = panel })
 -- (phone rule, 2026-11-24: every line on this screen is at least 26 units tall, bold and short; 18-22 unit Gotham
 -- lines measured 6-9 pt on an iPhone 13, the Fuse card's 26-unit bold lines 13 pt)
-local message = label({ Size = UDim2.fromOffset(440, 28), Position = UDim2.fromOffset(350, 20), Text = "",
-	TextColor3 = Ui.TEXT_DIM, ZIndex = 31, Parent = panel })
+-- (touch: two rows, at most 25 high: "New pet in your Index: +200 gold, +10 gems" on one row was 10 px on the
+-- smallest phone, map 4 pass 2026-12-22; a ten-egg hatch's long list of names still shrinks to fit)
+local message = label({ Size = UDim2.fromOffset(440, Ui.isTouch and 60 or 28), Position = UDim2.fromOffset(350, Ui.isTouch and 6 or 20), Text = "",
+	TextWrapped = Ui.isTouch, TextColor3 = Ui.TEXT_DIM, ZIndex = 31, Parent = panel },
+	{ make("UITextSizeConstraint", { MaxTextSize = Ui.isTouch and 25 or 100 }) })
 local closeButton = button({ Size = UDim2.fromOffset(PET_TAP, PET_TAP), Position = UDim2.new(1, -18, 0, 14), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
@@ -321,7 +324,7 @@ local function buildEggs()
 				message.Text = ""
 				if (result.indexGold or 0) > 0 then
 					-- a new kind: what the Pet Index paid for it
-					message.Text = string.format("New for your Pet Index: +%d gold, +%d gems", result.indexGold, result.indexGems or 0)
+					message.Text = string.format("New pet in your Index: +%d gold, +%d gems", result.indexGold, result.indexGems or 0)
 					message.TextColor3 = Ui.GOLD
 				end
 				task.spawn(showReveal, egg, result, result.chance or 0)
@@ -466,7 +469,7 @@ local function buildIndex()
 		local ok, result = Remotes.BuyPetWithDust:InvokeServer(kind)
 		if ok and type(result) == "table" then
 			message.Text = (result.indexGold or 0) > 0
-				and string.format("New for your Pet Index: +%d gold, +%d gems", result.indexGold, result.indexGems or 0) or ""
+				and string.format("New pet in your Index: +%d gold, +%d gems", result.indexGold, result.indexGems or 0) or ""
 			message.TextColor3 = Ui.GOLD
 			showResult("Bought with Dust", result, Items.Rarities[Config.Pets[kind].Rarity].Name)
 		else
@@ -654,7 +657,8 @@ function refresh()
 	for i, pet in sorted do
 		local info = Config.Pets[pet.kind]
 		local color = Items.Rarities[info.Rarity].Color
-		local row = make("Frame", { Size = UDim2.new(1, -12, 0, 158 + ROW_DROP + (Ui.isTouch and 24 or 0)), BackgroundColor3 = Ui.PANEL, LayoutOrder = i, ZIndex = 32,
+		-- (touch: the move's line and the "Fetches" line on two rows each, 24 more for each)
+		local row = make("Frame", { Size = UDim2.new(1, -12, 0, 158 + ROW_DROP + (Ui.isTouch and 48 or 0)), BackgroundColor3 = Ui.PANEL, LayoutOrder = i, ZIndex = 32,
 			Parent = list }, { corner(8), stroke(color, table.find(team, pet.id) and 3 or 1) })
 		local place = table.find(team, pet.id) -- 1 = lead, 2 or 3 = helper, nil = not in the team
 		local tierInfo, tier = Config.PetTierOf(pet)
@@ -677,17 +681,20 @@ function refresh()
 		local move = Config.PetMoves[info.Stat]
 		if move then
 			-- what it does in a fight, under its bonus
-			label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 98 + ROW_DROP),
-				Text = move.Name .. ": " .. move.Text,
+			-- (touch: on two rows at 11 px; "Rally: Boosts a nearby defender's damage" on one was 9 px on the smallest
+			-- phone, map 4 pass 2026-12-22)
+			label(small({ Size = UDim2.new(1, -16, 0, Ui.isTouch and 50 or 26), Position = UDim2.fromOffset(8, 98 + ROW_DROP),
+				Text = move.Name .. ": " .. move.Text, TextWrapped = Ui.isTouch,
+				TextYAlignment = Ui.isTouch and Enum.TextYAlignment.Top or Enum.TextYAlignment.Center,
 				TextColor3 = place == 1 and Ui.GOLD or Ui.TEXT_DIM,
-				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = row })
+				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = row }))
 		end
 		local carry = Config.PetCarryOf(pet.kind, pet.evolved, player:GetAttribute("PassAutoCollect") == true, tier)
 		if carry then
 			-- what it fetches from the ground (Config.PetCarry)
 			local best = carry.MaxItemRarity >= #Items.Rarities and "all gear" or ("gear up to " .. Items.Rarities[carry.MaxItemRarity].Name)
 			-- (touch: on two lines at 11 px; on one it was squeezed to 9 px on the smallest phone)
-			label(small({ Size = UDim2.new(1, -16, 0, Ui.isTouch and 50 or 26), Position = UDim2.fromOffset(8, 126 + ROW_DROP),
+			label(small({ Size = UDim2.new(1, -16, 0, Ui.isTouch and 50 or 26), Position = UDim2.fromOffset(8, 126 + ROW_DROP + (Ui.isTouch and 24 or 0)),
 				Text = string.format("Fetches %s, %d a trip%s", best, carry.Carry, carry.Pass and ", 2x" or ""), TextWrapped = Ui.isTouch,
 				TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = row }))
 		end

@@ -212,7 +212,11 @@ while not finished do
 			"walk onto the glowing circle"), pad and pad.Position, isTouch and findButton("StartRun") or nil)
 	elseif s == "Break" and wave == 0 and myTowers() == 0 then
 		local confirm = findButton("ConfirmBuild")
-		if confirm and shown(confirm) then
+		if confirm and shown(confirm) and confirm:GetAttribute("Blocked") then
+			-- (the preview stands on a spot that is not free, a controller's first one is wherever the hero looks:
+			-- the line said "build it here" under a red "A wall is in the way", blind re-check 2026-12-22)
+			show(pick("walk to the arrow", "tap by the arrow", "move it to the arrow"), goodSpot(), nil)
+		elseif confirm and shown(confirm) then
 			show(pick("press " .. key(Enum.KeyCode.ButtonA) .. " to build it here", "tap Build here", "click to build it here"),
 				goodSpot(), confirm)
 		else

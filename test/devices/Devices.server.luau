@@ -238,7 +238,7 @@ local ok, err = pcall(function()
 			end
 			local placedAt = placeNear("Ranger", spot)
 			assert(placedAt, "could not build a Ranger near the first spot on " .. mapId)
-			if Config.Towers.HexLantern.Maps[mapId] then
+			if Config.Towers.HexLantern and Config.Towers.HexLantern.Maps and Config.Towers.HexLantern.Maps[mapId] then   -- (full check 2026-12-21: the lantern has no Maps list since the loadout)
 				State.Set("Gold", 5000)
 				assert(placeNear("HexLantern", placedAt + Vector3.new(0, 0, 14)), "could not build a Hex Lantern on " .. mapId)
 			end

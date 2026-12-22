@@ -136,8 +136,15 @@ function Menu.Add(name, icon, order, color)
 		make("UIStroke", { Color = color or BRASS, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }),
 		make("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(170, 160, 150)), Rotation = 90 }),
 	})
-	Icons.Draw(b, icon, color or Color3.fromRGB(235, 195, 115), {
+	local drawn = Icons.Draw(b, icon, color or Color3.fromRGB(235, 195, 115), {
 		Size = UDim2.new(1, -18, 1, -24), Position = UDim2.fromOffset(9, 4) })
+	-- (the phone's menu is closed at first, and a hidden picture is only fetched when it shows: the first time the
+	-- menu opened on an iPhone SE its tiles were blank, full check 2026-12-21. So the pictures are fetched now.)
+	task.spawn(function()
+		pcall(function()
+			game:GetService("ContentProvider"):PreloadAsync({ drawn })
+		end)
+	end)
 	label({ Name = "Caption", Size = UDim2.new(1, -4, 0, 13), Position = UDim2.new(0, 2, 1, -15), Text = name,
 		Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(255, 230, 180), TextStrokeTransparency = 0.4, Parent = b })
 	local dot = make("Frame", { Name = "Dot", Size = UDim2.fromOffset(16, 16), Position = UDim2.new(1, -10, 0, -6),

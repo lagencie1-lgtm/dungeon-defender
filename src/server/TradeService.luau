@@ -176,6 +176,8 @@ local function describeOffer(owner, offer)
 		total += value
 		table.insert(list, { Key = Trade.Key(asset), Asset = asset, Name = d.Name, Rarity = d.Rarity, Sub = d.Sub,
 			Starlit = d.Starlit, Kind = asset.Kind, PetKind = snap.Data and snap.Data.kind or nil,
+			Base = snap.Data and snap.Data.base or nil,
+			Stars = asset.Kind == "Unit" and math.clamp(tonumber(snap.Data and snap.Data.stars) or 1, 1, 5) or nil,
 			Tier = snap.Data and snap.Data.tier or nil })
 	end
 	return list, total
@@ -375,6 +377,8 @@ local function myStuff(player)
 		local d = Trade.Describe(snap)
 		table.insert(out, { Key = Trade.Key(asset), Asset = asset, Name = d.Name, Rarity = d.Rarity, Sub = d.Sub,
 			Starlit = d.Starlit, Kind = asset.Kind, PetKind = snap.Data and snap.Data.kind or nil,
+			Base = snap.Data and snap.Data.base or nil,
+			Stars = asset.Kind == "Unit" and math.clamp(tonumber(snap.Data and snap.Data.stars) or 1, 1, 5) or nil,
 			Tier = snap.Data and snap.Data.tier or nil, CanOffer = ok, Why = why })
 	end
 	for _, pet in type(profile.Pets) == "table" and profile.Pets or {} do

@@ -127,9 +127,11 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 24, Parent = panel })
 	local detail = label({ Size = UDim2.new(1, -20, 0, 19), Position = UDim2.fromOffset(10, tap + 41),
 		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
+	-- (a lighter, warmer back wall and more fill light: dark armour on the near-black wall read as "empty" or "a dark
+	-- muddy figure" on every device, full check 2026-12-21)
 	local viewport = make("ViewportFrame", { Name = "SkinPreview", Size = UDim2.new(1, -20, 1, -tap - 76),
-		Position = UDim2.fromOffset(10, tap + 66), BackgroundColor3 = Color3.fromRGB(39, 34, 35), ZIndex = 23,
-		Ambient = Color3.fromRGB(185, 171, 163), LightColor = Color3.fromRGB(255, 237, 204),
+		Position = UDim2.fromOffset(10, tap + 66), BackgroundColor3 = Color3.fromRGB(92, 78, 66), ZIndex = 23,
+		Ambient = Color3.fromRGB(214, 202, 194), LightColor = Color3.fromRGB(255, 240, 214),
 		LightDirection = Vector3.new(-1, -2, -2), Parent = panel }, { Ui.corner(7) })
 	local camera = make("Camera", { FieldOfView = 36, Parent = viewport })
 	viewport.CurrentCamera = camera
@@ -137,6 +139,24 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	-- piece of gear, an outfit or a cape is shown on the player's own hero ("Try on")
 	local bigView = button({ Name = "FullView", Size = UDim2.fromOffset(tap * 2.6, tap), Position = UDim2.new(1, -16, 1, -16),
 		AnchorPoint = Vector2.new(1, 1), Text = "Full view", ZIndex = 25, Visible = false, Parent = panel })
+	if Ui.isTouch then
+		-- Phones (full check 2026-12-21: the R$ 399 outfit's preview was 56 px high on the smallest phone, with Try on
+		-- lying over it, so the shop sold a look nobody could see). The picture gets all the room under the buttons:
+		-- the name goes (the picked row in the list says it), the detail is one block at a fixed size, and Try on is a
+		-- small button in the corner, beside a figure that stands in the middle.
+		name.Visible = false
+		detail.Position = UDim2.fromOffset(10, tap + 14)
+		detail.Size = UDim2.new(1, -20, 0, 40)
+		detail.TextScaled = false
+		detail.TextSize = 19 -- (11 px at the smallest phone's scale, 0.58)
+		detail.TextWrapped = true
+		detail.TextTruncate = Enum.TextTruncate.AtEnd
+		detail.TextYAlignment = Enum.TextYAlignment.Top
+		viewport.Position = UDim2.fromOffset(6, tap + 58)
+		viewport.Size = UDim2.new(1, -12, 1, -tap - 64)
+		bigView.Size = UDim2.fromOffset(tap * 1.9, tap)
+		bigView.Position = UDim2.new(1, -10, 1, -10)
+	end
 	local status = label({ Size = UDim2.new(1, -30, 0, 34), Position = UDim2.new(0.5, 0, 0.5, (tap + 56) / 2),
 		AnchorPoint = Vector2.new(0.5, 0.5), TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
 	local filters = make("Frame", { Name = "SkinCategories", Size = UDim2.new(1, -32, 0, tap),
@@ -627,6 +647,13 @@ function ShopLooks.new(shop, list, notify, top, tap)
 			end
 			panel.Visible = true
 			filters.Visible = kind == "Skins"
+			-- (phones, the Shop's skins: the preview also takes the height of the category row, which stands over the
+			-- list only: 308 high instead of 236, so the outfit is about twice as tall as it was)
+			local beside = Ui.isTouch and kind == "Skins"
+			panel.Position = UDim2.fromOffset(16, beside and top or contentTop)
+			panel.Size = UDim2.new(0.42, -8, 1, -(beside and top or contentTop) - 12)
+			filters.Position = beside and UDim2.new(0.42, 16, 0, top) or UDim2.fromOffset(16, top)
+			filters.Size = beside and UDim2.new(0.58, -32, 0, tap) or UDim2.new(1, -32, 0, tap)
 			list.Size = UDim2.new(0.58, -32, 1, -contentTop - 12)
 			list.Position = UDim2.new(0.42, 16, 0, contentTop)
 			list.CanvasPosition = Vector2.zero

@@ -229,6 +229,27 @@ function Ui.hideTouchControlsWhileOpen(panel)
 	update()
 end
 
+-- A run starting closes the Outpost's screens. The Rewards calendar opens by itself once a visit, and a run that
+-- started under it (the start circle, or a friend starting it) kept it over the battlefield on all five maps
+-- (full check 2026-12-21, map tour).
+task.spawn(function()
+	local state = game:GetService("ReplicatedStorage"):WaitForChild("GameState")
+	local was = state:GetAttribute("State")
+	state:GetAttributeChangedSignal("State"):Connect(function()
+		local now = state:GetAttribute("State")
+		if was == "Lobby" and (now == "Break" or now == "Wave") then
+			local open = {}
+			for panel in touchHolders do
+				table.insert(open, panel)
+			end
+			for _, panel in open do
+				panel.Visible = false
+			end
+		end
+		was = now
+	end)
+end)
+
 -- true while any big screen (or the phone's open menu) is showing
 function Ui.anyPanelOpen()
 	return next(touchHolders) ~= nil
@@ -259,6 +280,19 @@ function Ui.scrollOnTouch(panel, header)
 		end
 	end
 	scroll.Parent = panel
+	-- a sign that there is more below: the Heroes stat list looked cut off, with nothing saying that it scrolls (full
+	-- check 2026-12-21). A small chip at the bottom edge until the player has reached the end.
+	local more = Ui.make("TextLabel", { Name = "MoreBelow", Size = UDim2.fromOffset(132, 24), Position = UDim2.new(0.5, 0, 1, -5),
+		AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Ui.DARK, BackgroundTransparency = 0.08, Text = "More below",
+		Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = Ui.TEXT_DIM, ZIndex = panel.ZIndex + 8, Parent = panel },
+		{ Ui.corner(8), Ui.stroke(Ui.GOLD, 1) })
+	local function showMore()
+		more.Visible = scroll.AbsoluteCanvasSize.Y - scroll.AbsoluteWindowSize.Y - scroll.CanvasPosition.Y > 12
+	end
+	scroll:GetPropertyChangedSignal("CanvasPosition"):Connect(showMore)
+	scroll:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(showMore)
+	scroll:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(showMore)
+	showMore()
 	local root = panel.Parent
 	local function fit()
 		local scale = root:FindFirstChildOfClass("UIScale")

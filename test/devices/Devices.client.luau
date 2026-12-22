@@ -136,7 +136,7 @@ local function measure(step)
 	local counts = { buttons = 0, texts = 0 }
 	local function add(check, text)
 		problems[check] = problems[check] or {}
-		if #problems[check] < 12 then
+		if #problems[check] < (check == "Text" and 60 or 12) then
 			table.insert(problems[check], text)
 		end
 		problems[check].n = (problems[check].n or 0) + 1
@@ -226,8 +226,25 @@ local function measure(step)
 									node = node.Parent
 								end
 								height = obj.TextSize * scale
-							elseif obj.TextWrapped then
-								height = math.huge -- (can't tell one line from several)
+							elseif obj.TextWrapped or obj.TextScaled then
+								-- scaled text on one or more lines: the size its letters came out at, from the drawn
+								-- block against the same words measured at size 100 (it was skipped as "can't tell",
+								-- and scaled text is most of the HUD: the full check 2026-12-21 found 5-8 px text here)
+								height = math.huge
+								local ok, at100 = pcall(function()
+									return game:GetService("TextService"):GetTextSize(obj.ContentText, 100, obj.Font,
+										Vector2.new(100000, 100000))
+								end)
+								local bounds = obj.TextBounds
+								if ok and at100.X > 0 and at100.Y > 0 and bounds.X > 0 then
+									for lines = 1, 8 do
+										local size = bounds.Y * 100 / (lines * at100.Y)
+										if at100.X * size / 100 <= lines * bounds.X * 1.08 + 2 then
+											height = size
+											break
+										end
+									end
+								end
 							end
 							if height < textLeast - 0.5 then
 								add("Text", string.format("%s '%s' %.0f px", nameOf(obj), obj.Text:sub(1, 14), height))
@@ -346,6 +363,22 @@ local function run()
 			closeAll()
 		elseif step == "Menu" then
 			-- the side menu open, the way each input opens it: Menu on a phone, d-pad up on a controller
+			-- (full check 2026-12-21: the four seeded items each open a chest reveal that Back does not close; they sat
+			-- over every screen after this and hid the Shop's tabs. Close them like a player's "Nice!" tap.)
+			for _ = 1, 8 do
+				local lootHud = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("LootHud")
+				local shut = false
+				for _, d in (lootHud and lootHud:GetDescendants() or {}) do
+					if d:IsA("TextButton") and d.Text == "Nice!" and d.Parent.Visible then
+						d.Parent.Visible = false
+						shut = true
+					end
+				end
+				task.wait(1.5)
+				if not shut then
+					break
+				end
+			end
 			closeAll()
 			local dock = gui:WaitForChild("SideMenu").Root.Dock
 			if INPUT == "pad" then

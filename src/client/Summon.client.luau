@@ -63,23 +63,50 @@ end
 local panel = make("Frame", { Size = UDim2.fromOffset(940, 540), Position = UDim2.fromScale(0.5, 0.5),
 	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Ui.DARK, Visible = false, ZIndex = 30, Parent = root },
 	{ corner(18), stroke(Color3.fromRGB(214, 170, 80), 3) })
-label({ Size = UDim2.fromOffset(150, 36), Position = UDim2.fromOffset(24, 16), Text = "Summon",
+-- (full check 2026-12-21: the title ran into the wallet, "Summon12 Scrolls"; the title is 130 wide and the wallet
+-- starts 26 further right. On touch the tabs stand beside the title and the wallet goes under them: one row less
+-- above the list, so a defender's card and its buttons fit a phone, where the buttons were below the fold)
+label({ Size = UDim2.fromOffset(130, 36), Position = UDim2.fromOffset(24, Ui.isTouch and 14 + (TAP - 36) / 2 or 16), Text = "Summon",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
-local wallet = label({ Size = UDim2.fromOffset(420, 28), Position = UDim2.fromOffset(170, 20), Text = "",
+local wallet = label({ Size = UDim2.fromOffset(Ui.isTouch and 640 or 420, 28), Position = Ui.isTouch and UDim2.fromOffset(24, TAP + 18) or UDim2.fromOffset(196, 20), Text = "",
 	TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
 local closeButton = button({ Size = UDim2.fromOffset(TAP, TAP), Position = UDim2.new(1, -18, 0, 14), AnchorPoint = Vector2.new(1, 0),
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
-local message = label({ Size = UDim2.new(1, -48, 0, 28), Position = UDim2.new(0, 24, 1, -38), Text = "",
-	TextColor3 = Ui.TEXT_DIM, ZIndex = 31, Parent = panel })
+-- one line at the bottom for what just happened, on its own dark chip over the list, gone after a few seconds
+-- (it used to keep a row of its own under the list, right against cards the list had cut off: "the footer is
+-- drawn over the cards", full check 2026-12-21)
+local message = label({ Size = UDim2.new(1, -48, 0, 32), Position = UDim2.new(0, 24, 1, -12), AnchorPoint = Vector2.new(0, 1), Text = "",
+	TextColor3 = Ui.TEXT_DIM, BackgroundColor3 = Ui.DARK, BackgroundTransparency = 0.08, Visible = false, ZIndex = 45, Parent = panel })
+corner(8).Parent = message
+stroke(Color3.fromRGB(214, 170, 80), 1).Parent = message
+make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 3),
+	PaddingBottom = UDim.new(0, 3), Parent = message })
+do
+	local shown = 0
+	message:GetPropertyChangedSignal("Text"):Connect(function()
+		shown += 1
+		local my = shown
+		message.Visible = message.Text ~= ""
+		if message.Text ~= "" then
+			task.delay(6, function()
+				if my == shown then
+					message.Text = ""
+				end
+			end)
+		end
+	end)
+end
 
 -- the tabs: one per banner, then My defenders
-local TAB_TOP = Ui.isTouch and TAP + 22 or 62
+local TAB_TOP = Ui.isTouch and 14 or 62
+local TAB_W = Ui.isTouch and 162 or 212
 local tabs = {}
-local tabRow = make("Frame", { Size = UDim2.new(1, -48, 0, TAP), Position = UDim2.fromOffset(24, TAB_TOP), BackgroundTransparency = 1,
+local tabRow = make("Frame", { Size = Ui.isTouch and UDim2.new(1, -164 - 28 - TAP, 0, TAP) or UDim2.new(1, -48, 0, TAP),
+	Position = UDim2.fromOffset(Ui.isTouch and 164 or 24, TAB_TOP), BackgroundTransparency = 1,
 	ZIndex = 31, Parent = panel }, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8),
 	SortOrder = Enum.SortOrder.LayoutOrder }) })
-local BODY_TOP = TAB_TOP + TAP + 10
-local BODY_H = 540 - BODY_TOP - 44
+local BODY_TOP = Ui.isTouch and TAP + 50 or TAB_TOP + TAP + 10
+local BODY_H = 540 - BODY_TOP - 14
 
 local body = make("Frame", { Size = UDim2.new(1, -48, 0, BODY_H), Position = UDim2.fromOffset(24, BODY_TOP), BackgroundTransparency = 1,
 	ZIndex = 31, Parent = panel })
@@ -87,7 +114,7 @@ local body = make("Frame", { Size = UDim2.new(1, -48, 0, BODY_H), Position = UDi
 local refresh -- (below)
 
 local function addTab(id, text, color, order)
-	local b = Ui.evenText(button({ Size = UDim2.fromOffset(212, TAP), Text = text, LayoutOrder = order,
+	local b = Ui.evenText(button({ Size = UDim2.fromOffset(TAB_W, TAP), Text = text, LayoutOrder = order,
 		BackgroundColor3 = Ui.PANEL, ZIndex = 32, Parent = tabRow }), 22)
 	tabs[id] = { button = b, color = color }
 	b.Activated:Connect(function()
@@ -238,6 +265,18 @@ local function showBanner(banner)
 		doSummon(banner.Id, 10, "Scrolls")
 	end)
 	s1.AutoButtonColor, s10.AutoButtonColor = scrolls >= 1, scrolls >= 10
+	-- (a price you can't pay is grey, and the words keep clear of the rim: at 0 gems both gem buttons looked ready,
+	-- and "1 for 1 Scroll" touched its borders, full check 2026-12-21)
+	local function price(b, canPay)
+		Ui.evenText(b, 26)
+		if not canPay then
+			b.BackgroundColor3 = Color3.fromRGB(69, 64, 65)
+			b.TextColor3 = Ui.TEXT_DIM
+			b.AutoButtonColor = false
+		end
+	end
+	price(s1, scrolls >= 1)
+	price(s10, scrolls >= 10)
 	y += TAP + 6
 	if state and state.Restricted then
 		label({ Size = UDim2.new(1, -20, 0, 52), Position = UDim2.fromOffset(10, y), TextWrapped = true,
@@ -254,6 +293,8 @@ local function showBanner(banner)
 		g10.Activated:Connect(function()
 			doSummon(banner.Id, 10, "Gems")
 		end)
+		price(g1, (player:GetAttribute("Gems") or 0) >= Units.SummonGems)
+		price(g10, (player:GetAttribute("Gems") or 0) >= Units.TenGems)
 	end
 	-- the exact odds of the next summon, every unit
 	local right = make("ScrollingFrame", { Size = UDim2.new(1, -442, 1, 0), Position = UDim2.fromOffset(442, 0), BackgroundColor3 = Ui.PANEL,
@@ -454,6 +495,15 @@ local function showMine()
 						refresh()
 					else
 						message.Text, message.TextColor3 = tostring(result or "Try again"), Ui.BAD
+					end
+				end
+				for b, canPay in { [crest] = (player:GetAttribute("Crests") or 0) >= Units.CrestPrice[unit.Rarity],
+					[gems] = (player:GetAttribute("Gems") or 0) >= Units.GemPrice[unit.Rarity] } do
+					Ui.evenText(b, 24)
+					if not canPay then
+						b.BackgroundColor3 = Color3.fromRGB(69, 64, 65)
+						b.TextColor3 = Ui.TEXT_DIM
+						b.AutoButtonColor = false
 					end
 				end
 				crest.Activated:Connect(function()

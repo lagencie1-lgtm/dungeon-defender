@@ -42,11 +42,11 @@ local closeButton = button({ Size = UDim2.fromOffset(Ui.isTouch and 64 or 44, Ui
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
 -- the tabs, between the title and the close button
-local TAB_H = Ui.isTouch and 48 or 40
+local TAB_H = Ui.isTouch and 62 or 40 -- (62 x 0.59 on the smallest phone = 36 px; at 48 the tabs measured 28-32 px, full check 2026-12-21)
 local TABS = { { Id = "Pass", Name = "Pass" }, { Id = "Ranked", Name = "Ranked" }, { Id = "Atlas", Name = "Atlas" } }
 local pages, tabButtons, tabDots = {}, {}, {}
 for i, tab in TABS do
-	local b = button({ Name = "Tab" .. tab.Id, Size = UDim2.fromOffset(124, TAB_H), Position = UDim2.fromOffset(356 + (i - 1) * 132, 8),
+	local b = button({ Name = "Tab" .. tab.Id, Size = UDim2.fromOffset(124, TAB_H), Position = UDim2.fromOffset(356 + (i - 1) * 132, Ui.isTouch and 4 or 8),
 		Text = tab.Name, ZIndex = 31, Parent = panel })
 	Ui.evenText(b, 22)
 	tabButtons[tab.Id] = b
@@ -75,9 +75,9 @@ end
 -- Pass tab (the battle pass)
 -------------------------------------------------------------------------------
 local passPage = pages.Pass
-local levelLabel = label({ Size = UDim2.fromOffset(520, 22), Position = UDim2.fromOffset(16, Ui.isTouch and 60 or 52), Text = "",
+local levelLabel = label({ Size = UDim2.fromOffset(520, 22), Position = UDim2.fromOffset(16, Ui.isTouch and 68 or 52), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = passPage })
-local barBack = make("Frame", { Size = UDim2.fromOffset(400, 10), Position = UDim2.fromOffset(16, Ui.isTouch and 86 or 80),
+local barBack = make("Frame", { Size = UDim2.fromOffset(400, Ui.isTouch and 6 or 10), Position = UDim2.fromOffset(16, Ui.isTouch and 91 or 80),
 	BackgroundColor3 = Color3.fromRGB(50, 45, 60), ZIndex = 31, Parent = passPage }, { corner(4) })
 local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(255, 120, 200), ZIndex = 32, Parent = barBack },
 	{ corner(4) })

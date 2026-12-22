@@ -29,10 +29,10 @@ local ROW_DROP = Ui.isTouch and 12 or 0 -- (touch: the lines under the taller ro
 local FUSE_TOP = Ui.isTouch and PET_TAP + 16 or 66 -- where the Fuse card's rows start (under Fuse all)
 local FUSE_ROW = Ui.isTouch and PET_TAP + 8 or 58 -- a Fuse card row, tall enough for its Fuse button
 local SHOP_H = PET_TAP + 4 -- the Dust shop bar under the Pet Index
--- (touch: the small lines at a fixed 22, 11 px on the smallest phone, where this screen's scale is about 0.5; scaled
+-- (touch: the small lines at a fixed 25, 11 px on the smallest phone, where this screen's scale is about 0.46; scaled
 -- to their boxes they came out 8-10 px there: the odds, the pity line, "Fetches...", the Dust line, "5/5". Full check
--- 2026-12-21, device text check on the old Android)
-local SMALL_TEXT = Ui.isTouch and { TextScaled = false, TextSize = 22 } or {}
+-- 2026-12-21, device text check on the old Android; a fixed 22 still measured 10 px)
+local SMALL_TEXT = Ui.isTouch and { TextScaled = false, TextSize = 25 } or {}
 local function small(props)
 	for k, v in SMALL_TEXT do
 		props[k] = v
@@ -253,7 +253,7 @@ local function buildEggs()
 				BackgroundColor3 = Color3.fromRGB(40, 90, 125), Text = "x3", ZIndex = 33, Parent = card })
 		end
 		-- the pity line: how many hatches until a sure Legendary or better
-		local pityLine = label(small({ Size = UDim2.new(1, -20, 0, Ui.isTouch and 24 or 22), Position = UDim2.fromOffset(10, PET_TAP + 60 + GEM_ROW),
+		local pityLine = label(small({ Size = UDim2.new(1, -20, 0, Ui.isTouch and 26 or 22), Position = UDim2.fromOffset(10, PET_TAP + 60 + GEM_ROW),
 			Text = "", TextColor3 = Items.Rarities[Config.EggPityRarity].Color, TextXAlignment = Enum.TextXAlignment.Left,
 			ZIndex = 33, Parent = card }))
 		-- what can come out, with the exact odds of the NEXT hatch (they switch when pity is reached)
@@ -265,7 +265,7 @@ local function buildEggs()
 		for n, c in egg.Chances do
 			local cell = make("Frame", { BackgroundTransparency = 1, LayoutOrder = n, ZIndex = 33, Parent = inside })
 			petTile(cell, c[1], 62, 34, { Position = UDim2.new(0.5, 0, 0, 0), AnchorPoint = Vector2.new(0.5, 0) })
-			percentLabels[n] = label(small({ Size = UDim2.new(1, 0, 0, Ui.isTouch and 24 or 20), Position = UDim2.fromOffset(0, Ui.isTouch and 62 or 64),
+			percentLabels[n] = label(small({ Size = UDim2.new(1, 0, 0, Ui.isTouch and 26 or 20), Position = UDim2.fromOffset(0, Ui.isTouch and 62 or 64),
 				Text = "", TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell }))
 		end
 		-- the Collection Book's ultra-rare form: the same exact chance on top of every pet above
@@ -587,7 +587,7 @@ local function buildFuse()
 			rainbowGradient(title)
 		end
 		-- how close it is: a bar that fills to five
-		local bar = make("Frame", { Size = UDim2.new(1, -170, 0, Ui.isTouch and 26 or 20), Position = UDim2.fromOffset(62, 32),
+		local bar = make("Frame", { Size = UDim2.new(1, -170, 0, Ui.isTouch and 28 or 20), Position = UDim2.fromOffset(62, 32),
 			BackgroundColor3 = Color3.fromRGB(25, 18, 14), ZIndex = 34, Parent = row }, { corner(7) })
 		make("Frame", { Size = UDim2.fromScale(math.min(g.count / need, 1), 1), BackgroundColor3 = Config.PetTiers[into.tier].Color,
 			ZIndex = 35, Parent = bar }, { corner(7) })

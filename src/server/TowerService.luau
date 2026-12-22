@@ -844,12 +844,12 @@ function TowerService.AddKills(player, towerType, amount)
 	countKills(player, towerType, amount)
 end
 
--- where the path defenders stand, as studs along the path (Config.CanPlaceOnPath)
+-- where the path defenders stand, as studs along each road they stand on (Config.CanPlaceOnPath)
 local function pathDistances()
 	local list = {}
 	for _, t in towers do
 		if t.wall then
-			table.insert(list, t.wall.Distance)
+			table.insert(list, t.wall.At or t.wall.Distance)
 		end
 	end
 	return list
@@ -1800,12 +1800,16 @@ end
 -- (not right at the monsters' start or at the portal: Config.ThornPile)
 function TowerService.RoadSpots(position, range)
 	local spots = {}
-	local length = EnemyService.PathLength()
 	local rules = Config.ThornPile
-	for d = rules.FromStart, length - rules.FromPortal, 2 do
-		local point = EnemyService.PathPoint(d)
-		if (Vector3.new(point.X - position.X, 0, point.Z - position.Z)).Magnitude <= range then
-			table.insert(spots, point)
+	-- (every road; the stretch two roads share is walked once, on road 1)
+	for r = 1, EnemyService.RoadCount() do
+		local length = EnemyService.PathLength(r)
+		for d = rules.FromStart, length - rules.FromPortal, 2 do
+			local point = EnemyService.PathPoint(d, r)
+			local spot = r > 1 and Config.PathSpot(point)
+			if (Vector3.new(point.X - position.X, 0, point.Z - position.Z)).Magnitude <= range and not (spot and spot.At[1]) then
+				table.insert(spots, point)
+			end
 		end
 	end
 	return spots
@@ -2113,14 +2117,17 @@ end
 
 local function placeGuards(t, stats)
 	clearGuards(t)
-	local length = EnemyService.PathLength()
 	local rules = Config.ThornPile
-	local best, bestGap
-	for d = rules.FromStart, length - rules.FromPortal, 1 do
-		local point = EnemyService.PathPoint(d)
-		local gap = (Vector3.new(point.X - t.position.X, 0, point.Z - t.position.Z)).Magnitude
-		if gap <= stats.Range and (not bestGap or gap < bestGap) then
-			best, bestGap = d, gap
+	-- the nearest stretch of road, on whichever road it is (r)
+	local best, bestGap, r, length
+	for road = 1, EnemyService.RoadCount() do
+		local roadLength = EnemyService.PathLength(road)
+		for d = rules.FromStart, roadLength - rules.FromPortal, 1 do
+			local point = EnemyService.PathPoint(d, road)
+			local gap = (Vector3.new(point.X - t.position.X, 0, point.Z - t.position.Z)).Magnitude
+			if gap <= stats.Range and (not bestGap or gap < bestGap - 0.01) then
+				best, bestGap, r, length = d, gap, road, roadLength
+			end
 		end
 	end
 	t.guards = {}
@@ -2132,15 +2139,17 @@ local function placeGuards(t, stats)
 	local spacing = Config.Guard.Spacing
 	for i = 1, stats.Guards do
 		local d = math.clamp(best + (i - (stats.Guards + 1) / 2) * spacing, rules.FromStart, length - rules.FromPortal)
-		local point = EnemyService.PathPoint(d)
-		local back = EnemyService.PathPoint(math.max(0, d - 2))
+		local point = EnemyService.PathPoint(d, r)
+		local back = EnemyService.PathPoint(math.max(0, d - 2), r)
 		local facing = Vector3.new(back.X - point.X, 0, back.Z - point.Z)
 		facing = facing.Magnitude > 0.01 and facing.Unit or Vector3.new(0, 0, -1)
 		-- (left and right of the road's middle in turn, so the row reads as a line of guards, not a queue)
 		local side = Vector3.new(-facing.Z, 0, facing.X) * ((i % 2 == 0) and 1.6 or -1.6)
 		local spot = point + side
 		spot = Vector3.new(spot.X, (Ground.At(spot.X, spot.Z)), spot.Z)
-		table.insert(t.guards, { distance = d, position = spot, restUntil = 0, nextHurt = 0,
+		-- (at: where this guard stands on every road through its spot, so it holds monsters of either road there)
+		local onRoads = Config.PathSpot(point)
+		table.insert(t.guards, { distance = d, at = onRoads and onRoads.At or { [r] = d }, position = spot, restUntil = 0, nextHurt = 0,
 			figure = guardFigure(CFrame.lookAt(spot, spot + facing), color), home = CFrame.lookAt(spot, spot + facing) })
 	end
 	t.guardKey = stats.Guards .. (t.branch or "")
@@ -2199,7 +2208,7 @@ local function runGuards(t, now)
 			near = near or EnemyService.TowerTargets(t.position, stats.Range + Config.Guard.Spacing * 3, t.type, true)
 			for _, candidate in near do
 				if not t.heldOnce[candidate] and not candidate.heldUntil and not candidate.stats.Boss
-					and math.abs((candidate.distance or -99) - g.distance) <= Config.Guard.Reach
+					and g.at[candidate.route or 1] and math.abs((candidate.distance or -99) - g.at[candidate.route or 1]) <= Config.Guard.Reach
 					and EnemyService.Hold(candidate, stats.Hold) then
 					t.heldOnce[candidate] = true
 					g.holding, g.holdUntil, g.nextHurt, g.rested = candidate, now + stats.Hold, now + Config.Guard.Tick, false
@@ -2500,7 +2509,7 @@ local function shoot(t, now, model)
 		-- aimed at where the target will be when the boulder lands (its walk for Flight seconds, slows counted as now)
 		-- (Flight is game time: on 2x speed the boulder flies twice as fast, so it still lands where it was aimed)
 		local gameFlight = stats.Flight or 1.1
-		local lead = first.distance and EnemyService.PathPoint(first.distance + EnemyService.SpeedOf(first) * gameFlight) or first.position
+		local lead = first.distance and EnemyService.PathPoint(first.distance + EnemyService.SpeedOf(first) * gameFlight, first.route) or first.position
 		local flight = gameFlight / math.max(Clock.scale, 0.25)
 		local count = stats.Boulders or 1
 		for i = 1, count do
@@ -2712,10 +2721,12 @@ end
 function TowerService.AddWall(model, t, spot)
 	wallKeys += 1
 	local stats = wallStats(t)
-	local wall = { Key = wallKeys, Distance = spot.Distance, Depth = 1.2, Dir = spot.Dir, Health = stats.Health,
+	local wall = { Key = wallKeys, Distance = spot.Distance, At = spot.At, Depth = 1.2, Dir = spot.Dir, Health = stats.Health,
 		MaxHealth = stats.Health, count = 0 }
 	t.model = model
-	model:SetAttribute("PathDistance", spot.Distance) -- (the build preview keeps barricades apart with it)
+	-- (the build preview keeps barricades apart with these: studs along road PathRoute)
+	model:SetAttribute("PathDistance", spot.Distance)
+	model:SetAttribute("PathRoute", spot.Route or 1)
 	t.wall = wall
 	wall.OnHit = function(enemy, dt)
 		TowerService.HurtWall(t, Config.WallHit(enemy.name, enemy.healthMultiplier) * dt)
@@ -2770,7 +2781,8 @@ runWall = function(t, dt)
 	local stats = wallStats(t)
 	if stats.Slow and stats.Range and stats.Range > 0 then
 		for _, e in EnemyService.GetActive() do
-			if not e.dead and not e.stats.Flying and e.distance <= wall.Distance and e.distance >= wall.Distance - stats.Range then
+			local at = EnemyService.WallAt(wall, e.route)
+			if not e.dead and not e.stats.Flying and at and e.distance <= at and e.distance >= at - stats.Range then
 				EnemyService.Slow(e, stats.Slow, 0.3)
 			end
 		end

@@ -795,19 +795,21 @@ local CaveWaves = {
 		{ Enemy = "CrystalBrute", Count = 5, Gap = 1.5 } },
 }
 
+-- (Road = 2: the group comes down the north pass, the map's second road, at the same time as the groups on the cliff
+-- road; the first two waves teach the cliff road alone, wave 3 opens the pass)
 local StormWaves = {
 	{ Title = "Windy with a chance of goblins", { Enemy = "CliffGoblin", Count = 12, Gap = 0.9 } },
 	{ Title = "Birds aren't real (these are)", { Enemy = "CliffGoblin", Count = 10, Gap = 0.8 }, { Enemy = "ThunderRoc", Count = 4, Gap = 1.6 } },
-	{ Title = "Ogre-whelming", { Enemy = "CliffOgre", Count = 3, Gap = 3 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.6 } },
-	{ Title = "Look up", { Enemy = "ThunderRoc", Count = 10, Gap = 1 }, { Enemy = "LootGoblin", Count = 1, Gap = 1 } },
-	{ Title = "Rush hour on the cliff road", { Enemy = "Runner", Count = 16, Gap = 0.4 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.5 } },
-	{ Title = "Heavy weather", { Enemy = "CliffOgre", Count = 6, Gap = 2 }, { Enemy = "ThunderRoc", Count = 8, Gap = 0.9 } },
-	{ Title = "Flock party", { Enemy = "ThunderRoc", Count = 16, Gap = 0.6 }, { Enemy = "CliffGoblin", Count = 20, Gap = 0.4 },
+	{ Title = "Ogre-whelming", { Enemy = "CliffOgre", Count = 3, Gap = 3 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.6, Road = 2 } },
+	{ Title = "Look up", { Enemy = "ThunderRoc", Count = 10, Gap = 1, Road = 2 }, { Enemy = "LootGoblin", Count = 1, Gap = 1 } },
+	{ Title = "Rush hour on the north pass", { Enemy = "Runner", Count = 16, Gap = 0.4, Road = 2 }, { Enemy = "CliffGoblin", Count = 14, Gap = 0.5 } },
+	{ Title = "Heavy weather", { Enemy = "CliffOgre", Count = 6, Gap = 2, Road = 2 }, { Enemy = "ThunderRoc", Count = 8, Gap = 0.9 } },
+	{ Title = "Flock party", { Enemy = "ThunderRoc", Count = 16, Gap = 0.6 }, { Enemy = "CliffGoblin", Count = 20, Gap = 0.4, Road = 2 },
 		{ Enemy = "LootGoblin", Count = 1, Gap = 1 } },
-	{ Title = "Ogre and out", { Enemy = "CliffOgre", Count = 10, Gap = 1.5 }, { Enemy = "Runner", Count = 14, Gap = 0.4 } },
-	{ Title = "The whole storm", { Enemy = "CliffGoblin", Count = 25, Gap = 0.35 }, { Enemy = "ThunderRoc", Count = 14, Gap = 0.6 },
-		{ Enemy = "CliffOgre", Count = 6, Gap = 1.4 } },
-	{ Title = "FINAL BOSS: the Storm Roc", { Enemy = "CliffGoblin", Count = 10, Gap = 0.5 }, { Enemy = "StormRoc", Count = 1, Gap = 2 },
+	{ Title = "Ogre and out", { Enemy = "CliffOgre", Count = 10, Gap = 1.5 }, { Enemy = "Runner", Count = 14, Gap = 0.4, Road = 2 } },
+	{ Title = "The whole storm", { Enemy = "CliffGoblin", Count = 25, Gap = 0.35 }, { Enemy = "ThunderRoc", Count = 14, Gap = 0.6, Road = 2 },
+		{ Enemy = "CliffOgre", Count = 6, Gap = 1.4, Road = 2 } },
+	{ Title = "FINAL BOSS: the Storm Roc", { Enemy = "CliffGoblin", Count = 10, Gap = 0.5, Road = 2 }, { Enemy = "StormRoc", Count = 1, Gap = 2 },
 		{ Enemy = "CliffOgre", Count = 5, Gap = 1.5 } },
 }
 
@@ -871,6 +873,15 @@ Config.Maps.StormspireCliffs = {
 		Vector3.new(-84, 0, 40), Vector3.new(-20, 0, 40), Vector3.new(-20, 0, 4), Vector3.new(30, 0, 4),
 		Vector3.new(30, 0, 56), Vector3.new(80, 0, 56), Vector3.new(80, 0, -40), Vector3.new(106, 0, -40),
 	},
+	-- the second road (2026-12-18, blind check point 6 "one road, one entrance on every map"): the North Pass comes
+	-- down from a goblin camp under the north cliff, behind the Spire Terrace (the spire hides it from the portal:
+	-- the first try had its camp 30 studs from the portal, so the pass seemed to start there), runs west and then
+	-- south beside the stream, and joins the cliff road 12 studs before its bend at (30, 4). The terrace watches both.
+	-- Points run from its camp end to the join, which must lie on the cliff road (Config.SetMap checks it)
+	Branches = {
+		{ Name = "North Pass", Points = { Vector3.new(40, 0, -74), Vector3.new(18, 0, -74), Vector3.new(18, 0, 4) } },
+	},
+	RoadNames = { "the cliff road", "the north pass" },
 	Waves = StormWaves, SpawnPoint = Vector3.new(-52, 0, 0),
 	Health = 1.5, Gems = 1.8, ItemLevel = 14, Color = Color3.fromRGB(140, 175, 235),
 }
@@ -898,11 +909,42 @@ Config.Flying = { Height = 7, GroundOnly = { FlameCannon = true, Barricade = tru
 -- are hidden and shown, and how long a hero's hit shows one to everyone
 Config.Veil = { Hidden = 0.82, HitShow = 1.5 }
 
+-- A map's roads (2026-12-18). Road 1 is map.Path. Each of map.Branches is a second road from its own camp: its
+-- Points run from the camp end to a point ON road 1, where it joins. Returns
+--   routes  every road as the whole walk from its camp to the portal (a branch, then road 1 from the join on), so
+--           enemies, the build rules and the barricades see each road as one line
+--   roads   only the part of each road that is its own (road 1 whole, a branch up to the join): what is built and
+--           dressed, so the shared stretch is laid once
+function Config.RoutesOf(map)
+	local routes, roads = { map.Path }, { map.Path }
+	for _, branch in map.Branches or {} do
+		local join = branch.Points[#branch.Points]
+		local route = table.clone(branch.Points)
+		local found = false
+		for i = 1, #map.Path - 1 do
+			local a, b = map.Path[i], map.Path[i + 1]
+			local t = (join - a):Dot(b - a) / (b - a):Dot(b - a)
+			if t > 0 and t < 1 and (a + (b - a) * t - join).Magnitude < 0.01 then
+				for k = i + 1, #map.Path do
+					table.insert(route, map.Path[k])
+				end
+				found = true
+				break
+			end
+		end
+		assert(found, (branch.Name or "a branch") .. " does not end on the map's first road")
+		table.insert(routes, route)
+		table.insert(roads, branch.Points)
+	end
+	return routes, roads
+end
+
 -- switch every map-related setting to another map (server and screens both call this)
 function Config.SetMap(mapId)
 	local map = Config.Maps[mapId] or Config.Maps.CursedForest
 	Config.CurrentMap = Config.Maps[mapId] and mapId or "CursedForest"
 	Config.Path = map.Path
+	Config.Paths, Config.Roads = Config.RoutesOf(map)
 	Config.Waves = map.Waves
 	Config.SpawnPoint = map.SpawnPoint
 	return map
@@ -1822,12 +1864,10 @@ for name, info in SOUNDS do
 	end
 end
 
--- the nearest spot on the middle line of the path: { Distance = studs walked from the start to it, Point = the spot
--- (y = 0), Dir = the way enemies walk there, Offset = how far `pos` is from it, Length = the whole path,
--- Bend = studs to the nearest bend }. Path defenders (the Oak Barricade) snap to it, server and client alike.
-function Config.PathSpot(pos)
-	local flat = Vector3.new(pos.X, 0, pos.Z)
-	local pts = Config.Path
+-- the nearest spot on the middle line of one road (route = its whole walk, Config.Paths): { Distance = studs walked
+-- from its start to the spot, Point (y = 0), Dir = the way enemies walk there, Offset = how far `pos` is from it,
+-- Length = the whole route, Bend = studs to the nearest bend }
+local function routeSpot(pts, flat)
 	local walked, best = 0, nil
 	local corners = { 0 }
 	for i = 1, #pts - 1 do
@@ -1855,6 +1895,49 @@ function Config.PathSpot(pos)
 	return best
 end
 
+-- the nearest spot on the middle line of the path, on any road: routeSpot's fields of the nearest road, plus
+-- Route = which road (Config.Paths), At = { [route] = Distance } for every road through that spot (a spot on the
+-- shared stretch is on both), Start = studs from the nearest camp. Path defenders (the Oak Barricade) snap to it,
+-- server and client alike.
+function Config.PathSpot(pos)
+	local flat = Vector3.new(pos.X, 0, pos.Z)
+	local spots, best = {}, nil
+	for r, pts in Config.Paths or { Config.Path } do
+		local spot = routeSpot(pts, flat)
+		spots[r] = spot
+		if spot and (not best or spot.Offset < best.Offset - 0.01) then
+			best = spot
+			best.Route = r
+		end
+	end
+	if not best then
+		return nil
+	end
+	best.At, best.Start = {}, math.huge
+	for r, spot in spots do
+		if (spot.Point - best.Point).Magnitude < 0.05 then
+			best.At[r] = spot.Distance
+			best.Start = math.min(best.Start, spot.Distance)
+			best.Bend = math.min(best.Bend, spot.Bend)
+		end
+	end
+	return best
+end
+
+-- where a spot `distance` studs along road `route` is (y = 0), and the way enemies walk there
+function Config.RoutePoint(route, distance)
+	local pts = (Config.Paths or { Config.Path })[route or 1] or Config.Path
+	for i = 1, #pts - 1 do
+		local length = (pts[i + 1] - pts[i]).Magnitude
+		if distance <= length or i == #pts - 1 then
+			local t = length > 0 and math.clamp(distance / length, 0, 1) or 0
+			return pts[i]:Lerp(pts[i + 1], t), (pts[i + 1] - pts[i]).Unit
+		end
+		distance -= length
+	end
+	return pts[#pts], Vector3.new(1, 0, 0)
+end
+
 -- can a path defender stand at this spot? `others` = { Distance along the path } of the path defenders already built.
 -- returns ok, reason, spot (the snapped PathSpot)
 function Config.CanPlaceOnPath(pos, others)
@@ -1863,7 +1946,7 @@ function Config.CanPlaceOnPath(pos, others)
 		return false, "Build it on the path", spot
 	end
 	local rules = Config.Barricade
-	if spot.Distance < rules.FromStart then
+	if spot.Start < rules.FromStart then
 		return false, "Too close to where enemies come in", spot
 	end
 	if spot.Length - spot.Distance < rules.FromPortal then
@@ -1872,23 +1955,28 @@ function Config.CanPlaceOnPath(pos, others)
 	if spot.Bend < rules.FromBend then
 		return false, "Too close to a bend", spot
 	end
-	for _, d in others or {} do
-		if math.abs(d - spot.Distance) < rules.Spacing then
-			return false, "Too close to another barricade", spot
+	-- (each other one: its At, { [route] = distance }; a plain number is a distance on road 1)
+	for _, other in others or {} do
+		local at = type(other) == "number" and { other } or other
+		for r, d in at do
+			if spot.At[r] and math.abs(d - spot.At[r]) < rules.Spacing then
+				return false, "Too close to another barricade", spot
+			end
 		end
 	end
 	return true, nil, spot
 end
 
--- how far a point is from the middle line of the path
+-- how far a point is from the middle line of the path (of any road)
 function Config.DistanceToPath(pos)
 	local best = math.huge
 	local flat = Vector3.new(pos.X, 0, pos.Z)
-	local pts = Config.Path
-	for i = 1, #pts - 1 do
-		local a, b = pts[i], pts[i + 1]
-		local t = math.clamp((flat - a):Dot(b - a) / (b - a):Dot(b - a), 0, 1)
-		best = math.min(best, (flat - (a + (b - a) * t)).Magnitude)
+	for _, pts in Config.Paths or { Config.Path } do
+		for i = 1, #pts - 1 do
+			local a, b = pts[i], pts[i + 1]
+			local t = math.clamp((flat - a):Dot(b - a) / (b - a):Dot(b - a), 0, 1)
+			best = math.min(best, (flat - (a + (b - a) * t)).Magnitude)
+		end
 	end
 	return best
 end

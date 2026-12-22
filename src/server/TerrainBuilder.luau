@@ -116,6 +116,16 @@ local function clearBattlefield()
 	terrain():FillBlock(CFrame.new(0, 100, 0), Vector3.new(980, 280, 980), M.Air)
 end
 
+-- away from every road's camp (MapBuilder sets TerrainBuilder.Camps before it builds; `camp` is the first)
+local function farFromCamps(pos, camp, reach)
+	for _, c in TerrainBuilder.Camps or { camp } do
+		if (pos - c).Magnitude <= reach then
+			return false
+		end
+	end
+	return true
+end
+
 local function farFromPath(pos, margin)
 	return Config.DistanceToPath(pos) > Config.PathWidth / 2 + margin
 end
@@ -194,9 +204,9 @@ end
 
 -- the lane: a kerb with the road inside, following the layout's height profile (ramps onto plateaus, dams across
 -- channels). One block per run of equal height, so flat stretches are single fills like before.
-local function lane(layout, kerb, road)
+-- (every road of the map: a second road's own stretch is laid after the first, up to where it joins it)
+local function laneOf(layout, kerb, road, points)
 	local t = terrain()
-	local points = Config.Path
 	local samples = MapLayouts.LaneProfile(layout, points)
 	for _, pass in { { Config.PathWidth + 5, kerb, 0.1 }, { Config.PathWidth, road, 0.2 } } do
 		local width, material, lift = pass[1], pass[2], pass[3]
@@ -223,6 +233,12 @@ local function lane(layout, kerb, road)
 			t:FillBlock(along + Vector3.new(0, lift - 3.1, 0), Vector3.new(width, 6.2, length), material)
 			i = j + 1
 		end
+	end
+end
+
+local function lane(layout, kerb, road)
+	for _, points in Config.Roads or { Config.Path } do
+		laneOf(layout, kerb, road, points)
 	end
 end
 
@@ -519,7 +535,7 @@ function TerrainBuilder.Magma(map, camp, layoutTheme)
 	while rocks < 12 and tries < 600 do
 		tries += 1
 		local pos = Vector3.new(rng:NextNumber(-half.X + 6, half.X - 6), 0, rng:NextNumber(-half.Y + 6, half.Y - 6))
-		if border(pos) and MapLayouts.Flat(layout, pos, 6) and farFromPath(pos, 10) and (pos - Config.SpawnPoint).Magnitude > 16 and (pos - camp).Magnitude > 16 then
+		if border(pos) and MapLayouts.Flat(layout, pos, 6) and farFromPath(pos, 10) and (pos - Config.SpawnPoint).Magnitude > 16 and farFromCamps(pos, camp, 16) then
 			local r = rng:NextNumber(2.5, 5.5)
 			t:FillBall(pos + Vector3.new(0, r * 0.25, 0), r, rng:NextNumber() < 0.7 and M.Basalt or M.Rock)
 			rocks += 1
@@ -598,7 +614,7 @@ function TerrainBuilder.Forest(map, camp, layoutTheme)
 	while rocks < 8 and tries < 600 do
 		tries += 1
 		local pos = Vector3.new(rng:NextNumber(-half.X + 6, half.X - 6), 0, rng:NextNumber(-half.Y + 6, half.Y - 6))
-		if border(pos) and MapLayouts.Flat(layout, pos, 6) and farFromPath(pos, 10) and (pos - Config.SpawnPoint).Magnitude > 16 and (pos - camp).Magnitude > 16 then
+		if border(pos) and MapLayouts.Flat(layout, pos, 6) and farFromPath(pos, 10) and (pos - Config.SpawnPoint).Magnitude > 16 and farFromCamps(pos, camp, 16) then
 			local r = rng:NextNumber(2, 4.5)
 			t:FillBall(pos + Vector3.new(0, r * 0.2, 0), r, M.Rock)
 			rocks += 1
@@ -666,7 +682,7 @@ function TerrainBuilder.Crystal(map, camp, layoutTheme)
 	while rocks < 9 and tries < 600 do
 		tries += 1
 		local pos = Vector3.new(rng:NextNumber(-half.X + 6, half.X - 6), 0, rng:NextNumber(-half.Y + 6, half.Y - 6))
-		if border(pos) and MapLayouts.Flat(layout, pos, 6) and farFromPath(pos, 10) and (pos - Config.SpawnPoint).Magnitude > 16 and (pos - camp).Magnitude > 16 then
+		if border(pos) and MapLayouts.Flat(layout, pos, 6) and farFromPath(pos, 10) and (pos - Config.SpawnPoint).Magnitude > 16 and farFromCamps(pos, camp, 16) then
 			local r = rng:NextNumber(2, 4)
 			t:FillBall(pos + Vector3.new(0, r * 0.3, 0), r, M.Basalt)
 			if rng:NextNumber() < 0.5 then

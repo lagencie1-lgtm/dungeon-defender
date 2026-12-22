@@ -23,9 +23,7 @@ MapMood.Themes = {
 	-- (a lower sun for long shadows was tried, round 6: brightness fell from 101 to 81 and the forest shared 58% of
 	-- its colours with the cliffs. The sun stays at 15.3)
 	Forest = {
-		-- (sun 2.7 -> 2.45, full check 2026-12-21: in the runs the sunlit faces of the orange defenders and the pink and
-		-- orange monsters went near-white on every device; the shade and the haze stay as they were)
-		ClockTime = 15.3, Latitude = 41.73, Brightness = 2.45, Exposure = 0.52, ShadowSoftness = 0.3,
+		ClockTime = 15.3, Latitude = 41.73, Brightness = 2.7, Exposure = 0.52, ShadowSoftness = 0.3,
 		SunTint = c(30, 24, 10), Ambient = c(142, 148, 156), OutdoorAmbient = c(170, 178, 192),
 		FogColor = c(150, 120, 190),
 		Haze = { Density = 0.33, Offset = 0.08, Color = c(230, 198, 200), Decay = c(128, 96, 176), Haze = 2.4, Glare = 0.3 },

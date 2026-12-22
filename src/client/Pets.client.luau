@@ -371,13 +371,15 @@ local function bonusText(pet, helper)
 	return string.format("+%.1f%% %s", value, Items.Stats[info.Stat] and Items.Stats[info.Stat].Name or info.Stat)
 end
 
--- the Pet Index on top of the eggs: every kind of pet, the ones you have hatched in colour
+-- the Pet Index under the eggs: every kind of pet, the ones you have hatched in colour. (It was on top, so on a
+-- phone the eggs and their odds started below the fold and a player could buy a hatch without ever seeing the
+-- chances: full check 2026-12-21. Now the first egg's buttons and its exact odds show as the screen opens.)
 local function buildIndex()
 	local old = eggColumn:FindFirstChild("IndexCard")
 	if old then
 		old:Destroy()
 	end
-	-- (lists sort by name unless told otherwise: the Index is card 0, above the eggs)
+	-- (lists sort by name unless told otherwise: the eggs are cards 1 to 3, the Index card 100 after them)
 	eggColumn:FindFirstChildOfClass("UIListLayout").SortOrder = Enum.SortOrder.LayoutOrder
 	local kinds = {}
 	for kind in Config.Pets do
@@ -408,7 +410,7 @@ local function buildIndex()
 	local perRow = Ui.isTouch and 4 or 6
 	local rows = math.ceil(#kinds / perRow)
 	local card = make("Frame", { Name = "IndexCard", Size = UDim2.fromOffset(428, 70 + rows * (cellSize + 6) + SHOP_H + 10), BackgroundColor3 = Ui.PANEL,
-		LayoutOrder = 0, ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(Ui.GOLD, 2) })
+		LayoutOrder = 100, ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(Ui.GOLD, 2) })
 	label({ Size = UDim2.fromOffset(200, 26), Position = UDim2.fromOffset(12, 6), Text = string.format("Pet Index %d/%d", found, #kinds),
 		TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = card })
 	label({ Size = UDim2.new(1, -24, 0, 26), Position = UDim2.fromOffset(12, 34),

@@ -134,16 +134,19 @@ for _, mapId in Config.MapOrder do
 		table.insert(tally, why .. " " .. n)
 	end
 	log(mapId, "placement answers:", table.concat(tally, ", "))
-	-- enemies: every kind, frozen at a spot every 6 studs along the whole path
-	local length = 0
-	for i = 2, #Config.Path do
-		length += (Config.Path[i] - Config.Path[i - 1]).Magnitude
-	end
+	-- enemies: every kind, frozen at a spot every 6 studs along the whole path (every road: a second road's own
+	-- stretch, from its camp to where it joins the first)
 	for name, stats in Config.Enemies do
 		if not stats.Summon then
 			EnemyService.Clear()
-			for d = 2, length - 2, 6 do
-				EnemyService.Spawn(name, 1000, d)
+			for r, road in Config.Roads or { Config.Path } do
+				local length = 0
+				for i = 2, #road do
+					length += (road[i] - road[i - 1]).Magnitude
+				end
+				for d = 2, length - 2, 6 do
+					EnemyService.Spawn(name, 1000, d, r)
+				end
 			end
 			task.wait(0.2)
 			for _, e in EnemyService.GetActive() do

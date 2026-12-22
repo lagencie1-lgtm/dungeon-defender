@@ -75,10 +75,10 @@ end
 local function catchSpot(enemy, root)
 	local speed = enemy.stats.Speed * (enemy.speedMult or 1) * Clock.scale
 	local heroSpeed = Config.Rescue.HeroSpeed * Config.HeroWalkScale(Clock.scale)
-	local length = EnemyService.PathLength()
+	local length = EnemyService.PathLength(enemy.route)
 	local d = enemy.distance + 4
 	while d < length do
-		local at = EnemyService.PathPoint(d)
+		local at = EnemyService.PathPoint(d, enemy.route)
 		local heroTime = (Vector3.new(at.X, 0, at.Z) - Vector3.new(root.Position.X, 0, root.Position.Z)).Magnitude
 			/ heroSpeed
 		if heroTime + Config.Rescue.Margin <= (d - enemy.distance) / speed then
@@ -115,7 +115,7 @@ function RescueService.Spawned(enemy)
 	Effects.Burst(enemy.position + Vector3.new(0, 1.5, 0), 3, MARK_COLOR, 0.3)
 	Sound.Play("Sneak", enemy.position)
 	task.spawn(function()
-		local length = EnemyService.PathLength()
+		local length = EnemyService.PathLength(enemy.route)
 		while watching[enemy] and not enemy.dead do
 			if not state.escaped and enemy.distance >= length * Config.Rescue.EscapeAt then
 				state.escaped = true

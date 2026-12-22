@@ -89,24 +89,32 @@ EnemyService.OnKilled = function(_enemy, _player) end
 EnemyService.OnTowerKill = function(_enemy, _tower) end
 EnemyService.OnLeaked = function(_enemy) end
 
--- total length of the path, and how far along it each corner is
-local corners = { 0 }
-local pathLength = 0
+-- every road of the map (Config.Paths; most maps have one): its points, how far along it each corner is, its
+-- length and the ground along it. An enemy walks one road (e.route) and e.distance counts studs along that road.
+local routes = {}
 
--- call after Config.SetMap, so enemies follow the new map's path
+-- call after Config.SetMap, so enemies follow the new map's roads
 function EnemyService.SetPath()
-	corners = { 0 }
-	pathLength = 0
-	for i = 2, #Config.Path do
-		pathLength += (Config.Path[i] - Config.Path[i - 1]).Magnitude
-		corners[i] = pathLength
+	routes = {}
+	for r, pts in Config.Paths or { Config.Path } do
+		local corners, length = { 0 }, 0
+		for i = 2, #pts do
+			length += (pts[i] - pts[i - 1]).Magnitude
+			corners[i] = length
+		end
+		routes[r] = { points = pts, corners = corners, length = length, profile = {} }
 	end
 end
 EnemyService.SetPath()
 
--- where an enemy would stand on flat ground after walking `distance` studs, and which way it faces
-local function flatAt(distance)
-	local pts = Config.Path
+local function routeOf(r)
+	return routes[r or 1] or routes[1]
+end
+
+-- where an enemy would stand on flat ground after walking `distance` studs of road `r`, and which way it faces
+local function flatAt(distance, r)
+	local route = routeOf(r)
+	local pts, corners = route.points, route.corners
 	for i = 2, #pts do
 		if distance <= corners[i] then
 			local a, b = pts[i - 1], pts[i]
@@ -117,18 +125,20 @@ local function flatAt(distance)
 	return pts[#pts], (pts[#pts] - pts[#pts - 1]).Unit
 end
 
--- the ground along the path, sampled every 2 studs once the map's terrain is built (SampleGround)
+-- the ground along each road, sampled every 2 studs once the map's terrain is built (SampleGround)
 local STEP = 2
-local profile = {}
 function EnemyService.SampleGround()
-	profile = {}
-	for d = 0, pathLength + STEP, STEP do
-		local p = flatAt(d)
-		profile[#profile + 1] = (Ground.At(p.X, p.Z))
+	for r, route in routes do
+		route.profile = {}
+		for d = 0, route.length + STEP, STEP do
+			local p = flatAt(d, r)
+			route.profile[#route.profile + 1] = (Ground.At(p.X, p.Z))
+		end
 	end
 end
 
-local function groundAt(distance)
+local function groundAt(distance, r)
+	local profile = routeOf(r).profile
 	if #profile == 0 then
 		return 0
 	end
@@ -138,22 +148,32 @@ local function groundAt(distance)
 	return a + (b - a) * (f - i)
 end
 
--- where an enemy stands (on the real ground) after walking `distance` studs, and which way it faces
-local function positionAt(distance)
-	local pos, dir = flatAt(distance)
-	return Vector3.new(pos.X, groundAt(distance), pos.Z), dir
+-- where an enemy stands (on the real ground) after walking `distance` studs of road `r`, and which way it faces
+local function positionAt(distance, r)
+	local pos, dir = flatAt(distance, r)
+	return Vector3.new(pos.X, groundAt(distance, r), pos.Z), dir
 end
 
--- the path for other services (RescueService): its length, a point on the real ground at a distance along it,
--- and how far along it a corner is
-function EnemyService.PathLength()
-	return pathLength
+-- the path for other services (RescueService, RaidService): a road's length, a point on the real ground at a
+-- distance along it, and how far along it a corner is (r = the road, Config.Paths; road 1 when left out)
+function EnemyService.PathLength(r)
+	return routeOf(r).length
 end
-function EnemyService.PathPoint(distance)
-	return (positionAt(distance))
+function EnemyService.PathPoint(distance, r)
+	return (positionAt(distance, r))
 end
-function EnemyService.CornerDistance(index)
+function EnemyService.CornerDistance(index, r)
+	local corners = routeOf(r).corners
 	return corners[math.clamp(index, 1, #corners)] or 0
+end
+-- how many roads this map has
+function EnemyService.RoadCount()
+	return #routes
+end
+-- studs an enemy still has to walk to the portal (on every road the same measure, so "furthest along" compares
+-- enemies on different roads fairly)
+function EnemyService.Left(e)
+	return routeOf(e.route).length - e.distance
 end
 
 local function newPart(model, props)
@@ -440,7 +460,11 @@ end
 
 -- mods (optional, harder difficulties: shared/Twists): { Elite = true, Affixes = { ... } } turn this one Elite and
 -- give it the Mythic tier's affixes (its own copy of the stats)
-function EnemyService.Spawn(name, healthMultiplier, startDistance, mods)
+-- route = which road it walks (Config.Paths; road 1 when left out). (A number in mods' place is taken as the route.)
+function EnemyService.Spawn(name, healthMultiplier, startDistance, mods, route)
+	if type(mods) == "number" then
+		mods, route = nil, mods
+	end
 	local stats, twistHealth = Twists.Stats(name, mods)
 	healthMultiplier = (healthMultiplier or 1) * twistHealth
 	local model, fill, head, skin = makeGoblin(name, stats)
@@ -459,7 +483,8 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance, mods)
 	local hp = math.floor(stats.Health * (healthMultiplier or 1))
 	model:SetAttribute("Health", hp)
 	model:SetAttribute("MaxHealth", hp)
-	model:PivotTo(CFrame.new(positionAt(startDistance or 0) + Vector3.new(0, stats.Size * 0.74 + Ground.Feet + lift, 0)))
+	route = routes[route or 1] and route or 1
+	model:PivotTo(CFrame.new(positionAt(startDistance or 0, route) + Vector3.new(0, stats.Size * 0.74 + Ground.Feet + lift, 0)))
 	model.Parent = workspace:FindFirstChild("Enemies") or workspace
 	local enemy = {
 		name = name,
@@ -471,8 +496,9 @@ function EnemyService.Spawn(name, healthMultiplier, startDistance, mods)
 		health = hp,
 		maxHealth = hp,
 		distance = startDistance or 0,
+		route = route,
 		healthMultiplier = healthMultiplier or 1,
-		position = Config.Path[1],
+		position = routeOf(route).points[1],
 		slowUntil = 0,
 		slowFactor = 1,
 		frozenUntil = 0,
@@ -559,7 +585,7 @@ local function kill(enemy, player, tower)
 	local split = enemy.stats.SplitInto
 	if split and Config.Enemies[split] then
 		for i = 1, enemy.stats.SplitCount or 2 do
-			local bit = EnemyService.Spawn(split, enemy.healthMultiplier, math.max(0, enemy.distance - i * 2))
+			local bit = EnemyService.Spawn(split, enemy.healthMultiplier, math.max(0, enemy.distance - i * 2), nil, enemy.route)
 			bit.position = enemy.position
 		end
 	end
@@ -903,7 +929,7 @@ function EnemyService.GetActive()
 	return active
 end
 
--- enemies within `radius` of a point, the one furthest along the path first
+-- enemies within `radius` of a point, the one closest to the portal first (on any road)
 -- bodies = true: count from the enemy's body, not its middle (a sword reaches a big boss's belly; the batch film
 -- showed a hero swinging beside the Goblin King and missing, because his middle was out of reach)
 function EnemyService.InRange(position, radius, bodies)
@@ -916,7 +942,7 @@ function EnemyService.InRange(position, radius, bodies)
 		end
 	end
 	table.sort(found, function(a, b)
-		return a.distance > b.distance
+		return EnemyService.Left(a) < EnemyService.Left(b)
 	end)
 	return found
 end
@@ -984,7 +1010,8 @@ local WHITE = Color3.new(1, 1, 1)
 -- path defenders (the Oak Barricade, TowerService): enemies that walk into one pile up in tight rows in front of it,
 -- and every one of them smashes it (the front row at full strength, the rows behind at Config.Barricade.PileShare).
 -- Per enemy: e.wall, e.blockSlot (1 = first in the pile), e.pileRow (0 = front row), e.bashing (true while smashing).
--- [key] = { Key = key, Distance = studs along the path, Depth = half its thickness,
+-- [key] = { Key = key, Distance = studs along the path, At = { [road] = studs along that road } for every road it
+-- stands on (a wall on the shared stretch of two roads stops both; missing = road 1 only), Depth = half its thickness,
 -- OnHit = function(enemy, dt) }. Flying enemies (maps 4 and 5) pass over.
 EnemyService.Blockers = {}
 local BARRICADE = Config.Barricade
@@ -1004,8 +1031,17 @@ local function rowOf(slot)
 end
 
 -- where an enemy in `slot` waits in front of a wall: the front row against it, the next rows packed tight behind
+-- where a wall stands on road r (nil: not on that road)
+local function wallAt(wall, r)
+	if wall.At then
+		return wall.At[r or 1]
+	end
+	return (r or 1) == 1 and wall.Distance or nil
+end
+EnemyService.WallAt = wallAt
+
 local function stopFor(wall, e, slot)
-	return wall.Distance - wall.Depth - e.stats.Size * 0.45 - rowOf(slot) * BARRICADE.RowDepth
+	return (wallAt(wall, e.route) or math.huge) - wall.Depth - e.stats.Size * 0.45 - rowOf(slot) * BARRICADE.RowDepth
 end
 
 -- its side offset in the pile: Abreast per row, every second row shifted by half a gap, plus its own small jitter
@@ -1018,12 +1054,13 @@ local function pileSide(e, slot)
 	return col * BARRICADE.SideGap + e.pileJitter
 end
 
--- the first wall ahead of an enemy that is at `distance` (nil when none)
-local function wallAhead(distance)
-	local best = nil
+-- the first wall ahead of an enemy that is at `distance` on road r (nil when none)
+local function wallAhead(distance, r)
+	local best, bestAt = nil, nil
 	for _, wall in EnemyService.Blockers do
-		if wall.Distance >= distance - 0.05 and (not best or wall.Distance < best.Distance) then
-			best = wall
+		local at = wallAt(wall, r)
+		if at and at >= distance - 0.05 and (not best or at < bestAt) then
+			best, bestAt = wall, at
 		end
 	end
 	return best
@@ -1062,7 +1099,7 @@ function EnemyService.Start()
 			end
 		end
 		table.sort(waiting, function(a, b)
-			return a.distance > b.distance
+			return EnemyService.Left(a) < EnemyService.Left(b)
 		end)
 		for _, e in waiting do
 			e.wall.count += 1
@@ -1223,7 +1260,7 @@ function EnemyService.Start()
 			if not e.stats.Flying then
 				local wall = wallOf(e)
 				if not wall then
-					wall = wallAhead(before)
+					wall = wallAhead(before, e.route)
 					if wall then
 						local stop = stopFor(wall, e, wall.count + 1)
 						if e.distance >= stop then
@@ -1260,13 +1297,13 @@ function EnemyService.Start()
 						e.model:SetAttribute("SummonAt", workspace:GetServerTimeNow()) -- MonsterAnim: the summon tell
 					end
 					for i = 1, summon.Count do
-						EnemyService.Spawn(summon.Enemy, e.healthMultiplier, math.max(0, e.distance - i * 3))
+						EnemyService.Spawn(summon.Enemy, e.healthMultiplier, math.max(0, e.distance - i * 3), nil, e.route)
 					end
 					Effects.Ring(e.position + Vector3.new(0, 0.5, 0), 10, Color3.fromRGB(160, 80, 255), 0.5)
 				end
 			end
 
-			if e.distance >= pathLength then
+			if e.distance >= routeOf(e.route).length then
 				-- it reached the portal
 				e.dead = true
 				if e.stats.Damage > 0 and math.random() < 0.3 then
@@ -1276,7 +1313,7 @@ function EnemyService.Start()
 				e.model:Destroy()
 				table.remove(active, i)
 			else
-				local pos, dir = positionAt(e.distance)
+				local pos, dir = positionAt(e.distance, e.route)
 				e.position = pos
 				local s = e.stats.Size
 				-- little hop while walking (rigged monsters walk on their own legs: MonsterAnim)

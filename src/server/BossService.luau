@@ -441,6 +441,7 @@ local function runBind(e, now)
 			local ward = EnemyService.SpawnAt("ShadowAnchor", spot, flat(at) - flat(spot))
 			ward.health, ward.maxHealth = bind.Hits, bind.Hits
 			ward.distance = e.distance -- (heroes aim at the monster furthest along: the anchor ranks with the Queen)
+			ward.route = e.route
 			ward.model:SetAttribute("Health", bind.Hits)
 			ward.model:SetAttribute("MaxHealth", bind.Hits)
 			local list = {}

@@ -205,6 +205,8 @@ def main():
             attrs["TourOnly"] = only
         if "--mood" in sys.argv:
             attrs["TourMood"] = True
+        if arg("--wave"):   # a map with a second road: wave N's groups on both roads, then views of them
+            attrs["TourWave"] = int(arg("--wave"))
         if attrs:
             import json
             text = open(project, encoding="utf-8").read().replace(

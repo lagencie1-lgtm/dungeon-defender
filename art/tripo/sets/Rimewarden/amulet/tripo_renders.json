@@ -1,7 +1,7 @@
 {
  "id": "sets/Rimewarden/amulet",
  "label": "tripo",
- "tris": 19706,
- "kit": "KIT tripo tris 19706 texture (2048, 2048) scale 0.45 size (0.123, 0.389, 0.45)",
+ "tris": 19404,
+ "kit": "KIT tripo tris 19404 texture (2048, 2048) scale 0.45 size (0.075, 0.329, 0.45)",
  "live": false
 }

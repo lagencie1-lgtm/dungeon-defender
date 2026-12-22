@@ -1,7 +1,7 @@
 {
  "id": "sets/Riftkeeper/amulet",
  "label": "tripo",
- "tris": 19880,
- "kit": "KIT tripo tris 19880 texture (2048, 2048) scale 0.45 size (0.125, 0.357, 0.45)",
+ "tris": 19478,
+ "kit": "KIT tripo tris 19478 texture (2048, 2048) scale 0.45 size (0.057, 0.325, 0.45)",
  "live": false
 }

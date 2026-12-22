@@ -1,7 +1,7 @@
 {
  "id": "sets/Moonstone/amulet",
  "label": "tripo",
- "tris": 19830,
- "kit": "KIT tripo tris 19830 texture (2048, 2048) scale 0.45 size (0.08, 0.361, 0.45)",
+ "tris": 19500,
+ "kit": "KIT tripo tris 19500 texture (2048, 2048) scale 0.45 size (0.085, 0.352, 0.45)",
  "live": false
 }

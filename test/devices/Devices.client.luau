@@ -326,6 +326,12 @@ local function measure(step)
 		total += n
 		print(string.format("[DEVICES] CHECK %s %s %s %d%s", DEVICE, step, check, n,
 			n > 0 and (": " .. table.concat(list, "; ")) or ""))
+		-- (the log cuts a long line: small texts and small buttons also come one a line, so the whole list is kept)
+		if n > 0 and (check == "Text" or check == "Tap" or check == "Fits") then
+			for _, item in ipairs(list) do
+				print(string.format("[DEVICES] ITEM %s %s %s %s", DEVICE, step, check, item))
+			end
+		end
 	end
 	return total
 end

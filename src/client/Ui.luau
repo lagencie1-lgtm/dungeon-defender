@@ -282,7 +282,7 @@ function Ui.scrollOnTouch(panel, header)
 	scroll.Parent = panel
 	-- a sign that there is more below: the Heroes stat list looked cut off, with nothing saying that it scrolls (full
 	-- check 2026-12-21). A small chip at the bottom edge until the player has reached the end.
-	local more = Ui.make("TextLabel", { Name = "MoreBelow", Size = UDim2.fromOffset(132, 24), Position = UDim2.new(0.5, 0, 1, -5),
+	local more = Ui.make("TextLabel", { Name = "MoreBelow", Size = UDim2.fromOffset(132, 24), Position = UDim2.new(0.5, 0, 1, 7), -- (astride the bottom rim, so it hides little)
 		AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Ui.DARK, BackgroundTransparency = 0.08, Text = "More below",
 		Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = Ui.TEXT_DIM, ZIndex = panel.ZIndex + 8, Parent = panel },
 		{ Ui.corner(8), Ui.stroke(Ui.GOLD, 1) })

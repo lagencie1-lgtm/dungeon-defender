@@ -171,22 +171,58 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	local filterButtons = {}
 	local rebuild, updateAction
 
+	-- the box round what can be seen of a look: its whole bounding box also holds unseen parts (the root part, hit
+	-- boxes), and framed on that the outfit stood a third of the preview high (full check 2026-12-21)
+	local function seenBox(look)
+		local box, size = look:GetBoundingBox()
+		local low, high = nil, nil
+		for _, part in look:GetDescendants() do
+			if part:IsA("BasePart") and part.Transparency < 0.98 then
+				local half = part.Size / 2
+				for x = -1, 1, 2 do
+					for y = -1, 1, 2 do
+						for z = -1, 1, 2 do
+							local corner = box:PointToObjectSpace(part.CFrame * Vector3.new(half.X * x, half.Y * y, half.Z * z))
+							low = low and low:Min(corner) or corner
+							high = high and high:Max(corner) or corner
+						end
+					end
+				end
+			end
+		end
+		if not low then
+			return box, size
+		end
+		return box * CFrame.new((low + high) / 2), high - low
+	end
+
+	-- The camera stands as near as every corner of every seen part allows. (Framed on the box round the whole look, a
+	-- figure holding a sword up stood 60% of the preview high: the box's far corners are empty air.)
 	local function frameModel()
 		if not model or viewport.AbsoluteSize.Y == 0 then
 			return
 		end
-		local box, size = model:GetBoundingBox()
+		local box = seenBox(model)
 		local direction = Vector3.new(math.sin(angle), 0.16, -math.cos(angle)).Unit
-		local view = CFrame.lookAt(box.Position + direction, box.Position)
-		local function extent(axis)
-			return (math.abs(axis:Dot(box.RightVector)) * size.X + math.abs(axis:Dot(box.UpVector)) * size.Y
-				+ math.abs(axis:Dot(box.LookVector)) * size.Z) / 2
-		end
+		-- x across the picture, y up it, z towards the camera
+		local facing = CFrame.lookAt(box.Position, box.Position - direction)
 		local aspect = math.max(0.1, viewport.AbsoluteSize.X / viewport.AbsoluteSize.Y)
 		local slope = math.tan(math.rad(camera.FieldOfView / 2))
-		local distance = math.max(extent(view.RightVector) / aspect, extent(view.UpVector)) / slope * 1.12
-			+ extent(direction)
-		camera.CFrame = CFrame.lookAt(box.Position + direction * distance, box.Position)
+		local distance = 1
+		for _, part in model:GetDescendants() do
+			if part:IsA("BasePart") and part.Transparency < 0.98 then
+				local half = part.Size / 2
+				for x = -1, 1, 2 do
+					for y = -1, 1, 2 do
+						for z = -1, 1, 2 do
+							local p = facing:PointToObjectSpace(part.CFrame * Vector3.new(half.X * x, half.Y * y, half.Z * z))
+							distance = math.max(distance, p.Z + math.abs(p.Y) / slope, p.Z + math.abs(p.X) / (slope * aspect))
+						end
+					end
+				end
+			end
+		end
+		camera.CFrame = CFrame.lookAt(box.Position + direction * distance * 1.08, box.Position)
 	end
 
 	turn.Activated:Connect(function()
@@ -613,7 +649,9 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	local categories = { { "Outfit", "Outfits" }, { "Defenders", "Defenders" }, { "Cape", "Capes" }, { "Aura", "Glows" } }
 	for i, info in categories do
 		local filter = button({ Size = UDim2.new(1 / #categories, -7, 1, 0), Text = info[2], LayoutOrder = i, ZIndex = 22, Parent = filters })
-		Ui.evenText(filter)
+		-- (little padding: beside the preview the four are narrow, and "Defenders" came out at 10 px on a phone)
+		Ui.make("UITextSizeConstraint", { MaxTextSize = 20, Parent = filter })
+		Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 2), Parent = filter })
 		filterButtons[info[1]] = filter
 		filter.Activated:Connect(function()
 			category = info[1]

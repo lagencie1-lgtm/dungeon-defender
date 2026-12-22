@@ -94,12 +94,26 @@ local function card(parent, entry, order, onTap)
 	local name = entry.Name or "?"
 	if entry.Kind == "Item" then
 		name = withoutRarity(name)
+		if picture then
+			-- (under its picture a piece of gear is its kind: "Polished Twin Blades" -> "Twin Blades". The first
+			-- word only repeats the rarity, which is the card's colour, and the three words came out at 9 px on a
+			-- phone. The last look names every thing in full.)
+			for _, list in Items.Prefixes do
+				for _, word in list do
+					if string.sub(name, 1, #word + 1) == word .. " " then
+						name = string.sub(name, #word + 2)
+					end
+				end
+			end
+			-- a long joined word breaks where it is joined ("Great-" / "sword"), never inside a part
+			name = string.gsub(string.gsub(name, "(%a%a%a)sword", "%1-\nsword"), "(%a%a%a)plate", "%1-\nplate")
+		end
 	end
 	-- (names scale between two sizes and wrap at spaces: one fixed size broke "Greatsword" in the middle)
 	local function nameLine(size, position, color)
 		return label({ Name = "CardName", Size = size, Position = position, Text = name, TextColor3 = color,
 			TextWrapped = true, ZIndex = 25, Parent = b },
-			{ make("UITextSizeConstraint", { MaxTextSize = TEXT, MinTextSize = isTouch and 17 or 12 }) })
+			{ make("UITextSizeConstraint", { MaxTextSize = TEXT, MinTextSize = isTouch and 19 or 12 }) })
 	end
 	if picture then
 		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -NAME_H - 8), Position = UDim2.fromOffset(8, 3),
@@ -474,7 +488,9 @@ end
 for i, k in kinds do
 	local b = button({ Name = k.Id, Size = UDim2.fromOffset((LEFT_W - 16) / #kinds, TAP), Text = k.Name, LayoutOrder = i,
 		ZIndex = 22, Parent = kindRow })
-	Ui.evenText(b, 18)
+	-- (five tabs are 62 wide: with 2 of padding "Looks" and "Units" keep 11 px on the smallest phone; they were 10)
+	make("UITextSizeConstraint", { MaxTextSize = isTouch and 19 or 18, Parent = b })
+	make("UIPadding", { PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 2), Parent = b })
 	kindButtons[k.Id] = b
 	b.Activated:Connect(function()
 		kind = k.Id

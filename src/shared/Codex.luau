@@ -133,8 +133,9 @@ function Codex.Entries(groupId, owned, ownedSkins)
 					end
 				end
 			end
-			entry.Source = "Wardrobe piece by piece (gems or Robux), or the full set for " .. GearLooks.SetRobux
-				.. " Robux · " .. entry.Total .. " pieces" -- (its colours show in the wardrobe)
+			-- (short: the longer line was cut off with "..." on every phone, device pass 2026-12-22)
+			entry.Source = "Wardrobe: by piece or as a set (" .. GearLooks.SetRobux
+				.. " Robux) · " .. entry.Total .. " pieces" -- (its colours show in the wardrobe)
 			table.insert(entries, entry)
 		end
 		-- the special weapons (not the Classic one everybody starts with)

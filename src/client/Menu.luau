@@ -145,7 +145,9 @@ function Menu.Add(name, icon, order, color)
 			game:GetService("ContentProvider"):PreloadAsync({ drawn })
 		end)
 	end)
-	label({ Name = "Caption", Size = UDim2.new(1, -4, 0, 13), Position = UDim2.new(0, 2, 1, -15), Text = name,
+	-- (the caption may reach 3 past each side of its tile, so "Backpack" keeps the size of the shorter words: 11 px on
+	-- the smallest phone, and 12 px on a laptop and a 720p TV with the 2 taller line there)
+	label({ Name = "Caption", Size = UDim2.new(1, 6, 0, isTouch and 13 or 15), Position = UDim2.new(0, -3, 1, isTouch and -15 or -17), Text = name,
 		Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(255, 230, 180), TextStrokeTransparency = 0.4, Parent = b })
 	local dot = make("Frame", { Name = "Dot", Size = UDim2.fromOffset(16, 16), Position = UDim2.new(1, -10, 0, -6),
 		BackgroundColor3 = Color3.fromRGB(255, 60, 60), Visible = false, ZIndex = 3, Parent = b },

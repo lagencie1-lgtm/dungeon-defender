@@ -296,6 +296,11 @@ local function showBanner(banner)
 		price(g1, (player:GetAttribute("Gems") or 0) >= Units.SummonGems)
 		price(g10, (player:GetAttribute("Gems") or 0) >= Units.TenGems)
 	end
+	-- (what a summon always gives, in the free room under the buttons: as a line at the bottom of the screen it lay
+	-- on the odds list, full check 2026-12-21)
+	fixed(label({ Size = UDim2.new(1, -20, 0, 50), Position = UDim2.fromOffset(10, y + ((state and state.Restricted) and 58 or TAP + 8)),
+		Text = "Every summon pays 1 Crest. Copies add stars", Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 33, Parent = left }), 22)
 	-- the exact odds of the next summon, every unit
 	local right = make("ScrollingFrame", { Size = UDim2.new(1, -442, 1, 0), Position = UDim2.fromOffset(442, 0), BackgroundColor3 = Ui.PANEL,
 		BorderSizePixel = 0, ScrollBarThickness = 6, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
@@ -552,8 +557,7 @@ local function toggle()
 	if panel.Visible then
 		refresh() -- (before asking the server, so the screen is never empty while it answers)
 		state = Remotes.GetUnits:InvokeServer() or state
-		message.Text = "Every summon pays 1 Crest. Copies add stars"
-		message.TextColor3 = Ui.TEXT_DIM
+		message.Text = ""
 		Ui.pop(panel, 0.85)
 		refresh()
 	else

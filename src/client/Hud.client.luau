@@ -681,7 +681,11 @@ local function layoutInfo(hasTarget, extra, tall)
 	-- off a small Android's screen, 705 x 338: reviews/devices/android_old/Defender.png, 2026-12-03)
 	local pair = isTouch and hasTarget and extra > 0
 	local rows = (hasTarget and not pair) and 3 or 2
-	infoPanel.Size = UDim2.fromOffset(isTouch and 320 or 240, 100 + extra + tall + INFO_BUTTON * rows + (rows - 2) * 8)
+	-- (320 wide only where the HUD is drawn small, phones: on tablets and touch TVs 240 holds the same lines at 11 px
+	-- or more, and at 320 the panel lay on 23-30% of the road ahead on a 720p touch screen, device pass 2026-12-22)
+	local fit = root:FindFirstChildOfClass("UIScale")
+	infoPanel.Size = UDim2.fromOffset(isTouch and fit and fit.Scale < 0.8 and 320 or 240,
+		100 + extra + tall + INFO_BUTTON * rows + (rows - 2) * 8)
 	upgradeButton.Position = UDim2.fromOffset(10, 82 + extra)
 	local half, full = UDim2.new(0.5, -15, 0, INFO_BUTTON), UDim2.new(1, -20, 0, INFO_BUTTON)
 	targetButton.Size = pair and half or full

@@ -1420,10 +1420,12 @@ end)
 -- (Lemp 2026-12-15: low daily gems, a bigger chest every 7 days in a row, a big one on day 30, and the daily
 -- login and the daily quests visible together with what you have to do)
 -------------------------------------------------------------------------------
--- (text: 11 px on the smallest phone, whose screen scale is 0.58, so 19 on touch; device pass rule "Text")
-local T_SMALL, T_MED = isTouch and 19 or 13, isTouch and 21 or 15
+-- (text: 11 px on the smallest phone, whose screen scale is 0.58, so 19 on touch; device pass rule "Text". PC and
+-- TV 15: at 13 the days read 11 px on the 720p TV and 17 on the 1080p one, under the controller rule of 18 px at
+-- 1080p, full check 2026-12-21; the days 4 taller so their pictures keep their size)
+local T_SMALL, T_MED = isTouch and 19 or 15, isTouch and 21 or 17
 local CAL_COLS, CAL_ROWS = 10, 3
-local CELL_W, CELL_H, CELL_GAP = 50, isTouch and 72 or 64, 5
+local CELL_W, CELL_H, CELL_GAP = 50, isTouch and 72 or 68, 5
 local CAL_W = CAL_COLS * CELL_W + (CAL_COLS - 1) * CELL_GAP -- 545
 local SIDE_W = 280
 local QROW = isTouch and 80 or 66
@@ -1865,6 +1867,18 @@ local function refreshTop()
 	goalLabel.Position = inLobby and UDim2.new(0.5, 0, 0, 8)
 		or (isTouch and UDim2.new(0.5, 0, 0, 60) or UDim2.new(1, -10 - 600 - 10, 0, 8))
 	goalLabel:SetAttribute("AtTop", inLobby)
+	if not inLobby and not isTouch then
+		-- (a run on PC and controller: the chip grows to the left of the run bar; the tutorial's bigger chip reached
+		-- past the TV-safe edge (the middle 90%) on the 720p TV, full check 2026-12-21. It grows only as far as fits)
+		fitGoal() -- (its width for the words just set)
+		local k = root:FindFirstChildOfClass("UIScale") and root:FindFirstChildOfClass("UIScale").Scale or 1
+		local safeLeft = Ui.Gamepad.active and workspace.CurrentCamera.ViewportSize.X * 0.05 or 8
+		local room = root.AbsolutePosition.X + root.AbsoluteSize.X - 620 * k - safeLeft
+		local wide = goalLabel.Size.X.Offset * k
+		if wide > 0 and wide * goalScale.Scale > room then
+			goalScale.Scale = math.max(1, room / wide)
+		end
+	end
 	-- messages. The Outpost: under the next-goal line. A run: clear of the road ahead (the middle of the screen, 18-45%
 	-- down, the device pass's "Road" check): above it, under the run bar, where two rows fit (PC), else just under it
 	-- (phones, tablets, TV), which is still above the hero's head
@@ -3233,7 +3247,9 @@ end)
 Gamepad.Hint(confirmButton, Enum.KeyCode.ButtonA)
 Gamepad.Hint(cancelButton, Enum.KeyCode.ButtonB)
 Gamepad.Hint(startButton, Enum.KeyCode.ButtonL2)
-Gamepad.Hint(speedButton, Enum.KeyCode.DPadDown)
+-- (Down under the speed button, not on its corner: there it lay on the end of Start wave's reward and on "Speed",
+-- full check 2026-12-21, Xbox 720p)
+Gamepad.Hint(speedButton, Enum.KeyCode.DPadDown, UDim2.new(0.5, 0, 1, 4))
 Gamepad.Hint(runButton, Enum.KeyCode.DPadDown)
 Gamepad.Hint(attackButton, Enum.KeyCode.ButtonR2)
 Gamepad.Hint(whirlButton, Enum.KeyCode.ButtonR1)

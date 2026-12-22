@@ -230,7 +230,11 @@ function Keep.Build(hub, c, ctx)
 		-- a low sign behind the pad: the map's name, below the portal so it never hides it
 		-- an upright sign on two posts behind the pad: the map's painted sky as its picture, and its name
 		local skyName = ({ Forest = "sky_forest_side", Magma = "sky_magma_side", Crystal = "sky_crystal_side" })[Config.LookOf(map)]
-		local board = sign(ctx, hub, "PadSign_" .. info.Map, at + Vector3.new(0, 4.4, -HubLayout.PadRadius - 1.2), spawnAt,
+		-- (maps 4 and 5, the outer pads: their boards stand 4.5 studs further out than the pad's middle. Right behind it
+		-- the nearer Crystal Caves board covered the start of "Sunken Crypt" from the spawn, and Cursed Forest touched
+		-- Stormspire: full check 2026-12-21. Seen from the spawn the boards now leave a gap of about a stud)
+		local outward = math.abs(info.At.X) > 20 and math.sign(info.At.X) * 4.5 or 0
+		local board = sign(ctx, hub, "PadSign_" .. info.Map, at + Vector3.new(outward, 4.4, -HubLayout.PadRadius - 1.2), spawnAt,
 			map.Name, skyName, map.Color, 12.5, 3.4, 72)
 		for _, side in { -1, 1 } do
 			ctx.part({ Name = "PadPost", Size = Vector3.new(0.5, 4.4, 0.5), CFrame = board.CFrame * CFrame.new(side * 5.6, -2.6, 0.35),

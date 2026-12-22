@@ -29,6 +29,16 @@ local ROW_DROP = Ui.isTouch and 12 or 0 -- (touch: the lines under the taller ro
 local FUSE_TOP = Ui.isTouch and PET_TAP + 16 or 66 -- where the Fuse card's rows start (under Fuse all)
 local FUSE_ROW = Ui.isTouch and PET_TAP + 8 or 58 -- a Fuse card row, tall enough for its Fuse button
 local SHOP_H = PET_TAP + 4 -- the Dust shop bar under the Pet Index
+-- (touch: the small lines at a fixed 25, 11 px on the smallest phone, where this screen's scale is about 0.46; scaled
+-- to their boxes they came out 8-10 px there: the odds, the pity line, "Fetches...", the Dust line, "5/5". Full check
+-- 2026-12-21, device text check on the old Android; a fixed 22 still measured 10 px)
+local SMALL_TEXT = Ui.isTouch and { TextScaled = false, TextSize = 25 } or {}
+local function small(props)
+	for k, v in SMALL_TEXT do
+		props[k] = v
+	end
+	return props
+end
 local petButton = require(script.Parent.Menu).Add("Pets", "Pets", 6)
 
 local function rarityColor(kind)
@@ -243,9 +253,9 @@ local function buildEggs()
 				BackgroundColor3 = Color3.fromRGB(40, 90, 125), Text = "x3", ZIndex = 33, Parent = card })
 		end
 		-- the pity line: how many hatches until a sure Legendary or better
-		local pityLine = label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, PET_TAP + 60 + GEM_ROW),
+		local pityLine = label(small({ Size = UDim2.new(1, -20, 0, Ui.isTouch and 26 or 22), Position = UDim2.fromOffset(10, PET_TAP + 60 + GEM_ROW),
 			Text = "", TextColor3 = Items.Rarities[Config.EggPityRarity].Color, TextXAlignment = Enum.TextXAlignment.Left,
-			ZIndex = 33, Parent = card })
+			ZIndex = 33, Parent = card }))
 		-- what can come out, with the exact odds of the NEXT hatch (they switch when pity is reached)
 		local inside = make("Frame", { Size = UDim2.new(1, -20, 0, rows * 92), Position = UDim2.fromOffset(10, PET_TAP + 62 + GEM_ROW + PITY_ROW),
 			BackgroundTransparency = 1, ZIndex = 33, Parent = card },
@@ -255,8 +265,8 @@ local function buildEggs()
 		for n, c in egg.Chances do
 			local cell = make("Frame", { BackgroundTransparency = 1, LayoutOrder = n, ZIndex = 33, Parent = inside })
 			petTile(cell, c[1], 62, 34, { Position = UDim2.new(0.5, 0, 0, 0), AnchorPoint = Vector2.new(0.5, 0) })
-			percentLabels[n] = label({ Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, 64),
-				Text = "", TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell })
+			percentLabels[n] = label(small({ Size = UDim2.new(1, 0, 0, Ui.isTouch and 26 or 20), Position = UDim2.fromOffset(0, Ui.isTouch and 62 or 64),
+				Text = "", TextColor3 = rarityColor(c[1]), ZIndex = 34, Parent = cell }))
 		end
 		-- the Collection Book's ultra-rare form: the same exact chance on top of every pet above
 		label({ Size = UDim2.new(1, -20, 0, Ui.isTouch and 48 or 22), Position = UDim2.new(0, 10, 1, Ui.isTouch and -52 or -28),
@@ -278,9 +288,10 @@ local function buildEggs()
 			if not left then
 				pityLine.Text = ""
 			elseif pity then
-				pityLine.Text = "Next hatch: Legendary or better for sure"
+				-- (touch: the short words, so the line fits at 11 px on the smallest phone)
+				pityLine.Text = Ui.isTouch and "Next hatch: sure Legendary+" or "Next hatch: Legendary or better for sure"
 			else
-				pityLine.Text = string.format("Legendary or better for sure within %d hatches", left)
+				pityLine.Text = string.format(Ui.isTouch and "Sure Legendary+ in %d hatches" or "Legendary or better for sure within %d hatches", left)
 			end
 		end
 		refreshOdds()
@@ -371,13 +382,15 @@ local function bonusText(pet, helper)
 	return string.format("+%.1f%% %s", value, Items.Stats[info.Stat] and Items.Stats[info.Stat].Name or info.Stat)
 end
 
--- the Pet Index on top of the eggs: every kind of pet, the ones you have hatched in colour
+-- the Pet Index under the eggs: every kind of pet, the ones you have hatched in colour. (It was on top, so on a
+-- phone the eggs and their odds started below the fold and a player could buy a hatch without ever seeing the
+-- chances: full check 2026-12-21. Now the first egg's buttons and its exact odds show as the screen opens.)
 local function buildIndex()
 	local old = eggColumn:FindFirstChild("IndexCard")
 	if old then
 		old:Destroy()
 	end
-	-- (lists sort by name unless told otherwise: the Index is card 0, above the eggs)
+	-- (lists sort by name unless told otherwise: the eggs are cards 1 to 3, the Index card 100 after them)
 	eggColumn:FindFirstChildOfClass("UIListLayout").SortOrder = Enum.SortOrder.LayoutOrder
 	local kinds = {}
 	for kind in Config.Pets do
@@ -408,7 +421,7 @@ local function buildIndex()
 	local perRow = Ui.isTouch and 4 or 6
 	local rows = math.ceil(#kinds / perRow)
 	local card = make("Frame", { Name = "IndexCard", Size = UDim2.fromOffset(428, 70 + rows * (cellSize + 6) + SHOP_H + 10), BackgroundColor3 = Ui.PANEL,
-		LayoutOrder = 0, ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(Ui.GOLD, 2) })
+		LayoutOrder = 100, ZIndex = 32, Parent = eggColumn }, { corner(12), stroke(Ui.GOLD, 2) })
 	label({ Size = UDim2.fromOffset(200, 26), Position = UDim2.fromOffset(12, 6), Text = string.format("Pet Index %d/%d", found, #kinds),
 		TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = card })
 	label({ Size = UDim2.new(1, -24, 0, 26), Position = UDim2.fromOffset(12, 34),
@@ -421,8 +434,8 @@ local function buildIndex()
 	-- the Dust shop along the bottom: tap a pet above, then Buy
 	local shop = make("Frame", { Size = UDim2.new(1, -20, 0, SHOP_H), Position = UDim2.new(0, 10, 1, -(SHOP_H + 6)),
 		BackgroundColor3 = Ui.DARK, ZIndex = 33, Parent = card }, { corner(10) })
-	local shopText = label({ Size = UDim2.new(1, -138, 0, 28), Position = UDim2.new(0, 10, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5),
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = shop })
+	local shopText = label(small({ Size = UDim2.new(1, -138, 0, Ui.isTouch and 50 or 28), Position = UDim2.new(0, 10, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5),
+		TextWrapped = Ui.isTouch, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 34, Parent = shop }))
 	local buy = button({ Size = UDim2.fromOffset(120, PET_TAP), Position = UDim2.new(1, -2, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 		Text = "Buy", BackgroundColor3 = Color3.fromRGB(120, 90, 170), ZIndex = 34, Parent = shop })
 	local picks = {} -- [kind] = the rim shown round the picked tile
@@ -574,12 +587,12 @@ local function buildFuse()
 			rainbowGradient(title)
 		end
 		-- how close it is: a bar that fills to five
-		local bar = make("Frame", { Size = UDim2.new(1, -170, 0, 20), Position = UDim2.fromOffset(62, 32),
+		local bar = make("Frame", { Size = UDim2.new(1, -170, 0, Ui.isTouch and 28 or 20), Position = UDim2.fromOffset(62, 32),
 			BackgroundColor3 = Color3.fromRGB(25, 18, 14), ZIndex = 34, Parent = row }, { corner(7) })
 		make("Frame", { Size = UDim2.fromScale(math.min(g.count / need, 1), 1), BackgroundColor3 = Config.PetTiers[into.tier].Color,
 			ZIndex = 35, Parent = bar }, { corner(7) })
-		label({ Size = UDim2.new(1, 0, 1, 2), Text = math.min(g.count, need) .. "/" .. need, TextColor3 = Color3.new(1, 1, 1),
-			ZIndex = 36, Parent = bar })
+		label(small({ Size = UDim2.new(1, 0, 1, 2), Text = math.min(g.count, need) .. "/" .. need, TextColor3 = Color3.new(1, 1, 1),
+			ZIndex = 36, Parent = bar }))
 		local go = button({ Size = UDim2.fromOffset(96, PET_TAP), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 			Text = ready and "Fuse" or (need - g.count) .. " more", AutoButtonColor = ready,
 			BackgroundColor3 = ready and Color3.fromRGB(170, 125, 30) or Color3.fromRGB(70, 60, 55), ZIndex = 34, Parent = row })
@@ -641,7 +654,7 @@ function refresh()
 	for i, pet in sorted do
 		local info = Config.Pets[pet.kind]
 		local color = Items.Rarities[info.Rarity].Color
-		local row = make("Frame", { Size = UDim2.new(1, -12, 0, 158 + ROW_DROP), BackgroundColor3 = Ui.PANEL, LayoutOrder = i, ZIndex = 32,
+		local row = make("Frame", { Size = UDim2.new(1, -12, 0, 158 + ROW_DROP + (Ui.isTouch and 24 or 0)), BackgroundColor3 = Ui.PANEL, LayoutOrder = i, ZIndex = 32,
 			Parent = list }, { corner(8), stroke(color, table.find(team, pet.id) and 3 or 1) })
 		local place = table.find(team, pet.id) -- 1 = lead, 2 or 3 = helper, nil = not in the team
 		local tierInfo, tier = Config.PetTierOf(pet)
@@ -673,9 +686,10 @@ function refresh()
 		if carry then
 			-- what it fetches from the ground (Config.PetCarry)
 			local best = carry.MaxItemRarity >= #Items.Rarities and "all gear" or ("gear up to " .. Items.Rarities[carry.MaxItemRarity].Name)
-			label({ Size = UDim2.new(1, -16, 0, 26), Position = UDim2.fromOffset(8, 126 + ROW_DROP),
-				Text = string.format("Fetches %s, %d a trip%s", best, carry.Carry, carry.Pass and ", 2x" or ""),
-				TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = row })
+			-- (touch: on two lines at 11 px; on one it was squeezed to 9 px on the smallest phone)
+			label(small({ Size = UDim2.new(1, -16, 0, Ui.isTouch and 50 or 26), Position = UDim2.fromOffset(8, 126 + ROW_DROP),
+				Text = string.format("Fetches %s, %d a trip%s", best, carry.Carry, carry.Pass and ", 2x" or ""), TextWrapped = Ui.isTouch,
+				TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 33, Parent = row }))
 		end
 		local equip = button({ Size = UDim2.fromOffset(Ui.isTouch and 78 or 70, PET_TAP),
 			Position = UDim2.new(1, Ui.isTouch and -176 or -164, 0, Ui.isTouch and 42 or 36), AnchorPoint = Vector2.new(0, 0.5),

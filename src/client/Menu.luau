@@ -103,7 +103,17 @@ Gamepad.OnBack(function()
 		return true
 	end
 end)
-Gamepad.Hint(menuButton or dock, Enum.KeyCode.DPadUp, UDim2.new(1, -4, 0, 2))
+-- (no Menu button (PC, TV): the badge goes on the dock's corner through a Folder, because a direct child of the
+-- dock is a cell of its grid: the "Up" badge filled a whole menu slot and pushed Guild to a row of its own, full
+-- check 2026-12-21)
+do
+	local upBadge = Gamepad.Hint(menuButton or make("Folder", { Name = "PadHintHolder", Parent = dock }), Enum.KeyCode.DPadUp,
+		UDim2.new(1, -4, 0, 2))
+	if not menuButton then
+		upBadge.ZIndex = dock.ZIndex + 6
+		upBadge.Key.ZIndex = dock.ZIndex + 7
+	end
+end
 
 -- the Menu button's own dot (phones): on while any dock button has its dot on
 local dots = {}

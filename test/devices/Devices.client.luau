@@ -413,6 +413,11 @@ local function run()
 			end
 			assert(tab, "no tab " .. name .. " in " .. top.Name)
 			tab.Press:Fire()
+			if Gamepad.active then
+				-- (a real controller presses the tab it has highlighted, so the highlight is on it: without this the
+				-- pictures showed it left on the first tab while another was open, full check 2026-12-21)
+				GuiService.SelectedObject = tab
+			end
 		elseif step == "Hatch" then
 			-- the egg hatch reveal on the open Pets screen: its first egg's Hatch button (gold)
 			local top = Gamepad.TopPanel()

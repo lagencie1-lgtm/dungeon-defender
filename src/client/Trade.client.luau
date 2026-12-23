@@ -23,6 +23,10 @@ local player = Players.LocalPlayer
 local isTouch = Ui.isTouch
 local TAP = isTouch and 68 or 44 -- (x0.58 on the smallest phone = 39 px; in the Plaza 44 px, its stall screen counts as always on screen, device pass 2026-12-12)
 local CARD = isTouch and 96 or 76
+-- a card is wider than it is high (Lemp 2026-12-23): a ten-letter word ("Skybreaker", "Dragonmaw") was 9 to 10 px on the
+-- two smallest phones and 11 on a 720p TV. 113 is the widest that keeps 3 columns of yours and 2 in each offer in the
+-- 900 wide window; a long phone has room for a wider window and cards (setWidths below, again whenever the screen changes)
+local CARD_W = isTouch and 113 or 92
 local TEXT = isTouch and 22 or 16 -- small text (22 x 0.55 on the smallest phone = 12 px, the readable minimum)
 local NAME_H = isTouch and 42 or 32 -- a card's name under its picture: two lines
 local GOOD = Color3.fromRGB(110, 210, 120)
@@ -77,7 +81,7 @@ end
 local function card(parent, entry, order, onTap)
 	local rarity = Items.Rarities[math.clamp(entry.Rarity or 1, 1, #Items.Rarities)]
 	local color = entry.Starlit and STARLIT or rarity.Color
-	local b = make("TextButton", { Name = entry.Key or "Card", Size = UDim2.fromOffset(CARD, CARD), Text = "",
+	local b = make("TextButton", { Name = entry.Key or "Card", Size = UDim2.fromOffset(CARD_W, CARD), Text = "",
 		BackgroundColor3 = color:Lerp(Ui.DARK, 0.72), AutoButtonColor = true, LayoutOrder = order or 0, ZIndex = 24,
 		Parent = parent }, { corner(10), stroke(color, entry.Starlit and 3 or 2) })
 	-- every thing with a painted picture shows it (pets, gear by its kind, defenders by their base): cards of
@@ -88,8 +92,7 @@ local function card(parent, entry, order, onTap)
 	elseif entry.Kind == "Item" and type(entry.Base) == "string" then
 		picture = Art.Image("item_" .. string.lower((string.gsub(entry.Base, "%s", ""))))
 	elseif entry.Kind == "Unit" and Units and entry.PetKind and Units.ById[entry.PetKind] then
-		local icon = Config.TowerIcons[Units.ById[entry.PetKind].Base]
-		picture = icon and Art.Image(icon) or nil
+		picture = Art.Image(Units.Icon(entry.PetKind))
 	end
 	local name = entry.Name or "?"
 	if entry.Kind == "Item" then
@@ -120,7 +123,7 @@ local function card(parent, entry, order, onTap)
 	if picture then
 		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -NAME_H - 8), Position = UDim2.fromOffset(8, 3),
 			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
-		nameLine(UDim2.new(1, -6, 0, NAME_H), UDim2.new(0, 3, 1, -NAME_H - 3), Color3.new(1, 1, 1))
+		nameLine(UDim2.new(1, -4, 0, NAME_H), UDim2.new(0, 2, 1, -NAME_H - 3), Color3.new(1, 1, 1))
 	else
 		nameLine(UDim2.new(1, -10, 1, -TEXT - 10), UDim2.fromOffset(5, 4), color)
 		-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
@@ -141,7 +144,7 @@ local function card(parent, entry, order, onTap)
 		end
 	end
 	if entry.Starlit then
-		label({ Size = UDim2.fromOffset(CARD - 8, TEXT), Position = UDim2.fromOffset(4, 2), Text = "Starlit",
+		label({ Size = UDim2.new(1, -8, 0, TEXT), Position = UDim2.fromOffset(4, 2), Text = "Starlit",
 			TextScaled = false, TextSize = TEXT - 2, TextColor3 = STARLIT, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 26,
 			Parent = b })
 	end
@@ -162,7 +165,7 @@ local function grid(parent, name, size, position)
 	return make("ScrollingFrame", { Name = name, Size = size, Position = position, BackgroundTransparency = 1,
 		BorderSizePixel = 0, ScrollBarThickness = 6, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
 		ZIndex = 23, Selectable = true, Parent = parent },
-		{ make("UIGridLayout", { CellSize = UDim2.fromOffset(CARD, CARD), CellPadding = UDim2.fromOffset(6, 6),
+		{ make("UIGridLayout", { CellSize = UDim2.fromOffset(CARD_W, CARD), CellPadding = UDim2.fromOffset(6, 6),
 			SortOrder = Enum.SortOrder.LayoutOrder }),
 			make("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingLeft = UDim.new(0, 4) }) })
 end
@@ -380,7 +383,7 @@ local notify = messageLine(window, UDim2.new(0.5, -TAP - 30, 0, 22), UDim2.new(1
 
 local TOP = 8 + TAP + 8
 -- left: your things, with kind tabs
-local LEFT_W = 3 * (CARD + 6) + 18
+local LEFT_W = 3 * (CARD_W + 6) + 12
 local kinds = { { Id = "All", Name = "All" }, { Id = "Pet", Name = "Pets" }, { Id = "Item", Name = "Gear" },
 	{ Id = "Look", Name = "Looks" } }
 -- (a 5th tab only once summoned units exist: five were 31 px wide on a Galaxy A06, under the 36 px touch minimum)
@@ -394,33 +397,63 @@ local kindRow = make("Frame", { Size = UDim2.fromOffset(LEFT_W, TAP), Position =
 local stuffGrid = grid(window, "YourThings", UDim2.new(0, LEFT_W, 1, -TOP - TAP - 20), UDim2.fromOffset(16, TOP + TAP + 8))
 
 -- right: what you give, what they give
-local RIGHT_X = 16 + LEFT_W + 14
+local RIGHT_X = 16 + LEFT_W + 10
 local function offerBox(name, heading, x)
-	local box = make("Frame", { Name = name, Size = UDim2.new(0.5, -(RIGHT_X / 2) - 12, 1, -TOP - TAP - 64),
+	local box = make("Frame", { Name = name, Size = UDim2.new(0.5, -(RIGHT_X / 2) - 8, 1, -TOP - TAP - 24), -- (two rows of cards show whole, over Ready)
 		Position = x, BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = window }, { corner(12) })
 	local head = label({ Size = UDim2.new(1, -126, 0, 28), Position = UDim2.fromOffset(8, 6), Text = heading,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = box })
 	local ready = label({ Size = UDim2.new(0, 110, 0, TEXT + 2), Position = UDim2.new(1, -8, 0, 8), AnchorPoint = Vector2.new(1, 0),
 		Text = "", TextScaled = false, TextSize = TEXT, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Right,
 		ZIndex = 22, Parent = box })
-	local g = grid(box, "Grid", UDim2.new(1, -8, 1, -42), UDim2.fromOffset(4, 38))
+	local g = grid(box, "Grid", UDim2.new(1, -4, 1, -42), UDim2.fromOffset(2, 38))
 	return box, g, head, ready
 end
-local _, mineGrid, _, mineReady = offerBox("YouGive", "You give", UDim2.fromOffset(RIGHT_X, TOP))
-local _, theirsGrid, theirsHead, theirsReady = offerBox("TheyGive", "They give",
-	UDim2.new(0.5, RIGHT_X / 2 + 2, 0, TOP))
+local mineBox, mineGrid, _, mineReady = offerBox("YouGive", "You give", UDim2.fromOffset(RIGHT_X, TOP))
+local theirsBox, theirsGrid, theirsHead, theirsReady = offerBox("TheyGive", "They give",
+	UDim2.new(0.5, RIGHT_X / 2, 0, TOP))
 
 -- the fairness bar and Ready, at the bottom right (the bottom-left corner is where a phone's thumbstick rests)
 local balance = label({ Name = "Balance", Size = UDim2.new(1, -RIGHT_X - 260, 0, 26),
 	Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 - 26), Text = "", TextScaled = false, TextSize = 20,
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = window })
 local balanceHint = label({ Size = UDim2.new(1, -RIGHT_X - 260, 0, TEXT + 2), Position = UDim2.new(0, RIGHT_X, 1, -TAP / 2 + 2),
-	Text = "Guide only, not a price", -- (short: the longer line was cut off on an iPhone SE)
+	Text = "A guide, not a price", -- (short: the longer line was cut off on an iPhone SE)
 	 Font = Enum.Font.Gotham, TextScaled = false, TextSize = TEXT,
 	TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = window })
 local readyButton = button({ Name = "Ready", Size = UDim2.fromOffset(230, TAP), Position = UDim2.new(1, -16, 1, -12),
 	AnchorPoint = Vector2.new(1, 1), Text = "Ready", BackgroundColor3 = Color3.fromRGB(59, 113, 71), ZIndex = 22, Parent = window })
 Ui.evenText(readyButton, 24)
+local kindButtons = {}
+
+-- the window's and the cards' widths for this screen: 3 columns of yours, 2 in each offer
+local function setWidths()
+	local scale = root:FindFirstChildOfClass("UIScale")
+	if not isTouch or not scale or scale.Scale <= 0 then
+		return
+	end
+	local windowW = math.clamp(math.floor(gui.AbsoluteSize.X / scale.Scale) - 28, 900, 990)
+	CARD_W = math.floor((windowW - 108) / 7)
+	LEFT_W = 3 * (CARD_W + 6) + 12
+	RIGHT_X = 16 + LEFT_W + 10
+	window:FindFirstChildOfClass("UISizeConstraint").MaxSize = Vector2.new(windowW, 480)
+	kindRow.Size = UDim2.fromOffset(LEFT_W, TAP)
+	for _, b in kindButtons do
+		b.Size = UDim2.fromOffset((LEFT_W - 16) / #kinds, TAP)
+	end
+	stuffGrid.Size = UDim2.new(0, LEFT_W, 1, -TOP - TAP - 20)
+	for _, box in { mineBox, theirsBox } do
+		box.Size = UDim2.new(0.5, -(RIGHT_X / 2) - 8, 1, -TOP - TAP - 24)
+	end
+	mineBox.Position = UDim2.fromOffset(RIGHT_X, TOP)
+	theirsBox.Position = UDim2.new(0.5, RIGHT_X / 2, 0, TOP)
+	for _, g in { stuffGrid, mineGrid, theirsGrid } do
+		g:FindFirstChildOfClass("UIGridLayout").CellSize = UDim2.fromOffset(CARD_W, CARD)
+	end
+	balance.Size, balance.Position = UDim2.new(1, -RIGHT_X - 260, 0, 26), UDim2.new(0, RIGHT_X, 1, -TAP / 2 - 26)
+	balanceHint.Size, balanceHint.Position = UDim2.new(1, -RIGHT_X - 260, 0, TEXT + 2), UDim2.new(0, RIGHT_X, 1, -TAP / 2 + 2)
+end
+root:GetPropertyChangedSignal("Size"):Connect(setWidths) -- (fitRoot sets it whenever the screen changes)
 
 -- the last look: both pressed Ready
 local lastLook = make("Frame", { Name = "LastLook", Size = UDim2.new(1, -32, 1, -TOP - 12), Position = UDim2.fromOffset(16, TOP),
@@ -452,7 +485,6 @@ local state = nil -- the last state from the server
 local stateAt = 0 -- when it came (for the countdowns)
 local stuff = {} -- your things (from the server, "MyStuff")
 local kind = "All"
-local kindButtons = {}
 
 local function inOffer(key)
 	for _, e in state and state.Mine or {} do
@@ -503,6 +535,7 @@ for i, k in kinds do
 	end)
 end
 kindButtons.All.BackgroundColor3 = Color3.fromRGB(90, 70, 150)
+setWidths()
 
 local function loadStuff()
 	local ok, list = Remotes.TradeAction:InvokeServer("MyStuff")
@@ -584,7 +617,7 @@ local function show(newState)
 		card(theirsGrid, e, i, nil)
 	end
 	for i = #state.Mine + 1, Trade.MaxPerSide do
-		make("Frame", { Size = UDim2.fromOffset(CARD, CARD), BackgroundColor3 = SLOT_EMPTY, LayoutOrder = 100 + i, ZIndex = 24,
+		make("Frame", { Size = UDim2.fromOffset(CARD_W, CARD), BackgroundColor3 = SLOT_EMPTY, LayoutOrder = 100 + i, ZIndex = 24,
 			Parent = mineGrid }, { corner(10) })
 	end
 	mineReady.Text = state.ReadyMe and "Ready" or ""

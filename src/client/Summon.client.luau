@@ -40,7 +40,7 @@ local function rarityColor(rarity)
 	return Items.Rarities[rarity].Color
 end
 
--- a unit's picture: its defender's painted icon on a plate in its rarity's colour
+-- a unit's picture: its own icon (Units.Icon) on a plate in its rarity's colour
 local function unitTile(parent, unit, size, zIndex, props)
 	local color = rarityColor(unit.Rarity)
 	local defaults = { Size = UDim2.fromOffset(size, size), BackgroundColor3 = color:Lerp(Color3.fromRGB(30, 24, 36), 0.72),
@@ -49,7 +49,7 @@ local function unitTile(parent, unit, size, zIndex, props)
 		defaults[k] = v
 	end
 	local tile = make("Frame", defaults, { corner(math.floor(size / 6)), stroke(color, 2) })
-	local icon = Icons.Draw(tile, Config.TowerIcons[unit.Base], Config.Towers[unit.Base].Color,
+	local icon = Icons.Draw(tile, Units.Icon(unit.Id), Config.Towers[unit.Base].Color,
 		{ Size = UDim2.new(1, -8, 1, -8), Position = UDim2.fromOffset(4, 4) })
 	icon.ZIndex = zIndex + 1
 	for _, child in icon:GetDescendants() do

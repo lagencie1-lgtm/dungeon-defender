@@ -121,7 +121,7 @@ local function page(entry, forms, order)
 		picture = Art.Image("pet_" .. string.lower(entry.Kind))
 	elseif entry.Section == "Defenders" then
 		local unit = Units.ById[entry.Kind]
-		picture = unit and Config.TowerIcons[unit.Base] and Art.Image(Config.TowerIcons[unit.Base])
+		picture = unit and Art.Image(Units.Icon(unit.Id))
 	elseif entry.Section == "Legends" then
 		local named = Loot.Named[entry.Kind]
 		picture = named and named.Base and Art.Image("item_" .. string.lower((string.gsub(named.Base, "%s", ""))))

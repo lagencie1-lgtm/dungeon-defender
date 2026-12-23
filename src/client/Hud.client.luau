@@ -391,7 +391,7 @@ for i, towerType in Config.TowerOrder do
 	-- phone, where an 18-high line came out at 6-10 px: full check 2026-12-21)
 	-- (mouse and controller: the name on up to two rows as well, under a picture 12 smaller: "Bramble Barricade" in
 	-- one 18-high row was 10 px on a 720p TV; up to 18, the least a 1080p TV asks)
-	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(40, 40), Position = UDim2.new(0.5, -20, 0, 1) })
+	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Name = "Icon", Size = UDim2.fromOffset(40, 40), Position = UDim2.new(0.5, -20, 0, 1) })
 	local nameLabel = label({ Size = isTouch and UDim2.new(1, -4, 0, 38) or UDim2.new(1, -6, 0, 37),
 		Position = isTouch and UDim2.fromOffset(2, 40) or UDim2.fromOffset(3, 41), Text = info.DisplayName,
 		TextWrapped = true, Parent = b })
@@ -425,6 +425,13 @@ do
 			local unit = require(ReplicatedStorage.Shared.Units).ById[player:GetAttribute("Squad_" .. towerType) or ""]
 			card.name.Text = unit and unit.Name or Config.Towers[towerType].DisplayName
 			card.name.TextColor3 = unit and Items.Rarities[unit.Rarity].Color or Color3.new(1, 1, 1)
+			-- (its own icon too, shared/Units Icon; the picture is a square box named "Icon")
+			local picture = card.button:FindFirstChild("Icon") and card.button.Icon:FindFirstChildOfClass("ImageLabel")
+			local image = require(ReplicatedStorage.Shared.Art).Image(unit and require(ReplicatedStorage.Shared.Units).Icon(unit.Id)
+				or Config.TowerIcons[towerType])
+			if picture and image then
+				picture.Image = image
+			end
 			local rim = card.button:FindFirstChildOfClass("UIStroke")
 			if rim then
 				if not card.rimColor then
@@ -436,6 +443,14 @@ do
 		end
 	end
 	refreshSquadCards()
+	-- (the pictures come in one by one after the start: once more for each unit's own icon)
+	task.spawn(function()
+		ReplicatedStorage:WaitForChild("ArtImages").AttributeChanged:Connect(function(name)
+			if string.sub(name, 1, 5) == "unit_" then
+				refreshSquadCards()
+			end
+		end)
+	end)
 	player.AttributeChanged:Connect(function(name)
 		if string.sub(name, 1, 6) == "Squad_" then
 			refreshSquadCards()

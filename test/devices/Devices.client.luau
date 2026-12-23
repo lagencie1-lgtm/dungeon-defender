@@ -541,3 +541,22 @@ print("[DEVICES] client ready", DEVICE, INPUT, "touch enabled", UserInputService
 	"preferred", tostring(UserInputService.PreferredInput))
 probe:GetAttributeChangedSignal("Step"):Connect(run)
 run()
+
+-- the dark cover over a run's arrival (RunCamera): how long it stays, and where the hero stands when it opens
+task.spawn(function()
+	local gui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("ArriveCover", 60)
+	local cover = gui and gui:FindFirstChildOfClass("Frame")
+	local shut
+	while cover do
+		game:GetService("RunService").RenderStepped:Wait()
+		if gui.Enabled and cover.BackgroundTransparency == 0 then
+			shut = shut or os.clock()
+		elseif shut then
+			local character = game:GetService("Players").LocalPlayer.Character
+			local hum = character and character:FindFirstChildOfClass("Humanoid")
+			print(string.format("[DEVICES] COVER shut %.2f s, the hero stands on %s at height %.1f", os.clock() - shut,
+				hum and hum.FloorMaterial.Name or "?", character and character:GetPivot().Position.Y or 0))
+			shut = nil
+		end
+	end
+end)

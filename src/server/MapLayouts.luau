@@ -61,14 +61,19 @@ MapLayouts.Forest = {
 	},
 	Sets = {
 		-- Lemp's map audit (2026-11-24), "Keep lookout": the landmark that frames the first view, and one clear build
-		-- spot. The heroes arrive facing north-east (MapOutline.Start): the tower at the left of the view, the first
+		-- spot. The heroes arrive facing north-east (MapOutline.Start): the tower at the left of the view, behind the hill, the first
 		-- ford ahead, the build spot just behind them on the right. A Ranger on it covers the road on three sides of
 		-- the hill (the hill is narrow: its middle strip is all that is free of the walls' flagstone rims)
-		{ Name = "The keep", Why = "the hill you start on is the old keep: its tower (an old tree grown up through it) at the north end, the first build spot where you arrive, parapet and stairs at the south end",
+		{ Name = "The keep", Why = "the hill you start on is the old keep: its tower (an old tree grown up through it) stands against its north wall, the first build spot where you arrive, parapet and stairs at the south end",
 			Kit = {
-				{ Piece = "tower", At = v(-6, 0, -25), Look = v(0, 0, 1) },
+				-- (Lemp 2026-12-23: it stood 16 studs from the first build spot and filled a new player's first view on
+				-- tablets and TV. Now 18 studs further north, on the grass at the foot of the hill's north wall, 34 from
+				-- the spot, 3 or more clear of the road on both sides)
+				{ Piece = "tower", At = v(-6, 0, -43.5), Look = v(0, 0, 1) },
 				{ Piece = "pad", At = v(-6, 0, -8.5), Look = v(0, 0, 1), Sink = -0.02 },
-			} },
+			},
+			-- (two trees behind the tower, so it stands in the wood's edge and not alone on the lawn)
+			Grove = { { At = v(-13, 0, -57), H = 17 }, { At = v(3, 0, -55.5), H = 14 } } },
 		{ Name = "The Hollow Gate", Why = "a gate IN the canyon wall: its two piers are the ends of the banks' retaining walls",
 			Kit = { { Piece = "arch", At = v(-49, 0, -44), Look = v(1, 0, 0), Sink = 0.3 } } },
 		-- "Chapel yard": a wide flat yard before the door (Paths), the well in it, one build spot beside the road

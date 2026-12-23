@@ -27,6 +27,20 @@ workspace:WaitForChild("Towers")
 local player = Players.LocalPlayer
 local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.label, Ui.button
 
+-- Roblox's own player list (People, Gems, Best Wave, Wins) opens in the top-right corner on PC, tablets and TV, on
+-- top of the mana and portal bars, Start wave and every panel's X (full check 2026-12-21: 330 pictures on 4 device
+-- classes). It stays closed here; the same list is in Roblox's menu (People).
+task.spawn(function()
+	for _ = 1, 10 do
+		if pcall(function()
+			game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+		end) then
+			break
+		end
+		task.wait(0.5)
+	end
+end)
+
 -- phones and tablets get bigger buttons in different places
 local isTouch = Ui.isTouch
 -- touch sizes (scripts/device_pass.py "Tap": 44 px for buttons always on screen, 36 in a panel). The smallest
@@ -96,15 +110,18 @@ end
 
 local waveLabel = label({ Size = UDim2.fromOffset(160, 30), Position = UDim2.fromOffset(14, 6), Text = "Wave 0/10",
 	TextXAlignment = Enum.TextXAlignment.Left, Parent = top })
-local stateLabel = label({ Size = UDim2.fromOffset(180, 20), Position = UDim2.fromOffset(14, 38), Text = "",
+-- (phones: the bar is drawn at 0.8 of the HUD's scale, so its small lines are 24-26 high there: 11-12 px on the
+-- smallest phone, where 16-20 gave 7-9 px, full check 2026-12-21)
+local stateLabel = label({ Size = UDim2.fromOffset(180, isTouch and 26 or 20), Position = UDim2.fromOffset(14, isTouch and 35 or 38), Text = "",
 	TextColor3 = Ui.TEXT_DIM, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, Parent = top })
 local goldLabel = label({ Size = UDim2.fromOffset(150, 30), Position = UDim2.fromOffset(200, 6), Text = "200 mana",
 	TextColor3 = Ui.MANA, Parent = top })
-local buildLabel = label({ Size = UDim2.fromOffset(150, 18), Position = UDim2.fromOffset(200, 40), Text = "Build 0/30",
+local buildLabel = label({ Size = UDim2.fromOffset(isTouch and 164 or 150, isTouch and 26 or 18),
+	Position = isTouch and UDim2.fromOffset(196, 35) or UDim2.fromOffset(200, 40), Text = "Build 0/30",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, Parent = top })
-local portalLabel = label({ Size = UDim2.fromOffset(220, 16), Position = UDim2.fromOffset(366, 6), Text = "Portal",
+local portalLabel = label({ Size = UDim2.fromOffset(220, isTouch and 24 or 16), Position = UDim2.fromOffset(366, isTouch and 3 or 6), Text = "Portal",
 	Font = Enum.Font.Gotham, TextColor3 = Color3.fromRGB(200, 170, 255), Parent = top })
-local portalBack = make("Frame", { Size = UDim2.fromOffset(220, 24), Position = UDim2.fromOffset(366, 26),
+local portalBack = make("Frame", { Size = UDim2.fromOffset(220, isTouch and 30 or 24), Position = UDim2.fromOffset(366, isTouch and 29 or 26),
 	BackgroundColor3 = Color3.fromRGB(50, 30, 40), Parent = top }, { corner(6) })
 local portalFill = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(150, 90, 255),
 	Parent = portalBack }, { corner(6) })
@@ -136,10 +153,10 @@ local function difficultyName()
 end
 
 -- difficulty picker, only before the first wave
--- (touch: 64 tall buttons, 37 px on the smallest phone; 56 was 32 px)
--- (the difficulty buttons: 64 tall on touch, else 56; no local of its own, the chunk is at the 200-locals limit)
+-- (64 tall buttons: 37 px on the smallest phone, where 56 was 32 px; and with mouse or controller the line under each
+-- name gets two rows: in one 18-high row "Just vibing. Weak loot · gems x0.5" was 8 px on a laptop and a 720p TV)
 local diffPanel = make("Frame", {
-	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, (isTouch and 64 or 56) + 36),
+	Size = UDim2.fromOffset(#Config.Difficulties * 156 + 12, 64 + 36),
 	Position = UDim2.new(0.5, 0, 0, 132),
 	AnchorPoint = Vector2.new(0.5, 0),
 	BackgroundColor3 = Ui.DARK,
@@ -150,15 +167,16 @@ label({ Name = "Header", Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromO
 	Parent = diffPanel })
 local diffButtons = {}
 for i, diff in Config.Difficulties do
-	local b = button({ Size = UDim2.fromOffset(148, (isTouch and 64 or 56)), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
+	local b = button({ Size = UDim2.fromOffset(148, 64), Position = UDim2.fromOffset(10 + (i - 1) * 156, 30),
 		Text = "", BackgroundColor3 = Ui.PANEL, Parent = diffPanel })
-	label({ Name = "Title", Size = UDim2.new(1, -10, 0, 26), Position = UDim2.fromOffset(5, 4), Text = diff.Name,
+	label({ Name = "Title", Size = UDim2.new(1, -10, 0, 26), Position = UDim2.fromOffset(5, 1), Text = diff.Name,
 		TextColor3 = diff.Color, Parent = b })
 	-- (touch: the line under each name was 6 px on a phone; the picked one's line shows in the header instead)
-	label({ Name = "Sub", Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 32), Visible = not isTouch,
-		Text = diff.Subtitle .. " · gems x" .. diff.Gems, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, Parent = b })
+	label({ Name = "Sub", Size = UDim2.new(1, -8, 0, 34), Position = UDim2.fromOffset(4, 27), Visible = not isTouch,
+		Text = diff.Subtitle .. " · gems x" .. diff.Gems, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextWrapped = true,
+		Parent = b })
 	if isTouch then
-		b.Title.Position = UDim2.fromOffset(5, ((isTouch and 64 or 56) - 26) / 2)
+		b.Title.Position = UDim2.fromOffset(5, 19)
 	end
 	b.Activated:Connect(function()
 		Remotes.PickDifficulty:FireServer(diff.Id)
@@ -178,36 +196,71 @@ local gemsLabel = label({ Size = UDim2.fromOffset(1, 1), Text = "", Visible = fa
 -------------------------------------------------------------------------------
 -- messages, banners and combo counter
 -------------------------------------------------------------------------------
--- (6A: one or two short lines just under the wave panel, never a stack over the middle of the fight)
+-- (6A: one short line at a time, never a stack over the middle of the fight)
 local messages = make("Frame", {
 	Size = UDim2.fromOffset(560, 56),
-	Position = UDim2.new(0.5, 0, 0, 160),
+	-- (placed by refreshTop, clear of the road ahead: fixed at 160 down it lay on the road on tablets and TVs)
+	Position = UDim2.new(0.5, 0, 0, 40),
 	AnchorPoint = Vector2.new(0.5, 0),
 	BackgroundTransparency = 1,
 	Parent = root,
 }, { make("UIListLayout", { HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 4) }) })
 
-local function showMessage(text, color)
-	local l = label({ Size = UDim2.fromOffset(560, 24), Text = text, TextColor3 = color or Color3.new(1, 1, 1),
-		TextStrokeTransparency = 0.2, Parent = messages })
-	Ui.pop(l, 1.15)
-	task.delay(3.2, function()
-		TweenService:Create(l, TweenInfo.new(0.6), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
-		task.wait(0.6)
-		l:Destroy()
-	end)
-	local count = 0
-	for _, child in messages:GetChildren() do
-		if child:IsA("TextLabel") then
-			count += 1
-		end
-	end
-	if count > (isTouch and 1 or 2) then
-		for _, child in messages:GetChildren() do
-			if child:IsA("TextLabel") then
-				child:Destroy()
-				break
+-- One line at a time, in the order they came (6A: one banner at a time). Two and three lines used to stack over the
+-- fight, each 560 wide whatever its words: "A run takes 5 defenders..." covered 11-22% of the road (full check
+-- 2026-12-21). A line is as wide as its words, wraps to a second row instead of shrinking, and makes room early
+-- when the next one waits. (The queue lives in this block: the chunk is at Luau's 200-locals limit.)
+local showMessage
+do
+	local queue, busy = {}, false
+	local function run()
+		while #queue > 0 do
+			local item = table.remove(queue, 1)
+			local size = isTouch and 21 or 19 -- (21 x 0.58 = 12 px on the smallest phone)
+			-- (the wave button stands beside the line's rows on tablets: the line wraps before it. "This week: Goblin
+			-- Gold Rush (+50% mana from every kill)" ran into "Start wave" on the old iPad, blind re-check 2026-12-22)
+			local wide = 520
+			if startButton.Visible and startButton.AbsoluteSize.X > 0 and messages.AbsoluteSize.X > 0
+				and startButton.AbsolutePosition.Y < messages.AbsolutePosition.Y + messages.AbsoluteSize.Y
+				and startButton.AbsolutePosition.Y + startButton.AbsoluteSize.Y > messages.AbsolutePosition.Y then
+				local centre = messages.AbsolutePosition.X + messages.AbsoluteSize.X / 2
+				local k = messages.AbsoluteSize.X / 560 -- (the HUD's scale: the frame is 560 units wide)
+				if startButton.AbsolutePosition.X > centre then
+					wide = math.clamp(2 * (startButton.AbsolutePosition.X - 10 - centre) / k - 20, 260, 520)
+				end
 			end
+			local bounds = game:GetService("TextService"):GetTextSize(item[1], size, Enum.Font.GothamBold, Vector2.new(wide, 400))
+			-- (two rows at most: a third would reach down to the hero)
+			local l = label({ Size = UDim2.fromOffset(bounds.X + 20, math.min(bounds.Y, 2 * size + 4) + 6), Text = item[1],
+				TextColor3 = item[2] or Color3.new(1, 1, 1), TextScaled = false, TextSize = size, TextWrapped = true,
+				TextTruncate = Enum.TextTruncate.AtEnd, TextStrokeTransparency = 0.2, Parent = messages })
+			Ui.pop(l, 1.15)
+			local stay = 0
+			while stay < 3.2 and not (stay >= 1 and #queue > 0) do
+				stay += task.wait(0.1)
+			end
+			TweenService:Create(l, TweenInfo.new(0.3), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+			task.wait(0.3)
+			l:Destroy()
+		end
+		busy = false
+	end
+	showMessage = function(text, color)
+		if type(text) ~= "string" or text == "" then
+			return
+		end
+		for _, item in queue do
+			if item[1] == text then
+				return -- (the same line twice in a row says nothing new)
+			end
+		end
+		if #queue >= 3 then
+			table.remove(queue, 1)
+		end
+		table.insert(queue, { text, typeof(color) == "Color3" and color or nil })
+		if not busy then
+			busy = true
+			task.spawn(run)
 		end
 	end
 end
@@ -334,9 +387,17 @@ for i, towerType in Config.TowerOrder do
 	local info = Config.Towers[towerType]
 	local b = button({ Name = "Tower_" .. towerType, Size = UDim2.fromOffset(BUTTON_W, 100), Text = "", LayoutOrder = i,
 		Parent = towerBar }) -- (named: the tutorial makes the Ranger card glow)
-	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, -26, 0, 4) })
-	local nameLabel = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 58), Text = info.DisplayName, Parent = b })
-	local cost = label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
+	-- (phones: a smaller picture, the name on up to two lines and the price, each at 11 px or more on the smallest
+	-- phone, where an 18-high line came out at 6-10 px: full check 2026-12-21)
+	-- (mouse and controller: the name on up to two rows as well, under a picture 12 smaller: "Bramble Barricade" in
+	-- one 18-high row was 10 px on a 720p TV; up to 18, the least a 1080p TV asks)
+	Icons.Draw(b, Config.TowerIcons[towerType], info.Color, { Size = UDim2.fromOffset(40, 40), Position = UDim2.new(0.5, -20, 0, 1) })
+	local nameLabel = label({ Size = isTouch and UDim2.new(1, -4, 0, 38) or UDim2.new(1, -6, 0, 37),
+		Position = isTouch and UDim2.fromOffset(2, 40) or UDim2.fromOffset(3, 41), Text = info.DisplayName,
+		TextWrapped = true, Parent = b })
+	make("UITextSizeConstraint", { MaxTextSize = isTouch and 20 or 18, Parent = nameLabel })
+	local cost = label({ Size = isTouch and UDim2.new(1, -4, 0, 21) or UDim2.new(1, -10, 0, 18),
+		Position = isTouch and UDim2.fromOffset(2, 78) or UDim2.fromOffset(5, 78),
 		-- (touch: the mana price alone, at a readable size; "160 mana · 4 bp" shrank to 6 px on a phone)
 		Text = isTouch and (info.Cost .. " mana") or (info.Cost .. " mana · " .. (Config.BuildPoints[towerType] or 0) .. " bp"),
 		TextColor3 = Ui.MANA, Parent = b })
@@ -350,7 +411,8 @@ for i, towerType in Config.TowerOrder do
 	-- map that unlocks it (earned by play, never bought; tapping says "Win Cursed Forest to unlock the Ballista")
 	Icons.Draw(lock, "Lock", Color3.fromRGB(230, 200, 140), { Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, -28, 0, 4), ZIndex = 5 })
 	local unlockMap = info.UnlockMap and Config.Maps[info.UnlockMap]
-	label({ Size = UDim2.new(1, -10, 0, 18), Position = UDim2.fromOffset(5, 78),
+	label({ Size = isTouch and UDim2.new(1, -4, 0, 21) or UDim2.new(1, -10, 0, 18),
+		Position = isTouch and UDim2.fromOffset(2, 78) or UDim2.fromOffset(5, 78),
 		Text = unlockMap and unlockMap.Name or "", TextColor3 = Ui.GOLD, ZIndex = 5, Parent = lock })
 	towerButtons[towerType] = { button = b, cost = cost, lock = lock, name = nameLabel }
 end
@@ -395,7 +457,9 @@ end
 -------------------------------------------------------------------------------
 local heroPanel = make("Frame", {
 	Name = "HeroStatus",
-	Size = UDim2.fromOffset(230, 52),
+	-- (phones: the portrait says who, the line says the level alone, at 11 px on the smallest phone; "Swordmaster  Lv 1"
+	-- in one scaled line was 8 px there, full check 2026-12-21)
+	Size = UDim2.fromOffset(isTouch and 150 or 230, 52),
 	Position = isTouch and UDim2.fromOffset(10, 168) or UDim2.new(0, 10, 1, -132), -- (below the square Menu button)
 	AnchorPoint = Vector2.new(0, 0),
 	BackgroundColor3 = Ui.DARK,
@@ -471,7 +535,7 @@ if not isTouch then
 end
 local heroPortrait = Icons.Draw(heroPanel, Config.HeroIcons.Swordmaster, nil,
 	{ Size = UDim2.fromOffset(46, 46), Position = UDim2.fromOffset(4, 3) })
-local heroName = label({ Size = UDim2.new(1, -66, 0, 24), Position = UDim2.fromOffset(56, 4),
+local heroName = label({ Size = UDim2.new(1, -66, 0, isTouch and 27 or 24), Position = UDim2.fromOffset(56, isTouch and 2 or 4),
 	Text = Config.Hero.Name .. "  Lv 1", TextXAlignment = Enum.TextXAlignment.Left, Parent = heroPanel })
 local xpBack = make("Frame", { Size = UDim2.new(1, -66, 0, 10), Position = UDim2.fromOffset(56, 34),
 	BackgroundColor3 = Color3.fromRGB(50, 45, 60), Parent = heroPanel }, { corner(4) })
@@ -532,8 +596,9 @@ local function abilityButton(text, key, order)
 		icon.Image = image or ""
 		icon.Visible = image ~= nil
 		if image then
-			nameLabel.Size = UDim2.new(1, -8, 0, 14)
-			nameLabel.Position = UDim2.new(0, 4, 1, isTouch and -20 or -34)
+			-- (phones: 19 high and a little wider than the round button: 11 px on the smallest phone, 14 gave 8)
+			nameLabel.Size = isTouch and UDim2.new(1, 8, 0, 19) or UDim2.new(1, -8, 0, 14)
+			nameLabel.Position = isTouch and UDim2.new(0, -4, 1, -21) or UDim2.new(0, 4, 1, -34)
 		else
 			nameLabel.Size = UDim2.new(1, -8, 0.45, 0)
 			nameLabel.Position = UDim2.fromScale(0, 0.12)
@@ -566,10 +631,14 @@ end
 -- (phones: 60-tall buttons, so upgrade and sell are at least 44 pixels on a small phone)
 local INFO_BUTTON = isTouch and 66 or 38 -- 66 x the phone scale (0.69 on an iPhone 13) = 45 px
 -- tower mastery: the next look's goal under the stats ("Veteran look  340 / 500 kills" and a bar), Config.TowerMastery
+-- (a plain number, so the compiler folds it: this chunk is at Luau's 200-locals limit. Phones use 36, where its line
+-- is 20 high: 11 px on the smallest phone)
 local MASTERY_ROW = 30
 local infoPanel = make("Frame", {
 	Name = "TowerInfo",
-	Size = UDim2.fromOffset(240, 100 + MASTERY_ROW + INFO_BUTTON * 2),
+	-- (touch: 320 wide, so two rows of 11 px hold a defender's numbers on the smallest phone; in 240 the nine newer
+	-- defenders' lines came out at 6-9 px, loadout pass 2026-12-22)
+	Size = UDim2.fromOffset(isTouch and 320 or 240, 100 + MASTERY_ROW + INFO_BUTTON * 2),
 	-- (touch: under the wave buttons and 170 from the right edge, clear of Roblox's jump button on every phone)
 	Position = isTouch and UDim2.new(1, -170, 0, 8 + HUD_TAP * 2 + 12 + 8) or UDim2.new(1, -44, 0.5, 0), -- (room for the B badge on its corner: "Circle" on a PlayStation is 72 wide)
 	AnchorPoint = isTouch and Vector2.new(1, 0) or Vector2.new(1, 0.5),
@@ -578,14 +647,15 @@ local infoPanel = make("Frame", {
 	Visible = false,
 	Parent = root,
 }, { corner(12), stroke() })
-local infoTitle = label({ Size = UDim2.new(1, -20, 0, 26), Position = UDim2.fromOffset(10, 8), Text = "", Parent = infoPanel })
-local infoStats = label({ Size = UDim2.new(1, -20, 0, 40), Position = UDim2.fromOffset(10, 36), Text = "",
+-- (touch: the title 2 lower and the two stat rows 46 high, 11 px on the smallest phone; 40 high gave 10)
+local infoTitle = label({ Size = UDim2.new(1, -20, 0, isTouch and 24 or 26), Position = UDim2.fromOffset(10, 8), Text = "", Parent = infoPanel })
+local infoStats = label({ Size = UDim2.new(1, -20, 0, isTouch and 46 or 40), Position = UDim2.fromOffset(10, isTouch and 32 or 36), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextWrapped = true, Parent = infoPanel })
-local masteryRow = make("Frame", { Name = "Mastery", Size = UDim2.new(1, -20, 0, MASTERY_ROW - 4), Position = UDim2.fromOffset(10, 78),
+local masteryRow = make("Frame", { Name = "Mastery", Size = UDim2.new(1, -20, 0, isTouch and 32 or MASTERY_ROW - 4), Position = UDim2.fromOffset(10, 78),
 	BackgroundTransparency = 1, Parent = infoPanel })
-local masteryText = label({ Name = "Text", Size = UDim2.new(1, 0, 0, 16), Text = "", Font = Enum.Font.GothamBold,
+local masteryText = label({ Name = "Text", Size = UDim2.new(1, 0, 0, isTouch and 20 or 16), Text = "", Font = Enum.Font.GothamBold,
 	TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Parent = masteryRow })
-local masteryBar = make("Frame", { Name = "Bar", Size = UDim2.new(1, 0, 0, 6), Position = UDim2.fromOffset(0, 19),
+local masteryBar = make("Frame", { Name = "Bar", Size = UDim2.new(1, 0, 0, 6), Position = UDim2.fromOffset(0, isTouch and 24 or 19),
 	BackgroundColor3 = Color3.fromRGB(20, 14, 10), BorderSizePixel = 0, Parent = masteryRow }, { corner(3) })
 local masteryFill = make("Frame", { Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.GOLD,
 	BorderSizePixel = 0, Parent = masteryBar }, { corner(3) })
@@ -599,24 +669,33 @@ local sellButton = button({ Name = "Sell", Size = UDim2.new(1, -20, 0, INFO_BUTT
 local targetButton = button({ Name = "Target", Size = UDim2.new(1, -20, 0, INFO_BUTTON), Position = UDim2.fromOffset(10, 90 + INFO_BUTTON),
 	BackgroundColor3 = Color3.fromRGB(70, 90, 140), Text = "Target: First", TextWrapped = true, Visible = false, Parent = infoPanel })
 local branchButtons = {} -- (filled below: the branch choice buttons)
-local function layoutInfo(hasTarget, extra)
+local function layoutInfo(hasTarget, extra, tall)
 	-- (extra: the tower mastery row's height above the buttons, 0 when it is hidden: no row, no gap)
+	-- (tall: how much taller the two branch buttons are than Upgrade, so "Mountain Breaker" and its price stand on
+	-- three rows at a readable size: on two it was 9 px on the smallest phone and 11 px on a 720p TV, loadout pass
+	-- 2026-12-22. The rows under them move down by the same)
 	extra = extra or 0
+	tall = tall or 0
 	targetButton.Visible = hasTarget
 	-- (touch, with the mastery row: Target and Sell share one row, half as wide each. With three full rows Sell fell
 	-- off a small Android's screen, 705 x 338: reviews/devices/android_old/Defender.png, 2026-12-03)
 	local pair = isTouch and hasTarget and extra > 0
 	local rows = (hasTarget and not pair) and 3 or 2
-	infoPanel.Size = UDim2.fromOffset(240, 100 + extra + INFO_BUTTON * rows + (rows - 2) * 8)
+	-- (320 wide only where the HUD is drawn small, phones: on tablets and touch TVs 240 holds the same lines at 11 px
+	-- or more, and at 320 the panel lay on 23-30% of the road ahead on a 720p touch screen, device pass 2026-12-22)
+	local fit = root:FindFirstChildOfClass("UIScale")
+	infoPanel.Size = UDim2.fromOffset(isTouch and fit and fit.Scale < 0.8 and 320 or 240,
+		100 + extra + tall + INFO_BUTTON * rows + (rows - 2) * 8)
 	upgradeButton.Position = UDim2.fromOffset(10, 82 + extra)
 	local half, full = UDim2.new(0.5, -15, 0, INFO_BUTTON), UDim2.new(1, -20, 0, INFO_BUTTON)
 	targetButton.Size = pair and half or full
 	sellButton.Size = pair and half or full
-	targetButton.Position = UDim2.fromOffset(10, 90 + extra + INFO_BUTTON)
-	sellButton.Position = pair and UDim2.new(0.5, 5, 0, 90 + extra + INFO_BUTTON)
-		or UDim2.fromOffset(10, 82 + extra + (INFO_BUTTON + 8) * (rows - 1))
+	targetButton.Position = UDim2.fromOffset(10, 90 + extra + tall + INFO_BUTTON)
+	sellButton.Position = pair and UDim2.new(0.5, 5, 0, 90 + extra + tall + INFO_BUTTON)
+		or UDim2.fromOffset(10, 82 + extra + tall + (INFO_BUTTON + 8) * (rows - 1))
 	for i, b in branchButtons do
 		b.Position = i == 1 and UDim2.fromOffset(10, 82 + extra) or UDim2.new(0.5, 5, 0, 82 + extra)
+		b.Size = UDim2.new(0.5, -15, 0, INFO_BUTTON + tall)
 	end
 end
 -- the level 3 choice of a branching defender (the Oak Barricade): two buttons where Upgrade stands, picked by shape
@@ -625,11 +704,18 @@ for i = 1, 2 do
 	branchButtons[i] = button({ Name = "Branch" .. i, Size = UDim2.new(0.5, -15, 0, INFO_BUTTON),
 		Position = i == 1 and UDim2.fromOffset(10, 82) or UDim2.new(0.5, 5, 0, 82),
 		BackgroundColor3 = Color3.fromRGB(60, 130, 60), Text = "", TextWrapped = true, Visible = false, Parent = infoPanel })
+	-- (touch: what each choice does stands over its own button, two rows each; both in one block were 6-9 px)
+	label({ Name = "BranchInfo" .. i, Size = UDim2.new(0.5, -15, 0, 46),
+		Position = i == 1 and UDim2.fromOffset(10, 32) or UDim2.new(0.5, 5, 0, 32), Text = "", Font = Enum.Font.Gotham,
+		TextColor3 = Ui.TEXT_DIM, TextWrapped = true, Visible = false, Parent = infoPanel },
+		{ make("UITextSizeConstraint", { MaxTextSize = 20 }) })
 end
 
 -- phones: confirm where to build
+-- (as tall as its buttons: at 54 the 74-tall touch buttons hung 20 below it, onto the defender cards and under the
+-- tutorial's line, full check 2026-12-21)
 local confirmBar = make("Frame", {
-	Size = UDim2.fromOffset(330, 54),
+	Size = UDim2.fromOffset(330, isTouch and 74 or 54),
 	Position = UDim2.new(0.5, 0, 1, -130),
 	AnchorPoint = Vector2.new(0.5, 1),
 	BackgroundTransparency = 1,
@@ -643,6 +729,22 @@ local cancelButton = button({ Name = "CancelBuild", Size = UDim2.fromOffset(120,
 	Text = "Cancel", LayoutOrder = 2, Parent = confirmBar })
 local tapHint = label({ Size = UDim2.fromOffset(400, 26), Position = UDim2.new(0.5, 0, 1, isTouch and -209 or -190), AnchorPoint = Vector2.new(0.5, 1),
 	Text = "Tap the ground where it should go", TextStrokeTransparency = 0.3, Visible = false, Parent = root })
+-- (touch: Build here and Cancel at least 44 px on every phone; 74 was 43 px on the Galaxy A06, tutorial pass
+-- 2026-12-21. By name, not through the buttons' locals: this chunk is at Luau's limit of 200 registers.)
+if isTouch then
+	local hudScale = root:FindFirstChildOfClass("UIScale")
+	local function fitConfirm()
+		local scale = hudScale and hudScale.Scale > 0 and hudScale.Scale or 1
+		local tall = math.max(74, math.ceil(44 / scale))
+		confirmBar.ConfirmBuild.Size = UDim2.fromOffset(200, tall)
+		confirmBar.CancelBuild.Size = UDim2.fromOffset(120, tall)
+		confirmBar.Size = UDim2.fromOffset(330, tall)
+	end
+	if hudScale then
+		hudScale:GetPropertyChangedSignal("Scale"):Connect(fitConfirm)
+	end
+	fitConfirm()
+end
 
 -------------------------------------------------------------------------------
 -- in the hub: start a run and pick a map
@@ -674,8 +776,9 @@ if isTouch then
 		if scale <= 0 or root.AbsoluteSize.X <= 0 then return end
 		local width, offset = 520, 24
 		local barTop = root.AbsolutePosition.Y + root.AbsoluteSize.Y - (HUD_TAP + 14) * scale
-		if dock.Visible and mapButton.Visible
-			and dock.AbsolutePosition.Y + dock.AbsoluteSize.Y > barTop - 8 then
+		-- (the Plaza too, where the bar is "Back to Outpost" alone: it lay on the open menu's Guild tile on phones,
+		-- full check 2026-12-21)
+		if dock.Visible and dock.AbsolutePosition.Y + dock.AbsoluteSize.Y > barTop - 8 then
 			local left = dock.AbsolutePosition.X + dock.AbsoluteSize.X - root.AbsolutePosition.X + 10
 			local available = root.AbsoluteSize.X
 			-- Share the remaining width on narrow screens. Both buttons keep their full tap height.
@@ -684,6 +787,9 @@ if isTouch then
 		end
 		lobbyBar.Size = UDim2.fromOffset(width, HUD_TAP)
 		lobbyBar.Position = UDim2.new(0.5, offset, 1, -14)
+		if not mapButton.Visible then
+			lobbyBar.StartRun.Size = UDim2.fromOffset(math.min(300, width), HUD_TAP)
+		end
 	end
 	dock:GetPropertyChangedSignal("Visible"):Connect(fitLobbyBar)
 	dock:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitLobbyBar)
@@ -703,7 +809,9 @@ local mapLayout = { panel = isTouch and 470 or 56 + math.max(#Config.MapOrder * 
 	modeStep = isTouch and 90 or 92, card = isTouch and 100 or 86 }
 -- (touch: cards 14 taller, room for two lines of the map's rule at 11 px or more)
 mapLayout.list = #Config.MapOrder * (mapLayout.card + 6) - 6
-mapLayout.view = mapLayout.panel - 56 - 120
+-- (touch: the difficulty stands under the maps only, 124 high with its two-line header, and the modes get the whole
+-- right column: across the full width it lay on the fourth row of modes, the Raid of the Week, full check 2026-12-21)
+mapLayout.view = mapLayout.panel - 56 - (isTouch and 130 or 120)
 local mapPanel = make("Frame", {
 	Size = UDim2.fromOffset(900, mapLayout.panel),
 	Position = UDim2.fromScale(0.5, 0.5),
@@ -734,10 +842,11 @@ for i, mapId in Config.MapOrder do
 	label({ Size = UDim2.new(1, -40, 0, 24), Position = UDim2.fromOffset(28, 4), Text = info.Name, TextColor3 = info.Color,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
 	-- (two lines at a fixed size: scaled to one line, Map 4 and 5's rules shrank to 6 px on a phone)
-	label({ Name = "Rule", Size = UDim2.new(1, -36, 0, 36), Position = UDim2.fromOffset(28, 29), Text = info.Description,
-		TextScaled = false, TextWrapped = true, TextSize = isTouch and 17 or 16, TextYAlignment = Enum.TextYAlignment.Top,
+	-- (phones: 19, and the boss line 20 high: 11 px on the smallest phone, where 17 and 18 gave 10)
+	label({ Name = "Rule", Size = UDim2.new(1, -36, 0, isTouch and 40 or 36), Position = UDim2.fromOffset(28, isTouch and 28 or 29), Text = info.Description,
+		TextScaled = false, TextWrapped = true, TextSize = isTouch and 19 or 16, TextYAlignment = Enum.TextYAlignment.Top,
 		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
-	local statsLine = label({ Size = UDim2.new(1, -40, 0, 18), Position = UDim2.new(0, 28, 1, -20),
+	local statsLine = label({ Size = UDim2.new(1, -40, 0, isTouch and 21 or 18), Position = UDim2.new(0, 28, 1, isTouch and -23 or -20),
 		Text = string.format("Goblin health x%.2f · gems x%.1f · better loot +%d", info.Health, info.Gems, info.ItemLevel),
 		Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = b })
 	-- the boss's own reward instead, when it has one (Config.BossRewards): what it is, what it does, your meter
@@ -757,7 +866,8 @@ for i, mapId in Config.MapOrder do
 			local meter = string.format("meter %d/%d", player:GetAttribute("BossMeter_" .. bossName) or 0, reward.Meter)
 			-- (touch: short, so it stays readable; the long line shrank to 6 px on a phone)
 			statsLine.Text = isTouch and string.format("Boss: %s · %s", weapon.Name, first and "first win" or meter)
-				or string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique", first and "first win takes it" or meter)
+				-- (mouse and controller: "first win", not "first win takes it": the longest line was 11 px on a laptop)
+				or string.format("Boss reward: %s (%s) · %s", weapon.Name, weapon.Short or "unique", first and "first win" or meter)
 			statsLine.TextColor3 = Items.Rarities[reward.Rarity].Color
 		end
 		showReward()
@@ -835,6 +945,31 @@ diffPanel.AnchorPoint = Vector2.zero
 diffPanel.Position = UDim2.new(0, 16, 1, -114)
 diffPanel.BackgroundTransparency = 1
 diffPanel.Visible = true
+if isTouch then
+	-- the left column's width: five buttons of 82 (48 px on the smallest phone) and the picked one's line above them
+	-- on two lines at a fixed size
+	diffPanel.Size = UDim2.fromOffset(436, 118)
+	diffPanel.Position = UDim2.new(0, 16, 1, -124)
+	local header = diffPanel.Header
+	header.Size = UDim2.new(1, 0, 0, 44)
+	header.Position = UDim2.fromOffset(0, 0)
+	header.TextScaled = false
+	header.TextWrapped = true
+	header.TextTruncate = Enum.TextTruncate.AtEnd
+	header.TextYAlignment = Enum.TextYAlignment.Bottom
+	for i, diff in Config.Difficulties do
+		diffButtons[diff.Id].Size = UDim2.fromOffset(82, 64)
+		diffButtons[diff.Id].Position = UDim2.fromOffset((i - 1) * 88.5, 50)
+		diffButtons[diff.Id].Title.Size = UDim2.new(1, -6, 0, 26)
+		diffButtons[diff.Id].Title.Position = UDim2.fromOffset(3, 19)
+	end
+	local hudScale = root:FindFirstChildOfClass("UIScale")
+	local function fitHeader()
+		header.TextSize = math.max(17, math.ceil(11 / math.max(hudScale.Scale, 0.1)))
+	end
+	hudScale:GetPropertyChangedSignal("Scale"):Connect(fitHeader)
+	fitHeader()
+end
 -- (device pass 2026-12-16: at ZIndex 1 the screen's painted wood, a sibling at 20+, covered the difficulty buttons on
 -- every device: Easy/Normal/Hard couldn't be seen or tapped in the map screen)
 diffPanel.ZIndex = 22
@@ -894,7 +1029,40 @@ local function fitGoal()
 	-- (the measure can run before the font has loaded and come out short: the Plaza's line, which never changes,
 	-- stayed cut at "...or tap" in every tour view, 2026-12-13; so the drawn text's own width counts too)
 	local wide = math.max(words.X, goalLabel.TextBounds.X)
-	goalLabel.Size = UDim2.fromOffset(math.ceil(wide) + 26, goalLabel.TextSize + 7)
+	-- (4% more: drawn at the phone's scale the letters come out a little wider than measured, and a 35-letter line
+	-- was reported as cut off on the smallest phone, map 4 pass 2026-12-22)
+	goalLabel.Size = UDim2.fromOffset(math.ceil(wide * 1.04) + 26, goalLabel.TextSize + 7)
+	-- the Outpost and the Plaza: the chip is centred at the top edge. Where it would lie on the wallet (gems and
+	-- gold, top-left, side menu) it starts just right of it: it covered the gold count on tablets, TV and PC (full
+	-- check 2026-12-21). refreshTop marks the chip "AtTop" and puts it back in the middle first.
+	if goalLabel:GetAttribute("AtTop") then
+		local side = player.PlayerGui:FindFirstChild("SideMenu")
+		local wallet = side and side:FindFirstChild("Wallet", true)
+		local fit = root:FindFirstChildOfClass("UIScale")
+		local own = goalLabel:FindFirstChildOfClass("UIScale")
+		local k = fit and fit.Scale or 1
+		local grow = own and own.Scale or 1
+		local width = goalLabel.Size.X.Offset * k * grow
+		local rootLeft, rootWide = root.AbsolutePosition.X, root.AbsoluteSize.X
+		local beside = false
+		if wallet and wallet.AbsoluteSize.X > 0 and rootWide > 0 then
+			local edge = wallet.AbsolutePosition.X + wallet.AbsoluteSize.X + 10
+			local chipTop = root.AbsolutePosition.Y + 8 * k
+			local crosses = chipTop < wallet.AbsolutePosition.Y + wallet.AbsoluteSize.Y
+				and chipTop + goalLabel.Size.Y.Offset * k * grow > wallet.AbsolutePosition.Y
+			if crosses and rootLeft + rootWide / 2 - width / 2 < edge then
+				-- (no room right of the wallet either: against the right edge, as far from the coins as it gets)
+				local x = math.min(edge, rootLeft + rootWide - 8 - width)
+				goalLabel.AnchorPoint = Vector2.new(0, 0)
+				goalLabel.Position = UDim2.new(0, (x - rootLeft) / k, 0, 8)
+				beside = true
+			end
+		end
+		if not beside then
+			goalLabel.AnchorPoint = Vector2.new(0.5, 0)
+			goalLabel.Position = UDim2.new(0.5, 0, 0, 8)
+		end
+	end
 end
 goalLabel:GetPropertyChangedSignal("Text"):Connect(fitGoal)
 goalLabel:GetPropertyChangedSignal("TextBounds"):Connect(fitGoal)
@@ -917,7 +1085,9 @@ make("UIStroke", { Color = Color3.fromRGB(214, 170, 80), Thickness = 1.5, ApplyS
 local function nextGoal()
 	-- a new player's tutorial step comes first: one short line here instead of a box over the game (Tutorial)
 	if inPlaza() then
-		return "Next: claim a stall or tap Trade"
+		-- (phones keep Trade inside Menu: "tap Trade" named a button that was not on screen, full check 2026-12-21)
+		return isTouch and "Next: claim a stall, or tap Menu, then Trade"
+			or (Ui.Gamepad.active and "Next: claim a stall, or open Trade in the menu" or "Next: claim a stall or click Trade")
 	end
 	local hint = player:GetAttribute("TutorialHint")
 	if hint then
@@ -997,11 +1167,12 @@ local endGems = label({ Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOf
 -- the next goal (6A: always a visible next goal; core loop blind test 2026-12-10): ItemService.NextGoal sets
 -- "NextGoal" = { Text, Progress } a moment after the run ends
 do -- (in a block: the Hud chunk is at Luau's 200-locals limit)
-	local goalCard = make("Frame", { Name = "NextGoal", Size = UDim2.new(1, -28, 0, 70), Position = UDim2.fromOffset(14, 182),
+	-- (phones: 8 taller, its two texts 20 a row: 11 px on the smallest phone, they were 10)
+	local goalCard = make("Frame", { Name = "NextGoal", Size = UDim2.new(1, -28, 0, isTouch and 78 or 70), Position = UDim2.fromOffset(14, isTouch and 178 or 182),
 		BackgroundColor3 = Ui.PANEL, Visible = false, ZIndex = 11, Parent = endPanel }, { corner(10), stroke(Ui.GOLD, 2) })
-	label({ Size = UDim2.new(1, -20, 0, 18), Position = UDim2.fromOffset(10, 5), Text = "NEXT GOAL", TextColor3 = Ui.GOLD,
+	label({ Size = UDim2.new(1, -20, 0, isTouch and 20 or 18), Position = UDim2.fromOffset(10, isTouch and 4 or 5), Text = "NEXT GOAL", TextColor3 = Ui.GOLD,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 12, Parent = goalCard })
-	local goalText = label({ Size = UDim2.new(1, -20, 0, 36), Position = UDim2.fromOffset(10, 24), Text = "", TextWrapped = true,
+	local goalText = label({ Size = UDim2.new(1, -20, 0, isTouch and 40 or 36), Position = UDim2.fromOffset(10, 24), Text = "", TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 12, Parent = goalCard })
 	local goalBar = make("Frame", { Size = UDim2.new(1, -20, 0, 8), Position = UDim2.new(0, 10, 1, -13), BackgroundColor3 = Ui.DARK,
 		ZIndex = 12, Parent = goalCard }, { corner(4) })
@@ -1101,8 +1272,12 @@ local function rowFor(kind, item, order, equippedId)
 		ZIndex = 23, Parent = row }, { corner(4) })
 	label({ Size = UDim2.new(1, -200, 0, 26), Position = UDim2.fromOffset(30, 8), Text = item.Name,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
-	label({ Size = UDim2.new(1, -200, 0, 18), Position = UDim2.fromOffset(30, 38), Text = item.Text,
-		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
+	-- (phones: up to two rows at 19-20, 11 px on the smallest phone; one scaled row 18 high gave 7-10 px, full check
+	-- 2026-12-21)
+	make("UITextSizeConstraint", { MaxTextSize = 20, Parent = label({
+		Size = isTouch and UDim2.new(1, -200, 0, 40) or UDim2.new(1, -200, 0, 18), Position = UDim2.fromOffset(30, isTouch and 33 or 38),
+		Text = item.Text, TextWrapped = isTouch, TextYAlignment = isTouch and Enum.TextYAlignment.Top or Enum.TextYAlignment.Center,
+		Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row }) })
 
 	local isOwned = owned[kind] and owned[kind][item.Id] == true
 	if kind == "Towers" then
@@ -1176,8 +1351,10 @@ function refreshShop()
 				Parent = list }, { corner(10) })
 			label({ Size = UDim2.new(1, -220, 0, 26), Position = UDim2.fromOffset(14, 8), Text = name,
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
-			label({ Size = UDim2.new(1, -220, 0, 18), Position = UDim2.fromOffset(14, 38), Text = text or "",
-				Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row })
+			make("UITextSizeConstraint", { MaxTextSize = 20, Parent = label({
+				Size = isTouch and UDim2.new(1, -220, 0, 40) or UDim2.new(1, -220, 0, 18), Position = UDim2.fromOffset(14, isTouch and 33 or 38),
+				Text = text or "", TextWrapped = isTouch, TextYAlignment = isTouch and Enum.TextYAlignment.Top or Enum.TextYAlignment.Center,
+				Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = row }) })
 			local buttonText = ownedAlready and "Owned" or (id == 0 and "Coming soon" or ("R$ " .. price))
 			local b = button({ Size = UDim2.fromOffset(160, PANEL_TAP), Position = UDim2.new(1, -10, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 				Text = buttonText, ZIndex = 23, Parent = row,
@@ -1271,10 +1448,12 @@ end)
 -- (Lemp 2026-12-15: low daily gems, a bigger chest every 7 days in a row, a big one on day 30, and the daily
 -- login and the daily quests visible together with what you have to do)
 -------------------------------------------------------------------------------
--- (text: 11 px on the smallest phone, whose screen scale is 0.58, so 19 on touch; device pass rule "Text")
-local T_SMALL, T_MED = isTouch and 19 or 13, isTouch and 21 or 15
+-- (text: 11 px on the smallest phone, whose screen scale is 0.58, so 19 on touch; device pass rule "Text". PC and
+-- TV 15: at 13 the days read 11 px on the 720p TV and 17 on the 1080p one, under the controller rule of 18 px at
+-- 1080p, full check 2026-12-21; the days 4 taller so their pictures keep their size)
+local T_SMALL, T_MED = isTouch and 19 or 15, isTouch and 21 or 17
 local CAL_COLS, CAL_ROWS = 10, 3
-local CELL_W, CELL_H, CELL_GAP = 50, isTouch and 72 or 64, 5
+local CELL_W, CELL_H, CELL_GAP = 50, isTouch and 72 or 68, 5
 local CAL_W = CAL_COLS * CELL_W + (CAL_COLS - 1) * CELL_GAP -- 545
 local SIDE_W = 280
 local QROW = isTouch and 80 or 66
@@ -1364,11 +1543,12 @@ for i = 1, Config.QuestsPerDay do
 		BackgroundColor3 = Color3.fromRGB(50, 45, 60), ZIndex = 23, Parent = row }, { corner(3) })
 	local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(120, 220, 120), ZIndex = 24,
 		Parent = barBack }, { corner(3) })
-	local claim = button({ Size = UDim2.fromOffset(80, isTouch and 48 or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+	-- (phones: PANEL_TAP high, 37 px on the smallest phone; at 48 the four claim buttons measured 46x28, full check 2026-12-21)
+	local claim = button({ Size = UDim2.fromOffset(80, isTouch and PANEL_TAP or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 		Text = "", TextSize = T_MED, ZIndex = 23, Parent = row })
 	questRows[i] = { text = text, reward = reward, bar = bar, claim = claim }
 end
-local bonusRow = make("Frame", { Size = UDim2.new(1, -12, 0, isTouch and 68 or 58), Position = UDim2.fromOffset(6, 32 + Config.QuestsPerDay * QROW),
+local bonusRow = make("Frame", { Size = UDim2.new(1, -12, 0, isTouch and 72 or 58), Position = UDim2.fromOffset(6, 32 + Config.QuestsPerDay * QROW),
 	BackgroundColor3 = Color3.fromRGB(70, 52, 26), ZIndex = 22, Parent = side }, { corner(8), stroke(Ui.GOLD, 1.5) })
 label({ Size = UDim2.new(1, -96, 0, 2 * T_SMALL + 2), Position = UDim2.fromOffset(8, 3), Text = "Bonus chest: finish all 3",
 	TextSize = T_SMALL, TextScaled = false, TextWrapped = true, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left,
@@ -1376,7 +1556,7 @@ label({ Size = UDim2.new(1, -96, 0, 2 * T_SMALL + 2), Position = UDim2.fromOffse
 label({ Size = UDim2.new(1, -96, 0, T_SMALL), Position = UDim2.fromOffset(8, 5 + 2 * T_SMALL),
 	Text = Config.QuestBonus.Gems .. " gems, " .. Config.QuestBonus.Gold .. " gold", TextSize = T_SMALL, TextScaled = false,
 	Font = Enum.Font.Gotham, TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = bonusRow })
-local bonusClaim = button({ Size = UDim2.fromOffset(80, isTouch and 48 or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
+local bonusClaim = button({ Size = UDim2.fromOffset(80, isTouch and PANEL_TAP or 40), Position = UDim2.new(1, -6, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 	Text = "", TextSize = T_MED, ZIndex = 23, Parent = bonusRow })
 
 local questList, questBonus = {}, "Locked"
@@ -1598,7 +1778,7 @@ local function refreshTop()
 	-- (co-op: your own mana and Build Points, State on the server; the team's totals before the run sets them)
 	local used = player:GetAttribute("BuildUsed") or GameState:GetAttribute("BuildUsed") or 0
 	local maxBuild = player:GetAttribute("BuildMax") or GameState:GetAttribute("BuildMax") or Config.BuildLimit
-	buildLabel.Text = "Build Points " .. used .. "/" .. maxBuild
+	buildLabel.Text = (isTouch and "Build " or "Build Points ") .. used .. "/" .. maxBuild -- (phones: short, so it stays 11 px)
 	buildLabel.TextColor3 = used >= maxBuild and Ui.BAD or Ui.TEXT_DIM
 	if gold > lastGold then
 		Ui.pop(goldLabel, 1.15)
@@ -1679,13 +1859,13 @@ local function refreshTop()
 	local plaza = inPlaza()
 	mapButton.Visible = not plaza
 	runButton.Text = plaza and "Back to Outpost" or loading and "Preparing battlefield…" or "Start run"
-	runButton.Size = plaza and UDim2.fromOffset(300, isTouch and HUD_TAP or 60)
+	runButton.Size = plaza and UDim2.fromOffset(math.min(300, lobbyBar.Size.X.Offset), isTouch and HUD_TAP or 60)
 		or UDim2.new(0.5, -20, 0, isTouch and HUD_TAP or 60)
 	runButton.Interactable = not loading
 	mapButton.Interactable = not loading
 	if isTouch then
 		top.Size = UDim2.fromOffset(inLobby and 322 or 600, 64)
-		stateLabel.Size = UDim2.fromOffset(inLobby and 290 or 180, 20)
+		stateLabel.Size = UDim2.fromOffset(inLobby and 290 or 180, 26)
 		goldLabel.Visible = not inLobby
 		buildLabel.Visible = not inLobby
 		portalLabel.Visible = not inLobby
@@ -1714,11 +1894,53 @@ local function refreshTop()
 	goalLabel.AnchorPoint = (inLobby or isTouch) and Vector2.new(0.5, 0) or Vector2.new(1, 0)
 	goalLabel.Position = inLobby and UDim2.new(0.5, 0, 0, 8)
 		or (isTouch and UDim2.new(0.5, 0, 0, 60) or UDim2.new(1, -10 - 600 - 10, 0, 8))
+	goalLabel:SetAttribute("AtTop", inLobby)
+	if not inLobby and not isTouch then
+		-- (a run on PC and controller: the chip grows to the left of the run bar; the tutorial's bigger chip reached
+		-- past the TV-safe edge (the middle 90%) on the 720p TV, full check 2026-12-21. It grows only as far as fits)
+		fitGoal() -- (its width for the words just set)
+		local k = root:FindFirstChildOfClass("UIScale") and root:FindFirstChildOfClass("UIScale").Scale or 1
+		local safeLeft = Ui.Gamepad.active and workspace.CurrentCamera.ViewportSize.X * 0.05 or 8
+		local room = root.AbsolutePosition.X + root.AbsoluteSize.X - 620 * k - safeLeft
+		local wide = goalLabel.Size.X.Offset * k
+		if wide > 0 and wide * goalScale.Scale > room then
+			goalScale.Scale = math.max(1, room / wide)
+		end
+	end
+	-- messages. The Outpost: under the next-goal line. A run: clear of the road ahead (the middle of the screen, 18-45%
+	-- down, the device pass's "Road" check): above it, under the run bar, where two rows fit (PC), else just under it
+	-- (phones, tablets, TV), which is still above the hero's head
+	if inLobby then
+		messages.Position = UDim2.new(0.5, 0, 0, 40)
+	else
+		local fit = root:FindFirstChildOfClass("UIScale")
+		local k = fit and fit.Scale > 0 and fit.Scale or 1
+		local inset = game:GetService("GuiService"):GetGuiInset().Y
+		local high = workspace.CurrentCamera.ViewportSize.Y
+		local rootTop = root.AbsolutePosition.Y + inset
+		local y = isTouch and rootTop + 4 or (top.AbsolutePosition.Y + top.AbsoluteSize.Y + inset + 6)
+		if y + 56 * k > high * 0.18 then
+			y = high * 0.45 + 4
+		end
+		messages.Position = UDim2.new(0.5, 0, 0, math.floor((y - rootTop) / k))
+	end
+	if inLobby then
+		fitGoal() -- (steps aside from the wallet)
+	end
 	-- phones in a run: the tutorial line sits just above the defender cards, where its next tap is, and leaves the
 	-- road ahead clear (up top it covered 14-18% of it, device pass 2026-12-12)
 	if isTouch and not inLobby then
 		goalLabel.AnchorPoint = Vector2.new(0.5, 1)
 		goalLabel.Position = UDim2.new(towerBar.Position.X.Scale, towerBar.Position.X.Offset, 1, -14 - 100 - 10)
+		-- (while a spot is picked, Build here and Cancel stand there: the line goes just above them, in the place of
+		-- the placing hint, which steps aside. "Next: tap Build here" lay on both buttons on every device, full check
+		-- 2026-12-21)
+		local overConfirm = confirmBar.Visible and goalLabel.Visible
+		if overConfirm then
+			goalLabel.Position = UDim2.new(0.5, 0, 1, confirmBar.Position.Y.Offset - confirmBar.Size.Y.Offset - 8)
+		end
+		tapHint.TextTransparency = overConfirm and 1 or 0
+		tapHint.TextStrokeTransparency = overConfirm and 1 or 0.3
 	end
 	-- (small phones: a picked defender's panel reaches down to the cards and lay on Storm Obelisk and Ballista; the
 	-- cards step aside while it is open, one thing at a time)
@@ -1755,9 +1977,9 @@ local function refreshTop()
 
 		mapButton.Text = mapInfo.Name .. " · " .. difficultyName()
 	elseif s == "Break" then
-		stateLabel.Text = "Next wave in " .. (GameState:GetAttribute("NextWaveIn") or 0) .. "s"
+		stateLabel.Text = (isTouch and "Next wave " or "Next wave in ") .. (GameState:GetAttribute("NextWaveIn") or 0) .. "s"
 	elseif s == "Wave" then
-		stateLabel.Text = "Goblins attacking!"
+		stateLabel.Text = isTouch and "Under attack!" or "Goblins attacking!"
 	else
 		stateLabel.Text = ""
 	end
@@ -1864,6 +2086,7 @@ player.AttributeChanged:Connect(function(name)
 end)
 ReplicatedStorage:GetAttributeChangedSignal("IsPlaza"):Connect(queueTop)
 infoPanel:GetPropertyChangedSignal("Visible"):Connect(refreshTop) -- (the goal line hides under it on phones)
+confirmBar:GetPropertyChangedSignal("Visible"):Connect(queueTop) -- (and moves above Build here and Cancel)
 refreshTop()
 
 -- combo fades after a moment without kills
@@ -1880,7 +2103,7 @@ local lastGems = nil
 local function refreshPlayer()
 	local level = player:GetAttribute("HeroLevel") or 1
 	local hero = Config.Heroes[player:GetAttribute("HeroId") or "Swordmaster"] or Config.Heroes.Swordmaster
-	heroName.Text = hero.Name .. "  Lv " .. level
+	heroName.Text = isTouch and ("Lv " .. level) or (hero.Name .. "  Lv " .. level)
 	local heroId = player:GetAttribute("HeroId") or "Swordmaster"
 	if heroPortrait:GetAttribute("Hero") ~= heroId then
 		heroPortrait:Destroy()
@@ -2270,6 +2493,8 @@ local function refreshPlacement(pos)
 	ghost.TagHolder.CFrame = CFrame.new(pos)
 	ghost.TagHolder.Tag.Text.Text = reason or ""
 	confirmButton.BackgroundColor3 = ok and Color3.fromRGB(60, 140, 60) or Color3.fromRGB(84, 72, 69)
+	-- (the tutorial reads this: over a blocked spot it says where to go, not "build it here")
+	confirmButton:SetAttribute("Blocked", not ok)
 	ghost.Parent = workspace
 end
 
@@ -2375,33 +2600,39 @@ local function refreshInfo()
 	elseif info.OnPath then
 		local health = selected:GetAttribute("Health") or stats.Health
 		infoStats.Text = "Health " .. health .. "/" .. (selected:GetAttribute("MaxHealth") or stats.Health)
-			.. (branch and (" · " .. branch.Text) or " · Rebuild it for mana when it breaks")
+			-- (touch: shorter, so two rows hold it at 11 px on the smallest phone)
+			.. (branch and (" · " .. branch.Text) or isTouch and " · rebuild it if it breaks" or " · Rebuild it for mana when it breaks")
 	elseif info.Branches and level + 1 == #info.Levels then
 		-- the level before the choice: what each branch does, one short line each (the buttons below carry the names)
-		infoStats.Text = info.Branches[1].Name .. ": " .. info.Branches[1].Short .. "\n" .. info.Branches[2].Name .. ": " .. info.Branches[2].Short
+		-- (touch: empty here, each line stands over its button: the BranchInfo labels below)
+		infoStats.Text = isTouch and "" or (info.Branches[1].Name .. ": " .. info.Branches[1].Short .. "\n" .. info.Branches[2].Name .. ": " .. info.Branches[2].Short)
 	-- (just after a Target press the line says what the new choice does, for a moment; then the numbers again)
 	elseif stats.Reveal then
 		-- the Hex Lantern shoots nothing: what its light does
-		infoStats.Text = "Light " .. stats.Reveal .. " · shows veiled monsters · they take +"
+		-- (touch: every line here in a short form, two rows of 11 px in the panel)
+		infoStats.Text = "Light " .. stats.Reveal .. (isTouch and " · shows veiled · they take +" or " · shows veiled monsters · they take +")
 			.. math.floor((stats.Hex - 1) * 100 + 0.5) .. "% damage"
 	elseif stats.Income then
 		infoStats.Text = "Pays " .. stats.Income .. " mana after every wave" .. (stats.KillMana and (" · +" .. stats.KillMana .. " per kill near it") or "")
 	elseif stats.Aura then
-		infoStats.Text = "Defenders within " .. stats.Aura .. " shoot " .. math.floor(stats.Speed * 100 + 0.5) .. "% faster"
+		infoStats.Text = (isTouch and "Defenders near shoot " or ("Defenders within " .. stats.Aura .. " shoot ")) .. math.floor(stats.Speed * 100 + 0.5) .. "% faster"
 			.. (branch and (" · " .. branch.Short) or "")
 	elseif stats.MaxPiles then
 		infoStats.Text = "Up to " .. stats.MaxPiles .. " thorn piles · each hurts " .. stats.Hits .. " monsters for " .. stats.Damage
 	elseif stats.Push then
-		infoStats.Text = "Every " .. stats.Cooldown .. "s a gust: monsters back " .. stats.Push .. " studs · flyers down for " .. stats.GroundTime .. "s"
+		infoStats.Text = "Every " .. stats.Cooldown .. (isTouch and "s: monsters back " or "s a gust: monsters back ") .. stats.Push
+			.. (isTouch and " studs · flyers down " or " studs · flyers down for ") .. stats.GroundTime .. "s"
 	elseif stats.Hornets then
 		infoStats.Text = stats.Hornets .. " hornets · sting " .. stats.Damage .. " (x" .. stats.FlyerBonus .. " on flyers) · Range " .. stats.Range
 	elseif stats.Guards then
-		infoStats.Text = stats.Guards .. " guards on the road · each holds a monster " .. stats.Hold .. "s for " .. stats.Damage .. " a second"
+		infoStats.Text = stats.Guards .. (isTouch and " guards · each holds a monster " or " guards on the road · each holds a monster ")
+			.. stats.Hold .. "s for " .. stats.Damage .. " a second"
 	elseif os.clock() < targetHelpUntil then
 		infoStats.Text = Config.TargetModes.Text[selected:GetAttribute("Target") or "First"] or ""
 	elseif stats.Ramp then
-		infoStats.Text = "Beam " .. math.floor(stats.Damage / stats.Cooldown + 0.5) .. " a second, growing to x" .. stats.RampMax
-			.. " on one monster · Range " .. stats.Range .. (stats.Beams and (" · " .. stats.Beams .. " beams") or "")
+		infoStats.Text = "Beam " .. math.floor(stats.Damage / stats.Cooldown + 0.5)
+			.. (isTouch and " a second, up to x" or " a second, growing to x") .. stats.RampMax
+			.. (isTouch and " · Range " or " on one monster · Range ") .. stats.Range .. (stats.Beams and (" · " .. stats.Beams .. " beams") or "")
 	elseif stats.Poison then
 		infoStats.Text = "Poison " .. stats.Poison .. " a second, up to " .. stats.MaxStacks .. " stacks · Range " .. stats.Range
 	else
@@ -2421,13 +2652,16 @@ local function refreshInfo()
 		local goal = tiers[nextTier]
 		local from = tier > 0 and tiers[tier].Kills or 0
 		masteryRow.Visible = true
-		masteryText.Text = goal.Name .. " look   " .. kills .. " / " .. goal.Kills .. " kills"
+		-- (phones: short, so the line keeps its 11 px in the 220-wide panel)
+		masteryText.Text = isTouch and (goal.Name .. " look " .. kills .. "/" .. goal.Kills)
+			or (goal.Name .. " look   " .. kills .. " / " .. goal.Kills .. " kills")
 		masteryText.TextColor3 = Ui.TEXT_DIM
 		masteryFill.BackgroundColor3 = goal.Color
 		masteryFill.Size = UDim2.fromScale(math.clamp((kills - from) / (goal.Kills - from), 0, 1), 1)
 	else
 		masteryRow.Visible = true
-		masteryText.Text = tiers[tier].Name .. " " .. info.DisplayName .. "   " .. kills .. " kills"
+		masteryText.Text = isTouch and (tiers[tier].Name .. " · " .. kills .. " kills")
+			or (tiers[tier].Name .. " " .. info.DisplayName .. "   " .. kills .. " kills")
 		masteryText.TextColor3 = tiers[tier].Color
 		masteryFill.BackgroundColor3 = tiers[tier].Color
 		masteryFill.Size = UDim2.fromScale(1, 1)
@@ -2437,18 +2671,21 @@ local function refreshInfo()
 	local ownerId = selected:GetAttribute("Owner")
 	local builder = not mine and ownerId and Players:GetPlayerByUserId(ownerId) or nil
 	local mode = not info.OnPath and not builder and selected:GetAttribute("Target") or nil
-	layoutInfo(mode ~= nil, masteryRow.Visible and MASTERY_ROW or 0)
-	if mode then
-		targetButton.Text = "Target: " .. mode
-	end
 	local nextLevel = info.Levels[level + 1]
 	-- the level before the last of a branching defender: two choices instead of one Upgrade
 	local branching = not broken and nextLevel and info.Branches and level + 1 == #info.Levels
+	layoutInfo(mode ~= nil, masteryRow.Visible and (isTouch and 36 or MASTERY_ROW) or 0, branching and (isTouch and 12 or 28) or 0)
+	if mode then
+		targetButton.Text = "Target: " .. mode
+	end
 	upgradeButton.Visible = not branching
 	for i, b in branchButtons do
 		local choice = branching and info.Branches[i]
 		b.Visible = choice ~= nil and choice ~= false
+		local note = infoPanel:FindFirstChild("BranchInfo" .. i)
+		note.Visible = isTouch and b.Visible and infoStats.Text == ""
 		if choice then
+			note.Text = choice.Short
 			local gold = (player:GetAttribute("Mana") or GameState:GetAttribute("Gold") or 0)
 			b.Text = choice.Name .. "\n" .. nextLevel.Cost .. " mana"
 			b.BackgroundColor3 = gold >= nextLevel.Cost and choice.Color:Lerp(Color3.new(0, 0, 0), 0.35) or Color3.fromRGB(70, 70, 80)
@@ -2468,7 +2705,7 @@ local function refreshInfo()
 	if not preview then
 		preview = make("ImageLabel", { Name = "NextLook", BackgroundColor3 = Ui.DARK, BackgroundTransparency = 0.1,
 			Size = UDim2.fromOffset(96, 96), Position = UDim2.new(0, -104, 0, 0), Parent = infoPanel }, { corner(12), stroke() })
-		label({ Name = "Caption", Size = UDim2.new(1, 0, 0, 16), Position = UDim2.new(0, 0, 1, -18), Text = "Next",
+		label({ Name = "Caption", Size = UDim2.new(1, 0, 0, isTouch and 20 or 16), Position = UDim2.new(0, 0, 1, isTouch and -22 or -18), Text = "Next",
 			TextColor3 = Ui.GOLD, Parent = preview })
 	end
 	local nextImage = nextLevel and ReplicatedStorage.ArtImages:GetAttribute(Config.TowerIcons[towerType] .. "_l" .. (level + 1))
@@ -3050,7 +3287,9 @@ end)
 Gamepad.Hint(confirmButton, Enum.KeyCode.ButtonA)
 Gamepad.Hint(cancelButton, Enum.KeyCode.ButtonB)
 Gamepad.Hint(startButton, Enum.KeyCode.ButtonL2)
-Gamepad.Hint(speedButton, Enum.KeyCode.DPadDown)
+-- (Down under the speed button, not on its corner: there it lay on the end of Start wave's reward and on "Speed",
+-- full check 2026-12-21, Xbox 720p)
+Gamepad.Hint(speedButton, Enum.KeyCode.DPadDown, UDim2.new(0.5, 0, 1, 4))
 Gamepad.Hint(runButton, Enum.KeyCode.DPadDown)
 Gamepad.Hint(attackButton, Enum.KeyCode.ButtonR2)
 Gamepad.Hint(whirlButton, Enum.KeyCode.ButtonR1)

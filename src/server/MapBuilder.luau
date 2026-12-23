@@ -708,7 +708,10 @@ function MapBuilder.BuildBattlefield(mapId)
 				-- takes beauty17/17b: taken out, its asset map_magma_cliff stays uploaded and unused)
 				local pieces = magma and { { "map_magma_wall", 12, "wall" }, { "mapkit_pillar_magma", 22 } }
 					or crystal and { { "mapkit_arch_crystal", 18 }, { "map_cave_crystals_b", 16 }, { "mapkit_pillar_crystal", 20 } }
-					or { { "keep_field_ruin", 11 }, { "map_forest_outcrop", 9 }, { "mapkit_tower_forest", 24 }, { "map_forest_outcrop", 9 }, { "mapkit_arch_forest", 15 } }
+					-- (full check 2026-12-21: the old field ruin, keep_field_ruin, stood on the rise in the first view as
+					-- "a grey cube with a pink square": its paint has unpainted pink patches. The kit's own ruined wall,
+					-- the chapel's, stands in its place)
+					or { { "mapkit_wall_forest", 10 }, { "map_forest_outcrop", 9 }, { "mapkit_tower_forest", 24 }, { "map_forest_outcrop", 9 }, { "mapkit_arch_forest", 15 } }
 				local count = magma and 14 or crystal and 10 or 10
 				local set = 0
 				for _, piece in pieces do

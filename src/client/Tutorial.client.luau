@@ -73,22 +73,35 @@ end
 -- the arrow floating over the place to go: a painted-gold arrow pointing down (a shaft and a triangle tip,
 -- built from two mirrored wedges), always turned flat to the camera. The old single wedge was turned with
 -- its flat side to the camera, so on the phone it read as a floating gold square (Lemp, 2026-11-28).
-local ARROW_W, ARROW_TIP_H, ARROW_SHAFT_H, ARROW_DEPTH = 6.4, 4.8, 4.4, 1
+-- (full check 2026-12-21: at 6.4 wide and 9 tall, plain flat gold, it read as "a big flat untextured block" beside
+-- the hero and lay on the map signs in the Outpost. Now about two thirds of that, with a dark ink rim behind it like
+-- the painted icons' rim, so it reads as a drawn marker)
+local ARROW_W, ARROW_TIP_H, ARROW_SHAFT_H, ARROW_DEPTH = 4.4, 3.3, 3, 0.6
+local RIM = 0.32 -- the ink rim's width around the gold, studs
 local ARROW_GOLD = Color3.fromRGB(232, 160, 40) -- (deeper: 240,190,80 washed out to pale butter in daylight on the phone)
+local ARROW_INK = Color3.fromRGB(70, 40, 18)
 local arrow = make("Model", { Name = "TutorialArrow", Parent = workspace })
-local function arrowPart(class, size)
+local function arrowPart(class, size, color)
 	return make(class, { Size = size, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false,
-		CastShadow = false, Material = Enum.Material.SmoothPlastic, Color = ARROW_GOLD, Transparency = 1, Parent = arrow })
+		CastShadow = false, Material = Enum.Material.SmoothPlastic, Color = color or ARROW_GOLD, Transparency = 1, Parent = arrow })
 end
 -- a wedge's triangle faces are its left and right sides; its tall edge is at the back (+Z)
 local tipRight = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H, ARROW_W / 2))
 local tipLeft = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H, ARROW_W / 2))
 local shaft = arrowPart("Part", Vector3.new(ARROW_DEPTH, ARROW_SHAFT_H, ARROW_W * 0.38))
+-- the rim: the same three pieces a little bigger, in ink, just behind the gold (seen from the camera)
+local rimRight = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H + RIM * 2.4, ARROW_W / 2 + RIM * 1.2), ARROW_INK)
+local rimLeft = arrowPart("WedgePart", Vector3.new(ARROW_DEPTH, ARROW_TIP_H + RIM * 2.4, ARROW_W / 2 + RIM * 1.2), ARROW_INK)
+local rimShaft = arrowPart("Part", Vector3.new(ARROW_DEPTH, ARROW_SHAFT_H + RIM * 2, ARROW_W * 0.38 + RIM * 2), ARROW_INK)
 -- flipped upside down, a wedge's tall edge sits at the front and its point at the bottom front: two of them,
 -- each with that edge on the middle line, make one triangle pointing down
 local TIP_RIGHT = CFrame.new(0, 0, ARROW_W / 4) * CFrame.Angles(math.pi, 0, 0)
 local TIP_LEFT = CFrame.new(0, 0, -ARROW_W / 4) * CFrame.Angles(0, math.pi, 0) * CFrame.Angles(math.pi, 0, 0)
 local SHAFT = CFrame.new(0, (ARROW_TIP_H + ARROW_SHAFT_H) / 2 - 0.05, 0)
+-- (local X points at the camera: the rim sits 0.25 behind the gold, its tip a little lower so the ink shows under the point)
+local RIM_RIGHT = CFrame.new(-0.25, -RIM * 0.5, ARROW_W / 4 + RIM * 0.6) * CFrame.Angles(math.pi, 0, 0)
+local RIM_LEFT = CFrame.new(-0.25, -RIM * 0.5, -ARROW_W / 4 - RIM * 0.6) * CFrame.Angles(0, math.pi, 0) * CFrame.Angles(math.pi, 0, 0)
+local RIM_SHAFT = CFrame.new(-0.25, (ARROW_TIP_H + ARROW_SHAFT_H) / 2 - 0.05, 0)
 local arrowTarget = nil
 
 local function show(text, target, button)
@@ -117,6 +130,9 @@ local animateArrow = RunService.RenderStepped:Connect(function()
 		tipRight.CFrame = base * TIP_RIGHT
 		tipLeft.CFrame = base * TIP_LEFT
 		shaft.CFrame = base * SHAFT
+		rimRight.CFrame = base * RIM_RIGHT
+		rimLeft.CFrame = base * RIM_LEFT
+		rimShaft.CFrame = base * RIM_SHAFT
 	end
 end)
 
@@ -196,7 +212,11 @@ while not finished do
 			"walk onto the glowing circle"), pad and pad.Position, isTouch and findButton("StartRun") or nil)
 	elseif s == "Break" and wave == 0 and myTowers() == 0 then
 		local confirm = findButton("ConfirmBuild")
-		if confirm and shown(confirm) then
+		if confirm and shown(confirm) and confirm:GetAttribute("Blocked") then
+			-- (the preview stands on a spot that is not free, a controller's first one is wherever the hero looks:
+			-- the line said "build it here" under a red "A wall is in the way", blind re-check 2026-12-22)
+			show(pick("walk to the arrow", "tap by the arrow", "move it to the arrow"), goodSpot(), nil)
+		elseif confirm and shown(confirm) then
 			show(pick("press " .. key(Enum.KeyCode.ButtonA) .. " to build it here", "tap Build here", "click to build it here"),
 				goodSpot(), confirm)
 		else

@@ -16,7 +16,7 @@ import device_pass as dp  # noqa: E402
 dp.OUT = os.path.join(dp.ROOT, "reviews", "tutorial")
 
 
-def project(key, sim, inputs):
+def project(key, sim, inputs, plaza=False):
     place = dp.os.path.join(dp.TOOLS, "htd-devices-%s.rbxl" % key)
     marker = {"$className": "RemoteEvent", "$attributes": {"Device": key, "SimDevice": sim, "Input": inputs, "Hold": 3}}
     shared = {"Shared": {"$path": "../src/shared"}, "DeviceTest": marker}
@@ -42,6 +42,6 @@ def project(key, sim, inputs):
 
 
 dp.project = project
-dp.sheets = lambda results: None
+dp.sheets = lambda results, **kw: None
 if __name__ == "__main__":
     dp.main()

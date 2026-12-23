@@ -13,6 +13,8 @@ local RunService = game:GetService("RunService")
 local Art = require(ReplicatedStorage.Shared.Art)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Trade = require(ReplicatedStorage.Shared.Trade)
+local Config = require(ReplicatedStorage.Shared.Config)
+local Units = ReplicatedStorage.Shared:FindFirstChild("Units") and require(ReplicatedStorage.Shared.Units) or nil
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Ui)
 local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.label, Ui.button
@@ -22,6 +24,7 @@ local isTouch = Ui.isTouch
 local TAP = isTouch and 68 or 44 -- (x0.58 on the smallest phone = 39 px; in the Plaza 44 px, its stall screen counts as always on screen, device pass 2026-12-12)
 local CARD = isTouch and 96 or 76
 local TEXT = isTouch and 22 or 16 -- small text (22 x 0.55 on the smallest phone = 12 px, the readable minimum)
+local NAME_H = isTouch and 42 or 32 -- a card's name under its picture: two lines
 local GOOD = Color3.fromRGB(110, 210, 120)
 local STARLIT = Color3.fromRGB(170, 200, 255)
 local SLOT_EMPTY = Color3.fromRGB(44, 32, 24)
@@ -77,25 +80,66 @@ local function card(parent, entry, order, onTap)
 	local b = make("TextButton", { Name = entry.Key or "Card", Size = UDim2.fromOffset(CARD, CARD), Text = "",
 		BackgroundColor3 = color:Lerp(Ui.DARK, 0.72), AutoButtonColor = true, LayoutOrder = order or 0, ZIndex = 24,
 		Parent = parent }, { corner(10), stroke(color, entry.Starlit and 3 or 2) })
-	local picture = entry.Kind == "Pet" and entry.PetKind and Art.Image("pet_" .. string.lower(entry.PetKind))
-	if picture then
-		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -TEXT - 10), Position = UDim2.fromOffset(8, 4),
-			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
-	else
-		-- (one fixed size on two or three lines: scaled, "Uncommon Helmet" shrank past readable and was cut off)
-		local name = entry.Name or "?"
-		if isTouch and entry.Kind == "Item" then
-			name = withoutRarity(name)
-		end
-		label({ Size = UDim2.new(1, -10, 1, -TEXT - 10), Position = UDim2.fromOffset(5, 4), Text = name,
-			TextColor3 = color, TextWrapped = true, TextScaled = false, TextSize = isTouch and 20 or TEXT,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			ZIndex = 25, Parent = b })
+	-- every thing with a painted picture shows it (pets, gear by its kind, defenders by their base): cards of
+	-- words only read as empty boxes (full check 2026-12-21)
+	local picture = nil
+	if entry.Kind == "Pet" and entry.PetKind then
+		picture = Art.Image("pet_" .. string.lower(entry.PetKind))
+	elseif entry.Kind == "Item" and type(entry.Base) == "string" then
+		picture = Art.Image("item_" .. string.lower((string.gsub(entry.Base, "%s", ""))))
+	elseif entry.Kind == "Unit" and Units and entry.PetKind and Units.ById[entry.PetKind] then
+		local icon = Config.TowerIcons[Units.ById[entry.PetKind].Base]
+		picture = icon and Art.Image(icon) or nil
 	end
-	-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
-	label({ Size = UDim2.new(1, -6, 0, TEXT + 2), Position = UDim2.new(0, 3, 1, -TEXT - 5),
-		Text = picture and entry.Name or withoutRarity(entry.Sub or ""), TextScaled = false, TextSize = TEXT,
-		TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1), ZIndex = 25, Parent = b })
+	local name = entry.Name or "?"
+	if entry.Kind == "Item" then
+		name = withoutRarity(name)
+		if picture then
+			-- (under its picture a piece of gear is its kind: "Polished Twin Blades" -> "Twin Blades". The first
+			-- word only repeats the rarity, which is the card's colour, and the three words came out at 9 px on a
+			-- phone. The last look names every thing in full.)
+			for _, list in Items.Prefixes do
+				for _, word in list do
+					if string.sub(name, 1, #word + 1) == word .. " " then
+						name = string.sub(name, #word + 2)
+					end
+				end
+			end
+			-- a long joined word breaks where it is joined ("Great-" / "sword"), never inside a part
+			name = string.gsub(string.gsub(name, "(%a%a%a)sword", "%1-\nsword"), "(%a%a%a)plate", "%1-\nplate")
+		end
+	end
+	-- (names scale between two sizes and wrap at spaces: one fixed size broke "Greatsword" in the middle)
+	local function nameLine(size, position, color)
+		return label({ Name = "CardName", Size = size, Position = position, Text = name, TextColor3 = color,
+			TextWrapped = true, ZIndex = 25, Parent = b },
+			-- (no least size: with one, a ten-letter word that is wider than the card breaks in the middle again)
+			-- (mouse and controller: up to 20, a 1080p TV asks for 18; capped at 16 the names measured 16 px there)
+			{ make("UITextSizeConstraint", { MaxTextSize = isTouch and TEXT or 20 }) })
+	end
+	if picture then
+		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, -NAME_H - 8), Position = UDim2.fromOffset(8, 3),
+			Image = picture, ScaleType = Enum.ScaleType.Fit, ZIndex = 25, Parent = b })
+		nameLine(UDim2.new(1, -6, 0, NAME_H), UDim2.new(0, 3, 1, -NAME_H - 3), Color3.new(1, 1, 1))
+	else
+		nameLine(UDim2.new(1, -10, 1, -TEXT - 10), UDim2.fromOffset(5, 4), color)
+		-- (one fixed text size, cut with "...": scaled text went unreadably small on a phone)
+		label({ Size = UDim2.new(1, -6, 0, TEXT + 2), Position = UDim2.new(0, 3, 1, -TEXT - 5),
+			Text = entry.Kind == "Unit" and "" or withoutRarity(entry.Sub or ""), TextScaled = false, TextSize = TEXT,
+			TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1), ZIndex = 25, Parent = b })
+	end
+	-- a defender's stars: gold pips in a row (they were printed as "*")
+	if entry.Kind == "Unit" and (entry.Stars or 0) > 0 then
+		local pip = isTouch and 11 or 8
+		local row = make("Frame", { Name = "Stars", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0),
+			Size = UDim2.fromOffset(entry.Stars * (pip + 2), pip), Position = UDim2.new(1, -5, 0, 5), ZIndex = 26, Parent = b },
+			{ make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 2),
+				HorizontalAlignment = Enum.HorizontalAlignment.Right }) })
+		for _ = 1, entry.Stars do
+			make("Frame", { Size = UDim2.fromOffset(pip, pip), BackgroundColor3 = Ui.GOLD, Rotation = 45, ZIndex = 26, Parent = row },
+				{ corner(2), stroke(Color3.fromRGB(60, 40, 10), 1) })
+		end
+	end
 	if entry.Starlit then
 		label({ Size = UDim2.fromOffset(CARD - 8, TEXT), Position = UDim2.fromOffset(4, 2), Text = "Starlit",
 			TextScaled = false, TextSize = TEXT - 2, TextColor3 = STARLIT, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 26,
@@ -354,7 +398,7 @@ local RIGHT_X = 16 + LEFT_W + 14
 local function offerBox(name, heading, x)
 	local box = make("Frame", { Name = name, Size = UDim2.new(0.5, -(RIGHT_X / 2) - 12, 1, -TOP - TAP - 64),
 		Position = x, BackgroundColor3 = Ui.PANEL, ZIndex = 21, Parent = window }, { corner(12) })
-	local head = label({ Size = UDim2.new(1, -16, 0, 28), Position = UDim2.fromOffset(8, 6), Text = heading,
+	local head = label({ Size = UDim2.new(1, -126, 0, 28), Position = UDim2.fromOffset(8, 6), Text = heading,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = box })
 	local ready = label({ Size = UDim2.new(0, 110, 0, TEXT + 2), Position = UDim2.new(1, -8, 0, 8), AnchorPoint = Vector2.new(1, 0),
 		Text = "", TextScaled = false, TextSize = TEXT, TextColor3 = GOOD, TextXAlignment = Enum.TextXAlignment.Right,
@@ -446,7 +490,9 @@ end
 for i, k in kinds do
 	local b = button({ Name = k.Id, Size = UDim2.fromOffset((LEFT_W - 16) / #kinds, TAP), Text = k.Name, LayoutOrder = i,
 		ZIndex = 22, Parent = kindRow })
-	Ui.evenText(b, 18)
+	-- (five tabs are 62 wide: with 2 of padding "Looks" and "Units" keep 11 px on the smallest phone; they were 10)
+	make("UITextSizeConstraint", { MaxTextSize = isTouch and 19 or 18, Parent = b })
+	make("UIPadding", { PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 2), Parent = b })
 	kindButtons[k.Id] = b
 	b.Activated:Connect(function()
 		kind = k.Id
@@ -523,7 +569,7 @@ local function show(newState)
 	lobby.Visible = false
 	window.Visible = true
 	title.Text = "Trade with " .. tostring(state.Partner)
-	theirsHead.Text = tostring(state.Partner) .. " gives"
+	theirsHead.Text = "They give" -- (the title names the partner: "<name> gives" ran under the Ready mark, full check 2026-12-21)
 	clear(mineGrid)
 	for i, e in state.Mine do
 		card(mineGrid, e, i, function(entry)

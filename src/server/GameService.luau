@@ -810,7 +810,8 @@ function GameService.StartRun()
 					and "Veiled monsters walk here. A Hawkeye Ranger or a Scout Drum (level 3) sees them"
 					or "Veiled monsters walk here and your defenders can't see them. Bring a Hex Lantern or a Ranger",
 					Color3.fromRGB(190, 160, 255))
-			elseif profile and not profile.LoadoutTold then
+			-- (not in a new player's tutorial run: there it stood over the first build's preview, blind re-check 2026-12-22)
+			elseif profile and not profile.LoadoutTold and player:GetAttribute("TutorialDone") ~= false then
 				local unlocked = 0
 				for _, towerType in Config.TowerOrder do
 					if Config.TowerUnlocked(towerType, profile.Cleared, profile.Owned.Towers) then

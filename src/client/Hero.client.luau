@@ -21,7 +21,15 @@ Ui.fitRoot(gui, root, 784, Ui.isTouch and 340 or 624)
 local TAP = Ui.isTouch and 44 or 32
 local ROW_H = Ui.isTouch and 48 or 34
 local ROW_STEP = ROW_H + 6
-local ROWS_TOP = 278
+-- the three abilities, one line each (one scaled line named the F, E and R keys on phones and consoles too and came
+-- out too small to read: full check 2026-12-21)
+local HELP_SIZE = Ui.isTouch and 16 or 15
+local HELP_H = 3 * (HELP_SIZE + 4)
+-- (phones: the hero cards are 42 taller, so the role, the three abilities and "Locked: ..." get two or three rows at
+-- 11 px or more; in one or two scaled rows they were 9-10 px on the smallest phone. Mouse and controller: 26 taller,
+-- so the abilities and "Locked: ..." get two rows too; in one row they were 10-11 px on a laptop and a 720p TV)
+local CARD_H = Ui.isTouch and 192 or 176
+local ROWS_TOP = 106 + CARD_H + HELP_H
 local ROWS_END = ROWS_TOP + #Config.StatPoints * ROW_STEP
 local PANEL_H = ROWS_END + 10 + TAP + 8 + 22 + 6 + TAP + 8 + TAP + 12
 
@@ -36,23 +44,31 @@ local closeButton = button({ Size = UDim2.fromOffset(Ui.isTouch and 48 or 44, Ui
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
 -- hero cards
-local cardRow = make("Frame", { Size = UDim2.new(1, -32, 0, 150), Position = UDim2.fromOffset(16, 56), BackgroundTransparency = 1,
+local cardRow = make("Frame", { Size = UDim2.new(1, -32, 0, CARD_H), Position = UDim2.fromOffset(16, 56), BackgroundTransparency = 1,
 	ZIndex = 31, Parent = panel }, { make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 12) }) })
 local cards = {}
 for i, heroId in Config.HeroOrder do
 	local hero = Config.Heroes[heroId]
-	local b = make("TextButton", { Size = UDim2.fromOffset(173, 150), Text = "", BackgroundColor3 = Ui.PANEL, AutoButtonColor = true,
+	local b = make("TextButton", { Size = UDim2.fromOffset(173, CARD_H), Text = "", BackgroundColor3 = Ui.PANEL, AutoButtonColor = true,
 		LayoutOrder = i, ZIndex = 32, Parent = cardRow }, { corner(12), stroke(hero.Color, 2) })
 	Icons.Draw(b, Config.HeroIcons[heroId], hero.Color, { Size = UDim2.fromOffset(56, 56), Position = UDim2.fromOffset(6, 4), ZIndex = 33 })
 	label({ Size = UDim2.new(1, -70, 0, 40), Position = UDim2.fromOffset(64, 10), Text = hero.Name, TextColor3 = hero.Color,
 		TextWrapped = true, ZIndex = 33, Parent = b })
-	label({ Size = UDim2.new(1, -20, 0, 40), Position = UDim2.fromOffset(10, 54), Text = hero.Role, Font = Enum.Font.Gotham,
+	local role = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 60) or UDim2.new(1, -20, 0, 40),
+		Position = UDim2.fromOffset(Ui.isTouch and 6 or 10, 54), Text = hero.Role, Font = Enum.Font.Gotham,
 		TextColor3 = Ui.TEXT_DIM, TextWrapped = true, ZIndex = 33, Parent = b })
-	label({ Size = UDim2.new(1, -20, 0, 18), Position = UDim2.fromOffset(10, 98),
+	local moves = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 36) or UDim2.new(1, -12, 0, 38),
+		Position = Ui.isTouch and UDim2.fromOffset(6, 116) or UDim2.fromOffset(6, 95),
 		Text = hero.Abilities.F .. " · " .. hero.Abilities.E .. " · " .. hero.Abilities.R, Font = Enum.Font.Gotham,
-		TextColor3 = Color3.new(1, 1, 1), ZIndex = 33, Parent = b })
-	local state = label({ Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 122), Text = "Pick",
-		TextColor3 = Ui.GOLD, ZIndex = 33, Parent = b })
+		TextColor3 = Color3.new(1, 1, 1), TextWrapped = true, ZIndex = 33, Parent = b })
+	local state = label({ Size = Ui.isTouch and UDim2.new(1, -12, 0, 36) or UDim2.new(1, -20, 0, 36),
+		Position = Ui.isTouch and UDim2.fromOffset(6, 153) or UDim2.fromOffset(10, 134), Text = "Pick",
+		TextColor3 = Ui.GOLD, TextWrapped = true, ZIndex = 33, Parent = b })
+	if Ui.isTouch then
+		make("UITextSizeConstraint", { MaxTextSize = 18, Parent = role })
+	end
+	make("UITextSizeConstraint", { MaxTextSize = Ui.isTouch and 17 or 18, Parent = moves }) -- (18: the least a 1080p TV asks)
+	make("UITextSizeConstraint", { MaxTextSize = Ui.isTouch and 22 or 20, Parent = state })
 	b.Activated:Connect(function()
 		Ui.playSound("Click")
 		local ok, reason = Remotes.SelectHero:InvokeServer(heroId)
@@ -63,13 +79,26 @@ for i, heroId in Config.HeroOrder do
 	cards[heroId] = { button = b, state = state }
 end
 
-local helpLabel = label({ Size = UDim2.new(1, -32, 0, 22), Position = UDim2.fromOffset(16, 212), Text = "",
-	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextWrapped = true, ZIndex = 31, Parent = panel })
+local helpLabel = label({ Size = UDim2.new(1, -32, 0, HELP_H), Position = UDim2.fromOffset(16, 60 + CARD_H), Text = "",
+	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextScaled = false, TextSize = HELP_SIZE, LineHeight = 1.15,
+	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+	TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 31, Parent = panel })
+-- with a keyboard each line starts with its key; on a phone or with a controller with the ability's name, which is
+-- what its button on screen says
+local function helpText(hero)
+	local f, e, r = string.match(hero.Help, "^F: (.-)%s+E: (.-)%s+R: (.+)$")
+	if not f then
+		return hero.Help
+	end
+	local keys = not Ui.isTouch and not Ui.Gamepad.active
+	return (keys and "F" or hero.Abilities.F) .. ": " .. f .. "\n" .. (keys and "E" or hero.Abilities.E) .. ": " .. e
+		.. "\n" .. (keys and "R" or hero.Abilities.R) .. ": " .. r
+end
 
 -- stat points
-local levelLabel = label({ Size = UDim2.fromOffset(400, 28), Position = UDim2.fromOffset(16, 244), Text = "",
+local levelLabel = label({ Size = UDim2.fromOffset(400, 28), Position = UDim2.fromOffset(16, ROWS_TOP - 34), Text = "",
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
-local freeLabel = label({ Size = UDim2.fromOffset(300, 28), Position = UDim2.new(1, -16, 0, 244), AnchorPoint = Vector2.new(1, 0),
+local freeLabel = label({ Size = UDim2.fromOffset(300, 28), Position = UDim2.new(1, -16, 0, ROWS_TOP - 34), AnchorPoint = Vector2.new(1, 0),
 	Text = "", TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 31, Parent = panel })
 local rows = {}
 for i, s in Config.StatPoints do
@@ -136,7 +165,7 @@ local function refresh()
 		c.state.TextColor3 = picked and Color3.fromRGB(120, 255, 120) or (locked and Ui.TEXT_DIM or Ui.GOLD)
 		c.button:FindFirstChildOfClass("UIStroke").Thickness = picked and 5 or 2
 	end
-	helpLabel.Text = hero.Help
+	helpLabel.Text = helpText(hero)
 	local level = player:GetAttribute("HeroLevel") or 1
 	levelLabel.Text = hero.Name .. " level " .. level .. " · " .. (player:GetAttribute("HeroMaxHealth") or 100) .. " health"
 	local free = player:GetAttribute("StatPointsFree") or 0
@@ -170,6 +199,9 @@ player.AttributeChanged:Connect(function(attr)
 	end
 end)
 refresh()
+Ui.Gamepad.OnChanged(function()
+	refresh() -- (the ability lines name keys or ability names)
+end)
 
 local function toggle()
 	panel.Visible = not panel.Visible

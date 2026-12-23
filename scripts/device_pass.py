@@ -77,6 +77,10 @@ DEVICES = [
     ("xbox_4k", "PS5 preset, TV, controller (Studio has no 4K preset)", "ps5", "pad", (1919, 1079)),
     ("tv_touch", "Touch screen TV, 1080p", "hd_1080", "touch", (1919, 1079)),
     ("pc_laptop", "PC laptop (Studio's average Windows preset), mouse", "average_windows", "mouse", (1365, 768)),
+    # (full check 2026-12-21: Studio draws a 1080p TV 1:1 and the 1920x1080 screen shows only its top-left corner, so
+    # the pictures of the console and the touch TV come from the 720p preset, same 16:9 layout, the whole view in frame)
+    ("xbox_720", "Console layout on a 720p view (controller), whole TV picture", "hd_720", "pad", (1279, 719)),
+    ("tvtouch_720", "Touch TV layout on a 720p view, whole picture", "hd_720", "touch", (1279, 719)),
 ]
 
 
@@ -209,6 +213,18 @@ def print_window(path, key):
         if not found:
             raise RuntimeError("no Studio window for " + key)
         hwnd = found[0]
+    big = os.environ.get("HTD_BIGWINDOW")   # "2600x1500": a window bigger than the screen, so a 1080p emulator view fits
+    if big and not getattr(print_window, "sized_" + key, False):
+        bw, bh = (int(v) for v in big.split("x"))
+        u.ShowWindow(hwnd, 1)
+        u.SetWindowPos(hwnd, 0, 0, 0, bw, bh, 0x0004 | 0x0010)
+        setattr(print_window, "sized_" + key, True)
+        time.sleep(3)
+    elif os.environ.get("HTD_MAXIMISE") == "1" and not u.IsZoomed(hwnd):
+        # (full check 2026-12-21: the 1280x891 window drew a phone only 450 px wide; maximised the game view is
+        # about 1.5x bigger, closer to the phone's own pixels)
+        u.ShowWindow(hwnd, 3)
+        time.sleep(2)
     r = wintypes.RECT()
     u.GetWindowRect(hwnd, ctypes.byref(r))
     w, h = r.right - r.left, r.bottom - r.top
@@ -282,8 +298,15 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
                 text = open(log, encoding="utf-8", errors="ignore").read()
             except OSError:
                 continue
-            lines = [ln for ln in text.splitlines() if "[DEVICES]" in ln or "Script '" in ln]
+            # (FLog::CreatorError: every script error, also one that stops a script from compiling. A HUD script that
+            # did not compile left a run with no HUD and "0 problems", fix pass 2026-12-22)
+            # ("Failed to upload TexturePack": Studio's own asset upload being rate limited (HTTP 429), not the game)
+            lines = [ln for ln in text.splitlines() if "[DEVICES]" in ln or "Script '" in ln
+                     or ("FLog::CreatorError" in ln and "Failed to upload TexturePack" not in ln)]
             for ln in lines[seen:]:
+                if "FLog::CreatorError" in ln:
+                    result.setdefault("errors", []).append(re.sub(r"^[^\[]*\[FLog::\w+\] ", "", ln))
+                    ln = "SCRIPT ERROR " + re.sub(r"^[^\[]*\[FLog::\w+\] ", "", ln)
                 ln = re.sub(r"^[^\[]*\[FLog::\w+\] ", "", ln)
                 result["lines"].append(ln)
                 print(ln[:240], flush=True)
@@ -308,6 +331,7 @@ def run_device(key, label, sim, inputs, expect, plaza=False):
         conn.close()
         proc.kill()
 
+    print("== %s script errors: %d" % (key, len(result.get("errors", []))), flush=True)
     with open(LOCK, "w") as f:   # keep the lock fresh between devices
         f.write("device pass %s" % time.strftime("%Y-%m-%dT%H:%M:%S"))
     return result

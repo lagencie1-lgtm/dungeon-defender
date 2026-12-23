@@ -6,7 +6,13 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
-local FADED = 0.78 -- how see-through a blocking piece gets
+-- A blocking piece goes away completely. (At 0.78 a kit piece showed every hidden face of every stone and the tree
+-- grown through it at once: a smeared, doubled ghost over half the screen, which both blind reviewers took for a
+-- rendering bug. Full check 2026-12-21, 180 pictures, the keep's tower by the Forest's first build spot.)
+local FADED = 1
+-- It also goes when it only stands over the ground right beside the hero, not just over the hero: a defender is
+-- built and picked there (the keep's tower hid the first build spot's defender with the hero in plain view).
+local BESIDE = 6 -- studs to the left and right of the hero, across the view
 local RATE = 14 -- eased with 1 - exp(-RATE * dt): about a fifth of a second
 
 local tracked = {} -- model -> { parts, box cframe, half size, amount }
@@ -76,8 +82,12 @@ RunService.RenderStepped:Connect(function(dt)
 	-- aim at the hero's chest and stop a little short, so a piece the hero leans on does not count
 	local target = root.Position + (eye - root.Position).Unit * 1.5
 	local ease = 1 - math.exp(-RATE * dt)
+	local across = camera.CFrame.RightVector * Vector3.new(1, 0, 1)
+	across = across.Magnitude > 0.01 and across.Unit * BESIDE or Vector3.zero
 	for _, entry in tracked do
-		local want = crosses(entry, eye, target) and FADED or 0
+		local blocks = crosses(entry, eye, target) or crosses(entry, eye, target + across)
+			or crosses(entry, eye, target - across)
+		local want = blocks and FADED or 0
 		if math.abs(entry.amount - want) > 0.005 then
 			entry.amount += (want - entry.amount) * ease
 			for _, p in entry.parts do

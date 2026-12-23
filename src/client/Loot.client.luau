@@ -363,12 +363,15 @@ local slotBoxes = {}
 for i, slot in Items.Slots do
 	local b = make("TextButton", { Size = UDim2.fromOffset(80, 74), BackgroundColor3 = Ui.PANEL, Text = "",
 		AutoButtonColor = true, LayoutOrder = i, ZIndex = 32, Parent = slotRow }, { corner(10), stroke() })
-	label({ Size = UDim2.new(1, -6, 0, 16), Position = UDim2.fromOffset(3, 4), Text = slot, Font = Enum.Font.Gotham,
-		TextColor3 = Ui.TEXT_DIM, ZIndex = 33, Parent = b })
-	local name = label({ Size = UDim2.new(1, -6, 0, 46), Position = UDim2.fromOffset(3, 22), Text = "empty",
+	-- (phones: the slot's word 21 high and as wide as the box, 11 px on the smallest phone; 16 high gave 8 px, full
+	-- check 2026-12-21)
+	label({ Size = isTouch and UDim2.new(1, 0, 0, 21) or UDim2.new(1, -6, 0, 16), Position = UDim2.fromOffset(isTouch and 0 or 3, isTouch and 2 or 4),
+		Text = slot, Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, ZIndex = 33, Parent = b })
+	local name = label({ Size = UDim2.new(1, -6, 0, 46), Position = UDim2.fromOffset(3, isTouch and 25 or 22), Text = "empty",
 		TextWrapped = true, ZIndex = 33, Parent = b })
-	local picture = make("ImageLabel", { Name = "Picture", BackgroundTransparency = 1, Size = UDim2.fromOffset(50, 50),
-		Position = UDim2.new(0.5, 0, 0, 21), AnchorPoint = Vector2.new(0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false,
+	local picture = make("ImageLabel", { Name = "Picture", BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(isTouch and 47 or 50, isTouch and 47 or 50),
+		Position = UDim2.new(0.5, 0, 0, isTouch and 25 or 21), AnchorPoint = Vector2.new(0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false,
 		ZIndex = 33, Parent = b })
 	slotBoxes[slot] = { button = b, name = name, picture = picture }
 end
@@ -376,6 +379,9 @@ local totalsLabel = label({ Size = UDim2.fromOffset(isTouch and 152 or 222, isTo
 	Position = UDim2.fromOffset(16, isTouch and 162 or 134), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Color3.fromRGB(200, 230, 200), TextWrapped = true,
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = panel })
+if isTouch then
+	make("UITextSizeConstraint", { MaxTextSize = 24, Parent = totalsLabel })
+end
 
 -- gear sets (Items.GearSets): tap a set to put it on; "Save" then a set stores what you wear now
 local saving = false
@@ -580,7 +586,8 @@ local function card(item, order)
 		LayoutOrder = order, ZIndex = 32, Parent = grid }, { corner(8), stroke(r.Color, item.id == selectedId and 4 or 2) })
 	make("Frame", { Size = UDim2.new(1, 0, 0, 6), BackgroundColor3 = r.Color, ZIndex = 33, Parent = b }, { corner(3) })
 	b.BackgroundColor3 = r.Color:Lerp(Color3.fromRGB(30, 24, 36), 0.78) -- a hint of its rarity behind the picture
-	local picture = itemPicture(b, item, { Size = UDim2.new(1, -16, 1, -28), Position = UDim2.fromOffset(8, 8), ZIndex = 33 })
+	-- (touch: the level under the picture 25 high, 11 px on the smallest phone; 16 high gave 8)
+	local picture = itemPicture(b, item, { Size = UDim2.new(1, -16, 1, Ui.isTouch and -36 or -28), Position = UDim2.fromOffset(8, 8), ZIndex = 33 })
 	if not picture.Visible then
 		-- (no picture loaded yet: the old text card)
 		label({ Size = UDim2.new(1, -6, 0, 16), Position = UDim2.fromOffset(3, 9), Text = item.slot, Font = Enum.Font.Gotham,
@@ -589,7 +596,7 @@ local function card(item, order)
 			and (Items.WeaponTypes[item.base] and Items.WeaponTypes[item.base].Name or item.base) or item.base,
 			TextColor3 = r.Color, TextWrapped = true, ZIndex = 33, Parent = b })
 	end
-	label({ Size = UDim2.new(1, -6, 0, 16), Position = UDim2.new(0, 3, 1, -18),
+	label({ Size = UDim2.new(1, -6, 0, Ui.isTouch and 25 or 16), Position = UDim2.new(0, 3, 1, Ui.isTouch and -26 or -18),
 		Text = (item.plus or 0) > 0 and ("+" .. item.plus) or ("lv " .. item.ilvl),
 		TextColor3 = Color3.new(1, 1, 1), ZIndex = 33, Parent = b })
 	if item.new then
@@ -675,7 +682,13 @@ function refresh()
 			table.insert(parts, Items.FormatStat(stat, totals[stat]))
 		end
 	end
-	totalsLabel.Text = #parts > 0 and ("Your gear: " .. table.concat(parts, "  ·  ")) or "Your gear gives no bonus yet"
+	if isTouch then
+		-- (phones: the one number for what you wear, at a readable size: the list of every stat in this small box
+		-- came out at 7 px. Each piece's own stats are in its panel on the right.)
+		totalsLabel.Text = #parts > 0 and ("Your gear\nMight " .. Items.Might(equippedList)) or "No gear\nbonus yet"
+	else
+		totalsLabel.Text = #parts > 0 and ("Your gear: " .. table.concat(parts, "  ·  ")) or "Your gear gives no bonus yet"
+	end
 	showDetail()
 	if afterRefresh then
 		afterRefresh()
@@ -1066,17 +1079,20 @@ local chestPanel = make("Frame", {
 local chestTitle = label({ Size = UDim2.new(1, -40, 0, 40), Position = UDim2.fromOffset(20, 18), Text = "VICTORY CHEST",
 	Font = Enum.Font.GothamBlack, TextColor3 = Ui.GOLD, ZIndex = 42, Parent = chestPanel })
 -- the item you got, big, in a slot in its rarity colour
-local chestSlot = make("Frame", { Size = UDim2.fromOffset(150, 150), Position = UDim2.new(0.5, 0, 0, 142),
+-- (touch: a slot of 110, so the lines under the name get 118 of height: a named Legendary's power and its numbers
+-- are four rows, 7 px in 72 on the smallest phone, maps pass 2026-12-22)
+local chestSlot = make("Frame", { Size = UDim2.fromOffset(isTouch and 110 or 150, isTouch and 110 or 150), Position = UDim2.new(0.5, 0, 0, isTouch and 122 or 142),
 	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Ui.PANEL, ZIndex = 42, Parent = chestPanel },
 	{ corner(18), stroke(Ui.GOLD, 4) })
 local chestPicture = make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -18, 1, -18),
 	Position = UDim2.fromOffset(9, 9), ScaleType = Enum.ScaleType.Fit, ZIndex = 43, Parent = chestSlot })
-local chestRarity = label({ Size = UDim2.new(1, -40, 0, 22), Position = UDim2.fromOffset(20, 226), Text = "",
+local chestRarity = label({ Size = UDim2.new(1, -40, 0, 22), Position = UDim2.fromOffset(20, isTouch and 184 or 226), Text = "",
 	ZIndex = 42, Parent = chestPanel })
-local chestName = label({ Size = UDim2.new(1, -40, 0, 36), Position = UDim2.fromOffset(20, 250), Text = "",
+local chestName = label({ Size = UDim2.new(1, -40, 0, 36), Position = UDim2.fromOffset(20, isTouch and 206 or 250), Text = "",
 	Font = Enum.Font.GothamBlack, ZIndex = 42, Parent = chestPanel })
-local chestStats = label({ Size = UDim2.new(1, -48, 0, 72), Position = UDim2.fromOffset(24, 290), Text = "",
-	Font = Enum.Font.Gotham, TextWrapped = true, ZIndex = 42, Parent = chestPanel })
+local chestStats = label({ Size = UDim2.new(1, -48, 0, isTouch and 118 or 72), Position = UDim2.fromOffset(24, isTouch and 246 or 290), Text = "",
+	Font = Enum.Font.Gotham, TextWrapped = true, ZIndex = 42, Parent = chestPanel },
+	{ make("UITextSizeConstraint", { MaxTextSize = isTouch and 26 or 100 }) }) -- (one short line stays under the name's size)
 -- (touch: 68 tall, 36 px on the smallest phone; 48 was 25 px there, device pass 2026-12-12)
 local chestOk = button({ Size = UDim2.fromOffset(200, isTouch and 68 or 48), Position = UDim2.new(0.5, 0, 1, isTouch and -12 or -24),
 	AnchorPoint = Vector2.new(0.5, 1),

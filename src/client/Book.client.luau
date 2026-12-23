@@ -9,6 +9,8 @@ local Art = require(ReplicatedStorage.Shared.Art)
 local Collection = require(ReplicatedStorage.Shared.Collection)
 local Config = require(ReplicatedStorage.Shared.Config)
 local Items = require(ReplicatedStorage.Shared.Items)
+local Loot = require(ReplicatedStorage.Shared.Loot)
+local Units = require(ReplicatedStorage.Shared.Units)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Ui)
 local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.label, Ui.button
@@ -16,7 +18,9 @@ local make, corner, stroke, label, button = Ui.make, Ui.corner, Ui.stroke, Ui.la
 local player = Players.LocalPlayer
 local isTouch = Ui.isTouch
 local TAP = isTouch and 64 or 44
-local CARD_W, CARD_H = isTouch and 128 or 104, isTouch and 150 or 124
+-- (24 / 18 taller than before: the name has two lines, "Keen Ranger" and 5 to 10 more names were cut to "Keen…" on
+-- every device, full check 2026-12-21)
+local CARD_W, CARD_H = isTouch and 128 or 104, isTouch and 174 or 142
 local UNKNOWN = Color3.fromRGB(70, 60, 55)
 local TEXT = isTouch and 22 or 16 -- small text on a page
 
@@ -109,15 +113,31 @@ local function page(entry, forms, order)
 	label({ Size = UDim2.fromOffset(70, TEXT + 2), Position = UDim2.fromOffset(6, 4), Text = Collection.NumberText(entry),
 		TextScaled = false, TextSize = TEXT, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 24,
 		Parent = b })
-	local picture = entry.Section == "Creatures" and Art.Image("pet_" .. string.lower(entry.Kind))
-	if picture then
-		-- not found yet: the same picture as a dark shape (you can see something is there)
-		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -20, 1, -TEXT * 2 - 30), Position = UDim2.fromOffset(10, TEXT + 6),
-			Image = picture, ScaleType = Enum.ScaleType.Fit, ImageColor3 = found and Color3.new(1, 1, 1) or Color3.new(0, 0, 0),
-			ImageTransparency = found and 0 or 0.35, ZIndex = 23, Parent = b })
+	-- Every page has a picture (full check 2026-12-21: defenders you own were empty coloured boxes and the Legends
+	-- page was all blank): a creature's own painting, a defender's tower painting (the one on its summon card), a
+	-- Legendary's item painting.
+	local picture
+	if entry.Section == "Creatures" then
+		picture = Art.Image("pet_" .. string.lower(entry.Kind))
+	elseif entry.Section == "Defenders" then
+		local unit = Units.ById[entry.Kind]
+		picture = unit and Config.TowerIcons[unit.Base] and Art.Image(Config.TowerIcons[unit.Base])
+	elseif entry.Section == "Legends" then
+		local named = Loot.Named[entry.Kind]
+		picture = named and named.Base and Art.Image("item_" .. string.lower((string.gsub(named.Base, "%s", ""))))
 	end
-	label({ Size = UDim2.new(1, -8, 0, TEXT + 2), Position = UDim2.new(0, 4, 1, -TEXT - 22), Text = found and entry.Name or "???",
-		TextScaled = false, TextSize = TEXT, TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1),
+	if picture then
+		-- a lighter plate behind it: a page not found yet shows the same picture as a dark shape, and on the dark card
+		-- that shape could not be made out
+		local plate = make("Frame", { Size = UDim2.new(1, -16, 1, -TEXT * 3 - 34), Position = UDim2.fromOffset(8, TEXT + 6),
+			BackgroundColor3 = found and color:Lerp(Ui.DARK, 0.45) or Color3.fromRGB(104, 90, 78), ZIndex = 23, Parent = b },
+			{ corner(8) })
+		make("ImageLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, -6, 1, -6), Position = UDim2.fromOffset(3, 3),
+			Image = picture, ScaleType = Enum.ScaleType.Fit, ImageColor3 = found and Color3.new(1, 1, 1) or Color3.new(0, 0, 0),
+			ImageTransparency = found and 0 or 0.2, ZIndex = 24, Parent = plate })
+	end
+	label({ Size = UDim2.new(1, -8, 0, TEXT * 2 + 4), Position = UDim2.new(0, 4, 1, -TEXT * 2 - 24), Text = found and entry.Name or "???",
+		TextScaled = false, TextSize = TEXT, TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.new(1, 1, 1),
 		ZIndex = 24, Parent = b })
 	-- one pip per form: filled when found
 	local n = #entry.Forms

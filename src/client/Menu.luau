@@ -103,7 +103,17 @@ Gamepad.OnBack(function()
 		return true
 	end
 end)
-Gamepad.Hint(menuButton or dock, Enum.KeyCode.DPadUp, UDim2.new(1, -4, 0, 2))
+-- (no Menu button (PC, TV): the badge goes on the dock's corner through a Folder, because a direct child of the
+-- dock is a cell of its grid: the "Up" badge filled a whole menu slot and pushed Guild to a row of its own, full
+-- check 2026-12-21)
+do
+	local upBadge = Gamepad.Hint(menuButton or make("Folder", { Name = "PadHintHolder", Parent = dock }), Enum.KeyCode.DPadUp,
+		UDim2.new(1, -4, 0, 2))
+	if not menuButton then
+		upBadge.ZIndex = dock.ZIndex + 6
+		upBadge.Key.ZIndex = dock.ZIndex + 7
+	end
+end
 
 -- the Menu button's own dot (phones): on while any dock button has its dot on
 local dots = {}
@@ -136,9 +146,18 @@ function Menu.Add(name, icon, order, color)
 		make("UIStroke", { Color = color or BRASS, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }),
 		make("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(170, 160, 150)), Rotation = 90 }),
 	})
-	Icons.Draw(b, icon, color or Color3.fromRGB(235, 195, 115), {
+	local drawn = Icons.Draw(b, icon, color or Color3.fromRGB(235, 195, 115), {
 		Size = UDim2.new(1, -18, 1, -24), Position = UDim2.fromOffset(9, 4) })
-	label({ Name = "Caption", Size = UDim2.new(1, -4, 0, 13), Position = UDim2.new(0, 2, 1, -15), Text = name,
+	-- (the phone's menu is closed at first, and a hidden picture is only fetched when it shows: the first time the
+	-- menu opened on an iPhone SE its tiles were blank, full check 2026-12-21. So the pictures are fetched now.)
+	task.spawn(function()
+		pcall(function()
+			game:GetService("ContentProvider"):PreloadAsync({ drawn })
+		end)
+	end)
+	-- (the caption may reach 3 past each side of its tile, so "Backpack" keeps the size of the shorter words: 11 px on
+	-- the smallest phone, and 12 px on a laptop and a 720p TV with the 2 taller line there)
+	label({ Name = "Caption", Size = UDim2.new(1, 6, 0, isTouch and 13 or 15), Position = UDim2.new(0, -3, 1, isTouch and -15 or -17), Text = name,
 		Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(255, 230, 180), TextStrokeTransparency = 0.4, Parent = b })
 	local dot = make("Frame", { Name = "Dot", Size = UDim2.fromOffset(16, 16), Position = UDim2.new(1, -10, 0, -6),
 		BackgroundColor3 = Color3.fromRGB(255, 60, 60), Visible = false, ZIndex = 3, Parent = b },
@@ -195,7 +214,9 @@ end
 -- the wallet in the top-left corner: gems and gold
 local wallet = make("Frame", {
 	Name = "Wallet",
-	Size = UDim2.fromOffset(isTouch and 142 or 250, 34),
+	-- (touch: 190 wide, and big numbers written short ("99.5k"): in 142 a number of five digits was 7-9 px on the
+	-- smallest phone, maps pass 2026-12-22)
+	Size = UDim2.fromOffset(isTouch and 190 or 250, 34),
 	Position = UDim2.fromOffset(8, isTouch and 2 or 52),
 	BackgroundColor3 = WOOD,
 	Parent = root,
@@ -208,9 +229,20 @@ local goldText = label({ Size = UDim2.new(0.5, -40, 1, -8), Position = UDim2.new
 	TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Left, Parent = wallet })
 local TweenService = game:GetService("TweenService")
 local shownGems = player:GetAttribute("Gems")
+-- (rounded down, so the wallet never shows more than the player has)
+local function short(n)
+	if not isTouch or n < 10000 then
+		return tostring(n)
+	elseif n < 100000 then
+		return (string.gsub(string.format("%.1fk", math.floor(n / 100) / 10), "%.0k", "k"))
+	elseif n < 1000000 then
+		return math.floor(n / 1000) .. "k"
+	end
+	return (string.gsub(string.format("%.1fM", math.floor(n / 100000) / 10), "%.0M", "M"))
+end
 local function refreshWallet()
-	gemsText.Text = tostring(shownGems or player:GetAttribute("Gems") or 0)
-	goldText.Text = tostring(player:GetAttribute("Gold") or 0)
+	gemsText.Text = short(shownGems or player:GetAttribute("Gems") or 0)
+	goldText.Text = short(player:GetAttribute("Gold") or 0)
 end
 
 -- a few gems fly from the middle of the screen into the wallet, then the number counts

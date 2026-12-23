@@ -297,7 +297,11 @@ if ranger then
 			end
 			table.insert(detail, string.format("%d:%.0f%%", k * 45, best * 100))
 		end
-		mark(string.format("archer visible %d of 8 (%s) %s", passed, table.concat(detail, " "), passed >= 7 and "PASS" or "FAIL"))
+		-- (only a hint, never the verdict: these rays end on collision shapes. Full check 2026-12-21 read "0 of 8, FAIL":
+		-- every ray met the Ranger look's own Body hull (collision fidelity Default, wider than its drawn mesh) or, at 0 degrees,
+		-- the keep tower's invisible Solid (the camera stood in it); in the same clip the pixel probe below saw an archer's head
+		-- in 5, 4 and 7 of 8 directions at 15, 25 and 40 studs. The verdict is scripts/film_probe.py)
+		mark(string.format("archer rays %d of 8 (%s) INFO, collision shapes: see film_probe.py", passed, table.concat(detail, " ")))
 		-- round C (coordinator: "the game is the truth for the visibility test"): what the camera really draws. The
 		-- rays above meet the tower's collision shape, which is not what you see. Here each archer's head gets a flat
 		-- colour (magenta, cyan) drawn only where it is seen (Highlight, Occluded), then drawn whole (AlwaysOnTop);

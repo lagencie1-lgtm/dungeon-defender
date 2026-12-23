@@ -734,7 +734,7 @@ end
 local ForestWaves = {
 	-- the first-wave rescue: slow goblins the first Ranger can watch and shoot, then a Sneak that comes out of the
 	-- woods past the keep hill (corner 5) and runs for the portal, then a few more slow ones
-	{ Title = "The tutorial nobody asked for",
+	{ Title = "A few goblins came to say hi",
 		{ Enemy = "Goblin", Count = 5, Gap = 1.6 }, { Enemy = "Sneak", Count = 1, Gap = 1, Delay = 6, StartCorner = 5 },
 		{ Enemy = "Goblin", Count = 3, Gap = 1.6 } },
 	{ Title = "They brought friends",

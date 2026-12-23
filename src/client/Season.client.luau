@@ -42,11 +42,11 @@ local closeButton = button({ Size = UDim2.fromOffset(Ui.isTouch and 64 or 44, Ui
 	Text = "X", BackgroundColor3 = Color3.fromRGB(140, 50, 50), ZIndex = 31, Parent = panel })
 
 -- the tabs, between the title and the close button
-local TAB_H = Ui.isTouch and 48 or 40
+local TAB_H = Ui.isTouch and 62 or 40 -- (62 x 0.59 on the smallest phone = 36 px; at 48 the tabs measured 28-32 px, full check 2026-12-21)
 local TABS = { { Id = "Pass", Name = "Pass" }, { Id = "Ranked", Name = "Ranked" }, { Id = "Atlas", Name = "Atlas" } }
 local pages, tabButtons, tabDots = {}, {}, {}
 for i, tab in TABS do
-	local b = button({ Name = "Tab" .. tab.Id, Size = UDim2.fromOffset(124, TAB_H), Position = UDim2.fromOffset(356 + (i - 1) * 132, 8),
+	local b = button({ Name = "Tab" .. tab.Id, Size = UDim2.fromOffset(124, TAB_H), Position = UDim2.fromOffset(356 + (i - 1) * 132, Ui.isTouch and 4 or 8),
 		Text = tab.Name, ZIndex = 31, Parent = panel })
 	Ui.evenText(b, 22)
 	tabButtons[tab.Id] = b
@@ -75,17 +75,17 @@ end
 -- Pass tab (the battle pass)
 -------------------------------------------------------------------------------
 local passPage = pages.Pass
-local levelLabel = label({ Size = UDim2.fromOffset(520, 22), Position = UDim2.fromOffset(16, Ui.isTouch and 60 or 52), Text = "",
+local levelLabel = label({ Size = UDim2.fromOffset(520, 22), Position = UDim2.fromOffset(16, Ui.isTouch and 68 or 52), Text = "",
 	Font = Enum.Font.Gotham, TextColor3 = Ui.TEXT_DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 31, Parent = passPage })
-local barBack = make("Frame", { Size = UDim2.fromOffset(400, 10), Position = UDim2.fromOffset(16, Ui.isTouch and 86 or 80),
+local barBack = make("Frame", { Size = UDim2.fromOffset(400, Ui.isTouch and 6 or 10), Position = UDim2.fromOffset(16, Ui.isTouch and 91 or 80),
 	BackgroundColor3 = Color3.fromRGB(50, 45, 60), ZIndex = 31, Parent = passPage }, { corner(4) })
 local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(255, 120, 200), ZIndex = 32, Parent = barBack },
 	{ corner(4) })
 local passLabel = label({ Size = UDim2.fromOffset(330, 22), Position = UDim2.new(1, -16, 0, Ui.isTouch and 74 or 56), AnchorPoint = Vector2.new(1, 0),
 	Text = "", TextColor3 = Ui.GOLD, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 31, Parent = passPage })
-label({ Size = UDim2.fromOffset(60, 20), Position = UDim2.fromOffset(16, 178), Text = "FREE", Font = Enum.Font.GothamBlack,
+label({ Size = UDim2.fromOffset(60, 20), Position = UDim2.fromOffset(16, Ui.isTouch and 187 or 178), Text = "FREE", Font = Enum.Font.GothamBlack,
 	TextColor3 = Color3.fromRGB(120, 255, 160), ZIndex = 31, Parent = passPage })
-label({ Size = UDim2.fromOffset(60, 20), Position = UDim2.fromOffset(16, 318), Text = "PASS", Font = Enum.Font.GothamBlack,
+label({ Size = UDim2.fromOffset(60, 20), Position = UDim2.fromOffset(16, Ui.isTouch and 341 or 318), Text = "PASS", Font = Enum.Font.GothamBlack,
 	TextColor3 = Ui.GOLD, ZIndex = 31, Parent = passPage })
 
 local strip = make("ScrollingFrame", { Size = UDim2.new(1, -100, 0, 340), Position = UDim2.fromOffset(84, 98),
@@ -97,24 +97,44 @@ local state = nil
 -- touch: the Claim button takes the lower half of each reward card (32 high was 18 px on a small phone, device pass
 -- 2026-12-12); the picture gets smaller to make room
 local TAP = Ui.isTouch and 62 or 32
-local PICTURE = Ui.isTouch and 40 or 60
+local PICTURE = Ui.isTouch and 36 or 60
+-- (phones: a reward card is 16 taller, so its name gets two rows at 11 px under the picture: "Goblin Hunter skin" in
+-- one 22-high scaled box came out at 6 px on the smallest phone, full check 2026-12-21)
+local BOX_H = Ui.isTouch and 150 or 134
+-- A level that pays a skin or a title gets a wider column: "Goblin Uprising Survivor" needs two rows of 15 letters
+-- (in the 110 wide card the names were 8-10 px on phones and 10-11 px on a laptop and a 720p TV)
+local WIDE = 180
+local function named(reward)
+	return reward.Kind == "Skin" or reward.Kind == "Title"
+end
 
 local function rewardBox(column, reward, level, track, y)
 	local claimed = state and (track == "Paid" and state.PaidClaimed[tostring(level)] or track == "Free" and state.Free[tostring(level)])
 	local reached = state and state.Level >= level
 	local locked = track == "Paid" and not (state and state.Paid)
-	local box = make("Frame", { Size = UDim2.fromOffset(110, 134), Position = UDim2.fromOffset(0, y), ZIndex = 32,
+	local wide = named(reward)
+	local pictureSize = (Ui.isTouch and wide) and 30 or PICTURE
+	local box = make("Frame", { Size = UDim2.new(1, 0, 0, BOX_H), Position = UDim2.fromOffset(0, y), ZIndex = 32,
 		BackgroundColor3 = reward.Kind == "Skin" and Color3.fromRGB(80, 50, 110) or Ui.PANEL, Parent = column },
 		{ corner(10), stroke(track == "Paid" and Ui.GOLD or Color3.fromRGB(120, 255, 160), claimed and 1 or 2) })
 	-- the reward itself as a picture (gem pile, gold, a preview of the skin), its amount or name under it
-	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(PICTURE, PICTURE), Position = UDim2.new(0.5, 0, 0, 4),
+	local pictureSlot = make("Frame", { Size = UDim2.fromOffset(pictureSize, pictureSize), Position = UDim2.new(0.5, 0, 0, 4),
 		AnchorPoint = Vector2.new(0.5, 0), BackgroundTransparency = 1, ZIndex = 33, Parent = box })
 	local _, hasPicture = Ui.rewardPicture(pictureSlot, reward, reward.Kind == "Skin" and Store.Skins[reward.Id] or nil, 33)
-	local caption = label({ Size = UDim2.new(1, -8, 0, 22), Position = UDim2.fromOffset(4, PICTURE + 6), Text = rewardText(reward),
-		TextWrapped = true, TextColor3 = reward.Kind == "Gems" and Ui.GEM or reward.Kind == "Gold" and Ui.GOLD or Color3.new(1, 1, 1),
+	local words = rewardText(reward)
+	if Ui.isTouch and hasPicture then
+		-- (the picture says what kind of thing it is: the name alone fits two rows)
+		words = string.gsub(string.gsub(words, " skin$", ""), "^Title: ", "")
+	end
+	local captionH = Ui.isTouch and (wide and 46 or 40) or (wide and 28 or 22)
+	local caption = label({ Size = UDim2.new(1, -8, 0, captionH), Position = UDim2.fromOffset(4, pictureSize + (Ui.isTouch and 5 or 6)),
+		Text = words, TextWrapped = true, TextColor3 = reward.Kind == "Gems" and Ui.GEM or reward.Kind == "Gold" and Ui.GOLD or Color3.new(1, 1, 1),
 		ZIndex = 33, Parent = box })
+	if Ui.isTouch then
+		make("UITextSizeConstraint", { MaxTextSize = 22, Parent = caption })
+	end
 	if not hasPicture then
-		caption.Size, caption.Position = UDim2.new(1, -8, 0, 134 - TAP - 16), UDim2.fromOffset(4, 6)
+		caption.Size, caption.Position = UDim2.new(1, -8, 0, BOX_H - TAP - 16), UDim2.fromOffset(4, 6)
 	end
 	if claimed then
 		box.BackgroundTransparency = 0.5 -- already yours: faded
@@ -149,12 +169,12 @@ local function refreshPass()
 	end
 	for level = 1, S.Levels do
 		local free, paid = Store.SeasonReward(level, seasonId)
-		local column = make("Frame", { Size = UDim2.fromOffset(110, 320), BackgroundTransparency = 1, LayoutOrder = level,
+		local column = make("Frame", { Size = UDim2.fromOffset((named(free) or named(paid)) and WIDE or 110, Ui.isTouch and 330 or 320), BackgroundTransparency = 1, LayoutOrder = level,
 			ZIndex = 31, Parent = strip })
 		label({ Size = UDim2.new(1, 0, 0, 20), Text = "Level " .. level, Font = Enum.Font.GothamBold,
 			TextColor3 = state.Level >= level and Color3.new(1, 1, 1) or Ui.TEXT_DIM, ZIndex = 32, Parent = column })
-		rewardBox(column, free, level, "Free", 26)
-		rewardBox(column, paid, level, "Paid", 166)
+		rewardBox(column, free, level, "Free", Ui.isTouch and 24 or 26)
+		rewardBox(column, paid, level, "Paid", Ui.isTouch and 178 or 166)
 	end
 end
 

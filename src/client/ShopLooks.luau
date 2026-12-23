@@ -127,9 +127,11 @@ function ShopLooks.new(shop, list, notify, top, tap)
 		TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 24, Parent = panel })
 	local detail = label({ Size = UDim2.new(1, -20, 0, 19), Position = UDim2.fromOffset(10, tap + 41),
 		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
+	-- (a lighter, warmer back wall and more fill light: dark armour on the near-black wall read as "empty" or "a dark
+	-- muddy figure" on every device, full check 2026-12-21)
 	local viewport = make("ViewportFrame", { Name = "SkinPreview", Size = UDim2.new(1, -20, 1, -tap - 76),
-		Position = UDim2.fromOffset(10, tap + 66), BackgroundColor3 = Color3.fromRGB(39, 34, 35), ZIndex = 23,
-		Ambient = Color3.fromRGB(185, 171, 163), LightColor = Color3.fromRGB(255, 237, 204),
+		Position = UDim2.fromOffset(10, tap + 66), BackgroundColor3 = Color3.fromRGB(92, 78, 66), ZIndex = 23,
+		Ambient = Color3.fromRGB(214, 202, 194), LightColor = Color3.fromRGB(255, 240, 214),
 		LightDirection = Vector3.new(-1, -2, -2), Parent = panel }, { Ui.corner(7) })
 	local camera = make("Camera", { FieldOfView = 36, Parent = viewport })
 	viewport.CurrentCamera = camera
@@ -137,6 +139,24 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	-- piece of gear, an outfit or a cape is shown on the player's own hero ("Try on")
 	local bigView = button({ Name = "FullView", Size = UDim2.fromOffset(tap * 2.6, tap), Position = UDim2.new(1, -16, 1, -16),
 		AnchorPoint = Vector2.new(1, 1), Text = "Full view", ZIndex = 25, Visible = false, Parent = panel })
+	if Ui.isTouch then
+		-- Phones (full check 2026-12-21: the R$ 399 outfit's preview was 56 px high on the smallest phone, with Try on
+		-- lying over it, so the shop sold a look nobody could see). The picture gets all the room under the buttons:
+		-- the name goes (the picked row in the list says it), the detail is one block at a fixed size, and Try on is a
+		-- small button in the corner, beside a figure that stands in the middle.
+		name.Visible = false
+		detail.Position = UDim2.fromOffset(10, tap + 14)
+		detail.Size = UDim2.new(1, -20, 0, 40)
+		detail.TextScaled = false
+		detail.TextSize = 19 -- (11 px at the smallest phone's scale, 0.58)
+		detail.TextWrapped = true
+		detail.TextTruncate = Enum.TextTruncate.AtEnd
+		detail.TextYAlignment = Enum.TextYAlignment.Top
+		viewport.Position = UDim2.fromOffset(6, tap + 58)
+		viewport.Size = UDim2.new(1, -12, 1, -tap - 64)
+		bigView.Size = UDim2.fromOffset(tap * 1.9, tap)
+		bigView.Position = UDim2.new(1, -10, 1, -10)
+	end
 	local status = label({ Size = UDim2.new(1, -30, 0, 34), Position = UDim2.new(0.5, 0, 0.5, (tap + 56) / 2),
 		AnchorPoint = Vector2.new(0.5, 0.5), TextColor3 = Ui.TEXT_DIM, Text = "", ZIndex = 24, Parent = panel })
 	local filters = make("Frame", { Name = "SkinCategories", Size = UDim2.new(1, -32, 0, tap),
@@ -151,22 +171,58 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	local filterButtons = {}
 	local rebuild, updateAction
 
+	-- the box round what can be seen of a look: its whole bounding box also holds unseen parts (the root part, hit
+	-- boxes), and framed on that the outfit stood a third of the preview high (full check 2026-12-21)
+	local function seenBox(look)
+		local box, size = look:GetBoundingBox()
+		local low, high = nil, nil
+		for _, part in look:GetDescendants() do
+			if part:IsA("BasePart") and part.Transparency < 0.98 then
+				local half = part.Size / 2
+				for x = -1, 1, 2 do
+					for y = -1, 1, 2 do
+						for z = -1, 1, 2 do
+							local corner = box:PointToObjectSpace(part.CFrame * Vector3.new(half.X * x, half.Y * y, half.Z * z))
+							low = low and low:Min(corner) or corner
+							high = high and high:Max(corner) or corner
+						end
+					end
+				end
+			end
+		end
+		if not low then
+			return box, size
+		end
+		return box * CFrame.new((low + high) / 2), high - low
+	end
+
+	-- The camera stands as near as every corner of every seen part allows. (Framed on the box round the whole look, a
+	-- figure holding a sword up stood 60% of the preview high: the box's far corners are empty air.)
 	local function frameModel()
 		if not model or viewport.AbsoluteSize.Y == 0 then
 			return
 		end
-		local box, size = model:GetBoundingBox()
+		local box = seenBox(model)
 		local direction = Vector3.new(math.sin(angle), 0.16, -math.cos(angle)).Unit
-		local view = CFrame.lookAt(box.Position + direction, box.Position)
-		local function extent(axis)
-			return (math.abs(axis:Dot(box.RightVector)) * size.X + math.abs(axis:Dot(box.UpVector)) * size.Y
-				+ math.abs(axis:Dot(box.LookVector)) * size.Z) / 2
-		end
+		-- x across the picture, y up it, z towards the camera
+		local facing = CFrame.lookAt(box.Position, box.Position - direction)
 		local aspect = math.max(0.1, viewport.AbsoluteSize.X / viewport.AbsoluteSize.Y)
 		local slope = math.tan(math.rad(camera.FieldOfView / 2))
-		local distance = math.max(extent(view.RightVector) / aspect, extent(view.UpVector)) / slope * 1.12
-			+ extent(direction)
-		camera.CFrame = CFrame.lookAt(box.Position + direction * distance, box.Position)
+		local distance = 1
+		for _, part in model:GetDescendants() do
+			if part:IsA("BasePart") and part.Transparency < 0.98 then
+				local half = part.Size / 2
+				for x = -1, 1, 2 do
+					for y = -1, 1, 2 do
+						for z = -1, 1, 2 do
+							local p = facing:PointToObjectSpace(part.CFrame * Vector3.new(half.X * x, half.Y * y, half.Z * z))
+							distance = math.max(distance, p.Z + math.abs(p.Y) / slope, p.Z + math.abs(p.X) / (slope * aspect))
+						end
+					end
+				end
+			end
+		end
+		camera.CFrame = CFrame.lookAt(box.Position + direction * distance * 1.08, box.Position)
 	end
 
 	turn.Activated:Connect(function()
@@ -593,7 +649,9 @@ function ShopLooks.new(shop, list, notify, top, tap)
 	local categories = { { "Outfit", "Outfits" }, { "Defenders", "Defenders" }, { "Cape", "Capes" }, { "Aura", "Glows" } }
 	for i, info in categories do
 		local filter = button({ Size = UDim2.new(1 / #categories, -7, 1, 0), Text = info[2], LayoutOrder = i, ZIndex = 22, Parent = filters })
-		Ui.evenText(filter)
+		-- (little padding: beside the preview the four are narrow, and "Defenders" came out at 10 px on a phone)
+		Ui.make("UITextSizeConstraint", { MaxTextSize = 20, Parent = filter })
+		Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 2), Parent = filter })
 		filterButtons[info[1]] = filter
 		filter.Activated:Connect(function()
 			category = info[1]
@@ -627,6 +685,13 @@ function ShopLooks.new(shop, list, notify, top, tap)
 			end
 			panel.Visible = true
 			filters.Visible = kind == "Skins"
+			-- (phones, the Shop's skins: the preview also takes the height of the category row, which stands over the
+			-- list only: 308 high instead of 236, so the outfit is about twice as tall as it was)
+			local beside = Ui.isTouch and kind == "Skins"
+			panel.Position = UDim2.fromOffset(16, beside and top or contentTop)
+			panel.Size = UDim2.new(0.42, -8, 1, -(beside and top or contentTop) - 12)
+			filters.Position = beside and UDim2.new(0.42, 16, 0, top) or UDim2.fromOffset(16, top)
+			filters.Size = beside and UDim2.new(0.58, -32, 0, tap) or UDim2.new(1, -32, 0, tap)
 			list.Size = UDim2.new(0.58, -32, 1, -contentTop - 12)
 			list.Position = UDim2.new(0.42, 16, 0, contentTop)
 			list.CanvasPosition = Vector2.zero

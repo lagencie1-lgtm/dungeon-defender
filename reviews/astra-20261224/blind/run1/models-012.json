@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "BBDIA",
+    "seen": "Wind-blowing wooden totem tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The smaller face beneath the main head disappears behind the curling wind ribbon at phone size.",
+     "The projecting cheeks and ears form blocky masses in both side views.",
+     "The weather vane's little cups and leaf overlap into a cluttered silhouette from the sides."
+    ]
+   },
+   {
+    "code": "5A6PN",
+    "seen": "Red-roofed guardhouse with flag",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The broad cream rear wall has extremely faint plank detail and looks unfinished beside the roof.",
+     "The tiny bell overlaps the door frame and roof bracket.",
+     "The flag looks like a short red lump in the first side view."
+    ]
+   },
+   {
+    "code": "UQU4A",
+    "seen": "Pink crystal heart shrine",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The central heart blends into the pale pink ornaments behind it at phone size.",
+     "The tall crystal blades overlap into a jagged, crowded mass in both side views.",
+     "The rear snowflake emblem is visibly blurrier and less defined than the front emblem."
+    ]
+   },
+   {
+    "code": "6KOSF",
+    "seen": "Spiked wooden barricade",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The branching red markings across the pale logs compete with the red spikes.",
+     "The front spikes obscure much of the central gold shield.",
+     "The exposed log ends in both side views look like flat, nearly identical concentric circles."
+    ]
+   },
+   {
+    "code": "0293Z",
+    "seen": "Purple stone magic portal",
+    "shape": 5,
+    "paint": 3,
+    "colour": 2,
+    "read": 7,
+    "overall": 3,
+    "flaws": [
+     "The entire opening is a flat, glaring magenta shape with no visible internal detail.",
+     "The arch stones have a coarse, repetitive, mottled texture that obscures their individual forms.",
+     "Bright rectangular magenta slivers poke through the upper stones, particularly in the side views."
+    ]
+   },
+   {
+    "code": "AHA51",
+    "seen": "Hanging beehives with giant bees",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The two smaller hives overlap the main hive almost completely in the rightmost view.",
+     "The bees' legs and feelers merge into dark tangles against the hive openings at phone size.",
+     "The pale hive ridges and rope bindings lose definition in the brightest highlights."
+    ]
+   }
+  ]
+ }
+}

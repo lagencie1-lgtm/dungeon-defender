@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "M8ST9",
+    "seen": "Stone bridge with glowing corner posts",
+    "shape": 6,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The dark red masonry blends into the surrounding ground, leaving the lights as the strongest visible shapes.",
+     "The long walls have conspicuously repetitive, mottled stone textures.",
+     "The deck looks blurry and flat, with thin dark lines across the paving in the rear view."
+    ]
+   },
+   {
+    "code": "9XOW3",
+    "seen": "War drum with a red flag",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The drumsticks merge into the pale drumhead at phone size.",
+     "The wooden legs and drum body run together in the side views.",
+     "The red flag almost disappears when viewed edge-on."
+    ]
+   },
+   {
+    "code": "NBW4H",
+    "seen": "Tabby kitten wearing a leafy cape",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 8,
+    "flaws": [
+     "At phone size the face, flower and striped fur collapse into a tiny brown and cream cluster.",
+     "The overlapping pointed leaves and fur create a busy, ragged outline across the back.",
+     "The whiskers look thin and broken in the side views."
+    ]
+   },
+   {
+    "code": "VFOX4",
+    "seen": "Red dragon-mouthed cannon",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The bright orange glow fills the muzzle and flattens the apparent depth of the barrel.",
+     "The red barrel, wooden mounting and reddish stone base blend together at phone size.",
+     "The dragon's eyes are shallow slits that disappear in the gameplay view."
+    ]
+   },
+   {
+    "code": "0WQX1",
+    "seen": "Castle gatehouse with glowing crystal",
+    "shape": 4,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The blue roof has large triangular gaps and overlapping, uneven panels visible from multiple sides.",
+     "Dark diagonal beams cut across the glowing crystal in irregular bands.",
+     "The side and rear walls have broad, nearly featureless pinkish stone surfaces with indistinct block edges."
+    ]
+   },
+   {
+    "code": "5HQ26",
+    "seen": "Hanging beehive with a bee",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The thick upright post obscures much of the hive in the first side view.",
+     "The bee merges into the hive's yellow and cream bands at phone size.",
+     "The rope around the top of the post forms a bulky, uneven knot with indistinct individual strands."
+    ]
+   }
+  ]
+ }
+}

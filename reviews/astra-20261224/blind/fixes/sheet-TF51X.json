@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_suncrest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered, hollow oval cuff with even bevelled gold rims and a raised sun emblem. Paint ivory panels with broad cool shadows, crisp gold borders and a pearl centre.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_cuisse_suncrest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build an open thigh shell that narrows towards the knee, with an angled lower edge and two clean overlapping side plates. Fit a separate leather belt and paint both sun centres pearl white against amber rays.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_greave_suncrest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a hollow shin guard with a raised front ridge, a flared knee edge and a pronounced taper towards the ankle. Fit the belt and lower trim to the contour, then paint distinct ivory side plates with narrow warm shadows.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

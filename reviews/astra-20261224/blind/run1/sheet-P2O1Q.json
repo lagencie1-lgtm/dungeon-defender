@@ -1,0 +1,109 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Pair of fur-lined leather boots",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The dark soles and heels nearly disappear into the brown background at phone size.",
+     "The overlapping inner edges of the boots merge into one dark patch."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden clover charm with red cord",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The thin red loop becomes difficult to see at phone size.",
+     "The scalloped wooden outline and pale clover resemble two overlapping flowers at small size.",
+     "The lower wooden lobes blend into the background."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Blue steel and gold breastplate",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The small brown side straps and buckles run together at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Gold crown with red jewels",
+    "shape": 10,
+    "paint": 9,
+    "colour": 10,
+    "read": 10,
+    "overall": 10,
+    "flaws": []
+   },
+   {
+    "number": 5,
+    "seen": "Short sword with gold crossguard",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The broad central blade face has soft, cloudy streaks beside the crisp bevels.",
+     "The brown grip loses its outline against the background at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Pair of armoured leg guards",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping gold knee plates merge into a single horizontal mass at phone size.",
+     "The numerous small buckles break up the outlines of the shins.",
+     "The slim ankles and pointed feet are difficult to distinguish at small size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Steel knight helmet with gold trim",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The two narrow ventilation slots on the left cheek become indistinct at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Brown hood with gold clasp",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The right side and lower folds of the hood blend into the brown background.",
+     "The softly shaded tan interior looks like a solid faceted surface inside the opening.",
+     "The dark teal edging becomes barely visible at phone size."
+    ]
+   }
+  ]
+ }
+}

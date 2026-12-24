@@ -71,13 +71,21 @@ local function gearPreview(player, slotId, id, outfitId)
 	end
 	if outfitId or slotId == "Swords" then
 		local angle = hero == "Engineer" or hero == "Swordmaster"
-		local right = CFrame.Angles(math.rad(angle and 72 or -5), 0, math.rad(-14))
-		local left = CFrame.Angles(math.rad(angle and 67 or 0), 0, math.rad(14))
+		local right = CFrame.Angles(math.rad(hero == "RuneMage" and 84 or angle and 72 or -5), 0, math.rad(-14))
+		local left = CFrame.Angles(math.rad(hero == "BeastHunter" and 84 or angle and 67 or 0), 0, math.rad(14))
 		body("RightHand", V(0.51, 0.63, 0.52), 1.41, 2.05, -0.29, wood, right)
-		body("LeftHand", V(0.51, 0.63, 0.52), -1.39, 2.03, -0.08, wood, left)
+		-- (the hunter's bow arm is held forward: beside the body the bow hid behind the arm)
+		local bow = hero == "BeastHunter" and outfitId ~= nil
+		body("LeftHand", V(0.51, 0.63, 0.52), -1.39, bow and 2.53 or 2.03, bow and -1.03 or -0.08, wood, left)
+		for _, side in { "Right", "Left" } do   -- (the weapon goes through the wooden fist, not under it: HeroMoves.Grip)
+			local grip = Instance.new("Attachment")
+			grip.Name = side .. "GripAttachment"
+			grip.Parent = model:FindFirstChild(side .. "Hand")
+		end
 		if outfitId then
 			body("RightArm", V(0.65, 1.13, 0.75), 1.35, 2.85, -0.1, cloth, CFrame.Angles(0, 0, math.rad(9)))
-			body("LeftArm", V(0.65, 1.13, 0.75), -1.35, 2.85, 0, cloth, CFrame.Angles(0, 0, math.rad(-9)))
+			body("LeftArm", V(0.65, 1.13, 0.75), -1.35, bow and 3.04 or 2.85, bow and -0.43 or 0, cloth,
+				CFrame.Angles(bow and math.rad(50) or 0, 0, math.rad(-9)))
 		end
 	end
 	HeroService.RenderAppearance(model)

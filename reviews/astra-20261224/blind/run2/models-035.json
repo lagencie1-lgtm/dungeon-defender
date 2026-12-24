@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "DR9HZ",
+    "seen": "Lightning tower with purple crystal ball",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The copper bands, ropes and gears overlap into a cluttered mass around the back.",
+     "The yellow striped fabric on the back looks wedged diagonally through the metalwork.",
+     "The purple ball has cloudy, indistinct patches and a nearly white upper edge."
+    ]
+   },
+   {
+    "code": "GBRPI",
+    "seen": "Twisted dead tree",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 8,
+    "overall": 5,
+    "flaws": [
+     "The trunk bark stretches into long, blurry diagonal streaks.",
+     "The roots merge into a broad, flat polygonal skirt with conspicuously straight edges.",
+     "The upper branches narrow abruptly into angular needles, with several awkward crossings."
+    ]
+   },
+   {
+    "code": "I7FAP",
+    "seen": "Rope-bound wooden spike barricade",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rope bindings have harsh, almost white highlights that obscure individual strands.",
+     "The horizontal logs and upright stakes share nearly identical orange-brown tones.",
+     "The end views are crowded with overlapping spikes and rope coils."
+    ]
+   },
+   {
+    "code": "C7TG4",
+    "seen": "Lightning tower with copper antenna",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The small copper ball and thin antenna are barely distinguishable at phone size.",
+     "The lightning emblem has soft, uneven edges and limited contrast against the orange panel.",
+     "The green and cream stripes on the side have blurry, uneven boundaries."
+    ]
+   },
+   {
+    "code": "JXNAR",
+    "seen": "Golden hooded warrior with sword",
+    "shape": 5,
+    "paint": 6,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The chest pendant visibly floats away from the torso in the side view.",
+     "The oversized cylindrical forearm guards dominate the arms and crowd the waist.",
+     "The hood, tunic, trousers and boots blend into one bright orange-gold mass at phone size."
+    ]
+   },
+   {
+    "code": "HIRQI",
+    "seen": "Red-roofed blacksmith workshop",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The roof tiles have broad, nearly flat red surfaces with little painted detail.",
+     "The rear gable has thin stray dangling pieces visible against the open space.",
+     "The anvil and surrounding tools blend into the workshop interior from the front."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "GRK9U",
+    "seen": "Broken purple stone platform",
+    "shape": 3,
+    "paint": 4,
+    "colour": 3,
+    "read": 3,
+    "overall": 3,
+    "flaws": [
+     "Outer stones overlap unevenly, leaving dark triangular gaps around the centre.",
+     "The centre and rim share a murky purple texture that obscures their boundaries.",
+     "The isolated cyan spike looks like a flat, unpainted triangle."
+    ]
+   },
+   {
+    "code": "PWXEV",
+    "seen": "Purple crystal magic platform",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The centre disc has a broad, blurry lavender patch.",
+     "Several small crystals merge into indistinct blue-purple clumps along the front rim."
+    ]
+   },
+   {
+    "code": "UVZUK",
+    "seen": "Moss-covered ruined stone gateway",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The moss on the lintel forms thick, rounded lumps with conspicuous repeated ridges.",
+     "Small green blobs protrude through the underside of the lintel.",
+     "The pillar faces have soft, repetitive masonry textures with little definition between individual stones."
+    ]
+   },
+   {
+    "code": "TTNF9",
+    "seen": "Ruined purple crystal brick wall",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The tall cyan spikes are featureless triangular wedges beside the painted violet crystals.",
+     "The wall and scattered rubble blend together in nearly identical purple tones.",
+     "Several bricks along the broken upper edge have blunt, perfectly horizontal ends."
+    ]
+   },
+   {
+    "code": "V9FSL",
+    "seen": "Wooden coal bin with shovel",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The shovel blade is almost entirely concealed, leaving a conspicuous T-shaped stick.",
+     "The coal pieces are unusually round and similar in size.",
+     "At phone scale the coal and shovel collapse into a tiny dark mound with an orange stroke."
+    ]
+   },
+   {
+    "code": "3PV3E",
+    "seen": "Stone staircase with glowing lantern",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The broad red stone faces show conspicuously repeated diagonal rock patterns.",
+     "The side facing away from the parapet has thin vertical seams running the full height of individual steps.",
+     "The lantern is a featureless, intensely saturated yellow cube."
+    ]
+   }
+  ]
+ }
+}

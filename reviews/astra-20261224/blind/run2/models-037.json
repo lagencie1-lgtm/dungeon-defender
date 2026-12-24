@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "RLQN0",
+    "seen": "Smiling green slime pet",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "A broad grey-white streak covers much of the first side, running from the crest to the base.",
+     "Bright white highlights obscure the green surface across the upper back.",
+     "The opposite side has deep, uneven vertical folds beneath the crest."
+    ]
+   },
+   {
+    "code": "LMTYE",
+    "seen": "Low leafy bush with red berries",
+    "shape": 5,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The foliage forms angular, rock-like lumps with conspicuously straight edges.",
+     "Large painted leaves blur together across the central mound, especially on the back.",
+     "The lower clumps merge into dark, indistinct masses where they meet."
+    ]
+   },
+   {
+    "code": "LRK6T",
+    "seen": "Flaming fortress wall with banner",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear banner is a flat, featureless red rectangle with a blunt bottom edge.",
+     "The orange chains and banner trim lose contrast against the reddish masonry.",
+     "The upper battlements have uneven, softened corners."
+    ]
+   },
+   {
+    "code": "30GKW",
+    "seen": "Armoured straw training dummy",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The helmet's front has scattered dark pits and irregular grey blotches.",
+     "The straw fringe beneath the torso has several thick, blunt, uneven spikes."
+    ]
+   },
+   {
+    "code": "NYFPN",
+    "seen": "Horned purple winged lightning beast",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The face becomes difficult to distinguish among the horns, crest and gold trim at phone size.",
+     "In profile the wings collapse into narrow strips against the arms and torso."
+    ]
+   },
+   {
+    "code": "FGN6O",
+    "seen": "Green goblin in brown leather",
+    "shape": 8,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The back of the head has conspicuous angular dents and raised facets.",
+     "The brown tunic and boots have broad, blurry shading with little painted definition.",
+     "The fingers merge into thick, uneven prongs, especially in the side views."
+    ]
+   }
+  ]
+ }
+}

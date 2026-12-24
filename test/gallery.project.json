@@ -1,0 +1,21 @@
+{
+  "name": "htd-film-pc-hq-gallery",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "../src/shared" },
+      "GalleryCue": { "$className": "RemoteEvent" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "../src/server" },
+      "Gallery": { "$path": "gallery/Gallery.server.luau" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "../src/client" },
+        "GalleryClient": { "$path": "gallery/Gallery.client.luau" }
+      }
+    },
+    "MaterialService": { "$path": "../src/materials" }
+  }
+}

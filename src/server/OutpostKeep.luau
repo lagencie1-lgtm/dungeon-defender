@@ -288,7 +288,7 @@ function Keep.Build(hub, c, ctx)
 			if not ArtService.WaitModel("keep_ring", 40) then
 				return
 			end
-			local look = ctx.placeModel(hub, "keep_ring", CFrame.new(ringAt), 0.3)
+			local look = ctx.placeModel(hub, "keep_ring", CFrame.new(ringAt), 0.43)
 			if not look then
 				return
 			end

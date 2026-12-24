@@ -1,0 +1,110 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Triple-barrel wooden defence tower",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The three barrel mouths crowd together at phone size.",
+     "The rear support blends into the central wooden post."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Sword with blue slash trails",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower blue trail visually merges with the sword tip at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Smiling wolf with paw medallion",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The cheek fur breaks into numerous tiny spikes at phone size.",
+     "The paw emblem becomes indistinct in the small version."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Golden wrench on wooden button",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower handle has little tonal separation from the orange-brown wood."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Leather backpack with rolled blanket",
+    "shape": 8,
+    "paint": 9,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The lower pockets and straps merge into a dark brown mass at phone size.",
+     "The right shoulder strap blends into the side pocket."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Open book with paw print",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The right page has a broad pale patch with little definition.",
+     "The paw print loses separation between its toes at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Crossed swords on red banner",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The gold shield outline merges with the crossed blades at phone size.",
+     "The sword guards overlap the lower shield border, cluttering the emblem."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Crowned sword and golden laurels",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The crown jewels become tiny red flecks at phone size.",
+     "The individual laurel leaves merge into gold curves in the small version.",
+     "The bottom scrollwork competes with the central sword for attention."
+    ]
+   }
+  ]
+ }
+}

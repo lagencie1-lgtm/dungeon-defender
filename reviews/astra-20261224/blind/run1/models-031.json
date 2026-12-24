@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "GODRN",
+    "seen": "Snow-covered gingerbread crossbow tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "From the front, the bow, snow and central housing merge into a bulky roof-like shape.",
+     "The rear crank and surrounding wooden components overlap in a confusing cluster.",
+     "The garland, presents and icing around the base dissolve into speckles at phone size."
+    ]
+   },
+   {
+    "code": "GEASI",
+    "seen": "Little winged fire imp",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The back, shoulders and arms are nearly identical reds, with little separation between forms.",
+     "The fingers and toes have blunt, uneven contours and indistinct joints.",
+     "The belly's yellow cracks have soft, blurry edges against the surrounding orange."
+    ]
+   },
+   {
+    "code": "656CD",
+    "seen": "Blue crystal in scrap-metal tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The striped front cloth has ragged, indistinct edges where it meets the metalwork.",
+     "The small gears, rivets and overlapping plates on the back crowd together.",
+     "The orange metal rim and wooden supports lose much of their material distinction at phone size."
+    ]
+   },
+   {
+    "code": "831GZ",
+    "seen": "Tree-stump cottage with rooftop egg nest",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear trunk is a broad, smooth brown patch with very little bark definition.",
+     "The brightest yellow thatch and nest strands blend together along the roofline.",
+     "The pale egg tops lose some of their contours in the bright highlights."
+    ]
+   },
+   {
+    "code": "66Y2W",
+    "seen": "Scrap-metal mound with lightning emblem",
+    "shape": 5,
+    "paint": 7,
+    "colour": 6,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The squat conical silhouette resembles a capped rock pile, with no distinct weapon or projecting mechanism.",
+     "The irregular orange cap has a lumpy, dented outline and an uneven dark gap around its bottom.",
+     "At phone size the orange plates, wooden braces and striped panels merge into one mass, leaving only the front lightning symbol recognizable."
+    ]
+   },
+   {
+    "code": "Q6XUN",
+    "seen": "Snow-topped stone ice crystal tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The snow around the crystal forms uneven rounded blobs with very bright, flattened highlights.",
+     "The pale blue snowflake on the rear banner has weak contrast against the cream fabric."
+    ]
+   }
+  ]
+ }
+}

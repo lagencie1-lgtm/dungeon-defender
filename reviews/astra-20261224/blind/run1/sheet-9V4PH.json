@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver and blue ice bow",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "Two nearly parallel white strings make the bow look double-strung.",
+     "The upper and lower curled tips have uneven, knobbly contours.",
+     "The rightmost side view has a large pale, flat-looking bulge beside the grip."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Ice staff with crystal orb",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The white orb blends into the surrounding silver prongs at the top.",
+     "The side views compress the head into a crowded cluster of overlapping spikes.",
+     "The small dark emblem beneath the orb is indistinct."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad ice sword with slotted blade",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The long rectangular opening makes the blade look like two separate rails at small size.",
+     "The blade tip has a broad, nearly blank white face in the side view.",
+     "The snowflake near the tip looks faint and fuzzy."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight silver ice longsword",
+    "shape": 9,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The long central blade highlights are pale and low-contrast.",
+     "The snowflake on the guard is small and indistinct.",
+     "The side views show an uneven, bulky transition between the guard and blade."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved ice dagger",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The inner blade has long, faint streaks with soft, uneven edges.",
+     "The second view loses most of the blade detail in a broad white highlight.",
+     "The pommel looks crooked and abruptly faceted beneath the curved grip."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Ice-themed adjustable wrench",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The inside edges of the wrench jaws are uneven and lumpy.",
+     "The adjustment wheel has blurry, crowded dark grooves.",
+     "The pale side faces of the wrench head have large patches with little painted definition."
+    ]
+   }
+  ]
+ }
+}

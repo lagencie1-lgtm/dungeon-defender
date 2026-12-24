@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_brambleguard",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Round the rectangular cross-section into a tapered forearm oval and rebuild the pinched rim as an even raised leather binding. Paint broad dark olive side panels with crisp seams, brighten the front leaf and separate the pale leather laces from a dark backing.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "gear_cuisse_brambleguard",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Remove the solid top, add a thin inner wall and reshape the body into a slightly tapered oval with a smooth belt profile. Remove redundant side vines and leaves, retain one bold gold leaf motif and paint a bright brass buckle against dark leather.",
+    "expected": 7.5,
+    "effort": "L"
+   }
+  ]
+ }
+}

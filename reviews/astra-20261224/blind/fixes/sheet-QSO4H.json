@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bow",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Remove both strings and add one taut string between matching, tapered recurve tips. Repaint the washed-out upper limb with warm wood grain and a narrow edge highlight.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_staff",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a gently twisted, evenly tapered shaft with clean gold bands and three slender, separated gold prongs holding a large faceted crystal. Paint distinct pale blue, lavender and white crystal planes with small bright highlights and deep gold recesses.",
+    "expected": 8.5,
+    "effort": "L"
+   },
+   {
+    "id": "gear_sword_twin",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a curved blade with a consistent spine, a single bevel and a tip that tapers in both dimensions, then add a compact guard and evenly wrapped grip. Paint crisp cool steel planes and a bright cutting edge without the white bump or blurry shading.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_wrench",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a chunky open-ended head with balanced jaws, parallel inner gripping faces, a clean throat and broad bevels. Paint the head in cool gunmetal with silver edge highlights and give the warm leather grip distinct overlapping wraps.",
+    "expected": 8.5,
+    "effort": "M"
+   }
+  ]
+ }
+}

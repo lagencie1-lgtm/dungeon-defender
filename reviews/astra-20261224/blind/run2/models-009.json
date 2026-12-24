@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "MVIM6",
+    "seen": "Purple stone stairs with glowing cubes",
+    "shape": 4,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The tall end is a nearly featureless rectangular slab from behind.",
+     "The stone pattern is blurry and stretched across the large side walls.",
+     "The bright cyan cubes look like plain blocks attached to the dark purple masonry."
+    ]
+   },
+   {
+    "code": "OU0J5",
+    "seen": "Blue and violet crystal cluster",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The purple rock base has soft, lumpy forms with indistinct edges.",
+     "Several large blue crystal faces have cloudy gradients that obscure their facets.",
+     "The smaller crystals overlap into a crowded mass in the side views."
+    ]
+   },
+   {
+    "code": "JQZIS",
+    "seen": "Weathered stone archway",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The pillar faces have blurry, busy brickwork with uneven dark seams.",
+     "The arch and pillars share nearly identical beige-grey values, flattening the decorative stonework.",
+     "The scattered rubble beneath the arch looks like isolated little specks at small size."
+    ]
+   },
+   {
+    "code": "I9GRR",
+    "seen": "Christmas-themed lightning tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The striped pole and orange prongs collapse into a thin, ambiguous spike from either side.",
+     "The purple lightning bolt has little contrast against the blue roof at phone size.",
+     "The presents, grass, snow and coloured bulbs crowd the lower silhouette."
+    ]
+   },
+   {
+    "code": "VATTB",
+    "seen": "Ice tower with floating crystal orb",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The pale orbital rings disappear against the bright central crystal in places.",
+     "The side views compress the crown into overlapping blue shards and white curls.",
+     "The snowflake on the front banner becomes barely distinguishable at phone size."
+    ]
+   },
+   {
+    "code": "IIW7K",
+    "seen": "Thorny seed pod catapult tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The large throwing cup looks like a bowl of fruit from the front and rear.",
+     "The small side cup overlaps the central mechanism in the side view.",
+     "The green pods, trailing vine and leaf clusters merge into busy yellow-green patches at phone size."
+    ]
+   }
+  ]
+ }
+}

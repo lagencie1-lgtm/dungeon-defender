@@ -1,0 +1,112 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple magic lightning bolt",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The white highlight through the middle nearly disappears into the pale lavender bolt."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Speed boot with leaves",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The dark sole blends into the brown background at phone size.",
+     "The three detached speed streaks look like separate cream-coloured spikes.",
+     "The buckle and leather straps merge into a brown patch at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Flaming meteor",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower-right rock facets merge into a dark brown mass at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Rope catching net",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The upper-right mesh openings are cramped and irregular.",
+     "The brown outer hoop nearly disappears against the background at phone size.",
+     "The phone-size example is cut off at the right edge."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Purple magical energy vortex",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping inner rings become a jumble of bright lines at phone size.",
+     "The white centre overwhelms the thin golden star rays.",
+     "The lower outer rim has several uneven pointed protrusions."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden gear with lightning bolt",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The orange lower edge of the bolt loses contrast against the reddish wood at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Gold-tipped feathered arrow",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The slender brown shaft almost disappears against the background at phone size.",
+     "The feather and leaf cluster is much heavier visually than the arrowhead.",
+     "The gold tip and feather cluster appear disconnected at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Sword with green slash trail",
+    "shape": 8,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The broad blade has an abrupt angular shoulder near the tip.",
+     "The phone-size example is cut off at the right edge."
+    ]
+   }
+  ]
+ }
+}

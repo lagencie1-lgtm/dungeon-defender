@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "MXGDB",
+    "seen": "Green and gold hooded warrior",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The side-facing forearm is a large rectangular slab with a mostly blank olive surface.",
+     "The gold vines, straps and overlapping plates on the legs merge into a tangled pattern.",
+     "At phone size the hood, torso and limbs blend into one dark olive-brown mass."
+    ]
+   },
+   {
+    "code": "GPDIV",
+    "seen": "Red-roofed stone watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The front door sits above an uneven stone ledge with no visible steps, while the rear door has a full staircase.",
+     "Several ivy leaves on the walls merge into thick, indistinct green clumps.",
+     "The roof tiles have uneven, swollen lower edges between the gold ribs."
+    ]
+   },
+   {
+    "code": "B9BY5",
+    "seen": "Red-plumed armoured knight with sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The chainmail around the waist forms a dense, noisy band of oversized bright loops.",
+     "The knee straps and shin plates overlap in a jumble of small angular pieces.",
+     "The dark shoulder coverings have ragged, flattened tips, particularly in profile."
+    ]
+   },
+   {
+    "code": "NO95E",
+    "seen": "Purple stone arch with crystals",
+    "shape": 6,
+    "paint": 4,
+    "colour": 4,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The stone faces across both pillars and the arch have blurry, blotchy purple textures.",
+     "The pillars, capitals and curved stonework are nearly identical in colour and brightness.",
+     "The crystals along the top appear as thin, flat triangular spikes with little visible shading."
+    ]
+   },
+   {
+    "code": "QAZDJ",
+    "seen": "Moss-covered stone puppy",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The moss on the ears and back has soft, smeared edges against the sharply faceted stone.",
+     "A second paw-print medallion appears on the back of the collar.",
+     "At phone size the eyes, muzzle and collar become difficult to distinguish."
+    ]
+   },
+   {
+    "code": "2TLNM",
+    "seen": "Wooden watchtower with ladder",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof shingles, supporting beams and platform share very similar orange-brown tones.",
+     "The ladder's bottom ends extend unevenly over the stone foundation.",
+     "The vegetation around the base merges into a bright yellow-green fringe."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Ornate wooden bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The side view has broad, blurry bands of yellow and orange across both limbs.",
+     "The dark inner limb panels have scattered bright orange speckles.",
+     "The white string is unusually thick and visually dominates the finer bow details."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Crystal-tipped magic staff",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The crystal has an uneven, broken-looking outline in the front view.",
+     "Large flat white patches obscure the crystal facets and overlap the orange setting visually.",
+     "The twisted shaft becomes blurry and streaked on the side views."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad gold-trimmed sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade has muddy purple-brown streaks along both sides of the central silver panel.",
+     "The narrow views show irregular, stretched orange and grey patches down the blade.",
+     "The gold tip and blade edging merge into a busy cluster of angular highlights."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight double-edged sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade edges have irregular orange streaks that blend into the gold guard.",
+     "The rightmost view has a dark, mottled blade with little definition between its facets.",
+     "The central white highlight is much brighter than the surrounding blade and ends abruptly above the guard."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved fantasy dagger",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "Bright white spots interrupt the junction between blade and guard in several views.",
+     "The blade has broad, hazy grey-purple bands through its middle.",
+     "The guard and pommel lose their decorative definition in the narrow views."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Gear-decorated adjustable wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "A bright white circular spot interrupts the front jaw just above the gear.",
+     "The gear, head plate and surrounding trim are nearly the same orange-brown colour.",
+     "The narrow views of the wrench head have broad, blocky colour bands with little surface detail."
+    ]
+   }
+  ]
+ }
+}

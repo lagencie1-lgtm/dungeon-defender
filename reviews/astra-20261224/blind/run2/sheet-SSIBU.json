@@ -1,0 +1,118 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Wooden archer tower with blue banner",
+    "shape": 8,
+    "paint": 9,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The oversized blue banner competes with the tower for attention.",
+     "The archer's face and bow disappear into the dark window at phone size.",
+     "The banner pole overlaps the tower's right support."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden ballista with blue banner",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The brown bow, stock and supports blend together at phone size.",
+     "The blue banner obscures the front-right portion of the ballista.",
+     "The thin bowstring nearly disappears in the small icon."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Red triple-barrel cannon tower",
+    "shape": 8,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The upper barrel opening contains an irregular pale shape that obscures its hollow interior.",
+     "The three barrel rims crowd together at phone size.",
+     "The pale base stones have uneven, swollen outlines."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Black and gold twin ballista tower",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The two ballistas merge into a busy cluster of dark curves and gold fittings at phone size.",
+     "The red bolts are difficult to distinguish from the red weapon supports.",
+     "The numerous gold borders and rivets compete with the weapon silhouettes."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Ice crystal tower with purple banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The purple banner obscures the right side of the crystal base.",
+     "The smaller ice shards and pale stonework merge at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Wooden ballista with purple banner",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The purple banner dominates the small icon and covers the front-right support.",
+     "The wooden bow and central stock merge into one brown mass at phone size.",
+     "The thin bowstring is barely visible in the small icon."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Purple magic tower with pink orb",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The pink orb has cloudy, indistinct surface markings.",
+     "The bright pink bands and gold trim crowd the narrow upper tiers at phone size.",
+     "The foliage around the base forms an uneven scatter of tiny green flecks."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Pink-roofed stone watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The dark opening beneath the roof contains no clearly readable occupant or weapon.",
+     "The pink vines and flowers form irregular clumps against the lower stonework.",
+     "The roof shingles, gold ribs and hanging decorations merge together at phone size."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "NNF69",
+    "seen": "Wind-blowing wooden totem with weather vane",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The wind ribbon ends in a thick blunt slab behind the head in the first side view.",
+     "The lower wind curls meet in a pinched, tangled junction on the first side.",
+     "The white moustache and pale wind curl merge at phone size."
+    ]
+   },
+   {
+    "code": "A77IH",
+    "seen": "Jagged volcanic rock with glowing fissure",
+    "shape": 7,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The back has broad, blurry burgundy patches with little definition between rock planes.",
+     "The bright orange upper edge in the first side view looks smeared around the notch.",
+     "The lower outcrop blends into the main rock on the darker side."
+    ]
+   },
+   {
+    "code": "IMNHU",
+    "seen": "Root-covered log barricade with golden shield",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The thick twisting roots crowd together across both faces, obscuring the horizontal logs.",
+     "The roots, timber posts and central shield are very similar in colour and brightness at phone size.",
+     "The isolated little tree and rounded central mass give the wall a creature-like silhouette."
+    ]
+   },
+   {
+    "code": "HIRQI",
+    "seen": "Red-roofed blacksmith workshop with anvil",
+    "shape": 7,
+    "paint": 6,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "Thin disconnected-looking slivers hang beneath the rear roof peak.",
+     "The roof tiles have uneven, swollen edges and several awkward overlaps near the chimney.",
+     "The broad brown side panels look flat and nearly untextured beside the painted stonework."
+    ]
+   },
+   {
+    "code": "LV6IK",
+    "seen": "Round stone watchtower with orange roof",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The rear staircase ends directly against a solid stone wall.",
+     "Several roof ribs have knobbly protrusions and irregular joins along the eaves.",
+     "The gold front emblem almost disappears against the bright stone at phone size."
+    ]
+   },
+   {
+    "code": "YKB3A",
+    "seen": "Armoured orc chieftain with spiked club",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The helmet brim casts the eyes into a narrow dark strip, obscuring the expression.",
+     "The overlapping pale fur tufts across the back form conspicuously repetitive rows."
+    ]
+   }
+  ]
+ }
+}

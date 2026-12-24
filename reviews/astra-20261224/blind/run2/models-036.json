@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "3PFFR",
+    "seen": "Purple stone wall with crystal spikes",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The spikes are thin, uneven triangular slivers with abrupt flat edges.",
+     "Some spikes are solid cyan while others have a noisy pink and blue texture.",
+     "The purple stone faces have blurry, repetitive mottling that obscures the block edges."
+    ]
+   },
+   {
+    "code": "0WQX1",
+    "seen": "Blue-roofed magical gate tower",
+    "shape": 4,
+    "paint": 5,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "Large triangular gaps interrupt the blue roof on several sides.",
+     "The pink light overwhelms the central crystal and obscures its shape.",
+     "The broad side walls have faint, blurry stone courses and large blank patches."
+    ]
+   },
+   {
+    "code": "7BC22",
+    "seen": "Lightning rune stone with turquoise gem",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The lightning bolt becomes a narrow, crooked sliver on the side face.",
+     "The small grass clumps merge into a bright yellow-green fringe at phone size."
+    ]
+   },
+   {
+    "code": "GUU2E",
+    "seen": "Red-roofed pavilion with magical orb",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The low roof edge and thick posts obscure much of the orb from the sides.",
+     "The purple orb is barely distinguishable beneath the roof at phone size.",
+     "Several roof shingles have uneven, swollen lower edges."
+    ]
+   },
+   {
+    "code": "UQU4A",
+    "seen": "Pink crystal tower with heart",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The side views collapse the heart, ring and surrounding crystals into a crowded vertical cluster.",
+     "The pale pink heart blends into the ornament behind it at phone size.",
+     "The rear banner's red snowflake is noticeably blurred compared with the front emblem."
+    ]
+   },
+   {
+    "code": "SRBAB",
+    "seen": "Copper watchtower with gears and flag",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear stair leads directly into a bricked-up arch.",
+     "The orange roof, timber supports and copper railings merge together at phone size.",
+     "The lower metal panels have scattered orange blotches that compete with the rivets and gears."
+    ]
+   }
+  ]
+ }
+}

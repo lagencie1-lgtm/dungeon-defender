@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Glowing crystal on stone pedestal",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The bright diagonal flare obscures several crystal facets.",
+     "The gold ring merges with the crystal at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden archer tower",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The archer's weapon is difficult to identify.",
+     "The orange roof and timber supports blend together at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Wooden lookout tower with archer",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The dark diagonal braces merge into the shadows beneath the platform.",
+     "The roof tiles have soft, uneven edges.",
+     "The archer nearly disappears inside the dark upper opening at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Stone archer tower with flag",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The roof shingles look soft and indistinct along the lower edge.",
+     "The archer blends into the dark wooden balcony.",
+     "The ivy breaks up the outline of the stone base at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Stone tower with two archers",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The two archers and their bows crowd the narrow balcony opening.",
+     "The balcony banners, gold trim and ivy merge into a busy band at phone size.",
+     "The small stone blocks around the upper windows have soft, uneven outlines."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Purple lightning orb on obelisk",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The lightning across the orb blends into its bright purple surface at phone size.",
+     "The dark right face of the pedestal loses its facet detail at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Wooden catapult launching thorn balls",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The thorn balls resemble bundles of leaves at phone size.",
+     "The loose projectile merges with the lower right edge of the base.",
+     "The throwing arm and its supports are very similar in colour."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Purple dripping flower in barrel",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The green droplet nearly disappears at phone size.",
+     "The dark lower petals blend into the green calyx at the base of the flower."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "White and blue ornate bow",
+    "shape": 5,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The rightmost view has a broad, solid white slab spanning almost the entire bow.",
+     "Two parallel white strings are visible in the front and back views.",
+     "The gold trim around the central spiral looks uneven and patchy."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Crescent-headed magic staff",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The inner rim of the circular opening is jagged and lumpy.",
+     "The side views of the head have irregular white and brown protrusions.",
+     "The pale upper ornament has large washed-out patches with little visible detail."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad silver fantasy sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The broad blade faces have patchy grey streaks and uneven highlights.",
+     "The central blade groove becomes an irregular dark slit near the guard.",
+     "The side views of the guard have blocky, indistinct gold and white shapes."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight silver longsword",
+    "shape": 7,
+    "paint": 5,
+    "colour": 6,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The blade has conspicuous broken white and grey patches along its length.",
+     "The central groove is uneven and nearly disappears in places.",
+     "The pale guard and blade blend together around the hilt."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved silver scimitar",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has faint blotchy grey patches along the curved face.",
+     "The guard looks like two disconnected-looking thick plates in the first side view.",
+     "The pommel loses its crescent shape in the rightmost view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized adjustable wrench",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The outer edges of the large wrench jaw are visibly angular and chipped-looking.",
+     "The rightmost view has a bulky, uneven cluster of pale shapes around the head.",
+     "The white jaw faces have broad flat highlights and patchy grey shading."
+    ]
+   }
+  ]
+ }
+}

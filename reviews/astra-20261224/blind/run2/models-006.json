@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "Y2Z06",
+    "seen": "Glowing purple crystal cluster",
+    "shape": 5,
+    "paint": 2,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "Every crystal face is covered in repetitive, noisy pink and blue flecks that obscure the facets.",
+     "The front of the largest crystal has a conspicuous flat purple strip.",
+     "The dark rock base looks like several indistinct, wrinkled lumps fused together."
+    ]
+   },
+   {
+    "code": "K5SXZ",
+    "seen": "Triple dragon-headed cannon tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The three dragon mouths merge into a cluster of orange rings at phone size.",
+     "The red scales and gold fittings have very similar brightness across the barrels and body.",
+     "The rear chimney overlaps the upper barrel almost completely in the back view."
+    ]
+   },
+   {
+    "code": "1CXQY",
+    "seen": "Circular stone paving with moss",
+    "shape": 4,
+    "paint": 4,
+    "colour": 5,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "Large triangular gaps separate the central paving from the surrounding slabs.",
+     "Several outer slabs appear to overlap at uneven heights, leaving thin protruding edges.",
+     "The beige stone texture is blurry and streaked, especially across the central slab."
+    ]
+   },
+   {
+    "code": "GG81L",
+    "seen": "Red and gold fantasy mortar",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The glowing orange barrel interior blends into the gold rim at phone size.",
+     "The small gold decorations on the barrel lose their distinct shapes in the gameplay view."
+    ]
+   },
+   {
+    "code": "35SHB",
+    "seen": "Snow-covered Christmas watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof snow forms thick, uneven blobs with irregular holes across the front.",
+     "The brightest snow patches lose most of their surface detail.",
+     "The gifts, foliage and snow around the foot merge into a busy, irregular fringe at phone size."
+    ]
+   },
+   {
+    "code": "4OFCS",
+    "seen": "Broad leafy green tree",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The canopy consists of conspicuously separate, flattened oval clumps with dark outlines underneath.",
+     "The roots end in thin, sharp triangular points, especially in the side views.",
+     "The bark texture stretches into long blurry streaks where the trunk flares into the roots."
+    ]
+   }
+  ]
+ }
+}

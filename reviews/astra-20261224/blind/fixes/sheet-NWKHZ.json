@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_wrench_riftkeeper",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "",
+    "steps": "Keep the wrapped grip and rune panel, but replace the jaws and circular bolt with a broad, symmetrical crescent blade with tapered tips, a continuous inner curve and bevelled cutting edges. Remove the white protrusions and set a faceted violet diamond at the blade's base, keeping the side profile slim and pointed.",
+    "expected": 7.5,
+    "effort": "M"
+   }
+  ]
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden crescent moon pendant",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The central white jewel has a large flat grey patch and jagged highlights.",
+     "Both side views show thin white fragments around the projecting jewel.",
+     "The gold crescent and surrounding scrollwork blend together on the back."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Blue chainmail boot",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The chainmail forms a noisy mass of irregular grey and white marks.",
+     "The sole has a wavy, uneven lower edge around the heel.",
+     "The pale top rim and interior blend into a nearly solid light oval."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Blue crescent arm guard",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The broad rectangular opening and nearly straight sides give it a box-like silhouette.",
+     "The blue side panels have long, uneven vertical streaks and angular patches.",
+     "The front jewel has a ragged white projection in profile."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Blue and silver tiara",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The central ornament becomes a thin, jagged white spike in profile.",
+     "The rear faces of the tall points are flat and almost featureless.",
+     "The small front jewels and overlapping silver arcs merge into a bright cluster."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Layered blue plate waist armour",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The short cylindrical silhouette makes the body placement difficult to identify.",
+     "The narrow dark strips between plates are cluttered with speckled marks.",
+     "The side plates have uneven, pinched edges where the bands meet."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Buckled chainmail leg guard",
+    "shape": 5,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The large crescent-shaped side fittings bulge irregularly away from the narrow central strap.",
+     "The dense chainmail pattern dominates the front and back with harsh white flecks.",
+     "The top appears capped by a broad, nearly featureless cream surface."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Blue and silver chainmail tunic",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The chainmail across the chest and skirt becomes a dense grey speckle at small size.",
+     "The front medallion has a nearly blank white centre.",
+     "The dark inner sleeve panels have broad, flat patches compared with the surrounding mail."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Fragmented blue chainmail armour piece",
+    "shape": 1,
+    "paint": 2,
+    "colour": 4,
+    "read": 1,
+    "overall": 1,
+    "flaws": [
+     "The first side view shows a dark hollow shell surrounded by detached floating shards.",
+     "The front and back views end in narrow, abruptly cut vertical edges.",
+     "The chainmail on the upper section is stretched into large blurry grey ridges."
+    ]
+   }
+  ]
+ }
+}

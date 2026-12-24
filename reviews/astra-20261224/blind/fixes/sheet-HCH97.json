@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_moonstone",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Round and taper the rectangular shell, regularise the silver bands and replace the jagged jewel projection with a clean bevelled gem. Repaint the blue panels with broad smooth shading and a controlled highlight around the crescent.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "gear_cuisse_moonstone",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Lengthen the cuff into a tapered thigh guard, stagger the lower plate edges and straighten the pinched side joins. Paint the gaps as continuous dark blue recesses and give the pale trim stronger separation from the plates.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "gear_greave_moonstone",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build an open, calf-shaped guard with a narrower ankle, raised front shin plate, bevelled rims and a fitted strap with small symmetrical crescent mounts. Paint simplified low-contrast mail on the exposed side and rear panels, reserving bright highlights for the trim and buckle.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

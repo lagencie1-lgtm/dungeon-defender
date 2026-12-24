@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "VHYUD",
+    "seen": "Striped sailing ship with boarding ramp",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The large sail is almost solid orange from the first end view, losing its distinctive stripes.",
+     "The gold railings, deck and ramp blend together in bright orange highlights.",
+     "The sail edges and stripe boundaries are ragged in several places."
+    ]
+   },
+   {
+    "code": "WDSQA",
+    "seen": "Spiked wooden barricade with shield",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The central shield, gears and wooden boards are nearly the same brown at phone size.",
+     "The striped panel along the bottom looks muddy and unevenly painted.",
+     "The exposed log ends in both side views have very flat concentric circles compared with the textured timber."
+    ]
+   },
+   {
+    "code": "3Y8YU",
+    "seen": "Red mounted crossbow turret",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the arrowhead and curled bow arms overlap into a crowded central knot.",
+     "At phone size the bolt disappears against the red bow, obscuring the weapon's firing direction.",
+     "The small yellow foliage around the stone base breaks into scattered bright flecks."
+    ]
+   },
+   {
+    "code": "YEBXC",
+    "seen": "Two purple flowers in a barrel",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The puckered yellow flower openings look like folded lips with dangling blobs.",
+     "From the first side view the larger flower almost completely hides the smaller one.",
+     "At phone size it reads as a decorative flowering planter with no clear attack feature."
+    ]
+   },
+   {
+    "code": "E86ZD",
+    "seen": "Tapered wooden tub with metal band",
+    "shape": 5,
+    "paint": 3,
+    "colour": 5,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The wooden sides have blurry, vertically stretched grain with dark smeared streaks.",
+     "The dark wooden top sits slightly proud of the orange rim like a separate flat disc.",
+     "The bottom metal band has a jagged polygonal outline and a blotchy grey texture."
+    ]
+   },
+   {
+    "code": "EPPSS",
+    "seen": "Crowned magical eye watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The pale green eye has little contrast against the green crystal and nearly disappears at phone size.",
+     "In the side views the smaller orbs overlap the gold framework and obscure the central crystal.",
+     "The bright gold crown and surrounding ornaments compete with the eye for attention."
+    ]
+   }
+  ]
+ }
+}

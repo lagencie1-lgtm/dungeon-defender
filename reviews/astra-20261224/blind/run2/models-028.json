@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "WLVIV",
+    "seen": "Festive twin crossbow tower",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The two crossbows overlap into a tangled red mass from the front.",
+     "The bow arms and gold end caps look thick and uneven from behind.",
+     "At phone size the weapons nearly disappear against the red platform and decorations."
+    ]
+   },
+   {
+    "code": "MBJBL",
+    "seen": "Triple-barrel furnace cannon",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The barrel interiors look shallow, with soft yellow patches instead of clearly defined bores.",
+     "The gold rims and glowing furnace vents blend together at phone size."
+    ]
+   },
+   {
+    "code": "GODRN",
+    "seen": "Snow-covered gingerbread ballista",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "From the front the snow-covered bow and central housing obscure most of the arrow.",
+     "The rear crank, ropes and ornaments crowd together around the narrow central support.",
+     "At phone size the broad snowy bow resembles a small roof."
+    ]
+   },
+   {
+    "code": "F6V78",
+    "seen": "Christmas candy-cane watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof snow forms an uneven bulging ridge, particularly at the gable ends.",
+     "The striped posts, garland and red roof compete for attention at phone size.",
+     "The ladder rails extend awkwardly below the lowest rung onto the stone footing."
+    ]
+   },
+   {
+    "code": "LV6IK",
+    "seen": "Golden-roofed stone watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The rear staircase ends directly against a blank stone wall.",
+     "The orange roof tiles and gold ribs lose separation in the bright highlights.",
+     "The small gold emblem above the front door blends into the pale masonry."
+    ]
+   },
+   {
+    "code": "0YER7",
+    "seen": "Ice crystal magic tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white crystal tips lose their facet detail against the bright snow beneath them.",
+     "The rear gold-bordered banner has a conspicuously blank, softly shaded centre.",
+     "The snow around the bottom rim forms large uneven blobs that obscure the stone blocks."
+    ]
+   }
+  ]
+ }
+}

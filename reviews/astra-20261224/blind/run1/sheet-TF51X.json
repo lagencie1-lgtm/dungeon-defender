@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver sun pendant",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The hanging loop has a pinched, uneven opening.",
+     "The silver rim has dark streaks along both narrow sides.",
+     "The engraved sun on the back has faint, uneven outlines."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Gold-trimmed white boot",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The underside of the upper gold cuff has a grey smudge on the second view.",
+     "The toe has a large washed-out highlight.",
+     "The rear ankle panel has soft, uneven edges."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Sun-emblem forearm guard",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The broad back and sides have stretched vertical streaks and large flat patches.",
+     "The upper rim is uneven and sharply flattened on the back.",
+     "The pale body blends into the orange trim on both sides."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Sun knight breastplate",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The shoulder rims have uneven, jagged inner edges in the side views.",
+     "The front belt buckle blends into the overlapping brown strap.",
+     "The inside of the arm openings has broad, blurry brown patches."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Golden sun crown",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The overlapping points merge into an orange mass in the side views.",
+     "The rear band has little colour separation from the crown points.",
+     "The small front jewel has an uneven, blurry white centre."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Belted cylindrical armour piece",
+    "shape": 5,
+    "paint": 7,
+    "colour": 7,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The solid flat gold top and straight barrel-shaped body make the armour piece look like a drum.",
+     "The side plates bulge into irregular overlapping folds.",
+     "The rear sun has an orange centre that merges with its rays."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Belted cylindrical armour piece",
+    "shape": 5,
+    "paint": 6,
+    "colour": 7,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The thick recessed top and cylindrical body resemble a decorated canister.",
+     "The upper rim dips and twists unevenly around the sides.",
+     "Dark reddish patches beneath the side rims obscure the plate shapes."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "White and gold shoulder guard",
+    "shape": 2,
+    "paint": 3,
+    "colour": 5,
+    "read": 4,
+    "overall": 2,
+    "flaws": [
+     "The second view has large gaps in the shell and thin detached-looking strips around the edges.",
+     "The lower corners end in jagged red and gold slivers.",
+     "The white outer shell has abrupt angular dents and a large blown-out highlight."
+    ]
+   }
+  ]
+ }
+}

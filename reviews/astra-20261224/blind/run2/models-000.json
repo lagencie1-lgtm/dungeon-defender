@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "E3CA1",
+    "seen": "Sword-raising hero statue with green cape",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The face, hair and armour share nearly identical pale highlights, obscuring the facial features.",
+     "The broad green cape has soft, blurry shading across its back folds.",
+     "The sword hand and gold guard merge into an indistinct cluster from the front."
+    ]
+   },
+   {
+    "code": "52XZM",
+    "seen": "Molten lava rock golem",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The shoulder plates and back rocks have broad, smooth gradients with little painted surface detail.",
+     "The intensely yellow lava washes out the finger shapes on both fists.",
+     "The dark rock plates around the hips and knees look rounded and lumpy."
+    ]
+   },
+   {
+    "code": "GVRT1",
+    "seen": "Baby owl with icy crown",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The feathers on the left-facing side are much darker than those on the opposite side, where pale highlights obscure several feather edges.",
+     "At gameplay size the blue crown and white facial feathers blend together."
+    ]
+   },
+   {
+    "code": "UAKUV",
+    "seen": "Stone tower with twin crossbows",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "In profile the two crossbows overlap into a tangled cluster of wooden arms, strings and bolts.",
+     "The pale upper battlements have nearly white highlights that obscure their surface detail.",
+     "At gameplay size the crossbows are harder to distinguish than the red banners."
+    ]
+   },
+   {
+    "code": "8K26Y",
+    "seen": "Four square stone paving slabs",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The stone pattern across the upper faces is blurry, with broad, smudged mortar lines.",
+     "The painted stone joints terminate abruptly at the straight slab edges.",
+     "The thin exposed sides have flat, streaky shading that contrasts with the chunky stones painted on top."
+    ]
+   },
+   {
+    "code": "MWPQD",
+    "seen": "Gold-trimmed armoured twin crossbow tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "In both side views the stacked red bolts and overlapping bow arms form a confusing mass.",
+     "The bright gold edging around every dark wall panel competes with the weapons for attention.",
+     "At gameplay size the red bolts blend into the gold crossbow mechanisms."
+    ]
+   }
+  ]
+ }
+}

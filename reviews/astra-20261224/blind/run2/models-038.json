@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "J5T6C",
+    "seen": "Snowy Christmas log barricade",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "Snow along the horizontal logs has ragged, uneven edges and several thin dangling streaks.",
+     "The exposed log ends on both sides are flat concentric circles with little wood detail.",
+     "The tiny presents and garland merge into a strip of coloured specks at phone size."
+    ]
+   },
+   {
+    "code": "9Z1XH",
+    "seen": "Purple lightning dragon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The tail tip looks like a blunt, flat orange stump in both side views.",
+     "The gold plates down the back bunch together unevenly around the neck and shoulders.",
+     "The purple thighs and forearms have soft, blotchy patches that obscure the scale shapes."
+    ]
+   },
+   {
+    "code": "TZTUB",
+    "seen": "Red-bearded blacksmith carrying a hammer",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The hammer head has muddy, indistinct patches across its broad metal faces.",
+     "The small metal tools at the hip merge into an irregular silver clump.",
+     "The back of the apron has a broad, blurry grey-brown patch below the belt."
+    ]
+   },
+   {
+    "code": "HV95F",
+    "seen": "Gold-banded wooden spike barricade",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The gold leaf decorations on the front are uneven and nearly disappear at phone size.",
+     "The upper horizontal log has a very bright orange streak along its length in the side views.",
+     "Several gold bands have irregular, bulging lower edges around the posts."
+    ]
+   },
+   {
+    "code": "WDSQA",
+    "seen": "Reinforced wooden barricade with gears",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The central round metal fitting and surrounding wood are nearly the same orange-brown at phone size.",
+     "The diagonal striped plate along the bottom has ragged corners and muddy, low-contrast stripes.",
+     "The exposed log ends are smooth, nearly identical orange discs with little grain detail."
+    ]
+   },
+   {
+    "code": "Y8ELN",
+    "seen": "Circular stone paving",
+    "shape": 5,
+    "paint": 4,
+    "colour": 3,
+    "read": 4,
+    "overall": 4,
+    "flaws": [
+     "The centre slab and surrounding stones leave conspicuous uneven triangular gaps.",
+     "The upper faces have blurry, mottled brown-grey patches with indistinct stone detail.",
+     "The stones blend into the brown ground, with only thin bright edges defining much of the outline."
+    ]
+   }
+  ]
+ }
+}

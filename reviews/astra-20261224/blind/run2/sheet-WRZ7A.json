@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden snowflake pendant",
+    "shape": 8,
+    "paint": 7,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The hanging loop has an uneven, visibly angular outline.",
+     "The central stone has cloudy, patchy facets.",
+     "The small gold branches on the back have uneven, jagged edges."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Fur-trimmed ice boot",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white toe has broad, uneven grey patches.",
+     "The rear blue panels have blurry, angular shading.",
+     "The icicles along the cuff vary between sharp points and indistinct white streaks."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Blue and white arm guard",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The broad cylindrical silhouette looks like an open container.",
+     "The side and back have large, blurry vertical patches.",
+     "The upper rim is uneven and bulges outward at the sides."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Ice crystal crown",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The tall central crystal has a flat, dark blue back.",
+     "Small white blobs protrude from the front in both side views.",
+     "The pale front ornament blends into the silver points behind it."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Layered ice armour bracer",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The stacked plates bunch into irregular lumps along the sides.",
+     "The side views have broad, blurry blue streaks beneath the rim.",
+     "The small white teeth and silver borders merge into a busy pattern at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Chainmail and ice arm guard",
+    "shape": 6,
+    "paint": 5,
+    "colour": 7,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The chain links form a tangled mass of irregular white chunks.",
+     "The dark blue side panels have large, smeared patches.",
+     "The wide rectangular top and bottom give the piece a box-like silhouette."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Belted chainmail tunic",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The chain links around the lower hem swell into uneven loops.",
+     "The mail beneath the shoulder plates ends in thin, ragged projections.",
+     "The pale chest medallion has a blurry, low-contrast centre."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Broken chainmail sleeve",
+    "shape": 2,
+    "paint": 2,
+    "colour": 5,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "Most of the upper sleeve disappears in the second view, leaving thin floating strips.",
+     "Large flat triangular panels jut out around the lower opening.",
+     "The back has a large hollow gap beneath the shoulder cap."
+    ]
+   }
+  ]
+ }
+}

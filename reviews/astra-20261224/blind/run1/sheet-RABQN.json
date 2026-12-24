@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Red and gold recurve bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white bowstring is conspicuously thick and bright.",
+     "The red upper limb has streaky, uneven highlights.",
+     "The gold fittings around the grip look angular and bulky in profile."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Magic staff with white orb",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "Small white lumps protrude from the orb in the side views.",
+     "The orb is almost featureless white against the detailed gold setting.",
+     "The hanging red cloth has jagged, uneven edges and merges into the shaft from the side."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad double-edged fantasy sword",
+    "shape": 7,
+    "paint": 5,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The blade has scattered dark flecks and ragged streaks along both edges.",
+     "The long central opening has uneven inner edges.",
+     "The pale pink blade lacks strong separation between its bevels and flat surfaces."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Long narrow fantasy sword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The central blade opening narrows into an irregular dark slit.",
+     "The blade surfaces have patchy pink and grey vertical streaks.",
+     "The gold guard and red grip look disproportionately small beneath the long blade."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved fantasy dagger",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "A bright white circular lump interrupts the blade just above the guard.",
+     "The blade has a sharp angular kink near its base and a swollen upper curve.",
+     "The broad blade faces have muddy brown patches and indistinct bevels."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized open-ended wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The two jaws have noticeably uneven widths and tip shapes.",
+     "The wrench head has patchy brown and grey shading, especially in the side views.",
+     "The opening in the handle's end ring nearly disappears from the side."
+    ]
+   }
+  ]
+ }
+}

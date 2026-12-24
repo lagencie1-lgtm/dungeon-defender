@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple crystal bow",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The pale upper limb in the second view has dark scratches and uneven grey patches.",
+     "The white string looks doubled in the broad views.",
+     "The lower limb in the second view has a muddy pink patch with dark specks."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Crystal staff with white orb",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The crystal tips crowd together into an uneven cluster around the orb.",
+     "The white orb has blotchy grey marks in the front view.",
+     "The pale bands along the shaft have irregular widths and lumpy edges."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Split-bladed crystal greatsword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The long opening through the blade narrows unevenly near the tip.",
+     "The upper blade has a small dark hole beside the tip in the first and third views.",
+     "The narrow second view has broken-looking white and grey patches along the blade."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight purple crystal sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade in the second view is washed out almost entirely to white.",
+     "The guard's central gem blends into the surrounding pink and purple facets.",
+     "The blade's purple shading ends in an abrupt horizontal patch in the fourth view."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved purple scimitar",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The pale inner cutting edge has an uneven, streaky highlight.",
+     "The blade in the second view loses most of its detail in a broad white strip.",
+     "The guard and blade meet in a crowded cluster of pale and purple points."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Forked crystal wrench",
+    "shape": 5,
+    "paint": 6,
+    "colour": 6,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The open jaws and round central bolt give the head a strong wrench silhouette.",
+     "The two prongs differ sharply in thickness and tip shape.",
+     "The head becomes a blunt pale block with an uneven dark patch in the second view."
+    ]
+   }
+  ]
+ }
+}

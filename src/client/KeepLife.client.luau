@@ -8,7 +8,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
-local CRYSTAL = "c_150_90_255" -- the crystal, its own part in the keep_beacon model (bright violet: drawn as glowing Neon)
+local CRYSTAL = "Skin_crystal" -- the crystal, its own painted part in the keep_beacon model (art/blender/redo_split.py)
 local crystal, home, swirl, t = nil, nil, nil, 0
 local runes = {}
 -- the smith turns at most SMITH_TURN degrees from his home facing, to a player within SMITH_NEAR studs

@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "A77IH",
+    "seen": "Jagged volcanic rock with lava cracks",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The narrow side has a dark rectangular notch surrounded by smeared orange highlights.",
+     "The rear faces have broad, muddy crimson patches with little separation between facets.",
+     "The small ledge at the base blends into the main rock on the right side."
+    ]
+   },
+   {
+    "code": "BKH5M",
+    "seen": "Magical lightning lantern tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The lightning stones overlap into a doubled cluster in both side views.",
+     "The pale swirl inside the green lantern is faint and almost disappears at phone size.",
+     "The bright white reflection on the right glass panel obscures much of its green colour."
+    ]
+   },
+   {
+    "code": "ZP3PM",
+    "seen": "Horned dark knight with sword and shield",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The shield's red emblem has blurry, indistinct edges.",
+     "The rear cape is a broad, nearly featureless purple surface with a small jagged notch at the hem."
+    ]
+   },
+   {
+    "code": "AY6JQ",
+    "seen": "Lightning runestone with wooden supports",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The thin lavender lightning symbol loses contrast against the pale stone at phone size.",
+     "The back and narrow side show little visual distinction from an ordinary boulder.",
+     "The small yellow-green leaves around the base merge into a ragged fringe at phone size."
+    ]
+   },
+   {
+    "code": "WE8NQ",
+    "seen": "Horned fortress gate with fiery portal",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The doorway is a completely flat, intensely bright orange rectangle.",
+     "The same coarse, repetitive rock pattern covers the pillars, lintel and rear wall, obscuring their separate forms.",
+     "The large white horns have stark, unpainted-looking facets and abruptly kinked tips."
+    ]
+   },
+   {
+    "code": "K20DL",
+    "seen": "Snow-covered Christmas crossbow tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "From the front, the arrowhead overlaps the central bow assembly and is difficult to distinguish.",
+     "The white snow, bindings and icing merge into a continuous bright mass across the bow.",
+     "At phone size the gifts, striped supports, ribbons and gold studs collapse into a busy red-and-white cluster."
+    ]
+   }
+  ]
+ }
+}

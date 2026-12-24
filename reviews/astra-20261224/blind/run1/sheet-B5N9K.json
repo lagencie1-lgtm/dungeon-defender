@@ -1,0 +1,102 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple lightning tower with banner",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The banner competes with the tower for attention at phone size.",
+     "The lightning around the orb becomes thin, disconnected purple flecks at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden barricade with blue banner",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The banner obscures the lower right post and part of the central shield.",
+     "The circular gold shield dominates the wooden wall at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Lightning tower with turquoise orb",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The narrow tower occupies very little of its phone-size image.",
+     "The gold coils and lightning emblem merge into small orange marks at phone size.",
+     "The turquoise orb has a cloudy, mottled surface."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Purple lightning tower with blue banner",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The right edge of the banner is clipped by the image boundary in both views.",
+     "The bright blue banner rivals the purple orb as the focal point.",
+     "The lightning branches lose their shape at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Pink fortress with mounted crossbows",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The overlapping crossbow arms, strings and bolts form a tangled silhouette across the roof.",
+     "The red weapons blend into the pink battlements at phone size.",
+     "The front stonework has uneven, swollen block shapes."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Stone watchtower with orange roof",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The roof tiles bunch into irregular overlapping wedges near the peak.",
+     "The vines, masonry and wooden fittings around the lower doorway merge into visual clutter at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Pink crystal magic tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The central pale crystal blends into the white ornamental curls surrounding it.",
+     "The uneven cluster of pink shards forms a crowded crown at phone size.",
+     "The snowflake emblem nearly disappears at phone size."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2763 @@
+{
+ "4YT35": {
+  "type": "model",
+  "names": [
+   "boss_goblin_king_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "52XZM": {
+  "type": "model",
+  "names": [
+   "boss_molten_golem_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "PKZKV": {
+  "type": "model",
+  "names": [
+   "boss_shadow_queen_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "QERCW": {
+  "type": "model",
+  "names": [
+   "cliff_ogre"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "P3K7V": {
+  "type": "model",
+  "names": [
+   "crypt_skeleton"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "FGN6O": {
+  "type": "model",
+  "names": [
+   "enemy_goblin_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "AU47Z": {
+  "type": "model",
+  "names": [
+   "enemy_golem_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "GEASI": {
+  "type": "model",
+  "names": [
+   "enemy_imp_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "ZP3PM": {
+  "type": "model",
+  "names": [
+   "enemy_knight_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "PULYH": {
+  "type": "model",
+  "names": [
+   "enemy_shade_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "DK18U": {
+  "type": "model",
+  "names": [
+   "enemy_slime_rigged"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "GN8PL": {
+  "type": "model",
+  "names": [
+   "guard_post_guard"
+  ],
+  "kind": "small helper figure",
+  "group": "Figures",
+  "phone": false
+ },
+ "30GKW": {
+  "type": "model",
+  "names": [
+   "hub_training_dummy"
+  ],
+  "kind": "training dummy",
+  "group": "Outpost",
+  "phone": true
+ },
+ "TS7LP": {
+  "type": "model",
+  "names": [
+   "keep_banner"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "E86ZD": {
+  "type": "model",
+  "names": [
+   "keep_barrel"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "0WQX1": {
+  "type": "model",
+  "names": [
+   "keep_beacon"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "ODMGE": {
+  "type": "model",
+  "names": [
+   "keep_chest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "UR99C": {
+  "type": "model",
+  "names": [
+   "keep_coal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "TN58W": {
+  "type": "model",
+  "names": [
+   "keep_crate"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "LMTYE": {
+  "type": "model",
+  "names": [
+   "keep_field_bush"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "8H5JO": {
+  "type": "model",
+  "names": [
+   "keep_field_mushrooms"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "NQ9XM": {
+  "type": "model",
+  "names": [
+   "keep_flowerbed"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "HIRQI": {
+  "type": "model",
+  "names": [
+   "keep_forge"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "E3CA1": {
+  "type": "model",
+  "names": [
+   "keep_hero"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "GAB4V": {
+  "type": "model",
+  "names": [
+   "keep_lantern"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "QCEBM": {
+  "type": "model",
+  "names": [
+   "keep_palisade"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "TQPPQ": {
+  "type": "model",
+  "names": [
+   "keep_pedestal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "831GZ": {
+  "type": "model",
+  "names": [
+   "keep_pets"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "7RPCB": {
+  "type": "model",
+  "names": [
+   "keep_quests"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "ILXLG": {
+  "type": "model",
+  "names": [
+   "keep_rack"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "4S4Q1": {
+  "type": "model",
+  "names": [
+   "keep_ring"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "AYM65": {
+  "type": "model",
+  "names": [
+   "keep_shop"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "TZTUB": {
+  "type": "model",
+  "names": [
+   "keep_smith"
+  ],
+  "kind": "small helper figure",
+  "group": "Outpost",
+  "phone": true
+ },
+ "8RGNB": {
+  "type": "model",
+  "names": [
+   "keep_watchtower"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": false
+ },
+ "PTHQM": {
+  "type": "model",
+  "names": [
+   "keep_well"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Outpost",
+  "phone": true
+ },
+ "LY17H": {
+  "type": "model",
+  "names": [
+   "map_camp"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "MY5L6": {
+  "type": "model",
+  "names": [
+   "map_forest_lantern"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "YK9F5": {
+  "type": "model",
+  "names": [
+   "map_forest_mushrooms"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "MGAZT": {
+  "type": "model",
+  "names": [
+   "map_forest_outcrop"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "WE8NQ": {
+  "type": "model",
+  "names": [
+   "map_gate"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "PQ8GP": {
+  "type": "model",
+  "names": [
+   "map_portal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "JQZIS": {
+  "type": "model",
+  "names": [
+   "mapkit_arch_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "GYKFD": {
+  "type": "model",
+  "names": [
+   "mapkit_bridge_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "PE8NG": {
+  "type": "model",
+  "names": [
+   "mapkit_face_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "8K26Y": {
+  "type": "model",
+  "names": [
+   "mapkit_flags_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "ZPI0H": {
+  "type": "model",
+  "names": [
+   "mapkit_low_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "1CXQY": {
+  "type": "model",
+  "names": [
+   "mapkit_pad_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "TBKET": {
+  "type": "model",
+  "names": [
+   "mapkit_pillar_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "KH7CY": {
+  "type": "model",
+  "names": [
+   "mapkit_set_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "IZ2AA": {
+  "type": "model",
+  "names": [
+   "mapkit_stairs_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "X1FEN": {
+  "type": "model",
+  "names": [
+   "mapkit_tower_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "A85OD": {
+  "type": "model",
+  "names": [
+   "mapkit_wall_forest"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "OT34U": {
+  "type": "model",
+  "names": [
+   "mastery_champion"
+  ],
+  "kind": "small banner that stands beside a defender",
+  "group": "Banners",
+  "phone": false
+ },
+ "MG7WE": {
+  "type": "model",
+  "names": [
+   "mastery_veteran"
+  ],
+  "kind": "small banner that stands beside a defender",
+  "group": "Banners",
+  "phone": false
+ },
+ "WKSZ8": {
+  "type": "model",
+  "names": [
+   "pet_babydragon"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "GVRT1": {
+  "type": "model",
+  "names": [
+   "pet_crystalowl"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "Y072N": {
+  "type": "model",
+  "names": [
+   "pet_emberfox"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "4XDLM": {
+  "type": "model",
+  "names": [
+   "pet_glowbug"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "UPR0O": {
+  "type": "model",
+  "names": [
+   "pet_leafling"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "GOG9D": {
+  "type": "model",
+  "names": [
+   "pet_minigolem"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "NBW4H": {
+  "type": "model",
+  "names": [
+   "pet_mosskitten"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "LLY5G": {
+  "type": "model",
+  "names": [
+   "pet_phoenix"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "RLQN0": {
+  "type": "model",
+  "names": [
+   "pet_slimey"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "1F207": {
+  "type": "model",
+  "names": [
+   "pet_starunicorn"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "QAZDJ": {
+  "type": "model",
+  "names": [
+   "pet_stonepup"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "3QWJ0": {
+  "type": "model",
+  "names": [
+   "pet_voiddrake"
+  ],
+  "kind": "pet that follows the hero",
+  "group": "Pets",
+  "phone": true
+ },
+ "7ULND": {
+  "type": "model",
+  "names": [
+   "plaza_board"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": true
+ },
+ "IBWHS": {
+  "type": "model",
+  "names": [
+   "plaza_counter"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": true
+ },
+ "VTM36": {
+  "type": "model",
+  "names": [
+   "plaza_crates"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": true
+ },
+ "3UBDY": {
+  "type": "model",
+  "names": [
+   "plaza_gate"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": false
+ },
+ "5H310": {
+  "type": "model",
+  "names": [
+   "plaza_lantern"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": true
+ },
+ "T83OT": {
+  "type": "model",
+  "names": [
+   "plaza_lectern"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": true
+ },
+ "6BPR9": {
+  "type": "model",
+  "names": [
+   "plaza_lighthouse"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": false
+ },
+ "VHYUD": {
+  "type": "model",
+  "names": [
+   "plaza_ship"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": false
+ },
+ "CYX0F": {
+  "type": "model",
+  "names": [
+   "plaza_stall"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Trading Plaza",
+  "phone": true
+ },
+ "HFBLK": {
+  "type": "model",
+  "names": [
+   "raid_bone_tyrant"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "2ZFQ6": {
+  "type": "model",
+  "names": [
+   "raid_forge_colossus"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "YKB3A": {
+  "type": "model",
+  "names": [
+   "raid_goblin_warlord"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "GYNXO": {
+  "type": "model",
+  "names": [
+   "raid_prism_matriarch"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "EAXN0": {
+  "type": "model",
+  "names": [
+   "raid_seal"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "9Z1XH": {
+  "type": "model",
+  "names": [
+   "raid_tempest_wyrm"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": false
+ },
+ "ZH1B1": {
+  "type": "model",
+  "names": [
+   "ranger_archer"
+  ],
+  "kind": "small helper figure",
+  "group": "Figures",
+  "phone": false
+ },
+ "NYFPN": {
+  "type": "model",
+  "names": [
+   "thunder_roc"
+  ],
+  "kind": "monster (in its rest pose)",
+  "group": "Monsters and bosses",
+  "phone": true
+ },
+ "3Z23W": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "K20DL": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l1_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "YENPW": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l1_piercerballista"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "L8I8X": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l1_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "3Y8YU": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l1_titanballista"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "7UYNY": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "GODRN": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l2_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "MZ0I8": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l2_piercerballista"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "DHZOO": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l2_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "ELVA9": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l2_titanballista"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "UAKUV": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "WLVIV": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l3_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "MWPQD": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l3_piercerballista"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "66ZWJ": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l3_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "PLRSY": {
+  "type": "model",
+  "names": [
+   "tower_ballista_l3_titanballista"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "I7FAP": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l1"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Defenders",
+  "phone": true
+ },
+ "7TLES": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l1_ancientrootwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "ML0VM": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l1_frostfall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "HV95F": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l1_ironoakwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "SY7RC": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l1_scrapworks"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "9XI7N": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l2"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Defenders",
+  "phone": true
+ },
+ "D38E2": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l2_ancientrootwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "J5T6C": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l2_frostfall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "MBQHV": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l2_ironoakwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "WDSQA": {
+  "type": "model",
+  "names": [
+   "tower_barricade_l2_scrapworks"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "E7NL2": {
+  "type": "model",
+  "names": [
+   "tower_barricade_root"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Defenders",
+  "phone": true
+ },
+ "EI9XT": {
+  "type": "model",
+  "names": [
+   "tower_barricade_root_ancientrootwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "H0HF2": {
+  "type": "model",
+  "names": [
+   "tower_barricade_root_frostfall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "IMNHU": {
+  "type": "model",
+  "names": [
+   "tower_barricade_root_ironoakwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "DNR6O": {
+  "type": "model",
+  "names": [
+   "tower_barricade_root_scrapworks"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "6GY7H": {
+  "type": "model",
+  "names": [
+   "tower_barricade_thorn"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Defenders",
+  "phone": true
+ },
+ "6KOSF": {
+  "type": "model",
+  "names": [
+   "tower_barricade_thorn_ancientrootwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "9AEYJ": {
+  "type": "model",
+  "names": [
+   "tower_barricade_thorn_frostfall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "ZMHGF": {
+  "type": "model",
+  "names": [
+   "tower_barricade_thorn_ironoakwall"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "PORQ8": {
+  "type": "model",
+  "names": [
+   "tower_barricade_thorn_scrapworks"
+  ],
+  "kind": "wall that blocks the monsters' road",
+  "group": "Skins",
+  "phone": true
+ },
+ "ETHR4": {
+  "type": "model",
+  "names": [
+   "tower_bloom_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "YEBXC": {
+  "type": "model",
+  "names": [
+   "tower_bloom_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "42G8Y": {
+  "type": "model",
+  "names": [
+   "tower_bloom_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "H2JZ7": {
+  "type": "model",
+  "names": [
+   "tower_catapult_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "34T0J": {
+  "type": "model",
+  "names": [
+   "tower_catapult_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "JDMZ5": {
+  "type": "model",
+  "names": [
+   "tower_catapult_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "9XOW3": {
+  "type": "model",
+  "names": [
+   "tower_drum_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "BGGRH": {
+  "type": "model",
+  "names": [
+   "tower_drum_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "PV2FU": {
+  "type": "model",
+  "names": [
+   "tower_drum_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "3GCSW": {
+  "type": "model",
+  "names": [
+   "tower_flame_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "VFOX4": {
+  "type": "model",
+  "names": [
+   "tower_flame_l1_dragonmawcannon"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "1RAV4": {
+  "type": "model",
+  "names": [
+   "tower_flame_l1_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "GG81L": {
+  "type": "model",
+  "names": [
+   "tower_flame_l1_phoenixcannon"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "BQRLD": {
+  "type": "model",
+  "names": [
+   "tower_flame_l1_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "5UMNN": {
+  "type": "model",
+  "names": [
+   "tower_flame_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "P2Q4H": {
+  "type": "model",
+  "names": [
+   "tower_flame_l2_dragonmawcannon"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "4WUUJ": {
+  "type": "model",
+  "names": [
+   "tower_flame_l2_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "ZPQRD": {
+  "type": "model",
+  "names": [
+   "tower_flame_l2_phoenixcannon"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "QMMN1": {
+  "type": "model",
+  "names": [
+   "tower_flame_l2_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "MBJBL": {
+  "type": "model",
+  "names": [
+   "tower_flame_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "K5SXZ": {
+  "type": "model",
+  "names": [
+   "tower_flame_l3_dragonmawcannon"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "RPR5Z": {
+  "type": "model",
+  "names": [
+   "tower_flame_l3_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "2BUZO": {
+  "type": "model",
+  "names": [
+   "tower_flame_l3_phoenixcannon"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "11QZY": {
+  "type": "model",
+  "names": [
+   "tower_flame_l3_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "Q6XUN": {
+  "type": "model",
+  "names": [
+   "tower_frost_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "CAUEC": {
+  "type": "model",
+  "names": [
+   "tower_frost_l1_blizzardcrystal"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "JUQKQ": {
+  "type": "model",
+  "names": [
+   "tower_frost_l1_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "656CD": {
+  "type": "model",
+  "names": [
+   "tower_frost_l1_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "FCN97": {
+  "type": "model",
+  "names": [
+   "tower_frost_l1_winterheart"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "24FZO": {
+  "type": "model",
+  "names": [
+   "tower_frost_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "0YER7": {
+  "type": "model",
+  "names": [
+   "tower_frost_l2_blizzardcrystal"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "RL2V0": {
+  "type": "model",
+  "names": [
+   "tower_frost_l2_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "N9AGR": {
+  "type": "model",
+  "names": [
+   "tower_frost_l2_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "UELQX": {
+  "type": "model",
+  "names": [
+   "tower_frost_l2_winterheart"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "VATTB": {
+  "type": "model",
+  "names": [
+   "tower_frost_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "J0CZD": {
+  "type": "model",
+  "names": [
+   "tower_frost_l3_blizzardcrystal"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "TYP7Q": {
+  "type": "model",
+  "names": [
+   "tower_frost_l3_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "CXMHW": {
+  "type": "model",
+  "names": [
+   "tower_frost_l3_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "UQU4A": {
+  "type": "model",
+  "names": [
+   "tower_frost_l3_winterheart"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "NNF69": {
+  "type": "model",
+  "names": [
+   "tower_gale_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "BBDIA": {
+  "type": "model",
+  "names": [
+   "tower_gale_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "J4LLJ": {
+  "type": "model",
+  "names": [
+   "tower_gale_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "LKR59": {
+  "type": "model",
+  "names": [
+   "tower_guard_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "5A6PN": {
+  "type": "model",
+  "names": [
+   "tower_guard_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "R4BMS": {
+  "type": "model",
+  "names": [
+   "tower_guard_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "5HQ26": {
+  "type": "model",
+  "names": [
+   "tower_hive_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "DZG6H": {
+  "type": "model",
+  "names": [
+   "tower_hive_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "AHA51": {
+  "type": "model",
+  "names": [
+   "tower_hive_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "86SSC": {
+  "type": "model",
+  "names": [
+   "tower_lantern_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "BKH5M": {
+  "type": "model",
+  "names": [
+   "tower_lantern_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "EPPSS": {
+  "type": "model",
+  "names": [
+   "tower_lantern_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "5MK4J": {
+  "type": "model",
+  "names": [
+   "tower_prism_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "6JJC1": {
+  "type": "model",
+  "names": [
+   "tower_prism_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "GK7GI": {
+  "type": "model",
+  "names": [
+   "tower_prism_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "2TLNM": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "F6V78": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l1_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "H2AVV": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l1_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "ZO3L4": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l1_starfallranger"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "NB2MZ": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l1_volleyranger"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "PE9O4": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "TCHB0": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l2_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "SRBAB": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l2_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "I5OCQ": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l2_starfallranger"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "67SEE": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l2_volleyranger"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "GPDIV": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "35SHB": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l3_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "Y31K6": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l3_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "IV6RW": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l3_starfallranger"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "LV6IK": {
+  "type": "model",
+  "names": [
+   "tower_ranger_l3_volleyranger"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "QABU5": {
+  "type": "model",
+  "names": [
+   "tower_sower_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "PQRLV": {
+  "type": "model",
+  "names": [
+   "tower_sower_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "IIW7K": {
+  "type": "model",
+  "names": [
+   "tower_sower_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "AY6JQ": {
+  "type": "model",
+  "names": [
+   "tower_storm_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "PD98S": {
+  "type": "model",
+  "names": [
+   "tower_storm_l1_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "66Y2W": {
+  "type": "model",
+  "names": [
+   "tower_storm_l1_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "J0FCT": {
+  "type": "model",
+  "names": [
+   "tower_storm_l1_skybreakerobelisk"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "7BC22": {
+  "type": "model",
+  "names": [
+   "tower_storm_l1_tempestobelisk"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "UT0DV": {
+  "type": "model",
+  "names": [
+   "tower_storm_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "I9GRR": {
+  "type": "model",
+  "names": [
+   "tower_storm_l2_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "C7TG4": {
+  "type": "model",
+  "names": [
+   "tower_storm_l2_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "ILBX3": {
+  "type": "model",
+  "names": [
+   "tower_storm_l2_skybreakerobelisk"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "ADUH8": {
+  "type": "model",
+  "names": [
+   "tower_storm_l2_tempestobelisk"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "LZKVB": {
+  "type": "model",
+  "names": [
+   "tower_storm_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "Y5EIY": {
+  "type": "model",
+  "names": [
+   "tower_storm_l3_frostfall"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "DR9HZ": {
+  "type": "model",
+  "names": [
+   "tower_storm_l3_scrapworks"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Skins",
+  "phone": true
+ },
+ "N856K": {
+  "type": "model",
+  "names": [
+   "tower_storm_l3_skybreakerobelisk"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "FYKAJ": {
+  "type": "model",
+  "names": [
+   "tower_storm_l3_tempestobelisk"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Summoned units",
+  "phone": true
+ },
+ "GAVNC": {
+  "type": "model",
+  "names": [
+   "tower_well_l1"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "IQYX8": {
+  "type": "model",
+  "names": [
+   "tower_well_l2"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "GUU2E": {
+  "type": "model",
+  "names": [
+   "tower_well_l3"
+  ],
+  "kind": "defender (tower) the player builds",
+  "group": "Defenders",
+  "phone": true
+ },
+ "GBRPI": {
+  "type": "model",
+  "names": [
+   "tree_dead"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "LDI69": {
+  "type": "model",
+  "names": [
+   "tree_oak"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "4OFCS": {
+  "type": "model",
+  "names": [
+   "tree_oak_b"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "O021H": {
+  "type": "model",
+  "names": [
+   "tree_oak_c"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "D2UCX": {
+  "type": "model",
+  "names": [
+   "unit_banner_epic"
+  ],
+  "kind": "small banner that stands beside a defender",
+  "group": "Banners",
+  "phone": false
+ },
+ "8F1L3": {
+  "type": "model",
+  "names": [
+   "unit_banner_rare"
+  ],
+  "kind": "small banner that stands beside a defender",
+  "group": "Banners",
+  "phone": false
+ },
+ "KUPT3": {
+  "type": "model",
+  "names": [
+   "map_magma_brazier"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "KKPW7": {
+  "type": "model",
+  "names": [
+   "map_magma_forge"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "QT10S": {
+  "type": "model",
+  "names": [
+   "map_magma_spires"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "A77IH": {
+  "type": "model",
+  "names": [
+   "map_magma_spires_b"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "LRK6T": {
+  "type": "model",
+  "names": [
+   "map_magma_wall"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "3TC9U": {
+  "type": "model",
+  "names": [
+   "mapkit_arch_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "M8ST9": {
+  "type": "model",
+  "names": [
+   "mapkit_bridge_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "7C1Y3": {
+  "type": "model",
+  "names": [
+   "mapkit_face_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "MF0QV": {
+  "type": "model",
+  "names": [
+   "mapkit_furnace_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "NJ0EA": {
+  "type": "model",
+  "names": [
+   "mapkit_low_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "Y8ELN": {
+  "type": "model",
+  "names": [
+   "mapkit_pad_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "FGFM9": {
+  "type": "model",
+  "names": [
+   "mapkit_pillar_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "6NV10": {
+  "type": "model",
+  "names": [
+   "mapkit_set_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "7T6O6": {
+  "type": "model",
+  "names": [
+   "mapkit_stairs_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "3L1FP": {
+  "type": "model",
+  "names": [
+   "mapkit_wall_magma"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "Y2Z06": {
+  "type": "model",
+  "names": [
+   "crystal_cluster"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "OU0J5": {
+  "type": "model",
+  "names": [
+   "map_cave_crystals"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "CDH80": {
+  "type": "model",
+  "names": [
+   "map_cave_crystals_b"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "V11KM": {
+  "type": "model",
+  "names": [
+   "map_cave_lantern"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "0293Z": {
+  "type": "model",
+  "names": [
+   "map_rift"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "NO95E": {
+  "type": "model",
+  "names": [
+   "mapkit_arch_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "HI6UB": {
+  "type": "model",
+  "names": [
+   "mapkit_bridge_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "54MLG": {
+  "type": "model",
+  "names": [
+   "mapkit_face_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "9Y07K": {
+  "type": "model",
+  "names": [
+   "mapkit_hoist_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "3PFFR": {
+  "type": "model",
+  "names": [
+   "mapkit_low_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "L5YNL": {
+  "type": "model",
+  "names": [
+   "mapkit_pad_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "YO29G": {
+  "type": "model",
+  "names": [
+   "mapkit_pillar_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "0LK4Z": {
+  "type": "model",
+  "names": [
+   "mapkit_set_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "MVIM6": {
+  "type": "model",
+  "names": [
+   "mapkit_stairs_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "U9YLA": {
+  "type": "model",
+  "names": [
+   "mapkit_wall_crystal"
+  ],
+  "kind": "building or prop of the game world",
+  "group": "Map pieces",
+  "phone": false
+ },
+ "MXGDB": {
+  "type": "model",
+  "names": [
+   "worn Brambleguard"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "21PG9": {
+  "type": "model",
+  "names": [
+   "worn Cinderforge"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "B9BY5": {
+  "type": "model",
+  "names": [
+   "worn Hearthwatch"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "JXNAR": {
+  "type": "model",
+  "names": [
+   "worn Lanternwood"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "S5GDB": {
+  "type": "model",
+  "names": [
+   "worn Moonstone"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "OWVHQ": {
+  "type": "model",
+  "names": [
+   "worn Riftkeeper"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "HYPUG": {
+  "type": "model",
+  "names": [
+   "worn Rimewarden"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "O7MXN": {
+  "type": "model",
+  "names": [
+   "worn Suncrest"
+  ],
+  "kind": "hero wearing a full set of armour with its sword",
+  "group": "Armour sets, worn",
+  "phone": true
+ },
+ "JHJLG": {
+  "type": "sheet",
+  "names": [
+   "ab_bolt",
+   "ab_leap",
+   "ab_meteor",
+   "ab_net",
+   "ab_nova",
+   "ab_overclock",
+   "ab_shot",
+   "ab_sword"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "RJ914": {
+  "type": "sheet",
+  "names": [
+   "ab_turret",
+   "ab_whirl",
+   "ab_wolf",
+   "ab_wrench",
+   "backpack",
+   "book",
+   "cape_raid",
+   "cape_raid_legend"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "QCSL0": {
+  "type": "sheet",
+  "names": [
+   "chest_open",
+   "chest_raid",
+   "daily",
+   "egg_crystal",
+   "egg_forest",
+   "egg_magma",
+   "gem",
+   "gold"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "BULQ6": {
+  "type": "sheet",
+  "names": [
+   "guild",
+   "hero_engineer",
+   "hero_hunter",
+   "hero_mage",
+   "hero_swordmaster",
+   "heroes",
+   "hexlantern",
+   "item_amulet"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "P2O1Q": {
+  "type": "sheet",
+  "names": [
+   "item_boots",
+   "item_charm",
+   "item_chestplate",
+   "item_crown",
+   "item_greatsword",
+   "item_greaves",
+   "item_helm",
+   "item_hood"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "O43ID": {
+  "type": "sheet",
+  "names": [
+   "item_longsword",
+   "item_mail",
+   "item_ring",
+   "item_sandals",
+   "item_tunic",
+   "item_twinblades",
+   "lock",
+   "looks"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "3O4I9": {
+  "type": "sheet",
+  "names": [
+   "mana",
+   "pet_babydragon",
+   "pet_crystalowl",
+   "pet_emberfox",
+   "pet_glowbug",
+   "pet_leafling",
+   "pet_minigolem",
+   "pet_mosskitten"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "VMLSZ": {
+  "type": "sheet",
+  "names": [
+   "pet_phoenix",
+   "pet_slimey",
+   "pet_starunicorn",
+   "pet_stonepup",
+   "pet_voiddrake",
+   "pets",
+   "quests",
+   "raid_banner_bonevault"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "TFUFZ": {
+  "type": "sheet",
+  "names": [
+   "raid_banner_golemforge",
+   "raid_banner_kingscourt",
+   "raid_banner_queenshall",
+   "raid_banner_rocseyrie",
+   "raid_shield",
+   "reward_cape",
+   "reward_gems_big",
+   "reward_gems_small"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "WZ5G3": {
+  "type": "sheet",
+  "names": [
+   "reward_gold_big",
+   "reward_gold_small",
+   "reward_title",
+   "scrap",
+   "season",
+   "shop",
+   "summon",
+   "tower_ballista"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "8NP5S": {
+  "type": "sheet",
+  "names": [
+   "tower_barricade",
+   "tower_catapult",
+   "tower_flame",
+   "tower_frost",
+   "tower_gale",
+   "tower_guard",
+   "tower_hive",
+   "tower_manawell"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "2Q07U": {
+  "type": "sheet",
+  "names": [
+   "tower_prism",
+   "tower_ranger",
+   "tower_ranger_l1",
+   "tower_ranger_l2",
+   "tower_ranger_l3",
+   "tower_storm",
+   "tower_thorn",
+   "tower_venom"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "JXR5L": {
+  "type": "sheet",
+  "names": [
+   "tower_wardrum",
+   "trade",
+   "ui_button",
+   "ui_panel",
+   "ui_parchment",
+   "ui_ribbon",
+   "ui_slot",
+   "unit_ancientrootwall"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "I0E7Y": {
+  "type": "sheet",
+  "names": [
+   "unit_blazecannon",
+   "unit_blizzardcrystal",
+   "unit_bramblebarricade",
+   "unit_cindermortar",
+   "unit_dragonmawcannon",
+   "unit_emberranger",
+   "unit_glaciercrystal",
+   "unit_ironoakwall"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "SSIBU": {
+  "type": "sheet",
+  "names": [
+   "unit_keenranger",
+   "unit_longbowballista",
+   "unit_phoenixcannon",
+   "unit_piercerballista",
+   "unit_rimecrystal",
+   "unit_siegeballista",
+   "unit_skybreakerobelisk",
+   "unit_starfallranger"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "B5N9K": {
+  "type": "sheet",
+  "names": [
+   "unit_staticobelisk",
+   "unit_stonebarricade",
+   "unit_tempestobelisk",
+   "unit_thunderobelisk",
+   "unit_titanballista",
+   "unit_volleyranger",
+   "unit_winterheart"
+  ],
+  "kind": "icons and screen parts",
+  "group": "Icons"
+ },
+ "A7HXY": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_brambleguard",
+   "gear_staff_brambleguard",
+   "gear_sword_great_brambleguard",
+   "gear_sword_long_brambleguard",
+   "gear_sword_twin_brambleguard",
+   "gear_wrench_brambleguard"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "WSVSJ": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_brambleguard",
+   "gear_boot_brambleguard",
+   "gear_bracer_brambleguard",
+   "gear_cuisse_brambleguard",
+   "gear_greave_brambleguard",
+   "gear_hood_brambleguard",
+   "gear_padl_brambleguard",
+   "gear_tunic_brambleguard"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "EXDZ2": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_cinderforge",
+   "gear_staff_cinderforge",
+   "gear_sword_great_cinderforge",
+   "gear_sword_long_cinderforge",
+   "gear_sword_twin_cinderforge",
+   "gear_wrench_cinderforge"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "D8E2P": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_cinderforge",
+   "gear_boot_cinderforge",
+   "gear_bracer_cinderforge",
+   "gear_chestplate_cinderforge",
+   "gear_cuisse_cinderforge",
+   "gear_greave_cinderforge",
+   "gear_helm_cinderforge",
+   "gear_padl_cinderforge"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "RABQN": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_hearthwatch",
+   "gear_staff_hearthwatch",
+   "gear_sword_great_hearthwatch",
+   "gear_sword_long_hearthwatch",
+   "gear_sword_twin_hearthwatch",
+   "gear_wrench_hearthwatch"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "6RTJX": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_hearthwatch",
+   "gear_boot_hearthwatch",
+   "gear_bracer_hearthwatch",
+   "gear_cuisse_hearthwatch",
+   "gear_greave_hearthwatch",
+   "gear_helm_hearthwatch",
+   "gear_mail_hearthwatch",
+   "gear_padl_hearthwatch"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "031NR": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_lanternwood",
+   "gear_staff_lanternwood",
+   "gear_sword_great_lanternwood",
+   "gear_sword_long_lanternwood",
+   "gear_sword_twin_lanternwood",
+   "gear_wrench_lanternwood"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "DK0E2": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_lanternwood",
+   "gear_boot_lanternwood",
+   "gear_bracer_lanternwood",
+   "gear_cuisse_lanternwood",
+   "gear_greave_lanternwood",
+   "gear_hood_lanternwood",
+   "gear_padl_lanternwood",
+   "gear_tunic_lanternwood"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "5QN0D": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_moonstone",
+   "gear_staff_moonstone",
+   "gear_sword_great_moonstone",
+   "gear_sword_long_moonstone",
+   "gear_sword_twin_moonstone",
+   "gear_wrench_moonstone"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "HCH97": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_moonstone",
+   "gear_boot_moonstone",
+   "gear_bracer_moonstone",
+   "gear_crown_moonstone",
+   "gear_cuisse_moonstone",
+   "gear_greave_moonstone",
+   "gear_mail_moonstone",
+   "gear_padl_moonstone"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "NWKHZ": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_riftkeeper",
+   "gear_staff_riftkeeper",
+   "gear_sword_great_riftkeeper",
+   "gear_sword_long_riftkeeper",
+   "gear_sword_twin_riftkeeper",
+   "gear_wrench_riftkeeper"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "PCQUI": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_riftkeeper",
+   "gear_boot_riftkeeper",
+   "gear_bracer_riftkeeper",
+   "gear_chestplate_riftkeeper",
+   "gear_cuisse_riftkeeper",
+   "gear_greave_riftkeeper",
+   "gear_helm_riftkeeper",
+   "gear_padl_riftkeeper"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "9V4PH": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_rimewarden",
+   "gear_staff_rimewarden",
+   "gear_sword_great_rimewarden",
+   "gear_sword_long_rimewarden",
+   "gear_sword_twin_rimewarden",
+   "gear_wrench_rimewarden"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "WRZ7A": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_rimewarden",
+   "gear_boot_rimewarden",
+   "gear_bracer_rimewarden",
+   "gear_crown_rimewarden",
+   "gear_cuisse_rimewarden",
+   "gear_greave_rimewarden",
+   "gear_mail_rimewarden",
+   "gear_padl_rimewarden"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "TEFGV": {
+  "type": "sheet",
+  "names": [
+   "gear_bow_suncrest",
+   "gear_staff_suncrest",
+   "gear_sword_great_suncrest",
+   "gear_sword_long_suncrest",
+   "gear_sword_twin_suncrest",
+   "gear_wrench_suncrest"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "TF51X": {
+  "type": "sheet",
+  "names": [
+   "gear_amulet_suncrest",
+   "gear_boot_suncrest",
+   "gear_bracer_suncrest",
+   "gear_chestplate_suncrest",
+   "gear_crown_suncrest",
+   "gear_cuisse_suncrest",
+   "gear_greave_suncrest",
+   "gear_padl_suncrest"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ },
+ "QSO4H": {
+  "type": "sheet",
+  "names": [
+   "gear_bow",
+   "gear_pack",
+   "gear_quiver",
+   "gear_staff",
+   "gear_sword_great",
+   "gear_sword_long",
+   "gear_sword_twin",
+   "gear_wrench"
+  ],
+  "kind": "weapons",
+  "group": "Gear pieces"
+ },
+ "MNVVN": {
+  "type": "sheet",
+  "names": [
+   "gear_chestplate",
+   "gear_crown",
+   "gear_goggles",
+   "gear_hat_wizard",
+   "gear_helm",
+   "gear_hood",
+   "gear_mail",
+   "gear_tunic"
+  ],
+  "kind": "armour pieces",
+  "group": "Gear pieces"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has distinct overlapping shingles, individual stone blocks and visible water. Its roof highlights are slightly harsh. B has a completely sealed stone top, a floating wooden cylinder and a blurry triangular roof."
+   },
+   {
+    "number": 2,
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a graceful silhouette, clean blue inlays and a thin string. Small white flaps protrude near the string attachments. B has doubled strings and a huge pale sheet obscuring most of the bow in the rightmost view."
+   },
+   {
+    "number": 3,
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has clearly separated masonry, bright painted edges and readable fallen blocks. Its cyan spikes look flat and its bricks are rather uniformly pink. A's dark, mottled stonework blends together and disappears against the ground."
+   },
+   {
+    "number": 4,
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's wooden enclosure, faceted coal and T-handled shovel form a recognizable resource pile even at phone size. The shovel blade is difficult to distinguish among the rocks. A looks like overlapping black balls beside a disconnected orange stick."
+   },
+   {
+    "number": 5,
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's illuminated stair edges and individually painted side stones make the steps much clearer. The exposed red side has conspicuously repeating rock patterns, and the glowing cube looks crude. A's broad side panels are blurry and the dark steps merge together."
+   },
+   {
+    "number": 6,
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent circular silhouette, distinct concentric paving rings and readable crystal clusters. The central disc is rather plain. B looks like scattered overlapping slabs with large irregular gaps and isolated flat cyan spikes."
+   }
+  ]
+ }
+}

@@ -64,6 +64,16 @@ HeroMoves.Hold = {
 }
 -- BowHalf: half the bow's height in studs, where the string is tied (string visual only).
 HeroMoves.BowHalf = 2.1
+-- BowString: how far behind the handle the bow's tips and its string are (studs; 0.6 to 0.9 on the nine bows)
+HeroMoves.BowString = 0.7
+
+-- where a hand holds a weapon, in the hand's own space (the server welds weapons there, HeroAnim aims with it): the
+-- avatar's own grip point. (Lemp 2026-12-24: "the weapons are a few millimetres below the hand": they hung on the
+-- hand's lower edge, right for Roblox's old flat hand only; on a C shaped hand that is 0.4 studs under the opening.)
+function HeroMoves.Grip(hand)
+	local grip = hand:FindFirstChild("RightGripAttachment") or hand:FindFirstChild("LeftGripAttachment")
+	return grip and grip:IsA("Attachment") and grip.Position or Vector3.new(0, -hand.Size.Y / 2, 0)
+end
 
 HeroMoves.PlantStep = { Time = 0.1, Lift = 0.22, L = { 0.5, -0.1 }, R = { -0.1, 0.05 }, MinDrop = 0.2 }
 
@@ -290,7 +300,7 @@ HeroMoves.Clips = {
 	shoot = {
 		EndsIn = "BeastHunter",
 		Aim = { Hand = "L", From = 0, To = 0.42, Reach = 1.0, Up = 90, Lift = 0.45 },
-		Draw = { Hand = "R", From = 0, Nock = 0.02, Full = 0.06, Release = 0.07, To = 0.16, Nocked = 0.15,
+		Draw = { Hand = "R", From = 0, Nock = 0.02, Full = 0.06, Release = 0.07, To = 0.16, Nocked = 0.65,
 			Cheek = { 0.35, -0.3, 0.15 } },
 		Keys = {
 			{ t = 0.04, ease = "out", Drop = 0.16, Root = { 0, -34, 0 }, Waist = { 0, -22, 0 }, Neck = { 0, 44, 0 } },

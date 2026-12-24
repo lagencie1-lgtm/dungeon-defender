@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "mapkit_pad_forest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a flat central octagon and eight fitted, thick paving stones with narrow joints, bevelled edges and occasional chipped corners. Paint each stone separately with warm sandstone faces, darker sides and sparse moss along the perimeter.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_pad_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a fitted ring of chunky bevelled slabs around a matching polygonal centre, eliminating overlaps and triangular holes. Paint cool ash-grey upper faces, charcoal sides and restrained ember accents in selected cracks for separation from the brown ground.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_pillar_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build varied chipped stone drums, a stepped pedestal, angular rubble and asymmetrical faceted crystals with broad bases. Paint distinct violet stone values, dark contact shadows and consistent blue-to-lilac crystal facets with bright tips.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "mapkit_pillar_forest",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the inflated moss blobs with low, irregular patches that drape over the broken edges, and tighten the drum joints to remove exposed bright rims. Paint matte moss clusters, varied stone faces, shaded joints and a chipped cross-section on the fallen drum.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_pillar_magma",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Conform the rune geometry to the curved shaft with a minimal surface offset and correct the fallen drum's anomalous face normals. Repaint the stone as dark basalt with lighter broken faces, shaded pedestal joints and subtle reflected orange around the rune.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_set_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a chunky plank cart with iron corner straps, oversized exposed wheels, distinct rails and a load of individually spaced faceted crystals. Paint warm wood, contrasting metal rims and consistent cyan-to-violet crystal facets with clear light and shadow planes.",
+    "expected": 8.5,
+    "effort": "L"
+   }
+  ]
+ }
+}

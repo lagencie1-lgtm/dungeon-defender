@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver knight breastplate with gold trim",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The back plate is a broad, blurry grey patch with little surface definition.",
+     "The shoulder facing the light turns almost completely white, losing its metal detail.",
+     "The lower front plates have muddy purple and brown shading around the belt."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Gold crown with white jewels",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The band and points blend together in nearly uniform orange across the back.",
+     "The white jewels have blown-out centres and irregular grey edges.",
+     "The inner rim has a blurry dark brown patch visible from the front."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Red leather goggles with gold rims",
+    "shape": 8,
+    "paint": 5,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "Both front lenses have ragged grey patches around their white centres.",
+     "The strap has long stretches of flat red with very little painted detail.",
+     "The rear faces of the lenses look like indistinct reddish-brown blobs."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Purple wizard hat with star buckle",
+    "shape": 8,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The second view has a large chalky white streak down the cone.",
+     "The tip looks crumpled and knobbly in the last view.",
+     "The bright pink highlights on the brim wash out its folds from the side."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Plumed silver knight helmet",
+    "shape": 8,
+    "paint": 5,
+    "colour": 6,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The side and back of the dome turn into a broad peach-gold blur, losing the silver colour.",
+     "The white plume has large featureless highlights and blunt, fused-looking lobes at the back.",
+     "The gold ear discs blend into the helmet shell in the second view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden pointed hood",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The front opening has a lumpy, uneven rim and a bulky protrusion at the bottom.",
+     "The second view has dark olive streaks smeared diagonally across the folds.",
+     "The back is almost uniformly yellow with a thin dark seam running down from the top."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Belted scale mail shirt",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The scales bunch into irregular bright clumps around the side sleeves.",
+     "The belt and buckle blend into the similarly coloured scales.",
+     "The densely packed pale and dark scale edges make the front visually noisy at small size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Green ranger tunic with shoulder cape",
+    "shape": 8,
+    "paint": 5,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The back of the cape and lower tunic have broad, nearly featureless green patches.",
+     "The front skirt has sharp, streaky dark green marks that disappear around the sides.",
+     "The bright yellow shoulder and sleeve in the second view lose most of their green fabric detail."
+    ]
+   }
+  ]
+ }
+}

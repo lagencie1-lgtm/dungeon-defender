@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PE8NG",
+    "seen": "Mossy stone wall with overhanging roof",
+    "shape": 5,
+    "paint": 6,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The side views show a large unsupported overhang on a very thin wall.",
+     "The front moss patch looks like a round bush stuck halfway up the stonework.",
+     "Repeated rectangular seams cut through the masonry pattern."
+    ]
+   },
+   {
+    "code": "GOG9D",
+    "seen": "Baby rock golem with glowing chest",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The raised hand and cheek merge into one rocky mass in profile.",
+     "The pale rocks on the left-facing side are washed out by bright highlights.",
+     "At phone size the face and glowing chest blend into the surrounding orange rocks."
+    ]
+   },
+   {
+    "code": "K5SXZ",
+    "seen": "Triple dragon-headed cannon tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The three open mouths crowd together in the front view.",
+     "The barrel interiors are nearly as bright as their gold rims, making the openings look shallow.",
+     "At phone size the red scales and orange-gold fittings blend together."
+    ]
+   },
+   {
+    "code": "EAXN0",
+    "seen": "Runestone split by glowing lightning",
+    "shape": 6,
+    "paint": 7,
+    "colour": 8,
+    "read": 3,
+    "overall": 4,
+    "flaws": [
+     "There is no visible face, limb or other creature feature from any angle.",
+     "The rounded top and gold band give it the silhouette of a capped stone pillar.",
+     "Both side views are largely featureless expanses of purple rock."
+    ]
+   },
+   {
+    "code": "HI6UB",
+    "seen": "Wooden bridge with stone parapets",
+    "shape": 7,
+    "paint": 5,
+    "colour": 5,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The dark purple stonework has little contrast between blocks and mortar.",
+     "The deck planks look flat and uniformly brown, especially from the ends.",
+     "The bright cyan post caps look like tiny plain blocks against the textured masonry."
+    ]
+   },
+   {
+    "code": "GVRT1",
+    "seen": "Little owl with icy feather crown",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "Bright highlights wash out much of the feather detail in the second view.",
+     "At phone size the blue chest jewel disappears into the pale breast feathers."
+    ]
+   }
+  ]
+ }
+}

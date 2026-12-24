@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver sun pendant",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The suspension loop is lumpy and uneven around the hole.",
+     "The engraved sun on the back has faint, uneven outlines.",
+     "The silver rim has patchy grey shading along its lower edge."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "White and gold boot",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The toe has a large blurry grey patch across the white surface.",
+     "The gold cuff has a flat solid top with no visible opening.",
+     "The sun emblem looks washed out on one side."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Gold-trimmed sun bracer",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The upper rim is uneven and pinched on the sides.",
+     "The back has broad vertical streaks of peach paint.",
+     "The lower gold band bulges unevenly around the corners."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Sun knight chest armour",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The front collar has a rough, uneven inner edge.",
+     "The armholes have irregular, thick gold borders.",
+     "The small brown straps on the back blend into the gold trim."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Golden sun crown",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The overlapping side spikes merge into a mass of orange.",
+     "The back spikes have broad, nearly flat orange faces.",
+     "The front jewel is small and pale against the bright gold setting."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Belted sun armour cuff",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The broad solid gold top makes the piece look like a closed container.",
+     "The side plates form a pinched, uneven outline beneath the upper band.",
+     "The rear sun has an indistinct orange centre that blends into its rays."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Belted sun armour cuff",
+    "shape": 5,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The upper rim is wavy and surrounds a shallow orange depression.",
+     "The side views have large dark reddish patches beneath the rim with indistinct edges.",
+     "The lower band and belt bulge unevenly at the sides."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "White and gold shoulder plate",
+    "shape": 2,
+    "paint": 3,
+    "colour": 4,
+    "read": 3,
+    "overall": 2,
+    "flaws": [
+     "The inner view has large gaps and disconnected slivers along the right and lower edges.",
+     "The white shell has angular dents and abrupt creases across the back.",
+     "The gold lower trim ends in ragged protrusions at the sides."
+    ]
+   }
+  ]
+ }
+}

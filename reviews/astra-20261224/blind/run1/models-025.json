@@ -1,0 +1,88 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "54MLG",
+    "seen": "Purple stone wall with overhang",
+    "shape": 4,
+    "paint": 5,
+    "colour": 3,
+    "read": 4,
+    "overall": 4,
+    "flaws": [
+     "Both side views show a disproportionately deep flat overhang on a thin vertical wall.",
+     "A bright cyan triangular spike sticks through the top paving.",
+     "The capstones and wall face are nearly identical in purple tone, obscuring their separation."
+    ]
+   },
+   {
+    "code": "24FZO",
+    "seen": "Ice crystal tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The tallest crystal has a large blown-out white face in the first side view.",
+     "The pale snowflake on the front banner becomes indistinct at phone size."
+    ]
+   },
+   {
+    "code": "IQYX8",
+    "seen": "Crystal-studded wishing well",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The bucket and dark well opening merge into a small shadow beneath the roof at phone size.",
+     "The purple crystals along the rim become small pale flecks at phone size."
+    ]
+   },
+   {
+    "code": "GYKFD",
+    "seen": "Wooden bridge with stone railings",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The deck is extremely thin and flat across both open ends.",
+     "The long red-brown planks have little visible variation across their surfaces.",
+     "The small green clumps on the corner posts look like isolated blobs."
+    ]
+   },
+   {
+    "code": "3GCSW",
+    "seen": "Glowing bronze mortar",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The bronze barrel and orange wooden carriage blend together along their contact edge.",
+     "The bright yellow-orange muzzle glow obscures the depth of the bore from the front."
+    ]
+   },
+   {
+    "code": "3Z23W",
+    "seen": "Mounted wooden crossbow",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the arrowhead overlaps the bow's central joint and nearly disappears at phone size.",
+     "The bow, stock and supporting frame share very similar orange-brown tones.",
+     "The red fletching blends into the wooden stock in both side views."
+    ]
+   }
+  ]
+ }
+}

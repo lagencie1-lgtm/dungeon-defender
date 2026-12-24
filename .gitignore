@@ -59,3 +59,8 @@ reviews/defender_frames/*.jpg
 !reviews/defender_frames/remake-before-after.jpg
 !reviews/defender_frames/levels-1-2-3.jpg
 !reviews/defender_frames/remake7-before-after.jpg
+reviews/gallery/
+reviews/astra-20261224/blind*/img/
+reviews/astra-20261224/blind/ab/*.png
+reviews/astra-20261224/blind_soft/
+reviews/astra-20261224/*_soft.json

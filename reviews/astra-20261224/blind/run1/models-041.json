@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "J0FCT",
+    "seen": "Purple lightning rune standing stone",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The front lightning bolt has a thin gold outline and a purple-red centre that blends into the stone at phone size.",
+     "The upper right front face has a smeared white highlight across the purple facets.",
+     "The rear face has a few disconnected gold scratches near the bottom that look like stray marks."
+    ]
+   },
+   {
+    "code": "7BC22",
+    "seen": "Crystal-capped lightning rune standing stone",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lightning bolt on the back is much narrower and more irregular than the front emblem.",
+     "The upper stone face on the rightmost view has a large washed-out white highlight.",
+     "The wooden supports crowd together on the rightmost view, merging their gold bands into one uneven strip."
+    ]
+   },
+   {
+    "code": "TS7LP",
+    "seen": "Pale hanging banner with gold hexagon",
+    "shape": 5,
+    "paint": 3,
+    "colour": 5,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The cloth is a rigid rectangular slab with visibly thick, straight side edges.",
+     "The entire cloth surface has a repetitive blurry diagonal ripple texture.",
+     "The central hexagon and bottom trim have a coarse mottled stone texture that obscures their shapes."
+    ]
+   },
+   {
+    "code": "DK18U",
+    "seen": "Smiling molten fire slime",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The back is a broad expanse of blurry orange-red shading with almost no distinct painted forms.",
+     "The lower lobes on both sides blend together into an uneven skirt.",
+     "The bright yellow facial markings merge with the glowing belly, particularly in the side views."
+    ]
+   },
+   {
+    "code": "ILXLG",
+    "seen": "Wooden fence with iron bars",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The four iron bars have blunt rectangular tops and disconnected-looking gold feet, making the front resemble a rack of hanging tools.",
+     "The upright wooden posts have conspicuous repeated horizontal texture bands.",
+     "The iron bars have flat, patchy grey surfaces with little definition along their edges."
+    ]
+   },
+   {
+    "code": "2ZFQ6",
+    "seen": "Armoured furnace golem wielding hammer",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The dangling gold chains have uneven, partly fused links, especially on the front left.",
+     "The anvil-shaped object merges into the fist on the front right, obscuring the grip.",
+     "The helmet grille and chest furnace have similarly bright vertical slats, competing for attention on the front."
+    ]
+   }
+  ]
+ }
+}

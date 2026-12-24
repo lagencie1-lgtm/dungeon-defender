@@ -91,12 +91,12 @@ HubLayout.Dressing = {
 	{ Model = "keep_lantern", At = Vector3.new(-7, 0, -30), Turn = 0, Height = 6.5 },
 	{ Model = "keep_lantern", At = Vector3.new(7, 0, -30), Turn = 180, Height = 6.5 },
 	-- flower beds where people don't walk
-	{ Model = "keep_flowerbed", At = Vector3.new(-14, 0, 42), Turn = 0, Height = 1.4 },
-	{ Model = "keep_flowerbed", At = Vector3.new(14, 0, 42), Turn = 0, Height = 1.4 },
-	{ Model = "keep_flowerbed", At = Vector3.new(-48, 0, 30), Turn = 90, Height = 1.4 },
-	{ Model = "keep_flowerbed", At = Vector3.new(50, 0, 22), Turn = 90, Height = 1.4 },
-	{ Model = "keep_flowerbed", At = Vector3.new(-17, 0, -30), Turn = 0, Height = 1.4 },
-	{ Model = "keep_flowerbed", At = Vector3.new(17, 0, -30), Turn = 0, Height = 1.4 },
+	{ Model = "keep_flowerbed", At = Vector3.new(-14, 0, 42), Turn = 0, Height = 1.8 },
+	{ Model = "keep_flowerbed", At = Vector3.new(14, 0, 42), Turn = 0, Height = 1.8 },
+	{ Model = "keep_flowerbed", At = Vector3.new(-48, 0, 30), Turn = 90, Height = 1.8 },
+	{ Model = "keep_flowerbed", At = Vector3.new(50, 0, 22), Turn = 90, Height = 1.8 },
+	{ Model = "keep_flowerbed", At = Vector3.new(-17, 0, -30), Turn = 0, Height = 1.8 },
+	{ Model = "keep_flowerbed", At = Vector3.new(17, 0, -30), Turn = 0, Height = 1.8 },
 }
 -- the keep's banners hang on the inside of the palisade
 HubLayout.Banners = {

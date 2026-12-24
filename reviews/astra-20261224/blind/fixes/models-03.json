@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "map_magma_spires",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build five irregular, tapered basalt columns with distinct heights, chipped caps and deep gaps between the lower rocks. Paint broad burgundy shadow planes, crisp orange upper edges and a few bright fissures confined to the seams.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "map_magma_spires_b",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Reshape the rectangular notch into an angled fracture and cut a deeper crease above the lower ledge. Paint distinct red and burgundy planes around all sides, with sharp warm edge accents and a narrow yellow core inside the fissure.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "map_portal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a thicker segmented ring with projecting keystones, flared supports and large inset purple gems visible from both faces and the outer rim. Paint broad cool-gray stone planes, dark joints and pale bevels, keeping the stepped platform quieter than the ring.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "map_rift",
+    "better": "yes",
+    "method": "game setting",
+    "second": "repaint",
+    "steps": "Replace the solid neon fill with a double-sided, alpha-masked vortex contained inside the arch, using a deep violet centre, curved lavender bands and restrained rim glow. Repaint the arch with large distinct stone planes, dark joints and cool inner-edge highlights.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_arch_crystal",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the thin spikes with a prominent cluster of thick, faceted cyan crystals seated in the crown and two smaller shoulder clusters. Paint lighter lavender capitals and bevels, darker pillar recesses and distinct light and shadow faces on each crystal.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_arch_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build tightly fitted wedge stones and chunky pillars with projecting capitals, removing all floating glow strips and closing the visible gaps. Paint charcoal-red blocks with warm bevels and broad amber runes inset entirely within the keystone and pillar faces.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PORQ8",
+    "seen": "Spiked wooden barricade with metal shield",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The front spikes overlap the central shield and obscure much of its outline.",
+     "The side views compress the posts, gears and spikes into a crowded, irregular silhouette.",
+     "Orange metal and reddish timber merge into one dark orange mass at phone size."
+    ]
+   },
+   {
+    "code": "7UYNY",
+    "seen": "Wooden ballista on a stone base",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the bolt and firing mechanism overlap in a small, indistinct cluster.",
+     "At phone size the bow arms look like a short horizontal crossbar and the projectile is barely visible.",
+     "The bright upper surfaces of the stone base lose some painted detail."
+    ]
+   },
+   {
+    "code": "CDH80",
+    "seen": "Cluster of blue and purple crystals",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The purple base has a swollen, uneven rim with few distinct rock planes.",
+     "The broad blue crystal in the first side view has a blurry, mottled pink patch across its upper face.",
+     "Several smaller purple crystals blend into the similarly coloured base."
+    ]
+   },
+   {
+    "code": "QT10S",
+    "seen": "Red volcanic rock pillars",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The lower rocks merge into a continuous lumpy skirt, especially from the front.",
+     "The tall front pillar has broad, blurry dark red patches with indistinct edges.",
+     "Several pillar tops have very bright orange edges that fade into soft, smeared highlights."
+    ]
+   },
+   {
+    "code": "LY17H",
+    "seen": "Log gateway with banner and campfire",
+    "shape": 5,
+    "paint": 3,
+    "colour": 5,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The upright logs have a conspicuously repetitive, streaky bark texture, while the pointed tips are nearly flat orange.",
+     "The pale bindings form thin, jagged bands with angular protrusions around the posts.",
+     "The banner is a flat rectangular sheet with a thin dark X and evenly spaced triangular teeth, almost blank from behind."
+    ]
+   },
+   {
+    "code": "GK7GI",
+    "seen": "Golden crystal tower with trumpet horns",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "From the back, the large central horn obscures most of the crystal.",
+     "The crystal and surrounding gold fittings share nearly identical yellow highlights and blend together at phone size.",
+     "The small gold wall ornaments lose definition against the pale stonework."
+    ]
+   }
+  ]
+ }
+}

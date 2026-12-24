@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "MG7WE",
+    "seen": "Tattered blue star banner",
+    "shape": 7,
+    "paint": 6,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The torn lower hem has a muddy, speckled brown fringe.",
+     "The gold post cap and rope loops have rough, irregular edges.",
+     "The stitched grey patch on the front looks blurry and indistinct."
+    ]
+   },
+   {
+    "code": "C7TG4",
+    "seen": "Lightning tower with copper antenna",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The antenna's top sphere has a lumpy outline and uneven wrapping.",
+     "The orange roof, copper fittings and timber supports blend together at phone size.",
+     "The lightning bolt becomes faint against the orange panel in the gameplay view."
+    ]
+   },
+   {
+    "code": "ZO3L4",
+    "seen": "Red-roofed wooden archer tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The red roof, platform and support beams are very close in colour.",
+     "The small bow emblem disappears into the front railing at phone size."
+    ]
+   },
+   {
+    "code": "RLQN0",
+    "seen": "Smiling green slime pet",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "A broad silvery-white streak covers much of the first side view.",
+     "The opposite side has a pronounced vertical ridge running from the curl to the base.",
+     "The bright white highlight on the back obscures the green shading."
+    ]
+   },
+   {
+    "code": "6NV10",
+    "seen": "Tripod brazier with glowing coals",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The coals look like smooth yellow domes with flat, intensely bright centres.",
+     "The bowl and thin straight legs have blurry, mottled grey surfaces.",
+     "The two base slabs have a smeared rock pattern that runs across their bevelled edges."
+    ]
+   },
+   {
+    "code": "ZMHGF",
+    "seen": "Spiked wooden barricade",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The front spikes overlap the central shield and obscure its decoration.",
+     "The red spikes and reddish timber merge into a dense band at phone size.",
+     "The exposed log ends on both sides look like flat, nearly identical concentric discs."
+    ]
+   }
+  ]
+ }
+}

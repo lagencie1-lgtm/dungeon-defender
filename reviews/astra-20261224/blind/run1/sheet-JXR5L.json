@@ -1,0 +1,109 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "War drum with crossed mallets",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "At phone size the brown mallet handles merge into the drum rim.",
+     "The dark wooden feet nearly disappear against the background."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Opposing gold and turquoise arrows",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The gold upper arrow has little separation between its face and bevel at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Gold-framed cream square panel",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": []
+   },
+   {
+    "number": 4,
+    "seen": "Carved wooden square panel",
+    "shape": 9,
+    "paint": 8,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The dark carved border blends into the wooden centre.",
+     "The decorative scrollwork almost completely disappears at phone size.",
+     "The outer edges are difficult to distinguish from the brown background."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Weathered parchment sheet",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "At phone size the irregular paper edges become a thin uneven brown outline.",
+     "The pale centre has very little visible paper texture."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Red ribbon with gold trim",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "At phone size the ribbon is so thin that its folded ends barely register.",
+     "The dark red folds merge with the background at both ends."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Gold-framed dark wooden panel",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The wood grain becomes almost invisible at phone size.",
+     "The upper interior corners are heavily blackened."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Pink fortified wall with shield",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "At phone size the pointed posts, shield and flowers collapse into a cluster of pink and grey marks.",
+     "The exposed circular log ends on the right compete with the central shield.",
+     "The pale posts and pale horizontal logs have little tonal separation."
+    ]
+   }
+  ]
+ }
+}

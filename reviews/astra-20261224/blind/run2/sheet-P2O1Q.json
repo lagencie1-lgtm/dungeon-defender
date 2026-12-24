@@ -1,0 +1,110 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Pair of fur-lined leather boots",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "Dark soles blend into the brown background at phone size.",
+     "The overlapping ankles lose separation in the small icon."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden clover charm with red cord",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The thin red loop nearly disappears at phone size.",
+     "The wooden flower outline blends into the background.",
+     "The cream clover becomes an indistinct pale cluster in the small icon."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Blue steel and gold breastplate",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower leather straps and buckles merge together at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Gold crown with red jewels",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The rightmost point is cut off in the phone-size preview."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Short sword with golden guard",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The broad central blade face looks soft and washed out.",
+     "The brown grip almost disappears against the background at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Pair of armoured leg guards",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The inner edges of the two knee plates crowd together.",
+     "The dark gaps between the legs and the leather straps become indistinct at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Steel knight helmet with gold trim",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The narrow ventilation slots lose definition at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Brown hood with gold clasp",
+    "shape": 8,
+    "paint": 8,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The dark outer fabric blends into the brown background along the right side.",
+     "The hood opening becomes a patch of brown and cream at phone size.",
+     "The right edge of the small preview is cropped."
+    ]
+   }
+  ]
+ }
+}

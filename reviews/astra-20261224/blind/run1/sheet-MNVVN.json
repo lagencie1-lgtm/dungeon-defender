@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver plate armour with gold trim",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The back plate has a broad, blurry grey-brown patch with little definition.",
+     "The shoulder rims are uneven and pinch into the torso at the sides.",
+     "The white chest medallion loses nearly all interior detail."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Gold crown with white jewels",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "Several crown points look thin and bent in the side views.",
+     "The orange lower band blends into the body of the crown.",
+     "The jewels are flat white spots with ragged edges."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Red strap goggles with gold rims",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "Both front lenses have irregular grey patches around their white centres.",
+     "The strap has a conspicuous blunt overlap in the first side view.",
+     "The side fasteners form a crowded cluster of red and gold lumps."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Purple wizard hat with star buckle",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The first side view has a large washed-out white streak across the cone.",
+     "The opposite side of the cone has muddy, indistinct purple folds.",
+     "The brim pinches into a sharp, flattened point in the first side view."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Plumed silver knight helmet",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The side and back of the helmet turn almost entirely peach-gold, losing the silver and gold separation.",
+     "The white plume looks like a solid curled lump from behind.",
+     "The visor slit is uneven, with a pronounced dip in the middle."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Yellow pointed hood",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The face opening has a thick, crumpled, uneven lower edge.",
+     "The first side has broad diagonal streaks of dark olive and bright yellow that obscure the folds.",
+     "The back is a largely featureless yellow mass with a thin vertical line down the top."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Belted scale mail shirt",
+    "shape": 8,
+    "paint": 8,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The scales, sleeve edging and belt are very similar shades of brown and orange.",
+     "The scales bunch into small, irregular shapes around the shoulders and sleeve openings.",
+     "The bright white chest disc has little visible interior detail."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Green belted tunic with shoulder cape",
+    "shape": 7,
+    "paint": 5,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The front and sides have sharp, patchy olive and yellow streaks across the fabric.",
+     "The back of the cape and skirt are unusually flat and blank compared with the front.",
+     "The gold hem varies sharply in thickness around the side notches."
+    ]
+   }
+  ]
+ }
+}

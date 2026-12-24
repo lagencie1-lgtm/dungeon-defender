@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "831GZ",
+    "seen": "Tree stump cottage with egg nest",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The back of the trunk is a broad, blurry brown patch with little visible bark detail.",
+     "The golden nest strands merge into a lumpy rim across the back.",
+     "The right-side window is almost buried under the roof thatch."
+    ]
+   },
+   {
+    "code": "AYM65",
+    "seen": "Blue striped gem market stall",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The jars turn into plain opaque blue lumps when viewed from behind.",
+     "The rear counter has a large blank brown panel with very little wood definition.",
+     "The cyan gems in the crates run together into bright indistinct clumps."
+    ]
+   },
+   {
+    "code": "2BUZO",
+    "seen": "Red triple-barrel cannon tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The upper cannon muzzle has an irregular opening with a pale folded-looking shape inside.",
+     "The two lower muzzle interiors look like solid glowing discs.",
+     "From the game camera the three barrels overlap into a face-like cluster."
+    ]
+   },
+   {
+    "code": "ZMHGF",
+    "seen": "Spiked wooden barricade",
+    "shape": 8,
+    "paint": 8,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The red spikes blend into the reddish logs at phone size.",
+     "The front spikes obscure much of the central round shield.",
+     "The narrow side views have crowded stacks of log ends and gold bands that merge together."
+    ]
+   },
+   {
+    "code": "4YT35",
+    "seen": "Goblin king with spiked club",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The white cape trim is covered in uneven muddy brown blotches, especially across the shoulders.",
+     "The back of the cape is a broad soft red patch with poorly defined folds.",
+     "The crown, brow and eyes crowd together into a small dark tangle on the face."
+    ]
+   },
+   {
+    "code": "5HQ26",
+    "seen": "Beehive hanging from wooden post",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The pale hive bands lose definition in the bright highlights across the upper right.",
+     "The bee's legs and antennae merge into a dark knot at game size.",
+     "The gold post cap has a conspicuous grey smudge across its front edge."
+    ]
+   }
+  ]
+ }
+}

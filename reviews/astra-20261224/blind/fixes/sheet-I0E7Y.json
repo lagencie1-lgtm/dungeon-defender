@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon unit_dragonmawcannon",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Redraw the cannon from a near-frontal angle with one raised central head and two lower heads angled outward, leaving clear gaps between their silhouettes. Simplify the scales and fittings, darken the body to deep burgundy and give each mouth a bright yellow-orange core surrounded by a dark rim, checking readability at 48 pixels.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

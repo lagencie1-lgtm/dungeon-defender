@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "J5T6C",
+    "seen": "Snowy Christmas log barricade",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The exposed log ends on both sides look like flat peach circles with orange centres.",
+     "The snow along the horizontal logs forms uneven, jagged white streaks.",
+     "The gifts and garland merge into a cluttered strip beneath the central shield at phone size."
+    ]
+   },
+   {
+    "code": "4S4Q1",
+    "seen": "Flat circular stone border",
+    "shape": 6,
+    "paint": 5,
+    "colour": 4,
+    "read": 4,
+    "overall": 4,
+    "flaws": [
+     "The ring is extremely thin and almost flush with the ground.",
+     "The pale stone surfaces have a repetitive, streaky texture with little definition between blocks.",
+     "The scattered bright white rectangles stand out sharply against the otherwise uniform beige ring."
+    ]
+   },
+   {
+    "code": "66ZWJ",
+    "seen": "Twin crossbow defence tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The crossbow arms, ropes and mounts overlap into tangled shapes in the side views.",
+     "The weapons and tower body share nearly identical orange-brown tones, obscuring the weapons at phone size.",
+     "The striped banners have irregular brown patches that interrupt the red and cream pattern."
+    ]
+   },
+   {
+    "code": "3UBDY",
+    "seen": "Castle gateway with purple turrets",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The ivy on the outer pillars has several indistinct, flattened leaf clusters.",
+     "The stone courses around the arch shoulders blend together where they meet the towers."
+    ]
+   },
+   {
+    "code": "T83OT",
+    "seen": "Open book on wooden lectern",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The broad white pages are nearly featureless, with highlights washing out much of their surface.",
+     "The lantern hanger has a thick, irregular bend where it joins the lectern."
+    ]
+   },
+   {
+    "code": "SRBAB",
+    "seen": "Flag-topped fortified watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The front of the roof has a small folded strip protruding beside the flagpole.",
+     "The rear steps lead directly into a bricked-up arch.",
+     "The orange roof, wooden balcony and rust-coloured panels blend together at phone size."
+    ]
+   }
+  ]
+ }
+}

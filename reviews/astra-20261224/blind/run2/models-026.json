@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PE8NG",
+    "seen": "Mossy stone wall with overhanging slabs",
+    "shape": 5,
+    "paint": 6,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The top slabs project disproportionately far beyond the thin wall in both side views.",
+     "The front moss patch looks like a round bush stuck onto the vertical stones.",
+     "Repeated rectangular stone patterns and straight seams make the masonry look tiled."
+    ]
+   },
+   {
+    "code": "ETHR4",
+    "seen": "Pink flower cannon in wooden barrel",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The yellow opening is pinched into an uneven ring with a tiny dark centre.",
+     "The leaves and stem merge into a single yellow-green mass in the side views.",
+     "From the gameplay camera the closed pink bulb conceals the cannon opening."
+    ]
+   },
+   {
+    "code": "L5YNL",
+    "seen": "Broken purple stone platform",
+    "shape": 3,
+    "paint": 4,
+    "colour": 3,
+    "read": 3,
+    "overall": 3,
+    "flaws": [
+     "The perimeter consists of overlapping flat slabs with conspicuous triangular gaps.",
+     "A bright cyan triangular spike sticks out of one edge.",
+     "The uniformly dark purple stonework blends together, obscuring the central shape."
+    ]
+   },
+   {
+    "code": "HFBLK",
+    "seen": "Horned skeletal king with sword",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The skull's teeth and lower jaw blur together into a dark uneven patch.",
+     "The fingers around the sword grip merge into thick ridges.",
+     "Several rear cape tips have jagged, uneven edges."
+    ]
+   },
+   {
+    "code": "Y31K6",
+    "seen": "Wooden watchtower with tiled orange roof",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The rear staircase rises directly into a blank wooden wall.",
+     "The roof tiles, metal plates and circular ornaments crowd together around the eaves.",
+     "The orange roof and orange-brown walls lose separation at gameplay size."
+    ]
+   },
+   {
+    "code": "3QWJ0",
+    "seen": "Baby purple dragon with golden horns",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 5,
+    "overall": 7,
+    "flaws": [
+     "At gameplay size the face, horns and body collapse into a tiny dark cluster.",
+     "The tail has an uneven, bulky cream-coloured section in the rear view.",
+     "The near wing obscures much of the torso in profile."
+    ]
+   }
+  ]
+ }
+}

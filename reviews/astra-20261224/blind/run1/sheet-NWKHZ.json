@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple crystal recurve bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bowstring appears doubled in the broad views.",
+     "The pale outer limb has dark scratchy marks in the first side view.",
+     "The lower limb looks bulky and uneven around the grip in the last view."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Crystal staff with white orb",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The white orb has blotchy grey marks across its front.",
+     "The overlapping crystal points merge into a dense purple mass from behind.",
+     "The pale shaft wrapping has uneven, jagged edges."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad double-edged crystal sword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The long opening through the blade makes it look like two separate blades.",
+     "The blade shoulders have irregular dark gaps near the tip.",
+     "The first side view has a washed-out white strip with scattered dark patches."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight purple gemstone sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The first side view loses most of the blade detail in a bright white highlight.",
+     "The back of the blade has a broad, flat pink-grey patch near the tip.",
+     "The purple guard gem blends into the surrounding lavender metal."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved purple fantasy scimitar",
+    "shape": 9,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The first side view has a nearly featureless white blade face.",
+     "The pale circular spot above the guard stands out abruptly against the purple blade.",
+     "The handle wrapping becomes indistinct in the darkest side view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Crescent-headed magical hand weapon",
+    "shape": 5,
+    "paint": 6,
+    "colour": 7,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The open crescent head resembles a wrench or pincers, leaving the weapon type unclear.",
+     "The two prongs differ sharply in thickness and tip shape.",
+     "Small white lumps protrude behind the central circular ornament and interrupt the inner curve."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden crystal on stone pedestal",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The bright diagonal flare obscures several central crystal facets.",
+     "At phone size the gold ring merges into the crystal."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden archer lookout tower",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The archer's face and bow nearly disappear behind the front railing at phone size.",
+     "The orange roof and timber supports blend together in the miniature."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Wooden archer tower with ladder",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The dark roof, posts and platform merge into one brown mass at phone size.",
+     "The crossed supports beneath the platform are difficult to distinguish from the shaded interior.",
+     "A thin pale fringe traces portions of the roof and timber edges."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Stone archer tower with flag",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The archer blends into the dark wooden gallery at phone size.",
+     "The green flag has little contrast against the background.",
+     "The ivy breaks up the outline of the lower stone walls."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Stone tower with two archers",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The two archers become an indistinct dark strip beneath the roof at phone size.",
+     "The overlapping banners, vines and gold trim crowd the stone facade.",
+     "The rooftop gem has a fuzzy white halo."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Purple lightning orb tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lightning strokes have soft, fuzzy edges compared with the sharply defined gold frame.",
+     "The dark right side of the pedestal loses much of its facet detail at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Catapult loaded with thorny vines",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "At phone size the raised throwing arm and bowl resemble a wooden spoon.",
+     "The green projectile blends into a dense cluster of leaves.",
+     "The loose projectile at the lower right merges with the edge of the base."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Potted purple poison flower",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The small green droplet nearly disappears at phone size.",
+     "The curved petal folds merge into a single purple bulb in the miniature."
+    ]
+   }
+  ]
+ }
+}

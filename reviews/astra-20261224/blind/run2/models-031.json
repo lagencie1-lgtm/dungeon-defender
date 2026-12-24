@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "CAUEC",
+    "seen": "Ice crystal tower with gold trim",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white snow around the upper rim and base loses much of its surface detail in bright highlights.",
+     "The small ice shards around the base merge into irregular white lumps.",
+     "The crystal has a large nearly featureless white face in the second view."
+    ]
+   },
+   {
+    "code": "RL2V0",
+    "seen": "Christmas ice tower with presents",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The upper rim packs snow, diamonds, beads, scallops and greenery into a crowded band.",
+     "The pale blue emblem on the rear banner is indistinct and uneven.",
+     "At phone size the striped pillars, presents and garlands blend into a busy red and green mass."
+    ]
+   },
+   {
+    "code": "GN8PL",
+    "seen": "Little spearman with round shield",
+    "shape": 5,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The last side view shows two overlapping round shields with separate gold rims and bosses.",
+     "The helmet dome has broad cloudy patches, especially across the back.",
+     "The fingers gripping the spear merge into rounded, uneven bulges."
+    ]
+   },
+   {
+    "code": "U9YLA",
+    "seen": "Ruined purple wall with crystal spikes",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The stone faces have a repetitive, crumpled texture that obscures individual block edges.",
+     "The wall and fallen rubble are nearly the same dark purple throughout.",
+     "The bright cyan spikes appear as flat, nearly solid triangles beside the mottled purple spikes."
+    ]
+   },
+   {
+    "code": "ELVA9",
+    "seen": "Red and gold ballista tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 9,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "From the front the bow arms overlap the central stock and almost completely conceal the bolt.",
+     "At phone size the weapon resembles a peaked red roof above the wooden stand.",
+     "The crank and central fittings overlap into a crowded cluster in the rear view."
+    ]
+   },
+   {
+    "code": "NB2MZ",
+    "seen": "Wooden archer watchtower with red roof",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The orange roof, timber frame and gold fittings are close in hue and brightness.",
+     "The small arrow bundles beside the lower posts have ragged, fused tips.",
+     "At phone size the bow emblem blends into the beam above the ladder."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Volcanic forge with hammer and anvil",
+    "shape": 8,
+    "paint": 9,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The glowing furnace behind the anvil competes with its upper edge.",
+     "The hammer head blends into the dark rocks beneath it at phone size.",
+     "The lava, furnace and volcano merge into a mass of orange at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Horned helmet over a war camp",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The helmet's dark face opening merges with the wooden post beneath it.",
+     "The red banner and neighboring tent roofs have very similar colours and values.",
+     "The torches, stakes and tent details become visual clutter at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Glowing crystal throne in a cavern",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The purple seat blends into the large crystal behind it.",
+     "The smaller blue crystals and throne armrests overlap into a crowded silhouette at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Empty nest on a stormy peak",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The brown sticks across the nest form a tangled mass with little visible interior.",
+     "The upward-pointing rocks resemble horns more prominently than the nest at phone size.",
+     "The snowy foreground occupies nearly half the image and draws attention away from the nest."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Glowing honeycomb pattern",
+    "shape": 9,
+    "paint": 6,
+    "colour": 5,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The grey cell interiors have cloudy, uneven dark patches.",
+     "The broad white glow softens the hexagon edges and washes out the intersections.",
+     "The cells lose much of their interior contrast at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "White cloak with gold clasp",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The lower folds have soft, airbrushed shading with little surface definition.",
+     "The gold clasp and its surrounding trim merge into a small brown spot at phone size.",
+     "The curled right hem has a blunt, rounded tip with a flat grey underside."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Treasure chest overflowing with blue gems",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The loose gems along the bottom merge into a continuous cyan strip at phone size.",
+     "The central pile of gems obscures most of the chest opening."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Three sparkling blue gems",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The broad cyan faces on the two lower gems have soft, cloudy patches between the sharper facets.",
+     "The dark brown outline is noticeably thicker along the lower edges than around the upper tips."
+    ]
+   }
+  ]
+ }
+}

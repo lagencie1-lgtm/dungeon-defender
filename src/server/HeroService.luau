@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local GearLooks = require(ReplicatedStorage.Shared.GearLooks)
 local Ground = require(ReplicatedStorage.Shared.Ground)
+local HeroMoves = require(ReplicatedStorage.Shared.HeroMoves)
 local Items = require(ReplicatedStorage.Shared.Items)
 local Loot = require(ReplicatedStorage.Shared.Loot)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -498,7 +499,7 @@ local function newPart(props)
 end
 
 local function makeBlade(character, hand, skin, color, length, thick)
-	local grip = hand.CFrame * CFrame.new(0, -hand.Size.Y / 2, 0)
+	local grip = hand.CFrame * CFrame.new(HeroMoves.Grip(hand))
 	local blade
 	if skin.Baguette then
 		blade = newPart({ Name = "HeroWeapon", Shape = Enum.PartType.Cylinder, Size = Vector3.new(length + 0.5, 0.9 * thick, 0.9 * thick),
@@ -582,6 +583,11 @@ local BOOT_HIGH = 1.55
 -- once: back to the round 1 values.
 local AMULET_HIGH = 0.3
 local AMULET_DROP = 0.35
+-- (blind check 2026-12-24: on Lanternwood, Moonstone, Rimewarden, Suncrest and Cinderforge the amulet floated in front of
+-- the chest: it hung on the front of the armour's whole box, belt and collar included) where the chest really is under it,
+-- a share of the armour's depth in front of the torso's middle (art/blender/chest_front.py)
+local CHEST_FRONT = { Brambleguard = 0.455, Cinderforge = 0.519, Hearthwatch = 0.422, Lanternwood = 0.327, Moonstone = 0.364,
+	Riftkeeper = 0.417, Rimewarden = 0.411, Suncrest = 0.468 }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -1166,7 +1172,8 @@ local function giveArmor(player, character)
 	local amulet = GearLooks.Worn(player, "AmuletSkins", "AmuletSkin")
 	if amulet and torso then
 		local unit = torso.Size.X
-		local front = math.max(torso.Size.Z, armorSize and armorSize.Z or 0) * 0.5 + unit * 0.035
+		local chest = armorSize and armorSkin and CHEST_FRONT[armorSkin.Id]
+		local front = (chest and chest * armorSize.Z or math.max(torso.Size.Z, armorSize and armorSize.Z or 0) * 0.5) + unit * 0.035
 		local mount = torso.CFrame * CFrame.new(0, torso.Size.Y * 0.31, -front)
 		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
 		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,
@@ -1192,6 +1199,8 @@ local function giveArmor(player, character)
 	return worn
 end
 
+local BOW_HANDLE = { Brambleguard = 0.22, Cinderforge = 0.12, Hearthwatch = 0.20, Lanternwood = 0.08, Moonstone = 0.32,
+	Riftkeeper = 0.18, Rimewarden = 0.26, Suncrest = 0.31 }
 -- builds the hero's weapon: shape from the hero (and weapon type), colour from
 -- the shop skin. The Classic skin glows in the weapon's rarity colour.
 local function giveWeapon(player, character)
@@ -1223,7 +1232,7 @@ local function giveWeapon(player, character)
 	end
 	local accessoryColor = skin.PaintTint and (rarity and rarity.Color or Config.Swords[1].Color) or color
 	local heroId = player:GetAttribute("HeroId") or "Swordmaster"
-	local grip = hand.CFrame * CFrame.new(0, -hand.Size.Y / 2, 0)
+	local grip = hand.CFrame * CFrame.new(HeroMoves.Grip(hand))
 	-- a hat or helmet replaces the avatar's own hair and hats (they poked through it), and they come back without one
 	hideHair(character, hairHidden(player))
 
@@ -1234,7 +1243,11 @@ local function giveWeapon(player, character)
 	-- towards the target; HeroMoves.Hold tips the wrist so it hangs upright at rest. Before, it was in the right hand,
 	-- the hand the draw pulls back to the cheek (2026-12-13).
 	local bowHand = character:FindFirstChild("LeftHand") or hand
-	local bowGrip = bowHand.CFrame * CFrame.new(0, -bowHand.Size.Y / 2, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+	local bowGrip = bowHand.CFrame * CFrame.new(HeroMoves.Grip(bowHand)) * CFrame.Angles(-math.pi / 2, 0, 0)
+	-- (Lemp 2026-12-24) the bow's wooden handle in the fist, not the middle of its box, which is the air between the wood
+	-- and the string: how far the handle stands from the middle in studs, measured on each set's model
+	-- (turned so the string is on the archer's side: it hung to the left, the bow flat to the enemy in every shot)
+	bowGrip *= CFrame.Angles(0, math.pi / 2, 0) * CFrame.new(-(skin.PaintTint and BOW_HANDLE[skin.Id] or 0.32), 0, 0)
 	local headScale = head and head.Size.Y / 1.2 or 1
 	local function hat(model, height, lift)
 		if not helmetWorn and head then
@@ -1279,7 +1292,7 @@ local function giveWeapon(player, character)
 		if attachGear(character, hand, model, up * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, gearSkin) then
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
 			if weaponLook == "Twin" and left then
-				local leftUp = left.CFrame * CFrame.new(0, -left.Size.Y / 2, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+				local leftUp = left.CFrame * CFrame.new(HeroMoves.Grip(left)) * CFrame.Angles(-math.pi / 2, 0, 0)
 				attachGear(character, left, model, leftUp * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, gearSkin)
 			end
 			return

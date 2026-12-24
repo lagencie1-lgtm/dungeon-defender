@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PE9O4",
+    "seen": "Stone watchtower with red tiled roof",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "Several lower roof tiles have uneven, pinched corners and wavy edges.",
+     "The ivy on the side walls forms crowded clumps with indistinct individual leaves.",
+     "The flag nearly disappears against the pole in the first view."
+    ]
+   },
+   {
+    "code": "VTM36",
+    "seen": "Stacked crates, barrels and coiled rope",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The crates and barrels share almost identical orange wood tones and merge at phone size.",
+     "The rope coils have swollen, uneven strands that fuse together near the loose end.",
+     "The dark crate corner fittings have soft, irregular edges and little surface definition."
+    ]
+   },
+   {
+    "code": "QCEBM",
+    "seen": "Wooden palisade on stone foundation",
+    "shape": 6,
+    "paint": 4,
+    "colour": 5,
+    "read": 8,
+    "overall": 5,
+    "flaws": [
+     "The log faces are covered in dense, repetitive, noisy bark texture that obscures individual logs.",
+     "The sharpened tips are stark orange faceted cones with abrupt transitions into the dark bark.",
+     "The foundation has a busy miniature brick pattern with conspicuous repetition across its length."
+    ]
+   },
+   {
+    "code": "P2Q4H",
+    "seen": "Dragon-mouthed cannon with ammunition hopper",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "From the front, the raised hopper overlaps the muzzle and obscures the barrel silhouette.",
+     "The ammunition in the rear hopper looks like a fused cluster of irregular dark lumps.",
+     "The bright gold trim and orange barrel highlights run together around the muzzle at phone size."
+    ]
+   },
+   {
+    "code": "ZPI0H",
+    "seen": "Ruined stone wall with moss",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The moss resembles separate round green blobs perched on the stones.",
+     "The masonry has mottled, repetitive grey-brown patches and harsh dark seams.",
+     "The single projecting block at the front sticks straight out from the wall like a short step."
+    ]
+   },
+   {
+    "code": "MGAZT",
+    "seen": "Mossy boulders wrapped in orange roots",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The rear view forms two nearly symmetrical rounded lobes with a deep central crease.",
+     "The intensely yellow moss has blown-out highlights and soft, melted-looking edges.",
+     "The thick orange root ends in a bulbous red knot on top that resembles a separate fruit."
+    ]
+   }
+  ]
+ }
+}

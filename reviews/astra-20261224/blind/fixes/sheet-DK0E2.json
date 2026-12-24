@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_lanternwood",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered oval forearm shell with a narrower wrist, raised leather straps and a slanted upper rim. Paint the shell dark walnut with broad controlled highlights, lighter caramel straps and a bright brass lantern against a dark inset.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_cuisse_lanternwood",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a longer thigh-shaped cuff tapering toward the knee, with two clean overlapping curved plates and a raised front shield extending below the sides. Paint distinct gold plate edges, a dark brown belt and a simplified bright lantern with a deep shadow behind it.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "gear_hood_lanternwood",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Smooth the jagged face opening and thin the rolled lower rim to a consistent fabric thickness. Repaint all views with clean golden cloth, a dark inner lining and broad folds running from the crown toward the neck, eliminating the grey smear.",
+    "expected": 7.5,
+    "effort": "M"
+   }
+  ]
+ }
+}

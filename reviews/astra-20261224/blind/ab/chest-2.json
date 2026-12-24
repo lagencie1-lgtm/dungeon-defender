@@ -1,0 +1,9 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "one": 8,
+  "two": 5,
+  "better": 1,
+  "why": "One has a clean silhouette against the brown panel and reads instantly at phone size. Two has a glaring white rectangle around the entire chest at both sizes, making it look pasted on. One still has a thin pale fringe beneath the loose red gem and coins."
+ }
+}

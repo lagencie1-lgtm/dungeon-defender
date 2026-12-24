@@ -1,0 +1,114 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple crystal ball on gold stand",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The broad pale swirls inside the lower half of the ball look blurry.",
+     "The dark wooden base nearly disappears at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Baby purple dragon with gold horns",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The curled tail and left wing overlap into a crowded purple silhouette.",
+     "The dark purple legs and claws lose separation at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Owl with blue crystal feathers",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The pale crystal tips blend into the white forehead feathers at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Orange fox with flaming tail",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The dark front paws merge together at phone size.",
+     "The orange flame and orange tail have little separation along their outer edge."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Smiling winged firefly",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The overlapping brown legs beneath the belly are difficult to distinguish.",
+     "The lower right wing blends into the glowing yellow abdomen.",
+     "The left antenna tip and wing are clipped by the image edge."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Green sprout creature",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The green arms blend into the rounded green body.",
+     "The lower leaf cluster and forehead merge at phone size.",
+     "The cream belly has broad, uneven patches of shading."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Rock golem with glowing lava core",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The raised fingers merge into a cluster of brown lumps at phone size.",
+     "The lowered fist overlaps the hip with little separation.",
+     "The small rock plates around the glowing core become visually crowded at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Fluffy kitten wearing leaves and flowers",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The leafy back covering blends into the striped fur at phone size.",
+     "The curled tail and leafy haunch form a crowded silhouette on the left.",
+     "The forehead flower and surrounding leaves become an indistinct pale patch at phone size."
+    ]
+   }
+  ]
+ }
+}

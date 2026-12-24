@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver shield pendant with fiery inlay",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The suspension loop is lumpy and uneven around its opening.",
+     "The pale central shield has a blurry, washed-out face.",
+     "The engraved pattern on the back has thin, jagged branches that disappear at small size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Lava leather armoured boot",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The back of the shaft is a broad, indistinct brown patch.",
+     "The toe highlight is blotchy, with abrupt changes between facets.",
+     "The dark sole blends into the lower leather along the sides."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Buckled lava bracer",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The back has a large blurry brown panel with little defined surface detail.",
+     "The upper rim is uneven and pinched at the sides.",
+     "The white centre of the front ornament has an irregular, smeared outline."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Fiery plate chest armour",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The shoulder plates have uneven, jagged lower edges in the front view.",
+     "The white chest emblem is an indistinct silhouette inside its gold surround.",
+     "The lower side plates bunch into irregular folds beneath the belt."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Belted armoured waist guard",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The short cylindrical silhouette resembles a barrel from most angles.",
+     "The front and back both have prominent belt buckles, making their orientation unclear.",
+     "The side views have crowded, uneven projections where the plates meet the belt."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Buckled plate leg guard",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The nearly straight cylindrical outline gives little indication of the limb it covers.",
+     "The upper side plates bulge outward into uneven pointed lips.",
+     "The lower side panels contain muddy dark patches where the plate edges become indistinct."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Bronze closed knight helmet",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear dome has a conspicuous vertical seam with a dark line of small marks.",
+     "The broad side and rear surfaces have soft, blotchy orange shading.",
+     "The front diamond ornament has an irregular white centre that blends into its bright border."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Broken partial helmet shell",
+    "shape": 2,
+    "paint": 3,
+    "colour": 5,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "Large sections of the shell are absent, leaving abrupt vertical cut edges in the front and back views.",
+     "One side exposes a dark hollow interior surrounded by dangling slivers and detached fragments.",
+     "The remaining outer shell has broad, blurry pink-orange patches and harsh polygonal shading."
+    ]
+   }
+  ]
+ }
+}

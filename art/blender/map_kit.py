@@ -51,6 +51,31 @@ THEMES = {
 T = THEMES[theme]
 n_made = 0
 
+# KIT_PLAIN=1 (2026-12-24, "better without a new Tripo model"): the same pieces on the same footprint, but every stone in
+# one plain tone (no tiled little stones on each stone), solid crystals, draped moss, tapered lava cracks let into the
+# stone, nothing neon, a 1024 paint. The painter then adds the strokes (scripts/redo_paint.py).
+PLAIN = os.environ.get("KIT_PLAIN") == "1"
+import shapes  # noqa: E402
+shapes.setup(rnd)
+TONES = {"stone": (0.66, 0.62, 0.53), "basalt": (0.33, 0.28, 0.30), "rune_stone": (0.47, 0.40, 0.62), "t_cave_wall": (0.62, 0.55, 0.76),
+         "iron": (0.40, 0.38, 0.40), "leaves": (0.40, 0.56, 0.22), "wood_dark": (0.45, 0.30, 0.18), "wood": (0.62, 0.43, 0.24),
+         "bark": (0.40, 0.28, 0.18), "cloth": (0.80, 0.66, 0.42), "crystal": shapes.CYAN}
+if PLAIN:
+    if theme == "crystal":
+        TONES["wood_dark"], TONES["wood"] = (0.52, 0.34, 0.24), (0.68, 0.46, 0.28)
+    if theme == "magma":
+        TONES["iron"] = (0.50, 0.46, 0.46)      # (the caps and treads: clearly paler than the basalt)
+    _paint, _glow = paint.paint, paint.glow
+
+    def plain(obj, key, tint=(1, 1, 1), scale=4.0):
+        if key is None:
+            return _paint(obj, None, tint)
+        g = sum(tint) / 3 / (sum(T["stone"][1]) / 3 if key == T["stone"][0] else sum(T["cap"][1]) / 3 if key == T["cap"][0] else 1)
+        g = max(0.8, min(1.2, g)) * rnd.uniform(0.92, 1.08)
+        return _paint(obj, None, tuple(min(1.0, c * g) for c in TONES[key]))
+    paint.paint = plain
+    paint.glow = lambda obj, c: _paint(obj, None, tuple(min(1.0, v * 0.97) for v in c))
+
 
 def stone(obj, kind="stone", shade=1.0):
     key, tint, scale = T[kind]
@@ -62,6 +87,11 @@ def block(size, at, kind="stone", turn=0.0, tilt=(0, 0), round_=0.1):
     global n_made
     n_made += 1
     b = lib.box(f"B{n_made}", size, at, W, rotation=(tilt[0], tilt[1], turn))
+    if PLAIN and min(size) > 0.3:
+        for v in b.data.vertices:       # (no two stones alike: each corner a little off, one now and then chipped)
+            chip = 0.16 if rnd.random() < 0.07 else 0.0
+            v.co = [c - math.copysign(min(chip, m * 0.2), c) + rnd.uniform(-0.03, 0.03) * min(1.4, min(size)) for c, m in zip(v.co, size)]
+        round_ = min(round_ * 1.35, min(size) * 0.3)
     if round_ > 0:
         bevel(b, round_, 1)
     return stone(b, kind, rnd.uniform(0.9, 1.06))
@@ -72,6 +102,8 @@ def course_wall(length, thick, height_at, y=0.0, x0=None, gap=None, z0=0.0, big=
     `big` scales the stones (retaining walls are built of large blocks), `z0` is where the lowest course starts."""
     x0 = -length / 2 if x0 is None else x0
     z, row = z0, 0
+    if PLAIN:
+        big *= 1.22 if piece != "low" else 0.95
     while True:
         h = rnd.uniform(0.85, 1.05) * big
         x = x0 - (rnd.uniform(0.6, 1.2) * big if row % 2 else 0.0)
@@ -104,6 +136,8 @@ def moss(at, size):
     n_made += 1
     if theme == "magma":
         return block((size[0], size[1], 0.22), (at[0], at[1], at[2] + 0.05), "cap", round_=0.04)
+    if PLAIN and theme == "forest":
+        return shapes.drape((at[0], at[1], at[2] + 0.03), (size[0] * 1.25, size[1] * 1.2), drop=0.55 + rnd.uniform(0, 0.35))
     # two or three soft cushions that hang a little over the edge
     last = None
     for k in range(3):
@@ -118,6 +152,8 @@ def shard(at, height, radius, lean=(0.0, 0.0), glow=False):
     """a crystal (crystal theme) : a six-sided spike"""
     global n_made
     n_made += 1
+    if PLAIN:
+        return shapes.cluster(at, height, radius * 1.35, 4)
     c = lib.cone(f"S{n_made}", radius, height, (at[0], at[1], at[2] + height / 2), W, vertices=6, radius_top=radius * 0.12)
     c.rotation_euler = (lean[0], lean[1], rnd.uniform(0, 1))
     if glow:
@@ -129,6 +165,12 @@ def seam(at, length):
     """a glowing lava crack (magma) on a wall's front face: three short strokes that zigzag downwards"""
     global n_made
     x, y, z = at
+    if PLAIN:
+        if piece in ("pillar", "low", "face") or piece == "arch" and z > 11:      # (a solid crack stood proud of a round or
+            # thin wall, blind check round 1, and hung in the air under the arch's ring: the painter paints it instead)
+            return None
+        length = min(length * 1.1, z - 0.15) if piece in ("low", "pillar", "wall", "arch") else length * 1.1
+        return shapes.crack((x, y - 0.03, z), length, 0.24, 0.35)
     angle = rnd.uniform(-0.5, 0.5)
     last = None
     for k in range(3):
@@ -139,6 +181,19 @@ def seam(at, length):
         last = paint.glow(lib.box(f"G{n_made}", (0.13, 0.1, step + 0.08), (x + dx / 2, y, z + dz / 2), W, rotation=(0, -angle, 0)), T["glow"])
         x, z = x + dx, z + dz
     return last
+
+
+def lamp(at, size):
+    """on a post: a crystal cluster in a stone collar, or a fire in an iron cup"""
+    x, y, z = at
+    if theme == "crystal":
+        stone(bevel(lib.cylinder("Collar", size * 0.85, size * 0.4, (x, y, z + size * 0.15), W, vertices=8), 0.06, 1), "cap")
+        shapes.cluster((x, y, z + size * 0.3), size * 2.0, size * 0.42, 4)
+    else:
+        cup = lib.cone("Cup", size * 0.5, size * 0.75, (x, y, z + size * 0.35), W, vertices=8, radius_top=size * 0.95)
+        paint.paint(bevel(cup, 0.05, 1), None, (0.24, 0.22, 0.25))
+        paint.paint(lib.cylinder("Rim", size * 1.02, size * 0.2, (x, y, z + size * 0.72), W, vertices=8), None, (0.42, 0.38, 0.38))
+        shapes.flame((x, y, z + size * 0.7), size * 2.1, size * 0.95)
 
 
 def theme_touches(points, front=0.9):
@@ -154,7 +209,84 @@ def theme_touches(points, front=0.9):
                   glow=(i % 3 == 0))
 
 
-if piece == "wall":
+if PLAIN and piece == "pad":
+    c = {"forest": (0.68, 0.62, 0.50), "magma": (0.47, 0.44, 0.45), "crystal": (0.50, 0.43, 0.66)}[theme]
+    shapes.tone(bevel(lib.cylinder("Mid", 1.3, 0.3, (0, 0, 0.13), W, vertices=8), 0.08, 1), tuple(min(1, v * 1.18) for v in c))
+    for r0, r1, n, h, tw in ((1.4, 2.4, 7, 0.27, 0.2), (2.5, 3.45, 11, 0.24, 0.0)):
+        for i in range(n):
+            a = i / n * math.tau + tw
+            shapes.tone(shapes.wedge(a + 0.05 / r0, a + math.tau / n - 0.05 / r0, r0, r1 + rnd.uniform(-0.12, 0.08), 0,
+                                     h + rnd.uniform(-0.03, 0.03), 0.08), c, 0.14)
+    bed = {"forest": (0.27, 0.25, 0.14), "magma": (0.72, 0.25, 0.08), "crystal": (0.17, 0.14, 0.28)}[theme]
+    paint.paint(lib.cylinder("Bed", 3.3, 0.12, (0, 0, 0.06), W, vertices=24), None, bed)
+    if theme == "forest":
+        for a, k in ((0.5, 1.0), (2.4, 0.8), (4.3, 1.1)):
+            shapes.drape((math.cos(a) * 3.1, math.sin(a) * 3.1, 0.24), (1.2 * k, 0.9 * k), drop=0.2, sub=2)
+elif PLAIN and piece == "flags":
+    c = {"forest": (0.70, 0.64, 0.52), "magma": (0.47, 0.44, 0.45), "crystal": (0.50, 0.43, 0.66)}[theme]
+    for pts in ([(-1.92, -1.25), (-0.95, -1.42), (-0.12, -1.3), (-0.02, -0.25), (-0.85, 0.02), (-1.85, -0.16)],
+                [(0.02, -1.32), (1.1, -1.42), (1.88, -1.15), (1.93, -0.15), (1.0, 0.1), (0.13, -0.2)],
+                [(-1.9, -0.03), (-0.85, 0.16), (-0.3, 0.0), (-0.12, 0.75), (-0.35, 1.38), (-1.3, 1.45), (-1.82, 1.12)],
+                [(-0.17, -0.1), (0.12, -0.06), (1.0, 0.24), (1.02, 1.4), (0.2, 1.46), (-0.2, 1.36), (0.03, 0.75)],
+                [(1.15, 0.22), (1.9, 0.0), (1.85, 1.15), (1.16, 1.4)]):
+        shapes.tone(shapes.slab(pts, 0, 0.2 + rnd.uniform(-0.03, 0.02), 0.06), c, 0.13)
+elif PLAIN and piece == "set" and theme == "magma":
+    for i in range(6):
+        a = i / 6 * math.tau
+        shapes.tone(shapes.wedge(a + 0.02, a + math.tau / 6 - 0.02, 0.6, 1.85 + rnd.uniform(-0.06, 0.05), 0, 0.62, 0.12), TONES["basalt"], 0.14)
+    for i in range(5):
+        a = i / 5 * math.tau + 0.4
+        shapes.tone(shapes.wedge(a + 0.02, a + math.tau / 5 - 0.02, 0.4, 1.35, 0.6, 1.15, 0.1), TONES["basalt"], 0.14)
+    dark = (0.25, 0.23, 0.27)
+    for i in range(3):
+        a = i / 3 * math.tau + 0.5
+        d = (math.cos(a), math.sin(a))
+        paint.paint(shapes.beam((d[0] * 1.15, d[1] * 1.15, 1.05), (d[0] * 0.75, d[1] * 0.75, 2.5), 0.17, square=True), None, dark)
+        paint.paint(shapes.beam((d[0] * 0.75, d[1] * 0.75, 2.45), (d[0] * 1.35, d[1] * 1.35, 3.5), 0.15, square=True), None, dark)
+        paint.paint(bevel(lib.box("Foot", (0.55, 0.55, 0.2), (d[0] * 1.15, d[1] * 1.15, 1.2), W, rotation=(0, 0, a)), 0.05, 1), None, (0.36, 0.33, 0.36))
+    bowl = lib.cone("Bowl", 0.75, 1.15, (0, 0, 2.95), W, vertices=12, radius_top=1.55)
+    paint.paint(bevel(bowl, 0.08, 1), None, (0.30, 0.27, 0.31))
+    for i in range(12):
+        a = i / 12 * math.tau
+        paint.paint(shapes.wedge(a, a + math.tau / 12, 1.32, 1.72, 3.4, 3.72, 0.05), None, (0.46, 0.42, 0.42))
+    paint.paint(lib.cylinder("Bed", 1.35, 0.2, (0, 0, 3.55), W, vertices=12), None, (1.0, 0.50, 0.10))
+    for i in range(8):
+        a, r = i * 2.4, 0.42 * math.sqrt(i)
+        import bpy
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(0.34, 0.44), location=(math.cos(a) * r, math.sin(a) * r, 3.72 + 0.1 * (i == 0)),
+                                              rotation=(rnd.uniform(0, 3), rnd.uniform(0, 3), 0))
+        o = bpy.context.active_object
+        lib._paint(o, W)
+        paint.paint(o, None, (0.20, 0.16, 0.18) if i % 3 else (0.92, 0.36, 0.08))
+    shapes.flame((0, 0, 3.75), 0.88, 0.75)
+elif PLAIN and piece == "set" and theme == "crystal":
+    iron, wood, dark = (0.42, 0.42, 0.50), (0.68, 0.45, 0.26), (0.46, 0.30, 0.20)
+    for i in range(5):
+        shapes.tone(bevel(lib.box("Tie", (0.75, 3.3, 0.26), (-3.0 + i * 1.5, 0, 0.13), W, rotation=(0, 0, rnd.uniform(-0.05, 0.05))), 0.06, 1), dark, 0.12)
+    for y in (-1.05, 1.05):
+        paint.paint(bevel(lib.box("Rail", (7.5, 0.26, 0.28), (0, y, 0.4), W), 0.05, 1), None, iron)
+    for x in (-1.15, 1.15):
+        for y in (-1.15, 1.15):
+            w = bevel(lib.cylinder("Wheel", 0.72, 0.3, (x, y * 1.12, 1.12), W, vertices=14, rotation=(math.pi / 2, 0, 0)), 0.06, 1)
+            paint.paint(w, None, (0.34, 0.34, 0.42))
+            paint.paint(lib.cylinder("Hub", 0.26, 0.42, (x, y * 1.12, 1.12), W, vertices=8, rotation=(math.pi / 2, 0, 0)), None, (0.78, 0.60, 0.30))
+    for row in range(3):        # the tub: planks, wider at the top
+        z, k = 1.45 + row * 0.5, 1.5 + row * 0.16
+        for y in (-1, 1):
+            shapes.tone(bevel(lib.box("Plank", (2 * k + 0.25, 0.2, 0.48), (0, y * (0.92 + row * 0.1), z), W, rotation=(-y * 0.2, 0, 0)), 0.05, 1), wood, 0.12)
+            shapes.tone(bevel(lib.box("End", (0.2, 1.84 + row * 0.2, 0.48), (y * (k + 0.1), 0, z), W, rotation=(0, y * 0.3, 0)), 0.05, 1), wood, 0.12)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            paint.paint(shapes.beam((x * 1.55, y * 0.97, 1.15), (x * 2.0, y * 1.25, 2.75), 0.17, square=True), None, iron)
+    for y in (-1, 1):
+        paint.paint(bevel(lib.box("Lip", (4.1, 0.26, 0.2), (0, y * 1.22, 2.72), W), 0.05, 1), None, iron)
+        paint.paint(bevel(lib.box("LipEnd", (0.26, 2.5, 0.2), (y * 1.95, 0, 2.72), W), 0.05, 1), None, iron)
+    paint.paint(lib.box("Load", (3.6, 2.2, 0.3), (0, 0, 2.5), W), None, (0.24, 0.18, 0.40))
+    for x, y, h, r, i in ((0, 0.1, 1.85, 0.46, 0), (-1.05, -0.25, 1.35, 0.38, 1), (1.05, 0.2, 1.45, 0.4, 1), (-0.5, 0.65, 1.2, 0.33, 0),
+                          (0.5, -0.6, 1.1, 0.34, 1), (1.35, -0.55, 0.95, 0.28, 0), (-1.35, 0.55, 0.95, 0.28, 0)):
+        shapes.crystal((x, y, 2.5), h, r, (-y * 0.35, x * 0.25), x + y, (shapes.CYAN, shapes.VIOLET)[i])
+    rubble(3, 3.4, 1.6, kind="cap")
+elif piece == "wall":
     def top(x):
         # tall at the left end, a bite out of the middle, low at the right end
         t = (x + 7) / 14
@@ -230,7 +362,9 @@ elif piece == "bridge":
         for end in (-1, 1):
             block((1.7, 1.7, 3.3), (end * 8.3, y, 1.65), round_=0.12)
             block((2.0, 2.0, 0.4), (end * 8.3, y, 3.5), round_=0.1)
-            if T["glow"]:
+            if PLAIN and T["glow"]:
+                lamp((end * 8.3, y, 3.7), 0.7)
+            elif T["glow"]:
                 paint.glow(lib.box(f"Lamp{side}{end}", (0.7, 0.7, 0.7), (end * 8.3, y, 4.05), W, rotation=(0, 0, math.pi / 4)), T["glow"])
             elif end == 1:
                 moss((end * 8.3, y, 3.75), (1.6, 1.6, 0.25))
@@ -318,14 +452,43 @@ elif piece == "stairs":
     for i in range(steps):
         top = 5.0 - i * rise
         x = -2.6 + i * run
-        block((run + 0.04, depth, top + 1.5), (x, y_mid, (top - 1.5) / 2), round_=0.08)
-        if theme != "forest":
+        if PLAIN:       # courses of stones up to the step, not one tall column
+            z = -1.5
+            while z < top - 0.15:
+                h = min(1.08, top - 0.12 - z)
+                block((run + 0.03, depth, h), (x + (0.0), y_mid, z + h / 2), round_=0.09)
+                z += h + 0.02
+        else:
+            block((run + 0.04, depth, top + 1.5), (x, y_mid, (top - 1.5) / 2), round_=0.08)
+        if theme != "forest" or PLAIN:
             # a paler tread on each step, so the stairs read as stairs on a dark map
-            block((run - 0.1, depth - 0.1, 0.14), (x, y_mid, top + 0.05), "cap", round_=0.03)
+            if PLAIN:
+                t = bevel(lib.box(f"Tread{i}", (run + 0.02, depth + 0.02, 0.3), (x + 0.05, y_mid, top - 0.03), W), 0.08, 1)
+                shapes.tone(t, ({"forest": (0.80, 0.75, 0.63), "magma": (0.56, 0.51, 0.50),
+                                                                                  "crystal": (0.68, 0.61, 0.82)}[theme]), 0.05)
+            else:
+                block((run - 0.1, depth - 0.1, 0.14), (x, y_mid, top + 0.05), "cap", round_=0.03)
         # the outer cheek steps down with the flight
-        block((run + 0.06, 0.55, top + 2.1), (x, -0.65 - depth - 0.22, (top + 0.6 - 1.5) / 2), "cap" if theme == "magma" else "stone", round_=0.08)
-    block((1.1, 1.1, 2.2), (-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, 1.1), round_=0.12)   # newel at the foot
-    if T["glow"]:
+        if PLAIN:
+            z, k = -1.5, i
+            while z < top + 0.3:
+                h = min(1.0 if k % 2 else 1.3, top + 0.35 - z)
+                if h > 0.15:
+                    block((run + 0.05, 0.6, h), (x, -0.65 - depth - 0.22, z + h / 2), round_=0.09)
+                z += h + 0.02
+                k += 1
+            block((run + 0.12, 0.8, 0.3), (x, -0.65 - depth - 0.22, top + 0.48), "cap" if theme != "forest" else "stone", round_=0.08)
+        else:
+            block((run + 0.06, 0.55, top + 2.1), (x, -0.65 - depth - 0.22, (top + 0.6 - 1.5) / 2), "cap" if theme == "magma" else "stone", round_=0.08)
+    if PLAIN:
+        block((1.1, 1.1, 1.8), (-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, -0.6), round_=0.12)
+        block((1.1, 1.1, 1.7), (-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, 1.15), round_=0.12)
+        block((1.35, 1.35, 0.3), (-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, 2.1), "cap" if theme != "forest" else "stone", round_=0.08)
+    else:
+        block((1.1, 1.1, 2.2), (-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, 1.1), round_=0.12)   # newel at the foot
+    if PLAIN and T["glow"]:
+        lamp((-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, 2.2), 0.5)
+    elif T["glow"]:
         paint.glow(lib.box("Lamp", (0.6, 0.6, 0.6), (-2.6 + steps * run - 0.1, -0.65 - depth - 0.1, 2.5), W, rotation=(0, 0, math.pi / 4)), T["glow"])
     if theme == "forest":
         moss((-2.4, -0.65 - depth - 0.2, 5.7), (1.2, 0.7, 0.2))
@@ -356,6 +519,17 @@ elif piece == "tower":
 
     def tube(name, points, r0, r1, kind):
         """a tapering bent tube through `points` (roots, the trunk, branches)"""
+        if PLAIN:       # one round ridged root with no joints
+            import foliage as F
+            F.setup(rnd, 11)
+            pts = []
+            for a, b in zip(points, points[1:]):
+                pts += [tuple(Vector(a).lerp(Vector(b), t)) for t in (0, 0.5)]
+            pts.append(points[-1])
+            soft = [pts[0]] + [tuple((Vector(p) * 2 + Vector(q) + Vector(r)) / 4) for q, p, r in zip(pts, pts[1:], pts[2:])] + [pts[-1]]
+            m = len(soft) - 1
+            shapes.tone(F.tube(soft, [(r0 + (r1 - r0) * i / m) * rnd.uniform(0.92, 1.12) for i in range(m + 1)], ring=9, ridges=3, ridge_depth=0.10), (0.42, 0.29, 0.19), 0.05)
+            return
         n = len(points) - 1
         for i in range(n):
             a, b = Vector(points[i]), Vector(points[i + 1])
@@ -392,8 +566,8 @@ elif piece == "tower":
     block((1.6, 1.7, 0.4), (-2.55, -s + t / 2, 8.8), round_=0.08)
     # merlons along the high corner: back wall from the left, left wall from the back
     for i, x in enumerate((-3.6, -1.4)):
-        block((1.3, 1.6, 1.1), (x, s - t / 2, top_at(x, s) + 0.5), round_=0.1)
-    block((1.6, 1.3, 1.1), (-s + t / 2, 1.6, top_at(-s, 1.6) + 0.5), round_=0.1)
+        block((1.3, 1.6, 1.1), (x, s - t / 2, top_at(x, s) + (0.0 if PLAIN else 0.5)), round_=0.1)
+    block((1.6, 1.3, 1.1), (-s + t / 2, 1.6, top_at(-s, 1.6) + (0.0 if PLAIN else 0.5)), round_=0.1)
     # the fallen stones of the broken corner, and a few at the foot all round
     for i in range(6):
         r = rnd.uniform(0.5, 0.95)
@@ -409,7 +583,8 @@ elif piece == "tower":
     # (the crown in lobed clumps with painted light and shadow bands, like the map's trees: tree_painted.py)
     import foliage
     foliage.setup(rnd, 11)
-    for k, (x, y, z, r) in enumerate(((5.2, -3.6, 19.8, 3.0), (2.4, -4.8, 20.6, 2.7), (4.6, 0.8, 20.4, 2.8),
+    crown = ((5.0, -3.2, 19.4, 3.3), (2.2, -4.2, 20.0, 3.0), (4.4, 0.6, 19.9, 3.1), (1.8, -1.2, 20.6, 3.0), (3.5, -1.8, 21.8, 3.5))
+    for k, (x, y, z, r) in enumerate(crown if PLAIN else ((5.2, -3.6, 19.8, 3.0), (2.4, -4.8, 20.6, 2.7), (4.6, 0.8, 20.4, 2.8),
                                       (3.6, -1.8, 22.4, 3.1))):
         foliage.leaves(foliage.clump((x, y, z), (r * 1.05, r, r * 0.75), lobes=14), 0.5 + 0.15 * k,
                        (1.05, 1.1, 0.72), (0.52, 0.72, 0.66))
@@ -535,7 +710,12 @@ elif piece == "hoist":
     wheel = lib.cylinder("Pulley", 0.55, 0.3, (0.0, -4.3, 7.75), W, vertices=12, rotation=(0, math.pi / 2, 0))
     paint.paint(wheel, "iron", (0.8, 0.8, 0.86), 1.2)
     paint.paint(lib.cylinder("Rope", 0.07, 3.6, (0.0, -4.85, 5.75), W, vertices=6), "cloth", (0.85, 0.75, 0.6), 1.0)
-    paint.paint(lib.cylinder("Rope2", 0.07, 6.2, (0.0, -1.2, 4.6), W, vertices=6,
+    if PLAIN:
+        shapes.rope([(0.0, 1.9, 1.9), (0.0, 0.95, 7.4), (0.0, -4.3, 8.32)], 0.08)
+        shapes.coil((0.0, 1.9, 1.3), 0.62, 5, 0.09, axis="x")
+        shapes.coil((0.0, -4.3, 7.75), 0.5, 1, 0.1, axis="x")
+    else:
+      paint.paint(lib.cylinder("Rope2", 0.07, 6.2, (0.0, -1.2, 4.6), W, vertices=6,
                              rotation=(math.atan2(3.1, 6.2), 0, 0)), "cloth", (0.85, 0.75, 0.6), 1.0)
     crate = lib.box("Crate", (1.9, 1.7, 1.4), (0.0, -4.85, 3.3), W)
     paint.paint(bevel(crate, 0.06, 1), "wood", (0.9, 0.82, 0.86), 1.4)
@@ -639,6 +819,8 @@ else:
     raise SystemExit("unknown piece " + piece)
 
 size = {"wall": 512, "arch": 512, "bridge": 512, "face": 512, "tower": 1024, "furnace": 1024, "hoist": 512, "cliff": 1024, "outcrop": 1024}.get(piece, 256)
+if PLAIN:
+    size = 1024
 parts = paint.bake(f"mapkit_{piece}_{theme}", out[:-4] + "_paint.png", size)
 print("TRIANGLES", lib.triangles(parts))
 lib.export_fbx(out)

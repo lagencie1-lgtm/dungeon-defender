@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon scrap",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Redraw the pile as one large gold gear, one smaller cool steel gear and a single bent turquoise plate, with distinct outer contours and clearly open gear holes. Remove loose bolts and rust speckles, use deep contact shadows between parts and check readability at 40 pixels.",
+    "expected": 8.5,
+    "effort": "M"
+   }
+  ]
+ }
+}

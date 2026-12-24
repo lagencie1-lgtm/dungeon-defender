@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "mapkit_wall_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build chunky bevelled blocks with uneven courses, a broken skyline and a few separated rubble clusters. Paint broad violet stone faces with restrained creases and give every crystal distinct cyan, blue and lavender facets.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "mapkit_wall_forest",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Flatten and spread the moss over broken edges, trailing it down selected joints, and chip and rotate the fallen bricks. Paint quieter sandstone faces with alternating warm values and darker contact shadows beneath the rubble.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_wall_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build irregular bevelled basalt blocks with branching fissures that follow joints and split selected stones around both sides. Paint cool charcoal faces, restrained edge highlights and tapered lava channels with yellow cores and orange margins.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "pet_starunicorn",
+    "better": "yes",
+    "method": "repaint",
+    "second": "game setting",
+    "steps": "Carry broad rainbow ribbons continuously around the rear mane and tail, painting deep colour separation between locks and stronger contrast around the eyes and horn. Increase the pet's displayed size by about 35% and check its silhouette beside the player at phone resolution.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "raid_seal",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Keep the standing-stone silhouette appropriate to a raid seal and extend large luminous rune motifs onto both flanks. Align the broken gold band ends and make the lightning split follow their gap cleanly.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "tower_ballista_l3_scrapworks",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Stagger the crossbows in height, thicken their bow limbs and remove redundant ropes, boards and gears. Paint the weapons dark iron with bright bolt tips against a lighter timber base and restore clean red-and-cream banners.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

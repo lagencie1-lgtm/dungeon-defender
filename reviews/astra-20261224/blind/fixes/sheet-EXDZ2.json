@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_staff_cinderforge",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the broken crystal with a clean, elongated faceted gem and reshape the orange prongs into evenly spaced, tapered claws that leave its silhouette visible. Paint cool pearl-grey facet shadows with restrained white highlights and restore bold, continuous spiral shading around the shaft.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

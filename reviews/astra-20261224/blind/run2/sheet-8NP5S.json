@@ -1,0 +1,113 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Wooden barricade with round shield",
+    "shape": 8,
+    "paint": 9,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The shield's wooden centre blends into the logs behind it.",
+     "The dark metal bands disappear against the posts at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden catapult loaded with rock",
+    "shape": 8,
+    "paint": 9,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The throwing arm and triangular supports merge into a brown tangle at phone size.",
+     "The rear wheel is largely obscured by the chassis.",
+     "The grey rock has little contrast against the background at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Cannon with fire inside barrel",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The dark underside of the barrel merges with the wooden support behind it."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Ice crystal on stone pedestal",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The pale ice around the crystal's foot blends into the light stone blocks."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Wind-blowing wooden face totem",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 5,
+    "overall": 7,
+    "flaws": [
+     "At phone size the eyes, nose and curled moustache collapse into an indistinct cluster.",
+     "The thin weather vane becomes nearly invisible at phone size.",
+     "The pale wind curls dominate the miniature silhouette and obscure the face's expression."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Red-roofed guard tower with spears",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The dark window interior loses its framing at phone size.",
+     "The two spear shafts blend into the right wall.",
+     "The red flag nearly disappears against the background at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Hanging beehive with flying bees",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The three bees become scattered gold and cream flecks at phone size.",
+     "The hive's layered lower edge looks uneven and crumpled.",
+     "The dark wooden crossbeam blends into the background at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Roofed well with glowing purple water",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The roof and upright posts lose their outer edges against the dark background at phone size.",
+     "The thin crank handle is barely visible in the miniature."
+    ]
+   }
+  ]
+ }
+}

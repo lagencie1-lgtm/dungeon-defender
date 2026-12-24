@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "TZTUB",
+    "seen": "Red-bearded blacksmith carrying a hammer",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The hammer head has uneven, blobby corners and a blurry circular end cap.",
+     "The back of the apron is a broad, muddy brown patch with little painted definition.",
+     "The small metal tools at the front of the belt merge into an indistinct silver cluster."
+    ]
+   },
+   {
+    "code": "1CXQY",
+    "seen": "Circular patch of broken stone paving",
+    "shape": 5,
+    "paint": 5,
+    "colour": 5,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The outer slabs overlap in a jumble of thin, angular edges.",
+     "The upright triangular wedges around the centre interrupt the otherwise flat paving.",
+     "The pale, blurry brick pattern runs across the slabs with little distinction between individual stones."
+    ]
+   },
+   {
+    "code": "35SHB",
+    "seen": "Snow-covered festive stone watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof snow forms irregular thick blobs that obscure much of the red tiling.",
+     "The rear staircase ends against an uninterrupted brick wall.",
+     "The presents, leaves and snow around the base merge into a busy fringe at phone size."
+    ]
+   },
+   {
+    "code": "KH7CY",
+    "seen": "Ruined stone gateway with moss",
+    "shape": 6,
+    "paint": 5,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The moss looks like rounded green sausages laid across the lintel and fallen block.",
+     "The brickwork is soft and repetitive, especially down the tall pillars.",
+     "The squared lintel and nearly identical straight pillars give the gateway a rigid rectangular outline."
+    ]
+   },
+   {
+    "code": "JXNAR",
+    "seen": "Hooded hero in golden armour",
+    "shape": 6,
+    "paint": 6,
+    "colour": 4,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The chest jewel hangs visibly away from the torso in the side view.",
+     "The hood, tunic, leg plates and boots blend into one bright orange-gold mass at phone size.",
+     "The broad brown shoulder plates have large dark, flat patches beside the much more detailed arm guards."
+    ]
+   },
+   {
+    "code": "UPR0O",
+    "seen": "Smiling green sprout creature",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The pale leaf shapes on the side and back have ragged, smeared edges that blend into the body.",
+     "The rear of the body has a large cloudy yellow-white patch with an uneven outline.",
+     "At phone size the eyes and mouth shrink into dark specks and the little limbs disappear."
+    ]
+   }
+  ]
+ }
+}

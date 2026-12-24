@@ -1,0 +1,111 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "War drum with crossed mallets",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The dark wooden legs and lower drum body merge at phone size.",
+     "The crossed mallets become difficult to distinguish in the small icon."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Opposing gold and turquoise arrows",
+    "shape": 9,
+    "paint": 9,
+    "colour": 10,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The upper arrow has an uneven notch where its shaft meets the arrowhead."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Gold-framed cream panel",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The narrow dark inner border almost disappears at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Ornately carved wooden panel",
+    "shape": 8,
+    "paint": 8,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The carved side ornaments blend into the dark wood.",
+     "The wood grain and ornamental frame become almost indistinguishable at phone size.",
+     "The small preview is cut off at the right edge."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Weathered parchment sheet",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The upper edge has several soft, swollen-looking folds.",
+     "The torn edges become an indistinct brown outline at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Red ribbon with gold trim",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The folded ends collapse into tiny dark marks at phone size.",
+     "The gold trim is barely visible along the small ribbon."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Gold-framed dark wooden panel",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The wood grain is soft and indistinct across the centre.",
+     "The dark interior looks nearly flat at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Pink wooden barricade with shield",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 4,
+    "overall": 6,
+    "flaws": [
+     "The overlapping posts and exposed log ends on the right form a crowded, irregular silhouette.",
+     "The pale wood, pink wrapping and flowers blend together at phone size.",
+     "The central shield becomes a tiny pink spot in the small preview."
+    ]
+   }
+  ]
+ }
+}

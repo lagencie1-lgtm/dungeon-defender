@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon raid_banner_rocseyrie",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Paint a closer, slightly overhead view with a large oval nest, a clearly visible dark empty centre and a few thick, golden-brown interwoven branches. Lower the stone prongs, crop away most of the snowy foreground and dim the background lightning.",
+    "expected": 8.5,
+    "effort": "M"
+   },
+   {
+    "id": "icon raid_shield",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Redraw a seamless hexagonal grid with clean, evenly shaded cell interiors and narrow, bright outlines. Restrict the glow to a thin halo and prevent overlapping highlights at intersections, checking readability at phone size.",
+    "expected": 8,
+    "effort": "S"
+   }
+  ]
+ }
+}

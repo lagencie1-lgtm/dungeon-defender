@@ -1,0 +1,117 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver shield with flame crest",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "Front centre has a blown-out white patch that obscures the emblem.",
+     "Back flame and surrounding relief blend into the pale silver surface.",
+     "Side views show a thin detached white sliver beside the centre boss."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Red and gold armoured boot",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Rear heel has broad muddy brown patches with little definition.",
+     "The gold cuff rim is uneven and pinched in places."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Long red and gold bracer",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The long boxy silhouette resembles a rectangular container.",
+     "The plain side has broad streaks of dark red paint.",
+     "The upper gold rim is noticeably wavy and uneven in thickness."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Red belted waist armour",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The side buckles and straps bunch into indistinct brown lumps.",
+     "The small chainmail loops along the bottom merge into a noisy strip at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Short chainmail and leather bracer",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The straight cylindrical silhouette looks like a small barrel.",
+     "The side chainmail forms a dense mass of irregular brown spikes.",
+     "The brown straps nearly disappear against the chainmail on both sides."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Red-plumed knight helmet",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear dome has a conspicuous dark red blotch near its lower edge.",
+     "The plume breaks into ragged overlapping shards toward the back.",
+     "The lower red rim looks flattened and unevenly layered."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Chainmail tunic with red pauldrons",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "Thin red and brown fragments hang in the open armholes, especially on the rightmost view.",
+     "The densely repeated chainmail highlights compete with the chest medallion and belt.",
+     "The front medallion has a bright white patch that obscures part of the flame."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Dark red shoulder armour",
+    "shape": 2,
+    "paint": 2,
+    "colour": 2,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The second view is almost entirely missing, leaving disconnected strips and a floating arc.",
+     "The third view ends in an abrupt straight vertical cut with a pale exposed edge.",
+     "The broad outer face is nearly solid dark maroon with indistinct overlapping plates and smeared highlights."
+    ]
+   }
+  ]
+ }
+}

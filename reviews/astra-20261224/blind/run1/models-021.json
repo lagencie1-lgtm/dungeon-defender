@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "86SSC",
+    "seen": "Wooden post with hanging lantern",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lantern glass has cloudy grey patches across its turquoise panes.",
+     "The lower wooden post has a broad, indistinct dark patch in the grain.",
+     "From the back, the thick post almost completely hides the lantern."
+    ]
+   },
+   {
+    "code": "GK7GI",
+    "seen": "Golden crystal and horn tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The horns overlap the central crystal and its mounting from several angles.",
+     "The crystal, horns and upper metalwork blend into one bright gold mass at phone size.",
+     "The rear masonry has soft, unevenly defined brick edges."
+    ]
+   },
+   {
+    "code": "IIW7K",
+    "seen": "Catapult loaded with thorny fruit",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The small side scoop looks like a second miniature throwing arm, confusing the silhouette.",
+     "The clustered green ammunition merges into a leafy lump in the upper bowl.",
+     "At phone size, the vines and loose ammunition obscure the barrel and throwing mechanism."
+    ]
+   },
+   {
+    "code": "GUU2E",
+    "seen": "Roofed shrine with magical orb",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The low roof obscures much of the purple orb from both side views.",
+     "At phone size, the large orange roof dominates the small magical centrepiece.",
+     "The pale stonework and gold trim lose separation along the brightly lit edges."
+    ]
+   },
+   {
+    "code": "9Y07K",
+    "seen": "Crane lifting a crystal crate",
+    "shape": 5,
+    "paint": 3,
+    "colour": 3,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The main beams and braces are almost featureless black silhouettes with barely visible surface detail.",
+     "The diagonal rope ends in midair below the horizontal beam in both side views.",
+     "The bright cyan crystal faces look flat and unpainted beside the textured wooden crate."
+    ]
+   },
+   {
+    "code": "UAKUV",
+    "seen": "Twin crossbow defence tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The two crossbows overlap into a tangled stack of limbs, strings and bolts in profile.",
+     "At phone size, the red banner is more immediately legible than the weapons.",
+     "The brown crossbow mounts blend into the similarly coloured wooden platform."
+    ]
+   }
+  ]
+ }
+}

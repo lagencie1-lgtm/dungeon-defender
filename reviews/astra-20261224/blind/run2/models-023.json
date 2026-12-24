@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "YEBXC",
+    "seen": "Two giant flowers in wooden barrel",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The yellow flower mouths look pinched and lumpy, with drooping protrusions.",
+     "The smaller flower disappears almost completely behind the larger stem in the first side view.",
+     "The leafy collar and stems merge into a dense mass of yellow-green highlights."
+    ]
+   },
+   {
+    "code": "PKZKV",
+    "seen": "Floating purple sorceress with crystal crown",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The hair, crown, shoulders and upper back blend together in similar purple tones.",
+     "The back of the hair and skirt have broad, blurry patches of shading.",
+     "The glowing skirt hem breaks into thin irregular slivers and isolated specks, especially from behind."
+    ]
+   },
+   {
+    "code": "6JJC1",
+    "seen": "Golden crystal tower with twin horns",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The crystal's brightest facets wash out to nearly solid white.",
+     "The gold upper rim, horn fittings and lower crystal facets blend together at phone size.",
+     "The small plants around the foundation have conspicuously repetitive pointed shapes."
+    ]
+   },
+   {
+    "code": "EI9XT",
+    "seen": "Red barricade wrapped in flowering roots",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The thick twisting roots overlap into a tangled mass across both broad faces.",
+     "The pink blossom clusters look coarse and mottled, particularly along the top edge.",
+     "The exposed log ends on both sides are flat pale discs with faint concentric rings, contrasting sharply with the heavily shaded roots."
+    ]
+   },
+   {
+    "code": "IQYX8",
+    "seen": "Red-roofed stone well with purple crystals",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The water surface is almost black with a few thin reddish streaks.",
+     "The pale crystal tips lose much of their facet detail against the bright stone rim."
+    ]
+   },
+   {
+    "code": "NQ9XM",
+    "seen": "Stone-bordered flower bed",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The border consists of widely separated rectangular blocks with conspicuous gaps and awkward corners.",
+     "The shrubs look like repeated lumpy green balls topped with tiny angular pink and yellow blobs.",
+     "The soil is a flat brown patch, while the surrounding stones have blurry, mottled grey textures."
+    ]
+   }
+  ]
+ }
+}

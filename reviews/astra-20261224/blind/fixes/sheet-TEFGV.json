@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_wrench_suncrest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a clean, bevelled gold wrench head with matching tapered jaws, parallel inner gripping faces, an open U-shaped recess and a thinner side profile. Add a raised sun medallion over a dark amber inset and a wrapped cylindrical handle, then paint broad gold highlights and soft crease shadows.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple crystal ball on gold stand",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The pale swirls inside the lower half of the orb are soft and indistinct.",
+     "The dark wooden base nearly disappears against the background at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Baby purple dragon",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The rear wing and curled tail merge into a purple mass at phone size.",
+     "The small purple cheek spikes blend into the neck scales."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Owl with blue crystal feathers",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The gold collar and pale chest feathers lose their separation at phone size.",
+     "The wing on the right blends into the dark outer body feathers near its tip."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Orange fox with flaming tail",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The orange flame along the lower tail blends into the orange fur.",
+     "The front paws are very dark and difficult to distinguish at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Winged firefly with glowing abdomen",
+    "shape": 8,
+    "paint": 9,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping brown legs beneath the belly become indistinguishable at phone size.",
+     "The glowing abdomen and yellow antenna tips give the insect a bee-like appearance."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Green sprout creature",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The small green arms blend into the sides of the body.",
+     "The dark underside of the large leaf merges with the curved stem at phone size.",
+     "The cream belly has soft, uneven patches of shading."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Rock golem with molten core",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The raised hand breaks into several similarly sized brown lumps at phone size.",
+     "The dark gaps between the legs and lower torso nearly disappear at phone size.",
+     "The angular brow stones crowd the upper edges of the eyes."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Fluffy kitten wearing leaves and flowers",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The leafy mantle and striped back fur merge into a busy patch at phone size.",
+     "The cream flower petals blend into the pale inner ear behind them.",
+     "The overlapping pale front paws lose their individual outlines at phone size."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "UT0DV",
+    "seen": "Purple lightning tower with copper antenna",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The lightning bolt fades into the muted purple roof, especially on the back.",
+     "The side roof panels have broad, uneven blurry patches and angular creases.",
+     "The pointed arch at the base is a faint outline on nearly identical beige stone."
+    ]
+   },
+   {
+    "code": "T83OT",
+    "seen": "Open book on wooden lectern",
+    "shape": 9,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bright white pages are almost featureless, with much of their surface shading washed out.",
+     "The wooden pedestal has soft, indistinct orange patches across its front and sides.",
+     "The raised flourish on the back blends into the surrounding wood."
+    ]
+   },
+   {
+    "code": "UR99C",
+    "seen": "Black balls beside a wooden stick",
+    "shape": 3,
+    "paint": 2,
+    "colour": 3,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The black balls intersect heavily, forming irregular, fused-looking clumps.",
+     "The balls have conspicuous flat facets and abrupt triangular highlights with almost no painted detail.",
+     "At phone size the entire pile becomes a tiny dark blot with a thin orange line."
+    ]
+   },
+   {
+    "code": "MY5L6",
+    "seen": "Hanging lantern on twisted tree post",
+    "shape": 9,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lantern frame, curved bracket and tree trunk share very similar orange-brown tones.",
+     "The leaves around the stone base bunch into indistinct yellow-green lumps.",
+     "The back of the trunk has broad, blurry streaks beneath the cut top."
+    ]
+   },
+   {
+    "code": "R4BMS",
+    "seen": "Red-roofed guard tower with flag",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "From the right side, the folded red flag visually merges with the red roof.",
+     "The three spearheads on the side rack nearly disappear against the pale wall at small scale."
+    ]
+   },
+   {
+    "code": "ILBX3",
+    "seen": "Pink and purple lightning tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The purple side panels show irregular angular dents and blotchy shading.",
+     "The bright pink supports compete with the lightning emblem for attention.",
+     "The grass around the stone foundation forms a busy, jagged yellow fringe."
+    ]
+   }
+  ]
+ }
+}

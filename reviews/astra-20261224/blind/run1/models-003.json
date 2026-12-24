@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "OU0J5",
+    "seen": "Blue and purple crystal cluster",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The purple rock base is lumpy, with several indistinct fused forms.",
+     "The large blue crystal faces have cloudy, smeared shading.",
+     "The smaller purple crystals blend into the base, especially from the side."
+    ]
+   },
+   {
+    "code": "MZ0I8",
+    "seen": "Gold-trimmed crossbow turret",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the bolt tip disappears among the gold bow fittings.",
+     "The rear crank and gear overlap into a cluttered knot.",
+     "At phone size, the bow and its dark supporting pedestal merge together."
+    ]
+   },
+   {
+    "code": "PV2FU",
+    "seen": "War drum with golden horns",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "In both side views, the two horns overlap and obscure each other's outlines.",
+     "The small yellow-green plants around the stone base have ragged, indistinct leaves."
+    ]
+   },
+   {
+    "code": "PD98S",
+    "seen": "Snowy Christmas lightning rune shrine",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The central stone has a bulky, uneven outline, particularly from behind.",
+     "The purple lightning symbol is thin and faint at phone size.",
+     "The snow, candy-striped pillars, presents and greenery crowd together around the lower half."
+    ]
+   },
+   {
+    "code": "PLRSY",
+    "seen": "Pink twin crossbow tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The two crossbows overlap into a dense tangle of limbs, strings and bolts in side views.",
+     "The red weapons and red platform have little tonal separation.",
+     "At phone size, the crossbows read as an irregular red crown above the masonry."
+    ]
+   },
+   {
+    "code": "WE8NQ",
+    "seen": "Horned fiery portal gate",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The pillars and lintel are covered in a repetitive, noisy brown texture with little definition between stones.",
+     "The portal opening is a flat, intensely bright orange rectangle with no internal detail.",
+     "The white horns have abrupt angular bends, thin pointed extensions and almost no painted surface detail."
+    ]
+   }
+  ]
+ }
+}

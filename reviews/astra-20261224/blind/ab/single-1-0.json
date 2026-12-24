@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "KUA67",
+    "seen": "Stone well with shingled roof",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Roof shingles have harsh yellow highlights and very dark seams.",
+     "The stone rim has nearly white upper faces that lose their painted detail.",
+     "The thin rope and crank almost disappear at phone size."
+    ]
+   },
+   {
+    "code": "LQJP6",
+    "seen": "Snowy Christmas watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof snow forms bulky, uneven lumps along the eaves.",
+     "The small presents, stones and foliage merge into a busy fringe around the base.",
+     "The red roof, striped posts and orange timber blend together at phone size."
+    ]
+   },
+   {
+    "code": "J8SQR",
+    "seen": "Ornate ivory and blue bow",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The broad ivory surfaces look washed out, especially in the second view.",
+     "The blue insets have blurry, uneven boundaries against the ivory limbs.",
+     "The central ornament becomes a crowded cluster of overlapping shapes in the fourth view."
+    ]
+   },
+   {
+    "code": "KKW8N",
+    "seen": "Ruined purple wall with crystals",
+    "shape": 6,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The masonry and fallen rubble merge into one dark purple mass.",
+     "Repeated jagged markings cover the brick faces and obscure the individual stones.",
+     "The cyan spikes are flat, almost featureless triangles beside the patterned pink crystals."
+    ]
+   },
+   {
+    "code": "3B87E",
+    "seen": "Low stone wall with greenery",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The greenery looks like separate rounded green blobs perched on the wall.",
+     "The stone faces have soft, muddy patches and repetitive dark outlines.",
+     "The projecting block near the front looks disconnected from the wall's structure."
+    ]
+   },
+   {
+    "code": "433UT",
+    "seen": "Four stone paving slabs",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The painted stone joints are blurry and stretched across the slab tops.",
+     "The internal painted joints end abruptly at the straight slab edges.",
+     "The pale beige faces have little colour or value variation, making the stones blend together."
+    ]
+   }
+  ]
+ }
+}

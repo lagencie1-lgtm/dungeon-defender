@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "NYFPN",
+    "seen": "Horned purple lightning gryphon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The wings appear extremely thin and nearly disappear in both side views.",
+     "The purple feathers around the cheeks and neck merge into a crowded mass.",
+     "The eyes are difficult to distinguish beneath the gold brow at phone size."
+    ]
+   },
+   {
+    "code": "N9AGR",
+    "seen": "Ice crystal tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The largest crystal has broad washed-out white faces with little painted definition.",
+     "The cream and orange markings on the lower panels have ragged, indistinct edges.",
+     "The small gears and metal fittings merge into the gold rim at phone size."
+    ]
+   },
+   {
+    "code": "NQ9XM",
+    "seen": "Stone-bordered flower bed",
+    "shape": 5,
+    "paint": 4,
+    "colour": 6,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The border stones have conspicuous gaps and uneven alignment around the brown soil.",
+     "The shrubs look like repeated faceted green balls with tiny coloured lumps on top.",
+     "The stone faces have blurry, mottled brown textures with little edge definition."
+    ]
+   },
+   {
+    "code": "42G8Y",
+    "seen": "Giant pink flower tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The overlapping leaves and curling stems form a tangled yellow-green cluster above the barrel.",
+     "The side buds have irregular, pinched yellow centres that are difficult to distinguish from the petals."
+    ]
+   },
+   {
+    "code": "WLVIV",
+    "seen": "Snowy twin crossbow tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The two crossbows overlap almost completely in the side views.",
+     "From the front, the red and gold weapon parts merge into two bulky, indistinct clusters.",
+     "At phone size the bright red banners and snowy parapet dominate the much less recognisable weapons."
+    ]
+   },
+   {
+    "code": "HYPUG",
+    "seen": "Ice king armour and sword",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The chest medallion visibly floats in front of the torso in the side view.",
+     "The oversized, irregular chain links form a noisy grey mass across the chest, waist and back.",
+     "The pale metal, ice decorations and white highlights blend together across the shoulder plates and boots at phone size."
+    ]
+   }
+  ]
+ }
+}

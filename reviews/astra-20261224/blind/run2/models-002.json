@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "6BPR9",
+    "seen": "Stone lighthouse with golden lantern",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The lantern glass, golden roof and stone walls are nearly the same yellow-orange value.",
+     "The rear wall has broad, softly painted stone courses with little surface definition.",
+     "The small upper windows have uneven, swollen stone surrounds."
+    ]
+   },
+   {
+    "code": "YO29G",
+    "seen": "Ruined stone pillar with crystal spikes",
+    "shape": 4,
+    "paint": 3,
+    "colour": 4,
+    "read": 4,
+    "overall": 3,
+    "flaws": [
+     "The shaft repeats the same diagonal cracked-stone pattern almost every course.",
+     "The top crystal is a flat cyan triangle with almost no visible shading.",
+     "The fallen cylinder and surrounding rubble have poorly defined, lumpy purple surfaces."
+    ]
+   },
+   {
+    "code": "BBDIA",
+    "seen": "Wind-blowing carved wooden totem",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The smaller carved face is partly obscured by the swirling wind ribbon.",
+     "The ears look like chunky rectangular blocks in profile.",
+     "The weather vane and its small hanging ornaments merge together in the side views."
+    ]
+   },
+   {
+    "code": "BQRLD",
+    "seen": "Copper mortar on wooden supports",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The copper barrel and wooden supports blend into similar orange-brown tones.",
+     "The barrel sides have irregular pale blotches with soft, indistinct edges.",
+     "The little gears and rivets disappear into the supports at phone size."
+    ]
+   },
+   {
+    "code": "6GY7H",
+    "seen": "Spiked wooden barricade with shield",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The rear row of large spikes obscures much of the central shield.",
+     "The bright red spike tips blend into the reddish timber at phone size.",
+     "The side views are crowded with overlapping posts, braces and exposed log ends."
+    ]
+   },
+   {
+    "code": "GEASI",
+    "seen": "Red winged lava imp",
+    "shape": 8,
+    "paint": 5,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The arms, legs and back have soft, patchy red shading with little painted definition.",
+     "The wings, ears and shoulders merge into one red mass at phone size.",
+     "The fingers and toes have blunt, uneven shapes with indistinct separation."
+    ]
+   }
+  ]
+ }
+}

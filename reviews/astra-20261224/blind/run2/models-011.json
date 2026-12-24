@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "Y072N",
+    "seen": "Baby fox with a flaming tail",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The back of the head has a broad orange patch with indistinct fur detail.",
+     "In the right-facing view, the near ear obscures almost the entire face.",
+     "At phone size the eyes and muzzle merge into a few bright specks."
+    ]
+   },
+   {
+    "code": "GAVNC",
+    "seen": "Stone well filled with pink liquid",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The stone blocks along the lower front have soft, uneven edges and shallow divisions.",
+     "The pink liquid is almost featureless across its bright centre.",
+     "From either side the thick wooden upright hides most of the bucket."
+    ]
+   },
+   {
+    "code": "42G8Y",
+    "seen": "Giant pink flowers in a barrel",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The leaves, stems and curling vines form a congested knot above the barrel rim.",
+     "The yellow centres of the two smaller flowers look irregular and pinched.",
+     "At phone size the mushrooms, vines and barrel bands merge into a busy patchwork."
+    ]
+   },
+   {
+    "code": "J0CZD",
+    "seen": "Ice crystal tower with golden rings",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The white crystal tips and snowy trim lose their surface detail in bright highlights.",
+     "In both side views the central crystal, orbiting rings and outer spikes overlap into a confused cluster.",
+     "The bottom ring of snow-covered stones has a lumpy, partly fused outline."
+    ]
+   },
+   {
+    "code": "ML0VM",
+    "seen": "Christmas log barricade with candy stripes",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The two rows of pointed posts overlap awkwardly in the end views.",
+     "The rope coils have uneven, partly fused ridges around the posts.",
+     "At phone size the garland, ornaments and presents become scattered red and green flecks."
+    ]
+   },
+   {
+    "code": "ZPQRD",
+    "seen": "Red fire cannon loaded with coals",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The coals in the rear hopper blend into a dark, uneven mass.",
+     "The tiny yellow foliage around the stone base breaks into speckles at phone size."
+    ]
+   }
+  ]
+ }
+}

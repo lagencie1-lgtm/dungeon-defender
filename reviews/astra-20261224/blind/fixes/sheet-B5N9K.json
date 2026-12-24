@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon unit_titanballista",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Redraw the fortress with one oversized dark burgundy ballista, broad gold fittings and a single bright steel bolt silhouetted against the background. Simplify the pink parapet into chunky, evenly spaced blocks with dark recessed joints and check readability at phone size.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

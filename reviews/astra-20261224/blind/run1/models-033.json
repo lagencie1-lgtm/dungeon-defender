@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "TCHB0",
+    "seen": "Snow-covered festive stone watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear stone arch encloses a solid brick wall with steps leading into it.",
+     "The snow along the lower roof edge forms uneven, swollen clumps.",
+     "The balcony garlands and presents merge into small patches of colour at phone size."
+    ]
+   },
+   {
+    "code": "FGN6O",
+    "seen": "Green goblin in brown leather",
+    "shape": 7,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The fingers are thick, uneven and partly fused, particularly in the side views.",
+     "The back of the head and tunic have broad, blurry shading with little painted definition.",
+     "The nose and cheek highlights are extremely bright, obscuring some facial contours."
+    ]
+   },
+   {
+    "code": "OT34U",
+    "seen": "Blue and gold rank banner",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The hanging cloth splits into two visibly separated thin layers at the bottom in the rightmost view.",
+     "The gold fittings have blown-out yellow highlights that obscure their bevels.",
+     "The blue fabric folds are soft and blurry compared with the sharply edged insignia."
+    ]
+   },
+   {
+    "code": "B9BY5",
+    "seen": "Red and gold armoured swordsman",
+    "shape": 7,
+    "paint": 8,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The right hand sits above the sword grip rather than visibly enclosing it.",
+     "The overlapping straps, plates and buckles around the knees form a tangled mass.",
+     "The red, bronze and gold armour blends into a predominantly orange silhouette at phone size."
+    ]
+   },
+   {
+    "code": "A85OD",
+    "seen": "Crumbling moss-covered stone wall",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The moss forms isolated rounded blobs perched on the wall's upper edges.",
+     "The stone faces have repetitive, muddy grey-brown mottling.",
+     "The loose foreground bricks blend into the wall base, especially in the side views."
+    ]
+   },
+   {
+    "code": "CDH80",
+    "seen": "Blue and purple crystal cluster",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The crystal facets have soft, blurry transitions and uneven edges.",
+     "The purple rock base looks swollen and rounded, with little separation between individual stones.",
+     "The large blue crystal in the second view has a broad, irregular pale patch across its upper face."
+    ]
+   }
+  ]
+ }
+}

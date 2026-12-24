@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "HBL96",
+    "seen": "Roofed stone well",
+    "shape": 3,
+    "paint": 3,
+    "colour": 4,
+    "read": 4,
+    "overall": 3,
+    "flaws": [
+     "The stone cylinder has a completely solid paved top, with no opening.",
+     "The orange cylinder floats beneath the crossbar without a visible rope or handle.",
+     "The roof has blurry, repetitive green mottling and visibly stretched triangular faces."
+    ]
+   },
+   {
+    "code": "KUA67",
+    "seen": "Water well with hanging bucket",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Several roof shingles have thin, jagged protrusions underneath their edges.",
+     "The side views expose conspicuous gaps between the roof and diagonal wooden supports.",
+     "The pale stone rim has nearly white highlights that obscure its painted surface."
+    ]
+   },
+   {
+    "code": "2943Q",
+    "seen": "Pink ice crystal tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The smaller crystals merge into a lumpy cluster around the main crystal in the rear view.",
+     "The snowflake emblems and crystal filigree have very little contrast against their backgrounds.",
+     "The pedestal, foundation and crystal blend into a predominantly pink-purple mass at phone size."
+    ]
+   },
+   {
+    "code": "JMDHF",
+    "seen": "Wooden archer watchtower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof, timber frame and platform share very similar saturated orange tones.",
+     "Bright yellow-white highlights obscure detail along the foundation and roof trim.",
+     "The front bow emblem and small quivers become difficult to distinguish at phone size."
+    ]
+   },
+   {
+    "code": "TTNF9",
+    "seen": "Ruined purple crystal wall",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The cyan spikes are flat, nearly featureless triangles beside the more detailed purple crystals.",
+     "The masonry and scattered rubble have very similar purple values, weakening their separation.",
+     "Several upper bricks terminate in abrupt rectangular steps along the broken crest."
+    ]
+   },
+   {
+    "code": "62ZWA",
+    "seen": "Moss-covered ruined stone wall",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The moss forms separate rounded blobs perched on the wall with conspicuous dark undersides.",
+     "The stone faces have repetitive, blocky beige-grey texture with little variation between courses.",
+     "The fallen stones along the base are mostly intact rectangular blocks with very similar shapes."
+    ]
+   }
+  ]
+ }
+}

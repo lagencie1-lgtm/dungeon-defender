@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden moon pendant with white gem",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "Thin white fragments stick out beside the central gem in both side views.",
+     "The central gem has a flat, irregular white patch across its face.",
+     "The gold crescent and surrounding scrollwork blend into the gold back."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Blue and silver chainmail boot",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The chainmail across the ankle is a noisy jumble of dark and white marks.",
+     "The sole has a wavy, uneven lower edge in the side views.",
+     "The pale top rim has blown-out white patches that obscure its shape."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Blue crescent arm guard",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The blue front panel has conspicuous triangular patches around the crescent.",
+     "The silver bands vary in thickness and kink around the side edges.",
+     "Bright white slivers protrude from the front ornament in the side views."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Blue and silver jeweled tiara",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The central crest becomes a jagged white spike in the first side view.",
+     "The front silver points overlap into a crowded cluster around the gem.",
+     "The broad blue top looks like a solid lid behind the crown."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Layered blue plate armour cuff",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The narrow gaps between plates are filled with speckled black and white marks.",
+     "The blue plates and pale trim have little tonal separation along the sides.",
+     "The short cylindrical silhouette makes the body part it covers unclear."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Chainmail guard with buckled strap",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The chainmail forms a dense, high-contrast tangle across nearly the entire guard.",
+     "The side ornaments look like large uneven loops cut off by the strap.",
+     "The flat cream top closes off the guard and makes it look like a capped cylinder."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Belted chainmail tunic with shoulder plates",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The chainmail becomes grainy across the chest, sleeves and skirt.",
+     "The front neck gem is almost entirely white with little visible facet detail.",
+     "The dark underarm panels form abrupt flat patches in both side views."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Fragmented chainmail and plate armour",
+    "shape": 1,
+    "paint": 2,
+    "colour": 4,
+    "read": 1,
+    "overall": 1,
+    "flaws": [
+     "The first side view shows a large dark hollow surface surrounded by detached shards.",
+     "The back ends in a straight vertical cut with most of the form missing.",
+     "Pale pieces float above the chainmail and below the main shell."
+    ]
+   }
+  ]
+ }
+}

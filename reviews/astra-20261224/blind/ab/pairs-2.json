@@ -1,0 +1,55 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has distinct painted bricks, bright upper edges and readable broken masonry. A's dark, mottled stone blends together. Both have conspicuously flat cyan spikes."
+   },
+   {
+    "number": 2,
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "A looks like a cluster of smooth black balls beside an orange stick. B's wooden enclosure, angular rocks and shovel handle give it a recognizable silhouette even at phone size."
+   },
+   {
+    "number": 3,
+    "A": 9,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a well, with distinct shingles, painted stone blocks, visible water and a suspended bucket. B has a completely sealed stone top, a floating wooden cylinder and a blurry roof texture."
+   },
+   {
+    "number": 4,
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean circular silhouette, concentric stone rings and distinctive crystal clusters. B looks like overlapping loose slabs with triangular gaps, muddy surfaces and a single flat cyan spike."
+   },
+   {
+    "number": 5,
+    "A": 7,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the bow's elegant curved silhouette and single string, although the rear view has awkward protrusions. B has doubled strings and an enormous pale sheet obscuring almost the entire bow from one side."
+   },
+   {
+    "number": 6,
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has clearly separated stone courses, bright tread edges and richer painted rock faces. A's outer wall is blurry and vertically streaked, and the steps lack definition. Both have a conspicuously plain glowing cube."
+   }
+  ]
+ }
+}

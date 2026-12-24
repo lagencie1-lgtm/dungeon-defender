@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Wooden bow with gold fittings",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "Two parallel white strings are visible in the front and back views.",
+     "The central grip and lantern merge into a busy orange cluster in the side views.",
+     "The angular wooden limbs have uneven, pinched bends near the gold bands."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden staff holding white crystal",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The white crystal has irregular bright blotches across its front face.",
+     "The gold prongs overlap the crystal in uneven, bulbous shapes.",
+     "The shaft has a pronounced knobbly kink immediately below the head."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad silver sword with lantern",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has broad, patchy pink-grey shading along its bevels.",
+     "The blade becomes a nearly featureless cream strip in the first side view.",
+     "The lantern overlaps the grip in the last view."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Long silver sword with lantern",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The blade tip looks abruptly flattened in both side views.",
+     "The pale central groove nearly disappears against the surrounding blade.",
+     "The gold guard and hanging lantern run together in the last view."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved silver scimitar with lantern",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "A conspicuous white spot protrudes from the blade just above the guard.",
+     "The blade has streaky, uneven grey and peach shading through the curve.",
+     "The lantern obscures much of the grip in the last view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized wrench with gear and lantern",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Bright white blotches interrupt the metal face inside the wrench jaws.",
+     "The jaws merge into a single rounded mass in both side views.",
+     "The hanging lantern overlaps the handle and gold collar in the last view."
+    ]
+   }
+  ]
+ }
+}

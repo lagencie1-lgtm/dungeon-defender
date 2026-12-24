@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "8ZWSM",
+    "seen": "Stone staircase with glowing torches",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The tall red stone faces have blurry, stretched rock patterns with conspicuous vertical seams.",
+     "The grey side wall consists of repetitive flat slabs with little definition between them.",
+     "The torch flames are solid glowing cubes on rectangular brown blocks."
+    ]
+   },
+   {
+    "code": "HBL96",
+    "seen": "Roofed stone well",
+    "shape": 3,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 3,
+    "flaws": [
+     "The entire top of the well is paved over with stone, leaving no opening.",
+     "The orange bucket floats beneath the crossbar with no visible rope or handle.",
+     "The roof has a blurry mottled green texture and abruptly contrasting triangular faces."
+    ]
+   },
+   {
+    "code": "5XRZC",
+    "seen": "Round wooden tower with gears",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The roof tiles and metal straps have uneven, swollen edges that merge together around the eaves.",
+     "The rear staircase ends against a solid wooden wall.",
+     "The numerous orange fittings, gears and planks blend into a busy orange mass at phone size."
+    ]
+   },
+   {
+    "code": "JMDHF",
+    "seen": "Wooden archer watchtower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The arrow bundles at the lower corners have ragged, fused-looking tips.",
+     "The brightest gold edging and pale foundation lose surface detail in the highlights.",
+     "The small front bow emblem blends into the orange timber at phone size."
+    ]
+   },
+   {
+    "code": "FJSWQ",
+    "seen": "White and blue fantasy bow",
+    "shape": 3,
+    "paint": 5,
+    "colour": 7,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The string forms a broad solid white paddle across almost the entire fourth view.",
+     "The profile views show multiple parallel white strings with uneven thickness.",
+     "The central grip and surrounding gold fittings have dark, smeared patches in the second view."
+    ]
+   },
+   {
+    "code": "2943Q",
+    "seen": "Pink ice crystal tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The smaller crystals merge into an uneven cluster around the main shard, especially from behind.",
+     "The pale snowflake markings nearly disappear against the pink panels on both sides.",
+     "The purple crystal and pink pedestal have similar values, weakening their separation at phone size."
+    ]
+   }
+  ]
+ }
+}

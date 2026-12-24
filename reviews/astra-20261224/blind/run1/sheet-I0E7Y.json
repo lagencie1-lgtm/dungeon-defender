@@ -1,0 +1,113 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Fire cannon with blue banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The blue banner obscures the right side of the cannon mount.",
+     "The banner's silver fittings become indistinct at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Snow-covered ice magic tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The overlapping ice shards and rings around the orb form a confusing silhouette.",
+     "The white trim blends into the pale blue crystals.",
+     "At phone size the orb and surrounding shards merge into a single pale cluster."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Wooden barricade with purple banner",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The purple banner hides much of the right post and circular shield.",
+     "At phone size the horizontal logs and shield blend together."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Fire cannon with purple banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The banner covers the lower right portion of the cannon mount.",
+     "The small version is partly cut off at the right edge of the sheet."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Three-headed fire cannon tower",
+    "shape": 6,
+    "paint": 8,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The three overlapping dragon heads are difficult to separate.",
+     "The orange mouths, red scales and gold fittings merge into a busy mass.",
+     "At phone size the individual barrels disappear into the body."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Wooden archer tower with purple banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The banner obscures the right support legs.",
+     "The archer's face and bow disappear into the dark window at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Ice crystal with blue banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The banner overlaps the right edge of the stone pedestal."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Spiked wooden defensive wall",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The closely spaced posts and horizontal logs blend together around the right end.",
+     "The central shield has little colour separation from the surrounding wood.",
+     "The small version is partly cut off at the right edge of the sheet."
+    ]
+   }
+  ]
+ }
+}

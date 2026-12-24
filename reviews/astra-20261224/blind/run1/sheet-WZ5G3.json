@@ -1,0 +1,113 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Leather sack overflowing with gold coins",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower right side of the sack blends into the dark background at phone size.",
+     "The overlapping coins at the mouth merge into a bright yellow cluster at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Stack of gold coins",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The touching edges of the two foreground coins are difficult to separate at phone size.",
+     "The bottom of the coin stack is very dark compared with the faces."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Gold star medal with red ribbon",
+    "shape": 9,
+    "paint": 9,
+    "colour": 10,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The upper inside edge of the ribbon is slightly uneven.",
+     "The lower points of the star nearly disappear into the gold medal at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Pile of gears and scrap metal",
+    "shape": 6,
+    "paint": 8,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The curved metal strips, bolts and gears overlap into a congested silhouette.",
+     "The brown front gear blends into the metal pieces beneath it.",
+     "At phone size the individual parts collapse into a mottled brown and gold heap."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Gold trophy with turquoise jewel",
+    "shape": 10,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The dark wooden base loses its lower outline against the background at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Small leather pouch of gold coins",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The tall folded rear lip obscures much of the gold inside the pouch.",
+     "The dark right side and bottom of the pouch blend into the background.",
+     "At phone size the coins are barely distinguishable from the gold drawstring."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Purple banner with gold star",
+    "shape": 9,
+    "paint": 9,
+    "colour": 10,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The two lower tips of the banner are slightly uneven.",
+     "The small hanging loops merge visually with the horizontal rod at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Wooden ballista loaded with a bolt",
+    "shape": 7,
+    "paint": 9,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The overlapping brown bow, stock and support beams are difficult to distinguish at phone size.",
+     "The bolt shaft blends into the wooden firing mechanism behind it.",
+     "The thin bowstring almost disappears in the small version."
+    ]
+   }
+  ]
+ }
+}

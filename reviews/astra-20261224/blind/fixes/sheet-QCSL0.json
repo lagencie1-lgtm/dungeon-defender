@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon chest_raid",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Redraw the chest on a transparent background, replacing the large red banner with a small gold clasp. Group the coins into two bold piles with two oversized contrasting gems, then check readability at 40 pixels.",
+    "expected": 8.5,
+    "effort": "M"
+   }
+  ]
+ }
+}

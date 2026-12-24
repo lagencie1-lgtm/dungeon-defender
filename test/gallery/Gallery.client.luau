@@ -63,7 +63,14 @@ local HOLD = SETTLE + 0.45
 local camera = workspace.CurrentCamera
 local page
 cue.OnClientEvent:Connect(function(what, code, a, b, c)
-	if what == "load" then
+	if what == "shop" then
+		local Remotes = require(ReplicatedStorage.Shared.Remotes)
+		for id, skin in require(ReplicatedStorage.Shared.Store).Skins do
+			if skin.Outfit == code then
+				Remotes.GetLookPreview:InvokeServer("Skins", id, false)
+			end
+		end
+	elseif what == "load" then
 		local folder = workspace:WaitForChild("Gallery", 5)
 		local list = {}
 		for _, d in folder and folder:GetDescendants() or {} do

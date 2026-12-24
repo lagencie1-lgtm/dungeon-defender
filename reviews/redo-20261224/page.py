@@ -14,6 +14,7 @@ os.makedirs(out, exist_ok=True)
 R = json.load(open(os.path.join(C.HERE, "result.json")))
 KEEP = json.load(open(os.path.join(C.HERE, "keep_live.json"))) if os.path.exists(os.path.join(C.HERE, "keep_live.json")) else []
 SAME = ("map_magma_spires_b", "raid_seal", "pet_starunicorn", "gear_hood", "gear_hood_lanternwood", "gear_tunic", "keep_field_bush")
+LEMP = ("icon item_mail", "icon scrap", "icon unit_ancientrootwall", "tower_barricade_root_ancientrootwall")
 SETS = "Brambleguard Cinderforge Hearthwatch Lanternwood Moonstone Riftkeeper Rimewarden Suncrest".split()
 
 
@@ -93,7 +94,7 @@ for n, name in enumerate(order):
     cards = ""
     for i, k in sorted(ks, key=lambda x: -(R[x[1]]["new_mean"] - R[x[1]]["old_mean"])):
         r, ic = R[k], k.startswith("icon ")
-        note = "" if k not in KEEP else " I would keep the live arm and leg pieces and only take the jewel on the chest." if k.startswith("worn ") else " I would keep the live one."
+        note = "" if k not in KEEP else " I would keep the live arm and leg pieces and only take the jewel on the chest." if k.startswith("worn ") else " Lemp keeps the live one." if k in LEMP else " I would keep the live one."
         cards += ('<article class="%s"><h3>%s</h3><p>%s. New preferred %d of %d times.%s</p><div class="pair"><figure><img src="p%d-old.jpg" alt="%s, live now" loading="lazy"><figcaption>Live now <b>%s</b></figcaption></figure>'
                   '<figure class="new"><img src="p%d-new.jpg" alt="%s, new" loading="lazy"><figcaption>New <b>%s</b></figcaption></figure></div></article>') % (
             "ic" if ic else "", html.escape(nice(k)), how(k), r["won"], r["asked"], note, i, html.escape(nice(k)), g(r["old_mean"]), i, html.escape(nice(k)), g(r["new_mean"]))
@@ -117,7 +118,8 @@ nav{{display:grid}}nav a{{display:grid;grid-template-columns:1fr 44px 44px;gap:1
 .pair{{display:grid;gap:6px}}.ic .pair{{grid-template-columns:1fr 1fr}}figure{{margin:0;background:#141036;border-radius:8px;overflow:hidden}}img{{display:block;width:100%;height:auto}}figcaption{{padding:4px 12px;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}}figcaption b{{font:700 21px/1.2 "Baloo 2",sans-serif}}.new figcaption b{{color:#ffb347}}</style></head><body>
 <section class="lead"><div class="top"><div><h1>Before and after: all 114 weak pieces</h1>
 <p>In the new blind check the 114 pieces went from {g(old)} to {g(new)} on average. {good} now score 8 or more (before: {oldgood}), and {still} are still at 6 or below (before: {oldstill}). Side by side, Astra 6.3 preferred the new version {won} of {asked} times.</p>
-<p><strong>My pick: take {len(T)} and keep the live version of {len(KEEP)}.</strong> Those {len(KEEP)} are the arm and leg pieces of five armour sets (Brambleguard, Cinderforge, Moonstone, Riftkeeper, Rimewarden), those five sets on the hero, and the iron oak wall. Several of the pieces score higher alone, but on the hero they did not beat the live ones. The {len(T)} I would take went from {g(mean([r["old_mean"] for r in T]))} to {g(mean([r["new_mean"] for r in T]))}.</p>
+<p><strong>Plan: take {len(T)} and keep the live version of {len(KEEP)}.</strong> Lemp picked the old mail, scrap and ancient root wall (its picture and its model). I would also keep the live arm and leg pieces of five armour sets (Brambleguard, Cinderforge, Moonstone, Riftkeeper, Rimewarden), those five sets on the hero, and the iron oak wall: on the hero or side by side the new ones did not beat them. The {len(T)} to take went from {g(mean([r["old_mean"] for r in T]))} to {g(mean([r["new_mean"] for r in T]))}.</p>
+<p>In the new pictures of the armour sets every weapon now sits inside the fist. Before, it hung below the hand, in the live game too.</p>
 <p>No new Tripo model was made. Nothing here is in the live game yet.</p>
 <p>Astra judged old and new pictures mixed together with good live pieces, under random codes, twice each. It did not know which was new. All pictures come from Roblox Studio on a PC in a run's own light, not from a real phone. Astra's grades move by about half a point from one round to the next.</p>
 <p>After the first full round I repaired 16 pieces that were still weak or did not match their armour, and judged those again with the seven armour sets. Their newest score counts, even where it went down. The raid seal was first described to Astra as a monster. With the right description both versions score 8, so its high score comes from the wording, not from the new paint.</p></div>

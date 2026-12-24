@@ -363,13 +363,73 @@ if string.find(parts, "sets") then
 				d.Scale = d.Parent.Size / d:GetAttribute("Raw")
 			end
 		end
+		for _, side in { "Right", "Left" } do   -- (where the avatar's own grip point is in its hand)
+			local h = player.Character:FindFirstChild(side .. "Hand")
+			local g = h and h:FindFirstChild(side .. "GripAttachment")
+			log("HAND", side, h and h.Size, g and g.Position, h and h:IsA("MeshPart") and h.MeshId)
+		end
 		local mid = at + Vector3.new(0, 2.9, 0)
 		view(id, "wornfront", mid + Vector3.new(-3.2, 1.6, -7.4), mid, 45)
 		view(id, "wornback", mid + Vector3.new(3.2, 1.6, 7.4), mid, 45)
 		view(id, "wornside", mid + Vector3.new(8, 1.2, 0), mid, 45)
 		view(id, "wornfeet", at + Vector3.new(-2, 2.4, -4.2), at + Vector3.new(0, 1, 0), 45)
 		local aim = at + Vector3.new(0, Config.RunCamera.AimHeight, 0)
+		local fist = player.Character:FindFirstChild("RightHand")
+		if fist then
+			view(id, "wornhand", fist.Position + Vector3.new(-2.4, 0.8, -3), fist.Position, 40)
+			view(id, "wornhandside", fist.Position + Vector3.new(4, 0.6, 0.4), fist.Position, 40)
+		end
 		view(id, "wornphone", aim + Vector3.new(0, math.sin(pitch), -math.cos(pitch)) * Config.RunCamera.Distance, aim, 70)
+	end
+	leave()
+end
+
+-- every hero's weapon in the hand, close up
+if string.find(parts, "hands") then
+	light("CursedForest")
+	buildStage("CursedForest")
+	local HeroService = require(Server.HeroService)
+	local at = bay(0)
+	for _, w in { { "Swordmaster", "Longsword" }, { "Swordmaster", "Greatsword" }, { "Swordmaster", "TwinBlades" }, { "RuneMage" }, { "BeastHunter" }, { "Engineer" } } do
+		for _, set in { "Classic", "Suncrest" } do
+			player:SetAttribute("HeroId", w[1])
+			player:SetAttribute("WeaponType", w[2] or "Longsword")
+			player:SetAttribute("EquippedSword", set)
+			heroAt(at, Vector3.new(0, 0, -1))
+			HeroService.RenderAppearance(player.Character, player)
+			cue:FireClient(player, "load")
+			await("loaded", 25)
+			task.wait(3)
+			local c = player.Character
+			local id = (w[2] or w[1]) .. "_" .. set
+			local mid = at + Vector3.new(0, 2.9, 0)
+			view(id, "hero", mid + Vector3.new(-3.6, 1.6, -8.4), mid, 45)
+			for _, side in w[1] == "BeastHunter" and { "Left" } or w[2] == "TwinBlades" and { "Right", "Left" } or { "Right" } do
+				local p = c[side .. "Hand"].Position
+				local o = side == "Left" and -1 or 1
+				view(id, side .. "front", p + Vector3.new(o * 1.6, 1, -3.4), p, 42)
+				view(id, side .. "out", p + Vector3.new(o * 4, 0.5, -0.4), p, 42)
+			end
+		end
+		-- the shop's wooden figure in the same set
+		cue:FireClient(player, "shop", "Suncrest")
+		task.wait(2)
+		local folder = player.PlayerGui:FindFirstChild("ShopPreviewModels")
+		local figure = folder and folder:FindFirstChildOfClass("Model")
+		if figure and not w[2] or w[2] == "Longsword" and figure then
+			local copy = figure:Clone()
+			local to = CFrame.new(at + Vector3.new(14, 0, 0))
+			for _, p in copy:GetDescendants() do
+				if p:IsA("BasePart") then
+					p.CFrame = to * p.CFrame
+				end
+			end
+			copy.Parent = workspace
+			view(w[1] .. "_shop", "figure", to * Vector3.new(-3.4, 4, -8), to * Vector3.new(0, 2.7, 0), 45)
+			copy:Destroy()
+		else
+			log("no shop figure", w[1])
+		end
 	end
 	leave()
 end

@@ -612,7 +612,7 @@ local function solveArm(st, root, j, side, target, handRot)
 	local pivot = upper * c0(sh)
 	local p = pivot:PointToObjectSpace(target)
 	local c1s, c0e, c1e, c0w, c1w = c1(sh):Inverse(), c0(el), c1(el):Inverse(), c0(wr), c1(wr):Inverse()
-	local grip = CFrame.new(0, -wr.Parent.Size.Y / 2, 0)
+	local grip = CFrame.new(HeroMoves.Grip(wr.Parent))
 	local function gripAt(bend)
 		return (c1s * c0e * CFrame.Angles(bend, 0, 0) * c1e * c0w * c1w * grip).Position
 	end
@@ -651,7 +651,7 @@ end
 function twoHandGrip(st, root, j)
 	local upper = seg(seg(root.CFrame, j.Root), j.Waist)
 	local rightHand = seg(seg(seg(upper, j.RShoulder), j.RElbow), j.RWrist)
-	local target = rightHand * Vector3.new(0, -j.RWrist.Parent.Size.Y / 2, HeroMoves.TwoHandGap)
+	local target = rightHand * (HeroMoves.Grip(j.RWrist.Parent) + Vector3.new(0, 0, HeroMoves.TwoHandGap))
 	return solveArm(st, root, j, "L", target, rightHand.Rotation)
 end
 
@@ -729,7 +729,7 @@ function stringOf(st)
 		return
 	end
 	local half = HeroMoves.BowHalf
-	local top, bottom = d.grip + d.up.Unit * half - d.aim * 0.25, d.grip - d.up.Unit * half - d.aim * 0.25
+	local top, bottom = d.grip + d.up.Unit * half - d.aim * HeroMoves.BowString, d.grip - d.up.Unit * half - d.aim * HeroMoves.BowString
 	line(st, "top", top, d.hand, 0.05, STRING_COLOR)
 	line(st, "bottom", bottom, d.hand, 0.05, STRING_COLOR)
 	line(st, "arrow", d.hand, d.grip + d.aim * 0.6, 0.09, Color3.fromRGB(150, 105, 60))
@@ -965,7 +965,7 @@ local function animate(st, dt, now)
 				local upper = seg(seg(root.CFrame, j.Root), j.Waist)
 				local bowSide = a.Hand
 				local bowHand = seg(seg(seg(upper, j[bowSide .. "Shoulder"]), j[bowSide .. "Elbow"]), j[bowSide .. "Wrist"])
-				local bowGrip = bowHand * Vector3.new(0, -j[bowSide .. "Wrist"].Parent.Size.Y / 2, 0)
+				local bowGrip = bowHand * HeroMoves.Grip(j[bowSide .. "Wrist"].Parent)
 				local head = seg(upper, j.Neck)
 				local right = aim:Cross(Vector3.yAxis)
 				local nock = bowGrip - aim * d.Nocked
@@ -979,7 +979,7 @@ local function animate(st, dt, now)
 					-- (the string runs to where the hand really is: across the body at the start of the draw the arm
 					-- cannot reach the bow, and a string to the target point hung in the air, 2026-12-13)
 					local hand = seg(seg(seg(upper, j[d.Hand .. "Shoulder"]), j[d.Hand .. "Elbow"]), j[d.Hand .. "Wrist"])
-					local grip = hand * Vector3.new(0, -j[d.Hand .. "Wrist"].Parent.Size.Y / 2, 0)
+					local grip = hand * HeroMoves.Grip(j[d.Hand .. "Wrist"].Parent)
 					st.drawn = { grip = bowGrip, hand = grip, target = target, full = t >= d.Full, aim = aim,
 						up = (bowHand * CFrame.new(0, 0, -1)).Position - bowHand.Position }
 				end

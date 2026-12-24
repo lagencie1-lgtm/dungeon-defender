@@ -552,7 +552,7 @@ local PAD_SHIFT = 0      -- (the share of the outer overhang moved toward the bo
 local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer face, with PAD_SHIFT)
 local SLEEVE = 0.98      -- (the cloth sleeve under the pads, this share of the upper arm)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
-local BRACER_FLIP = { gear_bracer_riftkeeper = true }
+local BRACER_FLIP = {}   -- (gear_bracer_riftkeeper until the 2026-12-24 bracer, which is built the right way up)
 -- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
 -- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
 -- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
@@ -582,6 +582,11 @@ local BOOT_HIGH = 1.55
 -- once: back to the round 1 values.
 local AMULET_HIGH = 0.3
 local AMULET_DROP = 0.35
+-- (blind check 2026-12-24: on Lanternwood, Moonstone, Rimewarden, Suncrest and Cinderforge the amulet floated in front of
+-- the chest: it hung on the front of the armour's whole box, belt and collar included) where the chest really is under it,
+-- a share of the armour's depth in front of the torso's middle (art/blender/chest_front.py)
+local CHEST_FRONT = { Brambleguard = 0.455, Cinderforge = 0.519, Hearthwatch = 0.422, Lanternwood = 0.327, Moonstone = 0.364,
+	Riftkeeper = 0.417, Rimewarden = 0.411, Suncrest = 0.468 }
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -1166,7 +1171,8 @@ local function giveArmor(player, character)
 	local amulet = GearLooks.Worn(player, "AmuletSkins", "AmuletSkin")
 	if amulet and torso then
 		local unit = torso.Size.X
-		local front = math.max(torso.Size.Z, armorSize and armorSize.Z or 0) * 0.5 + unit * 0.035
+		local chest = armorSize and armorSkin and CHEST_FRONT[armorSkin.Id]
+		local front = (chest and chest * armorSize.Z or math.max(torso.Size.Z, armorSize and armorSize.Z or 0) * 0.5) + unit * 0.035
 		local mount = torso.CFrame * CFrame.new(0, torso.Size.Y * 0.31, -front)
 		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
 		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,

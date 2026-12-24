@@ -256,6 +256,15 @@ elif mode == "project":
 
             raster(np.stack([vx[tri_v], vy[tri_v]], axis=2), CELL, fill_depth)
         zbufs[name] = zbuf
+    # (2026-12-24, PROP_CLEAN: pale slivers at the edges of stones) a painting's outline is mixed with its white ground:
+    # texels within 2 pixels of the ground take their paint from another view
+    CLEAN = os.environ.get("PROP_CLEAN") == "1"
+    grounds = {}
+    for name in zbufs:
+        g = zbufs[name] > 1e8
+        for _ in range(2):
+            g = g | np.roll(g, 1, 0) | np.roll(g, -1, 0) | np.roll(g, 1, 1) | np.roll(g, -1, 1)
+        grounds[name] = g
     for o in skins:
         base = load_png(skin_path(tex_path, o))[:, :, :3]
         TS = base.shape[0]
@@ -278,11 +287,33 @@ elif mode == "project":
             facing = np.abs(nor @ d)
             seen = used & (pz <= zbufs[name][iy, ix] + SPAN * 0.01) & (facing > 0.2)
             not_ground = colour.min(axis=2) < 0.94
+            if CLEAN:
+                not_ground &= ~grounds[name][iy, ix]
             w = np.where(seen & not_ground, np.clip(facing, 0, 1) ** 6 * (5.0 if name == "pic" else 1.0), 0.0)
             total += colour * w[..., None]
             weight += w
             cover = np.maximum(cover, np.where(seen & not_ground, np.clip(facing / 0.22, 0, 1), 0.0))
         mix = cover[..., None] * strength
+        if CLEAN:
+            # what no view sees keeps the plain bake, in the colours the painter gave the same plain tone close by (the
+            # back of a wall under its cap stayed grey while the painter had made the stone sand-coloured)
+            seen_i, dark_i = np.argwhere(used & (cover > 0.6)), np.argwhere(used & (cover < 0.95))
+            if len(seen_i) > 50 and len(dark_i):
+                pick = seen_i[np.random.default_rng(1).choice(len(seen_i), min(4000, len(seen_i)), replace=False)]
+                sy, sx = pick[:, 0], pick[:, 1]
+                got = total[sy, sx] / np.maximum(weight[sy, sx], 1e-6)[:, None]
+                have = base[sy, sx]
+                hue = lambda c: c / np.maximum(c.sum(axis=1, keepdims=True), 0.05)
+                fa = np.hstack([pos[sy, sx] / SPAN * 2.0, hue(have) * 6.0, have * 0.8])
+                base = base.copy()
+                for i in range(0, len(dark_i), 1500):
+                    dy, dx = dark_i[i:i + 1500].T
+                    b = base[dy, dx]
+                    fb = np.hstack([pos[dy, dx] / SPAN * 2.0, hue(b) * 6.0, b * 0.8])
+                    dist = (fb ** 2).sum(1)[:, None] + (fa ** 2).sum(1)[None] - 2 * fb @ fa.T
+                    near = np.argpartition(dist, 16, axis=1)[:, :16]
+                    gain = got[near].mean(axis=1) / np.maximum(have[near].mean(axis=1), 0.03)
+                    base[dy, dx] = np.clip(b * np.clip(gain, 0.3, 2.5), 0, 1)
         result = base * (1 - mix) + (total / np.maximum(weight, 1e-6)[..., None]) * mix
         result = np.where(used[..., None], result, base)
         save_png(skin_path(out, o), np.clip(fill_gaps(result, used), 0, 1))

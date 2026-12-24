@@ -248,7 +248,7 @@ local trials = ReplicatedStorage:GetAttribute("GalleryTrials")
 local all = {}
 if trials then
 	local live = plainModel
-	local made = {}
+	local made, wornTrials = {}, {}
 	for _, t in game:GetService("HttpService"):JSONDecode(trials) do
 		local m
 		if t.mesh then
@@ -277,11 +277,14 @@ if trials then
 		end
 		m.Name = t.name
 		made[t.name] = m
-		HEIGHT[t.name] = heightOf(t.like)
+		if t.worn then
+			wornTrials[t.worn] = m
+		end
+		HEIGHT[t.name] = heightOf(t.like) and heightOf(t.like) * (t.tall or 1)   -- (tall: a lower wall than the live one stays lower)
 		table.insert(all, t.name)
 	end
 	plainModel = function(name)
-		return made[name] or live(name)
+		return made[name] or wornTrials[name] or live(name)   -- (a trial with "worn": the hero wears it too)
 	end
 end
 for name, id in Art.Models do
@@ -355,6 +358,11 @@ if string.find(parts, "sets") then
 		await("loaded", 25)
 		task.wait(4)
 		heroAt(at, Vector3.new(0, 0, -1))
+		for _, d in player.Character:GetDescendants() do   -- (local trial meshes as big as their fitted parts)
+			if d:IsA("SpecialMesh") and d.Name == "TrialMesh" then
+				d.Scale = d.Parent.Size / d:GetAttribute("Raw")
+			end
+		end
 		local mid = at + Vector3.new(0, 2.9, 0)
 		view(id, "wornfront", mid + Vector3.new(-3.2, 1.6, -7.4), mid, 45)
 		view(id, "wornback", mid + Vector3.new(3.2, 1.6, 7.4), mid, 45)

@@ -14,13 +14,13 @@ for o in bpy.context.scene.objects:
     m, me = o.matrix_world, o.data
     nm = m.to_3x3().inverted().transposed()
     me.calc_loop_triangles()
-    uv = me.uv_layers.active.data
+    uv = me.uv_layers.active.data if me.uv_layers.active else None   # (a gem part has no paint: it gets the white corner)
     for t in me.loop_triangles:
         for li in t.loops:
             p = m @ me.vertices[me.loops[li].vertex_index].co
             n = (nm @ me.corner_normals[li].vector).normalized()
             # Blender (x, y, z up) to Roblox (-x, z up, y): the front is -Z, like an uploaded model's
-            tris.append(((-p.x, p.z, p.y), (-n.x, n.z, n.y), uv[li].uv[:]))
+            tris.append(((-p.x, p.z, p.y), (-n.x, n.z, n.y), uv[li].uv[:] if uv else (0.001, 0.999)))
             pts.append(tris[-1][0])
 lo = [min(p[i] for p in pts) for i in range(3)]
 hi = [max(p[i] for p in pts) for i in range(3)]

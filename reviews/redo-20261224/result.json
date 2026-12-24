@@ -1,0 +1,1836 @@
+{
+ "mapkit_face_magma": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   4,
+   5
+  ],
+  "flaws": [
+   "Top paving slab extends far beyond the thin wall on one side, creating an extreme L-shaped profile.",
+   "Dark horizontal gap makes the top slab appear detached from the front wall.",
+   "Rear upper brick course has conspicuous angular cutouts and overlapping faces.",
+   "The side views show an enormous unsupported overhang on one side of the cap.",
+   "A dark horizontal gap separates the cap from the front brickwork.",
+   "The glowing crack ends abruptly in the middle of the wall."
+  ],
+  "why": [
+   "A has clean brick shapes, painted bevels and a convincing fiery fissure, though the cap overhang looks excessive from the sides. B has repetitive rocky texture, uneven brick ends and a glowing crack that looks like a straight painted stripe.",
+   "B has cleaner painted brick faces, readable bevels and a more convincing jagged molten crack. A's repetitive rocky texture obscures the brickwork and its glowing mark looks like a straight orange streak. Both have an awkwardly large unsupported roof overhang in the side views, and B's pale roof looks excessively bright."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 4.5
+ },
+ "tree_oak_c": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The canopy has conspicuous dark seams between rounded foliage clumps.",
+   "The uppermost leaves have bright yellow highlights that obscure their painted detail.",
+   "The small green clumps around the roots look like detached pieces of canopy.",
+   "The crown consists of conspicuously separate rounded clumps with repeated leaf patterns.",
+   "The trunk has long, stretched orange streaks through its middle.",
+   "The brightest yellow leaves lose detail near the top of the crown."
+  ],
+  "why": [
+   "B has more distinct painted leaves, a livelier canopy silhouette and cleaner root shapes. A's foliage looks like stacked flattened cushions, with conspicuous dark gaps and thin triangular roots projecting across the ground.",
+   "A has a livelier silhouette, clearer painted leaves and a convincing root flare. Its foliage still looks like stacked clumps, with excessively bright yellow highlights. B has dark horizontal gaps between foliage layers, pointed roots that spread like spikes and a rough, abruptly cut trunk beneath the crown."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 6.0,
+  "old_mean": 6,
+  "new_mean": 8
+ },
+ "mapkit_furnace_magma": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The side walls and chimney have broad, blurry diagonal patches of shading.",
+   "Small disconnected-looking brick fragments surround the furnace opening and chute.",
+   "The horizontal metal bands on the back have uneven, speckled edges.",
+   "The chimney ends in a solid flat disc with no visible opening.",
+   "The side walls have broad, nearly featureless red brick faces.",
+   "The dark metal bands blend into the brickwork across the back."
+  ],
+  "why": [
+   "A has clearly separated masonry, metal bands and a readable furnace opening. B's repeated mottled red texture obscures the brickwork, the opening is blown out yellow, and a pale diagonal strip cuts across the lower side wall.",
+   "A has muddy, mottled brickwork, an overexposed furnace opening and glowing lines detached from the side walls. B has cleaner masonry, distinct metal bands and a much more readable furnace mouth. Its broad side panels are slightly plain."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4.5,
+  "new_mean": 6.5
+ },
+ "keep_crate": {
+  "old": [
+   4,
+   5
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "flaws": [
+   "The lid planks have very bright orange-yellow highlights that obscure some wood grain.",
+   "Several faces repeat the same prominent oval wood knots.",
+   "The same elongated wood knot repeats conspicuously across several boards and faces.",
+   "The top planks have very bright yellow highlights that flatten their grain.",
+   "Small white slivers interrupt the joints around the outer frame."
+  ],
+  "why": [
+   "B reads immediately as a crate even beside the hero, with strong diagonal braces, distinct planks and carefully painted edges. A looks like a plain wooden cube with blurry grain and dark striped corner posts.",
+   "A's diagonal braces, substantial frame and clearly separated planks make it unmistakably a crate even beside the hero. Its top highlights are slightly overpowering. B has blurry repetitive wood grain, abrupt dark corner strips and a plain block silhouette at phone size."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 5.0,
+  "old_mean": 4.5,
+  "new_mean": 8.5
+ },
+ "keep_rack": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "flaws": [
+   "At gameplay size the short swords and wooden rails resemble a small picket fence.",
+   "From the back the lower rail hides almost all three grips, leaving isolated gold pommels visible underneath.",
+   "The blade faces are nearly solid white from the side.",
+   "The side views almost completely hide the swords behind the thick end posts.",
+   "The blade highlights turn solid white along the sides, losing the painted facets.",
+   "At phone size the short handles disappear and the blades resemble fence spikes."
+  ],
+  "why": [
+   "B's pointed blades, gold guards and visible grips make the sword rack instantly recognizable at phone size. A resembles a fence, with blunt rectangular blades, missing visible grips and coarse, repetitive wood texture.",
+   "A reads immediately as a sword rack, with distinct silver blades, gold guards and richly painted timber. The blades become overly bright from the side, and the rear rail obscures the handles. B has blunt rectangular blades, missing visible grips and muddy metal textures. At phone size it looks like a fence."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.5,
+  "old_mean": 4,
+  "new_mean": 7.5
+ },
+ "tower_storm_l1_scrapworks": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The copper arms overlap the crystal in the side views, obscuring its silhouette.",
+   "The white insulator rings have nearly blown-out highlights and thin, jagged dark edges.",
+   "The orange armour panels have conspicuous diagonal streaks and chipped-looking pale marks along their lower edges.",
+   "In the side views the copper arms overlap the crystal and obscure its silhouette.",
+   "The stacked cream insulator plates have nearly white highlights that flatten their upper surfaces.",
+   "The lower orange panels show conspicuous pale scratches concentrated along their bottom edges."
+  ],
+  "why": [
+   "A has a distinctive electrical silhouette, cleanly separated materials and a readable purple bolt at phone size. Its crystal disappears behind the copper arms from the sides. B has a lumpy cap, crowded rope and gear details, and orange-brown surfaces that merge into a mound at phone size.",
+   "A resembles a capped rock mound, with a muddy patchwork of plates and an indistinct electrical identity from behind. B's copper terminals, pale insulators and purple crystal immediately communicate electricity at phone size. The crystal is partly obscured in the side views."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Skins",
+  "first": 5.5,
+  "old_mean": 5.5,
+  "new_mean": 8
+ },
+ "keep_palisade": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "flaws": [
+   "The pointed log tips are extremely bright yellow with little visible grain.",
+   "The stone foundation has conspicuously repetitive bevels and surface markings.",
+   "The front metal straps look very thin and flat against the substantial logs.",
+   "The sharpened tips have nearly white highlights that obscure their wood texture.",
+   "The rear wooden braces blend into the upright logs.",
+   "The stone footing has repetitive, evenly spaced block shapes."
+  ],
+  "why": [
+   "B has individually readable logs, deliberate wood grain and convincing chunky masonry. The sharpened tips are excessively bright. A has repetitive noisy bark, a flat-looking stone foundation and barely distinguishable adjacent logs.",
+   "A has individually defined logs, convincing cut tips and bold masonry. B's repetitive bark texture merges the logs into a dark sheet, the metal strips nearly disappear and the tiny stone pattern looks noisy."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 5.0,
+  "old_mean": 5,
+  "new_mean": 7.5
+ },
+ "mapkit_flags_forest": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   5,
+   4
+  ],
+  "flaws": [
+   "The upper faces are almost featureless patches of pale yellow.",
+   "The narrow orange side faces have abrupt, uneven bands of shading.",
+   "Several stones have very straight edges and sharply clipped corners that make them look manufactured.",
+   "The upper faces are almost uniformly bright cream with very little visible stone texture.",
+   "The orange bevels and dark underside strips give the slabs a layered, biscuit-like appearance.",
+   "Several adjoining edges leave narrow, sharply angled gaps that widen abruptly at the corners."
+  ],
+  "why": [
+   "B has more appealing irregular paving shapes and clearer individual edges, but the pale yellow tops are washed out and almost featureless. A has blurry painted masonry lines that conflict with the actual slab boundaries and conspicuous straight gaps between groups.",
+   "A has distinct irregular paving stones and clear depth, but the yellow highlights wash out almost all surface detail. B has more stone detail, but its straight rectangular cuts interrupt the painted masonry and make the paving look like separate printed panels."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.5,
+  "old_mean": 5,
+  "new_mean": 4.5
+ },
+ "keep_watchtower": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The roof shingles have harsh yellow highlights and dark, jagged seams.",
+   "Small black gaps appear between the stone blocks around the arrow slits.",
+   "The wooden railings and roof blend together in similarly bright orange tones.",
+   "Bright yellow-orange highlights dominate the roof shingles, especially on the right-facing slopes.",
+   "Dark seams and bright pinpoints at the masonry joints give the lower walls a conspicuous grid pattern.",
+   "Several roof tiles along the front eaves appear uneven and slightly disconnected."
+  ],
+  "why": [
+   "B has a clear watchtower silhouette, dimensional shingles, substantial stone blocks and a distinctive blue pennant. The roof highlights are harsh and some shingle seams look jagged. A has a dull, repetitive roof texture, flat grey masonry and a stiff rectangular flag.",
+   "A reads immediately as a fantasy watchtower, with distinct shingles, substantial masonry and a bright blue pennant. Some roof and stone edges are glaringly bright. B has a muddy green roof with stretched side textures, monotonous tiny stonework and a flat rectangular grey flag."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 8
+ },
+ "mapkit_bridge_crystal": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "flaws": [
+   "The deck has conspicuously dark, uneven gaps between planks in the third view.",
+   "The pointed blue crystals become tiny, jagged slivers against the purple post caps.",
+   "Several stone blocks along the lower rails have soft, indistinct edges.",
+   "The wooden deck has broad smeared grain streaks, especially in the end views.",
+   "Dark narrow gaps between the deck boards are conspicuous in the third view.",
+   "The tiny blue crystals have jagged, uneven silhouettes."
+  ],
+  "why": [
+   "A has clearly separated warm planks, purple masonry and pointed blue crystals that remain legible against the dark ground. Thin black gaps are conspicuous between several planks. B has muddy dark decking, noisy stonework and blunt cyan cubes on the posts.",
+   "A has noisy, repetitive stonework, a dark indistinct deck and cyan post caps that look like tiny blocks. B has clearly shaped masonry, readable warm planks and distinctive crystal finials, though the deck highlights are streaky."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 6.0,
+  "old_mean": 5.5,
+  "new_mean": 7.5
+ },
+ "keep_lantern": {
+  "old": [
+   5,
+   3
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The long wooden shaft has stretched, wavy grain down most of its length.",
+   "The pale stone footing has very bright upper faces that lose surface detail.",
+   "In the straight rear view, the post almost completely hides the lantern.",
+   "The lantern is almost completely hidden behind the post in the second view.",
+   "The rope wraps are extremely bright, with little separation between strands.",
+   "The long wooden shaft has visibly stretched vertical grain."
+  ],
+  "why": [
+   "A has a convincing timber brace, rope binding, stone footing and a clearly framed amber lantern. B's lantern visibly floats below the beam, its yellow glow obliterates the glass detail, and the post has repetitive horizontal texture bands.",
+   "A has a glaring yellow rectangle that obscures the lantern, a visible gap beneath the support arm and repetitive horizontal bands on the post. B has a distinctive framed lantern, convincing painted timber and a much clearer silhouette at phone size."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 8
+ },
+ "keep_pedestal": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   7,
+   6
+  ],
+  "flaws": [
+   "Top paving stones are washed out to nearly white across all four views.",
+   "Bright yellow rim merges into the pale upper tier in places.",
+   "Lower outer blocks have uneven dark seams and small bright edge specks.",
+   "The top stones are almost white throughout, washing out their surface texture.",
+   "The bright yellow ring merges into the pale upper rim in places.",
+   "The lower stone courses have considerably less distinct painted detail than their dark joints."
+  ],
+  "why": [
+   "A's radial paving, stepped stonework and luminous gold band give it a distinctive silhouette and readable structure. Its upper surface is slightly overexposed. B has a noisy, repetitive paving texture, muddy grey sides and a thin gold rim that barely separates the tiers.",
+   "B's radial paving, stepped rim and strong colour separation make the platform immediately legible. The upper stones are nearly bleached white and the gold band is excessively bright. A has a blurry, repetitive paving texture and little distinction between the top and base."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 5.5,
+  "old_mean": 5.5,
+  "new_mean": 6.5
+ },
+ "icon item_mail": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "Several central rings merge into a continuous winding silver strip.",
+   "At phone size the overlapping rings become a noisy pattern beneath the collar.",
+   "The oversized central rings dominate the torso and obscure the shirt's shape at phone size.",
+   "The lower sleeve edges terminate in flat, abruptly cut metal strips.",
+   "The dark gaps between rings merge into the surrounding outline at phone size."
+  ],
+  "why": [
+   "B's bold silver links, deep shadows and bright gold collar remain distinct at phone size. A's smaller links dissolve into a busy brown pattern, several rings merge irregularly across the chest, and the sleeves have uneven contours.",
+   "A's large silver links, dark recesses and turquoise accents remain distinct at actual size. B's smaller links merge into a busy brown pattern, its turquoise accents lose definition and its gold collar blends into the surrounding metal."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 9,
+  "new_mean": 8
+ },
+ "icon raid_banner_rocseyrie": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "The overlapping brown branches inside the nest merge into a dark mass at phone size.",
+   "At phone size the darker woven branches inside the nest merge into a brown hollow.",
+   "The small foreground rocks and snow patches become visually crowded along the bottom edge at phone size."
+  ],
+  "why": [
+   "B's large woven rim and dark hollow make the nest immediately recognizable at phone size. In A the nest is partly obscured by pointed rocks, its twigs merge into the surrounding terrain, and the bright lightning dominates the thumbnail.",
+   "A's large golden woven rim and dark hollow make the nest instantly recognizable at phone size. Its interior weave is slightly dark. B's lightning dominates the thumbnail, the stone horns obscure the nest and the snowy foreground occupies nearly half the image."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 7.5,
+  "new_mean": 9
+ },
+ "icon unit_titanballista": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "At phone size the crossbow string and bolt shaft blend into the detailed tower top.",
+   "The small gold stars on the bow become indistinct at phone size.",
+   "At phone size the crossbow string and arrow shaft merge into the surrounding trim.",
+   "The small yellow plants nearly disappear against the pink stone at phone size."
+  ],
+  "why": [
+   "B has an unmistakable crossbow silhouette, a prominent silver bolt and crisp separation between masonry, weapon and banner. A's overlapping crossbows become a tangled mass at phone size, the pale pink battlements look uneven and swollen, and the banners lose contrast against the stone.",
+   "A's single large crossbow, bright arrowhead and dark outlines remain immediately recognizable at phone size. B's overlapping crossbows merge into a busy red cluster, the pale masonry loses definition and the two banners compete for attention."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 8,
+  "new_mean": 9
+ },
+ "tower_barricade_root_ironoakwall": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The diagonal roots end in thin, blunt-looking sticks on both sides.",
+   "The green crest looks like a row of separate swollen lumps.",
+   "The gold post bands have nearly white highlights that obscure their surface detail.",
+   "The diagonal wooden braces split into several thin, sharply pointed prongs at ground level.",
+   "The foliage along the top forms a row of nearly identical green lumps.",
+   "The gold post bands have harsh white-yellow highlights that obscure their surface detail."
+  ],
+  "why": [
+   "B reads immediately as a barricade, with a strong horizontal silhouette and distinct gold fittings. A has richer painted detail, but its tangled roots obscure the wall, the central emblem gets lost in the orange wood, and the treetop makes it resemble a forest creature at phone size.",
+   "A reads immediately as a solid wooden barricade, with a strong central emblem and clearly defined posts. B has attractive painted foliage and sculpted roots, but the intertwined orange wood obscures the wall face and its tree-topped silhouette is less recognizable at phone size."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Summoned units",
+  "first": 6.0,
+  "old_mean": 7.5,
+  "new_mean": 8
+ },
+ "mapkit_bridge_magma": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   6
+  ],
+  "flaws": [
+   "The deck and masonry share very similar brown tones, especially in the side views.",
+   "The broad deck boards have little visible painted detail beyond their edges.",
+   "The flames have jagged, fragmented tips.",
+   "The deck, side walls and corner posts blend into similar reddish-brown values.",
+   "The deck boards have broad, blurry streaks of light and very little distinct surface detail.",
+   "The flames are tiny, jagged shapes with nearly white centers."
+  ],
+  "why": [
+   "B has clearly separated paving slabs, defined masonry and recognisable flames. A has muddy mottled walls, a flat grey deck and glowing cubes that barely resemble torches.",
+   "A has convincing flame silhouettes, distinct stone courses and warm light across the deck, though some rail highlights look smeared. B has glowing cubes instead of readable flames, repetitive rough walls and a dull grey deck."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 5,
+  "new_mean": 6.5
+ },
+ "mapkit_hoist_crystal": {
+  "old": [
+   3,
+   4
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The diagonal supports extend awkwardly past the feet in both side views.",
+   "The upright beams have long, blurry streaks of wood grain.",
+   "From the back, the central rope and crossbars obscure most of the crystal crate.",
+   "From the rear, the upright beams and central rope obscure most of the suspended crate.",
+   "The pulley wheel is a dull purple disc with little definition around the rope.",
+   "The long diagonal supports end in conspicuously square, blunt cuts at ground level."
+  ],
+  "why": [
+   "A's support beams are almost completely black, the diagonal rope visibly ends in midair, and the crystals look like flat intersecting shards. B has readable timber supports, a distinct pulley and a convincing crate of crystals.",
+   "A has warm painted timber, distinct joints and a readable crystal load. B's frame is almost solid black, the diagonal ropes end in midair, and the pulley wheels look like rough stones."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 3.5,
+  "old_mean": 3.5,
+  "new_mean": 8
+ },
+ "tower_ballista_l3_scrapworks": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "flaws": [
+   "The two crossbows overlap heavily in the side views, especially at the arrowheads.",
+   "At phone size the bows and strings nearly disappear against the bright wooden roof.",
+   "The striped banners and orange drum dominate the silhouette more than the weapons.",
+   "The two crossbows overlap heavily in the side views.",
+   "At phone size the thin bowstrings and bolts largely disappear, leaving the striped drum as the dominant shape.",
+   "The front banner has uneven lower edges and an awkward split between its red panels."
+  ],
+  "why": [
+   "A's two crossbows are immediately identifiable, with clear dark bows, bright arrowheads and a clean striped base. B has impressive painted detail, but the weapons merge into the orange masonry at phone size, the overlapping mechanisms look crowded from the sides, and the scattered fittings compete with the banners.",
+   "A's crossbows merge into a tangled orange mass at phone size. Its masonry, gears and weapons share nearly the same colour, and the rear panels look patchy. B has distinct crossbows, crisp timber and contrasting metal bands, although the weapons look rather thin."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Skins",
+  "first": 5.5,
+  "old_mean": 6.5,
+  "new_mean": 7.5
+ },
+ "mapkit_set_magma": {
+  "old": [
+   4,
+   5
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "flaws": [
+   "Flames look like overlapping angular shards with abrupt yellow and orange colour breaks.",
+   "The bowl, legs and stone base share very similar dark reddish-brown tones.",
+   "The outer rim has thin, scratchy white highlights along several block edges.",
+   "The orange coals and lower flames merge into a single bright mass from the back.",
+   "Several base stones have stark pale strips along their joints."
+  ],
+  "why": [
+   "B has a strong brazier silhouette, convincing angular flames, distinct dark coals and beautifully defined stone edges. A's glowing yellow blobs resemble sweets, its thin straight legs look flimsy, and its blocky base has blurry mottled surfaces.",
+   "A has recognizable flames, convincing hot coals and sturdy supports with clearly defined joints. The flames look somewhat crystalline and the lower stonework is dark. B's glowing yellow blobs resemble balls rather than fire, its legs are disproportionately thin and its square base has blurry, patchy stone textures."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4.5,
+  "new_mean": 7.5
+ },
+ "mapkit_low_forest": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The moss on the end bricks projects outward in thin, uneven flaps.",
+   "Several upper bricks have pinched or irregular corners where they meet.",
+   "The broad brick faces have soft, indistinct patches of shading.",
+   "The moss caps have flattened, drooping edges that extend well beyond the bricks.",
+   "The bright yellow-green tops lose most of their painted detail in the highlights.",
+   "The long brick faces have repetitive pale orange shading with little variation between stones."
+  ],
+  "why": [
+   "B has cleaner brick shapes, stronger colour separation and a more readable silhouette. Its moss looks like sagging green icing, and the upper brick faces are excessively bright. A has muddy stone shading, noisy seams and lumpy foliage that resembles small bushes.",
+   "A's warm blocks and bright moss separate clearly against the grass, although the moss looks like smooth dripping icing and the stone highlights are washed out. B has more stone detail, but its grey blocks are muddy and the rounded foliage clumps resemble bushes balanced on the wall."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.0,
+  "old_mean": 5.5,
+  "new_mean": 6
+ },
+ "mapkit_pad_crystal": {
+  "old": [
+   3,
+   3
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The centre and both stone rings are nearly identical shades of purple.",
+   "The crystals around the rim are tiny, irregular and hard to distinguish from the stone edges.",
+   "The broad stone surfaces have soft, indistinct painted shading.",
+   "The outer crystal clusters merge into small cyan and violet blobs at this scale.",
+   "The centre disc and surrounding rings are very similar in colour and brightness.",
+   "Several outer paving stones have conspicuously uneven dark gaps between them."
+  ],
+  "why": [
+   "B reads immediately as a magical circular platform, with distinct concentric stone rings and bright crystal clusters. Some outer stones have uneven gaps, and the centre looks slightly flat. A resembles a scattered pile of overlapping purple slabs, with dark triangular holes and isolated blue spikes.",
+   "A has a clear circular silhouette, distinct concentric stone rings and readable crystal clusters. B has overlapping slabs with large triangular gaps, muddy purple stonework and a solitary flat blue spike that looks disconnected from the platform."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 3.0,
+  "old_mean": 3,
+  "new_mean": 6.5
+ },
+ "mapkit_wall_magma": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "flaws": [
+   "The rear face is uniformly dark reddish brown, with little separation between bricks.",
+   "The two glowing fissures on the front have nearly identical narrow vertical shapes.",
+   "Several loose stones at the base have conspicuous pale chips that stand out against the dark rubble.",
+   "The rear face has very little tonal separation between bricks.",
+   "Several broken brick edges have small, conspicuous white flecks.",
+   "The low central section blends into the scattered rubble at its base."
+  ],
+  "why": [
+   "A has clean brick shapes, convincing chipped edges and irregular glowing fissures. Its lower bricks blend into the ground. B has repetitive crumpled textures, muddy red-brown shading and unnaturally straight glowing slits.",
+   "A has noisy, repetitive rock faces, muddy brown shading and ruler-straight glowing cracks. B has distinct chunky bricks and convincing fiery fractures, though the rear face is rather plain."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.5,
+  "old_mean": 4.5,
+  "new_mean": 7
+ },
+ "mapkit_low_crystal": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The smaller purple crystals blend into the similarly coloured battlements.",
+   "In the end views the crystal clusters overlap into a crowded, irregular ridge.",
+   "The largest crystal clusters overlap into a crowded mass in the end views.",
+   "The smaller purple crystals blend into the similarly coloured battlement caps.",
+   "The lower brick faces have softer, less distinct painted detail than the crystals."
+  ],
+  "why": [
+   "A has distinct faceted crystal clusters, luminous colour separation and readable masonry from every angle. B has thin triangular spikes, pixelated pink patches and dark purple bricks that merge together.",
+   "B has crisp faceted crystals, clearly separated masonry and strong cyan-purple contrast. A has thin, uneven spikes, flat cyan surfaces and muddy stone blocks that merge into the ground."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4.5,
+  "new_mean": 8
+ },
+ "mapkit_set_crystal": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "Loose purple rocks overlap the rails and sleepers awkwardly at both ends.",
+   "The wheel rims have small, uneven speckles around their edges.",
+   "The loose purple crystals overlap the wheels and rails, obscuring their outlines in the end views."
+  ],
+  "why": [
+   "B has clearly defined wheels, painted wooden planks, metal fittings and individually readable crystals. A has flat orange panels, indistinct wheels and overlapping triangular spikes with noisy pink textures.",
+   "A reads instantly as a minecart from every angle, with distinct faceted crystals, substantial wheels and crisply painted timber. The loose purple rocks obscure parts of the rails. B has tangled fluorescent spikes, nearly invisible wheels and a boxy body with mismatched stone and wood surfaces."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 9
+ },
+ "icon raid_shield": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   6,
+   5
+  ],
+  "flaws": [
+   "The grey cell interiors have broad, soft cloudy shading with little distinct surface detail.",
+   "The cream glow softens the grid edges and pools at the three-way intersections.",
+   "The entire pattern has a subdued grey-beige palette.",
+   "The cell interiors are nearly uniform dull grey.",
+   "The broad soft glow around every line makes the pattern look hazy.",
+   "At phone size the identical cells offer no distinct focal point or recognizable game object."
+  ],
+  "why": [
+   "A retains a cleaner, more distinct honeycomb pattern at phone size, although its grey interiors look flat. B has richer surface shading, but the dense glowing outlines crowd together at small size and the interiors look smudged.",
+   "A's broad glow and cloudy grey interiors blur together at phone size. B's larger cells, cleaner junctions and stronger contrast preserve the honeycomb pattern much better, although the interiors look quite flat."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 6.5,
+  "new_mean": 5.5
+ },
+ "keep_ring": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   5
+  ],
+  "flaws": [
+   "The brightest stones have nearly white tops with very little visible surface detail.",
+   "The rear arc becomes a thin broken line of bright flecks at this angle.",
+   "The upper faces of the stones are washed out to nearly white in places.",
+   "The larger pale blocks interrupt the otherwise thin ring with conspicuous rectangular protrusions.",
+   "The individual stone markings disappear at small size, leaving a narrow orange outline."
+  ],
+  "why": [
+   "A has distinct golden segments, clear joints and a strong silhouette against the grass, although some highlights are blown out. B looks thin and faded, with repetitive beige surfaces and isolated white marks that resemble glare.",
+   "A's thin beige rim loses its individual stones at small size, and the white markings look like bright specks. B has a strong segmented silhouette and distinct gold edging, though the brightest stones lose surface detail."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.5,
+  "old_mean": 5,
+  "new_mean": 6
+ },
+ "keep_banner": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The central gold medallion protrudes heavily from both faces of the thin cloth in profile.",
+   "The blue cloth has broad, blurry diagonal streaks between the vertical folds.",
+   "The bottom gold trim ends in chunky squared-off tabs at the sides.",
+   "The central gold emblem projects conspicuously from both faces in the side views.",
+   "The gold bottom trim has abrupt angular steps where the cloth folds.",
+   "The blue cloth has several broad, indistinct streaks between the folds."
+  ],
+  "why": [
+   "A has rich blue folds, a crisp raised gold emblem and a distinctive curved hem. B has flat grey cloth, a blotchy gold emblem and a blank reverse.",
+   "A has a rigid flat sheet, a mottled orange emblem and a completely blank back. B has convincing cloth folds, distinct gold fittings and a strong blue-and-gold silhouette from both faces. The emblem is slightly bulky in profile."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 8
+ },
+ "keep_field_mushrooms": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The cream spots on the caps look like raised, irregular little buttons.",
+   "Several stems have long, blurred vertical streaks and nearly white highlights.",
+   "The two large red caps overlap into a doubled silhouette in the second view.",
+   "Several cream spots look like raised rectangular chips with jagged edges.",
+   "The largest red caps have conspicuous angular facets across their highlights.",
+   "Several pale stems have blown-out highlights that obscure their painted detail."
+  ],
+  "why": [
+   "A has distinctive spotted caps, gracefully tapered stems and lively variation in height. B has polygonal flattened caps, identical straight stems and overlapping mushrooms that merge into stacks.",
+   "A's identical straight stems and flattened faceted caps resemble plastic pegs, with several caps overlapping awkwardly. B has expressive curved stems, varied sizes and beautifully separated spotted caps, though a few spots look like raised studs."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 3.5,
+  "old_mean": 4,
+  "new_mean": 8
+ },
+ "mapkit_pad_forest": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The centre and upper stone faces are washed out to nearly flat yellow-white.",
+   "The outer rim has thin, jagged edges and uneven dark gaps between stones.",
+   "The moss appears as isolated lime-green lumps around the rim.",
+   "The center and upper paving faces are washed out to nearly flat pale yellow.",
+   "The green growths around the rim look like smooth, disconnected blobs.",
+   "Several outer stones have jagged, uneven lower edges."
+  ],
+  "why": [
+   "A reads immediately as a circular stone platform, with clearly separated concentric rings. B has large triangular gaps, overlapping rectangular slabs and a repetitive paving texture that obscures the individual forms.",
+   "A looks like overlapping rectangular slabs with triangular holes and streaky stone surfaces. B reads immediately as a circular platform with distinct concentric courses, though its pale centre is nearly featureless and some moss clumps look flattened."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.5,
+  "old_mean": 5,
+  "new_mean": 6
+ },
+ "map_camp": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "flaws": [
+   "The sharpened log tips have extremely bright yellow highlights.",
+   "The banner's lower edge almost touches the flames in the back view.",
+   "The skull becomes a thin, irregular protrusion in the right-side view.",
+   "The pointed log tops have harsh, nearly white highlights that obscure the wood grain.",
+   "The rope bindings have jagged, broken-looking bright edges, especially on the right post.",
+   "The banner looks almost paper-thin from both side views."
+  ],
+  "why": [
+   "A has a striking skull insignia, dimensional rope bindings and unmistakable flames. B has noisy dark bark, thin flat bindings and a fire that reads as glowing stones.",
+   "A has flat pale bands around noisy logs, a stiff banner with a barely visible crossed motif and a campfire that resembles glowing stones. B has distinct sharpened stakes, convincing rope bindings and a highly readable skull banner and fire, though the stake tips are excessively bright."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4.5,
+  "new_mean": 7.5
+ },
+ "mapkit_tower_forest": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   6,
+   5
+  ],
+  "flaws": [
+   "A detached brick floats above the wall in the second view.",
+   "The canopy consists of swollen overlapping blobs with smeared yellow highlights.",
+   "The long exposed roots look like angular wooden poles against the walls.",
+   "Several individual bricks float above the broken wall on the left side.",
+   "The thin brown roots run down the walls in stiff, angular strips.",
+   "The tree canopy has blurry green blotches and harsh yellow highlights."
+  ],
+  "why": [
+   "B's larger, more irregular masonry reads more clearly at phone size. A's numerous narrow brick courses create visual noise. Both have visibly suspended upper bricks and roots that end abruptly against the walls.",
+   "B has richer brick shading and stronger separation between the foliage, trunk and masonry. A has washed-out brick faces and conspicuously flat grey interior walls. Both have floating upper bricks and thin, angular exterior roots."
+  ],
+  "won": 1,
+  "lost": 1,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 6.0,
+  "old_mean": 5,
+  "new_mean": 5.5
+ },
+ "mapkit_pillar_crystal": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "flaws": [
+   "The fallen column section has a nearly featureless circular end.",
+   "The stacked cylindrical blocks are very uniform, giving the shaft a repetitive appearance.",
+   "The purple stone has soft, smeared facets across several middle blocks.",
+   "The fallen segment has a nearly featureless purple circular end.",
+   "The stacked shaft stones have repetitive diagonal purple streaks.",
+   "The small crystals overlap into an indistinct cluster from the back."
+  ],
+  "why": [
+   "A has distinct faceted crystal clusters, luminous colour separation and clearly defined stone courses. B has flat cyan spikes, muddy purple stone and blurry cracks across the shaft. A's fallen column ends look unusually smooth.",
+   "B has convincing faceted crystals, crisp painted edges and clearly separated stone courses. The cylindrical rubble has conspicuously plain end faces and the column sections are very uniform. A's crystals look like thin, flat spikes, its stonework is muddy and its rubble merges into the base."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 3.5,
+  "old_mean": 4,
+  "new_mean": 7.5
+ },
+ "mapkit_pillar_magma": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   5,
+   5
+  ],
+  "flaws": [
+   "The glowing rune protrudes as a conspicuous flat orange slab in both side views.",
+   "The shaft consists of nearly identical stacked cylinders with broad, flat polygonal faces.",
+   "The fallen cylindrical stone has a large, almost featureless dark end face.",
+   "The glowing fissure sticks out as a bright rectangular plate in the side views.",
+   "The stacked stone drums have conspicuous polygonal faces and repetitive dark gaps.",
+   "The fallen drum has a broad, nearly featureless circular end."
+  ],
+  "why": [
+   "A has cleaner stone faces, controlled edge highlights and a more convincing molten fissure. Its fissure looks like a projecting orange plate from the sides. B has repetitive dark mottling, a rigid neon zigzag and conspicuous white patches on the fallen stone.",
+   "A's mottled stone blends into the ground, its glowing zigzag visibly floats off the pillar in profile and the rubble has stark white highlights. B has cleaner stone planes and better edge lighting, although its glowing mark still protrudes like a separate plate from the side."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 5,
+  "new_mean": 5
+ },
+ "mapkit_wall_crystal": {
+  "old": [
+   4,
+   5
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The cyan spikes are flat, featureless triangles beside the shaded purple crystals.",
+   "The wall and scattered rubble blend together in nearly identical purple tones.",
+   "The end views show awkward projecting blocks at the base.",
+   "The large cyan spikes are nearly featureless compared with the faceted purple crystals.",
+   "Several bricks along the broken upper edge have soft, smeared corners.",
+   "The loose rubble at the base blends into the similarly coloured bottom row."
+  ],
+  "why": [
+   "A's individual bricks and broken skyline remain readable at small size. B's dark, busy stone texture obscures the brick boundaries and loose rubble. Both have thin, flat cyan spikes that look unfinished beside the painted masonry.",
+   "B separates the individual stones and scattered rubble much more clearly against the dark ground. Its cyan spikes look flat and unpainted, and the pink highlights are repetitive. A's noisy purple texture obscures the masonry, the rubble merges into the wall and the silhouette loses definition against the background."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4.5,
+  "new_mean": 6.5
+ },
+ "tower_barricade_root_ancientrootwall": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The ivory braces split into uneven overlapping prongs at ground level.",
+   "The pink crest looks like a row of swollen, fused lumps with little internal definition.",
+   "The bright red pointed posts and gold centre disc dominate the silhouette, making the wall resemble a decorated chest.",
+   "The white braces lose much of their surface detail in bright, washed-out highlights.",
+   "The pink crest resembles a string of irregular, fused blobs.",
+   "The saturated red posts, yellow bands and brilliant white branches compete for attention."
+  ],
+  "why": [
+   "B has expressive twisting roots, distinct blossom clusters and a memorable silhouette from every angle. Its roots partially obscure the central wall at phone size. A has broad washed-out white branches, a lumpy pink crest and an exposed gap beneath the central logs.",
+   "A's flowering crown and twisting roots give the wall a distinctive fantasy identity, although the crowded roots obscure much of the timber. B reads faster as a barricade, but its white roots have blunt angular ends, its pink crown looks lumpy and its highlights are glaring."
+  ],
+  "won": 0,
+  "lost": 2,
+  "asked": 2,
+  "tag": "a",
+  "group": "Summoned units",
+  "first": 6.0,
+  "old_mean": 6.5,
+  "new_mean": 6
+ },
+ "mapkit_pillar_forest": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The moss caps have bulbous tops and thin pointed flaps hanging over the stone.",
+   "The column shaft has conspicuous alternating vertical bands of light and dark orange.",
+   "Bright yellow-white highlights obscure the edges of the stacked stone rings and base.",
+   "The moss caps look smooth and swollen with pointed hanging edges.",
+   "The fallen stone has a blurry, streaked circular face.",
+   "Bright cream highlights wash out the edges of the base and shaft joints."
+  ],
+  "why": [
+   "B has cleaner stone courses, stronger separation from the grass and moss that follows the cap edges. Its upper stones are excessively bright and the moss looks glossy. A has blurry rectangular stone markings and rounded, mottled green lumps that resemble bushes sitting on the stone.",
+   "A has clean stacked stone sections and readable moss caps, although the stone is overly orange and the moss looks like smooth draped icing. B has muddy grey masonry, blurry repeating surface detail and conspicuously lumpy foliage that blends into the grass."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.0,
+  "old_mean": 5,
+  "new_mean": 6.5
+ },
+ "gear_hood": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The crown and upper side folds have blown-out yellow-white highlights.",
+   "The lower interior contains smeared brown and white patches with unclear forms.",
+   "The back has a conspicuous thin vertical seam descending from the crown.",
+   "The lower face opening has a buckled, uneven gold rim.",
+   "The interior has large smeared brown and white patches.",
+   "The crown and side folds have blown-out yellow highlights that obscure their shapes."
+  ],
+  "why": [
+   "A has stronger painted folds and richer shadow colours. Both have a lumpy opening, smeared interior highlights and a visible crown seam. B's rear folds are particularly soft and its side shadows look muddy.",
+   "A has muddy olive shadows, smeared side folds and a nearly blank back. B has much stronger painted folds and warmer colour separation, although the crown highlights are blown out and the opening has an uneven rim."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Gear pieces",
+  "first": 4.0,
+  "old_mean": 4.5,
+  "new_mean": 6
+ },
+ "mapkit_stairs_forest": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   5,
+   5
+  ],
+  "flaws": [
+   "The bottom post in the third view has a large triangular grey gap through its side.",
+   "The joints between blocks have conspicuous pale slivers and dark pinched corners.",
+   "The stair tops are washed out to almost white, obscuring their painted surface detail.",
+   "The lowest parapet post has a large jagged grey opening on its inner face.",
+   "The side masonry has unevenly aligned blocks and conspicuous triangular gaps at several joints.",
+   "The stair treads are washed out to near-white, obscuring their painted surface detail."
+  ],
+  "why": [
+   "B's individual steps and stone caps are much easier to distinguish. A has blurry masonry, conspicuous vertical seams and an apparently suspended lower end post. B still has glaring highlights, repetitive square blocks and a grey triangular patch beneath the end post.",
+   "A has clearly separated steps and appealing bevelled blocks, although the tread highlights are nearly white and the projecting lower post has an exposed triangular patch. B has blurry repetitive masonry, poorly distinguished stair edges and a conspicuously suspended lower post."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.5,
+  "old_mean": 4.5,
+  "new_mean": 5
+ },
+ "keep_flowerbed": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "flaws": [
+   "From the sides several flower heads look paper-thin and sharply tilted.",
+   "The leaves beneath the blossoms form a jagged tangle of bright and dark fragments.",
+   "The upper edges of the stone border have broad, nearly white highlights.",
+   "Several blossoms look paper-thin and nearly disappear in the rear view.",
+   "The overlapping leaves and stems form a tangled dark strip beneath the flowers.",
+   "The white petals have blown-out highlights that obscure their individual shapes."
+  ],
+  "why": [
+   "B immediately reads as a flower bed even beside the hero. A's flowers resemble coloured dots on green balls, its border has large gaps and the stone texture looks blurry. B's flower heads look unusually flat from the side and some white petals lose their detail in the highlights.",
+   "A has recognisable petals, lively colour variation and a coherent stone border. Some flowers look paper-thin from behind. B's plants resemble green lumps with tiny coloured caps, the stones have conspicuous gaps, and the foliage looks mottled and blurry."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.0,
+  "old_mean": 5.5,
+  "new_mean": 7
+ },
+ "mapkit_pad_magma": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The concentric stone courses have very similar pink-brown values.",
+   "The glowing red gaps vary abruptly in width and visibility.",
+   "The outer rim has a thin, uneven dark edge.",
+   "The centre and both stone rings share nearly identical dusty pink-brown colouring.",
+   "The glowing orange channels narrow to barely visible lines or disappear between several stones.",
+   "The upper stone faces look flat and softly mottled, with little distinct painted detail."
+  ],
+  "why": [
+   "B has a coherent circular silhouette, distinct stone rings and clearly visible glowing joints. A looks like scattered overlapping slabs, with triangular gaps and almost no contrast against the ground. B's central stone has a slightly blurred, uneven paint patch.",
+   "A's concentric stone rings and glowing orange joints form a convincing circular platform from every angle. B looks like scattered rectangular tiles, with large triangular gaps around the centre and muddy, indistinct surfaces."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 3.5,
+  "old_mean": 4,
+  "new_mean": 6
+ },
+ "tower_barricade_root": {
+  "old": [
+   7,
+   5
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "flaws": [
+   "The branching wooden braces form cluttered tangles at ground level.",
+   "The foliage along the top looks like a row of swollen green lumps.",
+   "The exposed log ends on both sides are unusually bright and repetitive.",
+   "The diagonal wooden braces split into awkward, overlapping toes at the ground.",
+   "The green foliage along the top looks like a row of swollen, fused lumps.",
+   "The exposed log ends on both sides have nearly identical concentric rings."
+  ],
+  "why": [
+   "B reads instantly as a barricade at phone size, with clean timber shapes, distinct metal bands and a strong central shield. A's tangled roots obscure the wall, its bark and foliage become noisy at small size and the tree on top competes with the shield. B's root braces have slightly abrupt, pointed ends.",
+   "A has a clear barricade silhouette, distinct timber layers and a readable green-and-gold emblem. B has noisy, mottled bark, tangled roots obscuring the wall face and a tree crown that makes it resemble a small building at phone size."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Defenders",
+  "first": 5.5,
+  "old_mean": 6,
+  "new_mean": 7.5
+ },
+ "mapkit_face_forest": {
+  "old": [
+   5,
+   4
+  ],
+  "new": [
+   4,
+   3
+  ],
+  "flaws": [
+   "The back has a large flat grey patch cutting across the upper brick course.",
+   "From both ends the cap projects far beyond the thin upright wall, giving it a table-like silhouette.",
+   "The top slabs are washed out to nearly white, obscuring their painted surface detail.",
+   "The side views show an extremely thin wall supporting a disproportionately deep, one-sided overhang.",
+   "A large flat grey patch with a jagged lower edge interrupts the upper back wall.",
+   "The green patches look like smooth flattened blobs, particularly on the top slabs."
+  ],
+  "why": [
+   "A has muddy, repetitive masonry and oddly spherical moss, but its stone surfaces are more coherent. B has a conspicuous grey strip across the back, nearly white roof highlights and an awkwardly oversized overhang.",
+   "A has larger, cleaner painted blocks and reads better at phone size. Its top is overexposed, the back has a conspicuous grey strip, and the moss looks like yellow blobs. B has repetitive miniature brickwork, conspicuous vertical seams and an oddly circular moss patch."
+  ],
+  "won": 1,
+  "lost": 1,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.0,
+  "old_mean": 4.5,
+  "new_mean": 3.5
+ },
+ "mapkit_wall_forest": {
+  "old": [
+   6,
+   7
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The moss looks like smooth green blobs perched on individual bricks.",
+   "The brick faces are largely uniform peach-orange with very little painted surface detail.",
+   "The top edges of the bricks are washed out to pale yellow-white.",
+   "The moss patches resemble rounded green cushions perched on individual bricks.",
+   "The upper brick faces lose most surface detail in bright yellow highlights.",
+   "The thin strips along the bottom edge look detached in the side views."
+  ],
+  "why": [
+   "B's chunky staggered bricks and distinct moss patches read much better at small size. Its upper surfaces are overexposed and the rubble looks overly regular. A's noisy grey stonework blends together, and its moss resembles little bushes perched on the wall.",
+   "A's chunky masonry and stepped silhouette read cleanly, although the upper faces are overbright and the moss looks like smooth blobs. B has convincing broken masonry, but its stonework is muddy and repetitive, and the isolated green clumps resemble bushes perched on the wall."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 6.0,
+  "old_mean": 6.5,
+  "new_mean": 6.5
+ },
+ "icon chest_raid": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "Thin white fringes beneath the loose coins and red gemstone.",
+   "The central gold coins merge into the bright yellow glow at phone size.",
+   "The two inner rivets on the chest's front band are faint, flat circles compared with the strongly modeled outer rivets."
+  ],
+  "why": [
+   "A has a crisp silhouette, beautifully separated treasure and a strong golden glow that survives at phone size. B has a conspicuous white square surrounding the entire chest at both sizes.",
+   "Both have excellent painted volume, a strong golden glow and recognisable treasure at phone size. A's conspicuous white square dominates the small icon. B has a clean silhouette against the dark background, with a slight pale fringe beneath the loose coins and red gem."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 5.0,
+  "old_mean": 9,
+  "new_mean": 9
+ },
+ "icon unit_dragonmawcannon": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "At phone size the three dragon faces lose their individual features, leaving three bright orange openings.",
+   "The lower red scales and dark stone foundation blend together at phone size.",
+   "At phone size the three dragon faces lose their individual features and read mainly as glowing circles."
+  ],
+  "why": [
+   "A's three glowing dragon mouths are immediately distinct, with precise scales, metalwork and strong dark outlines. B's mouths overlap visually, its teeth and brows look lumpy, and the orange lighting washes together the gold and red surfaces.",
+   "A's dragon mouths overlap, their interiors are dull and the gold details blend together at phone size. B's three glowing mouths remain individually readable, with crisp outlines and stronger separation between the red scales and gold armour."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 8.5,
+  "new_mean": 9
+ },
+ "keep_barrel": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "flaws": [
+   "The upper stave rims have harsh yellow-white highlights that obscure their painted detail.",
+   "The four metal hoops dominate the barrel at phone size, leaving narrow strips of visible wood.",
+   "The lower stave edges have a slightly ragged silhouette.",
+   "The four thick metal hoops crowd the wooden body at phone size.",
+   "The upper rim has uneven plank heights and conspicuous bright seams.",
+   "Several hoop edges have thin, broken white highlights."
+  ],
+  "why": [
+   "B reads unmistakably as a barrel beside the hero, with bowed staves, distinct iron hoops and a recessed wooden lid. Its four equally prominent hoops make the small silhouette slightly busy. A looks like a tapered bucket with blurry vertical wood grain and a flat dark disc on top.",
+   "A has a convincing rounded barrel silhouette, individually painted staves and clearly separated riveted hoops that remain readable at phone size. The upper rim highlights are slightly excessive. B has a bucket-like taper, a single low hoop and blurry vertical wood grain. Its dark raised lid looks disconnected from the rim."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 8
+ },
+ "tree_oak_b": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "flaws": [
+   "The canopy consists of conspicuously separate rounded lumps with deep creases between them.",
+   "Several leaf clusters have blurry, streaked highlights, especially across the upper crown.",
+   "The small green lumps around the roots resemble a ring of loose stones.",
+   "The canopy is divided into conspicuously round, overlapping cushions.",
+   "Bright yellow highlights dominate the upper leaves and obscure individual leaf shapes.",
+   "The small green lumps around the roots form a conspicuously regular ring."
+  ],
+  "why": [
+   "A has distinct painted leaves, a lively curved trunk and a compact root base. B has blurry foliage patches, conspicuous pointed root extensions and dark smudging beneath the canopy.",
+   "A has conspicuous triangular root spikes and blurry patches across the lower canopy. B has sharper painted leaves and more coherent roots, although its canopy is somewhat repetitive and the moss forms a conspicuously regular necklace around the trunk."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.5,
+  "old_mean": 6.5,
+  "new_mean": 7
+ },
+ "icon scrap": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "At phone size, the silver gear's lower teeth merge slightly into the dark outline.",
+   "At phone size, the teal piece behind the gears loses much of its distinctive shape."
+  ],
+  "why": [
+   "B retains two unmistakable gears and a contrasting turquoise plate at phone size. A's overlapping hardware, similar brown tones and scattered highlights collapse into a cluttered little pile.",
+   "A's gold and silver gears remain immediately distinct at phone size, with a strong teal accent and clean contours. B's overlapping bolts, straps and gears collapse into a brown cluster at small size, and the smaller gear loses its outline against the surrounding scrap."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 8.5,
+  "new_mean": 9
+ },
+ "raid_seal": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   5,
+   6
+  ],
+  "flaws": [
+   "The silhouette looks entirely like a stationary rock, with no identifiable face or limbs.",
+   "The side views have bulky, indistinct overlapping rock forms.",
+   "The bright crack competes with the runes on the front.",
+   "The silhouette resembles a stationary monument, with no identifiable face or limbs.",
+   "The side views have large, nearly featureless expanses of purple rock.",
+   "The bright fissure competes with the runes on the front."
+  ],
+  "why": [
+   "B's luminous cyan runes, stronger gold band and warmer stone highlights remain distinct at phone size. A's markings look comparatively faded. Both resemble stationary rune stones more than living monsters.",
+   "A has brighter, more legible runes, a vivid lightning fissure and stronger separation between the gold band and stone. B's markings look faded and its rock surfaces softer. Both resemble stationary rune stones, with no recognizable face or limbs to identify them as monsters."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Monsters and bosses",
+  "first": 4.5,
+  "old_mean": 5,
+  "new_mean": 5.5
+ },
+ "mapkit_face_crystal": {
+  "old": [
+   3,
+   4
+  ],
+  "new": [
+   4,
+   5
+  ],
+  "flaws": [
+   "Both side views reveal a wide stone platform jutting far beyond a single thin vertical wall.",
+   "The underside has flat, angular purple patches that abruptly interrupt the painted masonry across the back.",
+   "The small blue crystals nearly disappear against the similarly bright violet stone at phone size.",
+   "The top slabs project far beyond the thin wall on one side, giving it an awkward top-heavy profile.",
+   "The rear underside has overlapping flat purple shapes with abrupt angular edges.",
+   "The capstones and wall are nearly the same violet, weakening their separation."
+  ],
+  "why": [
+   "A has readable beveled blocks and a faceted crystal cluster, although the underside shows awkward flat purple shapes. B has muddy repetitive masonry, poorly separated edges and a featureless cyan spike.",
+   "A's masonry blends into a dark, repetitive purple texture and its crystal looks like a flat blue triangle. B has much clearer stone edges and faceted crystals, but an awkward stepped mass protrudes beneath the rear ledge."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 3.5,
+  "new_mean": 4.5
+ },
+ "gear_bow_moonstone": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   7,
+   6
+  ],
+  "flaws": [
+   "The pale limbs have broad washed-out patches, particularly in the narrow second view.",
+   "The gold edging becomes uneven and muddy around the curled tips and central ornament.",
+   "The fourth view shows a thin, angular flap projecting beside the upper string attachment.",
+   "The broad ivory limb in the second view has a washed-out white strip that obscures its surface detail.",
+   "The blue insets have patchy, smeared shading, especially on the lower limb.",
+   "The central ornament looks crowded and uneven in the fourth view, with several overlapping pale protrusions."
+  ],
+  "why": [
+   "A has a clean curved silhouette, a single taut string and distinct blue inlays. B has doubled strings and a huge opaque white sheet obscuring most of the bow from one side.",
+   "A has doubled strings in profile and a huge opaque white sheet obscuring most of the bow in the rightmost view. B preserves the open bow silhouette and a single thin string, although small white fragments remain near the string attachments and the rear-facing surfaces look smeared."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Gear pieces",
+  "first": 5.5,
+  "old_mean": 4,
+  "new_mean": 6.5
+ },
+ "keep_coal": {
+  "old": [
+   3,
+   2
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The central rocks merge into a dark angular mass.",
+   "The shovel blade disappears among the rocks from several angles.",
+   "At phone size the shovel handle becomes nearly invisible.",
+   "At phone size the shovel blade disappears into the rock pile.",
+   "Several central rocks merge into a dark angular mass.",
+   "The shovel handle is barely distinguishable at gameplay size."
+  ],
+  "why": [
+   "A has distinct angular rocks, painted timber and a recognisable shovel. B has nearly featureless black lumps and a bare stick with no visible shovel blade or grip. At phone size B becomes a dark smudge.",
+   "A looks like a cluster of shiny black balls beside a plain orange stick. The individual shapes merge into a dark blob at phone size. B's angular rocks, painted wooden enclosure and recognisable shovel establish its identity immediately, although the shovel blade gets lost against the rocks from some angles."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Outpost",
+  "first": 2.0,
+  "old_mean": 2.5,
+  "new_mean": 6.5
+ },
+ "tower_barricade_root_scrapworks": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "flaws": [
+   "The twisted wooden braces split into awkward, finger-like prongs at ground level.",
+   "The side views show a tangled cluster of overlapping braces and pointed posts.",
+   "The pale pointed post caps have nearly white highlights that flatten their painted detail.",
+   "The twisting wooden braces split into tangled, root-like prongs at ground level.",
+   "From the sides, the overlapping posts and braces obscure the wall's central structure.",
+   "The pointed post caps have nearly white highlights that flatten their painted detail."
+  ],
+  "why": [
+   "A immediately reads as a barricade, with a strong horizontal silhouette and clearly separated metal fittings. B has richer foliage and wood detail, but its tangled roots obscure the wall, the side profiles are crowded and the central mechanism gets lost at phone size.",
+   "B reads immediately as a road barricade at phone size. Its pointed posts, metal bands and central emblem remain distinct. The roots are angular and the rear closely duplicates the front. A has more imaginative woodland detail, but its tangled roots, crowded central ornament and leafy crown make it resemble a small tree fortress rather than a wall."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Skins",
+  "first": 6.0,
+  "old_mean": 6.5,
+  "new_mean": 6.5
+ },
+ "tower_frost_l1_winterheart": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "flaws": [
+   "The white top platform is blown out, losing almost all surface detail.",
+   "The snowflake has rough, irregular edges and uneven branches.",
+   "The bright pink crystals and saturated red panels compete for attention.",
+   "The upper stone platform is blown out to nearly solid white, obscuring its surface detail.",
+   "The rear red panels are largely blank, with the snowflake emblem visible only from the front and oblique angles.",
+   "The bright pink crystals and saturated red panels dominate the small view, making the ice emblem easy to overlook."
+  ],
+  "why": [
+   "B has a distinctive crystal cluster and a bold snowflake that remains legible at phone size. Its white top is overbright and its pink is harsh. A has more delicate painted ornament, but the pale crystal blends into the lumpy rim and the small snowflake fades into the banner.",
+   "B has a more distinctive tapered silhouette, richer painted materials and attractive gold detailing. Its crystal is muted and the snowflake nearly disappears at phone size. A reads faster, but its glaring white top, plain cylindrical body and harshly saturated crystal look less polished."
+  ],
+  "won": 1,
+  "lost": 1,
+  "asked": 2,
+  "tag": "a",
+  "group": "Summoned units",
+  "first": 6.0,
+  "old_mean": 6.5,
+  "new_mean": 7
+ },
+ "mapkit_arch_crystal": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "flaws": [
+   "The arch stones and pillars are nearly identical shades of purple, flattening the masonry.",
+   "The sides of the arch have tiny crystal fragments poking through individual blocks.",
+   "The pillar faces have soft, indistinct mottling and very little defined stone texture.",
+   "The violet stone faces have soft, cloudy patches with little distinct painted detail.",
+   "Several small crystals along the arch are barely visible slivers from the side.",
+   "The rear keystone is a plain purple block with little visual distinction from its neighbours."
+  ],
+  "why": [
+   "B has clean individual arch stones, readable pillar courses and distinct faceted crystals. A's dark mottled masonry merges into the ground, its crown has thin needle-like projections and the front diamond looks flat against the stone.",
+   "A has clearly separated masonry, clean bevels and luminous crystals. B's dark purple stone merges into the ground, its mottled texture obscures the brickwork and its upper crystals look like thin spikes."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.0,
+  "old_mean": 5,
+  "new_mean": 7.5
+ },
+ "mapkit_low_magma": {
+  "old": [
+   3,
+   3
+  ],
+  "new": [
+   5,
+   6
+  ],
+  "flaws": [
+   "The rear face is an almost uninterrupted expanse of similarly coloured brown blocks.",
+   "The glowing cracks stand visibly proud of the wall as flat orange strips in the end views.",
+   "The raised battlements look like separate rounded bricks perched on the wall.",
+   "The back face is uniformly dark reddish brown, with little distinction between individual stones.",
+   "Narrow bright slivers appear between several blocks along the horizontal joints.",
+   "The two fiery cracks are nearly identical in shape and placement at opposite ends."
+  ],
+  "why": [
+   "A has crisp bevels, distinct stone courses and glowing cracks contained within the masonry. B's bright orange lines visibly float in front of the ends and extend below the wall, its mottled red blocks blend into the ground and its crenellations have muddy edges.",
+   "A has glaring lava streaks hanging below the wall, muddy rock textures and little separation from the ground. B has crisp battlements, readable brick courses and fiery cracks contained within the masonry. The identical capstones are somewhat repetitive."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 3.5,
+  "old_mean": 3,
+  "new_mean": 5.5
+ },
+ "mapkit_stairs_magma": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The exposed red stone sides repeat the same large diagonal rock pattern across successive steps.",
+   "The glowing yellow cube is almost completely featureless and surrounded by intense orange bloom.",
+   "The dark brick parapet and red stair supports have conspicuously different masonry scales and textures.",
+   "The lamp is a solid neon-yellow cube with no visible surface detail.",
+   "The exposed side has conspicuous vertical seams through the rock texture.",
+   "The stair risers and supporting wall merge into the same dark red rock pattern."
+  ],
+  "why": [
+   "A has distinct painted masonry, warm edge highlights and clearly separated steps. Its glowing cubes look unfinished and the red rock pattern repeats across the side. B has blurry stonework, muddy grey walls and poorly separated treads.",
+   "B's illuminated tread edges and individually painted masonry make the staircase much clearer. The exposed red side repeats the same rock pattern across vertical strips, and the glowing cube looks unfinished. A has blurry stretched side textures, weak tread separation and an almost featureless grey outer wall."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 6
+ },
+ "mapkit_stairs_crystal": {
+  "old": [
+   4,
+   4
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "flaws": [
+   "The end-on view reads as a solid rectangular wall, with the steps almost entirely hidden.",
+   "The crystal post blends into the adjacent masonry below its bright cap.",
+   "The repeated square blocks form a conspicuously regular grid along both sides.",
+   "The crystal-topped post hangs above the ground in the third view.",
+   "The side walls have pronounced vertical joints running through entire stacks of blocks.",
+   "The pale pink tread edges have thin, uneven dark and light stripes that look jagged."
+  ],
+  "why": [
+   "A has convincing bevels, crisp painted blocks and identifiable crystal ornaments. The side wall has conspicuously repetitive horizontal courses. B has smeared purple stone, dark indistinct steps and plain cyan cubes.",
+   "B has clearly separated steps, substantial painted blocks and a recognizable crystal ornament. The pale tread edges are excessively bright and the rear face is repetitive. A has blurry oversized stone textures across its sides, poorly distinguished stair treads and an unfinished-looking cyan cube on the end post."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 4.0,
+  "old_mean": 4,
+  "new_mean": 7
+ },
+ "tree_dead": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The upper branches overlap into a crowded cluster of sharp spikes in the side views.",
+   "The trunk has repetitive diagonal bands of light and dark brown.",
+   "The roots end in blunt wedges around a conspicuously flat-cut base.",
+   "The crown has several overlapping, blade-like points with angular breaks between them.",
+   "Broad diagonal streaks wrap around the trunk like twisted ribbons.",
+   "The roots meet the trunk in abrupt, visibly intersecting wedges."
+  ],
+  "why": [
+   "B has a stronger, more readable forked silhouette and chunkier roots. Its pointed crown looks splintered and the branches overlap heavily in profile. A has tangled branch junctions, extremely thin angular twigs and a conspicuously flat, polygonal root base.",
+   "A has a stronger branching silhouette and broader, more readable bark strokes. Its root joins are abrupt. B has tangled overlapping branches, an awkwardly chopped crown and extremely thin twigs that disappear at phone size."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.5,
+  "old_mean": 5.5,
+  "new_mean": 6
+ },
+ "mapkit_set_forest": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "flaws": [
+   "The pillars have broad diagonal streaks that resemble wood grain.",
+   "The moss on the lintel forms a smooth, flattened green blob with pointed drips.",
+   "The brightly lit stone edges lose their surface detail, especially in the side views.",
+   "The tall pillars have broad, nearly blank peach faces with faint diagonal streaks.",
+   "The moss on the lintel looks like a flattened green pad with a sharply defined edge.",
+   "The bright cream highlights wash out the upper edges of the fallen stones."
+  ],
+  "why": [
+   "A has cleaner forms, stronger separation from the ground and more deliberate painted highlights. Its pale pillars look overly smooth and the moss resembles flattened blobs. B has more convincing masonry but repetitive, blurry brickwork and noisy green moss.",
+   "B has cleaner pillar shapes and stronger separation from the grass, but its smooth yellow-green moss looks like draped putty and the pillars resemble wooden beams. A reads more convincingly as ruined stone, though its masonry is blurry and its moss forms conspicuous rounded clumps."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Map pieces",
+  "first": 5.0,
+  "old_mean": 5,
+  "new_mean": 6
+ },
+ "icon unit_ancientrootwall": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "flaws": [
+   "At phone size, the gold studs and star ornaments collapse into scattered bright dots.",
+   "The twisted wood and flowers merge into a dense pink mass around the shield at phone size.",
+   "At phone size the small gold stars and rim studs merge into bright specks."
+  ],
+  "why": [
+   "B has a commanding shield, crisp outlines and excellent red-and-gold separation at phone size. A has crowded overlapping posts, washed-out wood and tiny floral details that disappear at actual size. B's small gold studs lose definition at phone size.",
+   "A has a bold silhouette, crisp painted timber and a striking gold shield that survives at phone size. B's pale posts blend together, its shield is squeezed by perspective and its small flowers disappear at phone size."
+  ],
+  "won": 2,
+  "lost": 0,
+  "asked": 2,
+  "tag": "a",
+  "group": "Icons",
+  "first": 6.0,
+  "old_mean": 9,
+  "new_mean": 9
+ }
+}

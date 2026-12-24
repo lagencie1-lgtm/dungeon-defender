@@ -948,20 +948,24 @@
   "model": "92582358450109"
  },
  "tower_barricade_l1_ancientrootwall": {
-  "paint": "77301824088773",
-  "model": "94176058054880"
+  "paint": "70411363145671",
+  "model": "94176058054880",
+  "paint_before_shade": "77301824088773"
  },
  "tower_barricade_l2_ancientrootwall": {
-  "paint": "110797587928050",
-  "model": "102466799089831"
+  "paint": "112773444122853",
+  "model": "102466799089831",
+  "paint_before_shade": "110797587928050"
  },
  "tower_barricade_root_ancientrootwall": {
-  "paint": "76438243136921",
-  "model": "125757576862335"
+  "paint": "74989945203207",
+  "model": "125757576862335",
+  "paint_before_shade": "76438243136921"
  },
  "tower_barricade_thorn_ancientrootwall": {
-  "paint": "92212360483902",
-  "model": "109486103573916"
+  "paint": "91125506407401",
+  "model": "109486103573916",
+  "paint_before_shade": "92212360483902"
  },
  "tower_flame_l1_dragonmawcannon": {
   "paint": "124259819730980",
@@ -1020,12 +1024,14 @@
   "model": "117305328235105"
  },
  "tower_ranger_l2_starfallranger": {
-  "paint": "86700889691591",
-  "model": "133152411787847"
+  "paint": "133645151156762",
+  "model": "133152411787847",
+  "paint_before_shade": "86700889691591"
  },
  "tower_ranger_l3_starfallranger": {
-  "paint": "132660829076251",
-  "model": "96411620294449"
+  "paint": "134342665464754",
+  "model": "96411620294449",
+  "paint_before_shade": "132660829076251"
  },
  "tower_storm_l1_tempestobelisk": {
   "paint": "106078149809551",
@@ -1060,16 +1066,19 @@
   "model": "90209944358194"
  },
  "tower_frost_l1_winterheart": {
-  "paint": "125497529670523",
-  "model": "137337919846587"
+  "paint": "82061627742415",
+  "model": "137337919846587",
+  "paint_before_shade": "125497529670523"
  },
  "tower_frost_l2_winterheart": {
-  "paint": "73000491529697",
-  "model": "76695370616921"
+  "paint": "85797284311998",
+  "model": "76695370616921",
+  "paint_before_shade": "73000491529697"
  },
  "tower_frost_l3_winterheart": {
-  "paint": "118536266159256",
-  "model": "130478554725326"
+  "paint": "139618217255329",
+  "model": "130478554725326",
+  "paint_before_shade": "118536266159256"
  },
  "unit_banner_rare": {
   "paint": "130951424907966",

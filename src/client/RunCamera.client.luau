@@ -48,14 +48,79 @@ local function zoomTo(distance, pitch, toward)
 	player.CameraMinZoomDistance = 0.5
 end
 
+-- the arrival (Lemp 2026-12-23): the first frame of a run showed the hero half sunk in the ground on slow phones, and the
+-- camera jumped a second later. A dark cover hides both: on at once with the run's start (the teleport comes in the same
+-- moment), it opens when the hero stands and the camera is set. It lies under the whole HUD and takes no taps.
+local COVER_MAX = 2.5 -- seconds it can stay shut at most, whatever happens
+local OPEN_TIME = 0.35 -- seconds to open (eased out)
+local coverGui = Instance.new("ScreenGui")
+coverGui.Name, coverGui.ResetOnSpawn, coverGui.DisplayOrder = "ArriveCover", false, -20
+coverGui.ScreenInsets, coverGui.Enabled = Enum.ScreenInsets.None, false
+local cover = Instance.new("Frame")
+cover.Size, cover.BorderSizePixel, cover.Active = UDim2.fromScale(1, 1), 0, false
+cover.BackgroundColor3 = Color3.fromRGB(20, 15, 12)
+cover.Parent = coverGui
+coverGui.Parent = player:WaitForChild("PlayerGui")
+
+local arrival = 0
+local function heroRoot()
+	return player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+end
+local function arrive()
+	arrival += 1
+	local my = arrival
+	local started = os.clock()
+	local root = heroRoot()
+	local from = root and root.Position
+	cover.BackgroundTransparency = 0
+	coverGui.Enabled = true
+	task.delay(COVER_MAX, function() -- (a net under everything below: the cover never stays shut)
+		if my == arrival and cover.BackgroundTransparency == 0 then
+			coverGui.Enabled = false
+		end
+	end)
+	-- landed: the hero is far from where they were (the Outpost lies 1600 studs away); a retry starts on the field
+	repeat
+		RunService.Heartbeat:Wait()
+		root = heroRoot()
+	until my ~= arrival or os.clock() - started > 1.2
+		or (root and from and (root.Position - from).Magnitude > 300 and os.clock() - started > 0.3)
+	if my ~= arrival then
+		return
+	end
+	zoomTo(RUN_DISTANCE, PITCH)
+	-- standing: feet on the ground and no longer falling
+	repeat
+		RunService.Heartbeat:Wait()
+		root = heroRoot()
+		local hum = root and root.Parent:FindFirstChildOfClass("Humanoid")
+		local standing = hum and hum.FloorMaterial ~= Enum.Material.Air and math.abs(root.AssemblyLinearVelocity.Y) < 1
+	until my ~= arrival or standing or os.clock() - started > COVER_MAX - 0.4
+	local t = 0
+	while my == arrival and coverGui.Enabled and t < OPEN_TIME do
+		t += RunService.RenderStepped:Wait()
+		cover.BackgroundTransparency = 1 - (1 - math.min(t / OPEN_TIME, 1)) ^ 3
+	end
+	if my == arrival then
+		coverGui.Enabled = false
+	end
+end
+
 local last = nil
-local function update()
+local function update(respawned)
 	local state = GameState:GetAttribute("State")
 	local inRun = state == "Break" or state == "Wave"
 	if inRun ~= last then
 		last = inRun
-		-- (a run teleports the hero right after the state changes: wait for it to land)
-		task.delay(inRun and 1.2 or 0, zoomTo, inRun and RUN_DISTANCE or HUB_DISTANCE, inRun and PITCH or nil)
+		if inRun and respawned then
+			task.delay(1.2, zoomTo, RUN_DISTANCE, PITCH) -- (a hero back up in the middle of a run: no cover)
+		elseif inRun then
+			task.spawn(arrive) -- (a run teleports the hero right after the state changes: it waits for the landing)
+		else
+			arrival += 1
+			coverGui.Enabled = false
+			task.spawn(zoomTo, HUB_DISTANCE)
+		end
 	end
 end
 
@@ -91,7 +156,9 @@ GameState:GetAttributeChangedSignal("State"):Connect(function()
 	if centre then
 		zoomTo(RUN_DISTANCE, PITCH, centre)
 	end
-end)GameState:GetAttributeChangedSignal("State"):Connect(update)
+end)GameState:GetAttributeChangedSignal("State"):Connect(function()
+	update()
+end)
 
 -- (Lemp 2026-11-26, option C2) while a wall the hero can see is under attack, the camera looks down WallTilt degrees
 -- more, so the pile shows above the wall; springs in and out. The player's own camera moves stay theirs: each frame
@@ -154,6 +221,6 @@ end)
 player.CharacterAdded:Connect(function()
 	last = nil
 	task.wait(0.5)
-	update()
+	update(true)
 end)
 update()

@@ -285,6 +285,17 @@ function Units.LookName(unitId, levelLook)
 	return levelLook .. "_" .. string.lower(unit.Id)
 end
 
+-- a unit's own icon (art/unit_icons.py, Lemp 2026-12-23): Legendary and Mythic show their own model, Rare and Epic
+-- their defender with the rarity's banner; until its picture has loaded, the defender's painted icon
+function Units.Icon(unitId)
+	local unit = unitId and Units.ById[unitId]
+	if not unit then
+		return nil
+	end
+	local own = "unit_" .. string.lower(unit.Id)
+	return require(script.Parent.Art).Image(own) and own or require(script.Parent.Config).TowerIcons[unit.Base]
+end
+
 function Units.BannerModel(unitId)
 	local unit = unitId and Units.ById[unitId]
 	return unit and Units.Banners3D[unit.Rarity] or nil

@@ -327,7 +327,12 @@ local ok, err = pcall(function()
 			PetKind = "Slimey" }
 		local gear = { Key = "Item:2", Asset = { Kind = "Item", Id = 2 }, Name = "King's Cleaver", Rarity = 4,
 			Kind = "Item", Sub = "Sword" }
-		return { Id = 1, Stage = stage, Partner = "Builder_Kid42", PartnerId = 1, Mine = { pet }, Theirs = { gear, pet },
+		-- (the two longest words a defender's name has: ten letters must stay 11 px on a phone's card)
+		local sky = { Key = "Unit:3", Asset = { Kind = "Unit", Id = 3 }, Name = "Skybreaker Obelisk", Rarity = 6, Kind = "Unit",
+			PetKind = "SkybreakerObelisk", Stars = 2 }
+		local maw = { Key = "Unit:4", Asset = { Kind = "Unit", Id = 4 }, Name = "Dragonmaw Cannon", Rarity = 5, Kind = "Unit",
+			PetKind = "DragonmawCannon", Stars = 1 }
+		return { Id = 1, Stage = stage, Partner = "Builder_Kid42", PartnerId = 1, Mine = { pet, sky }, Theirs = { gear, pet, maw },
 			ReadyMe = stage == "Confirm", ReadyThem = true, ConfirmMe = false, ConfirmThem = false, LockLeft = 0,
 			ConfirmLeft = stage == "Confirm" and 3 or 0, Balance = "Fair", Busy = false }
 	end

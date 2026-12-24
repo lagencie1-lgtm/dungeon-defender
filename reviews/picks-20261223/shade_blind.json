@@ -1,0 +1,68 @@
+{
+ "StarfallRanger l3": {
+  "model": "gpt-6.3-astra",
+  "before": 7,
+  "after": 9,
+  "better": "after",
+  "why": "B keeps the pink roof vivid and the white stone bright while stronger shadows make the roof panels, gold trim and tower shape easier to distinguish.",
+  "order": [
+   "before",
+   "after"
+  ]
+ },
+ "WinterHeart l1": {
+  "model": "gpt-6.3-astra",
+  "before": 6,
+  "after": 9,
+  "better": "after",
+  "why": "A keeps the pink crystal, white snowy rim and red supports bright and distinct, while B washes out details in the highlights.",
+  "order": [
+   "after",
+   "before"
+  ]
+ },
+ "WinterHeart l3": {
+  "model": "gpt-6.3-astra",
+  "before": 6,
+  "after": 9,
+  "better": "after",
+  "why": "A keeps the pink crystals bright and distinct, with clearer shadows, richer colours and more visible details, while B washes out several parts with white highlights.",
+  "order": [
+   "after",
+   "before"
+  ]
+ },
+ "AncientRootwall l1": {
+  "model": "gpt-6.3-astra",
+  "before": 4,
+  "after": 8,
+  "better": "after",
+  "why": "B keeps the wall bright and appealing while showing clearer pink wood, gold bands and distinct posts that are washed out in A.",
+  "order": [
+   "before",
+   "after"
+  ]
+ },
+ "AncientRootwall l3": {
+  "model": "gpt-6.3-astra",
+  "before": 5,
+  "after": 8,
+  "better": "after",
+  "why": "A keeps the pink colours bright while preserving the contrast between the roots, petals and glowing centre, whereas B washes out much of that detail.",
+  "order": [
+   "after",
+   "before"
+  ]
+ },
+ "IronoakWall l3": {
+  "model": "gpt-6.3-astra",
+  "before": 8,
+  "after": 7,
+  "better": "before",
+  "why": "The brighter gold trim and warmer brown panels make the posts, shield and overall wall shape easier to distinguish on a small screen.",
+  "order": [
+   "after",
+   "before"
+  ]
+ }
+}

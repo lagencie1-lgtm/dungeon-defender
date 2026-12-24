@@ -62,7 +62,7 @@ MapOutline.BuildStop = 4
 --   FirstSpot  the defender spot the tutorial points at: on clearly free ground beside the landmark, a few studs from
 --              the spawn, in the first view, covering the lanes near it (the map tour checks it takes a Ranger)
 MapOutline.Start = {
-	-- the keep tower at the left edge of the view, the first ford a little left of the middle, the chapel and the
+	-- the keep tower at the left of the view behind the hill (2026-12-23: 18 studs further off), the first ford a little left of the middle, the chapel and the
 	-- second ford on the right (at 60 degrees the tower filled the middle: the first film); the spot is on the keep
 	-- hill just south of where the heroes arrive: a Ranger there covers the road on three sides of the hill, and
 	-- path corner 5 (12, -34), where wave 1's Goblin Sneaks start their run for the portal, lies 31 studs away,

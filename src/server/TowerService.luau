@@ -486,7 +486,9 @@ TowerService.LevelLooks = LEVEL_LOOKS
 local BRANCH_LOOKS = {
 	Barricade = {
 		Thornwall = { Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
-		Rootwall = { Name = "tower_barricade_root", Height = 9.50, Muzzle = Vector3.new(0, 4, 0) },
+		-- (2026-12-24: the root wall built again is lower; the looks made earlier keep their height)
+		Rootwall = { Name = "tower_barricade_root", Height = 7.65, Muzzle = Vector3.new(0, 4, 0), Heights = {
+			tower_barricade_root_frostfall = 9.50, tower_barricade_root_ancientrootwall = 9.50, tower_barricade_root_ironoakwall = 9.50 } },
 	},
 }
 TowerService.BranchLooks = BRANCH_LOOKS
@@ -576,6 +578,8 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 			skinTheme = string.lower(model:GetAttribute("Unit"))
 		end
 	end
+	local own = levelEntry(towerType, level, branch)
+	height = own and own.Heights and own.Heights[name] or height
 	local template = name and ArtService.Model(name)
 	if not template or not height then
 		return false

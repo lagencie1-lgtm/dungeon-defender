@@ -1,0 +1,353 @@
+{
+ "chest_raid": {
+  "icon": "113769198699993"
+ },
+ "crystal_cluster": {
+  "model": "114086684007263",
+  "paint": "76046866787111"
+ },
+ "gear_bow": {
+  "model": "113512648421818",
+  "paint": "130831884248319"
+ },
+ "gear_bow_moonstone": {
+  "model": "124404252752389",
+  "paint": "137010784833295"
+ },
+ "gear_bracer_lanternwood": {
+  "model": "107787790647857",
+  "paint": "114153961250098"
+ },
+ "gear_bracer_suncrest": {
+  "model": "95293493468647",
+  "paint": "85174922980896"
+ },
+ "gear_cuisse_lanternwood": {
+  "model": "130220941232979",
+  "paint": "102666756104089"
+ },
+ "gear_cuisse_suncrest": {
+  "model": "87169554230496",
+  "paint": "73757028963847"
+ },
+ "gear_greave_hearthwatch": {
+  "model": "132389138427554",
+  "paint": "117168090438473"
+ },
+ "gear_greave_suncrest": {
+  "model": "101319457597354",
+  "paint": "96027197649546"
+ },
+ "gear_hood": {
+  "model": "108336734859567",
+  "paint": "92859037328692"
+ },
+ "gear_hood_lanternwood": {
+  "model": "138160557537286",
+  "paint": "102849801932349"
+ },
+ "gear_staff": {
+  "model": "124151352552973",
+  "paint": "85861138794739"
+ },
+ "gear_staff_cinderforge": {
+  "model": "116721794957913",
+  "paint": "133324448864863"
+ },
+ "gear_staff_hearthwatch": {
+  "model": "121799300388608",
+  "paint": "84429557188213"
+ },
+ "gear_staff_lanternwood": {
+  "model": "126620082631256",
+  "paint": "107552399598731"
+ },
+ "gear_staff_moonstone": {
+  "model": "128459176337276",
+  "paint": "90118218115545"
+ },
+ "gear_sword_great_hearthwatch": {
+  "model": "75295392612298",
+  "paint": "126110958194348"
+ },
+ "gear_sword_long_moonstone": {
+  "model": "79260232022695",
+  "paint": "75344613458632"
+ },
+ "gear_sword_twin": {
+  "model": "107654951607354",
+  "paint": "88284938245468"
+ },
+ "gear_sword_twin_hearthwatch": {
+  "model": "93962516064494",
+  "paint": "109713555947800"
+ },
+ "gear_tunic": {
+  "model": "110036032949840",
+  "paint": "104137607323795"
+ },
+ "gear_wrench": {
+  "model": "71313902730179",
+  "paint": "76614874721005"
+ },
+ "gear_wrench_riftkeeper": {
+  "model": "128244049676840",
+  "paint": "81544023421615"
+ },
+ "gear_wrench_suncrest": {
+  "model": "85281709465506",
+  "paint": "76199542971702"
+ },
+ "keep_banner": {
+  "model": "72018026670337",
+  "paint": "136097827454180"
+ },
+ "keep_barrel": {
+  "model": "77665350874836",
+  "paint": "85730253805531"
+ },
+ "keep_beacon": {
+  "model": "100558770927841",
+  "paint": "108082960071189"
+ },
+ "keep_coal": {
+  "model": "79844808222599",
+  "paint": "118768639632918"
+ },
+ "keep_crate": {
+  "model": "99085509172659",
+  "paint": "115392255255095"
+ },
+ "keep_field_bush": {
+  "model": "133880735859758",
+  "paint": "101406725618035"
+ },
+ "keep_field_mushrooms": {
+  "model": "124327785384389",
+  "paint": "114430266401369"
+ },
+ "keep_flowerbed": {
+  "model": "90967533571343",
+  "paint": "107959881489112"
+ },
+ "keep_lantern": {
+  "model": "122538438206648",
+  "paint": "79614738441925"
+ },
+ "keep_palisade": {
+  "model": "84801073401028",
+  "paint": "132860946076581"
+ },
+ "keep_pedestal": {
+  "model": "120776926536952",
+  "paint": "108842177029511"
+ },
+ "keep_rack": {
+  "model": "99964729702637",
+  "paint": "98074856048037"
+ },
+ "keep_ring": {
+  "model": "88792459435117",
+  "paint": "124315704001308"
+ },
+ "keep_watchtower": {
+  "model": "126493672178530",
+  "paint": "131166564886386"
+ },
+ "keep_well": {
+  "model": "116850408141871",
+  "paint": "92723762755271"
+ },
+ "map_camp": {
+  "model": "136014646955939",
+  "paint": "77489872271749"
+ },
+ "map_gate": {
+  "model": "75522562287364",
+  "paint": "88000061299596"
+ },
+ "map_magma_spires": {
+  "model": "93591967046525",
+  "paint": "101398472907705"
+ },
+ "map_magma_spires_b": {
+  "model": "99132308118277",
+  "paint": "92792869235637"
+ },
+ "map_portal": {
+  "model": "77197161982851",
+  "paint": "73577793574449"
+ },
+ "map_rift": {
+  "model": "95433039128022",
+  "paint": "124952610264316"
+ },
+ "mapkit_arch_crystal": {
+  "model": "78507981250787",
+  "paint": "85492665023880"
+ },
+ "mapkit_arch_magma": {
+  "model": "108628433472105",
+  "paint": "118480332071842"
+ },
+ "mapkit_bridge_crystal": {
+  "model": "106756491662327",
+  "paint": "101907309658153"
+ },
+ "mapkit_bridge_magma": {
+  "model": "109166415267685",
+  "paint": "101203965397213"
+ },
+ "mapkit_face_crystal": {
+  "model": "104377161413422",
+  "paint": "120100944114359"
+ },
+ "mapkit_face_forest": {
+  "model": "123097490001049",
+  "paint": "78703472516733"
+ },
+ "mapkit_face_magma": {
+  "model": "132728688517828",
+  "paint": "95444887996868"
+ },
+ "mapkit_flags_forest": {
+  "model": "87629045818534",
+  "paint": "110690552663577"
+ },
+ "mapkit_furnace_magma": {
+  "model": "136357049859137",
+  "paint": "133798511680650"
+ },
+ "mapkit_hoist_crystal": {
+  "model": "133840072187462",
+  "paint": "137906498370657"
+ },
+ "mapkit_low_crystal": {
+  "model": "75178290529731",
+  "paint": "100819839546495"
+ },
+ "mapkit_low_forest": {
+  "model": "80844203328979",
+  "paint": "71852127209026"
+ },
+ "mapkit_low_magma": {
+  "model": "129186639097391",
+  "paint": "140096528541781"
+ },
+ "mapkit_pad_crystal": {
+  "model": "86467064480076",
+  "paint": "79343557069083"
+ },
+ "mapkit_pad_forest": {
+  "model": "119287779789155",
+  "paint": "71100551145597"
+ },
+ "mapkit_pad_magma": {
+  "model": "123581620093139",
+  "paint": "122957676176169"
+ },
+ "mapkit_pillar_crystal": {
+  "model": "135409888610781",
+  "paint": "85946745963699"
+ },
+ "mapkit_pillar_forest": {
+  "model": "126589086908502",
+  "paint": "131632320961865"
+ },
+ "mapkit_pillar_magma": {
+  "model": "76822975595080",
+  "paint": "70444600434097"
+ },
+ "mapkit_set_crystal": {
+  "model": "130904234407337",
+  "paint": "100919448797435"
+ },
+ "mapkit_set_forest": {
+  "model": "137879137559793",
+  "paint": "81669448141126"
+ },
+ "mapkit_set_magma": {
+  "model": "108823527522777",
+  "paint": "89693679651272"
+ },
+ "mapkit_stairs_crystal": {
+  "model": "128031557679257",
+  "paint": "123480176026352"
+ },
+ "mapkit_stairs_forest": {
+  "model": "128340500057328",
+  "paint": "138976835700602"
+ },
+ "mapkit_stairs_magma": {
+  "model": "101530816845503",
+  "paint": "73381119638413"
+ },
+ "mapkit_tower_forest": {
+  "model": "131515360703053",
+  "paint": "108127586274800"
+ },
+ "mapkit_wall_crystal": {
+  "model": "139266363707072",
+  "paint": "131894757683700"
+ },
+ "mapkit_wall_forest": {
+  "model": "108016282068987",
+  "paint": "99040834753886"
+ },
+ "mapkit_wall_magma": {
+  "model": "119612817481717",
+  "paint": "136644251368098"
+ },
+ "pet_starunicorn": {
+  "model": "86014186149056",
+  "paint": "137809527006411"
+ },
+ "raid_banner_rocseyrie": {
+  "icon": "78453503679234"
+ },
+ "raid_seal": {
+  "model": "90795795253762",
+  "paint": "104822278281402"
+ },
+ "raid_shield": {
+  "icon": "72866875103458"
+ },
+ "tower_ballista_l3_scrapworks": {
+  "model": "98785806783673",
+  "paint": "87014610107161"
+ },
+ "tower_barricade_root": {
+  "model": "120788970406668",
+  "paint": "79433724455465"
+ },
+ "tower_barricade_root_scrapworks": {
+  "model": "114975672818897",
+  "paint": "77529125182661"
+ },
+ "tower_frost_l1_winterheart": {
+  "model": "107296388635310",
+  "paint": "104295785990506"
+ },
+ "tower_storm_l1_scrapworks": {
+  "model": "72859307345961",
+  "paint": "117181599231533"
+ },
+ "tree_dead": {
+  "model": "88053012996868",
+  "paint": "130484166172941"
+ },
+ "tree_oak_b": {
+  "model": "74221764747824",
+  "paint": "117252377886509"
+ },
+ "tree_oak_c": {
+  "model": "138527193313889",
+  "paint": "91471186829774"
+ },
+ "unit_dragonmawcannon": {
+  "icon": "139915650033678"
+ },
+ "unit_titanballista": {
+  "icon": "96257110176506"
+ }
+}

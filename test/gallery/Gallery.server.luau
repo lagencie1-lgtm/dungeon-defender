@@ -336,6 +336,22 @@ if string.find(parts, "models") then
 	end
 end
 
+-- the parts of the live models (names, sizes, places in the model's box): what a rebuilt model must bring along
+if string.find(parts, "partlist") then
+	for _, name in string.split(only or "", ",") do
+		local m = ArtService.Model(name)
+		if m then
+			local box, size = m:GetBoundingBox()
+			log("BOX", name, size)
+			for _, d in m:GetDescendants() do
+				if d:IsA("BasePart") then
+					log("PART", name, d.Name, "size", d.Size, "at", box:PointToObjectSpace(d.Position), d.Material.Name, d.Color:ToHex(), d.Transparency)
+				end
+			end
+		end
+	end
+end
+
 if string.find(parts, "sets") then
 	light("CursedForest")
 	buildStage("CursedForest")

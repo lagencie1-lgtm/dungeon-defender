@@ -9,8 +9,11 @@ import bpy
 from mathutils import Vector
 
 kit = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "mapkit")
+redo = os.path.join(kit, "..", "..", "redo", "game")   # (2026-12-24: pieces built again without Tripo are the live ones)
 boxes = {}
 for f in sorted(glob.glob(os.path.join(kit, "mapkit_*.fbx"))):
+    again = os.path.join(redo, os.path.basename(f))
+    f = again if os.path.exists(again) else f
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=os.path.abspath(f))
     lo, hi = Vector((1e9, 1e9, 1e9)), Vector((-1e9, -1e9, -1e9))

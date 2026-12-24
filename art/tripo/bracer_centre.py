@@ -7,6 +7,7 @@ Writes src/shared/BracerCentres.luau as fractions of the model's box size from t
 Run: blender -b -P art/tripo/bracer_centre.py
 """
 import glob
+import json
 import os
 
 import bpy
@@ -17,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "src", "shared", "BracerCentres.luau")
 
+KEEP = json.load(open(os.path.join(ROOT, "reviews", "redo-20261224", "keep_live.json"), encoding="utf-8"))
 rows = []
 # (2026-12-15) the leg guards too (legguards.py): greave round LowerLeg, cuisse round UpperLeg, fitted like bracers
 paths = [p for k in ("bracer", "greave", "cuisse")
@@ -24,6 +26,10 @@ paths = [p for k in ("bracer", "greave", "cuisse")
 for path in paths:
     s = path.split(os.sep)[-4]
     name = "gear_%s_%s" % (path.split(os.sep)[-3], s.lower())
+    # (2026-12-24) a guard built again without Tripo is the live one, unless it kept its live look
+    again = os.path.join(ROOT, "art", "redo", "game", name + ".fbx")
+    if os.path.exists(again) and name not in KEEP:
+        path = again
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=path)
     verts, polys = [], []

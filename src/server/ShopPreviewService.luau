@@ -71,8 +71,8 @@ local function gearPreview(player, slotId, id, outfitId)
 	end
 	if outfitId or slotId == "Swords" then
 		local angle = hero == "Engineer" or hero == "Swordmaster"
-		local right = CFrame.Angles(math.rad(angle and 72 or -5), 0, math.rad(-14))
-		local left = CFrame.Angles(math.rad(angle and 67 or 0), 0, math.rad(14))
+		local right = CFrame.Angles(math.rad(hero == "RuneMage" and 84 or angle and 72 or -5), 0, math.rad(-14))
+		local left = CFrame.Angles(math.rad(hero == "BeastHunter" and 84 or angle and 67 or 0), 0, math.rad(14))
 		body("RightHand", V(0.51, 0.63, 0.52), 1.41, 2.05, -0.29, wood, right)
 		body("LeftHand", V(0.51, 0.63, 0.52), -1.39, 2.03, -0.08, wood, left)
 		for _, side in { "Right", "Left" } do   -- (the weapon goes through the wooden fist, not under it: HeroMoves.Grip)

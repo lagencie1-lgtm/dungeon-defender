@@ -1,0 +1,703 @@
+{
+ "results": [
+  [
+   "score",
+   "astra63",
+   "tripo_drum",
+   {
+    "phone": 8.5,
+    "shape": 8.5,
+    "paint": 9,
+    "all_sides": 8.5,
+    "fit": 9.5,
+    "best": "Warm painted wood and gold accents match the existing towers beautifully.",
+    "weakest": "Small drumsticks and overlapping flags lose clarity at phone size."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "tripo_well",
+   {
+    "phone": 8.0,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 8.0,
+    "fit": 9.0,
+    "best": "Chunky red shingles and warm stonework match the existing towers beautifully.",
+    "weakest": "The near post hides the bucket and dark mana at phone size."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "tripo_drum",
+   {
+    "phone": 8.5,
+    "shape": 8.5,
+    "paint": 9,
+    "all_sides": 8.5,
+    "fit": 9.5,
+    "best": "Warm hand-painted materials and chunky gold fittings match the game beautifully.",
+    "weakest": "Small drumsticks and overlapping flags weaken recognition at phone size."
+   }
+  ],
+  [
+   "duel",
+   "gemini",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Playful silhouette, expressive roof, and storytelling props perfectly match the existing game style and appeal to younger players.",
+    "loser_does_better": "Larger bell with bold emblem offers slightly stronger phone-scale visual read.",
+    "first": "astra"
+   }
+  ],
+  [
+   "duel",
+   "gemini",
+   null,
+   {
+    "winner": "claude",
+    "margin": 3,
+    "why": "Matches existing art style perfectly with identical shingle rendering, circular stone plinth, playful details, and superior mobile readability.",
+    "loser_does_better": "Features cleaner architectural framing and bold wing-emblem details on the bell.",
+    "first": "astra"
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "astra",
+   {
+    "phone": 9.0,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Beautiful hand-painted textures that mirror the reference art style perfectly.",
+    "weakest": "Side view angles partially obstruct the central bell behind thick support posts."
+   }
+  ],
+  [
+   "duel",
+   "sol62",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "B\u2019s flared roof and bright, chunky bell read clearly on phones and match the existing towers\u2019 rounded shapes.",
+    "loser_does_better": "A\u2019s star medallion and matching pennant give it a distinctive identity.",
+    "first": "astra"
+   }
+  ],
+  [
+   "duel",
+   "astra63",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier shapes, softer painted textures and a prominent golden bell match existing towers and stay readable on phones.",
+    "loser_does_better": "A\u2019s star emblem and pennant give it a stronger individual identity.",
+    "first": "astra"
+   }
+  ],
+  [
+   "duel",
+   "gemini",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier forms match reference bevels better, offering superior mobile readability, an obvious ringing mechanism, and fun environmental storytelling.",
+    "loser_does_better": "Fits Western fantasy architecture without pagoda cues.",
+    "first": "claude"
+   }
+  ],
+  [
+   "duel",
+   "astra63",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "The oversized bell, bright blue roof and chunky hand-painted forms match existing towers and read clearly on phones.",
+    "loser_does_better": "B\u2019s visible clapper and winged emblem better communicate a magical toll.",
+    "first": "claude"
+   }
+  ],
+  [
+   "duel",
+   "gemini",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunky tiles read clearly at phone scale, bell stays visible from all angles, and storytelling details add charm.",
+    "loser_does_better": "Matches the existing medieval architectural style and square grid footprint.",
+    "first": "claude"
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "claude",
+   {
+    "phone": 9.0,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Gorgeous hand-painted textures perfectly match the reference game's art style.",
+    "weakest": "Rope and fallen helmet leave back views feeling slightly less detailed."
+   }
+  ],
+  [
+   "duel",
+   "sol62",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "The bright bell and red pull rope read clearly on phones. Chunky shingles and rounded stones match the existing towers.",
+    "loser_does_better": "B\u2019s exposed clapper makes the ringing mechanism easier to see.",
+    "first": "claude"
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "tripo_well",
+   {
+    "phone": 7.5,
+    "shape": 9.0,
+    "paint": 9.0,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Seamless stylistic consistency with existing towers and beautifully painted materials.",
+    "weakest": "Dark well water misses glowing magical liquid to clearly telegraph mana generation."
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "astra",
+   {
+    "phone": 9.0,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.5,
+    "fit": 10.0,
+    "best": "Gorgeous hand-painted textures perfectly match the reference game's art style.",
+    "weakest": "Roof overhang slightly covers the bell from higher isometric camera angles."
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "tripo_well",
+   {
+    "phone": 8.5,
+    "shape": 9.0,
+    "paint": 9.0,
+    "all_sides": 9.5,
+    "fit": 9.5,
+    "best": "Flawless stylistic cohesion with the reference towers and appealing chunky forms.",
+    "weakest": "The well liquid looks dark and stagnant rather than glowing mana."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "astra",
+   {
+    "phone": 9,
+    "shape": 8,
+    "paint": 7.5,
+    "all_sides": 8.5,
+    "fit": 8,
+    "best": "The oversized golden bell reads instantly beneath the teal roof.",
+    "weakest": "Streaky roof highlights and fine wood grain compete at phone size."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "tripo_drum",
+   {
+    "phone": 8.5,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 8.5,
+    "fit": 9.5,
+    "best": "Warm timber, chunky stonework and bright gold match the reference towers closely.",
+    "weakest": "The overlapping mallets are hard to distinguish at phone size."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "claude",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 8.5,
+    "fit": 9,
+    "best": "The oversized gold bell stands out clearly beneath the blue roof.",
+    "weakest": "The loose horned helmet looks like clutter at phone size."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "tripo_well",
+   {
+    "phone": 7.5,
+    "shape": 8.0,
+    "paint": 8.0,
+    "all_sides": 8.0,
+    "fit": 8.5,
+    "best": "Chunky stonework and red shingles match the other towers closely.",
+    "weakest": "The near post hides the bucket and water at phone size."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "tripo_well",
+   {
+    "phone": 7.5,
+    "shape": 8.5,
+    "paint": 8.0,
+    "all_sides": 8.5,
+    "fit": 9.0,
+    "best": "Chunky red shingles and gold fittings match the other towers beautifully.",
+    "weakest": "The near post hides the bucket and dark mana at phone size."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "astra",
+   {
+    "phone": 8.5,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "Golden bell and teal roof create a distinctive, readable focal point.",
+    "weakest": "Slender posts and fine wood grain feel less chunky than references."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "claude",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "Golden bell and turquoise roof remain instantly recognizable at phone size.",
+    "weakest": "Slender posts and small helmet lack the reference towers\u2019 chunky proportions."
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "claude",
+   {
+    "phone": 9.0,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Vibrant contrast between golden bell and hand-painted blue tiled roof.",
+    "weakest": "Small dropped helmet on ground loses clarity at phone scale."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "claude",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "The bright gold bell reads instantly beneath the sweeping blue roof.",
+    "weakest": "The loose horned helmet clutters the base and obscures its rim."
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "tripo_drum",
+   {
+    "phone": 9.0,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.5,
+    "fit": 9.5,
+    "best": "Flawless stylistic match with rich, warm hand-painted materials and highlights",
+    "weakest": "Mallets lying flat on top slightly blend into the drumhead"
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "astra",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 8,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "Oversized golden bell and teal roof create an instantly readable identity.",
+    "weakest": "Streaky wood and metallic highlights feel less painterly than reference towers."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "tripo_well",
+   {
+    "phone": 8,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 8.5,
+    "fit": 9.5,
+    "best": "Chunky stonework and warm painted shingles match the game beautifully.",
+    "weakest": "Roof obscures the bucket, and dark water undersells the mana function."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "claude",
+   {
+    "phone": 9.0,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 8.5,
+    "fit": 8.5,
+    "best": "The oversized golden bell reads instantly beneath the blue roof.",
+    "weakest": "The loose horned helmet looks like an unrelated prop."
+   }
+  ],
+  [
+   "duel",
+   "sol62",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "The flared gold bell stands out from every side at phone size, and the curved roof matches the game\u2019s playful silhouettes.",
+    "loser_does_better": "B\u2019s star emblem and matching pennant give it a distinctive identity.",
+    "first": "claude"
+   }
+  ],
+  [
+   "duel",
+   "astra63",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier shapes, brighter colours and a clearly visible bell match the existing towers and read better on phones.",
+    "loser_does_better": "B\u2019s star emblem and pennant give it a stronger heroic identity.",
+    "first": "claude"
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "claude",
+   {
+    "phone": 8.5,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "Golden bell and sweeping blue roof create instant visual recognition.",
+    "weakest": "Thin posts and small helmet lose definition at phone size."
+   }
+  ],
+  [
+   "duel",
+   "astra63",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier shapes, brighter colours and a distinctive roof match the existing towers better and remain readable on phones.",
+    "loser_does_better": "B\u2019s visible clapper and star emblem communicate the bell\u2019s magical function.",
+    "first": "claude"
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "tripo_well",
+   {
+    "phone": 8.0,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Chunky construction and warm painted materials match the existing towers beautifully.",
+    "weakest": "Dark water and partially hidden bucket weaken mana readability at distance."
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "tripo_drum",
+   {
+    "phone": 9.5,
+    "shape": 9.5,
+    "paint": 9.5,
+    "all_sides": 9.0,
+    "fit": 10.0,
+    "best": "Flawless stylistic match with an instantly readable, chunky drum silhouette.",
+    "weakest": "Resting mallets feel static rather than actively buffing nearby allies."
+   }
+  ],
+  [
+   "fail",
+   "gemini",
+   "claude",
+   "gemini-3.8-flash: HTTP Error 429: Too Many Requests"
+  ],
+  [
+   "duel",
+   "sol62",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "B\u2019s bright, broad bell and red pull cord read clearly on phones. Its chunky shapes match the existing towers.",
+    "loser_does_better": "A\u2019s visible clapper and winged star give the bell more character.",
+    "first": "astra"
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "tripo_well",
+   {
+    "phone": 8.5,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Flawlessly matches the painted materials, textures, and lighting of reference towers.",
+    "weakest": "Well interior lacks glowing magical mana liquid to sell its core function."
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "tripo_drum",
+   {
+    "phone": 8.0,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 8.5,
+    "fit": 9.5,
+    "best": "Warm painted wood and gold match the existing towers beautifully.",
+    "weakest": "At phone size, the mallets blend into the drumhead and flagpoles."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "tripo_well",
+   {
+    "phone": 8.0,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9.0,
+    "fit": 9.5,
+    "best": "Chunky proportions and warm painted materials match the existing towers beautifully.",
+    "weakest": "Dark water and obscured bucket weaken mana readability at phone size."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "tripo_drum",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 9,
+    "all_sides": 8.5,
+    "fit": 9.5,
+    "best": "Distinctive drum and mallets read immediately, even at phone size.",
+    "weakest": "Repetitive gold studs and symmetrical supports make the base feel generic."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "astra",
+   {
+    "phone": 8.5,
+    "shape": 8.0,
+    "paint": 8.0,
+    "all_sides": 8.5,
+    "fit": 8.5,
+    "best": "Golden bell and turquoise roof create an instantly recognizable focal point.",
+    "weakest": "Thin supports and busy wood grain weaken the chunky toy-like style."
+   }
+  ],
+  [
+   "duel",
+   "gemini",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier mobile-readable shapes, clear 360-degree bell visibility, and environmental storytelling reinforcing the stun mechanic with the dropped helmet.",
+    "loser_does_better": "Square stone base and gabled architecture match the existing medieval buildings.",
+    "first": "claude"
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "astra",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 8,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "Oversized golden bell reads instantly against the dark timber frame.",
+    "weakest": "Streaky roof highlights make the shingles look glossy and repetitive."
+   }
+  ],
+  [
+   "score",
+   "gemini",
+   "astra",
+   {
+    "phone": 9.0,
+    "shape": 9.0,
+    "paint": 9.5,
+    "all_sides": 9.5,
+    "fit": 9.5,
+    "best": "Gorgeous hand-painted textures with brilliant brass highlights and chunky stylized timber.",
+    "weakest": "Tiny roof flag gets lost and adds slight clutter at distance."
+   }
+  ],
+  [
+   "score",
+   "astra63",
+   "claude",
+   {
+    "phone": 9,
+    "shape": 8.5,
+    "paint": 8.5,
+    "all_sides": 9,
+    "fit": 8.5,
+    "best": "Golden bell and turquoise roof remain instantly recognizable at phone size.",
+    "weakest": "Slender wooden posts feel less chunky than the existing towers."
+   }
+  ],
+  [
+   "fail",
+   "gemini",
+   "tripo_drum",
+   "gemini-3.8-flash: HTTP Error 429: Too Many Requests"
+  ],
+  [
+   "duel",
+   "astra63",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier shapes, softer painted textures and a brighter bell match the existing towers and read better on phones.",
+    "loser_does_better": "The flag and star emblem give A a stronger individual identity.",
+    "first": "astra"
+   }
+  ],
+  [
+   "fail",
+   "gemini",
+   "duel",
+   "gemini-3.8-flash: HTTP Error 429: Too Many Requests"
+  ],
+  [
+   "duel",
+   "sol62",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "The bright gold bell and blue roof stand out at phone size, and the chunky shapes match the existing towers.",
+    "loser_does_better": "B\u2019s winged star gives the bell a clearer magical identity.",
+    "first": "claude"
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "tripo_drum",
+   {
+    "phone": 8,
+    "shape": 8,
+    "paint": 8.5,
+    "all_sides": 8.5,
+    "fit": 9,
+    "best": "Warm wood, bright gold fittings and chunky masonry match the reference towers.",
+    "weakest": "At phone size, the front flagpole obscures the drumsticks."
+   }
+  ],
+  [
+   "duel",
+   "sol62",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "B\u2019s bright bell and upturned roof corners stand out at phone size. Its chunky shapes match the existing towers.",
+    "loser_does_better": "A\u2019s visible clapper makes the ringing action easier to imagine.",
+    "first": "astra"
+   }
+  ],
+  [
+   "score",
+   "sol62",
+   "astra",
+   {
+    "phone": 9,
+    "shape": 8,
+    "paint": 8,
+    "all_sides": 8.5,
+    "fit": 8.5,
+    "best": "Oversized golden bell reads instantly against the dark timber frame.",
+    "weakest": "Fine, streaky wood grain competes with the bold painted highlights."
+   }
+  ],
+  [
+   "duel",
+   "astra63",
+   null,
+   {
+    "winner": "claude",
+    "margin": 2,
+    "why": "Chunkier shapes, brighter bell and playful roof silhouette match existing towers and read better on phones.",
+    "loser_does_better": "The visible clapper and winged emblem communicate the bell\u2019s magical function.",
+    "first": "astra"
+   }
+  ]
+ ],
+ "gemini": "gemini-3.8-flash"
+}

@@ -1,0 +1,3 @@
+Design: a village bell house whose toll stuns goblins: a big brass bell with an enamel band under a crooked blue shingle hat, floor stones in ripple rings, and the helmet of the last goblin who came too close.
+Shape: written by Claude as Blender Python (bevelled and bent boxes for beams and stones, turned shapes for the bell, shingles laid one by one on a curved roof). Paint: procedural shaders (light, creases, worn edges, wood grain, brush dabs through colour ramps) baked to one 1024 picture, then a brush filter in numpy.
+Builds: 9 (the last one gave the bell its full swing, after Astra's version was already finished).

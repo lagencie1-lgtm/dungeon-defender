@@ -113,3 +113,10 @@ A["mapkit_flags_forest"][1]="cool grey-beige weathered stone (not orange), each 
 A["tower_barricade_root_ancientrootwall"][1]="deep wine red wooden logs and posts with clear lengthwise grain and soft plum shadows, polished golden bands, smooth ivory-white roots with soft grey-violet shadows, blossom heads painted as many small petals in light, mid and deep pink, white-pink flowers with a golden middle"
 A["raid_seal"][1]="cool blue-grey rock with broad planes, a clean golden band with rivets all the way round, one pale blue lightning crack, IMPORTANT: one large glowing pale blue rune also on the bare rock of the left side view and one on the right side view, as big as those on the front"
 json.dump(A, open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"what.json"),"w",encoding="utf-8"),indent=1)
+
+# the third pass, after the full blind check
+for k in list(A):
+    if k.endswith("_forest"): A[k][1]=A[k][1].replace("moss as soft matte mid-green mats with a lighter upper side","moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below")
+A["mapkit_tower_forest"][1]+="; a full oak crown of grouped painted leaves, warm yellow-green on top, cool dark green below, no shine; round brown roots with lengthwise bark grain"
+A["map_magma_spires"]=["a group of five six-sided basalt columns with broken rock at the foot","dark burgundy and brick red rock, broad distinct light and dark planes on every side, deep shadows between the columns, crisp orange light along the upper edges, a few thin bright lava cracks with a yellow core low in the seams",{"elev":22,"span":1.12}]
+json.dump(A, open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"what.json"),"w",encoding="utf-8"),indent=1)

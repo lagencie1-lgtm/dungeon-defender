@@ -8,7 +8,7 @@
  ],
  "mapkit_wall_forest": [
   "a ruined wall run in a forest",
-  "warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {
    "span": 1.12
   }
@@ -27,7 +27,7 @@
  ],
  "mapkit_low_forest": [
   "a low battlement wall in a forest",
-  "raised cap stones a little paler; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "raised cap stones a little paler; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {}
  ],
  "mapkit_low_magma": [
@@ -61,7 +61,7 @@
  ],
  "mapkit_face_forest": [
   "a retaining wall with a rim of flagstones",
-  "flagstones on top paler with clear joints; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "flagstones on top paler with clear joints; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {
    "span": 1.2
   }
@@ -82,7 +82,7 @@
  ],
  "mapkit_pillar_forest": [
   "a broken stone column with its fallen drum",
-  "warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {
    "span": 1.15
   }
@@ -99,7 +99,7 @@
  ],
  "mapkit_pad_forest": [
   "a round paved platform of fitted stones",
-  "light centre stone, sparse grass-green moss in the joints of the outer ring; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "light centre stone, sparse grass-green moss in the joints of the outer ring; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {
    "elev": 48
   }
@@ -132,12 +132,12 @@
  ],
  "mapkit_set_forest": [
   "an ancient stone gateway with a fallen third stone",
-  "big standing stones with broad weathered planes; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "big standing stones with broad weathered planes; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {}
  ],
  "mapkit_stairs_forest": [
   "a flight of stone stairs with a side wall",
-  "treads clearly paler with a worn light front edge; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "treads clearly paler with a worn light front edge; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below",
   {
    "span": 1.3
   }
@@ -172,7 +172,7 @@
  ],
  "mapkit_tower_forest": [
   "a ruined stone keep tower with an old tree grown through it",
-  "brown roots with painted ridges climbing down the walls, a crown of soft leaf clusters grouped into broad warm light and cool deep green shadow masses; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss as soft matte mid-green mats with a lighter upper side",
+  "brown roots with painted ridges climbing down the walls, a crown of soft leaf clusters grouped into broad warm light and cool deep green shadow masses; warm pale sandstone blocks, each stone with its own tone, a softly lit upper edge, one or two painted chips and a darker joint round it, no small bricks painted on a stone; moss cushions painted as many small leafy tufts, warm light green on top, deep green between the tufts and below; a full oak crown of grouped painted leaves, warm yellow-green on top, cool dark green below, no shine; round brown roots with lengthwise bark grain",
   {
    "span": 1.08
   }
@@ -317,11 +317,11 @@
   }
  ],
  "map_magma_spires": [
-  "a group of tall six-sided basalt columns with lava at the foot",
-  "dark burgundy and brick red rock, broad flat planes, crisp orange light along the upper edges, a few thin bright orange lava cracks",
+  "a group of five six-sided basalt columns with broken rock at the foot",
+  "dark burgundy and brick red rock, broad distinct light and dark planes on every side, deep shadows between the columns, crisp orange light along the upper edges, a few thin bright lava cracks with a yellow core low in the seams",
   {
    "elev": 22,
-   "span": 1.2
+   "span": 1.12
   }
  ],
  "map_magma_spires_b": [

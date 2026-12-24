@@ -313,7 +313,7 @@ if string.find(parts, "models") then
 		local names = {}
 		for _, name in all do
 			local where = string.find(name, "magma") and "MagmaFortress"
-				or (string.find(name, "mapkit_.*crystal$") or string.find(name, "cave") or name == "crystal_cluster" or name == "map_rift") and "CrystalCaves"
+				or (string.find(name, "mapkit_.*crystal$") or string.find(name, "cave") or string.find(name, "crystal_cluster$") or string.find(name, "map_rift$")) and "CrystalCaves"
 				or "CursedForest"
 			if where == mapId then
 				table.insert(names, name)

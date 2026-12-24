@@ -552,7 +552,7 @@ local PAD_SHIFT = 0      -- (the share of the outer overhang moved toward the bo
 local PAD_RIM = 0.03     -- (the outer rim this share of the arm past its outer face, with PAD_SHIFT)
 local SLEEVE = 0.98      -- (the cloth sleeve under the pads, this share of the upper arm)
 local PAD_COVER = 0.5    -- (at least this share of the arm's length, stretched up to 1.5 times)
-local BRACER_FLIP = {}   -- (gear_bracer_riftkeeper until the 2026-12-24 bracer, which is built the right way up)
+local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 -- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
 -- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
 -- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces

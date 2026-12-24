@@ -47,6 +47,8 @@ def kind(k):
         return "hero wearing a full set of armour with its sword"
     if re.match(r"gear_(sword|bow|staff|wrench)", k):
         return "weapon"
+    if k == "raid_seal":        # (it was called a monster in the first check; it is the stone the raid party has to break)
+        return "sealed magic standing stone, a target the players must break"
     return "armour piece" if k.startswith("gear_") else B.kind_of(k)
 
 
@@ -94,7 +96,7 @@ def pictures(takes):
             gear = k.startswith("gear_")
             old = model(LIVE, k, gear)
             for f in folders:
-                new = model(f, "trial_" + k, gear) or new
+                new = model(f, "trial_" + k, gear) or (k == "keep_well" and model(f, "trial_well", gear)) or new
         if old:
             old.save(os.path.join(PICS, fname(k) + "_old.png"))
         if new:

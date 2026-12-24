@@ -129,24 +129,21 @@ def cluster(at, h, r, n=4, spread=1.0, colours=(CYAN, VIOLET)):
 
 
 def drape(at, size, drop=0.5, c=(0.40, 0.56, 0.22), sub=3):
-    """a moss mat: lies flat on a stone's top (size x by y) and hangs over its edges in uneven tongues"""
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=1.0, location=(0, 0, 0))
-    o = bpy.context.active_object
-    seed = rnd.uniform(0, 50)
-    for v in o.data.vertices:
-        n = v.co.normalized()
-        a = math.atan2(n.y, n.x)
-        r = 1 + 0.28 * noise.noise(Vector((math.cos(a) * 1.7 + seed, math.sin(a) * 1.7, 0)))
-        flat = math.hypot(n.x, n.y)
-        x, y = n.x * r, n.y * r
-        z = 0.16 * max(n.z, -0.2) + 0.05 * noise.noise(Vector((x * 2.5, y * 2.5, seed)))
-        over = max(0.0, flat * r - 0.86)
-        hang = drop * min(1.0, over / 0.22) * (0.55 + 0.9 * abs(noise.noise(Vector((a * 1.9 + seed, 3.0, 0)))))
-        k = 1.0 - 0.10 * min(1.0, over / 0.2)
-        v.co = (x * k * size[0] / 2, y * k * size[1] / 2, z - hang)
-    o.location = at
-    lib._paint(o, W)
-    return tone(paint.smooth(o, 60), c)
+    """a moss cushion on a stone's top (size x by y): a thin mat, small lobed tufts all over it and a few that hang over the
+    edge (one smooth mat read as "a smooth green blob" in the second blind check)"""
+    import foliage
+    foliage.setup(rnd, 23)
+    x, y, z = at
+    n = max(5, min(12, int(size[0] * size[1] * 1.3) + 4))
+    one = max(0.2, min(0.62, math.sqrt(size[0] * size[1] / n) * 0.62))
+    last = None
+    for i in range(n):
+        a, q = i * 2.4 + rnd.uniform(-0.3, 0.3), math.sqrt((i + 0.4) / n) * 0.92
+        px, py, k = math.cos(a) * q * size[0] / 2, math.sin(a) * q * size[1] / 2, one * rnd.uniform(0.8, 1.2)
+        over = q > 0.78
+        last = foliage.clump((x + px, y + py, z - (drop * rnd.uniform(0.15, 0.4) if over else 0.0)), (k, k, k * (0.75 if over else 0.5)), lobes=9, bump=0.42, subdivisions=2)
+        tone(last, tuple(v * (1.12 if i % 3 == 0 else 0.92) for v in c), 0.1)
+    return last
 
 
 def flame(at, h, r):

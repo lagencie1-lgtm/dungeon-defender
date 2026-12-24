@@ -519,6 +519,17 @@ elif piece == "tower":
 
     def tube(name, points, r0, r1, kind):
         """a tapering bent tube through `points` (roots, the trunk, branches)"""
+        if PLAIN:       # one round ridged root with no joints
+            import foliage as F
+            F.setup(rnd, 11)
+            pts = []
+            for a, b in zip(points, points[1:]):
+                pts += [tuple(Vector(a).lerp(Vector(b), t)) for t in (0, 0.5)]
+            pts.append(points[-1])
+            soft = [pts[0]] + [tuple((Vector(p) * 2 + Vector(q) + Vector(r)) / 4) for q, p, r in zip(pts, pts[1:], pts[2:])] + [pts[-1]]
+            m = len(soft) - 1
+            shapes.tone(F.tube(soft, [(r0 + (r1 - r0) * i / m) * rnd.uniform(0.92, 1.12) for i in range(m + 1)], ring=9, ridges=3, ridge_depth=0.10), (0.42, 0.29, 0.19), 0.05)
+            return
         n = len(points) - 1
         for i in range(n):
             a, b = Vector(points[i]), Vector(points[i + 1])
@@ -572,7 +583,8 @@ elif piece == "tower":
     # (the crown in lobed clumps with painted light and shadow bands, like the map's trees: tree_painted.py)
     import foliage
     foliage.setup(rnd, 11)
-    for k, (x, y, z, r) in enumerate(((5.2, -3.6, 19.8, 3.0), (2.4, -4.8, 20.6, 2.7), (4.6, 0.8, 20.4, 2.8),
+    crown = ((5.0, -3.2, 19.4, 3.3), (2.2, -4.2, 20.0, 3.0), (4.4, 0.6, 19.9, 3.1), (1.8, -1.2, 20.6, 3.0), (3.5, -1.8, 21.8, 3.5))
+    for k, (x, y, z, r) in enumerate(crown if PLAIN else ((5.2, -3.6, 19.8, 3.0), (2.4, -4.8, 20.6, 2.7), (4.6, 0.8, 20.4, 2.8),
                                       (3.6, -1.8, 22.4, 3.1))):
         foliage.leaves(foliage.clump((x, y, z), (r * 1.05, r, r * 0.75), lobes=14), 0.5 + 0.15 * k,
                        (1.05, 1.1, 0.72), (0.52, 0.72, 0.66))

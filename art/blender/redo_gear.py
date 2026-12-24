@@ -337,25 +337,32 @@ def staff(which):
     wood, gold, stone = {"": ((0.44, 0.27, 0.16), (0.92, 0.68, 0.24), (0.72, 0.86, 0.98)), "lanternwood": ((0.40, 0.21, 0.13), (0.95, 0.72, 0.26), (0.96, 0.94, 0.86)),
                          "cinderforge": ((0.27, 0.20, 0.20), (0.86, 0.42, 0.14), (0.88, 0.89, 0.94)), "hearthwatch": ((0.46, 0.15, 0.13), (0.82, 0.56, 0.24), (0.95, 0.92, 0.84)),
                          "moonstone": ((0.20, 0.27, 0.47), (0.84, 0.84, 0.88), (0.88, 0.94, 1.0))}[which]
-    n = 10
-    v, rows = [], 26
+    thick = which in ("lanternwood", "cinderforge")      # (side by side the live ones won: "expressive twisted wood, substantial claws")
+    n = 14 if thick else 10
+    v, rows = [], 40 if thick else 26
     for j in range(rows + 1):       # the shaft: straight, tapered, a soft twist cut into it
         z = 0.2 + 4.3 * j / rows
         for i in range(n):
             a = i / n * TAU
             r = (0.155 - 0.02 * j / rows) * (1 + 0.13 * math.cos(2 * a - z * 3.2) * (0 if which == "moonstone" else 1))
-            v.append((math.cos(a) * r, math.sin(a) * r, z))
+            wx = wy = 0.0
+            if thick:                   # two thick strands wound round each other, the whole staff a little crooked
+                r = 0.215 * (1 + 0.24 * math.cos(2 * a - z * 3.4)) * (1.06 - 0.03 * z)
+                wx, wy = 0.05 * math.sin(z * 2.1), 0.04 * math.sin(z * 1.7 + 1)
+            v.append((math.cos(a) * r + wx, math.sin(a) * r + wy, z))
     f = [list(range(n)), [rows * n + i for i in range(n)]]
     for j in range(rows):
         f += [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for i in range(n)]
     o = flat(smooth(S.mesh(v, f), 60), wood)
     if which == "cinderforge":      # glowing veins follow the twist
         for s in (0, 1):
-            pts = [(math.cos(z * 1.6 + s * math.pi) * 0.15, math.sin(z * 1.6 + s * math.pi) * 0.15, z) for z in [0.5 + 0.2 * k for k in range(20)]]
+            pts = [(math.cos(z * 1.7 + math.pi / 2 + s * math.pi) * 0.155 + 0.05 * math.sin(z * 2.1), math.sin(z * 1.7 + math.pi / 2 + s * math.pi) * 0.155 + 0.04 * math.sin(z * 1.7 + 1), z) for z in [0.5 + 0.2 * k for k in range(20)]]
             for a, b in zip(pts, pts[1:]):
                 flat(S.beam(a, b, 0.028, verts=5), (1.0, 0.52, 0.12))
-    lathe(((0.02, 0), (0.15, 0.05), (0.23, 0.18), (0.21, 0.36), (0.16, 0.42)), 12, gold)
-    for z in (1.3, 2.1, 3.3):
+    lathe(((0.02, 0), (0.15, 0.05), (0.23, 0.18), (0.21, 0.36), (0.16, 0.42)) if not thick else ((0.02, 0), (0.2, 0.05), (0.31, 0.2), (0.29, 0.42), (0.22, 0.5)), 12, gold)
+    for z in () if not thick else (1.55, 3.0):
+        lathe(((0.2, z - 0.13), (0.305, z - 0.09), (0.305, z + 0.09), (0.2, z + 0.13)), 14, gold, (0.05 * math.sin(z * 2.1), 0.04 * math.sin(z * 1.7 + 1), 0))
+    for z in (1.3, 2.1, 3.3) if not thick else ():
         lathe(((0.15, z - 0.09), (0.195, z - 0.06), (0.195, z + 0.06), (0.15, z + 0.09)), 14, gold)
     if which == "hearthwatch":
         wrap(2.2, 3.2, 0.165, (0.62, 0.18, 0.14), 6)
@@ -376,7 +383,7 @@ def staff(which):
             a = i / claws * TAU + (FRONT + math.pi / claws)
             d = Vector((math.cos(a), math.sin(a), 0))
             path = [d * 0.2 + Vector((0, 0, 4.78)), d * 0.50 + Vector((0, 0, 4.95)), d * 0.69 + Vector((0, 0, 5.25)), d * 0.66 + Vector((0, 0, 5.6)), d * 0.5 + Vector((0, 0, 5.88))]
-            flat(S.horn(path, 0.125), gold)
+            flat(S.horn(path, 0.21 if thick else 0.125), gold)
         if which == "hearthwatch":
             o = lib.sphere("Orb", 0.47, (0, 0, 5.45), W, segments=18)
             flat(o, stone)

@@ -1,0 +1,110 @@
+[
+ [
+  "astra63",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The visible clapper and bold star make the magical bell more recognizable at phone size and match existing towers.",
+   "loser_does_better": "The simpler bell and fallen helmet add charming environmental storytelling."
+  }
+ ],
+ [
+  "astra63",
+  {
+   "winner": "star",
+   "margin": 3,
+   "why": "The bold star and visible clapper make the bell instantly recognizable at phone size and suggest a magical stun.",
+   "loser_does_better": "The turquoise band gives the bell a cleaner, brighter silhouette."
+  }
+ ],
+ [
+  "astra63",
+  {
+   "winner": "star",
+   "margin": 3,
+   "why": "The bold star and visible clapper make the magical bell instantly recognizable at phone size.",
+   "loser_does_better": "The discarded Viking helmet adds playful storytelling and personality."
+  }
+ ],
+ [
+  "astra63",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The visible clapper and bold star make the bell instantly recognizable and suggest magical power at phone size.",
+   "loser_does_better": "The turquoise band gives the bell a cleaner, less cluttered silhouette."
+  }
+ ],
+ [
+  "astra63",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The visible clapper and bold star make the bell feel magical and distinctive, even at phone size.",
+   "loser_does_better": "The fallen helmet adds playful storytelling and suggests stunned enemies."
+  }
+ ],
+ [
+  "astra63",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The bold star and visible clapper make the bell instantly recognizable on phones and suggest a magical stun.",
+   "loser_does_better": "The turquoise band gives the bell a cleaner, brighter silhouette."
+  }
+ ],
+ [
+  "sol62",
+  {
+   "winner": "claude",
+   "margin": 2,
+   "why": "At phone size, the simple turquoise band keeps the bell recognizable. The star draws attention away from it.",
+   "loser_does_better": "The visible clapper makes it clearer how the bell rings."
+  }
+ ],
+ [
+  "sol62",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The white star stays readable on phones, and the visible clapper makes the bell look ready to ring.",
+   "loser_does_better": "The turquoise band echoes the roof and keeps the bell\u2019s silhouette cleaner."
+  }
+ ],
+ [
+  "sol62",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The visible clapper makes the bell read clearly, and the bold star stays recognizable at phone size.",
+   "loser_does_better": "The simpler turquoise band lets the gold bell stand out."
+  }
+ ],
+ [
+  "sol62",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The bold star and visible clapper make the bell instantly recognizable at phone size. The helmet distracts from it.",
+   "loser_does_better": "The turquoise band ties the bell to the roof."
+  }
+ ],
+ [
+  "sol62",
+  {
+   "winner": "star",
+   "margin": 3,
+   "why": "The visible clapper makes the bell easy to recognize, and the bold star stays readable on phones.",
+   "loser_does_better": "The discarded horned helmet adds humor and hints at stunned enemies."
+  }
+ ],
+ [
+  "sol62",
+  {
+   "winner": "star",
+   "margin": 2,
+   "why": "The bold star and visible clapper make the bell the focal point, even on a phone.",
+   "loser_does_better": "The horned helmet adds a playful hint of a fallen enemy."
+  }
+ ]
+]

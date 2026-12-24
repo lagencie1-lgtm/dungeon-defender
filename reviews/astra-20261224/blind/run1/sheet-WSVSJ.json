@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver leaf pendant with pale gemstone",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The back is almost entirely grey, with little separation between the leaves and the backing.",
+     "The gemstone has a cloudy white centre and an indistinct green rim.",
+     "The outer silver border is uneven and visibly faceted around the shoulders."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Gold-trimmed woodland boot",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The heel has a broad patch of muddy, indistinct brown shading.",
+     "The gold trim, toe cap and sole are very similar in brightness.",
+     "The red thorn vine becomes difficult to distinguish against the brown leather on the inner side."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Laced woodland forearm guard",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "Both sides have large, blurry olive panels with broad diagonal streaks.",
+     "The upper rim dips unevenly and the body looks like a rectangular open container.",
+     "The rear laces and their surrounding leather blend together at small scale."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Short buckled woodland arm guard",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The flat, solid-looking top makes the piece resemble a small barrel.",
+     "The narrow side views have uneven, bulging outlines around the belt.",
+     "The overlapping gold leaves, red thorns and brown straps merge into a busy pattern at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Tall buckled woodland shin guard",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The long straight body and flat orange top give it a cylindrical container silhouette.",
+     "The side views have broad dark vertical strips with little painted definition.",
+     "The gold leaves and borders compete with the central ornament and rear buckle."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Green hood with gold leaf trim",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The side folds dissolve into broad blurry diagonal bands.",
+     "The bright yellow highlight on the upper side obscures some of the leaf detail.",
+     "The lower edge of the face opening is uneven and pinched in the front view."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Broken-looking shoulder armour shell",
+    "shape": 2,
+    "paint": 2,
+    "colour": 3,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The first view shows jagged overlapping dark plates ending in a long irregular point.",
+     "The second and fourth views expose large nearly black hollow surfaces with ragged, incomplete edges.",
+     "The decorated gold face is only visible as a narrow fragment in the third view."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Belted woodland tunic with chest medallion",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The armholes show large dark areas with abrupt angular shading.",
+     "The lower front flaps overlap unevenly around the hanging gold ornament.",
+     "The small gold leaves on the shoulders blend into the yellow-green highlights."
+    ]
+   }
+  ]
+ }
+}

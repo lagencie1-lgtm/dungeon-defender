@@ -1,0 +1,114 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Fire cannon with blue banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The banner obscures much of the right cannon support.",
+     "The silver finials and tassels become indistinct at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Ice tower with floating crystals",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The overlapping crystals and curved ornaments at the top form a tangled silhouette.",
+     "The pale blue central orb blends into the surrounding ice.",
+     "The irregular snow clumps around the base merge into a white mass at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Wooden barricade with purple banner",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The banner obscures the right post and part of the central shield.",
+     "The brown shield centre blends into the wooden planks at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Fire cannon with purple banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The banner covers much of the right cannon support.",
+     "The three pale diamonds crowded across the purple cloth lose definition at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Three-headed dragon fire cannon",
+    "shape": 7,
+    "paint": 8,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The three dragon mouths overlap into a crowded cluster on the upper left.",
+     "The red scales, orange mouths and copper fittings have very similar values.",
+     "At phone size the heads disappear into the red body, leaving an indistinct furnace shape."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Wooden archer tower with purple banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The archer's face and bow disappear into the dark window at phone size.",
+     "The banner overlaps the right leg and extends almost as wide as the tower itself."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Ice crystal tower with blue banner",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The banner pole obscures the right edge of the stone pedestal.",
+     "The smaller ice shards around the crystal base merge with the pale stone rim at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Spiked log wall with round shield",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The gold shield rim and wooden logs blend together at phone size.",
+     "The staggered posts and exposed log ends on the right form a crowded cluster.",
+     "The small gold motifs on the shield become indistinct at phone size."
+    ]
+   }
+  ]
+ }
+}

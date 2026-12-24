@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PQRLV",
+    "seen": "Wooden catapult loaded with thorny fruit",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The overlapping fruit and leaves in the scoop merge into a spiky green mass.",
+     "The rear of the scoop is a broad, softly painted brown bowl with faint plank divisions.",
+     "At phone size the throwing arm disappears behind the scoop and barrel, obscuring the weapon silhouette."
+    ]
+   },
+   {
+    "code": "TYP7Q",
+    "seen": "Christmas tower with floating ice crystals",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "From both sides the crown collapses into a crowded stack of overlapping ice shards.",
+     "Bright white highlights obscure several crystal facets and snowy edges.",
+     "The tiny presents, greenery and gold ornaments around the base blend together at phone size."
+    ]
+   },
+   {
+    "code": "DK18U",
+    "seen": "Smiling molten lava slime",
+    "shape": 9,
+    "paint": 6,
+    "colour": 7,
+    "read": 10,
+    "overall": 8,
+    "flaws": [
+     "The back has broad, blurry red-orange patches with little definition.",
+     "The distinct yellow molten markings on the face fade abruptly into nearly plain red sides.",
+     "Several lower lobes on the rear merge into a soft, indistinct skirt."
+    ]
+   },
+   {
+    "code": "ZPI0H",
+    "seen": "Broken stone wall with moss",
+    "shape": 6,
+    "paint": 5,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The greenery sits in conspicuously round, repeated clumps along the wall top.",
+     "The stone faces have muddy grey-brown mottling and uneven dark streaks around the joints.",
+     "The isolated block projecting from the front has a blunt rectangular shape with no surrounding rubble."
+    ]
+   },
+   {
+    "code": "4WUUJ",
+    "seen": "Snow-covered Christmas cannon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The barrel opening is filled with bright yellow-orange light, weakening its apparent depth.",
+     "From the front the ammunition hopper overlaps the barrel and crowds its upper outline.",
+     "The white icing, snow, garlands and presents around the lower drum become visual clutter at phone size."
+    ]
+   },
+   {
+    "code": "5MK4J",
+    "seen": "Stone tower with golden crystal",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The crystal's brightest upper facets wash out to almost solid white.",
+     "The golden crystal and its surrounding gold collar blend together along the lower edge.",
+     "The rear stone panels have soft, slightly uneven mortar lines and very little surface detail."
+    ]
+   }
+  ]
+ }
+}

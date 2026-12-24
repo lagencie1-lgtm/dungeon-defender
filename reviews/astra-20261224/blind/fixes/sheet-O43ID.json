@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon item_mail",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Redraw the shirt with a clean hem, distinct sleeves and fewer, larger interlocking silver rings arranged in consistent staggered rows. Preserve the gold collar, replace mottled colours with cool steel highlights and deep blue-grey shadows, and check readability at phone size.",
+    "expected": 8.5,
+    "effort": "M"
+   }
+  ]
+ }
+}

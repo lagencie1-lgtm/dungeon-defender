@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "QERCW",
+    "seen": "White-haired ogre with wooden club",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The club's swollen lower end looks lumpy and lacks clear wood grain.",
+     "The back of the orange tunic has broad, softly mottled patches with little definition.",
+     "The overlapping cream fur tufts merge into a bright mass across the upper back."
+    ]
+   },
+   {
+    "code": "30GKW",
+    "seen": "Armoured straw training dummy",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The straw torso has scattered muddy brown marks and indistinct surface texture.",
+     "The helmet's front band has irregular dark pits that interrupt the row of rivets.",
+     "The shield's painted bullseye is almost invisible from the gameplay angle."
+    ]
+   },
+   {
+    "code": "U9YLA",
+    "seen": "Ruined purple wall with crystal spikes",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The purple masonry has heavy, repetitive dark creases that make individual stones difficult to distinguish.",
+     "The cyan spikes look like flat, solid-colour triangles beside the mottled pink crystals.",
+     "The rubble along the foot of the wall forms an indistinct jumble of protruding stones."
+    ]
+   },
+   {
+    "code": "S5GDB",
+    "seen": "Crowned knight in blue silver armour",
+    "shape": 5,
+    "paint": 6,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "Small silver pieces visibly float above the shoulder armour.",
+     "The chest ornament sits conspicuously far in front of the torso in profile.",
+     "Dense chainmail, silver edging and overlapping plates merge into noisy grey patches at gameplay size."
+    ]
+   },
+   {
+    "code": "JUQKQ",
+    "seen": "Christmas tower with blue ice crystal",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The snow rim loses much of its surface definition in the brightest white areas.",
+     "The tiny presents and foliage around the base blend together at gameplay size."
+    ]
+   },
+   {
+    "code": "6BPR9",
+    "seen": "Golden stone lighthouse with barrels",
+    "shape": 9,
+    "paint": 8,
+    "colour": 5,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The lantern, roof, masonry and foundation share nearly the same orange-gold colour.",
+     "The glowing window panes barely separate from their surrounding golden frames.",
+     "The broad rear face has long stretches of softly shaded, nearly featureless stone."
+    ]
+   }
+  ]
+ }
+}

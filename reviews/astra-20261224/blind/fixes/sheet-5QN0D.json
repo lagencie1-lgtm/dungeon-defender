@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bow_moonstone",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Delete the solid panel and duplicate strings, then fit one thin, continuous string between the limb tips. Repaint the spiral with a clean gold border and dark blue recesses.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_staff_moonstone",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the crumpled head with a symmetrical, bevelled crescent of consistent depth, retaining the existing shaft and collar. Paint distinct ivory highlights, blue inner shadows and crisp gold bands around the collar.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_sword_long_moonstone",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the blade with a straight, symmetrical bevelled blade and a continuous recessed central groove, retaining the existing hilt. Paint broad silver facets, a blue-grey groove and a dark gold separator above the guard.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

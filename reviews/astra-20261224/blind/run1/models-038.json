@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "P3K7V",
+    "seen": "Skeleton soldier with sword and shield",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The helmet has cloudy, blotchy patches and two dark gouges on its side.",
+     "The sword blade has an uneven, buckled outline and smeared orange patches.",
+     "The fingers around the sword grip merge into a thick mass in side view."
+    ]
+   },
+   {
+    "code": "7UYNY",
+    "seen": "Mounted wooden ballista",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "From the front, the bolt overlaps the central stock and almost disappears at phone size.",
+     "The bow spans barely more than the pedestal, weakening the crossbow silhouette.",
+     "The rear crank, axle and supports crowd together into a cluster of similarly coloured shapes."
+    ]
+   },
+   {
+    "code": "V11KM",
+    "seen": "Hanging lantern on wooden post",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The post almost completely hides the lantern from one side.",
+     "The upright has broad, blurry orange streaks, especially on its back.",
+     "The rope coil blends into the similarly coloured wood behind it."
+    ]
+   },
+   {
+    "code": "MF0QV",
+    "seen": "Brick furnace with molten metal channel",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The side walls have conspicuous diagonal bands of smeared brick texture.",
+     "The roof, chimney and walls merge into a muddy red-brown block from behind.",
+     "The furnace opening is a flat, intensely bright yellow patch that obscures the inner arch and channel entrance."
+    ]
+   },
+   {
+    "code": "34T0J",
+    "seen": "Stone-throwing wooden catapult",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the throwing arm is almost entirely hidden behind the loaded cup and crossbeam.",
+     "At phone size, the cup and stone resemble a domed cap on a squat building.",
+     "The spare stones blend into the similarly coloured masonry along the sides."
+    ]
+   },
+   {
+    "code": "PQRLV",
+    "seen": "Barrel catapult loaded with thorny pods",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "At phone size, the raised bowl and barrel resemble a planter more than a weapon.",
+     "The green pods, wrapping vines and spikes merge into a single busy clump inside the bowl.",
+     "From behind, the broad bowl conceals nearly the entire throwing mechanism."
+    ]
+   }
+  ]
+ }
+}

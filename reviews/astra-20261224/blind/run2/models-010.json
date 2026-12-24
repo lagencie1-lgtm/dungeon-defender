@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "JUQKQ",
+    "seen": "Snowy gingerbread ice crystal tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The crystal leans sharply sideways in the gameplay view.",
+     "The snow rim has uneven, bulbous drips that obscure the decorative trim.",
+     "The tiny presents and foliage merge into a busy fringe around the base."
+    ]
+   },
+   {
+    "code": "9AEYJ",
+    "seen": "Snow-covered candy cane spike barricade",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The front spikes overlap the striped pillars and central gold ornament, obscuring their outlines.",
+     "The side views show a jumble of intersecting spikes, posts and round log ends.",
+     "At gameplay size the red, orange and white details collapse into a noisy mass."
+    ]
+   },
+   {
+    "code": "QERCW",
+    "seen": "Large tusked ogre with wooden club",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The fur mantle has several soft, fused-looking tufts across the back.",
+     "The club's swollen lower end has blurry, indistinct wood markings.",
+     "The brown vest and orange skirt blend together across the back."
+    ]
+   },
+   {
+    "code": "IV6RW",
+    "seen": "Pink stone watchtower with red roof",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The pink climbing vines merge with the similarly coloured masonry in shadow.",
+     "The upper gallery is a largely empty, flat orange opening from every angle.",
+     "The small gold roof ornament has a blunt, irregular star outline."
+    ]
+   },
+   {
+    "code": "WKSZ8",
+    "seen": "Purple baby dragon with gold horns",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 5,
+    "overall": 7,
+    "flaws": [
+     "At gameplay size the eyes, mouth and cream belly are barely distinguishable.",
+     "The wings and curled tail blend into the purple body at phone size.",
+     "The overlapping scales on the rear legs and back become a dense patch of purple highlights."
+    ]
+   },
+   {
+    "code": "IZ2AA",
+    "seen": "Stone staircase with low side wall",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The side faces have conspicuous vertical seams where the masonry pattern breaks between stair sections.",
+     "The stone texture is blurry and repetitive, with dark smeared mortar lines.",
+     "The small green clumps on the top corner look like disconnected lumps against the otherwise uniformly beige stone."
+    ]
+   }
+  ]
+ }
+}

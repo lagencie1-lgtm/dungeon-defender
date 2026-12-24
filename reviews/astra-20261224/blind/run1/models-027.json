@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "GPDIV",
+    "seen": "Round stone lookout tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Several gold roof ribs bunch together near the eaves, leaving uneven gaps between them.",
+     "The ivy on the side walls has thick, angular stems and leaves fused into clumps.",
+     "The front door sits above a narrow stone ledge with no visible approach."
+    ]
+   },
+   {
+    "code": "CAUEC",
+    "seen": "Ice crystal on snowy pedestal",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The crystal's brightest facets are nearly solid white, losing their internal detail.",
+     "The snow around the upper rim forms an uneven, lumpy mass with poorly separated ice shards.",
+     "The white stone panels, snow and small crystals blend together at phone size."
+    ]
+   },
+   {
+    "code": "TQPPQ",
+    "seen": "Circular raised stone platform",
+    "shape": 7,
+    "paint": 5,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The top surface has a blurry, repetitive mottled pattern with barely distinguishable stones.",
+     "The narrow gold rim has a jagged, broken-looking lower edge.",
+     "The two stone tiers are nearly identical in colour and their small masonry patterns merge at a distance."
+    ]
+   },
+   {
+    "code": "WKSZ8",
+    "seen": "Baby purple dragon",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 8,
+    "flaws": [
+     "At phone size the eyes and muzzle disappear into a tiny purple face.",
+     "The wings blend into the similarly coloured body in the side views.",
+     "The overlapping scales along the back and haunches become visually crowded."
+    ]
+   },
+   {
+    "code": "1RAV4",
+    "seen": "Snow-covered festive cannon",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The muzzle is filled with a blurry orange, yellow and purple patch that obscures the barrel's depth.",
+     "From the game camera the barrel looks like a circular bowl surrounded by decorations.",
+     "The tiny gifts, garlands and gold ornaments around the base merge into a noisy band."
+    ]
+   },
+   {
+    "code": "F6V78",
+    "seen": "Snow-covered candy cane watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The snow along the roof ridge and eaves forms thick, uneven blobs.",
+     "The red bows and green garlands lose definition against the orange beams at phone size.",
+     "The ladder's brown rails blend into the timber braces behind them."
+    ]
+   }
+  ]
+ }
+}

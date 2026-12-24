@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Ornate wooden bow",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "Two parallel white strings make the bow look double-strung.",
+     "The wooden limbs have uneven, knobbly bends around the gold bands.",
+     "The central grip and hanging lantern merge into a busy orange cluster."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wooden staff with white crystal",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The white crystal has irregular blob-like white patches on its front.",
+     "The gold claws around the crystal look thick and uneven from the sides.",
+     "The orange wood and gold fittings have little colour separation."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad silver fantasy sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has broad, uneven pink-grey patches along its bevels.",
+     "The blade becomes almost solid white in the first side view.",
+     "The small lantern overlaps the grip in the last view."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Long straight silver sword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The long blade has uneven, streaky shading along its edges.",
+     "The tip looks blunt and squared off in both side views.",
+     "The lantern obscures much of the grip in the last view."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved silver scimitar",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "A conspicuous white spot projects from the blade just above the guard.",
+     "The blade's curved bevels have patchy grey and peach shading.",
+     "The hanging lantern merges with the pommel in the last view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized mechanical adjustable wrench",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The silver jaw has an isolated bright white blotch on its front.",
+     "The inner jaw edge has a jagged white streak on the reverse.",
+     "The gear, collar and wooden handle blend together in orange-brown tones."
+    ]
+   }
+  ]
+ }
+}

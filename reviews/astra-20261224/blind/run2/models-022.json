@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "QCEBM",
+    "seen": "Spiked wooden palisade on stone foundations",
+    "shape": 6,
+    "paint": 4,
+    "colour": 5,
+    "read": 8,
+    "overall": 5,
+    "flaws": [
+     "The broad wooden faces have a repetitive, noisy bark pattern that obscures individual logs.",
+     "The orange sharpened tips have harsh triangular facets and abrupt transitions into dark bark.",
+     "The stone foundation has a flat, repetitive miniature brick pattern."
+    ]
+   },
+   {
+    "code": "QMMN1",
+    "seen": "Copper cannon with glowing ammunition",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The barrel, mounting frame and ammunition hopper share very similar reddish-brown tones.",
+     "The rear ammunition hopper has an indistinct dark cluster of fused-looking balls.",
+     "The muzzle interior has a blurry yellow-green patch near its lower edge."
+    ]
+   },
+   {
+    "code": "LDI69",
+    "seen": "Broad leafy tree with exposed roots",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The canopy consists of conspicuously separate flattened blobs with dark seams between them.",
+     "The exposed roots taper into unnaturally thin, sharp triangular spikes.",
+     "Several canopy highlights form glossy white streaks across the painted leaves."
+    ]
+   },
+   {
+    "code": "A85OD",
+    "seen": "Crumbling moss-covered stone wall",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The moss forms isolated rounded green lumps perched on the wall's upper edges.",
+     "The broad stone faces have a repetitive, mottled grey-brown texture with little tonal separation.",
+     "The scattered rubble consists largely of similar rectangular blocks with conspicuously straight edges."
+    ]
+   },
+   {
+    "code": "JDMZ5",
+    "seen": "Stone-throwing catapult on fortified base",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The throwing arm nearly disappears into the central supports when viewed end-on.",
+     "The pale stone base and gold fittings have bright highlights that wash out some surface detail.",
+     "The spare stones beside the frame merge into a small indistinct cluster at phone size."
+    ]
+   },
+   {
+    "code": "AHA51",
+    "seen": "Hanging beehives with giant bees",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The large hive has uneven, wavy layers that look folded and pinched around its entrance.",
+     "From the right side, the smaller hives and bees overlap the main hive into a crowded silhouette.",
+     "At phone size the bees' brown bodies blend into the wooden supports and golden hive bands."
+    ]
+   }
+  ]
+ }
+}

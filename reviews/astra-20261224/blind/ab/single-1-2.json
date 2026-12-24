@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "WVEZC",
+    "seen": "Black lumps beside a wooden stick",
+    "shape": 2,
+    "paint": 2,
+    "colour": 3,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The pile consists of overlapping rounded lumps with conspicuous angular facets.",
+     "The long orange stick appears disconnected from the pile in several views.",
+     "At phone size the dark lumps merge into an unrecognisable black speck."
+    ]
+   },
+   {
+    "code": "D6W66",
+    "seen": "Snowy Christmas log barricade",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rope coils around the posts merge into uneven bulky knots in the side views.",
+     "The small presents beneath the rails become indistinct red specks at phone size.",
+     "The white snow and icicles blend together along the upper rails."
+    ]
+   },
+   {
+    "code": "XEBSA",
+    "seen": "Cute golden winged firefly",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The rear view is dominated by the oversized glowing abdomen, obscuring most of the body.",
+     "The legs and layered chest tufts merge into a brown patch at phone size."
+    ]
+   },
+   {
+    "code": "DRB9D",
+    "seen": "Wooden streetlamp with glowing lantern",
+    "shape": 4,
+    "paint": 4,
+    "colour": 5,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "A visible gap separates the lantern from the overhead wooden arm.",
+     "The lantern centre is a featureless block of intense yellow light.",
+     "The wooden upright has conspicuous repeated horizontal dark bands along its entire length."
+    ]
+   },
+   {
+    "code": "FCFW4",
+    "seen": "Cluster of glowing volcanic rock pillars",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The lower rocks blend into a continuous soft red mass, especially in the front view.",
+     "Several pillar faces have broad blurry patches with little defined rock texture.",
+     "The glowing orange fissures are confined to tiny areas near the base and are difficult to distinguish."
+    ]
+   },
+   {
+    "code": "62ZWA",
+    "seen": "Ruined stone wall with moss",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The bright green moss forms separate rounded blobs perched on the wall's upper edges.",
+     "The masonry repeats the same mottled beige-grey texture across nearly every block.",
+     "The loose rubble at the foot of the wall blends into the masonry behind it."
+    ]
+   }
+  ]
+ }
+}

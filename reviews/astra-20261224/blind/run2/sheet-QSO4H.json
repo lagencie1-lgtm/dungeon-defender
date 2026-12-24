@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Wooden recurve bow",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "Two parallel white strings are visible in the front and back views.",
+     "The upper and lower tips have uneven, hooked lumps.",
+     "The broad side of the upper limb has a washed-out yellow streak."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Mechanical backpack with pressure gauge",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The gauge markings are crowded and indistinct at small size.",
+     "The shoulder straps blend into the brown back panel.",
+     "The large rear panel has much less painted detail than the front."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Leather quiver full of arrows",
+    "shape": 8,
+    "paint": 7,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "A broad yellow-orange smear crosses the leather in the left side view.",
+     "The arrow feathers overlap into a ragged white cluster from the side.",
+     "The lower leather loop has an uneven, pinched outline."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Golden crystal magic staff",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The gold prongs merge into a bulbous mass around the crystal from the sides.",
+     "The crystal has irregular grey and white patches with jagged boundaries.",
+     "The wooden shaft looks pinched and crooked between the gold bands."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Broad silver sword with gold guard",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade's central white highlight ends abruptly above the guard.",
+     "The blade becomes a nearly featureless white strip in the left side view.",
+     "The gold pommel has an uneven, knobbly outline."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Silver sword with leather grip",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bright central blade stripe has an uneven upper end.",
+     "The guard's central ornament becomes a crowded cluster of gold facets from the side.",
+     "The right side of the blade has a dull grey-purple strip running nearly its full length."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Curved short sword",
+    "shape": 5,
+    "paint": 5,
+    "colour": 7,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "A conspicuous white ball protrudes from the blade just above the guard.",
+     "The blade tip looks blunt and rounded in both side views.",
+     "The grip swells into a thick, uneven cylinder in the side views."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Open-ended wrench with wrapped handle",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The upper jaw is much thicker and rounder than the lower jaw.",
+     "A bright white spot sits inside the dark upper jaw in the front and right views.",
+     "The outer edge of the wrench head has a broad peach-orange patch that blends into the handle colours."
+    ]
+   }
+  ]
+ }
+}

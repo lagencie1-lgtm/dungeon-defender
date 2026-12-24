@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Gold pendant with purple crystals",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The central white gem loses most of its facets in a large white highlight.",
+     "The gold rim is uneven and knobbly along both sides.",
+     "The engraved design on the back has little contrast against the gold."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Pink armoured boot",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The toe and upper cuff have broad washed-out white patches.",
+     "The crossing bands on the sides bulge and merge into the toe armour.",
+     "The rear cuff and heel have soft, indistinct shading between layers."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Rectangular hollow armoured sleeve",
+    "shape": 5,
+    "paint": 6,
+    "colour": 6,
+    "read": 3,
+    "overall": 4,
+    "flaws": [
+     "The straight rectangular body and square opening look like a container.",
+     "The raised borders are uneven and bowed, especially around the opening.",
+     "The side panels have large, nearly featureless purple areas."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Purple crystal chest armour",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "Both side views expose very thin, ragged edges around the arm openings.",
+     "The shoulder plates end in awkward projecting spikes in profile.",
+     "The overlapping plates at the waist become a jumble of small angular shapes."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Short pink jewelled armour cuff",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The cylindrical silhouette gives little indication of which body part it covers.",
+     "The side bands have irregular swollen ends and pinched overlaps.",
+     "The pale top rim and front jewel lose detail in white highlights."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Long pink jewelled armour cuff",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The large oval front plate blends into the surrounding pale pink trim.",
+     "The stacked side bands are wavy and unevenly spaced.",
+     "The nearly straight cylindrical outline makes the piece difficult to identify at small size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Purple crystal knight helmet",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The visor slots vary noticeably in width and angle.",
+     "The rear shell is a broad, flat pink expanse beneath the rim.",
+     "The smaller crown crystals merge into a dense purple cluster in profile."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Crystal-covered shoulder guard",
+    "shape": 2,
+    "paint": 4,
+    "colour": 6,
+    "read": 4,
+    "overall": 3,
+    "flaws": [
+     "The second view has a huge open gap through the centre with detached-looking strips above it.",
+     "The lower edges in that view end in thin, jagged fragments.",
+     "The large rear crystal blends into the purple shell with little definition at its base."
+    ]
+   }
+  ]
+ }
+}

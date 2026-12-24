@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_staff_lanternwood",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a gently tapered wooden shaft with a straight neck, three evenly spaced slender gold claws and a large faceted crystal with an exposed pointed tip. Paint the wood deep chestnut, the fittings warm gold and the crystal ivory with pale blue shadow planes and one controlled highlight.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

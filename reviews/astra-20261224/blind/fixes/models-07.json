@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "mapkit_set_forest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build the gateway from staggered, chipped stone blocks with uneven pillar heights, a fractured lintel and matching fallen fragments. Paint consistent masonry courses and replace the moss rolls with irregular, thin patches that spill over selected edges.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "mapkit_set_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "game setting",
+    "steps": "Build a thick-rimmed iron bowl with three stout splayed legs, a chipped stone plinth and irregular faceted charcoal chunks with glowing cracks. Reduce emission and bloom until dark coal faces and orange-hot fissures remain distinct at phone scale.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_stairs_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build broad lavender tread caps over darker violet risers, with staggered masonry courses wrapping the sides and rear. Replace the cyan cubes with tapered, faceted crystals seated in stone sockets and paint distinct light and dark facets.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_stairs_forest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build continuous staggered stone courses beneath separate worn tread caps and extend the projecting parapet post to the ground. Paint restrained mortar shadows, warm tread edges and irregular moss patches that follow cracks and wrap over corners.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_stairs_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "game setting",
+    "steps": "Replace the vertical columns with staggered basalt blocks, lighter charcoal tread caps and a few recessed ember seams, then replace the cube with a faceted flame in an iron cup. Lower the glow until the flame retains an orange outline and the steps remain readable.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_tower_forest",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Remove unsupported bricks, taper and fork the roots into masonry gaps and the ground, and break up the canopy silhouette with uneven foliage clusters. Repaint the walls with quieter mortar and selective edge highlights, then group the foliage into broad light and shadow masses.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PORQ8",
+    "seen": "Spiked wooden barricade",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The orange spikes blend into the orange timber and central shield at phone size.",
+     "The front row of spikes obscures much of the shield.",
+     "The small metal fittings and wooden joints look blotchy along the lower front rail."
+    ]
+   },
+   {
+    "code": "11QZY",
+    "seen": "Triple-barrel furnace cannon tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The glowing barrel interiors have soft, cloudy patches with little definition.",
+     "The copper barrels, housing and furnace share very similar orange tones.",
+     "The rear striped cloth and surrounding ropes merge into a busy cluster."
+    ]
+   },
+   {
+    "code": "KUPT3",
+    "seen": "Flaming stone brazier",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The red stone body, metal bands and bowl have very little colour separation.",
+     "The broad rear stone panel has soft, smeared shading.",
+     "The flame has a very flat, sharply cut outer edge compared with the rounded bowl."
+    ]
+   },
+   {
+    "code": "9AEYJ",
+    "seen": "Snowy candy cane spike barricade",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "Several red spikes visibly cross the central gold disc on the back.",
+     "The snow, striped spikes and icing form a busy broken line across the front at phone size.",
+     "The small presents and snowy feet crowd the bottom corners."
+    ]
+   },
+   {
+    "code": "OWVHQ",
+    "seen": "Purple crystal knight with sword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The pale pink highlights wash out the edges of the boots, thigh plates and shoulder armour.",
+     "The overlapping purple chest, waist and arm plates merge into a mottled mass at phone size.",
+     "The helmet has a broad, nearly featureless pink back beside the heavily detailed shoulders."
+    ]
+   },
+   {
+    "code": "JQZIS",
+    "seen": "Weathered stone archway",
+    "shape": 9,
+    "paint": 6,
+    "colour": 6,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The pillar faces have blurry, mottled brickwork with uneven dark mortar lines.",
+     "The arch, capstones and pillars are very similar in value, flattening the masonry detail.",
+     "The tiny bright green moss patches stand out as isolated spots on the upper stones."
+    ]
+   }
+  ]
+ }
+}

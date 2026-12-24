@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_staff_hearthwatch",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Remove the white protrusions, fit a clean sphere inside the gold setting, and reshape the cloth into two tapered tails pulled away from the shaft. Paint the orb with a cool blue-grey underside, luminous ivory centre and distinct highlight, and brighten the cloth folds.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_sword_great_hearthwatch",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Retain the hilt and replace the split blade with a solid, symmetrical blade featuring a shallow central groove and broad, straight bevels. Paint clean silver faces, darker recessed surfaces and bright cutting edges with restrained warm reflections.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "gear_sword_twin_hearthwatch",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Keep the hilt, remove the white protrusion and reconstruct the blade with a continuous sweeping curve, controlled taper and clearly defined bevels. Paint a cool steel face with a bright cutting edge and a darker spine, eliminating the muddy patches.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

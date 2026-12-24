@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "keep_field_bush",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Round the cut edges, stagger the foliage clumps, add a few broad leaf silhouettes and move larger berry clusters outward. Repaint smaller overlapping leaves with distinct highlights and soft shadows between clumps.",
+    "expected": 7,
+    "effort": "L"
+   },
+   {
+    "id": "keep_field_mushrooms",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build domed caps with rolled rims and recessed undersides on curved, tapered stems with flared bases. Vary their heights and lean, then paint bold cream spots, shaded undersides and subtle stem gradients.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "keep_flowerbed",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Fit chunky bevelled wedge stones around a raised soil bed with narrow, consistent joints. Replace the green balls with overlapping leaf rosettes and oversized five-petal flowers, then paint broad stone highlights and soil contact shadows.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "keep_lantern",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "game setting",
+    "steps": "Connect the lantern to the beam with a thick iron hook, add a dark frame around the glass and remap the post grain vertically without repeated bands. Reduce emission and bloom until the warm amber glass and frame remain distinct at gameplay distance.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "keep_palisade",
+    "better": "yes",
+    "method": "repaint",
+    "second": "",
+    "steps": "Replace noisy bark with broad vertical grain strokes, varied log values and dark seams that separate individual stakes. Paint irregular pale wood cuts extending down from the tips and replace the miniature masonry with a few courses of large, edge-lit stones.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "keep_pedestal",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Paint large radial paving slabs with clear joints, a lighter upper tier and a darker recessed lower course. Replace the jagged gold trim with a continuous, thicker bevelled ring that stays visible at phone scale.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

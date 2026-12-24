@@ -1,0 +1,9 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "one": 5,
+  "two": 8,
+  "better": 2,
+  "why": "The white square in 1 visibly separates the chest from the game panel and dominates the phone-size image. In 2 the chest sits naturally against the brown, with a clear silhouette and luminous treasure. Thin white fringes remain beneath the loose red gem and coins, and the dark wooden sides lose some definition against the panel."
+ }
+}

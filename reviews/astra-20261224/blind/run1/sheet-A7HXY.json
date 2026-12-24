@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden woodland bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bowstring appears as two bright parallel lines in the broad views.",
+     "The gold ornamentation and brown wood blend together along the curved limbs.",
+     "The rightmost side view has a broad, dark, blotchy patch on the upper limb."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Vine-wrapped magical orb staff",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The twisting branches nearly conceal the orb in both side views.",
+     "The yellow-green foliage below the orb forms a lumpy, indistinct cluster.",
+     "The thin brown vines merge into the shaft at small size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Overgrown broad silver sword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The blade faces have uneven grey and beige streaks, especially around the tip.",
+     "The green growth on the blade forms irregular blobs in the side views.",
+     "The vines and foliage obscure the junction between blade and guard."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight silver sword with golden guard",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has patchy grey shading and broken-looking vertical highlights.",
+     "The guard becomes a bulky, indistinct gold mass in the side views.",
+     "The thin reddish vine is difficult to distinguish from the brown grip."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved silver woodland saber",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "Bright white circular spots protrude beside the blade above the guard in three views.",
+     "The blade has a dark, streaky strip down the second view.",
+     "The green wrapping and brown vines make the grip look knobbly and uneven."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized mechanical adjustable wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Bright white spots interrupt the metal surface around the wrench head.",
+     "The green growth forms a bulky, poorly defined patch on the head in the second view.",
+     "The gears, straps and gold trim blend together on the upper handle at small size."
+    ]
+   }
+  ]
+ }
+}

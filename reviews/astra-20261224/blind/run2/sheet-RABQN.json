@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Red and gold recurve bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white bowstring has a jagged, doubled-looking edge.",
+     "The gold caps at both tips look lumpy in the side views.",
+     "The red upper limb has a blown-out white patch in the first side view."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Magic staff with white orb",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "A small white lump protrudes from the orb in both side views.",
+     "The orb is nearly featureless white against the detailed gold setting.",
+     "The hanging red cloth merges into the dark red shaft in the side views."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad straight sword with split blade",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The long opening makes the blade look like two thin rails joined at the tip.",
+     "Dark flecks and uneven streaks run down the pale blade faces.",
+     "The blade edges look ragged in both side views."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Long narrow straight sword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The narrow opening down the blade looks like an uneven dark crack at small size.",
+     "The blade faces have scattered dark marks and patchy pink-grey shading.",
+     "The gold guard looks pinched and lumpy where it meets the blade in the side views."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved short sword",
+    "shape": 7,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "Bright white circular spots sit on the lower blade in the first and fourth views.",
+     "The broad blade face in the second view is washed out, with little edge definition.",
+     "The blade has an abrupt angular kink just above the guard."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Large open-ended wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "Bright white patches interrupt the inner jaw and the side of the wrench head.",
+     "The head looks blocky and uneven in the side views.",
+     "The brown handle and bronze fittings blend together around the central emblem."
+    ]
+   }
+  ]
+ }
+}

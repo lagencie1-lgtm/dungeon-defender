@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "DRB9D",
+    "seen": "Wooden post with hanging lantern",
+    "shape": 4,
+    "paint": 3,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The lantern floats below the horizontal wooden arm with a visible gap.",
+     "The post has conspicuous repeating dark horizontal texture bands along its entire length.",
+     "The intense yellow glow obliterates nearly all detail inside the lantern."
+    ]
+   },
+   {
+    "code": "D6W66",
+    "seen": "Snowy Christmas candy cane barricade",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The overlapping posts and rope coils become a crowded tangle in the end views.",
+     "The tiny presents and garland ornaments merge into indistinct coloured specks at phone size.",
+     "The exposed circular log ends have unusually flat, plain centres."
+    ]
+   },
+   {
+    "code": "8ZWSM",
+    "seen": "Stone staircase with glowing torch",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The grey outer wall has blurry, vertically stretched stone textures.",
+     "The broad red side and rear faces show conspicuously repeated rock patterns and straight vertical seams.",
+     "The torch is a featureless luminous cube on a rectangular block."
+    ]
+   },
+   {
+    "code": "FCFW4",
+    "seen": "Cluster of glowing volcanic rock columns",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The smaller rocks around the base blend into a soft, lumpy skirt, especially in the first two views.",
+     "Several column faces have broad blurry red patches with little surface definition.",
+     "The adjacent columns merge into similarly dark red masses near their bases."
+    ]
+   },
+   {
+    "code": "3PV3E",
+    "seen": "Lava stone staircase with glowing torch",
+    "shape": 6,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The same diagonal rock pattern repeats conspicuously across the tall red side panels.",
+     "Thin bright seams appear along several tread corners and vertical panel joins.",
+     "The torch is a plain glowing cube on a chunky rectangular bracket."
+    ]
+   },
+   {
+    "code": "2943Q",
+    "seen": "Snow-covered pink crystal tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The pale gold filigree nearly disappears against the purple crystal in several views.",
+     "The small grass clumps around the foundation look jagged and mottled at phone size.",
+     "The silver snowflake motifs have very little contrast against the pale pink panels."
+    ]
+   }
+  ]
+ }
+}

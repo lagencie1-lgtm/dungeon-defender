@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Ice crystal bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bowstring has conspicuous thick white patches midway along its length.",
+     "The circular plate behind the grip looks flat and indistinct in the rightmost view.",
+     "The small spikes around the lower limb merge into a cluttered outline."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Ice orb staff",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The white orb blends into its pale metal surround, especially in the side views.",
+     "Small round white protrusions interrupt the outline near the top of the orb.",
+     "The central ornament beneath the orb is dark and indistinct on the back."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad slotted ice sword",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The long rectangular opening splits the blade into two thin parallel strips.",
+     "The blade becomes a nearly featureless white wedge near the tip in the first side view.",
+     "The small blue spikes beneath the guard crowd its curved edges."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight ice longsword",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The central snowflake is faint against the grey guard.",
+     "The blade loses much of its painted detail along the bright edge in the side views."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved ice scimitar",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "A broad white highlight obscures the upper blade detail in the first side view.",
+     "The pale circular protrusion above the guard stands out awkwardly in the rightmost view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Ice adjustable wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The jaw opening has an uneven, knobbly inner edge.",
+     "A bright white circular spot interrupts the metal face above the adjustment wheel.",
+     "The broad side of the wrench head is largely blank white in the first side view."
+    ]
+   }
+  ]
+ }
+}

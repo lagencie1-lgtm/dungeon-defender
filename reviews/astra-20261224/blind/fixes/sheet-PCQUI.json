@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_riftkeeper",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered, oval-section forearm guard with a narrow wrist, flared elbow end and clean bevelled rims. Add a pointed gold-pink central ridge, broad violet inset panels and a bold diamond rune that reads at phone size.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "gear_cuisse_riftkeeper",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a curved thigh plate that widens towards the hip and ends in a pointed flap above the knee, with two clean straps around the back. Paint the recessed areas deep plum and frame the pale front jewel with a dark violet socket to preserve contrast.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "gear_greave_riftkeeper",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a shin guard with a convex knee shield, pronounced central shin ridge, tapered ankle and two evenly spaced rear straps. Replace the blank oval with a large faceted violet diamond and paint dark recesses beneath the pale pink armour edges.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

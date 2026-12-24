@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PULYH",
+    "seen": "Floating purple hooded ghost",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The hole in the side of the hood has a conspicuous grey interior and angular black edges.",
+     "The back of the hood and robe have broad, blurry purple patches with little fabric definition.",
+     "The torn lower hem has several pinched, irregularly shaped points."
+    ]
+   },
+   {
+    "code": "E7NL2",
+    "seen": "Root-covered wooden barricade",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The thick twisting roots across the back merge into a tangled mass around the central shield.",
+     "The foliage along the top and side posts is densely speckled with harsh yellow and black patches.",
+     "At phone size the canopy, circular centre and projecting roots give it a creature-like silhouette that obscures its purpose as a wall."
+    ]
+   },
+   {
+    "code": "ADUH8",
+    "seen": "Gold-trimmed magical lightning tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The front of the dark cone has a faint brown streak and only a fragment of the prominent gold lightning motif visible on the back.",
+     "The turquoise jewel is a tiny speck at phone size, leaving the plain dark cone visually dominant."
+    ]
+   },
+   {
+    "code": "DHZOO",
+    "seen": "Mounted wooden crossbow tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "From the front the thick curved bow overlaps the central stock and nearly hides the bolt.",
+     "The bow, stock, platform and supporting legs share very similar bright orange tones.",
+     "At phone size the weapon and its mounting platform merge into a single orange mass beneath the bow."
+    ]
+   },
+   {
+    "code": "GAB4V",
+    "seen": "Wooden streetlamp with glowing lantern",
+    "shape": 4,
+    "paint": 3,
+    "colour": 4,
+    "read": 8,
+    "overall": 4,
+    "flaws": [
+     "The lantern floats below the horizontal beam with a clearly visible gap.",
+     "The wooden post has conspicuous repeating dark horizontal bands along its entire length.",
+     "The intensely bright yellow lantern is an almost featureless rectangle surrounded by a heavy glow."
+    ]
+   },
+   {
+    "code": "PTHQM",
+    "seen": "Roofed stone village well",
+    "shape": 3,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 3,
+    "flaws": [
+     "The entire top of the circular stone well is paved solid with no visible opening.",
+     "The orange cylinder floats between the posts with no visible connection to the crossbeam.",
+     "The roof has a blurry mottled green texture with abrupt changes in direction across its triangular faces."
+    ]
+   }
+  ]
+ }
+}

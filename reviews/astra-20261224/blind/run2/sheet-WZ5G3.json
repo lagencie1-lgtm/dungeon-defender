@@ -1,0 +1,108 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Leather sack overflowing with gold coins",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lower right side of the sack disappears into the brown background at phone size.",
+     "The overlapping coins at the front of the opening merge into a bright yellow cluster."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Stack of gold star coins",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The star embossing on the rightmost coin becomes indistinct at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Gold star medal with red ribbon",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The upper inside face of the ribbon has a slightly blotchy red patch near the centre."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Pile of gears and metal scraps",
+    "shape": 6,
+    "paint": 8,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The overlapping metal strips, bolts and gears form a confused silhouette at phone size.",
+     "The dark lower gear blends into the surrounding brown metal.",
+     "The turquoise strip has scattered rusty patches that become visual noise at small size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Gold trophy with turquoise gem",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The dark wooden pedestal loses its stepped outline against the background at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Small leather pouch of gold coins",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The high, irregular back rim obscures much of the gold at phone size.",
+     "The dark lower half blends into the background.",
+     "The two hanging cord ends dominate the tiny pouch more than the coins do."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Purple star banner with gold trim",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": []
+   },
+   {
+    "number": 8,
+    "seen": "Wooden ballista with loaded bolt",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The bow, central rail and wooden supports merge into a brown mass at phone size.",
+     "The pale bowstring becomes almost invisible in the small icon.",
+     "The bolt tip overlaps the right support and loses its distinctive outline at small size."
+    ]
+   }
+  ]
+ }
+}

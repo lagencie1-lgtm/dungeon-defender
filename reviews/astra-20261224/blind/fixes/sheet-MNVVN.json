@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_hood",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Remove the bulky lower lip, reshape the opening into a smooth arch with a narrow continuous raised rim, and soften the pinched crown seam. Repaint all sides with warm golden-yellow fabric, broad amber fold shadows and restrained highlights that follow the folds across the back.",
+    "expected": 7,
+    "effort": "L"
+   },
+   {
+    "id": "gear_tunic",
+    "better": "yes",
+    "method": "repaint",
+    "second": "",
+    "steps": "Repaint the fabric in a consistent leaf green with broad, soft fold shadows radiating from the belt and continuing around the skirt, sleeves and rear cape. Add a soft shadow beneath the cape and redraw the gold trim at a consistent width around the side notches.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

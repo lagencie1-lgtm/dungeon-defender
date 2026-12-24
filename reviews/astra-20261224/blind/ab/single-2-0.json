@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "KKW8N",
+    "seen": "Ruined purple crystal wall",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The cyan spikes along the top are flat, featureless triangles beside the textured pink crystals.",
+     "The masonry and fallen rubble share nearly identical dark purple values, obscuring individual stones.",
+     "The broken upper edge has conspicuously square steps and abrupt rectangular ends."
+    ]
+   },
+   {
+    "code": "LQJP6",
+    "seen": "Snowy candy cane watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The snow along the roof ridge and eaves forms uneven, swollen lumps with washed-out highlights.",
+     "The tiny presents, stones and foliage around the foundation merge into a noisy fringe at phone size.",
+     "The diagonal timber braces on the sides protrude conspicuously beyond the foundation."
+    ]
+   },
+   {
+    "code": "GRK9U",
+    "seen": "Broken purple stone platform",
+    "shape": 3,
+    "paint": 4,
+    "colour": 3,
+    "read": 3,
+    "overall": 3,
+    "flaws": [
+     "The central slabs overlap at awkward angles, leaving large triangular gaps around them.",
+     "The outer stones form a jagged, disconnected outline with almost no visible thickness.",
+     "The lone bright cyan spike appears as a flat triangle against uniformly muddy purple stone."
+    ]
+   },
+   {
+    "code": "PWXEV",
+    "seen": "Circular magic crystal platform",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The broad central disc has soft, indistinct streaks across an otherwise empty surface.",
+     "The concentric stone rings have very similar lavender values, with most separation coming from dark seams.",
+     "Several small crystals along the near edge merge into irregular blue and pink blobs."
+    ]
+   },
+   {
+    "code": "FJSWQ",
+    "seen": "Ornate ivory and blue bow",
+    "shape": 4,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The fourth view shows a huge opaque white paddle-shaped surface spanning almost the entire bow.",
+     "The profile views show doubled, unevenly thick white strings with a small protrusion near the middle.",
+     "The gold trim and central grip have blurry brown discoloration, especially in the second view."
+    ]
+   },
+   {
+    "code": "HBL96",
+    "seen": "Roofed stone well",
+    "shape": 3,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 3,
+    "flaws": [
+     "The stone cylinder is completely sealed across the top with paving, leaving no well opening.",
+     "The orange cylinder floats beneath the crossbeam without a visible rope or handle.",
+     "The roof consists of thin, sharp planes covered in a blurry, mottled olive texture that stretches across the slopes."
+    ]
+   }
+  ]
+ }
+}

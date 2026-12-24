@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver leaf pendant with pale gemstone",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The suspension loop has a jagged, uneven inner edge.",
+     "The back is almost entirely silver-grey, with little separation between the leaves and crossed branches.",
+     "The central gemstone has a cloudy, washed-out centre."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Green and gold woodland boot",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The back of the boot has broad, muddy olive patches.",
+     "The gold cuff ornament becomes indistinct around the side corners.",
+     "The red thorn vine blends into the brown leather near the ankle."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Open green lace-up arm guard",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "Both side panels have large, blurry olive streaks with almost no defined detail.",
+     "The upper rim is uneven and pinched at the corners.",
+     "The front leaf and surrounding green panel have weak tonal separation."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Short leafy buckled armour cuff",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The side views have crowded, overlapping bands and thorn vines.",
+     "The brown buckle blends into the belt across the back.",
+     "The flat orange top looks like a solid lid."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Tall green and gold bracer",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The side views have broad dark vertical strips that interrupt the leaf decoration.",
+     "The lower front rim has an uneven, angular outline.",
+     "The red vine loses definition against the brown belt and gold trim."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Green hood with gold leaf trim",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The side fabric has broad, blurry diagonal streaks.",
+     "The foliage along the lower rim forms irregular yellow-green clumps.",
+     "The back leaf outline nearly disappears against the illuminated crown."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Fragmented shoulder armour",
+    "shape": 2,
+    "paint": 2,
+    "colour": 3,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The second view is largely an empty opening surrounded by a thin, broken shell.",
+     "The first and fourth views show large, nearly black angular surfaces with abrupt edges.",
+     "The decorated gold panel ends in a jagged cut edge, with detached slivers visible above the second view."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Leaf-trimmed belted ranger tunic",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The arm openings have uneven, jagged inner edges and very dark interiors.",
+     "The shoulder foliage breaks into indistinct yellow-green clumps.",
+     "The narrow hanging panels below the front belt overlap awkwardly in the side view."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Ornate wooden bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The inner curves of both limbs have cluttered, dark speckled detailing.",
+     "The gold edges and wooden limbs blend into similar orange tones.",
+     "The rightmost view has an uneven, bulky lower tip."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "White crystal magic staff",
+    "shape": 6,
+    "paint": 5,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The white crystal has irregular grey and glaring white patches, especially in the front view.",
+     "The orange prongs around the crystal look thick and uneven from the sides.",
+     "The twisted shaft loses much of its painted definition on the back."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad ornate fantasy sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "Both blade edges have blotchy purple and orange patches.",
+     "The blade tip has a heavy orange cap that blends into the cutting edges.",
+     "The rightmost blade face has a smeared dark streak running down its length."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight double-edged sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade has streaky orange patches along both edges.",
+     "The rightmost blade face is mottled purple and rusty orange.",
+     "The pale central stripe has uneven edges near the tip."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved fantasy dagger",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "A bright white spot interrupts the blade where it meets the guard.",
+     "The blade has broad, uneven grey-purple streaks in the rightmost view.",
+     "The guard and pommel look swollen and indistinct from the sides."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Gear-decorated open-ended wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "A bright white spot sits on the inner edge of the front jaw.",
+     "The gear emblem blends into the surrounding copper head.",
+     "The rightmost view shows a broad, nearly featureless orange face on the wrench head."
+    ]
+   }
+  ]
+ }
+}

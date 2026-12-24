@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "mapkit_bridge_crystal",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Paint larger purple stones with darker mortar and lighter upper edges, then give individual timber planks warm value variation and pronounced seams. Replace the tiny cyan cubes with chunky faceted crystals seated in stone collars.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_bridge_magma",
+    "better": "yes",
+    "method": "repaint",
+    "second": "game setting",
+    "steps": "Paint charcoal basalt parapets with distinct staggered blocks, warm edge highlights and a lighter deck of broad, clearly separated paving stones. Reduce the orange bloom until the corner posts remain legible at phone scale.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_face_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a thicker staggered wall with a shallow projecting cap and chunky stone supports, preserving the modular footprint. Paint lighter lavender capstones over deep violet masonry and replace the spike with a small cluster of inset faceted crystals.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_face_forest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a substantial wall from staggered, bevelled stone blocks with a modest cap overhang and varied block widths. Paint moss creeping from the upper joints and trailing down selected seams, removing the round bush.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_face_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build thick, staggered basalt blocks beneath a supported cap with a short projecting lip. Paint angular fractured faces and a branching, tapered lava fissure following broken stone edges, with a bright core and restrained red-orange falloff.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_flags_forest",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Replace the four rectangular panels with individually bevelled, irregular flagstones fitted into the same footprint with narrow, consistent joints. Paint broad warm stone faces, crisp light bevels and darker exposed sides, keeping the outer edges compatible with adjacent tiles.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

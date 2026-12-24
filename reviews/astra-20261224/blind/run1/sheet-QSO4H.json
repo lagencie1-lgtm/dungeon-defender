@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Wooden recurve bow",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "Two parallel white strings are visible in the broad views.",
+     "The tips curl into uneven, chunky hooks.",
+     "The upper limb has a large pale streak that washes out the wood detail."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Mechanical backpack with pressure gauge",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping shoulder straps form a confusing double loop in profile.",
+     "The gauge markings are difficult to distinguish at small size.",
+     "The rear panel and straps blend into similar reddish browns."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Leather quiver full of arrows",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "A broad yellow-orange smear crosses the leather in the second view.",
+     "The arrow feathers merge into a narrow irregular mass in profile.",
+     "The lower leather tab curls into an awkward hook."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Golden crystal magic staff",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The gold prongs merge into a bulky, uneven cluster around the crystal.",
+     "The bright white crystal has large flat patches with little visible facet detail.",
+     "The twisted shaft has irregular swollen sections just below the head."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Silver sword with winged gold guard",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade edges flare unevenly immediately above the guard.",
+     "The pale central blade highlight nearly disappears into the surrounding silver.",
+     "The guard's central ornament looks crowded in profile."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Silver sword with gold crossguard",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade's central groove narrows unevenly near the point.",
+     "The side views show patchy pink-grey shading along the blade.",
+     "The dark grip wrapping loses definition toward the pommel."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Curved single-edged sword",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "A conspicuous white bump protrudes from the blade near the guard.",
+     "The blade tip is sharply pointed in one view and broadly rounded in another.",
+     "The broad blade faces have long, blurry bands of grey shading."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Leather-handled open-ended wrench",
+    "shape": 5,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The upper jaw is a thick rounded hook while the lower jaw is a short angular wedge.",
+     "A small bright white spot protrudes inside the upper jaw.",
+     "The metal head has abrupt, patchy transitions between dark purple, brown and pale silver."
+    ]
+   }
+  ]
+ }
+}

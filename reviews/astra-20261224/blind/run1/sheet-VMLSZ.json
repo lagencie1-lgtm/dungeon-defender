@@ -1,0 +1,112 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Baby fire phoenix",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "At phone size the orange tail flames and right wing merge into a single busy mass.",
+     "The tiny feet nearly disappear at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Smiling green slime",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The lower green body has soft, cloudy patches with indistinct edges.",
+     "The bright reflection along the upper left is nearly solid white."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Baby rainbow unicorn",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The rear legs overlap closely and become difficult to separate at phone size.",
+     "The horn loses definition against the adjacent golden sparkles at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Moss-covered stone puppy",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The grey stone plates on the chest and front legs blend together at phone size.",
+     "The moss breaks into scattered yellow-green flecks at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Baby purple dragon",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The dark tail curls into the similarly coloured left hind leg.",
+     "The dark purple wing edges and body lose separation against the brown background at phone size.",
+     "The bright wing sparkles compete with the eyes at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Spotted egg in a nest",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The overlapping straw strips across the lower nest form a dense, indistinct band at phone size.",
+     "Several green spots on the egg have soft, blotchy edges."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Parchment scroll with red wax seal",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The lower gold ribbon blends into the similarly coloured parchment at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Crowned skull and bone throne",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 5,
+    "overall": 7,
+    "flaws": [
+     "At phone size the skull, upright bones and throne arms collapse into a cluster of pale shapes.",
+     "The dark crown spikes blend into the detailed green backdrop.",
+     "The chains, masonry and glowing flames compete with the central throne at phone size."
+    ]
+   }
+  ]
+ }
+}

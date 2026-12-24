@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "icon unit_ancientrootwall",
+    "better": "yes",
+    "method": "new 2D picture",
+    "second": "",
+    "steps": "Paint a more frontal wall with three broad pointed posts, dark plum horizontal logs and an oversized crimson shield with a gold rim and bright central boss. Hide the exposed log ends, simplify the pink vines into broad bands and retain only two prominent flowers, checking readability at 48 px.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

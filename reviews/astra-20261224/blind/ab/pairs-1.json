@@ -1,0 +1,55 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has distinct masonry blocks, crisp stair edges and warm highlights. B has blurry grey side walls and muddy red stonework. A still has conspicuous vertical seams and bare glowing cubes."
+   },
+   {
+    "number": 2,
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a coal bin with a shovel even at phone size. B looks like a cluster of dark balls beside a disconnected stick. A's scattered coal pieces look suspended above the ground."
+   },
+   {
+    "number": 3,
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's highlighted brick edges and deep mortar lines make the broken wall much clearer. B's dense rock texture blurs the individual bricks together. Both have flat cyan spikes that look unfinished beside the painted stone."
+   },
+   {
+    "number": 4,
+    "A": 3,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B immediately reads as a working well, with an open stone ring, visible water, suspended bucket and distinctive overlapping shingles. A has a solid paved top, a floating wooden cylinder and a blurry triangular roof."
+   },
+   {
+    "number": 5,
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a clear circular silhouette, concentric stone rings and bright crystal clusters. A looks like overlapping square slabs with irregular dark gaps and a single flat blue spike. B's central disc is comparatively plain."
+   },
+   {
+    "number": 6,
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "A has doubled white strings in profile and a huge opaque white oval obscuring the bow from the fourth angle. B preserves the open silhouette and visible blue-and-gold detailing, though small white flaps remain near the string attachments."
+   }
+  ]
+ }
+}

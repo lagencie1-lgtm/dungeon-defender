@@ -1,0 +1,9 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "one": 7,
+  "two": 9,
+  "better": 2,
+  "why": "The white square in version 1 breaks the silhouette and dominates the phone-size presentation. Version 2 sits naturally on the brown panel, with a clear chest silhouette, brilliant treasure glow and instantly readable red banner. A thin pale fringe remains beneath the loose red gem and coins."
+ }
+}

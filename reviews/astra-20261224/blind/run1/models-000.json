@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "3L1FP",
+    "seen": "Ruined stone wall with lava cracks",
+    "shape": 6,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "Dark mottled patches across the bricks obscure individual stone shapes.",
+     "The glowing cracks are thin, jagged vertical stripes with abrupt ends.",
+     "The back is almost entirely the same dark reddish brown."
+    ]
+   },
+   {
+    "code": "IBWHS",
+    "seen": "Merchant counter with golden scales",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The scales, wooden counter and rope bindings blend into similar orange-gold tones.",
+     "The pale stone blocks at both ends have soft, uneven edges and blurry shading.",
+     "At phone size the scales lose their distinct hanging pans."
+    ]
+   },
+   {
+    "code": "L5YNL",
+    "seen": "Purple stone circle with blue spike",
+    "shape": 3,
+    "paint": 4,
+    "colour": 4,
+    "read": 3,
+    "overall": 3,
+    "flaws": [
+     "The central slab overlaps the surrounding stones unevenly, leaving conspicuous triangular gaps.",
+     "A single bright blue spike sticks out of the rim with a flat, unshaded surface.",
+     "The low purple slabs merge into an indistinct patch at small size."
+    ]
+   },
+   {
+    "code": "GN8PL",
+    "seen": "Little guard with spear and shield",
+    "shape": 6,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The shield appears doubled in the rightmost view, with two offset wooden faces and gold rims.",
+     "The spear hand has swollen, fused-looking fingers in the side view.",
+     "The helmet dome has patchy, faceted shading across the back."
+    ]
+   },
+   {
+    "code": "D38E2",
+    "seen": "Thorn-wrapped wooden barricade with shield",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The red vines and pinkish wood have similar brightness and blend together at phone size.",
+     "The exposed log ends in both side views have faint, blurry concentric rings.",
+     "The small flower clusters become dark speckles in the gameplay view."
+    ]
+   },
+   {
+    "code": "GBRPI",
+    "seen": "Twisted leafless tree",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The main trunk ends in a conspicuously flat, blunt cut.",
+     "Several upper branches meet the trunk in thick, angular overlapping collars.",
+     "The broad painted bark streaks stretch along the trunk and disappear on the thin, nearly solid-colour branches."
+    ]
+   }
+  ]
+ }
+}

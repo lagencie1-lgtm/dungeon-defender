@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "67SEE",
+    "seen": "Orange-roofed archer tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "Several roof shingles merge into uneven, soft-edged folds along the lower eaves.",
+     "The arrow feathers bunch into indistinct orange clumps around the balcony.",
+     "The green vines on the rear stonework have swollen, poorly separated leaves."
+    ]
+   },
+   {
+    "code": "7TLES",
+    "seen": "Spiked wooden barricade with pink vines",
+    "shape": 7,
+    "paint": 7,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The pale logs, pointed posts and rope bindings blend together at phone size.",
+     "The pink growths around the post tops look like irregular lumps.",
+     "From either end, the overlapping rows of spikes obscure the horizontal logs."
+    ]
+   },
+   {
+    "code": "VATTB",
+    "seen": "Ice crystal magic tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The thin white rings overlap the bright central crystal and nearly disappear at phone size.",
+     "In profile, the tall side crystal obscures most of the floating orb.",
+     "The white highlights on the upper crystals wash out several facet boundaries."
+    ]
+   },
+   {
+    "code": "BGGRH",
+    "seen": "Battle drum on fortified platform",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "From the front, the right flag overlaps a drumstick and the drumhead.",
+     "The orange drum shell and timber frame merge into one broad reddish mass at phone size.",
+     "A thin gold strip hangs unevenly from the rear crossbeam."
+    ]
+   },
+   {
+    "code": "0LK4Z",
+    "seen": "Crystal minecart on short tracks",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The large cyan crystal faces are completely flat in colour beside the mottled purple shards.",
+     "The cart ends and scattered rocks have blurry, blotchy stone textures.",
+     "The dark wheels blend into the rails and are barely distinguishable beneath the cart."
+    ]
+   },
+   {
+    "code": "52XZM",
+    "seen": "Molten lava rock golem",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The large shoulder plates have broad, blurry highlights and smooth, rounded surfaces.",
+     "The glowing fingers merge into bright yellow masses, especially on the left of the front view.",
+     "The molten seams across the back have soft, smeared edges around the shoulder blades."
+    ]
+   }
+  ]
+ }
+}

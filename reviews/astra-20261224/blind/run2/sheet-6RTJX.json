@@ -1,0 +1,118 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver fire-emblem shield",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white centre emblem disappears into the pale silver boss.",
+     "The back is almost entirely pale grey, with little separation between the flame and surrounding frame.",
+     "The outer rim looks uneven and pinched in both side views."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Red and gold armoured boot",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The gold cuff has a noticeably wavy upper edge.",
+     "The leather folds above the heel blur together into a dark red patch."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Tall red flame-emblem guard",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The long rectangular silhouette makes it difficult to distinguish an arm guard from a shin guard.",
+     "The broad side panels have soft, streaky red shading.",
+     "The gold trim varies noticeably in thickness around the upper opening."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Red plated waist armour",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The upper rim dips unevenly across the front.",
+     "The small buckles, rivets and chain links crowd together along the lower edge.",
+     "The overlapping brown side plates have little tonal separation."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Short chainmail and leather guard",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The straight cylindrical silhouette gives little indication of where it is worn.",
+     "The side chainmail looks like a mass of irregular brown lumps.",
+     "The pale jewel projects beyond the red panel as a bright white sliver in both side views."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Red-plumed bronze knight helmet",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The plume breaks into ragged, angular clumps along its trailing edge.",
+     "The rear dome has a broad muddy grey-brown patch.",
+     "The lower red rim looks crumpled and uneven in the side views."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Chainmail chest armour with pauldrons",
+    "shape": 6,
+    "paint": 6,
+    "colour": 8,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The rightmost shoulder has a large see-through patch with scattered red fragments.",
+     "The opposite arm opening has a ragged dark flap hanging inside it.",
+     "The dense chainmail across the chest and skirt merges into mottled brown noise at small size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Broken dark shoulder armour",
+    "shape": 2,
+    "paint": 2,
+    "colour": 2,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "Almost the entire second view is missing, leaving thin curved strips and floating fragments.",
+     "The third view ends in an abrupt, nearly vertical cut through the armour.",
+     "The last view is almost solid dark maroon, obscuring the overlapping plates."
+    ]
+   }
+  ]
+ }
+}

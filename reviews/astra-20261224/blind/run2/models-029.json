@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "S5GDB",
+    "seen": "Crowned knight in silver-blue armour",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "Shoulder plates have jagged, uneven tips and small detached-looking fragments.",
+     "Chainmail across the torso and boots becomes a noisy grey pattern with indistinct links.",
+     "Bright white highlights obscure the shapes of the chest ornament, boot trim and sword blade."
+    ]
+   },
+   {
+    "code": "NJ0EA",
+    "seen": "Dark stone wall with glowing cracks",
+    "shape": 4,
+    "paint": 3,
+    "colour": 3,
+    "read": 5,
+    "overall": 3,
+    "flaws": [
+     "Glowing orange strips hang below both ends of the wall and appear separated from the stone in side views.",
+     "Block faces have blurry, blotchy brown textures with conspicuously repeated patterns.",
+     "The uniformly dark reddish stone makes individual blocks and battlements difficult to distinguish."
+    ]
+   },
+   {
+    "code": "NNF69",
+    "seen": "Wind-blowing wooden totem with weather vane",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The broad turquoise wind ribbon obscures much of the head in one side view.",
+     "The thin weather vane and facial features lose definition at gameplay size."
+    ]
+   },
+   {
+    "code": "9XOW3",
+    "seen": "War drum with a red flag",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The drumsticks blend into the cream drumhead at gameplay size.",
+     "The wooden support rails beneath the drum merge into the similarly coloured drum body."
+    ]
+   },
+   {
+    "code": "GYNXO",
+    "seen": "Purple crystal queen monster",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The small purple face is crowded by the surrounding crown and cheek crystals.",
+     "The overlapping purple plates around the waist and lower back merge into a dense mass.",
+     "Several shoulder crystals have near-white highlights that obscure their facets."
+    ]
+   },
+   {
+    "code": "0LK4Z",
+    "seen": "Crystal minecart on short rails",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The crystal load combines flat cyan triangular spikes with mottled pink-blue shards that appear fused together.",
+     "The cart's end panels have blurry, patchy stone-like textures and poorly defined edges.",
+     "The dark wheels, rails and sleepers blend together beneath the cart, particularly in the end views."
+    ]
+   }
+  ]
+ }
+}

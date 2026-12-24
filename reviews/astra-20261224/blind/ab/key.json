@@ -1,0 +1,126 @@
+{
+ "codes": {
+  "KUA67": "trial_well",
+  "HBL96": "keep_well",
+  "V9FSL": "trial_coal",
+  "WVEZC": "keep_coal",
+  "PWXEV": "trial_mapkit_pad_crystal",
+  "GRK9U": "mapkit_pad_crystal",
+  "TTNF9": "trial_mapkit_wall_crystal",
+  "KKW8N": "mapkit_wall_crystal",
+  "J8SQR": "trial_gear_bow_moonstone",
+  "FJSWQ": "gear_bow_moonstone",
+  "3PV3E": "trial_mapkit_stairs_magma",
+  "8ZWSM": "mapkit_stairs_magma",
+  "5XRZC": "tower_ranger_l3_scrapworks",
+  "D6W66": "tower_barricade_l1_frostfall",
+  "FCFW4": "map_magma_spires",
+  "2943Q": "tower_frost_l2_winterheart",
+  "UVZUK": "mapkit_set_forest",
+  "XEBSA": "pet_glowbug",
+  "433UT": "mapkit_flags_forest",
+  "62ZWA": "mapkit_wall_forest",
+  "3B87E": "mapkit_low_forest",
+  "LQJP6": "tower_ranger_l1_frostfall",
+  "JMDHF": "tower_ranger_l1_volleyranger",
+  "DRB9D": "keep_lantern"
+ },
+ "pairs": {
+  "0-1": [
+   "keep_well",
+   "A"
+  ],
+  "0-2": [
+   "gear_bow_moonstone",
+   "A"
+  ],
+  "0-3": [
+   "mapkit_wall_crystal",
+   "B"
+  ],
+  "0-4": [
+   "keep_coal",
+   "B"
+  ],
+  "0-5": [
+   "mapkit_stairs_magma",
+   "B"
+  ],
+  "0-6": [
+   "mapkit_pad_crystal",
+   "A"
+  ],
+  "1-1": [
+   "mapkit_stairs_magma",
+   "A"
+  ],
+  "1-2": [
+   "keep_coal",
+   "A"
+  ],
+  "1-3": [
+   "mapkit_wall_crystal",
+   "A"
+  ],
+  "1-4": [
+   "keep_well",
+   "B"
+  ],
+  "1-5": [
+   "mapkit_pad_crystal",
+   "B"
+  ],
+  "1-6": [
+   "gear_bow_moonstone",
+   "B"
+  ],
+  "2-1": [
+   "mapkit_wall_crystal",
+   "B"
+  ],
+  "2-2": [
+   "keep_coal",
+   "B"
+  ],
+  "2-3": [
+   "keep_well",
+   "A"
+  ],
+  "2-4": [
+   "mapkit_pad_crystal",
+   "A"
+  ],
+  "2-5": [
+   "gear_bow_moonstone",
+   "A"
+  ],
+  "2-6": [
+   "mapkit_stairs_magma",
+   "B"
+  ],
+  "3-1": [
+   "mapkit_pad_crystal",
+   "B"
+  ],
+  "3-2": [
+   "keep_well",
+   "B"
+  ],
+  "3-3": [
+   "mapkit_stairs_magma",
+   "A"
+  ],
+  "3-4": [
+   "mapkit_wall_crystal",
+   "A"
+  ],
+  "3-5": [
+   "gear_bow_moonstone",
+   "B"
+  ],
+  "3-6": [
+   "keep_coal",
+   "A"
+  ]
+ }
+}

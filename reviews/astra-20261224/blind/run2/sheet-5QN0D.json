@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver and blue ornate bow",
+    "shape": 5,
+    "paint": 5,
+    "colour": 7,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The rightmost view has a broad solid white panel filling the bow opening.",
+     "The bowstring appears as two uneven parallel white lines.",
+     "The gold trim around the central grip is patchy and indistinct."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Crescent-headed magic staff",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The inner edge of the crescent has jagged white lumps.",
+     "The head looks crumpled and uneven in both side views.",
+     "The gold and white details below the crescent blur together."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad silver fantasy sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade faces have streaky grey and beige patches.",
+     "The central blade groove has uneven, ragged edges.",
+     "The guard and grip look muddy brown in the first side view."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight silver longsword",
+    "shape": 7,
+    "paint": 5,
+    "colour": 6,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The blade has conspicuous blocky white and grey patches in both side views.",
+     "The long central groove has irregular, broken-looking edges.",
+     "The pale guard blends into the blade in the side views."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved silver scimitar",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has faint uneven grey streaks along its curve.",
+     "The guard's gold details become indistinct in the side views.",
+     "The pommel looks squared off and irregular in the rightmost view."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized adjustable wrench",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The upper jaw has a lumpy outer edge and uneven white highlights.",
+     "The rightmost view has a smeared blue-grey patch across the wrench head.",
+     "The adjustment screw's gold ridges are uneven and muddy at the edges."
+    ]
+   }
+  ]
+ }
+}

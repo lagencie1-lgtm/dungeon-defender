@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "LKR59",
+    "seen": "Red-roofed wooden guard tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The side and rear walls are broad expanses of dark brown with faint plank detail.",
+     "The flag looks crumpled and almost disappears from the side views.",
+     "The front shield has a soft, uneven painted rim."
+    ]
+   },
+   {
+    "code": "MGAZT",
+    "seen": "Mossy boulders with twisting red root",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The bright yellow moss has swollen, indistinct edges across the tops of the rocks.",
+     "The red root ends in a conspicuous blunt lump on the back.",
+     "The rear rock faces have large, nearly featureless purple patches."
+    ]
+   },
+   {
+    "code": "5H310",
+    "seen": "Wooden post with hanging lantern",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The massive hollow post dominates the much smaller lantern.",
+     "The wood, rope, lantern and stone base share a very similar orange-yellow palette.",
+     "The rope coils merge into a thick, uneven band on the rear."
+    ]
+   },
+   {
+    "code": "AU47Z",
+    "seen": "Molten stone golem",
+    "shape": 9,
+    "paint": 7,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The outer forearms and shoulders have broad, softly shaded patches with little painted stone detail.",
+     "The fingers merge into indistinct rocky lumps in the side views.",
+     "The rear waist forms a smooth, rounded belt beneath the angular back plates."
+    ]
+   },
+   {
+    "code": "IMNHU",
+    "seen": "Root-covered wooden barricade",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The thick twisting roots obscure most of the horizontal wall structure.",
+     "The roots and wooden posts blend together into a dense orange-brown mass at phone size.",
+     "The small tree and central shield give the squat silhouette the appearance of a shrine."
+    ]
+   },
+   {
+    "code": "9XI7N",
+    "seen": "Spiked log barricade with shield",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower horizontal log leaves a visible gap beneath the middle of the wall.",
+     "The exposed log ends on the sides have uneven, slightly distorted growth rings."
+    ]
+   }
+  ]
+ }
+}

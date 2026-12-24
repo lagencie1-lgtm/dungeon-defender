@@ -1,0 +1,55 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "A has overlapping, disconnected slabs, muddy purple stone and isolated cyan spikes. B has a clean circular silhouette, distinct concentric paving and jewel-like crystals. Its centre is slightly plain."
+   },
+   {
+    "number": 2,
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "A has a completely sealed well opening, a floating wooden cylinder and a blurry pyramidal roof. B reads immediately as a well even at phone size, with distinct shingles, masonry, water and a suspended bucket. Some roof edges look thin and jagged."
+   },
+   {
+    "number": 3,
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has clearly defined masonry, bright tread edges and stronger depth. Its exposed red sides have conspicuously repeating rock patterns, and the glowing cube looks crude. B has blurry grey side panels and dark, weakly separated steps."
+   },
+   {
+    "number": 4,
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's individually painted bricks, bright upper edges and separated rubble make the ruined wall much easier to read. The solid cyan spikes look unfinished, and some bricks protrude awkwardly. B's dark, uniformly mottled stone obscures the brickwork."
+   },
+   {
+    "number": 5,
+    "A": 3,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "A has a huge opaque white sheet covering nearly the entire fourth view and visibly doubled bowstrings. B preserves the elegant curved silhouette and blue-and-ivory detailing, although small white fragments remain near the string attachments and some highlights are blown out."
+   },
+   {
+    "number": 6,
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A's warm wooden enclosure, faceted coal and T-shaped shovel handle form a coherent, recognisable prop. The tool becomes difficult to distinguish at phone size. B looks like a handful of dark rounded balls beside a plain orange stick, with almost no painted surface detail."
+   }
+  ]
+ }
+}

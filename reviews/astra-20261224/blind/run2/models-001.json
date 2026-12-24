@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "ZO3L4",
+    "seen": "Red wooden archer watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The red roof, posts and lower braces blend together at phone size.",
+     "The small gold bow emblem on the front nearly disappears against the wooden planks.",
+     "The white sparkle on the roof is much more prominent than the bow emblem."
+    ]
+   },
+   {
+    "code": "VHYUD",
+    "seen": "Wooden ship with striped sails",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The two sails overlap heavily in the end views, obscuring the smaller mast.",
+     "The orange deck, railings and gold trim merge into a bright band along the hull.",
+     "The large sail has a conspicuous rectangular tan patch with rough edges."
+    ]
+   },
+   {
+    "code": "PE9O4",
+    "seen": "Round stone watchtower with green pennant",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The green pennant turns almost edge-on in the first view and looks like a short folded leaf.",
+     "The outward-projecting roof shingles create a slightly uneven lower rim."
+    ]
+   },
+   {
+    "code": "YENPW",
+    "seen": "Gold-trimmed mounted crossbow",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the gold arrowhead overlaps the central bow assembly and obscures its shape.",
+     "At phone size the dark bow and its gold bindings collapse into a small curved bar.",
+     "The repeated red tufts and shield ornaments crowd the base."
+    ]
+   },
+   {
+    "code": "66ZWJ",
+    "seen": "Twin crossbows on a fortified turret",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The two crossbows overlap in both side views, forming a tangled mass of wood, rope and bolts.",
+     "The weapons, parapet and lower wall share nearly identical orange-brown tones, especially at phone size.",
+     "Irregular patches, gears, nailed boards and stained banners make the lower wall look cluttered and dirty."
+    ]
+   },
+   {
+    "code": "GAB4V",
+    "seen": "Wooden post with glowing lantern",
+    "shape": 4,
+    "paint": 4,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The lantern visibly floats below the horizontal wooden arm with a gap between them.",
+     "The intensely yellow glow erases nearly all detail inside the lantern.",
+     "The long wooden post has conspicuous repeated dark horizontal bands from top to bottom."
+    ]
+   }
+  ]
+ }
+}

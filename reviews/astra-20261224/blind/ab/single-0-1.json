@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "433UT",
+    "seen": "Four stone paving slabs",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "Wide grass-filled gaps divide the paving into four disconnected rectangles.",
+     "Dark mortar lines and stone edges look blurry and smeared across the tops.",
+     "The thin exposed sides have uneven, chipped-looking edges and abrupt texture cutoffs."
+    ]
+   },
+   {
+    "code": "8ZWSM",
+    "seen": "Stone staircase with glowing torch",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The broad reddish side faces have blurry, enlarged rock patterns that break abruptly at vertical joints.",
+     "The grey stepped parapet looks like a row of separate rectangular pillars.",
+     "The torch is a bright featureless yellow cube on a thick brown block."
+    ]
+   },
+   {
+    "code": "FCFW4",
+    "seen": "Cluster of volcanic rock pillars",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "Several smaller rocks around the base merge into an indistinct lumpy mass.",
+     "The tallest pillar has broad, soft red patches with little surface definition.",
+     "A few pale streaks on the lower right rocks look smeared."
+    ]
+   },
+   {
+    "code": "XEBSA",
+    "seen": "Cute glowing winged firefly",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The large glowing abdomen has broad washed-out yellow areas in the rear view.",
+     "The antenna tips overlap into a single hooked shape in the rightmost view.",
+     "At phone size the legs and chest feathers blend into a small brown cluster."
+    ]
+   },
+   {
+    "code": "D6W66",
+    "seen": "Snowy Christmas log barricade",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The end views are crowded with overlapping pointed posts, ropes and exposed log ends.",
+     "The small presents beneath the rails appear detached from the barricade.",
+     "At phone size the garland ornaments and painted rail trim merge into thin speckled bands."
+    ]
+   },
+   {
+    "code": "KKW8N",
+    "seen": "Ruined purple crystal stone wall",
+    "shape": 6,
+    "paint": 5,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The cyan spikes are flat, nearly featureless triangles beside the mottled pink crystals.",
+     "The purple stone faces have repetitive dark creases and little tonal separation between courses.",
+     "Small angular fragments along the bottom edge blend into a ragged, indistinct strip."
+    ]
+   }
+  ]
+ }
+}

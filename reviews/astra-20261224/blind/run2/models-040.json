@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "DHZOO",
+    "seen": "Mechanical wooden crossbow tower",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The front bow curls into a thick tangled loop that obscures the bolt.",
+     "The rear firing mechanism is a cluster of indistinct orange lumps.",
+     "The bow, stock and supports share nearly the same bright orange colour and merge at phone size."
+    ]
+   },
+   {
+    "code": "PD98S",
+    "seen": "Snowy Christmas lightning rune tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The lightning glyph is thin and faint against the pale stone at phone size.",
+     "The rear has a large blank expanse of faceted peach stone.",
+     "The uneven snow caps merge with the tops of the striped supports, obscuring their shapes."
+    ]
+   },
+   {
+    "code": "3Z23W",
+    "seen": "Wooden ballista on a timber stand",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "From the front, the central rope binding and bow partly obscure the arrowhead.",
+     "The white stone rim has several overbright patches where the block edges disappear."
+    ]
+   },
+   {
+    "code": "DNR6O",
+    "seen": "Living tree and log barricade",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The twisting trunks, stakes and spreading roots overlap into a crowded brown mass.",
+     "The central cog and round orange boss blend into the surrounding wood.",
+     "At phone size the tall tree crown and compact body resemble a creature or building more than a wall."
+    ]
+   },
+   {
+    "code": "SY7RC",
+    "seen": "Rope-bound wooden spike barricade",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The orange horizontal logs and upright stakes blend together between the rope bands.",
+     "The small grey cog shapes and metal patches become indistinct specks at phone size."
+    ]
+   },
+   {
+    "code": "M8ST9",
+    "seen": "Low stone platform with glowing braziers",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The long wall faces have a repetitive mottled rock pattern with conspicuous vertical seams.",
+     "The broad grey floor appears blurry and flat, with dark straight gaps visible from the back.",
+     "The dark reddish masonry loses most of its definition beneath the intensely glowing orange corner lights."
+    ]
+   }
+  ]
+ }
+}

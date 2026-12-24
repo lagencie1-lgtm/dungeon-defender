@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden sun-decorated bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bowstring appears as two uneven parallel white lines in the front view.",
+     "The narrow side views have irregular, blocky transitions around the gold fittings.",
+     "The pale upper limb has a broad, nearly featureless white highlight."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Golden sun staff with white orb",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The white orb has distracting bright white blotches on its upper left.",
+     "The twisted wooden shaft has uneven, smeared dark streaks.",
+     "The gold prongs and sun rays merge into a crowded orange mass in the side views."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad sun-emblem sword",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade faces have cloudy pink and grey patches with indistinct edges.",
+     "The central blade groove ends in an uneven bright white strip above the guard.",
+     "The side views show jagged gold protrusions around the guard."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight sword with golden guard",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade has uneven pink-grey streaks along both outer bevels.",
+     "The bright central groove has a ragged lower edge near the guard.",
+     "The guard's central fitting looks lumpy and indistinct from the sides."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved golden sun dagger",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "Bright white blobs protrude above the guard in the front and side views.",
+     "The curved blade has broad, blurry peach and grey bands.",
+     "The small gold spikes around the central jewel overlap into an indistinct cluster."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden open-jawed wrench",
+    "shape": 5,
+    "paint": 6,
+    "colour": 6,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The two oversized, uneven jaws give the head a strong wrench silhouette.",
+     "Small bright white blobs stick out from the inner faces of the jaws.",
+     "The head collapses into a thick, irregular orange slab in the side views."
+    ]
+   }
+  ]
+ }
+}

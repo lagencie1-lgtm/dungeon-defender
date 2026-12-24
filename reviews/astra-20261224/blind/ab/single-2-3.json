@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "433UT",
+    "seen": "Four stone paving slabs",
+    "shape": 5,
+    "paint": 4,
+    "colour": 6,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The four slabs have conspicuous straight square boundaries and uneven gaps between them.",
+     "The painted stone joints are blurry and stretched across the upper faces.",
+     "The thin exposed edges have abrupt dark streaks and chopped-off stone patterns."
+    ]
+   },
+   {
+    "code": "62ZWA",
+    "seen": "Ruined stone wall with moss",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The moss along the broken top looks like separate rounded green lumps, particularly at the tall end.",
+     "The middle courses have muddy brown shading that obscures individual stone faces.",
+     "Several fallen blocks along the front have conspicuous pale streaks across their edges."
+    ]
+   },
+   {
+    "code": "5XRZC",
+    "seen": "Round wooden tower with gears",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The circular roof ornaments have distorted, indented centres and uneven rims.",
+     "The rear staircase ends directly against a blank wooden wall.",
+     "At phone size the gears, metal plates and orange ornaments merge into the wooden body, leaving the tower's function unclear."
+    ]
+   },
+   {
+    "code": "JMDHF",
+    "seen": "Wooden archer watchtower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The roof tiles and supporting timbers share nearly the same saturated orange colour.",
+     "The bow and arrows on the front are thin and difficult to distinguish at phone size.",
+     "The arrow bundles beside the lower supports have ragged, fused-looking tips."
+    ]
+   },
+   {
+    "code": "TTNF9",
+    "seen": "Ruined purple wall with crystals",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The cyan spikes along the top are flat, featureless triangles beside the shaded purple crystals.",
+     "The central break in the front has a deep rectangular notch with an abruptly projecting brick.",
+     "The lower courses and scattered rubble blend together in nearly identical dark purple tones."
+    ]
+   },
+   {
+    "code": "V9FSL",
+    "seen": "Wooden coal bin with shovel",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 4,
+    "overall": 6,
+    "flaws": [
+     "At phone size the bin is tiny beside the hero and the contents become an indistinct dark patch.",
+     "The coal pieces look like repeated rounded balls with angular white highlights.",
+     "The shovel blade is almost entirely concealed, leaving a prominent orange T-shaped stick."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "3QWJ0",
+    "seen": "Baby purple dragon with golden horns",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The tail looks thick and cream-coloured from behind but thin and purple from the front.",
+     "The horns, ears and cheek spikes overlap into a crowded silhouette in profile.",
+     "At phone size the face disappears and the wings blend into the body."
+    ]
+   },
+   {
+    "code": "MWPQD",
+    "seen": "Twin crossbow defence tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The two crossbows overlap into a confusing stack of red bolts and gold bars in profile.",
+     "The rear faces of the crossbows look blunt and lack definition.",
+     "The small gold rivets blur into uneven spots around the dark base."
+    ]
+   },
+   {
+    "code": "Y31K6",
+    "seen": "Wooden watchtower with a tiled roof",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The roof tiles have swollen, irregular edges that merge together around the eaves.",
+     "The rear staircase ends abruptly against a solid wooden wall.",
+     "The orange roof, posts and walls run together at phone size, with no distinct weapon visible."
+    ]
+   },
+   {
+    "code": "SY7RC",
+    "seen": "Rope-bound wooden spike barricade",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The horizontal logs and upright stakes are nearly the same bright orange.",
+     "The rope coils merge into thick uneven bands around several posts.",
+     "The small metal fittings look like indistinct brown spots at phone size."
+    ]
+   },
+   {
+    "code": "Y8ELN",
+    "seen": "Circular arrangement of stone paving slabs",
+    "shape": 4,
+    "paint": 3,
+    "colour": 3,
+    "read": 3,
+    "overall": 3,
+    "flaws": [
+     "The outer slabs overlap unevenly and leave large triangular gaps around the centre.",
+     "The stone surfaces have blurry, streaky grey-brown mottling with little edge definition.",
+     "The shallow slab edges nearly disappear against the ground."
+    ]
+   },
+   {
+    "code": "GYNXO",
+    "seen": "Purple crystal golem with icy spikes",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The lower body forms a continuous bell-shaped skirt with barely visible feet.",
+     "The magenta forearms, hands and fingers merge into rounded lumps in profile.",
+     "The small face is crowded between the heavy brow and the crystal-covered shoulders."
+    ]
+   }
+  ]
+ }
+}

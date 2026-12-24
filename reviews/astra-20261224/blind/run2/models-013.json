@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "D2UCX",
+    "seen": "Purple banner with three crystal diamonds",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The silver cloth edging has angular kinks and uneven thickness near the bottom corners.",
+     "The wooden upright has conspicuous bright orange diagonal streaks.",
+     "The silver fittings and tassels have grainy, nearly white highlights that obscure their forms."
+    ]
+   },
+   {
+    "code": "NBW4H",
+    "seen": "Fluffy kitten wearing a leafy cape",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "At phone size the forehead flower, eyes and muzzle merge into a small mottled patch.",
+     "The pale tail tip and rear ear have blown-out highlights that hide the fur detail.",
+     "From behind, the overlapping yellow leaves obscure much of the kitten's body."
+    ]
+   },
+   {
+    "code": "54MLG",
+    "seen": "Purple stone wall with overhanging ledge",
+    "shape": 4,
+    "paint": 4,
+    "colour": 3,
+    "read": 4,
+    "overall": 4,
+    "flaws": [
+     "A bright cyan triangular spike sticks through the top slabs.",
+     "The side views reveal a large unsupported overhang on a thin vertical wall.",
+     "The top, front and sides share nearly identical purple values and repetitive stone patterns."
+    ]
+   },
+   {
+    "code": "BGGRH",
+    "seen": "War drum tower with red flags",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "In the front view the right flag overlaps the drumsticks, obscuring their outlines.",
+     "The red flags blend into the reddish wooden posts at phone size.",
+     "The small gold studs and bands merge into bright horizontal stripes in the gameplay view."
+    ]
+   },
+   {
+    "code": "GYKFD",
+    "seen": "Wooden bridge with stone parapets",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The wooden deck has unusually flat, uniform planks with little visible grain.",
+     "The stone parapets show conspicuously repeated rectangular masonry patterns.",
+     "The deck ends sit flush with the ground, making the bridge resemble a fenced platform."
+    ]
+   },
+   {
+    "code": "DZG6H",
+    "seen": "Hanging beehives with giant bees",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "From the post side, the upright almost completely hides both hives.",
+     "The bees' orange bodies blend into the similarly coloured hive ridges.",
+     "At phone size the smaller hive and its bee merge into a single irregular cluster."
+    ]
+   }
+  ]
+ }
+}

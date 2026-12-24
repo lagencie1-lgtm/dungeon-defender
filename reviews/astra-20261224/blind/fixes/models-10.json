@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "tree_dead",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Split the blunt trunk tip into two uneven broken spurs, blend branch collars, remove crossing needles and cut the root skirt into distinct tapered roots. Repaint bark with shorter irregular grooves that follow each fork and root.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "tree_oak_b",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Thicken and round the exposed roots, then reshape and interlock canopy clumps to close dark gaps while preserving the broad silhouette. Paint grouped leaf shapes across clump boundaries and redirect bark grain along the roots.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "tree_oak_c",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Break the horizontal tiers by vertically stretching, offsetting and merging selected foliage clumps, then shorten and round the root spikes. Repaint the crown with asymmetric leaf groups, a shared light direction and softer transitions between clusters.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "worn Brambleguard",
+    "better": "yes",
+    "method": "repaint",
+    "second": "",
+    "steps": "Separate the emerald hood and cloth from lighter bronze plates, lift the black shoulders and reserve bright gold for the face frame and chest emblem. Replace tangled leg ornament with broad dark panels and one bold leaf motif per greave and forearm.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "worn Cinderforge",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Paint dark iron underlayers, distinct copper plates and restrained orange accents around the visor and chest, simplifying thigh straps and removing the shoulder smear. Seat the pendant against the breastplate and fit a rounded inner shoulder plate beneath each pauldron without restricting arm movement.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "worn Lanternwood",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Keep the luminous gold hood, introduce a deep teal tunic and dark leather trousers, and give the shoulders broad painted bevels with restrained gold edging. Pull the pendant flush against the chest and reduce the forearm guards' diameter and length to reveal the waist.",
+    "expected": 7.5,
+    "effort": "L"
+   }
+  ]
+ }
+}

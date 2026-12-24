@@ -1,0 +1,9 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "one": 8,
+  "two": 5,
+  "better": 1,
+  "why": "Version 1 has a clean, instantly recognisable silhouette and a strong golden glow against the brown panel. Version 2 has a conspicuous white square around the chest at both sizes, making it look pasted on. Both have slightly crowded treasure details at phone size."
+ }
+}

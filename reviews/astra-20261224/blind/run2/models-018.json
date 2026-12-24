@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "24FZO",
+    "seen": "Ice crystal tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Several smaller crystals merge into an indistinct mass around the central spike.",
+     "White highlights erase facet detail on the crystal tips and icy rim.",
+     "The front snowflake nearly disappears against the pale banner at phone size."
+    ]
+   },
+   {
+    "code": "1RAV4",
+    "seen": "Christmas cannon",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The barrel interior is a blurry swirl of orange, yellow and purple.",
+     "The rear snow patch forms a large irregular blob over the rounded breech.",
+     "The striped supports, garlands and presents merge into a busy red-and-gold band at phone size."
+    ]
+   },
+   {
+    "code": "LZKVB",
+    "seen": "Lightning tower with purple orb",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "Both orange rings cut across the front lightning emblem.",
+     "The orb has cloudy, indistinct patches across its surface.",
+     "From either side, the two orb supports overlap into a single upright spike."
+    ]
+   },
+   {
+    "code": "TS7LP",
+    "seen": "Pale banner with gold hexagon",
+    "shape": 5,
+    "paint": 3,
+    "colour": 5,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The cloth is a rigid rectangular slab with a conspicuous thick side edge.",
+     "The gold emblem and bottom trim have coarse, blotchy textures.",
+     "The broad cloth surface has repetitive blurry diagonal ripples across both faces."
+    ]
+   },
+   {
+    "code": "Y5EIY",
+    "seen": "Christmas lightning tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The striped orb supports overlap into a single candy-striped spike in profile.",
+     "The small gifts and coloured ornaments become indistinct specks at phone size.",
+     "The snow around the middle ledge forms uneven bulbous clumps."
+    ]
+   },
+   {
+    "code": "TN58W",
+    "seen": "Wooden crate",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The vertical plank faces have blurry, streaked grain.",
+     "The dark corner posts show conspicuous horizontal texture bands.",
+     "The bright orange lid loses most of its plank detail at phone size."
+    ]
+   }
+  ]
+ }
+}

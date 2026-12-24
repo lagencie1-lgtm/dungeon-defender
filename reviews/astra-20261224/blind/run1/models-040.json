@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "JDMZ5",
+    "seen": "Stone-based wooden trebuchet tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The throwing arm disappears behind the central supports in the side views.",
+     "The orange wood and gold fittings blend together at phone size.",
+     "The stones in the rear ammunition pile have soft, indistinct boundaries."
+    ]
+   },
+   {
+    "code": "Y072N",
+    "seen": "Little fox with a flaming tail",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The back of the head has broad, blurry patches of orange fur.",
+     "The cream tail tip blends into the bright yellow highlights.",
+     "The facial expression is almost entirely lost at phone size."
+    ]
+   },
+   {
+    "code": "LY17H",
+    "seen": "Wooden camp gate and campfire",
+    "shape": 5,
+    "paint": 3,
+    "colour": 5,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The upright logs have conspicuously repetitive, stretched bark textures.",
+     "The pale bindings look like flat, angular strips with almost no painted shading.",
+     "The campfire is a tiny orange lump surrounded by grey stones, with no distinct flame silhouette."
+    ]
+   },
+   {
+    "code": "4YT35",
+    "seen": "Goblin king with a spiked club",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white cape trim has conspicuous muddy brown blotches, especially across the back.",
+     "The club spikes have uneven, bulbous bases.",
+     "The crown points and yellow-green forehead merge in the front view."
+    ]
+   },
+   {
+    "code": "6GY7H",
+    "seen": "Spiked wooden barricade with shield",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The forward-facing spikes are largely hidden behind the wall from the shield side.",
+     "The small rivets and wood grain create a noisy surface at phone size.",
+     "The central shield and surrounding timber share very similar orange-brown tones."
+    ]
+   },
+   {
+    "code": "6JJC1",
+    "seen": "Golden crystal tower with twin horns",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The crystal and its gold mounting ring blend together near the base.",
+     "The rear stonework has soft, blurry mortar lines.",
+     "The two horns overlap almost completely in the side views."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Baby phoenix with flaming tail",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping orange tail flames and right wing merge at phone size.",
+     "The tiny feet nearly disappear against the brown background."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Smiling green slime",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower edges of the eyes blend into the surrounding yellow-green highlights at phone size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Rainbow-maned baby unicorn",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The rear legs partially merge beneath the body at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Moss-covered stone puppy",
+    "shape": 8,
+    "paint": 9,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping stone plates on the legs become a jumble of grey shapes at phone size.",
+     "The brown collar and gold pendant lose separation against the shaded chest.",
+     "The tail blends into the left hindquarters."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Purple baby dragon",
+    "shape": 8,
+    "paint": 9,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The dark purple horns, head spikes and wings crowd together at phone size.",
+     "The curled tail merges with the left wing and hind leg.",
+     "The bright wing sparkles compete with the eyes for attention."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Green-spotted egg in a nest",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The overlapping straw strips along the bottom of the nest become an indistinct brown band at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Rolled parchment with wax seal",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": []
+   },
+   {
+    "number": 8,
+    "seen": "Skull throne in haunted dungeon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 5,
+    "overall": 7,
+    "flaws": [
+     "The skull and upright bones merge into the green archway at phone size.",
+     "The black crown becomes an indistinct dark patch above the red cloth.",
+     "The chains, flames and foreground masonry crowd the tiny image, obscuring the throne silhouette."
+    ]
+   }
+  ]
+ }
+}

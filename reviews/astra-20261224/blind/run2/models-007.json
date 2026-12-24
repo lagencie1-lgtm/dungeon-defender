@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "KUPT3",
+    "seen": "Burning red stone brazier",
+    "shape": 7,
+    "paint": 6,
+    "colour": 5,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The red body, metal bands and burning coals blend into one mass of orange-red.",
+     "The bowl rim and shoulder trim have uneven, swollen edges.",
+     "The rear red panel has broad, blurry streaks of darker paint."
+    ]
+   },
+   {
+    "code": "FYKAJ",
+    "seen": "Lightning tower with blue orb",
+    "shape": 8,
+    "paint": 7,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The gold hoops cross and obscure the lightning emblem on the sides and back.",
+     "The blue orb has cloudy, indistinct dark patches, especially on the right side.",
+     "The grass around the foundation breaks into tiny, jagged yellow-green flecks."
+    ]
+   },
+   {
+    "code": "CXMHW",
+    "seen": "Ice crystal tower",
+    "shape": 7,
+    "paint": 6,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "From both sides the ice shards overlap into a crowded, irregular spike that hides the central crystal.",
+     "The copper bowl has conspicuous muddy brown patches across its front and back.",
+     "The ropes, rivets, gears and wood grain on the lower body merge into visual clutter at phone size."
+    ]
+   },
+   {
+    "code": "ZH1B1",
+    "seen": "Green hooded archer",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The bow is extremely thin and nearly disappears against the forearm in profile.",
+     "The arrow feathers bunch together into an indistinct cream-colored cluster.",
+     "The back and sides of the hood have soft, blotchy dark-green shading."
+    ]
+   },
+   {
+    "code": "PQ8GP",
+    "seen": "Circular stone portal",
+    "shape": 6,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The ring and platform are covered in repetitive, grainy stone patterns with little painted definition.",
+     "The tiny purple markings barely stand out against the gray-brown masonry and are absent from the back.",
+     "In profile the ring becomes a thin upright strip of blocks with almost no recognizable portal silhouette."
+    ]
+   },
+   {
+    "code": "QABU5",
+    "seen": "Barrel catapult with spiked fruit",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "At phone size the loaded scoop resembles a bowl of foliage more than a weapon.",
+     "The overlapping green projectiles and curling stems merge into a single knobbly mass.",
+     "From behind the broad scoop hides most of the throwing mechanism."
+    ]
+   }
+  ]
+ }
+}

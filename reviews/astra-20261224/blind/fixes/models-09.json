@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "tower_barricade_root",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a low, wide span of horizontal logs between stout end posts, with two sweeping tapered roots framing the outer thirds and a small shield. Replace the treetop with a broken strip of broad green leaf clusters and paint the bark in clean, grouped values.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "tower_barricade_root_ancientrootwall",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Reuse the rebuilt root barricade proportions, with shorter red posts, two ivory root arches and an uninterrupted band of visible red logs. Paint broad blush blossom clusters along the top and give the exposed log ends warm shaded rims.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "tower_barricade_root_ironoakwall",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "grade",
+    "steps": "Remove the little tree and inner root coils, widen the horizontal log span and retain one substantial root at each end. Darken the recessed timber, shift the roots toward cooler chestnut and lift the shield to bright yellow gold.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "tower_barricade_root_scrapworks",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Adapt the wide root barricade frame with two rough timber uprights, exposed horizontal planks and a single root brace at each end. Replace the tree and scattered scraps with one broad striped metal reinforcement and a dark steel cog around a bright copper hub.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "tower_frost_l1_winterheart",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the thin shard with an upright, thick faceted crystal that holds its width from every angle, and simplify the snowy rim into three or four smooth overhangs. Paint saturated rose-violet crystal facets above a cool shadowed crown and enlarge the white snowflake on a deep raspberry banner.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "tower_storm_l1_scrapworks",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a squat bolted generator with a raised ceramic insulator and two oversized copper electrodes framing a bright violet spark gap. Group the orange armour into broad plates over a dark steel chassis, retaining the lightning emblem and removing most small fittings and foliage.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

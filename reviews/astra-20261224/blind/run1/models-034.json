@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "AYM65",
+    "seen": "Blue crystal merchant stall",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The jars have plain opaque blue backs with almost no painted detail.",
+     "The canopy stripes have blurry, uneven shading along the roof slopes.",
+     "The front banner has a blank cream centre and an uneven blue border."
+    ]
+   },
+   {
+    "code": "3TC9U",
+    "seen": "Dark stone arch with glowing runes",
+    "shape": 6,
+    "paint": 3,
+    "colour": 3,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The glowing yellow marks hang in thin disconnected streaks beneath the arch.",
+     "The stone faces have a muddy, repetitive mottled texture that obscures individual blocks.",
+     "The reddish brown pillars, arch and trim have very little tonal separation."
+    ]
+   },
+   {
+    "code": "4WUUJ",
+    "seen": "Snow-covered Christmas mortar",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The ammunition in the rear hopper merges into an irregular brown and white mass.",
+     "The snow, garlands and presents around the base become a busy fringe at phone size.",
+     "The bright muzzle interior makes the barrel opening look shallow."
+    ]
+   },
+   {
+    "code": "AU47Z",
+    "seen": "Molten rock golem",
+    "shape": 9,
+    "paint": 7,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The large outer forearms and shoulder rocks have broad, blurry patches of shading.",
+     "The rear waist forms a smooth dark band with little rock definition."
+    ]
+   },
+   {
+    "code": "GG81L",
+    "seen": "Red and gold mortar",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The glowing orange muzzle interior reads as a nearly solid surface from the front.",
+     "The small gold crest on the upper muzzle rim has indistinct edges."
+    ]
+   },
+   {
+    "code": "K20DL",
+    "seen": "Snow-covered Christmas ballista",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "From the front, the arrowhead overlaps the central bow assembly and nearly disappears at phone size.",
+     "The heavy white snow patches break up the outline of the bow arms.",
+     "The red ribbons, striped supports and presents merge into a dense cluster around the lower frame."
+    ]
+   }
+  ]
+ }
+}

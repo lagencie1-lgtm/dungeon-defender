@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "8F1L3",
+    "seen": "Blue banner with silver diamond",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The silver cloth edging has jagged, broken-looking strips, especially along the back right edge.",
+     "The side views show several uneven, overlapping layers of cloth and trim.",
+     "The wooden post has intensely orange, streaky highlights that overpower its grain."
+    ]
+   },
+   {
+    "code": "PKZKV",
+    "seen": "Floating purple sorceress with crystal crown",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The hair, crown, shoulders and gown merge into similar purple values from behind.",
+     "The lower gown fades into nearly white patches with little visible painted detail.",
+     "The large curls across the back form a soft, indistinct mass."
+    ]
+   },
+   {
+    "code": "NO95E",
+    "seen": "Purple stone arch with crystals",
+    "shape": 6,
+    "paint": 5,
+    "colour": 4,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The masonry across the pillars and arch is uniformly dark purple, with weak separation between blocks.",
+     "The stone surfaces have a repetitive, blurry mottled texture.",
+     "The crystals on top appear as thin, uneven spikes, with tiny fragments barely visible against the stone."
+    ]
+   },
+   {
+    "code": "H0HF2",
+    "seen": "Snowy Christmas tree barricade",
+    "shape": 7,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The central round ornament and tree canopy make the front resemble a little decorated house more than a wall.",
+     "The twisting trunks and numerous pointed roots crowd the lower silhouette.",
+     "At phone size, the gifts, garland and wooden details merge into a busy orange cluster."
+    ]
+   },
+   {
+    "code": "EI9XT",
+    "seen": "Red barricade wrapped in pale roots",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The thick pale roots overlap into tangled shapes across much of the wall face.",
+     "The pink tree canopy and blossom clusters blend into the red structure at phone size.",
+     "The circular centrepiece and pointed side towers give the front the appearance of a closed gate or small building."
+    ]
+   },
+   {
+    "code": "8H5JO",
+    "seen": "Cluster of red and purple mushrooms",
+    "shape": 4,
+    "paint": 2,
+    "colour": 5,
+    "read": 6,
+    "overall": 3,
+    "flaws": [
+     "The caps look like flattened, faceted balls with a pronounced horizontal ridge.",
+     "The stems are straight, angular cream-coloured rods with abrupt joins beneath the caps.",
+     "The caps and stems have almost no visible painted surface detail, only broad lighting gradients."
+    ]
+   }
+  ]
+ }
+}

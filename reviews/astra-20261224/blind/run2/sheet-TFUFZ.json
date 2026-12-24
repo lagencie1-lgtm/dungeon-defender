@@ -1,0 +1,110 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Volcanic forge with anvil and hammer",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The hammer head merges with the dark rocks beneath it at phone size.",
+     "The bright furnace, lava streams and glowing anvil compete for attention."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "War camp with horned helmet",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The helmet's dark face opening blends into the wooden post beneath it.",
+     "The red banner and tents merge into a busy mass at phone size.",
+     "The foreground stakes crowd the bottom corners."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Purple crystal throne in cavern",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The purple seat nearly disappears against the central crystal at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Giant nest on stormy mountain",
+    "shape": 7,
+    "paint": 8,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The crossed brown branches become an indistinct patch at phone size.",
+     "The curved stone prongs blend into the surrounding mountain peaks.",
+     "The bright lightning is more conspicuous than the nest."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Glowing hexagonal honeycomb pattern",
+    "shape": 9,
+    "paint": 6,
+    "colour": 5,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The hexagon interiors have cloudy, smeared grey patches.",
+     "The broad white glow washes out the edges and intersections."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "White cape with golden clasp",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The lower folds have soft, blurry shading compared with the collar.",
+     "The gold clasp and its decoration become an indistinct brown speck at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Open treasure chest overflowing with gems",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The overlapping gems along the bottom edge merge into a cyan strip at phone size."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Three sparkling blue gems",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The two lower gems meet in a cramped dark point beneath the central gem."
+    ]
+   }
+  ]
+ }
+}

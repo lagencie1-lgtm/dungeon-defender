@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "8RGNB",
+    "seen": "Stone watchtower with a thatched roof",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The stone base has a repetitive, blurry brick pattern across large uninterrupted walls.",
+     "The roof has a grainy olive texture with conspicuous directional stretching on the sloping faces.",
+     "The intensely orange platform overwhelms the dark brown railings and muted stonework."
+    ]
+   },
+   {
+    "code": "KKPW7",
+    "seen": "Blacksmith's forge with an anvil",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The red brickwork, reddish metal bands and anvil blend together, particularly from the sides.",
+     "The lower rear wall has soft, uneven brick edges and a small indistinct protrusion above the steps.",
+     "The fire and glowing hearth merge into a soft orange patch at the front."
+    ]
+   },
+   {
+    "code": "L8I8X",
+    "seen": "Mounted wooden ballista",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the bolt is almost completely hidden beneath the bow's central binding.",
+     "At phone size, the bow and support frame blend into one orange-brown shape, obscuring the firing direction.",
+     "The bright stone ring competes with the weapon for attention at gameplay scale."
+    ]
+   },
+   {
+    "code": "HFBLK",
+    "seen": "Horned undead king wielding a sword",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The crown spikes overlap the horns and skull heavily in profile.",
+     "The lower edges of the teal cape have several thin, jagged slivers, especially from behind.",
+     "The sword blade becomes extremely thin and visually uneven in the second view."
+    ]
+   },
+   {
+    "code": "RPR5Z",
+    "seen": "Snow-covered Christmas triple cannon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The upper cannon muzzle has an irregular opening partly obscured by snow.",
+     "The garland, presents, striped pillars and glowing windows merge into a busy band at phone size.",
+     "The two lower barrel interiors are so bright and shallow-looking that their depth is difficult to see."
+    ]
+   },
+   {
+    "code": "TBKET",
+    "seen": "Ruined stone column with moss",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The moss forms glossy, rounded green lumps with blurry mottled surfaces.",
+     "The shaft has conspicuous bright horizontal seams between its stacked stone sections.",
+     "The fallen cylindrical stone has a flat, smeared end face with little visible definition."
+    ]
+   }
+  ]
+ }
+}

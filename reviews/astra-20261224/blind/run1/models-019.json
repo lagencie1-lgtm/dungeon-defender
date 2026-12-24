@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "BQRLD",
+    "seen": "Glowing copper mortar on wooden mount",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Both barrel sides have cloudy grey-brown patches across the copper.",
+     "The tiny gears and dark mounting plates lose their edges against the barrel.",
+     "The wooden supports and copper barrel merge into one orange mass at phone size."
+    ]
+   },
+   {
+    "code": "QMMN1",
+    "seen": "Copper cannon with glowing ammunition hopper",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The ammunition hopper overlaps the muzzle in the front silhouette.",
+     "The dark ammunition lumps merge together across the top of the hopper.",
+     "The ropes, rivets and metal patches become a busy brown strip around the middle at phone size."
+    ]
+   },
+   {
+    "code": "4OFCS",
+    "seen": "Broad leafy tree with exposed roots",
+    "shape": 5,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 5,
+    "flaws": [
+     "The roots terminate in conspicuously flat, sharp triangular points, especially in the side views.",
+     "The canopy consists of overlapping rounded lumps with conspicuous dark gaps underneath.",
+     "The leaf patterns smear into broad yellow-green streaks across the outer canopy lobes."
+    ]
+   },
+   {
+    "code": "QABU5",
+    "seen": "Wooden catapult loaded with spiky fruit",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The throwing cup reads as a bowl of greenery at phone size.",
+     "The green projectiles overlap into a single tangled cluster in the front view.",
+     "The rear view hides nearly the entire throwing mechanism behind the cup and upright."
+    ]
+   },
+   {
+    "code": "BKH5M",
+    "seen": "Magical lantern tower with lightning runes",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The lightning symbols become indistinct lavender dots at phone size.",
+     "The pale swirl inside the green glass has soft, low-contrast edges.",
+     "The rune stones overlap awkwardly in both side views, with narrow stone edges projecting above the ring."
+    ]
+   },
+   {
+    "code": "R4BMS",
+    "seen": "Red-roofed guard tower with shield",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The flag collapses into a narrow red sliver in the first side view.",
+     "The small spearheads and shield on the side wall become indistinct at phone size."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "YENPW",
+    "seen": "Gold-trimmed mounted crossbow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The front-facing arrowhead overlaps the bow and nearly disappears at phone size.",
+     "The gold bindings around the bow ends are uneven and bunch together.",
+     "The red foliage, pennants and gold studs crowd the narrow base."
+    ]
+   },
+   {
+    "code": "YK9F5",
+    "seen": "Cluster of colourful spotted mushrooms",
+    "shape": 7,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The large red cap has cloudy, blotchy patches, especially across the back.",
+     "The cream spots have uneven polygonal edges and smeared shading.",
+     "The moss and brown roots merge into a lumpy mass around the stems."
+    ]
+   },
+   {
+    "code": "2TLNM",
+    "seen": "Wooden watchtower with tiled roof",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof tiles and timber frame are very similar shades of orange-brown.",
+     "The ladder blends into the braces behind it at phone size."
+    ]
+   },
+   {
+    "code": "7RPCB",
+    "seen": "Roofed noticeboard with hanging lantern",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The parchment sheets are completely blank on both faces.",
+     "Several yellow roof tiles have wavy, lumped edges and nearly white highlights.",
+     "The lantern hanger and chain merge into an indistinct knot in the side view."
+    ]
+   },
+   {
+    "code": "MBJBL",
+    "seen": "Triple-barrel cannon on furnace base",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The barrel interiors are bright orange and shallow-looking, with little visible depth.",
+     "The barrels, fittings and furnace share a narrow range of copper-orange tones.",
+     "The rear chimney overlaps the upper barrel in the front view."
+    ]
+   },
+   {
+    "code": "AY6JQ",
+    "seen": "Lightning rune stone with wooden supports",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The thin lavender lightning mark fades into the pale stone at phone size.",
+     "The back and one side show only an unmarked rock and wooden supports.",
+     "The upper stone has broad, uneven pale patches with little definition between facets."
+    ]
+   }
+  ]
+ }
+}

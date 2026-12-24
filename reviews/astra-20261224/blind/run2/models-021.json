@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "J0FCT",
+    "seen": "Lightning rune stone with wooden braces",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The lightning emblem nearly disappears in both side views.",
+     "The back has a large, abruptly raised purple slab with a dark diagonal crease.",
+     "The small gold markings on the lower back look like scattered scratches."
+    ]
+   },
+   {
+    "code": "PULYH",
+    "seen": "Floating purple hooded ghost",
+    "shape": 7,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The side of the hood has a conspicuous angular hole with a pale interior and dark rim.",
+     "The back of the hood and robe have broad, blurry purple shading with little fabric definition.",
+     "The torn lower hem has thin, jagged slivers and unevenly shaped holes."
+    ]
+   },
+   {
+    "code": "8H5JO",
+    "seen": "Red and purple mushroom cluster",
+    "shape": 5,
+    "paint": 3,
+    "colour": 6,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The caps look like flattened faceted balls with almost no underside definition.",
+     "The uniformly straight, pale stems resemble cut sticks.",
+     "The caps have smooth bright highlights but almost no painted surface detail."
+    ]
+   },
+   {
+    "code": "656CD",
+    "seen": "Blue crystal in a mechanical tower",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The orange gear on the back blends into the similarly coloured housing.",
+     "The small ropes, rivets and foliage merge into visual clutter around the base at phone size."
+    ]
+   },
+   {
+    "code": "MBQHV",
+    "seen": "Spiked log barricade with round shield",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The exposed log ends are unusually pale and flat beside the richly painted bark.",
+     "Two isolated gold semicircles protrude from the rear face beneath the shield.",
+     "The rear central section has two spike tips with almost no visible supporting posts."
+    ]
+   },
+   {
+    "code": "TBKET",
+    "seen": "Ruined stone column covered in moss",
+    "shape": 6,
+    "paint": 4,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The moss forms rounded, inflated blobs on the capital and fallen stone.",
+     "The column's stone texture is blurry, with dark rectangular patches repeated down the shaft.",
+     "Bright, thin horizontal seams separate nearly every stone drum."
+    ]
+   }
+  ]
+ }
+}

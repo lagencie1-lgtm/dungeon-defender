@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "J8SQR",
+    "seen": "Ornate ivory and blue bow",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The central spiral ornaments look crowded and uneven when viewed edge-on.",
+     "The broad ivory limbs have washed-out highlights that obscure their sculpted edges.",
+     "The blue insets have blurry, streaky shading, particularly on the lower limb."
+    ]
+   },
+   {
+    "code": "5XRZC",
+    "seen": "Round wooden tower with copper roof",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The orange roof, wooden walls and copper decorations blend together at gameplay size.",
+     "The scattered gears, pots and metal patches crowd the lower walls.",
+     "The small green roof finial nearly disappears at phone size."
+    ]
+   },
+   {
+    "code": "LQJP6",
+    "seen": "Snow-covered candy cane watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof snow forms thick, uneven lumps along the ridge and eaves.",
+     "The small presents and snow-covered stones merge into a busy fringe around the base.",
+     "The red bows lose definition against the reddish timber at gameplay size."
+    ]
+   },
+   {
+    "code": "V9FSL",
+    "seen": "Wooden coal bin with shovel",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The coal pieces look like near-identical faceted balls with repeated triangular highlights.",
+     "Only a narrow T-shaped handle is clearly visible above the pile, making the tool ambiguous.",
+     "At gameplay size the entire prop shrinks to a dark patch inside a tiny orange rectangle."
+    ]
+   },
+   {
+    "code": "UVZUK",
+    "seen": "Moss-covered ruined stone gateway",
+    "shape": 5,
+    "paint": 4,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The pillars and lintel have soft, repetitive masonry textures with indistinct mortar lines.",
+     "The moss looks like smooth green sausages with blurry mottled surfaces, especially on the fallen block.",
+     "Small green patches protrude awkwardly beneath the lintel at the pillar joints."
+    ]
+   },
+   {
+    "code": "PWXEV",
+    "seen": "Purple stone platform with crystals",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The centre and both surrounding stone rings are very similar shades of purple.",
+     "The centre stone has broad, blurry streaks of light across its surface.",
+     "The small crystal clusters barely break the flattened silhouette and become difficult to distinguish at reduced size."
+    ]
+   }
+  ]
+ }
+}

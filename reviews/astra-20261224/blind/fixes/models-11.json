@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "worn Moonstone",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Remove detached shoulder fragments, smooth the jagged plate tips and seat the medallion against the breastplate. Repaint the mail as subdued dark blue-grey masses, simplify silver borders and reserve bright highlights for the crown and major plate edges.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "worn Riftkeeper",
+    "better": "yes",
+    "method": "repaint",
+    "second": "mesh edit",
+    "steps": "Separate dark plum underarmour, mid-purple plates and saturated violet crystals, reducing pink highlights and adding a broad crest motif to the helmet back. Remove tangled knee ridges and consolidate each knee into one clean overlapping plate.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "worn Rimewarden",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Seat the medallion against the chest, replace oversized mail loops with simple fitted surfaces and consolidate overlapping knee and shin edges. Paint restrained dark steel mail, distinct blue ice accents and broad silver plates with controlled highlights.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "worn Suncrest",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Seat the chest ornament against the breastplate and replace crowded thigh strips with broad, clean overlapping plates. Repaint the shoulder blemish, deepen gold borders to amber and simplify the leg decoration into large readable sun motifs.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

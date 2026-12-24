@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "IV6RW",
+    "seen": "Red-roofed rose-covered stone watchtower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Several roof ribs have swollen, uneven ends and irregular gold edges.",
+     "Pink climbing leaves merge into angular clumps around the lower walls and foundation.",
+     "The stonework around the rear doorway and steps is soft and blurry."
+    ]
+   },
+   {
+    "code": "Y2Z06",
+    "seen": "Floating purple crystal cluster on rock",
+    "shape": 4,
+    "paint": 2,
+    "colour": 3,
+    "read": 6,
+    "overall": 3,
+    "flaws": [
+     "The crystal faces are covered in dense, repetitive pink and cyan speckles that obscure their facets.",
+     "A flat purple rectangular strip interrupts the front of the largest crystal.",
+     "Several smaller crystal tips hang visibly separated from their shafts."
+    ]
+   },
+   {
+    "code": "DZG6H",
+    "seen": "Wooden post with hanging beehives",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The large hive is almost completely hidden behind the post in one side view.",
+     "The rope loops around the top of the post merge into a thick, uneven knot.",
+     "The bees blend into the orange and cream hive surfaces at phone size."
+    ]
+   },
+   {
+    "code": "J0CZD",
+    "seen": "Ice crystal shrine with golden rings",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "Bright white highlights wash out much of the crystal tips and snowy base.",
+     "The central crystal, thin orbiting rings and surrounding spikes overlap into a tangled mass in profile.",
+     "The icy blue crystals and white stonework lose separation at phone size."
+    ]
+   },
+   {
+    "code": "MXGDB",
+    "seen": "Green and gold leaf-armoured swordsman",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "Dense gold leaf patterns across the thighs, knees and boots merge into streaks at phone size.",
+     "The shoulder plates appear nearly black from the front, obscuring their surface detail.",
+     "The olive cloth, bronze armour and gold trim blend into a brownish mass in the gameplay view."
+    ]
+   },
+   {
+    "code": "IZ2AA",
+    "seen": "Stone staircase with mossy parapet",
+    "shape": 5,
+    "paint": 4,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The outer wall is divided by conspicuous vertical seams that cut through the stone courses.",
+     "The masonry texture is blurry and stretched across several tall side faces.",
+     "The low end of the parapet projects outward as a rectangular block with empty space underneath."
+    ]
+   }
+  ]
+ }
+}

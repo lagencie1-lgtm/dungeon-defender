@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "J4LLJ",
+    "seen": "Winged wooden wind spirit totem",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The two smaller carved faces merge into a jumble of white and brown at phone size.",
+     "The wind ribbon forms a thick, blunt-looking fold halfway down the left profile."
+    ]
+   },
+   {
+    "code": "6KOSF",
+    "seen": "Red spiked wooden barricade",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The front spikes obscure most of the central shield and lower wall.",
+     "The red veins across the pale logs compete with the spike silhouettes.",
+     "The rear shield's concentric rings and central boss blend into the surrounding wood."
+    ]
+   },
+   {
+    "code": "UPR0O",
+    "seen": "Smiling round sprout creature",
+    "shape": 8,
+    "paint": 6,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The crown leaves have blown-out yellow-white highlights that erase their individual shapes.",
+     "The back has broad, uneven pale patches with indistinct edges beneath the leaves.",
+     "At phone size the eyes, mouth and little limbs nearly disappear into a yellow-green ball."
+    ]
+   },
+   {
+    "code": "7TLES",
+    "seen": "Rope-bound flowering log fence",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The overlapping rows of pointed posts form a crowded, uneven silhouette from the ends.",
+     "The pink flowers and branching red streaks merge into scattered blotches at phone size.",
+     "The pale ropes, pointed caps and logs have very similar brightness, flattening the construction."
+    ]
+   },
+   {
+    "code": "EAXN0",
+    "seen": "Cracked magical runestone",
+    "shape": 6,
+    "paint": 7,
+    "colour": 8,
+    "read": 3,
+    "overall": 5,
+    "flaws": [
+     "The entire silhouette reads as a stationary standing stone, with no identifiable face or limbs.",
+     "The side views are largely featureless masses of uneven purple rock.",
+     "The glowing crack cuts through the gold band, leaving its two ends visibly misaligned."
+    ]
+   },
+   {
+    "code": "2ZFQ6",
+    "seen": "Hammer-wielding furnace armour golem",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The helmet grille and larger chest grille compete for attention with nearly identical orange lighting.",
+     "The anvil-shaped left hand merges into the forearm in profile, with no distinct gripping fingers.",
+     "The copper armour, gold trim and fiery joints share a narrow orange-brown palette."
+    ]
+   }
+  ]
+ }
+}

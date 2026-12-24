@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "N856K",
+    "seen": "Pink orb lightning tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The orb has cloudy grey and white blotches that obscure its pink surface.",
+     "The front lightning emblem is interrupted by the horizontal bands.",
+     "The gold trim around the lower tier has uneven, wavy edges."
+    ]
+   },
+   {
+    "code": "FCN97",
+    "seen": "Crystal frost tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The crystal narrows to an awkward thin spike in the side view.",
+     "The pale crystal and grey crown blend together at phone size.",
+     "The snowflake on the front banner is faint against the muted pink fabric."
+    ]
+   },
+   {
+    "code": "4XDLM",
+    "seen": "Smiling golden firefly",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 7,
+    "overall": 9,
+    "flaws": [
+     "The oversized glowing abdomen hides most of the body from behind.",
+     "At phone size the legs and lower body merge into a small brown cluster."
+    ]
+   },
+   {
+    "code": "YK9F5",
+    "seen": "Cluster of colourful mushrooms",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The moss and roots at the base merge into indistinct yellow-brown lumps.",
+     "The large cap has broad blurry patches and conspicuously angular cream spots.",
+     "The smaller mushroom stems disappear into the surrounding moss in the side views."
+    ]
+   },
+   {
+    "code": "MF0QV",
+    "seen": "Brick furnace with molten channel",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The side walls have smeared diagonal brick patterns with poorly defined joints.",
+     "The roof, chimney, walls and metal bands are nearly the same dark reddish brown.",
+     "The furnace opening is a flat, intensely bright yellow shape with almost no visible interior detail."
+    ]
+   },
+   {
+    "code": "34T0J",
+    "seen": "Wooden stone-throwing catapult",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The throwing arm is largely hidden behind the loaded cup in the front view.",
+     "The spare stones have soft, patchy shading and indistinct boundaries where they touch.",
+     "The rope around the central axle loses definition against the wooden arm in the rear view."
+    ]
+   }
+  ]
+ }
+}

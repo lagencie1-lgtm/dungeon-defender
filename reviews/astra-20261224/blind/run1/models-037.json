@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "PQ8GP",
+    "seen": "Stone portal with purple gems",
+    "shape": 6,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The ring and platform have noisy, repetitive stone textures with little painted definition.",
+     "The purple markings are tiny, uneven dashes that almost disappear against the stone.",
+     "The rear face is entirely bare, and the ring becomes a narrow rectangular strip from the side."
+    ]
+   },
+   {
+    "code": "LRK6T",
+    "seen": "Flaming fortress wall",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The rear banner is a plain red rectangle with an abruptly squared bottom.",
+     "The flame, gold trim and red masonry share such strong orange lighting that their edges blend together.",
+     "The large pillar bases have blurry, blotchy patches around the diamond ornaments."
+    ]
+   },
+   {
+    "code": "I7FAP",
+    "seen": "Rope-bound wooden barricade",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The rope bindings have jagged, almost white highlights that break into visual noise.",
+     "The horizontal logs have heavily streaked grain with dark, smeared knots.",
+     "From the ends, the overlapping ropes and pointed stakes form a crowded cluster."
+    ]
+   },
+   {
+    "code": "1F207",
+    "seen": "Baby rainbow unicorn",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The rear mane becomes a cluster of swollen, nearly featureless cream-coloured lumps.",
+     "The back of the tail loses most of the distinct rainbow strands visible from the front.",
+     "At phone size the horn, face and legs merge into a tiny pale shape."
+    ]
+   },
+   {
+    "code": "CYX0F",
+    "seen": "Striped market stall",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The front canopy edge is straight while the scalloped fabric hangs down the back.",
+     "The side crates and lower wooden supports blend together in nearly identical orange tones.",
+     "The brightest roof stripes and counter edges lose surface detail in yellow-white highlights."
+    ]
+   },
+   {
+    "code": "5MK4J",
+    "seen": "Golden crystal defence tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "A dark greenish crescent is visible at the bottom of the crystal above the central gold bracket.",
+     "The side-facing gold brackets have chunky, uneven tops with little surface definition.",
+     "The brightest crystal facets wash out to almost solid white."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_greave_hearthwatch",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered, oval forearm guard with a narrow wrist, flared upper cuff, raised red front plate and a shallow inset jewel. Paint broad, regular dark steel mail links beneath warm leather straps with bright stitched edges, keeping the patterns readable at phone scale.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

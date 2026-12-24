@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "UR99C",
+    "seen": "Black cannonballs and a wooden stick",
+    "shape": 3,
+    "paint": 2,
+    "colour": 3,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The black balls overlap into an irregular lump with little separation.",
+     "The thin orange stick appears disconnected from the pile in several views.",
+     "The balls have broad, angular grey highlights and almost featureless dark surfaces."
+    ]
+   },
+   {
+    "code": "TN58W",
+    "seen": "Wooden shipping crate",
+    "shape": 6,
+    "paint": 4,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The vertical planks have blurry, repetitive grain and dark streaks.",
+     "The corner posts have horizontal bands that resemble stacked blocks.",
+     "The bright orange lid loses much of its plank definition at phone size."
+    ]
+   },
+   {
+    "code": "Y5EIY",
+    "seen": "Christmas lightning orb tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The gold brackets and horizontal hoops merge into uneven blobs at the sides.",
+     "The purple lightning bolt has little contrast against the reddish-purple shaft at phone size.",
+     "The striped prongs overlap into a single pointed shape in both side views."
+    ]
+   },
+   {
+    "code": "RL2V0",
+    "seen": "Christmas ice crystal tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear banner carries a broken-looking blue mark unlike the clear front snowflake.",
+     "The small crystals merge into the bright white snow around their bases.",
+     "The garland, ornaments and icing form a crowded band of tiny shapes beneath the crystals."
+    ]
+   },
+   {
+    "code": "ODMGE",
+    "seen": "Gold-bound wooden treasure chest",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The central gold strap ends in an uneven rectangular tab on the back.",
+     "The pale stone platform has nearly white patches with little visible surface detail."
+    ]
+   },
+   {
+    "code": "J4LLJ",
+    "seen": "Winged wind spirit totem tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The two smaller carved faces become indistinct brown and white clusters at phone size.",
+     "The mint wind ribbon ends abruptly in a flat cut across the back.",
+     "The weather vane and hanging pennants overlap into a narrow jumble in the side views."
+    ]
+   }
+  ]
+ }
+}

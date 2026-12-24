@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "7ULND",
+    "seen": "Roofed wooden notice board",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The three pinned papers have blank, unevenly crumpled surfaces.",
+     "The rear wooden boards have broad, blurry horizontal streaks.",
+     "The rope around the right post looks fused into uneven lumps."
+    ]
+   },
+   {
+    "code": "5UMNN",
+    "seen": "Cannon with a cannonball hopper",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The barrel opening has a bright yellow-orange centre that obscures its depth.",
+     "Several cannonballs in the hopper blend into an irregular dark mass.",
+     "The small plants around the base form a noisy yellow fringe."
+    ]
+   },
+   {
+    "code": "86SSC",
+    "seen": "Hanging turquoise lantern on wooden post",
+    "shape": 8,
+    "paint": 6,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The wooden post has large, smeared angular patches instead of defined grain.",
+     "The lantern panes have cloudy grey patches and uneven dark borders.",
+     "The hanging ring and its upper attachment merge into a thick irregular joint."
+    ]
+   },
+   {
+    "code": "5A6PN",
+    "seen": "Red-roofed guardhouse with flag",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The large rear cream wall is almost featureless apart from faint vertical lines.",
+     "Several lower roof shingles have stretched, bright vertical streaks.",
+     "The tiny bell and door hardware merge together at phone size."
+    ]
+   },
+   {
+    "code": "KH7CY",
+    "seen": "Moss-covered ruined stone gateway",
+    "shape": 6,
+    "paint": 4,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The pillars and lintel have blurry, repetitive brick textures with conspicuous changes in scale.",
+     "The moss forms rounded green blobs with noisy, pixelated surfaces.",
+     "The fallen masonry has blunt rectangular ends and looks disconnected from the standing gateway."
+    ]
+   },
+   {
+    "code": "PV2FU",
+    "seen": "War drum with horns and banners",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The drumsticks overlap into a single horizontal lump from the rear.",
+     "The paired banners visually fuse along their edges in the side views.",
+     "The drumhead rim has uneven, drooping white sections between the gold studs."
+    ]
+   }
+  ]
+ }
+}

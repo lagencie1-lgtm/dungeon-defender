@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_rimewarden",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Taper the cuff toward the wrist, ovalise the opening and smooth the pinched rim into a consistent rolled edge. Repaint the sides and back with broad quilted panels, crisp seams and blue shadows beneath the belt.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "gear_greave_rimewarden",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered, curved armour shell with scalloped silver rims, inset blue side plates and a prominent central ice medallion. Replace the tangled mail with staggered rows of oversized oval links over a dark backing and paint crisp icy highlights.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

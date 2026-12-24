@@ -1,0 +1,118 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver shield-shaped lantern pendant",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "Both side views have detached white flecks around the protruding centre.",
+     "The central white jewel has a blown-out, jagged surface.",
+     "The back engraving blends into the pale silver surround."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Golden leather boot",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 10,
+    "overall": 8,
+    "flaws": [
+     "The rear shaft has broad, indistinct orange shading.",
+     "The small gold decorations on the cuff lose definition against the orange leather."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Brown leather bracer",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The rectangular opening and straight-sided body resemble a hollow container.",
+     "The wide brown panels on both sides have blurry, streaky shading.",
+     "The rear straps and body are nearly the same reddish brown."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Short belted golden armour cuff",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 4,
+    "overall": 5,
+    "flaws": [
+     "The squat barrel silhouette gives little indication of where it is worn.",
+     "The overlapping plates bulge unevenly around both sides.",
+     "The lower gold panels have patchy, angular colour transitions."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Golden segmented arm or leg guard",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The nearly cylindrical silhouette makes the intended body part unclear.",
+     "The side plates form uneven pointed flaps around the belt.",
+     "The gold chevrons merge together where their edges are lightly shaded."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden hood",
+    "shape": 6,
+    "paint": 4,
+    "colour": 5,
+    "read": 7,
+    "overall": 5,
+    "flaws": [
+     "The second view has a large mottled grey-orange patch across the hood.",
+     "The face opening has a thick, uneven, rolled-looking lower edge.",
+     "The smooth yellow back lacks the fabric definition visible at the front."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Fragmented brown armour shell",
+    "shape": 1,
+    "paint": 2,
+    "colour": 3,
+    "read": 1,
+    "overall": 1,
+    "flaws": [
+     "The second view shows disconnected curved pieces and floating fragments.",
+     "Large sections of the shell are missing, leaving jagged open edges.",
+     "The exposed dark brown surfaces have abrupt white streaks and almost no painted detail."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Belted golden tunic with shoulder armour",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The front skirt has harsh, irregular bright patches among the folds.",
+     "The shoulder and sleeve forms merge into a lumpy mass in the side views.",
+     "The golden collar and chest panels have limited colour separation."
+    ]
+   }
+  ]
+ }
+}

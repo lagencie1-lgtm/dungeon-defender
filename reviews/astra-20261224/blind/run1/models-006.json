@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "H2JZ7",
+    "seen": "Stone-throwing wooden catapult",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the boulder hides most of the throwing arm.",
+     "The pale stonework around the base has soft, indistinct block edges.",
+     "At phone size, the throwing mechanism merges into the wooden frame."
+    ]
+   },
+   {
+    "code": "H2AVV",
+    "seen": "Roofed wooden lookout tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The roof, support beams and platform are nearly the same orange value.",
+     "The small gears and riveted plates crowd the platform fascia on every side.",
+     "The roof seams and stitched edges are uneven and lumpy."
+    ]
+   },
+   {
+    "code": "CXMHW",
+    "seen": "Ice crystal magic tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "From both sides, the ice shards overlap into a single irregular blue mass.",
+     "The metal patches on the upper bowl have muddy, indistinct edges.",
+     "The rear banner has a broad smeared white diagonal patch."
+    ]
+   },
+   {
+    "code": "NJ0EA",
+    "seen": "Dark stone battlement wall",
+    "shape": 5,
+    "paint": 4,
+    "colour": 3,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "Bright orange lines hang below both ends of the wall, visibly detached from the masonry.",
+     "The dark reddish blocks have blotchy, repetitive surface markings.",
+     "The lower courses and crenellations blend together in nearly identical dark tones."
+    ]
+   },
+   {
+    "code": "N856K",
+    "seen": "Pink lightning orb tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The upper horizontal ring cuts across the front lightning emblem.",
+     "The orb has cloudy white and pink blotches with little definition.",
+     "The gold trim loses detail in bright, nearly white highlights."
+    ]
+   },
+   {
+    "code": "4XDLM",
+    "seen": "Smiling golden firefly pet",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 7,
+    "overall": 9,
+    "flaws": [
+     "From the rear, the oversized glowing abdomen obscures most of the body and legs.",
+     "At phone size, the antennae, legs and facial features largely disappear."
+    ]
+   }
+  ]
+ }
+}

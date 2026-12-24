@@ -1,0 +1,117 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Three-barrel wooden defence turret",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The three closely packed muzzle rims merge at phone size.",
+     "The central rear leg looks unusually short beside the two splayed legs.",
+     "The red banner's gold emblem becomes an indistinct speck."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Sword with blue slash trails",
+    "shape": 8,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower blue trail splits into several thin overlapping points that disappear at phone size.",
+     "The pale blade highlight nearly disappears into the cream-coloured tip."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Smiling wolf with paw medallion",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The numerous small cheek and neck tufts create a noisy outline at phone size.",
+     "The brown collar blends into the shaded neck fur.",
+     "The paw emblem becomes difficult to distinguish at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Golden wrench on wooden button",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The lower-right edge of the wooden disc blends into the dark brown background.",
+     "The orange inset along the handle has little contrast against the surrounding gold at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Leather backpack with rolled bedroll",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The lower front pockets merge into a dark brown mass at phone size.",
+     "The right shoulder strap and side pocket are difficult to separate from the bag body.",
+     "The numerous small buckles and stitches compete for attention in the thumbnail."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Open book with paw print",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The right page has broad, uneven patches of pale yellow paint.",
+     "The lower stacked page edges become indistinct against the brown cover at phone size.",
+     "The red bookmark merges with the dark central binding near its top."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Red banner with crossed swords",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The overlapping gold blades and shield border merge into a tangled symbol at phone size.",
+     "The upper curtain folds are soft and poorly defined.",
+     "The bottom gold trim has an uneven, rippling thickness."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Crowned sword and golden laurels",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The crown jewels and individual laurel leaves become indistinct at phone size.",
+     "The dark fabric folds are difficult to distinguish from the surrounding near-black areas.",
+     "The bottom gold scrollwork is nearly as prominent as the central sword."
+    ]
+   }
+  ]
+ }
+}

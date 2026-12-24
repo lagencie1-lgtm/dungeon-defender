@@ -50,7 +50,7 @@ for o in meshes:
 co = np.array([v.co[:] for o in meshes for v in o.data.vertices])
 lo, hi = co.min(axis=0), co.max(axis=0)
 center = (lo + hi) / 2
-SPAN = float((hi - lo).max()) * 1.08
+SPAN = float((hi - lo).max()) * float(os.environ.get("PROP_SPAN", "1.08"))   # (1.3 for wide low props: their corners left the views)
 
 
 def skin_path(path, o):

@@ -1,0 +1,34 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "gear_bracer_cinderforge",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Taper the cuff toward the wrist, smooth the pinched rim and replace the jagged ornament with a shallow bevelled diamond in a solid bezel. Paint a broad overlapping plate on the back with a crisp edge highlight and a restrained lava fissure, then clean up the white gem.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "gear_cuisse_cinderforge",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build an oval waistband with a single front buckle, a plain rear strap and separate flared hip plates with staggered lower edges and a central front split. Paint broad copper bevels and dark overlaps that keep the plates distinct at phone size.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "gear_greave_cinderforge",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered shin shell with a raised front ridge, a rounded calf and a narrow ankle, fitting the upper plates flush against the sides. Use one outward-facing buckle and plain rear straps, then paint clear plate overlaps and bright edge accents against the dark lower panels.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

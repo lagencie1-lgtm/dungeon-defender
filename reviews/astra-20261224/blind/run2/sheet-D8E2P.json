@@ -1,0 +1,119 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver shield with molten inlay",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The central white shield has a blurry, uneven gold border.",
+     "The rear engraving is faint against the pale silver surface.",
+     "The outer rim looks lumpy along both side profiles."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Molten leather armoured boot",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear shaft has a broad, indistinct brown patch.",
+     "The toe highlight is blotchy and loses its shape near the centre.",
+     "The orange cuff has an uneven lower edge."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Tall buckled forearm guard",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The back is dominated by a blurry, mottled brown panel.",
+     "The raised front ornament projects as a thin jagged sliver in profile.",
+     "The flared opening and cylindrical body resemble a boot shaft."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Molten plate chest armour",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The white chest emblem is indistinct inside its gold surround.",
+     "The shoulder rims have jagged edges around the arm openings.",
+     "The lower side plates blend into the belt in dark reddish-brown patches."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Short belted waist armour",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The squat cylindrical silhouette resembles a barrel.",
+     "Both front and back show prominent belt buckles.",
+     "The side plates merge into dark, repetitive horizontal bands."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Long belted leg guard",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The straight cylindrical outline gives little indication of the body part it covers.",
+     "The back repeats the front-facing buckle and pointed plate arrangement.",
+     "The side panels beneath the belt are muddy and poorly defined."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Copper knight helmet",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear dome has a conspicuous uneven vertical seam.",
+     "The bright highlight across the brow washes out part of the crest.",
+     "The lower faceplate has a blurry brown patch beneath the visor."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Curved shoulder armour plate",
+    "shape": 3,
+    "paint": 3,
+    "colour": 5,
+    "read": 3,
+    "overall": 3,
+    "flaws": [
+     "The second view shows a dark hollow shell with broken edges and dangling slivers.",
+     "The third view ends in an abrupt, nearly vertical cut.",
+     "The outer dome has large blurry pink-orange patches and an indistinct angular emblem."
+    ]
+   }
+  ]
+ }
+}

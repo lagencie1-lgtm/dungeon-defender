@@ -1,0 +1,88 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "6NV10",
+    "seen": "Tripod brazier with glowing coals",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The coals look like a pile of nearly identical yellow half-balls, with their surfaces lost in the glow.",
+     "The thin, straight metal legs look spindly beneath the oversized bowl.",
+     "The stone pedestal has blurry, dark mottling that obscures the block edges."
+    ]
+   },
+   {
+    "code": "MZ0I8",
+    "seen": "Gold-trimmed blue ballista tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the bow arms overlap the central mechanism and leave only a tiny arrowhead visible.",
+     "At phone size the bowstring and bolt almost disappear, making the weapon difficult to identify.",
+     "The rear crank, gear and gold fittings crowd together into a busy cluster."
+    ]
+   },
+   {
+    "code": "VFOX4",
+    "seen": "Dragon-mouth fire mortar",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The red barrel, wooden supports and reddish stone base blend together at phone size.",
+     "The dragon's eyes are tiny dark slits that disappear in the gameplay view."
+    ]
+   },
+   {
+    "code": "YKB3A",
+    "seen": "Armoured orc chieftain with club",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "From behind, the enormous pale fur cloak obscures almost the entire body and both shoulders.",
+     "The helmet rim casts the small eyes into deep shadow, making the expression harder to read."
+    ]
+   },
+   {
+    "code": "3TC9U",
+    "seen": "Ruined stone arch with glowing runes",
+    "shape": 5,
+    "paint": 3,
+    "colour": 3,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "Thin yellow glowing fragments hang visibly in the empty space beneath the arch.",
+     "The pillars and curved stones share a muddy, mottled brown texture with very little separation between blocks.",
+     "Bright hairline gaps break up the masonry along the side and rear views."
+    ]
+   },
+   {
+    "code": "3GCSW",
+    "seen": "Iron mortar on wooden mount",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The broad metal barrel has visibly faceted, patchy highlights in both side views.",
+     "The pale stone blocks around the base lose much of their surface detail in the brightest areas."
+    ]
+   }
+  ]
+ }
+}

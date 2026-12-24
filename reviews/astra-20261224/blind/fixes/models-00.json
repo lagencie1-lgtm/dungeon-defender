@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "crystal_cluster",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build five to seven tapered hexagonal crystals with continuous pointed tips, varied heights and a few deliberately floating whole shards above a chunky faceted rock base. Paint broad violet faces with distinct light and dark planes, restrained cyan edge accents and deep purple contact shadows.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "keep_banner",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a thin double-sided cloth panel with three broad hanging folds and a gently curved hem beneath a simple wooden rod. Paint pale blue fabric with soft fold shadows, a larger clean gold hexagon and matching gold hem with crisp highlights.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "keep_barrel",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a tapered tub from chunky beveled staves with a recessed plank lid and a continuous neatly rounded iron hoop. Paint warm wood with sparse grain, alternating stave values, dark seams and a cool steel highlight along the hoop.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "keep_beacon",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "game setting",
+    "steps": "Replace the broken roof panels with a continuous flared blue roof and overlapping shingle tiers, remove crossbeams obscuring the crystal and add shallow staggered masonry details to blank walls. Reduce pink bloom and light intensity until the crystal facets remain visible at gameplay distance.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "keep_coal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "game setting",
+    "steps": "Stack six smooth cannonballs in a triangular pyramid with touching surfaces, painted blue-grey highlights and deep contact shadows, and remove the stray stick. Enlarge the pile until individual balls remain distinguishable at the normal phone camera distance.",
+    "expected": 7,
+    "effort": "M"
+   },
+   {
+    "id": "keep_crate",
+    "better": "yes",
+    "method": "repaint",
+    "second": "",
+    "steps": "Paint four or five broad planks per face with varied warm browns, sparse grain and crisp shaded seams, running the corner-post grain vertically. Darken the orange lid and emphasize its plank divisions and worn outer edges so they survive phone-scale rendering.",
+    "expected": 7,
+    "effort": "M"
+   }
+  ]
+ }
+}

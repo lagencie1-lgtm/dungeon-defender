@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "ILXLG",
+    "seen": "Wooden rack with four metal bars",
+    "shape": 4,
+    "paint": 4,
+    "colour": 5,
+    "read": 3,
+    "overall": 4,
+    "flaws": [
+     "The four metal bars have blunt square tops and wide gold feet, making their purpose unclear.",
+     "The dark wooden posts have conspicuous repeating horizontal bands.",
+     "At phone size the bars and rails merge into a tiny striped fence."
+    ]
+   },
+   {
+    "code": "LLY5G",
+    "seen": "Baby phoenix with fiery plumage",
+    "shape": 8,
+    "paint": 9,
+    "colour": 9,
+    "read": 6,
+    "overall": 8,
+    "flaws": [
+     "In the rear view the curled tail feathers obscure much of the body and wings.",
+     "At phone size the face and feet disappear into a small orange cluster."
+    ]
+   },
+   {
+    "code": "7RPCB",
+    "seen": "Roofed notice board with lantern",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "All five parchment sheets are blank, leaving large featureless cream patches.",
+     "The brightest yellow roof tiles lose much of their surface detail."
+    ]
+   },
+   {
+    "code": "4S4Q1",
+    "seen": "Circular stone border",
+    "shape": 7,
+    "paint": 5,
+    "colour": 5,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The ring has a visibly angular inner and outer circumference.",
+     "The stone surfaces look grainy and indistinct along the near edge.",
+     "The bright white rectangular patches stand out abruptly against the beige stones."
+    ]
+   },
+   {
+    "code": "HI6UB",
+    "seen": "Wooden bridge with stone parapets",
+    "shape": 7,
+    "paint": 5,
+    "colour": 5,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The purple stone walls have a busy repeating rock texture with little separation between courses.",
+     "The wooden deck is dark and nearly flat in tone, especially from the ends.",
+     "The cyan post caps look like tiny bright blocks with little surface detail."
+    ]
+   },
+   {
+    "code": "O021H",
+    "seen": "Leafy green tree with exposed roots",
+    "shape": 5,
+    "paint": 5,
+    "colour": 7,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The canopy consists of conspicuously separate rounded lumps stacked in horizontal tiers.",
+     "Several foliage clusters have broad blurry white highlights and dark seams underneath.",
+     "The exposed roots end in thin, sharply pointed triangular spikes."
+    ]
+   }
+  ]
+ }
+}

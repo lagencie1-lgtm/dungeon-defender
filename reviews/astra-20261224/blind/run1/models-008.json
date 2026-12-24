@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "LLY5G",
+    "seen": "Baby phoenix with flaming tail",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 8,
+    "flaws": [
+     "From behind, the overlapping flame curls obscure the wings and body.",
+     "In the side views, the tail and wing feathers merge into a dense mass of red and orange.",
+     "At phone size, the face almost disappears and the bird resembles a small fireball."
+    ]
+   },
+   {
+    "code": "DR9HZ",
+    "seen": "Lightning tower with purple orb",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The middle section is crowded with overlapping pipes, gears, straps and metal plates.",
+     "On the back, the striped cloth hangs at an awkward diagonal across the metalwork.",
+     "The copper bands and wooden panels share very similar orange-brown tones, obscuring their boundaries."
+    ]
+   },
+   {
+    "code": "LMTYE",
+    "seen": "Low leafy bush with berries",
+    "shape": 5,
+    "paint": 6,
+    "colour": 7,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The foliage consists of conspicuously angular, rock-like lumps with flat cut edges.",
+     "Large painted leaves stretch across the upper faces and terminate abruptly at the edges.",
+     "The front berries look like tiny red knobs embedded in the foliage."
+    ]
+   },
+   {
+    "code": "QAZDJ",
+    "seen": "Moss-covered stone puppy",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 8,
+    "flaws": [
+     "The rear collar has a second prominent paw medallion.",
+     "The moss on the ears and hindquarters has soft, indistinct edges against the stone.",
+     "At phone size, the eyes, muzzle and collar nearly disappear into the mottled body."
+    ]
+   },
+   {
+    "code": "O021H",
+    "seen": "Tree with rounded leafy crown",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 6,
+    "flaws": [
+     "The crown resembles a stack of flattened, overlapping balls, with pronounced horizontal gaps between tiers.",
+     "The leaf patterns repeat conspicuously across the separate canopy lumps.",
+     "The exposed roots end in thin, sharp triangular points, especially in the rear view."
+    ]
+   },
+   {
+    "code": "MBQHV",
+    "seen": "Spiked wooden barricade with shield",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The exposed log ends in both side views are flat, nearly featureless peach circles.",
+     "On the back, two small gold shapes appear partially buried in the horizontal logs.",
+     "The central shield's wooden face blends into the surrounding logs at phone size."
+    ]
+   }
+  ]
+ }
+}

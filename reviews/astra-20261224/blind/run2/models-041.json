@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "V11KM",
+    "seen": "Wooden post with hanging lantern",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The purple foundation rocks merge into soft, swollen lumps, especially from the sides.",
+     "The upright timber has broad, blurry streaks of wood grain on its back.",
+     "The lantern is almost completely hidden behind the post in the first side view."
+    ]
+   },
+   {
+    "code": "9Y07K",
+    "seen": "Crane lifting a crystal crate",
+    "shape": 5,
+    "paint": 2,
+    "colour": 3,
+    "read": 5,
+    "overall": 3,
+    "flaws": [
+     "Nearly the entire crane frame is featureless black, with individual beams disappearing into one another.",
+     "The diagonal rope ends in midair below the overhead beam in both broadside views.",
+     "The crystals have flat, intensely bright cyan faces beside mottled purple faces."
+    ]
+   },
+   {
+    "code": "66Y2W",
+    "seen": "Lightning-marked armoured mound",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 4,
+    "overall": 6,
+    "flaws": [
+     "The uneven pointed cap and squat body form a rock-like mound with no obvious weapon.",
+     "The orange armour, wooden supports and copper fittings blend together at phone size.",
+     "The small gears, rivets, straps and foliage crowd the lower body, obscuring its main forms."
+    ]
+   },
+   {
+    "code": "TCHB0",
+    "seen": "Snow-covered festive watchtower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The rear arch contains uninterrupted brickwork despite having steps leading into it.",
+     "The snow along the lower roof edge forms several bulky, rounded clumps that obscure the shingles."
+    ]
+   },
+   {
+    "code": "PTHQM",
+    "seen": "Roofed stone well",
+    "shape": 3,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 3,
+    "flaws": [
+     "The stone cylinder has a completely paved top with no well opening.",
+     "The orange bucket floats beneath the crossbar with no visible rope or handle.",
+     "The roof consists of thin, sharply intersecting planes covered in a blurry, repetitive green texture."
+    ]
+   },
+   {
+    "code": "ODMGE",
+    "seen": "Gold-banded wooden treasure chest",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The rear centre band ends in an uneven rectangular fitting beside a separate small gold block.",
+     "Bright highlights wash out portions of the pale stone base and gold trim, particularly in the side views."
+    ]
+   }
+  ]
+ }
+}

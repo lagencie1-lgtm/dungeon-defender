@@ -1,0 +1,110 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Purple lightning bolt with magical swirl",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The white highlight nearly washes out the purple centre of the bolt.",
+     "The thin orbit and small sparkles merge at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Wingless speed boot with motion streaks",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The dark brown sole and heel disappear against the background at phone size.",
+     "The three detached streaks look like separate cream-coloured spikes."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Flaming meteor",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The dark rock facets merge into one brown patch at phone size."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Leaf-trimmed rope net",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The rope lattice becomes a tangle of thin gold lines at phone size.",
+     "The rightmost leaves and rim are cut off in the small preview.",
+     "The lower-left handle loop blends into the brown background."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Glowing purple magical vortex",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The overlapping translucent rings blur together around the lower edge.",
+     "The central star and surrounding sparkles become a pale speckled cluster at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden gear with lightning bolt",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The orange edge of the bolt loses definition against the warm brown centre at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Wooden arrow with golden point",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The thin brown shaft almost disappears against the background at phone size.",
+     "The green bindings and feather tips merge into a small indistinct clump."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Golden-hilted sword with green slash",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The blade tip and part of the green slash are cropped in the phone preview.",
+     "The brown grip loses definition against the background at phone size."
+    ]
+   }
+  ]
+ }
+}

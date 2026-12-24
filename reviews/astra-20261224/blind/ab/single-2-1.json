@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "XEBSA",
+    "seen": "Cute winged bee with glowing abdomen",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The abdomen dominates the rear view, with very faint stripes and little surface detail.",
+     "The legs bunch together into an indistinct cluster in the side views.",
+     "At phone size the wings and antennae nearly disappear, weakening the bee silhouette."
+    ]
+   },
+   {
+    "code": "J8SQR",
+    "seen": "Ornate ivory and blue bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The upper limb has a large washed-out white patch in the edge-on view.",
+     "The circular ornaments around the grip look uneven and chunky from behind.",
+     "The blue inlays have soft, patchy shading and indistinct edges near the tips."
+    ]
+   },
+   {
+    "code": "WVEZC",
+    "seen": "Pile of black balls and stick",
+    "shape": 2,
+    "paint": 2,
+    "colour": 3,
+    "read": 2,
+    "overall": 2,
+    "flaws": [
+     "The overlapping dark spheres form an amorphous heap with no clear identifying features.",
+     "The long orange stick appears disconnected from the pile in several views.",
+     "The spheres have conspicuous polygonal highlights and almost no painted surface detail."
+    ]
+   },
+   {
+    "code": "UVZUK",
+    "seen": "Moss-covered ruined stone gateway",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The moss on the lintel forms a swollen, rounded mass with a blurry mottled texture.",
+     "The pillar masonry has soft, muddy joints and repetitive rectangular stone patterns.",
+     "The detached blocks at the base look awkwardly scattered, especially in the side views."
+    ]
+   },
+   {
+    "code": "3B87E",
+    "seen": "Low ruined stone wall with moss",
+    "shape": 5,
+    "paint": 5,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The moss forms separate round green blobs perched on the wall like little bushes.",
+     "The stone courses have conspicuous vertical gaps and repetitive block shapes.",
+     "A single rectangular stone projects sideways from the base, creating an awkward protrusion."
+    ]
+   },
+   {
+    "code": "KUA67",
+    "seen": "Roofed stone well with wooden bucket",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof shingles have very bright yellow highlights that obscure some painted detail.",
+     "The pale top rim of the well is washed out across several stones.",
+     "The thin rope and crank become difficult to distinguish at phone size."
+    ]
+   }
+  ]
+ }
+}

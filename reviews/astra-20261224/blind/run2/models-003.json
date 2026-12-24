@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "E7NL2",
+    "seen": "Living tree and log barricade",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "The thick roots around the central shield merge into a tangled mass, especially on the back.",
+     "The bark and foliage have noisy, speckled highlights that obscure their forms.",
+     "At phone size the squat silhouette resembles a tree creature more than a wall."
+    ]
+   },
+   {
+    "code": "O7MXN",
+    "seen": "Crowned knight in golden armour",
+    "shape": 6,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The chest ornament visibly floats in front of the breastplate in the side view.",
+     "The thigh armour has crowded, irregular overlapping strips with indistinct edges.",
+     "The bright cream plates and orange-gold trim lose separation across the shoulders and boots."
+    ]
+   },
+   {
+    "code": "3L1FP",
+    "seen": "Broken stone wall with molten cracks",
+    "shape": 6,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The blocks repeat the same blotchy, angular surface pattern across the wall.",
+     "The dark reddish stones merge together, particularly across the back.",
+     "The glowing cracks look like thin, abruptly terminated vertical stripes on the front."
+    ]
+   },
+   {
+    "code": "8RGNB",
+    "seen": "Stone watchtower with wooden lookout",
+    "shape": 6,
+    "paint": 3,
+    "colour": 4,
+    "read": 8,
+    "overall": 4,
+    "flaws": [
+     "The enormous pyramidal roof has a blurry repeating texture and completely straight, featureless edges.",
+     "The stone base is a plain square block covered in tiny repetitive brickwork, with three largely blank faces.",
+     "The intensely orange platform stands out harshly against the dark brown posts and dull olive roof."
+    ]
+   },
+   {
+    "code": "3Y8YU",
+    "seen": "Red mounted crossbow tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front the bolt and curved bow overlap, obscuring the weapon's firing direction at phone size.",
+     "The pale bindings at the centre of the bow bunch together into an indistinct knot.",
+     "The bright stone base loses much of its surface detail along its upper edge."
+    ]
+   },
+   {
+    "code": "EPPSS",
+    "seen": "Golden magic tower with emerald eye",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The eye's pale outline and green pupil have little contrast against the surrounding emerald, especially at phone size.",
+     "In the side views the smaller orbs overlap the central globe and obscure its gold framework.",
+     "The back of the large green globe has broad, uneven bands of shading and little surface detail."
+    ]
+   }
+  ]
+ }
+}

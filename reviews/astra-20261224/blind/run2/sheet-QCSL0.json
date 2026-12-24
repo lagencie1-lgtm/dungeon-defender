@@ -1,0 +1,112 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Open glowing treasure chest",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The central glow washes out the inner bottom and front rim.",
+     "The small gold fittings merge together at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Treasure chest overflowing with riches",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 6,
+    "overall": 5,
+    "flaws": [
+     "A solid white rectangle surrounds the entire chest at both sizes.",
+     "The coins and coloured gems collapse into a busy yellow cluster at phone size.",
+     "The red banner dominates the small chest."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Wooden gift box with bow",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The dark wooden sides blend into the brown background at phone size.",
+     "The bow centre, leaves and ribbon tails become crowded in the small version."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Faceted pastel crystal egg",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The pale upper-left facets lose definition in the white highlight.",
+     "The pink and blue facets blur together at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Green spotted egg wrapped in vines",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The projecting leaves and curling vine obscure the egg outline at phone size.",
+     "The lower brown vine disappears against the background in places.",
+     "The cream spots, gold bands and leaves compete for attention in the small version."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Cracked volcanic egg with glowing lava",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The lower-right rock plates blend into the brown background.",
+     "At phone size the dark shell and glowing cracks resemble a lump of molten rock."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Bright blue faceted gemstone",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The broad upper-left highlight washes out several facet boundaries."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Stack of three gold coins",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The engraved star loses its distinct points at phone size.",
+     "The vertical markings along the coin edges are soft and uneven."
+    ]
+   }
+  ]
+ }
+}

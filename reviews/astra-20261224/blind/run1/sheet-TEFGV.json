@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden sun-themed recurve bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bowstring appears doubled in the front view.",
+     "The far-right side view has a broad, blotchy brown strip along the limb.",
+     "The small sun rays merge into the gold limb edges."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Golden sun staff with white orb",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The white orb has an irregular grey patch across its upper-left face.",
+     "The gold claws and sun rays overlap into a crowded shape in both side views.",
+     "The twisted shaft has muddy dark streaks between the gold bands."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Broad sun-emblem fantasy sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has broad, uneven pink-grey patches along its outer bevels.",
+     "The bright central groove ends abruptly above the guard.",
+     "The side views show a cluttered cluster of gold projections around the guard."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight golden-hilted longsword",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The blade has streaky pink and grey shading down its length.",
+     "The central recess has uneven edges near the tip.",
+     "The guard's central gold detail looks lumpy and indistinct in profile."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved sun-emblem short sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "A bright white nub sticks out above the guard in both side views.",
+     "The blade's inner curved bevel has a washed-out, streaky band.",
+     "The small sun rays crowd together above the round guard ornament."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden open-ended wrench",
+    "shape": 5,
+    "paint": 6,
+    "colour": 7,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The two jaws have markedly different heights and blunt, uneven ends.",
+     "Bright white bumps protrude from the inner jaw faces.",
+     "The orange recess beneath the jaws looks crumpled and blends into the sun ornament."
+    ]
+   }
+  ]
+ }
+}

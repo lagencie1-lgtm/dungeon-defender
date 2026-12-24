@@ -1,0 +1,293 @@
+{
+ "keep_well": {
+  "live": [
+   3,
+   3,
+   3
+  ],
+  "trial": [
+   8,
+   8,
+   8
+  ],
+  "pair_live": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "pair_trial": [
+   8,
+   9,
+   9,
+   8
+  ],
+  "won": 4,
+  "clearly": 4,
+  "asked": 4,
+  "why": [
+   "A has distinct overlapping shingles, individual stone blocks and visible water. Its roof highlights are slightly harsh. B has a completely sealed stone top, a floating wooden cylinder and a blurry triangular roof.",
+   "B immediately reads as a working well, with an open stone ring, visible water, suspended bucket and distinctive overlapping shingles. A has a solid paved top, a floating wooden cylinder and a blurry triangular roof.",
+   "A reads immediately as a well, with distinct shingles, painted stone blocks, visible water and a suspended bucket. B has a completely sealed stone top, a floating wooden cylinder and a blurry roof texture.",
+   "A has a completely sealed well opening, a floating wooden cylinder and a blurry pyramidal roof. B reads immediately as a well even at phone size, with distinct shingles, masonry, water and a suspended bucket. Some roof edges look thin and jagged."
+  ],
+  "flaws": [
+   "Several roof shingles have thin, jagged protrusions underneath their edges.",
+   "The side views expose conspicuous gaps between the roof and diagonal wooden supports.",
+   "The pale stone rim has nearly white highlights that obscure its painted surface.",
+   "Roof shingles have harsh yellow highlights and very dark seams.",
+   "The stone rim has nearly white upper faces that lose their painted detail.",
+   "The thin rope and crank almost disappear at phone size.",
+   "The roof shingles have very bright yellow highlights that obscure some painted detail.",
+   "The pale top rim of the well is washed out across several stones.",
+   "The thin rope and crank become difficult to distinguish at phone size."
+  ]
+ },
+ "keep_coal": {
+  "live": [
+   2,
+   2,
+   2
+  ],
+  "trial": [
+   5,
+   7,
+   6
+  ],
+  "pair_live": [
+   2,
+   3,
+   3,
+   3
+  ],
+  "pair_trial": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "won": 4,
+  "clearly": 4,
+  "asked": 4,
+  "why": [
+   "B's wooden enclosure, faceted coal and T-handled shovel form a recognizable resource pile even at phone size. The shovel blade is difficult to distinguish among the rocks. A looks like overlapping black balls beside a disconnected orange stick.",
+   "A reads as a coal bin with a shovel even at phone size. B looks like a cluster of dark balls beside a disconnected stick. A's scattered coal pieces look suspended above the ground.",
+   "A looks like a cluster of smooth black balls beside an orange stick. B's wooden enclosure, angular rocks and shovel handle give it a recognizable silhouette even at phone size.",
+   "A's warm wooden enclosure, faceted coal and T-shaped shovel handle form a coherent, recognisable prop. The tool becomes difficult to distinguish at phone size. B looks like a handful of dark rounded balls beside a plain orange stick, with almost no painted surface detail."
+  ],
+  "flaws": [
+   "The coal pieces look like near-identical faceted balls with repeated triangular highlights.",
+   "Only a narrow T-shaped handle is clearly visible above the pile, making the tool ambiguous.",
+   "At gameplay size the entire prop shrinks to a dark patch inside a tiny orange rectangle.",
+   "The shovel blade is almost entirely concealed, leaving a conspicuous T-shaped stick.",
+   "The coal pieces are unusually round and similar in size.",
+   "At phone scale the coal and shovel collapse into a tiny dark mound with an orange stroke.",
+   "At phone size the bin is tiny beside the hero and the contents become an indistinct dark patch.",
+   "The coal pieces look like repeated rounded balls with angular white highlights.",
+   "The shovel blade is almost entirely concealed, leaving a prominent orange T-shaped stick."
+  ]
+ },
+ "mapkit_pad_crystal": {
+  "live": [
+   3,
+   3,
+   3
+  ],
+  "trial": [
+   6,
+   8,
+   7
+  ],
+  "pair_live": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "pair_trial": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "won": 4,
+  "clearly": 4,
+  "asked": 4,
+  "why": [
+   "A has a coherent circular silhouette, distinct concentric paving rings and readable crystal clusters. The central disc is rather plain. B looks like scattered overlapping slabs with large irregular gaps and isolated flat cyan spikes.",
+   "B has a clear circular silhouette, concentric stone rings and bright crystal clusters. A looks like overlapping square slabs with irregular dark gaps and a single flat blue spike. B's central disc is comparatively plain.",
+   "A has a clean circular silhouette, concentric stone rings and distinctive crystal clusters. B looks like overlapping loose slabs with triangular gaps, muddy surfaces and a single flat cyan spike.",
+   "A has overlapping, disconnected slabs, muddy purple stone and isolated cyan spikes. B has a clean circular silhouette, distinct concentric paving and jewel-like crystals. Its centre is slightly plain."
+  ],
+  "flaws": [
+   "The centre and both surrounding stone rings are very similar shades of purple.",
+   "The centre stone has broad, blurry streaks of light across its surface.",
+   "The small crystal clusters barely break the flattened silhouette and become difficult to distinguish at reduced size.",
+   "The centre disc has a broad, blurry lavender patch.",
+   "Several small crystals merge into indistinct blue-purple clumps along the front rim.",
+   "The broad central disc has soft, indistinct streaks across an otherwise empty surface.",
+   "The concentric stone rings have very similar lavender values, with most separation coming from dark seams.",
+   "Several small crystals along the near edge merge into irregular blue and pink blobs."
+  ]
+ },
+ "mapkit_wall_crystal": {
+  "live": [
+   5,
+   5,
+   4
+  ],
+  "trial": [
+   7,
+   6,
+   6
+  ],
+  "pair_live": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "pair_trial": [
+   7,
+   7,
+   8,
+   7
+  ],
+  "won": 4,
+  "clearly": 4,
+  "asked": 4,
+  "why": [
+   "B has clearly separated masonry, bright painted edges and readable fallen blocks. Its cyan spikes look flat and its bricks are rather uniformly pink. A's dark, mottled stonework blends together and disappears against the ground.",
+   "A's highlighted brick edges and deep mortar lines make the broken wall much clearer. B's dense rock texture blurs the individual bricks together. Both have flat cyan spikes that look unfinished beside the painted stone.",
+   "B has distinct painted bricks, bright upper edges and readable broken masonry. A's dark, mottled stone blends together. Both have conspicuously flat cyan spikes.",
+   "A's individually painted bricks, bright upper edges and separated rubble make the ruined wall much easier to read. The solid cyan spikes look unfinished, and some bricks protrude awkwardly. B's dark, uniformly mottled stone obscures the brickwork."
+  ],
+  "flaws": [
+   "The cyan spikes are flat, nearly featureless triangles beside the more detailed purple crystals.",
+   "The masonry and scattered rubble have very similar purple values, weakening their separation.",
+   "Several upper bricks terminate in abrupt rectangular steps along the broken crest.",
+   "The tall cyan spikes are featureless triangular wedges beside the painted violet crystals.",
+   "The wall and scattered rubble blend together in nearly identical purple tones.",
+   "Several bricks along the broken upper edge have blunt, perfectly horizontal ends.",
+   "The cyan spikes along the top are flat, featureless triangles beside the shaded purple crystals.",
+   "The central break in the front has a deep rectangular notch with an abruptly projecting brick.",
+   "The lower courses and scattered rubble blend together in nearly identical dark purple tones."
+  ]
+ },
+ "gear_bow_moonstone": {
+  "live": [
+   6,
+   4,
+   4
+  ],
+  "trial": [
+   7,
+   7,
+   7
+  ],
+  "pair_live": [
+   3,
+   3,
+   2,
+   3
+  ],
+  "pair_trial": [
+   8,
+   8,
+   7,
+   7
+  ],
+  "won": 4,
+  "clearly": 4,
+  "asked": 4,
+  "why": [
+   "A has a graceful silhouette, clean blue inlays and a thin string. Small white flaps protrude near the string attachments. B has doubled strings and a huge pale sheet obscuring most of the bow in the rightmost view.",
+   "A has doubled white strings in profile and a huge opaque white oval obscuring the bow from the fourth angle. B preserves the open silhouette and visible blue-and-gold detailing, though small white flaps remain near the string attachments.",
+   "A preserves the bow's elegant curved silhouette and single string, although the rear view has awkward protrusions. B has doubled strings and an enormous pale sheet obscuring almost the entire bow from one side.",
+   "A has a huge opaque white sheet covering nearly the entire fourth view and visibly doubled bowstrings. B preserves the elegant curved silhouette and blue-and-ivory detailing, although small white fragments remain near the string attachments and some highlights are blown out."
+  ],
+  "flaws": [
+   "The central spiral ornaments look crowded and uneven when viewed edge-on.",
+   "The broad ivory limbs have washed-out highlights that obscure their sculpted edges.",
+   "The blue insets have blurry, streaky shading, particularly on the lower limb.",
+   "The broad ivory surfaces look washed out, especially in the second view.",
+   "The blue insets have blurry, uneven boundaries against the ivory limbs.",
+   "The central ornament becomes a crowded cluster of overlapping shapes in the fourth view.",
+   "The upper limb has a large washed-out white patch in the edge-on view.",
+   "The circular ornaments around the grip look uneven and chunky from behind.",
+   "The blue inlays have soft, patchy shading and indistinct edges near the tips."
+  ]
+ },
+ "mapkit_stairs_magma": {
+  "live": [
+   4,
+   4,
+   4
+  ],
+  "trial": [
+   7,
+   6,
+   7
+  ],
+  "pair_live": [
+   5,
+   4,
+   5,
+   5
+  ],
+  "pair_trial": [
+   7,
+   7,
+   8,
+   7
+  ],
+  "won": 4,
+  "clearly": 4,
+  "asked": 4,
+  "why": [
+   "B's illuminated stair edges and individually painted side stones make the steps much clearer. The exposed red side has conspicuously repeating rock patterns, and the glowing cube looks crude. A's broad side panels are blurry and the dark steps merge together.",
+   "A has distinct masonry blocks, crisp stair edges and warm highlights. B has blurry grey side walls and muddy red stonework. A still has conspicuous vertical seams and bare glowing cubes.",
+   "B has clearly separated stone courses, bright tread edges and richer painted rock faces. A's outer wall is blurry and vertically streaked, and the steps lack definition. Both have a conspicuously plain glowing cube.",
+   "A has clearly defined masonry, bright tread edges and stronger depth. Its exposed red sides have conspicuously repeating rock patterns, and the glowing cube looks crude. B has blurry grey side panels and dark, weakly separated steps."
+  ],
+  "flaws": [
+   "The exposed side has obvious vertical texture seams dividing the masonry into columns.",
+   "The glowing beacon is a featureless bright yellow cube.",
+   "The large rear face has a repetitive red rock pattern that differs sharply from the blockwork on the opposite side.",
+   "The broad red stone faces show conspicuously repeated diagonal rock patterns.",
+   "The side facing away from the parapet has thin vertical seams running the full height of individual steps.",
+   "The lantern is a featureless, intensely saturated yellow cube.",
+   "The same diagonal rock pattern repeats conspicuously across the tall red side panels.",
+   "Thin bright seams appear along several tread corners and vertical panel joins.",
+   "The torch is a plain glowing cube on a chunky rectangular bracket."
+  ]
+ },
+ "icon chest_raid": {
+  "live": [
+   5,
+   7,
+   5,
+   5
+  ],
+  "trial": [
+   8,
+   9,
+   8,
+   8
+  ],
+  "won": 4,
+  "asked": 4,
+  "pair_live": [
+   5,
+   7,
+   5,
+   5
+  ],
+  "pair_trial": [
+   8,
+   9,
+   8,
+   8
+  ]
+ }
+}

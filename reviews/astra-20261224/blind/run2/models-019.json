@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "H0HF2",
+    "seen": "Snowy wooden barricade with tree roots",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The twisting trunks merge into a tangled mass around the central wooden panel.",
+     "The snow-covered tree crown and round central ornament make the front resemble a little house.",
+     "The side views show three pale, nearly featureless log ends with uneven outlines."
+    ]
+   },
+   {
+    "code": "21PG9",
+    "seen": "Bronze armoured knight with sword",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "A large dark gap is exposed beneath the shoulder plate in the side view.",
+     "The overlapping thigh plates have jagged, streaky edges that merge into the straps.",
+     "The helmet, breastplate, belts and boots share similar orange-brown tones and blend together at phone size."
+    ]
+   },
+   {
+    "code": "3UBDY",
+    "seen": "Castle gateway with purple turrets",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lower tower walls have soft, uneven brick outlines, especially on the sides.",
+     "The ivy beside the arch and doors forms indistinct yellow-green clumps.",
+     "The purple roof shingles have irregular, sometimes fused lower edges."
+    ]
+   },
+   {
+    "code": "RPR5Z",
+    "seen": "Snow-covered triple cannon tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The upper cannon opening is partially obscured by a thick, uneven snow lip.",
+     "The bright orange barrel interiors resemble glowing lamps in the small front view.",
+     "The garland and tiny ornaments around the middle merge into a mottled strip at phone size."
+    ]
+   },
+   {
+    "code": "KKPW7",
+    "seen": "Glowing brick forge with anvil",
+    "shape": 8,
+    "paint": 7,
+    "colour": 6,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The red brickwork, metal bands and anvil have very similar reddish-purple shading.",
+     "The fire inside the front arch is a diffuse yellow-orange patch with indistinct flame shapes.",
+     "The rear chimney bricks have soft, uneven mortar lines and blotchy shading."
+    ]
+   },
+   {
+    "code": "OT34U",
+    "seen": "Blue and gold rank banner",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "The rightmost side view shows separated parallel strips along the hanging cloth edge.",
+     "Jagged dark outlines trail the star and chevron on the front.",
+     "The gold trim, finial and tassels have blown-out yellow-white highlights that obscure their forms."
+    ]
+   }
+  ]
+ }
+}

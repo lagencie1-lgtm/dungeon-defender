@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "UELQX",
+    "seen": "Pink frost crystal tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The large purple crystal has cloudy, muddy facets, especially from the front.",
+     "The silver snowflakes on the side panels are faint and patchy.",
+     "The smaller purple crystals merge into the main crystal at phone size."
+    ]
+   },
+   {
+    "code": "H2JZ7",
+    "seen": "Wooden catapult on stone platform",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front, the throwing arm disappears behind the crossbeam and ammunition.",
+     "The rear green banner has a blotchy, indistinct centre.",
+     "At phone size the rock and its wooden cup blend into the frame."
+    ]
+   },
+   {
+    "code": "IBWHS",
+    "seen": "Merchant counter with weighing scales",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The scales, countertop and posts are nearly the same orange-gold colour.",
+     "The rope wraps around the corner posts look swollen and fused together.",
+     "At phone size the scales disappear into the countertop and the whole object resembles a chest."
+    ]
+   },
+   {
+    "code": "E86ZD",
+    "seen": "Wooden bucket or barrel",
+    "shape": 4,
+    "paint": 3,
+    "colour": 5,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The dark wooden top looks like a separate flat disc sitting above the rim.",
+     "The vertical wood grain is blurry and stretched across the sides.",
+     "The bottom metal hoop has a jagged outline and a mottled grey texture."
+    ]
+   },
+   {
+    "code": "HYPUG",
+    "seen": "Ice king in silver armour",
+    "shape": 6,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The chest medallion visibly floats away from the torso in the side view.",
+     "The chainmail around the waist forms a tangled mass of oversized, irregular loops.",
+     "The knee plates and shin guards have overlapping, uneven blue and silver edges that blur together at phone size."
+    ]
+   },
+   {
+    "code": "N9AGR",
+    "seen": "Blue crystal-powered mechanical tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The cream and orange banner has ragged, smeared colour boundaries on both faces.",
+     "The small gears on the upper gold band have soft, uneven teeth.",
+     "The brightest faces of the large crystal wash out to almost solid white."
+    ]
+   }
+  ]
+ }
+}

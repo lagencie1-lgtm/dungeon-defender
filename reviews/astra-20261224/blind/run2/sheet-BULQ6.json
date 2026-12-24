@@ -1,0 +1,111 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden castle on blue shield",
+    "shape": 9,
+    "paint": 9,
+    "colour": 10,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The central tower's upper window nearly disappears at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Goggled mechanic holding a wrench",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The dark wrench handle merges into the brown gloves.",
+     "The wrench head loses its distinctive open jaw at phone size.",
+     "The goggles blend into the similarly coloured hair at small size."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Hooded archer with a dog",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The bowstring cuts across the hand and clothing.",
+     "The dog's face, hood and quiver crowd the left side at phone size.",
+     "The narrow brown bow almost disappears against the background."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Purple wizard with crystal staff",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 8,
+    "overall": 9,
+    "flaws": [
+     "The dark hair merges with the shadow beneath the hat brim.",
+     "The staff crystal and upper gold setting are crowded against the hat at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Young knight holding a sword",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The brown glove and sword grip merge into a single dark mass at phone size."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Crossed swords on wooden shield",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The two pale blades lose their separation at the central crossing at phone size."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Glowing lantern on wooden post",
+    "shape": 8,
+    "paint": 9,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The large orange post cap competes with the lantern for attention.",
+     "The gold hanging loop merges into the bracket above it at phone size.",
+     "The pale stones at the base read as a single irregular lump when small."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Turquoise gemstone on gold chain",
+    "shape": 8,
+    "paint": 9,
+    "colour": 10,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "Several links along the upper chain have pinched or nearly closed openings.",
+     "The lower chain links merge with the pendant's central gold loop at phone size."
+    ]
+   }
+  ]
+ }
+}

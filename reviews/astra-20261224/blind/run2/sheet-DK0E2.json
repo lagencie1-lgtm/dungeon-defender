@@ -1,0 +1,118 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver shield-shaped lantern pendant",
+    "shape": 6,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "Both side views have detached white flecks around the central ornament.",
+     "The central white gemstone loses most of its facets in bright glare.",
+     "The rear lantern and leaves blend into the silver backing."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Golden leather boot",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The ankle strap blends into the similarly coloured leather on the inner side.",
+     "The rear calf has a broad, softly shaded patch with little definition."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Brown leather bracer with lantern",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The straight rectangular body and open top resemble a container.",
+     "The rear brown panel has broad, streaky vertical shading.",
+     "The small lantern ornament loses definition against the orange bands."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Short layered golden armour cuff",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 5,
+    "flaws": [
+     "The overlapping plates have wavy, uneven edges in both side views.",
+     "The lower side openings look pinched and flattened.",
+     "The belt, lantern and surrounding plates merge into a dense orange cluster."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Long golden armoured bracer",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The side straps bunch into chunky, uneven blocks.",
+     "The overlapping side plates end in awkward projecting points.",
+     "The lantern and buckle compete for space on the decorated face."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Golden hood",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The second view has a large mottled grey-orange smear across the hood.",
+     "The face opening has a jagged, uneven rim in profile.",
+     "The rear is a nearly featureless yellow-orange dome."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Fragments of a brown cape",
+    "shape": 1,
+    "paint": 2,
+    "colour": 3,
+    "read": 1,
+    "overall": 1,
+    "flaws": [
+     "The second view shows disconnected curved strips with large gaps between them.",
+     "The outer edges break into thin spikes and isolated floating flecks.",
+     "The brown surfaces have abrupt white patches and large flat dark areas."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Belted golden hooded tunic",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The front waist folds bunch into sharp, bright creases beneath the belt.",
+     "The shoulder layers blend into the sleeves in profile.",
+     "The gold collar and chest fabric have little colour separation."
+    ]
+   }
+  ]
+ }
+}

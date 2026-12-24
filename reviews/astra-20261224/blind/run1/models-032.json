@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "2BUZO",
+    "seen": "Red and gold triple cannon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The upper cannon opening is pinched into an uneven crescent in the front view.",
+     "The red feather-like ornaments beneath the barrels bunch together into an indistinct mass.",
+     "The bright yellow barrel interiors make the openings look shallow."
+    ]
+   },
+   {
+    "code": "ZH1B1",
+    "seen": "Green hooded little archer",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bow is extremely thin and disappears against the forearm in profile.",
+     "The fingers on the lowered hand are blunt and partially fused.",
+     "The large green hood has blurry, uneven dark patches around its side folds."
+    ]
+   },
+   {
+    "code": "QT10S",
+    "seen": "Cluster of glowing volcanic rocks",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The tallest pillar has broad, blurry red streaks down its front face.",
+     "The smaller rocks merge into a lumpy continuous skirt around the base.",
+     "The dark red pillar faces blend together, particularly in the front view."
+    ]
+   },
+   {
+    "code": "HV95F",
+    "seen": "Gold banded wooden spike barricade",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The horizontal logs and upright posts share very similar orange-brown values.",
+     "The front leaf decorations become indistinct yellow flecks at phone size.",
+     "The overlapping gold collars and log ends look crowded in the end views."
+    ]
+   },
+   {
+    "code": "ML0VM",
+    "seen": "Snowy Christmas wooden barricade",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The exposed horizontal log ends have flat tan circles with little wood detail.",
+     "The rope loops bunch into irregular pale lumps around the posts in the end views.",
+     "The presents and hanging ornaments become scattered red and yellow specks at phone size."
+    ]
+   },
+   {
+    "code": "FCN97",
+    "seen": "Pink crystal frost tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 6,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The crystal is a narrow, uneven sliver from one side and leans heavily in the phone view.",
+     "The snowy upper rim forms a knobbly ring of poorly separated white and lavender lumps.",
+     "The pale crystal, silver ornament and lavender rim blend together at phone size."
+    ]
+   }
+  ]
+ }
+}

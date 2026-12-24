@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "ADUH8",
+    "seen": "Gold-trimmed lightning obelisk",
+    "shape": 7,
+    "paint": 6,
+    "colour": 8,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The dark front face has a faint brown scratch and a partial gold lightning mark at its right edge.",
+     "The gold lightning design is much clearer on the back than the front.",
+     "The turquoise crystal and forked crown become tiny at phone size, leaving a mostly plain tapered silhouette."
+    ]
+   },
+   {
+    "code": "7C1Y3",
+    "seen": "Stone wall with glowing fissure",
+    "shape": 4,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "In both side views the broad stone cap projects far beyond the very thin wall beneath it.",
+     "The wall blocks repeat the same mottled rock pattern conspicuously across the front and back.",
+     "The glowing orange fissure is a thin, nearly straight streak with abrupt ends on the front face."
+    ]
+   },
+   {
+    "code": "67SEE",
+    "seen": "Flagged archer watchtower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The ivy on the sides forms several rounded green clumps with indistinct leaf shapes.",
+     "The orange arrow feathers blend into the similarly coloured wooden balcony at phone size."
+    ]
+   },
+   {
+    "code": "PLRSY",
+    "seen": "Pink twin crossbow tower",
+    "shape": 7,
+    "paint": 8,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The two crossbows overlap into a crowded mass of red limbs, strings and gold fittings in the front view.",
+     "The red weapons blend into the red platform and pink battlements at phone size.",
+     "The pale star and scroll designs on the banners are faint against the pink cloth."
+    ]
+   },
+   {
+    "code": "L8I8X",
+    "seen": "Wooden ballista on a tripod",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From the front the arrowhead is largely hidden beneath the bow's central joint.",
+     "The bow, stock and supporting legs share very similar orange-brown tones, especially at phone size.",
+     "The white bindings at the top centre of the bow merge into a bulky irregular knot."
+    ]
+   },
+   {
+    "code": "VTM36",
+    "seen": "Stacked crates, barrels and rope",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The crates, barrels and rope are all strongly orange, reducing separation where they touch.",
+     "The lower coils of rope merge into a soft, uneven mass along the front edge."
+    ]
+   }
+  ]
+ }
+}

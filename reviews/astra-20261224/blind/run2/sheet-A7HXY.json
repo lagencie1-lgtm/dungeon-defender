@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Golden woodland bow",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The bowstring appears as two bright parallel lines in the broad views.",
+     "The upper and lower limbs have cluttered, jagged inner edges.",
+     "The green wrapping blends into the gold around the grip."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Twisted wooden staff with pearl",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The pearl is almost completely obscured by branches in the rightmost view.",
+     "The yellow-green clusters below the head look lumpy and indistinct.",
+     "The thin vines and wood grain merge along the shaft."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Vine-covered broad sword",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The blade has uneven, chipped-looking edges and a bulky angular tip.",
+     "The long white central strip ends abruptly near the guard.",
+     "The yellow-green growths on the lower blade look like irregular blobs."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Straight silver sword with golden guard",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The blade has conspicuous narrow white streaks with abrupt ends.",
+     "The guard looks like a bulky rounded lump in both side views.",
+     "The brown vine disappears against the dark grip."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Curved silver scimitar",
+    "shape": 8,
+    "paint": 6,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "A bright white circular spot protrudes near the blade base in three views.",
+     "The blade has streaky grey and beige bands along its length.",
+     "The green and brown wrapping forms an uneven bulge around the grip."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Oversized adjustable wrench",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 7,
+    "flaws": [
+     "A bright white spot interrupts the metal beneath the jaws.",
+     "The yellow-green growths obscure the head and handle in the side views.",
+     "The small gears, vines and gold trim crowd together below the adjustment screw."
+    ]
+   }
+  ]
+ }
+}

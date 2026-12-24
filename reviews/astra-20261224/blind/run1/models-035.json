@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "I9GRR",
+    "seen": "Snowy Christmas lightning tower",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The orange prongs collapse into a tangled spike against the striped pole in side views.",
+     "The blue upper walls have blurry, uneven patches around the angular cracks.",
+     "The lightning emblem nearly disappears against the pale blue wall at phone size."
+    ]
+   },
+   {
+    "code": "LKR59",
+    "seen": "Red-roofed wooden guard tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The rear and side walls have broad, dark brown planks with little painted grain.",
+     "The flag looks crumpled against the finial in the rightmost view."
+    ]
+   },
+   {
+    "code": "ZPQRD",
+    "seen": "Red and gold fire cannon",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The glowing ammunition in the rear bin merges into an indistinct dark mound at phone size.",
+     "The barrel mouth has a soft, smeared orange interior compared with the sharply defined rim."
+    ]
+   },
+   {
+    "code": "9Z1XH",
+    "seen": "Purple lightning dragon",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The tail tip appears as a blunt, flat orange stump in both side views.",
+     "The forearms and thighs have lumpy, softly defined purple forms.",
+     "The eyes and brow are crowded together beneath the large forehead crest."
+    ]
+   },
+   {
+    "code": "YO29G",
+    "seen": "Ruined purple crystal pillar",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The shaft has repetitive, blurry diagonal stone markings across nearly identical stacked sections.",
+     "The rubble, pedestal and shaft merge into the same dark purple mass.",
+     "The top crystal is a flat cyan spike, while the smaller crystal has conspicuously mottled pink and blue patches."
+    ]
+   },
+   {
+    "code": "DNR6O",
+    "seen": "Root-covered wooden barricade",
+    "shape": 6,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The twisting roots, pointed posts and horizontal logs overlap into a crowded brown mass.",
+     "The circular orange ornament blends into the surrounding wood at phone size.",
+     "The small tree and bulky central structure give the silhouette the appearance of a building rather than a roadblock."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "NB2MZ",
+    "seen": "Wooden archer watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The orange roof and timber supports blend together at phone size.",
+     "The bow emblem on the front railing is thin and difficult to distinguish.",
+     "The arrow bundles along the lower corners have ragged, crowded silhouettes."
+    ]
+   },
+   {
+    "code": "GAVNC",
+    "seen": "Stone well with glowing pink liquid",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The thick wooden posts obscure almost the entire bucket from the sides.",
+     "The bucket bottom blends into the glowing pink surface at phone size.",
+     "Several stones around the bottom rim have soft, indistinct edges."
+    ]
+   },
+   {
+    "code": "LZKVB",
+    "seen": "Magic tower with floating purple orb",
+    "shape": 8,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The copper bands cut across the lightning emblem on the front.",
+     "The orb has cloudy, indistinct patches across its surface.",
+     "The upper prongs overlap the orb awkwardly in both side views."
+    ]
+   },
+   {
+    "code": "7ULND",
+    "seen": "Roofed noticeboard with hanging bell",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The three parchment sheets appear completely blank.",
+     "The hanging bell blends into its orange wooden bracket.",
+     "The rear planks have broad, soft streaks with little visible grain."
+    ]
+   },
+   {
+    "code": "MVIM6",
+    "seen": "Purple stone staircase with blue light",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The stone texture is blurry and stretched across the large vertical faces.",
+     "The stair treads and risers merge into nearly identical dark purple values.",
+     "The bright cyan cube on the bottom post looks flat and untextured."
+    ]
+   },
+   {
+    "code": "UT0DV",
+    "seen": "Lightning tower with copper antenna",
+    "shape": 7,
+    "paint": 7,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The narrow antenna and small terminal ball become difficult to distinguish at phone size.",
+     "The lightning emblem is faint against the purple body, especially on the back.",
+     "The broad side panels have uneven, smeared-looking purple shading."
+    ]
+   }
+  ]
+ }
+}

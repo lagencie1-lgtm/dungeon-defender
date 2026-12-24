@@ -1,0 +1,114 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "number": 1,
+    "seen": "Silver sword with jeweled golden guard",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The blade edges and tip are noticeably soft and fuzzy.",
+     "The narrow blade becomes a thin grey streak at phone size.",
+     "The red guard jewel loses its shape at phone size."
+    ]
+   },
+   {
+    "number": 2,
+    "seen": "Chainmail shirt with golden collar",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The chest and lower hem contain irregular, fused-looking metal loops.",
+     "Scattered green and brown links give the silver mail a mottled appearance.",
+     "At phone size the rings collapse into a noisy brown mass."
+    ]
+   },
+   {
+    "number": 3,
+    "seen": "Gold ring with green gemstone",
+    "shape": 9,
+    "paint": 9,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The upper-left gemstone facets merge into a large white highlight."
+    ]
+   },
+   {
+    "number": 4,
+    "seen": "Brown leather sandals with teal straps",
+    "shape": 8,
+    "paint": 8,
+    "colour": 6,
+    "read": 6,
+    "overall": 7,
+    "flaws": [
+     "The dark leather straps blend into the footbeds and ankle openings.",
+     "The overlapping sandals merge into one dark cluster at phone size.",
+     "The small buckles and stitching largely disappear at phone size."
+    ]
+   },
+   {
+    "number": 5,
+    "seen": "Green padded coat with brown belt",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 7,
+    "overall": 7,
+    "flaws": [
+     "The right sleeve blends into the dark green torso.",
+     "The belt buckle and chest lacing become indistinct at phone size.",
+     "The lower front trim is noticeably uneven on either side of the opening."
+    ]
+   },
+   {
+    "number": 6,
+    "seen": "Crossed curved swords",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The pale blades have little tonal separation at the crossing.",
+     "The cream blade faces contain broad, nearly featureless patches."
+    ]
+   },
+   {
+    "number": 7,
+    "seen": "Golden padlock with turquoise jewel",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 10,
+    "overall": 9,
+    "flaws": [
+     "The right side of the lock body has a broad, muddy brown shadow.",
+     "The shackle and body blend together at their gold contact points."
+    ]
+   },
+   {
+    "number": 8,
+    "seen": "Teal tunic with golden trim",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The dark angular folds across the chest look patchy beside the smooth collar and trim.",
+     "The belt buckle's inner detail becomes indistinct at phone size."
+    ]
+   }
+  ]
+ }
+}

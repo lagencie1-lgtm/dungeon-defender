@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "OWVHQ",
+    "seen": "Purple crystal knight with sword",
+    "shape": 7,
+    "paint": 7,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The breastplate, shoulder plates and arm guards merge into a mass of similarly bright pink-purple detail at phone size.",
+     "The back of the helmet has a large, nearly featureless mauve surface.",
+     "The overlapping thigh and shin plates form tangled, uneven ridges around the knees."
+    ]
+   },
+   {
+    "code": "GOG9D",
+    "seen": "Smiling little orange rock golem",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "The pale rocks on the side of the head have broad, blurry yellow-grey patches.",
+     "At phone size the eyes, smile and glowing chest almost disappear into the orange body."
+    ]
+   },
+   {
+    "code": "FGFM9",
+    "seen": "Broken stone pillar with glowing rune",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The glowing zigzag visibly floats away from the pillar in the side view.",
+     "The shaft, base and fallen stones share a muddy, mottled brown texture with little separation.",
+     "The fallen cylindrical stone has a conspicuous flat, pale rectangular highlight on its curved surface."
+    ]
+   },
+   {
+    "code": "8F1L3",
+    "seen": "Blue banner with silver diamond",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The silver cloth edging has jagged dark gaps and uneven strips, especially along the right edge of the back.",
+     "The bright cyan folds form repetitive glowing bands across the fabric.",
+     "The hanging metal ornaments have rough, speckled highlights and indistinct lower edges."
+    ]
+   },
+   {
+    "code": "X1FEN",
+    "seen": "Tree growing through ruined brick tower",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The canopy consists of rounded lumps covered in blurry patches of yellow and green.",
+     "The roots running down the outer walls look like long, narrow poles with abrupt bends and thin, pointed ends.",
+     "The broad side walls have repetitive brick highlights that compete with the broken openings and roots."
+    ]
+   },
+   {
+    "code": "MG7WE",
+    "seen": "Tattered blue military star banner",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lower cloth edge has a broad, grainy grey-brown smear across the torn points.",
+     "The small holes in the fabric have conspicuously angular, stepped edges.",
+     "The rope loops and gold post cap have noisy, broken highlights that obscure their forms."
+    ]
+   }
+  ]
+ }
+}

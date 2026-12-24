@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "P3K7V",
+    "seen": "Armoured skeleton with rusty sword",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The sword blade has a blunt, uneven outline and blurry rust patches.",
+     "The fingers of the open hand are thick and partly fused.",
+     "The green cloth across the back has broad, muddy patches with little fabric definition."
+    ]
+   },
+   {
+    "code": "TQPPQ",
+    "seen": "Round stone platform with gold trim",
+    "shape": 7,
+    "paint": 5,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The paving on top is blurry and densely mottled.",
+     "The thin gold rim has a jagged, broken-looking lower edge.",
+     "The two stone tiers blend together in nearly identical beige tones."
+    ]
+   },
+   {
+    "code": "H2AVV",
+    "seen": "Wooden watchtower with patched roof",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The roof patches and stitching have soft, uneven edges.",
+     "The ladder blends into the similarly coloured wooden supports at phone size.",
+     "The small gears on the upper railing have irregular, indistinct teeth."
+    ]
+   },
+   {
+    "code": "1F207",
+    "seen": "Baby unicorn with rainbow mane",
+    "shape": 7,
+    "paint": 6,
+    "colour": 7,
+    "read": 5,
+    "overall": 6,
+    "flaws": [
+     "The rear of the mane becomes several large, pale lumps with little strand definition.",
+     "The tail loses most of its rainbow stripes on the reverse side.",
+     "At phone size the horn and facial features disappear into a tiny pale silhouette."
+    ]
+   },
+   {
+    "code": "7T6O6",
+    "seen": "Stone staircase with glowing torch",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 7,
+    "overall": 4,
+    "flaws": [
+     "The tall stair sides show the same blurry red rock pattern repeated across separate columns.",
+     "The grey side wall consists of conspicuous vertical slabs with visible joins.",
+     "The torch flame is a glaring yellow cube with a flat orange halo."
+    ]
+   },
+   {
+    "code": "0293Z",
+    "seen": "Glowing purple stone portal",
+    "shape": 5,
+    "paint": 3,
+    "colour": 2,
+    "read": 8,
+    "overall": 4,
+    "flaws": [
+     "The entire opening is a flat, intensely saturated pink shape with no visible interior detail.",
+     "The arch is covered in a noisy, repetitive purple rock texture that obscures individual stones.",
+     "Bright pink rectangular slivers protrude through the upper and side stones."
+    ]
+   }
+  ]
+ }
+}

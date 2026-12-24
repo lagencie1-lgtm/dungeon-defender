@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "E3CA1",
+    "seen": "Cloaked swordsman statue on pedestal",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 8,
+    "overall": 7,
+    "flaws": [
+     "The face and hair blend into a pale mass, especially in profile.",
+     "The rear cape has broad blurry green streaks with little definition between folds.",
+     "The pedestal's lower brown rim has conspicuous patchy highlights."
+    ]
+   },
+   {
+    "code": "21PG9",
+    "seen": "Bronze armoured knight with sword",
+    "shape": 6,
+    "paint": 6,
+    "colour": 5,
+    "read": 6,
+    "overall": 6,
+    "flaws": [
+     "The chest pendant hangs visibly clear of the breastplate in profile.",
+     "The side shoulder plate has a large pale smeared patch above a dark open gap.",
+     "The reddish brown armour, straps and orange trim merge into one busy mass at phone size."
+    ]
+   },
+   {
+    "code": "MY5L6",
+    "seen": "Hanging lantern on twisted tree trunk",
+    "shape": 9,
+    "paint": 7,
+    "colour": 6,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lantern frame and glowing panes are nearly the same orange value.",
+     "The wood grain becomes broad blurry streaks around the lower bend.",
+     "The yellow foliage at the foot of the trunk merges into indistinct clumps."
+    ]
+   },
+   {
+    "code": "O7MXN",
+    "seen": "Crowned knight in white gold armour",
+    "shape": 7,
+    "paint": 6,
+    "colour": 6,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The circular chest ornament floats visibly ahead of the breastplate in profile.",
+     "The side shoulder has a conspicuous irregular white and grey smear.",
+     "The gold decoration on the thighs and shins becomes a jumble of pale orange streaks at small size."
+    ]
+   },
+   {
+    "code": "I5OCQ",
+    "seen": "Red-roofed stone archery tower",
+    "shape": 9,
+    "paint": 8,
+    "colour": 9,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear steps lead into a solid bricked-up arch.",
+     "Several roof shingles have irregular pale chips and streaks that interrupt the red panels.",
+     "The ivy on the side wall bunches into a muddy olive patch beneath the balcony."
+    ]
+   },
+   {
+    "code": "ZP3PM",
+    "seen": "Horned purple knight with round shield",
+    "shape": 9,
+    "paint": 7,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The red shield emblem has blurry, uneven edges and an indistinct centre.",
+     "The rear cape is a largely featureless purple gradient with a jagged notch at the hem.",
+     "The sword hand and grip merge into a cluster of small purple lumps."
+    ]
+   }
+  ]
+ }
+}

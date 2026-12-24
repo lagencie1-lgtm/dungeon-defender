@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "7C1Y3",
+    "seen": "Stone wall with glowing lava crack",
+    "shape": 5,
+    "paint": 4,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The side views show a disproportionately wide stone cap hanging over a very thin wall.",
+     "The front bricks have repetitive, blurry rock patterns and conspicuous rectangular seams.",
+     "The glowing crack is a thin, nearly straight orange line that cuts across the brickwork."
+    ]
+   },
+   {
+    "code": "ILBX3",
+    "seen": "Purple lightning magic tower",
+    "shape": 8,
+    "paint": 7,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The purple roof has uneven, angular dark patches, especially on the sides.",
+     "The gold grass around the foundation forms a cluttered, jagged fringe.",
+     "The lightning emblem loses contrast against the purple roof at phone size."
+    ]
+   },
+   {
+    "code": "TYP7Q",
+    "seen": "Christmas ice crystal tower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 7,
+    "overall": 8,
+    "flaws": [
+     "From both sides, the ice ring and crystals overlap into a crowded, irregular spike.",
+     "The snow, presents and foliage around the foundation merge into small patches of colour at phone size.",
+     "The pale blue snowflake on the front banner is barely distinguishable at gameplay scale."
+    ]
+   },
+   {
+    "code": "D2UCX",
+    "seen": "Purple banner with three diamonds",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The wooden post has intensely bright orange diagonal streaks that dominate the grain.",
+     "The purple fabric has harsh, luminous magenta bands across its folds.",
+     "The lower silver edging looks uneven and bunched together in the rightmost side view."
+    ]
+   },
+   {
+    "code": "7T6O6",
+    "seen": "Stone stairs with glowing cube",
+    "shape": 5,
+    "paint": 3,
+    "colour": 4,
+    "read": 6,
+    "overall": 4,
+    "flaws": [
+     "The tall brown stair faces show enlarged, blurry rock patterns stretched across their height.",
+     "The grey outer wall consists of flat vertical slabs with conspicuous straight seams.",
+     "The bright yellow cube has almost no visible surface detail and overwhelms the dark staircase."
+    ]
+   },
+   {
+    "code": "5H310",
+    "seen": "Wooden post with hanging lantern",
+    "shape": 9,
+    "paint": 8,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The lantern glass, brass frame, rope and wood share very similar warm orange-yellow tones.",
+     "The upper wooden rim has several swollen, uneven plank ends.",
+     "In the rear view, the lantern is almost completely concealed behind the thick post."
+    ]
+   }
+  ]
+ }
+}

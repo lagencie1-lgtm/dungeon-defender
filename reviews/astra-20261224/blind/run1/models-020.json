@@ -1,0 +1,90 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "X1FEN",
+    "seen": "Ruined brick tower with overgrown tree",
+    "shape": 6,
+    "paint": 5,
+    "colour": 6,
+    "read": 7,
+    "overall": 6,
+    "flaws": [
+     "The upper left wall in the second view has isolated bricks suspended above gaps.",
+     "The roots running down the walls look like thin, angular wooden poles with abruptly cut ends.",
+     "The brick faces have blurry brown patches and bright, uneven seams that make the walls look noisy."
+    ]
+   },
+   {
+    "code": "5UMNN",
+    "seen": "Mortar tower with cannonball hopper",
+    "shape": 9,
+    "paint": 9,
+    "colour": 8,
+    "read": 9,
+    "overall": 9,
+    "flaws": [
+     "The glowing yellow centre of the muzzle makes the barrel opening look unusually shallow.",
+     "The dark cannonballs blend into the reddish hopper at phone size."
+    ]
+   },
+   {
+    "code": "9XI7N",
+    "seen": "Spiked log barricade with round shield",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The pointed post tops have nearly white highlights that obscure the wood grain.",
+     "The central shield's wooden face blends into the horizontal logs behind it at phone size.",
+     "The exposed log ends in both side views vary abruptly from orange to pale green."
+    ]
+   },
+   {
+    "code": "LDI69",
+    "seen": "Broadleaf tree with spreading roots",
+    "shape": 7,
+    "paint": 7,
+    "colour": 8,
+    "read": 10,
+    "overall": 7,
+    "flaws": [
+     "The crown consists of conspicuously separate rounded lumps with dark horizontal gaps between tiers.",
+     "The roots taper into long, flat triangular spikes, especially in the first and fourth views.",
+     "Several foliage clumps have broad white-grey highlights that obscure the painted leaves."
+    ]
+   },
+   {
+    "code": "FGFM9",
+    "seen": "Broken stone pillar with glowing rune",
+    "shape": 5,
+    "paint": 3,
+    "colour": 3,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The glowing zigzag visibly floats away from the pillar in the second view.",
+     "The shaft, pedestal and fallen stones share a muddy, blurry red-brown pattern with little separation.",
+     "The fallen cylindrical stone has a stark, almost white rectangular highlight in the fourth view."
+    ]
+   },
+   {
+    "code": "3PFFR",
+    "seen": "Purple stone wall with crystal spikes",
+    "shape": 4,
+    "paint": 3,
+    "colour": 4,
+    "read": 5,
+    "overall": 4,
+    "flaws": [
+     "The wall blocks have a blurry, crumpled-looking purple texture that obscures individual stone courses.",
+     "The spikes look like thin triangular wedges, with abrupt differences between flat cyan and mottled pink-blue surfaces.",
+     "The raised blocks and lower wall merge into a nearly uniform dark purple strip at small size."
+    ]
+   }
+  ]
+ }
+}

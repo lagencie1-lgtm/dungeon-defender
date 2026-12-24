@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "mapkit_furnace_magma",
+    "better": "yes",
+    "method": "repaint",
+    "second": "game setting",
+    "steps": "Paint horizontal brick courses on every wall, charcoal iron bands, a lighter terracotta roof and a soot-darkened chimney and inner arch. Reduce emission and bloom until the orange channel entrance and recessed arch remain visible around the yellow core.",
+    "expected": 7,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_hoist_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build the frame from thick bevelled timber beams with visible joints, a winch and a pulley, routing continuous ropes between their actual attachment points. Paint warm timber with lighter edges, dark iron fittings and faceted crystals with blue shadows and cyan tips.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "mapkit_low_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build staggered courses of chunky bevelled stones with distinct raised caps and broad, multi-faceted crystal spikes embedded in selected caps. Paint deep violet lower courses, lighter lavender top planes and consistent blue-to-cyan crystal facets with restrained highlights.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_low_forest",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Flatten and merge the moss clumps into irregular mats that drape over stone edges, then break the projecting block into a small cluster of tilted rubble. Paint broad warm-grey stone planes with softer joints, pale worn edges and moss staining beneath the greenery.",
+    "expected": 7,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_low_magma",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build staggered bevelled basalt courses with pronounced crenellations and inset short lava fissures entirely within the end stones. Paint charcoal lower faces, lighter rusty capstones and narrow orange reflections around the fissures.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "mapkit_pad_crystal",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Fit eight bevelled wedge stones around a slightly raised circular centre with narrow even joints, replacing the lone spike with three low faceted crystal inlays spaced around the rim. Paint the centre light lavender against a deep violet ring, with shaded cyan inlays and bright inner bevels that read at phone size.",
+    "expected": 8,
+    "effort": "M"
+   }
+  ]
+ }
+}

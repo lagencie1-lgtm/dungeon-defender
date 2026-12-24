@@ -1,0 +1,91 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "code": "D38E2",
+    "seen": "Decorated wooden barricade",
+    "shape": 7,
+    "paint": 6,
+    "colour": 5,
+    "read": 8,
+    "overall": 6,
+    "flaws": [
+     "The grey-pink wood and dark red vines merge into a muddy mass at phone size.",
+     "The exposed log ends on both sides have flat, faint concentric rings and little surface definition.",
+     "The pointed posts crowd together in side views, obscuring the stepped structure."
+    ]
+   },
+   {
+    "code": "CYX0F",
+    "seen": "Striped market stall with crates",
+    "shape": 8,
+    "paint": 7,
+    "colour": 7,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "Bright yellow highlights wash out the canopy stitching and upper wooden edges.",
+     "The shelves, posts and counter blend together in similarly saturated orange tones.",
+     "The lower stone blocks have broad, blurry patches of shading."
+    ]
+   },
+   {
+    "code": "Q6XUN",
+    "seen": "Ice crystal on stone pedestal",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The snow around the crystal forms an uneven ring of soft, bulbous lumps.",
+     "The brightest crystal facets disappear into the white snow from several angles.",
+     "The snowflake banner is completely hidden from the gameplay camera."
+    ]
+   },
+   {
+    "code": "11QZY",
+    "seen": "Triple-barrel furnace cannon",
+    "shape": 8,
+    "paint": 8,
+    "colour": 7,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "The barrel interiors look like glowing shallow bowls with little visible depth.",
+     "The copper barrels, housing and furnace share a narrow orange-brown colour range.",
+     "The rear rope, striped cloth and metal fittings crowd together into an indistinct cluster."
+    ]
+   },
+   {
+    "code": "I5OCQ",
+    "seen": "Red-roofed archer watchtower",
+    "shape": 8,
+    "paint": 8,
+    "colour": 8,
+    "read": 9,
+    "overall": 8,
+    "flaws": [
+     "The rear staircase leads directly into a blank, bricked-up arch.",
+     "Several roof shingles have irregular gaps and visibly buckled edges.",
+     "The ivy on both sides forms chunky overlapping clumps with little individual leaf definition."
+    ]
+   },
+   {
+    "code": "P2Q4H",
+    "seen": "Fanged dragon cannon with ammunition hopper",
+    "shape": 9,
+    "paint": 8,
+    "colour": 8,
+    "read": 8,
+    "overall": 8,
+    "flaws": [
+     "From the gameplay camera, the toothed muzzle resembles an open monster mouth more than a cannon barrel.",
+     "The dark ammunition in the rear hopper blends into a single lumpy mass.",
+     "The bright gold muzzle rim and teeth merge along the lower edge at phone size."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "items": [
+   {
+    "id": "keep_rack",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build two chunky timber posts with capped tops, two substantial horizontal rails and three broad iron bars with spearhead finials anchored into the lower rail. Paint lengthwise wood grain, cool blue-grey iron with bright bevels and restrained brass rivets.",
+    "expected": 7.5,
+    "effort": "M"
+   },
+   {
+    "id": "keep_ring",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Construct a raised ring of 20\u201324 individually bevelled wedge stones with narrow recessed joints and gently varied heights. Paint warm sandstone faces, darker sides and soft edge highlights, replacing the white patches with four integrated carved keystones.",
+    "expected": 7,
+    "effort": "M"
+   },
+   {
+    "id": "keep_watchtower",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a slightly tapered masonry tower with projecting corner stones, a reinforced footing, recessed arrow slits on every side and a timber-braced balcony. Replace the oversized pyramid with three overlapping courses of golden thatch, thick uneven eaves and a colourful pennant, then paint broad stone shapes and muted honey-brown timber.",
+    "expected": 8,
+    "effort": "L"
+   },
+   {
+    "id": "keep_well",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "",
+    "steps": "Build a hollow ring of chunky bevelled stones around a recessed dark blue water surface, with a wooden spindle, visible thick rope and hanging bucket with a curved handle. Add a substantial pitched roof with overlapping golden thatch, exposed rafters and painted shading beneath the eaves.",
+    "expected": 8,
+    "effort": "M"
+   },
+   {
+    "id": "map_camp",
+    "better": "yes",
+    "method": "mesh edit",
+    "second": "repaint",
+    "steps": "Replace the jagged bindings with grouped rounded rope coils, vary the sharpened log tips, give the banner an uneven folded silhouette and enlarge the fire into three overlapping tapered flame shapes. Paint broad irregular bark grooves, shaded rope twists, pale cut timber and a bold two-sided camp emblem.",
+    "expected": 7.5,
+    "effort": "L"
+   },
+   {
+    "id": "map_gate",
+    "better": "yes",
+    "method": "rebuild",
+    "second": "game setting",
+    "steps": "Rebuild the pillars from large bevelled volcanic stone courses with a stepped lintel, smoothly tapering curved horns and a recessed portal painted with swirling crimson, orange and gold energy. Reduce emissive intensity until the internal pattern survives bloom and concentrate the brightest glow along the inner doorway.",
+    "expected": 8,
+    "effort": "L"
+   }
+  ]
+ }
+}

@@ -258,7 +258,7 @@ if trials then
 				p.Name = name
 				p.Size = Vector3.new(size[1], size[2], size[3])
 				p.Color = Color3.new(1, 1, 1)
-				p.Material = Enum.Material.SmoothPlastic
+				p.Material = Enum.Material.Fabric   -- (as ArtService makes every painted part)
 				p.Anchored = true
 				p.CFrame = CFrame.new(Vector3.new(at and at[1] or 0, at and at[2] or 0, at and at[3] or 0))
 				p.Parent = m
@@ -278,7 +278,10 @@ if trials then
 			m = live(t.like):Clone()
 			for _, p in m:GetDescendants() do
 				if p:IsA("MeshPart") and p.TextureID ~= "" then
-					p.TextureID = t.texture
+					p.TextureID = t.texture or p.TextureID
+					if t.material then   -- (the same model with another surface: how much the sun shines on it)
+						p.Material = Enum.Material[t.material]
+					end
 				end
 			end
 		end

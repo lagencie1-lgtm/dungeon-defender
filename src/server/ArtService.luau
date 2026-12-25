@@ -115,6 +115,13 @@ function ArtService.Start()
 						end
 							if image then
 								part.TextureID = image
+								-- a matte surface for everything that is painted (2026-12-25): on SmoothPlastic the sun laid white and
+								-- grey spots over the painted shadows (the hole in the Shade's hood shone white, the statue's base had
+								-- a white blot). Photographed on ten models in five surfaces; Fabric is what the archer already wears.
+								if part.Material == Enum.Material.SmoothPlastic then
+									part.Material = Enum.Material.Fabric
+									part.Reflectance = 0
+								end
 							end
 						end
 						if r then

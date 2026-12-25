@@ -34,7 +34,16 @@ def paint_of(k):
     return "rbxassetid://" + m[1] if m else None
 
 
+def only_paint(k):
+    small, big = os.path.join(R.T, "c_%s_paint.png" % k), os.path.join(C, k + "_paint.png")
+    if not os.path.exists(small) or os.path.getmtime(small) < os.path.getmtime(big):
+        Image.open(big).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(small)
+    return dict(name="new_" + k, like=k, worn=k, texture="tools/redo/c_%s_paint.png" % k)
+
+
 def one(k):
+    if not os.path.exists(os.path.join(C, k + ".fbx")):      # (the live model in a new paint)
+        return only_paint(k)
     src, out, glow, note = [os.path.join(R.T, "c_" + k + x) for x in (".fbx", ".mesh", "_glow.mesh", ".json")]
     new = os.path.join(C, k + ".fbx")
     if not os.path.exists(new):
@@ -65,7 +74,7 @@ def one(k):
 
 if __name__ == "__main__":
     files = os.listdir(C)
-    keys = sorted({f[:-4] for f in files if f.endswith(".fbx")} | {f[:-10] for f in files if f.endswith("_rigged_paint.png")})
+    keys = sorted({f[:-4] for f in files if f.endswith(".fbx")} | {f[:-10] for f in files if f.endswith("_paint.png")})
     keys = [k for k in keys if re.search(sys.argv[2] if len(sys.argv) > 2 else ".", k)]
     with cf.ThreadPoolExecutor(6) as ex:
         out = list(ex.map(one, keys))

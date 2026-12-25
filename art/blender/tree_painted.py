@@ -103,6 +103,14 @@ def oak_shape(shape):
     trunk = [(0, 0, -0.6), (0.1, 0, 0.6), (0.35, 0.1, 2.2), (0.2, 0.25, 4.0), (-0.15, 0.2, 5.8), (0.05, 0.0, 7.4),
              (0.3, -0.15, 8.6)]
     radii = [2.1, 1.75, 1.4, 1.2, 1.08, 0.98, 0.85]
+    if SECOND:                          # one round dome: a big heart, clumps sunk into it at their own heights, no storeys
+        clumps = [(Vector((0.3, 0.0, 14.4)), (3.7, 3.5, 3.0), 1.0), (Vector((0.2, 0.0, 11.4)), (4.2, 4.1, 3.4), 0.6)]
+        for ang, r, z, sx, sz in ((25, 3.7, 10.3, 2.9, 2.3), (95, 3.6, 11.5, 2.8, 2.4), (150, 3.9, 9.9, 2.9, 2.2), (212, 3.6, 11.2, 3.0, 2.5),
+                                  (270, 3.8, 10.0, 2.8, 2.2), (330, 3.7, 11.7, 2.8, 2.4), (60, 2.2, 13.3, 2.7, 2.3), (190, 2.3, 13.6, 2.8, 2.3),
+                                  (300, 2.2, 13.1, 2.7, 2.2)):
+            a = math.radians(ang)
+            clumps.append((Vector((math.cos(a) * r, math.sin(a) * r, z)), (sx, sx * 0.95, sz), 0.42 + 0.12 * (z - 9.8)))
+        return trunk, radii, clumps
     clumps = [(Vector((0.3, 0.0, 15.2)), (3.0, 2.8, 2.4), 1.0)]
     for ang in (60, 180, 300):
         a = math.radians(ang + rnd.uniform(-15, 15))

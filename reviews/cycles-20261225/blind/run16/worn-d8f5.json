@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The shoulder plates collapse into uneven, overlapping lumps, with small detached-looking pieces sticking up beside the neck.",
+     "The knee guards have jagged black gaps beneath the thigh plates.",
+     "The outer forearm is a broad, blurry blue patch with stretched vertical shading."
+    ],
+    "faults_B": [
+     "Jagged dark gaps remain between the thigh plates and knee guards.",
+     "The chainmail across the tops of both boots stretches into long, uneven spikes.",
+     "The shoulder rims have small broken-looking protrusions along their outer edges."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has coherent rounded shoulder plates and a much stronger knight silhouette from every angle. Its blue plates, silver edging and dark chainmail remain distinct at phone size. A's crumpled shoulders and glaring highlights make the armour harder to read."
+   }
+  ]
+ }
+}

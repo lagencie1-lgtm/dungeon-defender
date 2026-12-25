@@ -258,7 +258,7 @@
  "worn Moonstone": {
   "code": "b952",
   "kind": "worn",
-  "from": 7
+  "from": 15
  },
  "worn Riftkeeper": {
   "code": "0a0f",
@@ -331,7 +331,7 @@
  "gear_boot_moonstone": {
   "code": "b63d",
   "kind": "model",
-  "from": 9
+  "from": 15
  },
  "gear_boot_riftkeeper": {
   "code": "9b8b",
@@ -703,7 +703,7 @@
  "gear_staff_hearthwatch": {
   "code": "1293",
   "kind": "model",
-  "from": 13
+  "from": 15
  },
  "gear_staff_lanternwood": {
   "code": "5f30",
@@ -848,7 +848,7 @@
  "gear_sword_twin_moonstone": {
   "code": "a94f",
   "kind": "model",
-  "from": 7
+  "from": 15
  },
  "gear_sword_twin_riftkeeper": {
   "code": "ddc7",
@@ -1344,7 +1344,7 @@
  "tower_ranger_l2_scrapworks": {
   "code": "b9af",
   "kind": "model",
-  "from": 7
+  "from": 15
  },
  "tower_ranger_l3_scrapworks": {
   "code": "b3ff",

@@ -5656,39 +5656,6 @@
    "new: A has more convincing interlocking mail, cleaner curved fittings and a more coherent buckle. B's fragmented mail and angular fittings make the entire surface look damaged."
   ]
  },
- "gear_boot_moonstone": {
-  "old": [
-   7,
-   7
-  ],
-  "new": [
-   6,
-   6
-  ],
-  "won": 0,
-  "lost": 2,
-  "clearly": 0,
-  "faults_old": [
-   "The front ankle gem is almost entirely white, obscuring its facets and setting.",
-   "The front toe plate has a conspicuous angular split down its centre.",
-   "The chainmail beneath the ankle band looks tangled and uneven on both sides.",
-   "The front jewel is blown out to a featureless white disc.",
-   "The chainmail forms a dense jumble of irregular grey fragments on both sides.",
-   "The front toe has a deep angular crease down its centre."
-  ],
-  "faults_new": [
-   "The front toe plate has a conspicuous angular split down its centre.",
-   "The chainmail forms irregular grey clumps, especially beneath the ankle band on the sides.",
-   "The pale sole, toe trim and ankle rim have little tonal separation, making the boot look washed out.",
-   "The chainmail forms a dense jumble of irregular grey fragments on both sides.",
-   "The pale trim blends into the chainmail, particularly around the heel.",
-   "The jewel projects as a bright white block in the opposite side view."
-  ],
-  "why": [
-   "old: B separates the blue armour, metal borders and chainmail more effectively. Its boot silhouette reads slightly better, although the glaring gem and rough mail remain distracting.",
-   "old: A's warmer trim separates the blue armour, mail and sole more clearly at small size. B has a better-defined front jewel but weaker overall separation."
-  ]
- },
  "gear_helm_riftkeeper": {
   "old": [
    6,
@@ -6638,39 +6605,6 @@
    "old: B has cleaner, more continuous side bands and a better-supported lower rim. Its front plate sits more closely against the body, while A's exaggerated taper and projecting plate make the construction look awkward from both sides."
   ]
  },
- "gear_staff_hearthwatch": {
-  "old": [
-   7,
-   8
-  ],
-  "new": [
-   6,
-   7
-  ],
-  "won": 0,
-  "lost": 2,
-  "clearly": -2,
-  "faults_old": [
-   "The orb is blown out to nearly flat yellow, losing its surface detail.",
-   "The ribbons form a thick rectangular mass over the grip in the rightmost view.",
-   "The red grip wraps look uneven and swollen.",
-   "The orb is an almost featureless yellow disc, with its surface detail lost in the glow.",
-   "The red ribbons become extremely thin and jagged in the front and back views.",
-   "In the rightmost view, the ribbons overlap into a stiff rectangular mass that obscures the shaft."
-  ],
-  "faults_new": [
-   "The orb has conspicuous triangular facets and little painted surface detail.",
-   "The ribbons form a thick rectangular mass over the grip in the rightmost view.",
-   "The red grip wraps look uneven and swollen.",
-   "The orb has conspicuous triangular facets with abrupt changes in shading.",
-   "The red ribbons become extremely thin and jagged in the front and back views.",
-   "In the rightmost view, the ribbons overlap into a stiff rectangular mass that obscures the shaft."
-  ],
-  "why": [
-   "old: The luminous orb gives A a much stronger magical identity at phone size. B's exposed polygon facets look unfinished.",
-   "old: B immediately reads as a magical staff at phone size. Its luminous orb separates strongly from the gold prongs, although the glow sacrifices surface detail."
-  ]
- },
  "gear_bracer_lanternwood": {
   "old": [
    7,
@@ -6768,6 +6702,171 @@
   "why": [
    "old: A's softly illuminated flame sits more convincingly inside the medallion. Both versions have severe missing sleeve geometry that ruins the silhouette from several angles.",
    "old: B's chest emblem looks more integrated and magical. Both versions have severe missing sleeve geometry that overwhelms the otherwise attractive painted armour."
+  ]
+ },
+ "tower_ranger_l2_scrapworks": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 0,
+  "lost": 2,
+  "clearly": -1,
+  "faults_old": [
+   "The rear staircase ends against a solid brick wall.",
+   "The front banner has a ragged, indistinct orange marking.",
+   "At phone size the orange roof and brown balcony blend together.",
+   "The roof, balcony and upper wall trim blend into a similar orange-brown mass at phone size.",
+   "The front banner has an indistinct orange marking against the yellow cloth.",
+   "The rear steps lead directly into a solid brick wall."
+  ],
+  "faults_new": [
+   "The rear staircase ends against a solid brick wall.",
+   "The emblem above the front door is blurry.",
+   "The blue wall panels have conspicuous irregular orange blotches on both sides.",
+   "The red roof shingles have blurry, blotchy highlights and uneven dark edges.",
+   "The blue wall plates have broad, irregular orange smears across both sides.",
+   "The emblem above the front door is fuzzy and loses its shape at phone size."
+  ],
+  "why": [
+   "old: A has sharper masonry, cleaner metalwork and more deliberate surface detail from every angle. B has stronger roof separation at phone size but rougher paint.",
+   "old: B has substantially sharper shingles, rivets, masonry and metal fittings across all four views. A has stronger colour separation at a distance, but its uneven paint is conspicuous."
+  ]
+ },
+ "gear_sword_twin_moonstone": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 0,
+  "lost": 2,
+  "clearly": 0,
+  "faults_old": [
+   "A bright white glare obscures the blade immediately above the front guard.",
+   "The guard and pommel appear as two separated thick plates in the edge-on views.",
+   "The rear-facing edge of the pommel has uneven, blocky ends.",
+   "A bright white glare obscures the blade-to-guard junction in the front view.",
+   "The pommel looks like two disconnected blocky prongs in the edge-on views.",
+   "The guard has harsh white highlights that obscure its smaller forms from the sides."
+  ],
+  "faults_new": [
+   "The guard and pommel appear as two separated thick plates in the edge-on views.",
+   "The rear-facing edge of the pommel has uneven, blocky ends.",
+   "The dark silver guard and pommel lose distinction against the similarly coloured grip.",
+   "The crescent guard and pommel blend into the dark blue grip.",
+   "The pommel looks like two disconnected blocky prongs in the edge-on views.",
+   "The blade has broad, nearly flat pale areas with faint, uneven bevel lines."
+  ],
+  "why": [
+   "old: A separates the blade, ornamental fittings and wrapped grip more convincingly. B has a cleaner blade highlight but less definition through the hilt.",
+   "old: B separates the crescent fittings, wrapped grip and blade more clearly, making the decorative silhouette easier to read on a phone. Its excessive glare limits the improvement."
+  ]
+ },
+ "gear_boot_moonstone": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   7,
+   6
+  ],
+  "won": 0,
+  "lost": 1,
+  "clearly": 0,
+  "faults_old": [
+   "The front jewel is blown out to a featureless white disc.",
+   "The chain links merge into a tangled, uneven mass around the ankle.",
+   "The upper rim and sole have visibly jagged, uneven contours.",
+   "The chainmail forms a dense, irregular tangle of chunky grey loops.",
+   "The front jewel is blown out into a nearly featureless white patch.",
+   "Small bright streaks protrude from the cuff and side edges."
+  ],
+  "faults_new": [
+   "The chain links merge into a tangled, uneven mass around the ankle.",
+   "The dark sole has an irregular split-like line across the back.",
+   "The toe cap has conspicuous angular patches and uneven shading.",
+   "The chainmail forms a dense, irregular tangle of chunky grey loops.",
+   "The blue sole has an uneven, broken-looking upper edge across the heel.",
+   "The front toe plates meet in a deep, awkward central crease."
+  ],
+  "why": [
+   "same: A has stronger separation between trim and armour, while B preserves the jewel facets and gives the sole more visual weight. Both have similarly rough forms and noisy chainmail.",
+   "old: B's contrasting sole and trim make the boot's construction easier to distinguish at small size. Both suffer from noisy chainmail and an overly squat silhouette."
+  ]
+ },
+ "gear_staff_hearthwatch": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 0,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The ribbons become thin, jagged strands in the front and back views.",
+   "In the last view the ribbons form a flat rectangular mass that obscures part of the grip.",
+   "The glowing orb has a broad featureless yellow centre.",
+   "The glowing orb is almost solid yellow-white, with little visible surface or volume.",
+   "The ribbons form a thick, straight red slab over the grip in the rightmost view.",
+   "The two ribbon tails become extremely thin and jagged in the back view."
+  ],
+  "faults_new": [
+   "The ribbons become thin, jagged strands in the front and back views.",
+   "In the last view the ribbons form a flat rectangular mass that obscures part of the grip.",
+   "The intense glow washes out the inner edges of the gold claws.",
+   "The glowing orb is almost solid yellow-white, with little visible surface or volume.",
+   "The ribbons form a thick, straight red slab over the grip in the rightmost view.",
+   "The two ribbon tails become extremely thin and jagged in the back view."
+  ],
+  "why": [
+   "same: Both have an immediately recognisable staff silhouette and clear grip detailing. The small brightness difference does little to change readability, and both share the same awkward ribbon shapes.",
+   "same: Both have a strong magical silhouette and readable red-and-gold grip. The slight difference in orb brightness barely changes their quality."
+  ]
+ },
+ "worn Moonstone": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "Small detached pieces of armour float above the shoulders, especially visible beside the head in profile.",
+   "The shoulder plates have uneven, crumpled tops and overlapping pointed edges, particularly from behind.",
+   "Bright white glare obscures the painted detail on the knee guards, chest jewel and sword guard.",
+   "The shoulder plates collapse into uneven, overlapping lumps, with small detached-looking pieces sticking up beside the neck.",
+   "The knee guards have jagged black gaps beneath the thigh plates.",
+   "The outer forearm is a broad, blurry blue patch with stretched vertical shading."
+  ],
+  "faults_new": [
+   "Dark, jagged gaps between the thigh plates and both knee guards.",
+   "The sword guard is a chunky, nearly unpainted grey block with little definition.",
+   "The oversized shoulder domes crowd the head and obscure much of the upper arms from the side.",
+   "Jagged dark gaps remain between the thigh plates and knee guards.",
+   "The chainmail across the tops of both boots stretches into long, uneven spikes.",
+   "The shoulder rims have small broken-looking protrusions along their outer edges."
+  ],
+  "why": [
+   "new: A has a stronger, cleaner knight silhouette and more coherent armour from every angle. B's broken-looking shoulders and blown-out highlights make it considerably less polished at phone size.",
+   "new: B has coherent rounded shoulder plates and a much stronger knight silhouette from every angle. Its blue plates, silver edging and dark chainmail remain distinct at phone size. A's crumpled shoulders and glaring highlights make the armour harder to read."
   ]
  },
  "icon unit_glaciercrystal": {
@@ -8119,39 +8218,6 @@
    "new: Both have an appealing curved crown and a recognisable enchanted staff silhouette. A keeps the crystal's shape and green identity clearer against the golden foliage, while B's glare obscures some of that detail."
   ]
  },
- "tower_ranger_l2_scrapworks": {
-  "old": [
-   8,
-   8
-  ],
-  "new": [
-   6,
-   7
-  ],
-  "won": 0,
-  "lost": 2,
-  "clearly": -1,
-  "faults_old": [
-   "The rear steps lead directly into a solid bricked-up arch.",
-   "The front hanging banner has an indistinct, irregular orange marking.",
-   "The warm metal wall plates and orange roof lose some separation in the phone view.",
-   "The banner above the front door has an indistinct orange blotch across its pale stripes.",
-   "The rear steps lead directly into a sealed brick arch.",
-   "The orange roof, wooden balcony and copper wall plates blend together in the phone view."
-  ],
-  "faults_new": [
-   "Both side views have smeared, doubled-looking gear teeth and surrounding wall details.",
-   "Dark, uneven streaks and blurred tile edges run across the side and rear roof slopes.",
-   "The rear steps lead directly into a solid bricked-up arch.",
-   "The roof shingles become blurry and streaked on the sides and back.",
-   "The side gears have soft, muddled teeth and centres.",
-   "The rear steps lead directly into a sealed brick arch."
-  ],
-  "why": [
-   "old: A has substantially cleaner painted shingles, gears, rivets and wall panels across the rotation. B separates the roof and base well at phone size, but its side and rear painting is visibly degraded.",
-   "old: B has more sharply defined shingles, gears and metal edges across the turnarounds. A has stronger colour separation and a clearer front emblem at phone size, making this a close choice."
-  ]
- },
  "gear_wrench_cinderforge": {
   "old": [
    5,
@@ -8699,39 +8765,6 @@
   "why": [
    "new: A has a more readable chest ornament with visible facets and a distinct setting. B's glare dominates the armour, while both versions suffer from uneven mail painting.",
    "new: The faceted jewel and visible gold setting give B a more deliberate focal point. A's white glare obscures the craftsmanship."
-  ]
- },
- "gear_sword_twin_moonstone": {
-  "old": [
-   7,
-   7
-  ],
-  "new": [
-   6,
-   6
-  ],
-  "won": 0,
-  "lost": 2,
-  "clearly": 0,
-  "faults_old": [
-   "A bright white flare obscures the blade-to-guard junction on the front.",
-   "The pommel looks like two disconnected metal tabs in the side views.",
-   "The blade has broad, nearly blank reflective areas with little painted definition.",
-   "A bright white flare obscures the junction between the blade and guard.",
-   "The blade's long central groove has faint, uneven shading.",
-   "The pommel looks split into parallel slabs in the side views."
-  ],
-  "faults_new": [
-   "The blade, guard and pommel share nearly identical silver values, making the ornamentation difficult to distinguish.",
-   "The small jewel in the guard is almost solid white.",
-   "The pommel looks split into two separate metal tabs from the sides.",
-   "The blade has broad, nearly uniform pale surfaces with weakly defined bevels.",
-   "The silver guard and its central gemstone blend together.",
-   "The pommel looks like two separated slabs in the side views."
-  ],
-  "why": [
-   "old: The warm metal accents give the guard and pommel stronger visual separation at phone size. Both have an appealing curved silhouette, but A loses some detail to glare.",
-   "old: B gives the guard, grip and pommel better visual separation. Both have a recognizable curved silhouette, but neither has particularly rich blade painting."
   ]
  },
  "gear_chestplate": {
@@ -9572,39 +9605,6 @@
   "why": [
    "new: A has a much cleaner armoured silhouette, rounded layered shoulders and more consistent leaf decoration from every angle. B's dark, flattened shoulders dominate the character at phone size.",
    "new: B has clean, rounded shoulder armour, more consistent painting around the limbs and stronger separation between the green panels and gold edging. A's dark, collapsed shoulders substantially weaken the silhouette."
-  ]
- },
- "worn Moonstone": {
-  "old": [
-   5,
-   5
-  ],
-  "new": [
-   8,
-   7
-  ],
-  "won": 2,
-  "lost": 0,
-  "clearly": 2,
-  "faults_old": [
-   "Small silver pieces float above the shoulder armour, especially obvious in the side view.",
-   "The shoulder tops look crumpled and uneven, with irregular overlapping plates and muddy grey patches across the back.",
-   "Bright white glare obscures the chest jewel, knee ornaments and sword guard.",
-   "Both shoulder plates have jagged, uneven layers, with small detached-looking pieces sticking up beside the neck.",
-   "The shoulder armour looks crushed and lumpy from the side and back, with chainmail spilling over the plate edges.",
-   "Dark, irregular gaps run across the fronts of both knees between the thigh plates and greaves."
-  ],
-  "faults_new": [
-   "Dark jagged gaps are visible immediately above both knee guards.",
-   "The outer forearm has thin broken-looking white streaks across the blue paint.",
-   "The sword guard is a plain, angular grey block with little surface definition.",
-   "The shoulder pads are disproportionately wide and bulky, almost swallowing the upper arms.",
-   "The blue shoulder surfaces have soft, streaky patches, especially across the back.",
-   "Jagged dark gaps remain above both kneecaps, particularly visible in the feet close-up."
-  ],
-  "why": [
-   "new: A's rounded pauldrons, orderly silver bands and distinct crescent emblems make the knight immediately readable. B has visibly detached shoulder pieces and substantially less coherent shoulder forms.",
-   "new: B has a much cleaner knight silhouette, coherent shoulder construction and stronger separation between blue plate, silver trim and chainmail. A's broken-looking shoulders undermine the whole character from multiple angles."
   ]
  },
  "worn Cinderforge": {

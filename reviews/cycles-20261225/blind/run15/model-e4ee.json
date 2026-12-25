@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear staircase ends against a solid brick wall.",
+     "The front banner has a ragged, indistinct orange marking.",
+     "At phone size the orange roof and brown balcony blend together."
+    ],
+    "faults_B": [
+     "The rear staircase ends against a solid brick wall.",
+     "The emblem above the front door is blurry.",
+     "The blue wall panels have conspicuous irregular orange blotches on both sides."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has sharper masonry, cleaner metalwork and more deliberate surface detail from every angle. B has stronger roof separation at phone size but rougher paint."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white glare obscures the blade immediately above the front guard.",
+     "The guard and pommel appear as two separated thick plates in the edge-on views.",
+     "The rear-facing edge of the pommel has uneven, blocky ends."
+    ],
+    "faults_B": [
+     "The guard and pommel appear as two separated thick plates in the edge-on views.",
+     "The rear-facing edge of the pommel has uneven, blocky ends.",
+     "The dark silver guard and pommel lose distinction against the similarly coloured grip."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A separates the blade, ornamental fittings and wrapped grip more convincingly. B has a cleaner blade highlight but less definition through the hilt."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front jewel is blown out to a featureless white disc.",
+     "The chain links merge into a tangled, uneven mass around the ankle.",
+     "The upper rim and sole have visibly jagged, uneven contours."
+    ],
+    "faults_B": [
+     "The chain links merge into a tangled, uneven mass around the ankle.",
+     "The dark sole has an irregular split-like line across the back.",
+     "The toe cap has conspicuous angular patches and uneven shading."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "A has stronger separation between trim and armour, while B preserves the jewel facets and gives the sole more visual weight. Both have similarly rough forms and noisy chainmail."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The ribbons become thin, jagged strands in the front and back views.",
+     "In the last view the ribbons form a flat rectangular mass that obscures part of the grip.",
+     "The glowing orb has a broad featureless yellow centre."
+    ],
+    "faults_B": [
+     "The ribbons become thin, jagged strands in the front and back views.",
+     "In the last view the ribbons form a flat rectangular mass that obscures part of the grip.",
+     "The intense glow washes out the inner edges of the gold claws."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognisable staff silhouette and clear grip detailing. The small brightness difference does little to change readability, and both share the same awkward ribbon shapes."
+   }
+  ]
+ }
+}

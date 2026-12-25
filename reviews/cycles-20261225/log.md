@@ -37,12 +37,16 @@ Every cycle went over all pieces with one question. Old models and paints stay i
   picture could show: the new forge stood there white, because its part was not called "Body" and so got no paint.
   `scripts/turned_check.py` now also reports pieces that lost their colour.
 - Armour on five body shapes (own, big head, long hair, bald, broad): all checks pass for all eight sets
-- A whole run with the new pieces: AUTOTEST
+- A whole run with the new pieces: `scripts/autotest.sh` ran to its end without a failed step
+  (912 lines of report, 0 failed, the controller test included). Two of its steps were adapted to the new pieces: the amulet
+  now hangs on a cord of short rods instead of two straps, and the barricade step holds three weaker goblins.
 
 ## Cycle 20: the blind judge
 
 A picture judge got every pair, old and new, in random order without knowing which is which (`reviews/cycles-20261225/judge.py`).
-Two rounds, the order swapped in the second. Result: RESULT
+Two rounds, the order swapped in the second. Result:
+**307 pieces, grade 6.3 before and 7.8 after; the judge took the new one 258 times and the old one 13 times, the rest were a tie or one round each.**
+No card on the choice page has a lower grade for new than for old, and all eight armour sets on the hero won both rounds.
 
 What it found and what was done about it:
 

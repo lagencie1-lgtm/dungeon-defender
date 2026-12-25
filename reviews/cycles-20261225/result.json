@@ -1,0 +1,1556 @@
+{
+ "icon pet_voiddrake": {
+  "old": [
+   8,
+   9
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 0,
+  "lost": 1,
+  "clearly": 0,
+  "faults_old": [
+   "The dark legs and curled tail blend together at phone size.",
+   "The small gold claws and floating sparkles break into scattered bright dots at phone size.",
+   "At phone size the curled tail and rear leg merge into a dark, crowded cluster.",
+   "The two front legs lose their separation against the dark body at phone size."
+  ],
+  "faults_new": [
+   "The dark legs and curled tail blend together at phone size.",
+   "The small gold claws and floating sparkles break into scattered bright dots at phone size.",
+   "At phone size the curled tail and rear leg merge into a dark, crowded cluster.",
+   "The front paws are difficult to distinguish individually at phone size."
+  ],
+  "why": [
+   "same: Both have an expressive face, strong wing silhouette and polished scale painting. The slight size difference does little to change readability.",
+   "old: Both have excellent expressions, clean wing silhouettes and polished painting. A fills slightly more of the available space, making the face and wing details marginally easier to read on a phone."
+  ]
+ },
+ "icon egg_crystal": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The pale upper-left facets merge into a broad white highlight at phone size.",
+   "The pink central facets lose definition at phone size.",
+   "The pale upper-left facets merge into a broad white highlight.",
+   "At phone size the smaller pink and blue facets blur together."
+  ],
+  "faults_new": [
+   "The pale upper-left facets merge into a broad white highlight at phone size.",
+   "The pale upper-left facets merge into a broad white highlight.",
+   "At phone size the central pink facets lose their definition."
+  ],
+  "why": [
+   "new: B fills more of the phone icon and retains slightly clearer crystalline facets while preserving the attractive egg silhouette.",
+   "new: A has a slightly stronger phone-size silhouette and more legible crystal facets. The painting appears otherwise identical."
+  ]
+ },
+ "icon tower_storm": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 0,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The brown right face of the pedestal blends into the background at phone size.",
+   "The thin lightning branches break into tiny pale flecks at phone size.",
+   "The dark right face of the pedestal loses its outer edge against the background."
+  ],
+  "faults_new": [
+   "The brown right face of the pedestal blends into the background at phone size.",
+   "The thin lightning branches break into tiny pale flecks at phone size.",
+   "The dark right face of the pedestal loses its outer edge against the background."
+  ],
+  "why": [
+   "same: Both have a clean tapered silhouette, crisp gold framing and an immediately recognizable electrified orb. The minor positioning difference has no meaningful effect on the phone icon.",
+   "same: Both have a distinctive purple orb and a clean tapered tower silhouette. The small positional difference has no meaningful effect on readability."
+  ]
+ },
+ "icon unit_volleyranger": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The firing gallery beneath the roof is an almost empty dark opening.",
+   "The foliage and stones around the bottom edge merge into irregular blurry clumps.",
+   "The roof tiles and gold trim have soft, uneven edges that lose definition at phone size.",
+   "The lookout opening is empty, with no visible archer or bow.",
+   "The roof ribs end unevenly and bunch together along the front edge.",
+   "The vines and stonework on the lower right are blurry and irregular."
+  ],
+  "faults_new": [
+   "The archer's overlapping arrows and bow become a cluster of thin lines at phone size.",
+   "The heavy dark outlines around the roof and gallery flatten their depth.",
+   "The three closely stacked arrows merge into a striped shape at phone size."
+  ],
+  "why": [
+   "new: B has cleaner architectural forms, stronger separation between storeys and a visible archer that communicates the tower's purpose. A looks softer and less distinctive.",
+   "new: A has crisp architectural forms and a visible archer that immediately identifies the tower's purpose. B loses that identity and much of its painted definition."
+  ]
+ },
+ "icon item_ring": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The gold leaf ornaments and gemstone claws blend together at phone size."
+  ],
+  "faults_new": [
+   "The gold leaf ornaments and gemstone claws blend together at phone size."
+  ],
+  "why": [
+   "same: Both have a clean gold band, sharply faceted green gemstone and convincing painted highlights. A occupies slightly more space, but both remain immediately recognisable at phone size.",
+   "new: Both have convincing gold surfaces, a distinct ring opening and a luminous gemstone. B gives the gemstone slightly more presence at phone size."
+  ]
+ },
+ "icon ab_whirl": {
+  "old": [
+   8,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The thin inner blue slash above the blade almost disappears at phone size.",
+   "The brown grip wraps merge into a dark patch at phone size.",
+   "The thin inner tips of the blue trails nearly disappear at phone size.",
+   "The grip wrapping becomes indistinct at phone size."
+  ],
+  "faults_new": [
+   "The thin inner blue slash above the blade loses definition at phone size.",
+   "The shadowed grip wraps are difficult to distinguish at phone size.",
+   "The thin inner tips of the blue trails nearly disappear at phone size."
+  ],
+  "why": [
+   "new: The larger sword and surrounding slashes give B a stronger silhouette and make the gold guard easier to distinguish on a phone.",
+   "new: The larger sword in A retains slightly better separation between the grip, guard and blade. Both have a strong silhouette and convincing painted materials."
+  ]
+ },
+ "icon ab_sword": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The bright green slash and pale blade merge near the upper right.",
+   "The smaller guard and green jewel lose their distinct shapes at phone size.",
+   "The green jewel and the wrapping on the grip lose definition at phone size."
+  ],
+  "faults_new": [
+   "The brightest part of the green slash blends into the upper edge of the blade near its tip.",
+   "The green jewel becomes a tiny indistinct spot at phone size."
+  ],
+  "why": [
+   "new: A uses more of the available space. Its blade, gold guard and pommel remain more substantial and recognizable at phone size.",
+   "new: Both have a clean sword silhouette and convincing painted highlights. B's slightly larger presentation gives the blade, guard and green slash more presence at phone size."
+  ]
+ },
+ "icon reward_cape": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The broad white central folds blend together at phone size.",
+   "The smaller clasp loses its blue jewel and most of its gold detailing at phone size.",
+   "The gold clasp and blue gemstone nearly disappear at phone size.",
+   "The pale folds across the right half of the cape lose definition at phone size."
+  ],
+  "faults_new": [
+   "The broad white central folds have very little tonal separation at phone size.",
+   "The blue jewel in the clasp almost disappears at phone size.",
+   "The blue gemstone in the clasp is barely distinguishable at phone size.",
+   "The broad white area on the right has little tonal separation between folds."
+  ],
+  "why": [
+   "new: Both have graceful fabric folds and a clean flowing silhouette. A's slightly larger presentation makes the collar opening, clasp and curled hem easier to recognize on a phone.",
+   "new: The artwork is nearly identical. B fills more of the available space, making the collar, flowing hem and individual folds slightly easier to recognise on a phone."
+  ]
+ },
+ "icon pet_leafling": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The right eye is noticeably narrower than the left.",
+   "The tiny mouth and cheeks lose definition at phone size.",
+   "The feet are barely distinguishable from the body at phone size.",
+   "At phone size the small feet and hands barely separate from the body.",
+   "The facial expression is harder to distinguish at the smaller scale."
+  ],
+  "faults_new": [
+   "The right eye is noticeably narrower than the left.",
+   "The lower edges of both feet merge into the green body at phone size."
+  ],
+  "why": [
+   "new: The larger footprint preserves more of the cheerful expression and makes the little limbs easier to distinguish.",
+   "new: B uses the available space more effectively. The cheerful face, little limbs and curved leaf remain more legible on a phone."
+  ]
+ },
+ "icon unit_blizzardcrystal": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The pale central crystal blends into the surrounding ice and white orbital ring.",
+   "The ice spikes have soft, indistinct facets, particularly on the right.",
+   "The snowy base and white pedestal merge into a single pale mass at phone size.",
+   "The central crystal has an indistinct, cloudy surface with a dark recess behind it.",
+   "The pale crystal tips blend into their snow caps, losing the distinction between ice and snow.",
+   "The snow around the base forms an uneven cluster of soft, lumpy white patches."
+  ],
+  "faults_new": [
+   "The small blue shards beside the central crystal crowd the inner gold ring.",
+   "The snowflake emblem becomes indistinct at phone size.",
+   "The thin white orbit crosses the central blue crystal and becomes difficult to separate from its highlights at phone size."
+  ],
+  "why": [
+   "new: The sharply defined crystal facets, dark contours and separation between blue ice, gold and snow make B immediately recognizable as an ice tower.",
+   "new: A retains a recognizable blue crystal crown, gold framework and snowy foundation at phone size. B loses much of its crystal structure in the pale highlights."
+  ]
+ },
+ "icon pet_phoenix": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The individual wing feathers and curling tail flames collapse into a busy orange cluster at phone size.",
+   "The feet are barely visible at phone size.",
+   "The bird occupies noticeably less of the available icon area.",
+   "At phone size the wing feathers and curled tail blend into a dense orange mass.",
+   "The feet are barely distinguishable at phone size."
+  ],
+  "faults_new": [
+   "The overlapping tail curls still lose some definition at phone size.",
+   "The individual toes become indistinct at phone size."
+  ],
+  "why": [
+   "new: B gives the face, spread wings and flame-shaped tail enough screen space to read distinctly while retaining the polished feather painting.",
+   "new: A gives the expressive face, flame crest and sweeping tail enough space to remain distinct on a phone. Both versions have attractive, deliberate feather painting."
+  ]
+ },
+ "icon tower_gale": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The weather vane becomes a tiny cluster of gold marks at phone size.",
+   "The eyes, moustache and mouth are difficult to distinguish at phone size.",
+   "The lower carved cloud ornament blends into the surrounding wood at phone size.",
+   "The weather vane and its small cups become a cluster of gold flecks at phone size.",
+   "The carved facial features merge together at phone size."
+  ],
+  "faults_new": [
+   "The thin weather vane and its small cups become difficult to separate at phone size.",
+   "The curled moustache and cheek markings run together at phone size.",
+   "The small weather vane cups are difficult to distinguish at phone size."
+  ],
+  "why": [
+   "new: Both have appealing carved forms and convincing painted materials. A preserves more of the blowing face and weather vane at actual phone size.",
+   "new: B's larger presentation makes the blowing face, curling wind and wooden body easier to distinguish immediately. Both have similarly accomplished paintwork."
+  ]
+ },
+ "icon item_sandals": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "At phone size the overlapping brown straps merge into dark patches.",
+   "The teal cross-straps are barely distinguishable in the small icon.",
+   "The sandals occupy too little of the available icon space.",
+   "The crossing straps and ankle openings collapse into a dark cluster at phone size.",
+   "The gold fasteners and sole stitching are barely distinguishable at phone size."
+  ],
+  "faults_new": [
+   "The inner edges of the two sandals merge where the front sandal overlaps the rear sole.",
+   "The overlapping brown straps between the two sandals become difficult to separate at phone size.",
+   "The dark leather soles blend into the background along their lower edges."
+  ],
+  "why": [
+   "new: The larger silhouette makes the open toes, ankle cuffs and crossing straps easier to recognise on a phone.",
+   "new: A makes the two sandals much easier to recognize immediately. B sacrifices considerable phone-size readability through its smaller framing."
+  ]
+ },
+ "icon unit_phoenixcannon": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The ornament inside the upper barrel is a blurry cream-coloured lump.",
+   "The right side of the turret has muddy shading and poorly defined red fins.",
+   "Bright highlights wash out the left barrel rim and the front-left foundation stones.",
+   "The eagle head between the barrels is a pale, poorly defined lump.",
+   "The lower barrel interiors have abrupt angular patches of light and dark instead of a convincing glow.",
+   "The stone base and gold fittings have soft, uneven edges and washed-out highlights."
+  ],
+  "faults_new": [
+   "At phone size the eagle head and surrounding flame ornaments merge into the barrel assembly.",
+   "The small eagle head is squeezed between the upper housing and the two lower barrels, making it difficult to distinguish at phone size."
+  ],
+  "why": [
+   "new: B has much cleaner barrel openings, a recognisable eagle ornament and sharply separated stone, metal and glowing furnace panels. Its weapon silhouette remains convincing at phone size.",
+   "new: A has sharply separated barrels, convincing hot interiors and a strong red-and-gold silhouette. B retains the basic cannon shape but loses detail and contrast across the machinery."
+  ]
+ },
+ "icon trade": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The arrows occupy less of the available space, making the turquoise inset and gold border harder to distinguish at phone size."
+  ],
+  "faults_new": [],
+  "why": [
+   "new: Both have immediately recognisable opposing arrows and clean painted bevels. B's slightly larger footprint gives it a small readability advantage.",
+   "new: Both have clean painted forms and unmistakable directions. A makes better use of the icon area and reads slightly faster."
+  ]
+ },
+ "icon unit_tempestobelisk": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The blue sphere has cloudy, blotchy patches and a soft lower edge.",
+   "The gold coils on the right have uneven, smeared shading around their bends.",
+   "The scattered foliage around the foundation becomes a noisy green fringe at phone size.",
+   "The turquoise orb has cloudy, blotchy shading and an indistinct surface.",
+   "The right edges of the gold coils look soft and uneven.",
+   "The scattered foliage around the stone base creates a cluttered outline."
+  ],
+  "faults_new": [
+   "At phone size the central lightning emblem becomes difficult to distinguish from the nearby gold fittings.",
+   "The small gold fittings and coils merge together at phone size."
+  ],
+  "why": [
+   "new: The electric arcs give B an immediately identifiable attack type. The crisp coils, distinct stone blocks and stronger separation between gold and dark metal hold together much better on a phone.",
+   "new: A has sharper painted forms, cleaner material separation and a much more convincing electrical orb. The lightning remains identifiable at phone size."
+  ]
+ },
+ "icon gold": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [],
+  "faults_new": [],
+  "why": [
+   "new: Both have crisp gold rims, convincing depth and an immediately recognisable silhouette. B fills slightly more of the phone icon, making the stamped star easier to see.",
+   "same: Both show three distinctly separated coins with crisp rims, convincing gold highlights and a recognizable stamped star. The slight size difference has little effect on recognition."
+  ]
+ },
+ "icon shop": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The dark lower-right edge of the pouch blends into the background at phone size.",
+   "The dark lower-right side of the pouch blends into the background at phone size.",
+   "The exposed coins are so small that their individual shapes are difficult to distinguish."
+  ],
+  "faults_new": [
+   "The dark lower-right edge of the pouch loses definition at phone size.",
+   "The dark lower-right side of the pouch blends into the background at phone size."
+  ],
+  "why": [
+   "new: The painting is equally strong in both. B's larger presentation makes the exposed coins, gathered mouth and dangling cords easier to distinguish on a phone.",
+   "new: A gives the coins and drawstring more room to register at phone size. The underlying artwork is equally polished."
+  ]
+ },
+ "icon unit_winterheart": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The central heart is small, pale and partly obscured by the curled trim, with a conspicuous dark gap above it.",
+   "The front crest and surrounding gold scrollwork are skewed and crowded together.",
+   "The crystal edges and pale trim have blurry, uneven patches that merge at phone size.",
+   "The central heart is tilted, partly obscured by a white curl and difficult to distinguish at phone size.",
+   "The white scrollwork beneath the crystals has irregular, lumpy edges and dark gaps.",
+   "The foliage around the stone base breaks into messy yellow-green speckles."
+  ],
+  "faults_new": [
+   "The snowflake on the front banner becomes a tiny pink blot at phone size.",
+   "The small leaves around the base become scattered bright flecks at phone size."
+  ],
+  "why": [
+   "new: A has a bold, unmistakable heart, clean crystal facets and well-separated ornamental layers. B loses its central symbol among irregular overlapping forms and washed-out highlights.",
+   "new: B has a much clearer heart silhouette, sharply separated crystal facets and more deliberate ornamental shapes. Its identity survives the reduction to phone size."
+  ]
+ },
+ "icon unit_skybreakerobelisk": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The top orb has cloudy, smeared pink and white patches with no distinct lightning detail.",
+   "The lightning marking sits off to the left and is crowded between the horizontal rings.",
+   "The right ends of the upper rings have irregular protrusions and patchy highlights.",
+   "The pink orb has cloudy, mottled patches with no clearly defined electrical streak.",
+   "The lightning emblem sits off to the left and is interrupted by the horizontal bands.",
+   "The foliage along the foundation looks tangled and smeared against the stone edges."
+  ],
+  "faults_new": [],
+  "why": [
+   "new: B's centred yellow bolt, sharply painted electric orb and clean concentric bands communicate the tower's function much more clearly. A remains recognisable as a tower, but its electrical identity is weak at phone size.",
+   "new: A communicates electricity immediately through its clean lightning bolt and sharply painted orb. The tower's bands and supports remain distinct even at phone size."
+  ]
+ },
+ "icon ab_nova": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "At phone size the fine inner purple rings and gold streaks merge around the bright centre.",
+   "The thin inner purple wisps merge at phone size.",
+   "The smaller outer sparkles become indistinct specks."
+  ],
+  "faults_new": [
+   "At phone size several small gold streaks disappear into the glowing rings.",
+   "Several thin inner purple wisps disappear into the surrounding glow at phone size."
+  ],
+  "why": [
+   "new: B's larger spiral preserves more separation between the luminous rings and the central star at phone size.",
+   "new: The artwork is essentially identical, but A's larger footprint gives the concentric rings and peripheral sparkles slightly better separation on a phone."
+  ]
+ },
+ "icon item_boots": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The dark soles and rear heel lose definition against the background at phone size.",
+   "The smaller buckles and overlapping brown straps become difficult to distinguish at phone size.",
+   "The dark soles and tread merge into the background at phone size.",
+   "The rear boot's inner edge blends into the front boot around the ankle."
+  ],
+  "faults_new": [
+   "The dark soles and rear heel lose definition against the background at phone size.",
+   "The dark tread along the bottom of both boots loses definition at phone size.",
+   "The overlapping brown ankle sections have weak separation."
+  ],
+  "why": [
+   "new: A gives the boots more presence at phone size, with clearer buckles and better separation between the two boots.",
+   "new: Both have strong material rendering and immediately recognisable silhouettes. B's larger presentation gives the gold buckles and cream cuffs better visibility at phone size."
+  ]
+ },
+ "icon tower_manawell": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "At phone size the thin crank nearly disappears against the background.",
+   "The roof shingles merge into a dark brown strip at phone size.",
+   "The smaller presentation leaves substantial empty space around the well.",
+   "The crank and floating purple sparks are barely distinguishable at phone size.",
+   "The individual stones in the lower wall merge into broad bands at phone size."
+  ],
+  "faults_new": [
+   "The small floating purple sparks are barely distinguishable at phone size.",
+   "The dark right roof slope blends into the background at phone size.",
+   "The thin crank becomes difficult to distinguish at phone size."
+  ],
+  "why": [
+   "new: B's larger silhouette makes the crank, glowing water and individual stone courses easier to recognise immediately.",
+   "new: A makes better use of the icon area. The magical water, masonry and wooden roof remain more distinct at phone size, with equally strong painted materials."
+  ]
+ },
+ "icon ab_bolt": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "At phone size the small purple streaks and lower sparkle become indistinct.",
+   "The lower ribbon merges into the bright centre of the bolt.",
+   "At phone size the lower purple ribbon merges with the bright centre of the bolt.",
+   "The smallest sparkles and purple droplets become indistinct at phone size."
+  ],
+  "faults_new": [
+   "The lower ribbon merges into the bright centre of the bolt.",
+   "At phone size the lower purple ribbon merges with the bright centre of the bolt."
+  ],
+  "why": [
+   "new: The larger bolt and more distinct surrounding sparkles give B a stronger phone-size silhouette.",
+   "new: A gives the lightning bolt and its surrounding effects slightly more room to remain distinct at phone size."
+  ]
+ },
+ "icon looks": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The belt buckle sits slightly left of the central gold trim.",
+   "At phone size the buckle tongue nearly disappears into the belt.",
+   "The dark teal waist blends into the background at phone size.",
+   "The buckle tongue is difficult to distinguish at phone size."
+  ],
+  "faults_new": [
+   "The belt buckle sits slightly left of the central gold trim.",
+   "The dark teal waist blends into the background at phone size."
+  ],
+  "why": [
+   "new: A preserves more of the collar, buckle and sleeve detail at phone size. The underlying painting is equally strong.",
+   "new: B's larger presentation makes the collar, belt buckle and divided hem easier to distinguish on a phone. The underlying artwork appears equally polished."
+  ]
+ },
+ "icon pets": {
+  "old": [
+   8,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "At phone size the overlapping straw along the bottom becomes a dark, busy band."
+  ],
+  "faults_new": [
+   "The darkest strands at the bottom of the nest lose their individual edges at phone size."
+  ],
+  "why": [
+   "new: B gives the spotted egg more visual presence and keeps the golden strands of the nest slightly easier to distinguish.",
+   "same: Both have a clean egg silhouette, distinct green markings and convincingly interwoven straw. The egg and nest remain immediately recognizable at both phone sizes."
+  ]
+ },
+ "icon heroes": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The two pale blades blend together slightly at their intersection at phone size.",
+   "The small gold guards become difficult to distinguish from the shield rim at phone size.",
+   "At phone size the teal grips nearly disappear between the gold guards and pommels."
+  ],
+  "faults_new": [
+   "The two pale blades blend together slightly at their intersection at phone size.",
+   "At phone size the teal grips nearly disappear between the gold guards and pommels."
+  ],
+  "why": [
+   "new: A has a slight advantage in phone-size clarity around the grips and guards. Both have clean silhouettes and polished material rendering.",
+   "new: The slightly larger crossed blades in B give the combat symbol a stronger silhouette at phone size. Both have clean, convincing paint."
+  ]
+ },
+ "icon tower_flame": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The dark rear support blends into the underside of the barrel at phone size.",
+   "The lower stone blocks have soft, indistinct edges along the bottom.",
+   "The dark wooden crosspiece beneath the barrel blends into the surrounding shadows.",
+   "The lower stone faces look softer and less deliberately painted than the metal fittings.",
+   "The rear barrel and support details become crowded together at phone size."
+  ],
+  "faults_new": [
+   "The dark rear support blends into the underside of the barrel at phone size.",
+   "The lower stone blocks have soft, indistinct edges along the bottom.",
+   "The dark wooden crosspiece beneath the barrel blends into the surrounding shadows.",
+   "The lower stone faces look softer and less deliberately painted than the metal fittings."
+  ],
+  "why": [
+   "same: Both have a strong cannon silhouette, convincing painted materials and an immediately readable fiery muzzle. The slight size difference has little effect on recognition.",
+   "new: A gives the flaming muzzle and wooden mounting slightly more presence at phone size. Both have a strong cannon silhouette and convincing material separation."
+  ]
+ },
+ "icon unit_starfallranger": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The rooftop star is compressed into an irregular, folded-looking gold lump.",
+   "The firing balcony is empty, with no visible archer or weapon.",
+   "The pale masonry has patchy shading and soft, uneven brick edges, especially on the right.",
+   "The rooftop star has an irregular, crumpled silhouette with indistinct points.",
+   "The open upper platform is an empty dark recess with no visible defender.",
+   "The pale masonry has soft, washed-out shading, particularly across the lower front and right side."
+  ],
+  "faults_new": [
+   "The archer and bow become tiny, indistinct marks at phone size.",
+   "The overlapping leaves and loose stones clutter the lower silhouette.",
+   "The archer and bow become difficult to distinguish inside the dark opening at phone size.",
+   "The small flowers around the base merge into an uneven pink fringe at phone size."
+  ],
+  "why": [
+   "new: A has a crisp star, deliberate masonry, stronger separation between architectural layers and a visible archer. B loses much of the tower's identity and painted precision.",
+   "new: B has a crisp five-pointed star, deliberate painted masonry, stronger separation between architectural elements and a visible archer that communicates the tower's function. A looks substantially less finished."
+  ]
+ },
+ "icon ab_meteor": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 0,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The detached orange flame above the main trail becomes a stray speck at phone size."
+  ],
+  "faults_new": [
+   "The detached orange flame above the main trail becomes a stray speck at phone size."
+  ],
+  "why": [
+   "same: Both have an unmistakable flaming projectile silhouette, sharply faceted rock and excellent contrast between the hot rim and dark core. The small framing difference barely affects readability.",
+   "same: Both have an immediately recognizable flaming meteor silhouette, well-separated rock facets and a bright molten rim. The slight difference in scale and placement has little effect on phone readability."
+  ]
+ },
+ "icon tower_venom": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The smaller silhouette leaves considerably more empty space around the plant.",
+   "The green droplet is barely distinguishable from the flower at phone size.",
+   "The barrel's wooden staves lose definition at phone size.",
+   "The green droplet becomes a tiny speck beside the flower at phone size.",
+   "The dark lower edge of the barrel nearly disappears into the background."
+  ],
+  "faults_new": [
+   "The dark bottom edge of the barrel nearly disappears against the background at phone size.",
+   "The luminous droplet is still difficult to distinguish from the flower tip at phone size."
+  ],
+  "why": [
+   "new: A makes better use of the icon area. The purple flower, poisonous droplet and barrel are easier to distinguish at a glance.",
+   "new: B gives the distinctive purple flower, spreading leaves and banded barrel a stronger phone-size silhouette. The poisonous droplet also survives reduction better."
+  ]
+ },
+ "icon unit_ironoakwall": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The closely spaced front and rear posts merge into a cluttered silhouette at phone size.",
+   "The exposed pale log ends on the right compete with the central shield.",
+   "The small gold decorations on the shield become indistinct at phone size.",
+   "The exposed log ends on the right are flat and softly painted compared with the front.",
+   "The lower ends of several upright posts fade into dark, blurry patches.",
+   "At phone size the overlapping posts crowd the central shield."
+  ],
+  "faults_new": [
+   "The upper horizontal log slopes down toward the right while the lower log is nearly level.",
+   "The central post and large shield obscure much of the horizontal timber.",
+   "The oversized central shield obscures most of the middle post and much of the horizontal timber."
+  ],
+  "why": [
+   "new: A reads immediately as a fortified wooden barrier. B has convincing depth, but its numerous overlapping posts and angled logs weaken the small icon.",
+   "new: B has a stronger, simpler barricade silhouette, sharper wood grain and cleaner gold fittings. The three posts and shield remain immediately legible at phone size."
+  ]
+ },
+ "icon item_crown": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 0,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The gold shading on the central peak is slightly streaky."
+  ],
+  "faults_new": [
+   "The gold shading on the central peak is slightly streaky."
+  ],
+  "why": [
+   "same: Both have a clean three-point silhouette, convincing gold highlights and clearly separated red gems. The slight size difference has little effect on recognition.",
+   "same: Both have a strong silhouette, convincing gold highlights and immediately recognizable red jewels. The slight size difference barely affects phone readability."
+  ]
+ },
+ "icon tower_prism": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The intense white-yellow highlights across the crystal's centre obscure several facet boundaries.",
+   "At phone size the stone blocks and wooden supports compress into a small brown cluster.",
+   "At phone size the crystal facets and diagonal beam merge into a bright yellow-white patch.",
+   "The stonework and wooden supports become a cluster of indistinct brown marks at phone size."
+  ],
+  "faults_new": [
+   "The intense white-yellow highlights across the crystal's centre obscure several facet boundaries.",
+   "The diagonal beam merges with the brightest crystal facets near the left edge.",
+   "The individual stones are difficult to distinguish at phone size."
+  ],
+  "why": [
+   "new: The painting appears equivalent, but A's larger footprint makes the crystal, gold mounting ring and supporting tower easier to distinguish immediately.",
+   "new: B's larger silhouette makes the pointed crystal, circular mounting and broad stone base substantially easier to distinguish on a phone."
+  ]
+ },
+ "icon summon": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The lower left and right banner tips are slightly uneven, with the right tip hanging lower.",
+   "At phone size the lower point of the gold star nearly merges with the gold hem.",
+   "The central star's lower point nearly touches the gold border, leaving a very narrow purple gap."
+  ],
+  "faults_new": [
+   "The lower left and right banner tips are slightly uneven, with the right tip hanging lower.",
+   "The central star's lower point nearly touches the gold border."
+  ],
+  "why": [
+   "new: Both have strong silhouettes and attractive painted folds. A's larger presentation gives the central star and forked hem slightly better separation on a phone.",
+   "new: Both have a clean silhouette, rich fabric shading and convincing gold highlights. B's larger star and broader visible fabric give it slightly stronger presence at phone size."
+  ]
+ },
+ "icon item_longsword": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 0,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "At phone size the narrow brown grip nearly disappears against the dark background.",
+   "The red gem in the guard becomes a tiny indistinct spot at phone size."
+  ],
+  "faults_new": [
+   "At phone size the narrow brown grip nearly disappears against the dark background.",
+   "The red gem in the guard becomes a tiny indistinct spot at phone size."
+  ],
+  "why": [
+   "same: Both have a clean blade silhouette, convincing metallic bevels and a distinctive gold guard. The small difference in displayed size makes no meaningful difference to recognition.",
+   "same: Both have a clean sword silhouette, convincing metallic highlights and a clearly separated leather grip. The slight size difference barely affects recognition."
+  ]
+ },
+ "icon guild": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The castle's small battlements merge into the gold roofline at phone size.",
+   "The shield's upper-left rim has a broad, nearly white highlight that obscures its bevel.",
+   "The small gaps between the castle battlements become indistinct at phone size."
+  ],
+  "faults_new": [
+   "The castle's small battlements merge into the gold roofline at phone size.",
+   "The shield's upper-left rim has a broad, nearly white highlight that obscures its bevel.",
+   "The small gaps between the castle battlements become indistinct at phone size."
+  ],
+  "why": [
+   "new: Both have a strong silhouette and excellent gold-blue separation. A fills slightly more of the phone icon, making the castle windows and gateway easier to distinguish.",
+   "new: Both have an excellent shield silhouette and strong gold-blue separation. B uses slightly more of the available space, making the castle marginally clearer."
+  ]
+ },
+ "icon mana": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The wooden base becomes a dark, indistinct strip at phone size.",
+   "The central diamond blends into the surrounding gold cradle at phone size.",
+   "The lower wooden pedestal is soft and dark, losing its grain at phone size.",
+   "The smaller framing makes the central gold diamond less distinct at phone size."
+  ],
+  "faults_new": [
+   "The wooden base becomes a dark, indistinct strip at phone size.",
+   "The central diamond blends into the surrounding gold cradle at phone size.",
+   "The lower wooden pedestal is soft and dark, losing its grain at phone size."
+  ],
+  "why": [
+   "new: B's larger orb and cradle give the purple swirl and gold supports more presence at phone size. Both have convincing glass highlights and a clean, recognizable silhouette.",
+   "new: Both have an appealing silhouette and convincing luminous glass. A fills the available space better and preserves more of the gold setting at phone size."
+  ]
+ },
+ "icon reward_gems_small": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The lower sparkle becomes a tiny bright speck between the two front crystals at phone size.",
+   "The brown outline varies noticeably in thickness around the outer right and bottom edges.",
+   "The bottom sparkle overlaps the junction of the two foreground crystals, obscuring their contours.",
+   "At phone size the smaller sparkles are reduced to tiny bright specks."
+  ],
+  "faults_new": [
+   "The lower sparkle crowds the bottom edges of both front crystals and becomes indistinct at phone size.",
+   "The brown outline varies noticeably in thickness around the outer right and bottom edges.",
+   "The bottom sparkle overlaps the junction of the two foreground crystals, obscuring their contours."
+  ],
+  "why": [
+   "new: Both have strong faceted forms and excellent cyan separation. B fills slightly more of the phone icon, making the individual crystals marginally easier to distinguish.",
+   "new: A makes the three separate crystals and their highlights more immediately legible on a phone. The underlying forms and painting appear equally accomplished."
+  ]
+ },
+ "icon reward_gold_small": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The lowest coin in the rear stack is heavily shadowed and merges into the stack at phone size.",
+   "The embossed stars on the two loose coins lose definition at phone size.",
+   "The bottom coin of the stack disappears into a dark brown strip behind the front coin.",
+   "The individual coin rims become difficult to distinguish at phone size."
+  ],
+  "faults_new": [
+   "The lowest coin in the rear stack is heavily shadowed and merges into the stack at phone size.",
+   "The bottom coin of the stack is heavily shadowed and partly obscured by the front coin."
+  ],
+  "why": [
+   "new: A's slightly larger presentation preserves more of the embossed stars and stacked rims at phone size. The underlying painting is equally strong.",
+   "new: The slightly larger silhouette makes the stacked rims and star impressions easier to recognise on a phone. The painting is otherwise virtually identical."
+  ]
+ },
+ "icon chest_open": {
+  "old": [
+   9,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The bright interior glow washes out the middle of the chest's front upper rim at phone size.",
+   "The small central keyhole becomes difficult to distinguish from the surrounding gold at phone size.",
+   "The bright interior glow washes out the inner front rim."
+  ],
+  "faults_new": [
+   "The bright interior glow washes out the middle of the chest's front upper rim at phone size.",
+   "The bright interior glow washes out the inner front rim."
+  ],
+  "why": [
+   "new: Both have convincing wood, gold framing and a clear open-chest silhouette. A's slightly larger footprint gives the lock and front straps marginally better readability.",
+   "same: Both have excellent wood grain, solid construction and a distinctive open silhouette. The slightly larger rendering in B makes little practical difference."
+  ]
+ },
+ "icon hexlantern": {
+  "old": [
+   8,
+   9
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The lantern occupies relatively little of the available space, making the glowing glass less distinct at phone size."
+  ],
+  "faults_new": [],
+  "why": [
+   "new: B's larger silhouette makes the lantern, hanging ring and stone footing easier to distinguish at phone size. Both have equally polished paint.",
+   "new: Both have excellent material separation and a distinctive glowing lantern. A fills more of the phone icon, making the hanging ring and illuminated panes slightly easier to distinguish."
+  ]
+ },
+ "icon item_chestplate": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The lower leather straps and gold buckles become difficult to distinguish individually at phone size.",
+   "The smaller silhouette leaves more unused space around the armour, reducing its visual presence on a phone."
+  ],
+  "faults_new": [
+   "The lower leather straps and gold buckles become difficult to distinguish individually at phone size."
+  ],
+  "why": [
+   "same: Both have a strong breastplate silhouette, cleanly painted metal and leather, and immediately recognizable gold edging. The slight difference in displayed size has little effect on recognition.",
+   "new: Both have convincing metal facets, clean gold edging and immediately recognisable armour silhouettes. A's larger presentation preserves slightly more definition in the shoulder plates and waist fastenings at phone size."
+  ]
+ },
+ "icon gem": {
+  "old": [
+   9,
+   7
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The lower-right edge has a thin, uneven brown fringe.",
+   "The lower-right edge has an uneven brown fringe.",
+   "The broad central cyan facet contains soft, cloudy patches that weaken its angular form.",
+   "The upper-left highlight washes out much of the facet boundary."
+  ],
+  "faults_new": [
+   "The lower-right edge has a thin, uneven brown fringe.",
+   "The lower-right edge has an uneven brown fringe.",
+   "The broad central cyan facet contains soft, cloudy patches that weaken its angular form.",
+   "The upper-left highlight washes out much of the facet boundary."
+  ],
+  "why": [
+   "same: Both gems have crisp facets, convincing highlights and an unmistakable silhouette at phone size. A occupies slightly more space, but the painting quality is effectively identical.",
+   "new: The larger phone-size rendering preserves more of the angular silhouette and facet separation. Both share the same visible paint weaknesses."
+  ]
+ },
+ "icon unit_piercerballista": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The two crossbows crowd together into an indistinct cluster at phone size.",
+   "The red shafts end in blunt, irregular shapes with no clearly defined arrowheads.",
+   "The small gold arrow emblem on the left banner has a distorted shaft and uneven edges.",
+   "The two crossbows overlap visually in the centre, obscuring their individual bow shapes.",
+   "The red bolts lack clearly distinguishable projecting arrowheads.",
+   "At phone size the weapons, gold fittings and dark platform collapse into a cluttered mass."
+  ],
+  "faults_new": [
+   "The dark bow limbs partly merge with the dark battlements at phone size.",
+   "The small gold rivets and horizontal trim become visually crowded across the lower tower at phone size.",
+   "The thick dark outline around the bow ends and base is heavier than the internal painted edges."
+  ],
+  "why": [
+   "new: A's broad bow, taut string and prominent gold arrowhead communicate the tower's weapon immediately. B's paired mechanisms are much harder to identify at playing size.",
+   "new: The single oversized crossbow, prominent arrowhead and broad curved limbs give B an immediately recognizable weapon silhouette. A reads as a fortified tower, but its weapon type is much harder to identify on a phone."
+  ]
+ },
+ "icon unit_glaciercrystal": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 1,
+  "faults_old": [
+   "The enlarged banner pole obscures the right edge of the stone base.",
+   "The left tassel merges with the icicles behind it.",
+   "The banner pole cuts across the right edge of the icy pedestal.",
+   "The silver tassel merges with the pale icicles behind it.",
+   "At phone size the large cyan banner competes with the similarly coloured crystal."
+  ],
+  "faults_new": [
+   "The small blue banner loses its diamond's faceted shape at phone size.",
+   "The left tassel overlaps the icy ledge and blends into it.",
+   "At phone size the small silver banner emblem loses some definition."
+  ],
+  "why": [
+   "old: The larger banner and brighter, more legible diamond improve recognition at phone size while the crystal remains dominant.",
+   "new: B gives the crystal a cleaner outline and exposes more of the pedestal. The crystal remains the unmistakable focal point at phone size."
+  ]
+ },
+ "icon unit_keenranger": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 1,
+  "faults_old": [
+   "The banner pole covers part of the tower's right support and stone footing.",
+   "The archer's bow is barely distinguishable at phone size.",
+   "The oversized blue banner competes with the archer for attention.",
+   "The banner pole overlaps the tower's right support and obscures its outline."
+  ],
+  "faults_new": [
+   "The archer's face and bow become difficult to distinguish at phone size.",
+   "The small banner diamond loses definition at phone size.",
+   "The silver tassel merges with the tower's right edge at phone size."
+  ],
+  "why": [
+   "old: The larger blue banner reads more distinctly against the warm timber, although its overlap makes the tower silhouette slightly less clean.",
+   "new: B has a cleaner tower silhouette and a better balance between the building and its badge. The blue diamond remains legible at phone size."
+  ]
+ },
+ "icon unit_staticobelisk": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 1,
+  "faults_old": [
+   "The enlarged banner competes with the narrow tower for visual prominence.",
+   "The dark right face of the pedestal has little separation from the background.",
+   "A conspicuous gap separates the banner pole from the tower base, making the banner look like a detached object.",
+   "At phone size the purple banner rivals the glowing orb for attention."
+  ],
+  "faults_new": [
+   "The two smaller banner diamonds shrink into indistinct white specks at phone size.",
+   "The dark right face of the pedestal has little separation from the background.",
+   "The banner pole still sits slightly apart from the tower base."
+  ],
+  "why": [
+   "old: The three-diamond emblem is easier to distinguish at phone size, and the gap between the pole and tower keeps both silhouettes readable.",
+   "new: B forms a more cohesive icon. The tower occupies the visual centre and the lightning orb reads immediately at phone size."
+  ]
+ },
+ "icon unit_rimecrystal": {
+  "old": [
+   9,
+   8
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": -1,
+  "faults_old": [
+   "The banner pole obscures the right corner of the stone base.",
+   "The left tassel blends into the pale icicles.",
+   "The large purple banner covers the right edge of the icy pedestal and competes with the crystal at phone size."
+  ],
+  "faults_new": [
+   "The two smaller banner diamonds become tiny white flecks at phone size.",
+   "The left tassel overlaps the icy ledge.",
+   "The banner's two smaller diamonds become tiny white flecks at phone size."
+  ],
+  "why": [
+   "old: The larger purple banner makes the three-diamond emblem substantially clearer at phone size, with strong separation from the pale crystal.",
+   "new: The smaller banner leaves more of the pedestal visible and gives the crystal a stronger silhouette."
+  ]
+ },
+ "icon unit_siegeballista": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The banner finial and pole obscure the bolt tip, making the crossbow look incomplete.",
+   "The oversized purple banner covers much of the right support and competes with the weapon at phone size.",
+   "The banner pole and silver finial obscure the front of the bolt and its arrowhead.",
+   "The banner covers much of the right support and extends noticeably below the ballista's feet.",
+   "At phone size the purple banner rivals the weapon in visual prominence."
+  ],
+  "faults_new": [
+   "The left banner tassel crowds the arrowhead.",
+   "The two smaller diamonds are barely distinguishable at phone size.",
+   "The banner's left tassel overlaps the arrowhead, creating a cluttered junction.",
+   "At phone size the bowstring, bolt and wooden supports merge into a busy brown cluster."
+  ],
+  "why": [
+   "new: The exposed arrowhead and more complete wooden frame make the weapon immediately recognizable. The smaller banner preserves the silhouette.",
+   "new: A preserves the pointed bolt and more of the ballista's construction. B obscures the feature that most clearly identifies the weapon."
+  ]
+ },
+ "icon unit_longbowballista": {
+  "old": [
+   6,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The silver finial and orange pole conceal the arrowhead.",
+   "The bright blue banner dominates the right half of the phone icon and hides the front support.",
+   "The banner pole and its silver fittings conceal the bolt tip and much of the central firing mechanism.",
+   "The oversized blue banner obscures the right support and competes with the bow at phone size."
+  ],
+  "faults_new": [
+   "The silver tassel sits directly against the arrowhead, cluttering its outline.",
+   "The ballista occupies relatively little of the phone icon, making its bowstring and central bolt difficult to distinguish.",
+   "The silver tassel overlaps the bolt tip."
+  ],
+  "why": [
+   "new: The visible bolt gives the crossbow a clear firing direction, and the blue rank marker remains legible without overwhelming the weapon.",
+   "new: A preserves the pointed bolt and more of the wooden mechanism, making the weapon easier to identify despite its smaller scale."
+  ]
+ },
+ "icon unit_emberranger": {
+  "old": [
+   7,
+   8
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 0,
+  "faults_old": [
+   "The banner overlaps the tower's right-hand railing and obscures part of the rear support.",
+   "The large purple cloth competes with the archer for attention at phone size.",
+   "The large banner crowds the tower's right support.",
+   "The bright purple cloth draws attention away from the little archer."
+  ],
+  "faults_new": [
+   "The archer's face and bow become difficult to distinguish at phone size.",
+   "The small outer diamonds lose definition in the miniature.",
+   "The two small outer diamonds become tiny pale specks at phone size.",
+   "The purple cloth loses much of its internal detail in the thumbnail."
+  ],
+  "why": [
+   "new: The lower banner leaves the guard platform and its gold corner fitting visible. The tower reads more cleanly while retaining its size.",
+   "old: B makes the three-diamond emblem easier to distinguish at phone size, although the larger banner slightly weakens the tower's visual prominence."
+  ]
+ },
+ "icon unit_thunderobelisk": {
+  "old": [
+   7,
+   9
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 0,
+  "faults_old": [
+   "The wide gap between the tower shaft and banner makes them look like separate objects.",
+   "The large cyan banner rivals the glowing purple orb for attention at phone size.",
+   "The large blue banner competes with the purple orb for attention at phone size."
+  ],
+  "faults_new": [
+   "The banner pole still appears detached from the tower base.",
+   "The dark brown shaft loses some definition against the background at phone size.",
+   "At phone size the banner's silver diamond and edging are very small and lose definition.",
+   "The narrow gap between the tower and banner makes them look slightly disconnected."
+  ],
+  "why": [
+   "new: The tighter grouping and smaller banner give the lightning orb stronger visual priority. Both versions have clean, appealing painted forms.",
+   "old: The larger banner remains legible at phone size without covering the tower. Both silhouettes are clean and the painted materials are convincing."
+  ]
+ },
+ "icon unit_blazecannon": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The banner finial overlaps the gold muzzle rim, breaking its circular outline.",
+   "The large blue banner hides much of the cannon's right support and stone base.",
+   "The silver finial overlaps the gold muzzle rim.",
+   "The large banner conceals much of the right support and stone foundation."
+  ],
+  "faults_new": [
+   "The banner finial touches the bottom of the muzzle rim.",
+   "The silver diamond loses some definition at phone size.",
+   "The silver finial touches the lower edge of the cannon mouth, merging the two outlines."
+  ],
+  "why": [
+   "new: B shows more of the cannon's construction and gives the fiery muzzle a cleaner silhouette while keeping the blue emblem readable.",
+   "new: A gives the cannon a cleaner outline and keeps the fiery muzzle dominant. B's larger banner crowds the barrel and base."
+  ]
+ },
+ "icon unit_stonebarricade": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   9,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The banner's left tassel overlaps the shield's gold rim.",
+   "The oversized banner conceals most of the right wooden post and extends below the wall.",
+   "The silver tassel intrudes across the gold shield rim.",
+   "The large cyan banner obscures the lower right corner of the barricade and rivals the shield for attention."
+  ],
+  "faults_new": [
+   "The banner pole obscures the lower metal band on the right post.",
+   "The banner pole masks the lower section of the right wooden post."
+  ],
+  "why": [
+   "new: B preserves the complete round shield and the rectangular barricade silhouette. The banner remains distinct at phone size.",
+   "new: A keeps the shield outline clean and the barricade visually dominant. Its single white diamond is already clear at phone size."
+  ]
+ },
+ "icon unit_bramblebarricade": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The banner hardware and left tassel overlap the shield's gold rim.",
+   "The large purple banner obscures most of the right post and hangs below the barricade.",
+   "The banner's left tassel overlaps the gold shield rim.",
+   "The oversized banner conceals nearly the entire lower right post and breaks up the wall's rectangular silhouette."
+  ],
+  "faults_new": [
+   "The two smaller white diamonds become indistinct specks at phone size.",
+   "The banner pole covers part of the right post's lower metal band.",
+   "The banner pole conceals much of the lower right wooden post.",
+   "The small outer diamonds are barely distinguishable at phone size."
+  ],
+  "why": [
+   "new: B separates the shield from the banner and makes the wooden barricade easier to recognise. The smaller rank symbols lose a little clarity.",
+   "new: A preserves the complete circular shield and a more immediately recognizable wooden barricade. B crowds both major identifying shapes."
+  ]
+ },
+ "icon unit_cindermortar": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The banner finial intrudes into the gold muzzle rim.",
+   "The large purple banner hides the right support and a substantial section of the stone base.",
+   "The banner finial overlaps the lower rim of the cannon muzzle.",
+   "The large banner conceals much of the right carriage and stone base.",
+   "At phone size the bright purple banner competes strongly with the glowing muzzle."
+  ],
+  "faults_new": [
+   "The banner finial touches the lower edge of the cannon muzzle.",
+   "The two smaller diamonds are difficult to distinguish at phone size.",
+   "The banner finial touches the lower muzzle rim, creating a slightly awkward tangent.",
+   "The two smaller diamonds on the banner become difficult to distinguish at phone size."
+  ],
+  "why": [
+   "new: A gives the cannon a cleaner outline and exposes more of its mounting. B has a more legible rank emblem but crowds the muzzle.",
+   "new: B exposes more of the cannon's carriage and foundation while keeping the fiery muzzle visually dominant. A has a stronger weapon scale but a more intrusive banner."
+  ]
+ }
+}

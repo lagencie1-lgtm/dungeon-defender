@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The three closely stacked arrows merge into a striped shape at phone size."
+    ],
+    "faults_B": [
+     "The lookout opening is empty, with no visible archer or bow.",
+     "The roof ribs end unevenly and bunch together along the front edge.",
+     "The vines and stonework on the lower right are blurry and irregular."
+    ],
+    "A": 9,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has crisp architectural forms and a visible archer that immediately identifies the tower's purpose. B loses that identity and much of its painted definition."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The banner's tall silver finial overlaps the cannon muzzle.",
+     "The thin tassels and rope fittings become indistinct specks at phone size."
+    ],
+    "faults_B": [
+     "The banner's heavy dark outline contrasts abruptly with the softer painted edges of the cannon."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the glowing muzzle unobstructed and gives the blue banner a compact, easily distinguished silhouette at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner's thick dark border is visually heavier than the crystal and pedestal edges.",
+     "The three pointed banner tails become crowded at phone size."
+    ],
+    "faults_B": [
+     "The tall banner post and left tassel crowd the right edge of the ice formation.",
+     "The small silver fittings and tassels lose definition at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the crystal more prominence and keeps the three white diamonds clearly aligned. B has more convincing banner hardware but a busier silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The small eagle head is squeezed between the upper housing and the two lower barrels, making it difficult to distinguish at phone size."
+    ],
+    "faults_B": [
+     "The eagle head between the barrels is a pale, poorly defined lump.",
+     "The lower barrel interiors have abrupt angular patches of light and dark instead of a convincing glow.",
+     "The stone base and gold fittings have soft, uneven edges and washed-out highlights."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has sharply separated barrels, convincing hot interiors and a strong red-and-gold silhouette. B retains the basic cannon shape but loses detail and contrast across the machinery."
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the teal grips nearly disappear between the gold guards and pommels."
+    ],
+    "faults_B": [
+     "At phone size the teal grips nearly disappear between the gold guards and pommels."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The slightly larger crossed blades in B give the combat symbol a stronger silhouette at phone size. Both have clean, convincing paint."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark lower-right side of the pouch blends into the background at phone size."
+    ],
+    "faults_B": [
+     "The dark lower-right side of the pouch blends into the background at phone size.",
+     "The exposed coins are so small that their individual shapes are difficult to distinguish."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the coins and drawstring more room to register at phone size. The underlying artwork is equally polished."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The thin lightning branches break into tiny pale flecks at phone size.",
+     "The dark right face of the pedestal loses its outer edge against the background."
+    ],
+    "faults_B": [
+     "The thin lightning branches break into tiny pale flecks at phone size.",
+     "The dark right face of the pedestal loses its outer edge against the background."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive purple orb and a clean tapered tower silhouette. The small positional difference has no meaningful effect on readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "At phone size the crystal facets and diagonal beam merge into a bright yellow-white patch.",
+     "The stonework and wooden supports become a cluster of indistinct brown marks at phone size."
+    ],
+    "faults_B": [
+     "The diagonal beam merges with the brightest crystal facets near the left edge.",
+     "The individual stones are difficult to distinguish at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's larger silhouette makes the pointed crystal, circular mounting and broad stone base substantially easier to distinguish on a phone."
+   }
+  ]
+ }
+}

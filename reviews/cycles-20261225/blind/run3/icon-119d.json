@@ -1,0 +1,72 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the banner's silver diamond and edging are very small and lose definition.",
+     "The narrow gap between the tower and banner makes them look slightly disconnected."
+    ],
+    "faults_B": [
+     "The large blue banner competes with the purple orb for attention at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The larger banner remains legible at phone size without covering the tower. Both silhouettes are clean and the painted materials are convincing."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The banner's left tassel overlaps the arrowhead, creating a cluttered junction.",
+     "At phone size the bowstring, bolt and wooden supports merge into a busy brown cluster."
+    ],
+    "faults_B": [
+     "The banner pole and silver finial obscure the front of the bolt and its arrowhead.",
+     "The banner covers much of the right support and extends noticeably below the ballista's feet.",
+     "At phone size the purple banner rivals the weapon in visual prominence."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the pointed bolt and more of the ballista's construction. B obscures the feature that most clearly identifies the weapon."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner pole cuts across the right edge of the icy pedestal.",
+     "The silver tassel merges with the pale icicles behind it.",
+     "At phone size the large cyan banner competes with the similarly coloured crystal."
+    ],
+    "faults_B": [
+     "At phone size the small silver banner emblem loses some definition."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the crystal a cleaner outline and exposes more of the pedestal. The crystal remains the unmistakable focal point at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner finial overlaps the lower rim of the cannon muzzle.",
+     "The large banner conceals much of the right carriage and stone base.",
+     "At phone size the bright purple banner competes strongly with the glowing muzzle."
+    ],
+    "faults_B": [
+     "The banner finial touches the lower muzzle rim, creating a slightly awkward tangent.",
+     "The two smaller diamonds on the banner become difficult to distinguish at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B exposes more of the cannon's carriage and foundation while keeping the fiery muzzle visually dominant. A has a stronger weapon scale but a more intrusive banner."
+   }
+  ]
+ }
+}

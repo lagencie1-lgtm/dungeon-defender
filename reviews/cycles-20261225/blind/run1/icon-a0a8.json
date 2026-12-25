@@ -1,0 +1,67 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner pole and left tassel obscure the shield's right rim.",
+     "The small silver fittings and ropes merge into specks at phone size."
+    ],
+    "faults_B": [
+     "The banner's heavy dark outline contrasts awkwardly with the softer painted wall.",
+     "The banner hangs across the lower right post with no visible attachment to it."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the complete round shield and gives the blue diamond a cleaner, more legible shape at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [],
+    "faults_B": [
+     "The arrows occupy less of the available space, making the turquoise inset and gold border harder to distinguish at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have clean painted forms and unmistakable directions. A makes better use of the icon area and reads slightly faster."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner's thick dark outline makes it look detached from the painted tower.",
+     "The banner's left finial barely touches the tower's right edge, leaving its support unclear."
+    ],
+    "faults_B": [
+     "The banner pole crowds the tower's right support and stone footing.",
+     "The silver tassels and pole fittings become indistinct at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the tower a more central position and keeps the ladder, timber supports and blue diamond easier to distinguish at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A visible gap separates the banner pole from the tower, making them look like two independent objects.",
+     "The tall silver finial and hanging tassels compete with the slender tower silhouette."
+    ],
+    "faults_B": [
+     "The banner's left edge meets the tower base awkwardly.",
+     "The heavy dark border around the banner is inconsistent with the tower's painted edges."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B groups the tower and badge into a tighter silhouette. The purple lightning orb remains the unmistakable focal point at phone size."
+   }
+  ]
+ }
+}

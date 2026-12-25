@@ -1,0 +1,53 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The silver banner finial obscures the front of the bolt, making the weapon's point disappear.",
+     "The dangling silver ornaments and banner pole crowd the weapon at phone size."
+    ],
+    "faults_B": [
+     "The banner's heavy dark outline is inconsistent with the softer painted edges of the crossbow.",
+     "The bolt tip almost touches the banner rail, merging the two shapes at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B exposes the arrowhead and preserves the crossbow's silhouette. The simpler banner competes less with the weapon."
+   },
+   {
+    "number": 2,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have excellent material separation and a distinctive glowing lantern. A fills more of the phone icon, making the hanging ring and illuminated panes slightly easier to distinguish."
+   },
+   {
+    "number": 3,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both show three distinctly separated coins with crisp rims, convincing gold highlights and a recognizable stamped star. The slight size difference has little effect on recognition."
+   },
+   {
+    "number": 4,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean egg silhouette, distinct green markings and convincingly interwoven straw. The egg and nest remain immediately recognizable at both phone sizes."
+   }
+  ]
+ }
+}

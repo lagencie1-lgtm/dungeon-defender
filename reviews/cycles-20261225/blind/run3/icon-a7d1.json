@@ -1,0 +1,67 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The large purple banner covers the right edge of the icy pedestal and competes with the crystal at phone size."
+    ],
+    "faults_B": [
+     "The banner's two smaller diamonds become tiny white flecks at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The smaller banner leaves more of the pedestal visible and gives the crystal a stronger silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The ballista occupies relatively little of the phone icon, making its bowstring and central bolt difficult to distinguish.",
+     "The silver tassel overlaps the bolt tip."
+    ],
+    "faults_B": [
+     "The banner pole and its silver fittings conceal the bolt tip and much of the central firing mechanism.",
+     "The oversized blue banner obscures the right support and competes with the bow at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves the pointed bolt and more of the wooden mechanism, making the weapon easier to identify despite its smaller scale."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The silver finial touches the lower edge of the cannon mouth, merging the two outlines."
+    ],
+    "faults_B": [
+     "The silver finial overlaps the gold muzzle rim.",
+     "The large banner conceals much of the right support and stone foundation."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the cannon a cleaner outline and keeps the fiery muzzle dominant. B's larger banner crowds the barrel and base."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A conspicuous gap separates the banner pole from the tower base, making the banner look like a detached object.",
+     "At phone size the purple banner rivals the glowing orb for attention."
+    ],
+    "faults_B": [
+     "The banner pole still sits slightly apart from the tower base."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B forms a more cohesive icon. The tower occupies the visual centre and the lightning orb reads immediately at phone size."
+   }
+  ]
+ }
+}

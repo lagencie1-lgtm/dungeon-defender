@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The pale upper-left facets merge into a broad white highlight.",
+     "At phone size the central pink facets lose their definition."
+    ],
+    "faults_B": [
+     "The pale upper-left facets merge into a broad white highlight.",
+     "At phone size the smaller pink and blue facets blur together."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a slightly stronger phone-size silhouette and more legible crystal facets. The painting appears otherwise identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "At phone size the lower purple ribbon merges with the bright centre of the bolt."
+    ],
+    "faults_B": [
+     "At phone size the lower purple ribbon merges with the bright centre of the bolt.",
+     "The smallest sparkles and purple droplets become indistinct at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the lightning bolt and its surrounding effects slightly more room to remain distinct at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The thin inner tips of the blue trails nearly disappear at phone size."
+    ],
+    "faults_B": [
+     "The thin inner tips of the blue trails nearly disappear at phone size.",
+     "The grip wrapping becomes indistinct at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "The larger sword in A retains slightly better separation between the grip, guard and blade. Both have a strong silhouette and convincing painted materials."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The dark teal waist blends into the background at phone size.",
+     "The buckle tongue is difficult to distinguish at phone size."
+    ],
+    "faults_B": [
+     "The dark teal waist blends into the background at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B's larger presentation makes the collar, belt buckle and divided hem easier to distinguish on a phone. The underlying artwork appears equally polished."
+   }
+  ]
+ }
+}

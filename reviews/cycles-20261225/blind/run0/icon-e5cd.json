@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner pole and crossbar have bulky, uneven silver fittings that become indistinct at phone size.",
+     "The banner's thin tassels and gold hanging rings dissolve into visual noise at phone size."
+    ],
+    "faults_B": [
+     "The banner hangs in midair with no supporting pole or visible attachment to the tower.",
+     "The banner's left edge crowds the tower's lower right foot.",
+     "The banner has a much heavier dark outline than the tower, making the two elements look mismatched."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a complete, independently supported banner and a more coherent painted finish. B's unsupported banner looks like a separate icon pasted beside the tower."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower sparkle becomes a tiny bright speck between the two front crystals at phone size."
+    ],
+    "faults_B": [
+     "The lower sparkle crowds the bottom edges of both front crystals and becomes indistinct at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have strong faceted forms and excellent cyan separation. B fills slightly more of the phone icon, making the individual crystals marginally easier to distinguish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lowest coin in the rear stack is heavily shadowed and merges into the stack at phone size."
+    ],
+    "faults_B": [
+     "The lowest coin in the rear stack is heavily shadowed and merges into the stack at phone size.",
+     "The embossed stars on the two loose coins lose definition at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "A's slightly larger presentation preserves more of the embossed stars and stacked rims at phone size. The underlying painting is equally strong."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bright interior glow washes out the middle of the chest's front upper rim at phone size."
+    ],
+    "faults_B": [
+     "The bright interior glow washes out the middle of the chest's front upper rim at phone size.",
+     "The small central keyhole becomes difficult to distinguish from the surrounding gold at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have convincing wood, gold framing and a clear open-chest silhouette. A's slightly larger footprint gives the lock and front straps marginally better readability."
+   }
+  ]
+ }
+}

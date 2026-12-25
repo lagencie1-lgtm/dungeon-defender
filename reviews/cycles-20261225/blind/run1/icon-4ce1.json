@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the curled tail and rear leg merge into a dark, crowded cluster.",
+     "The two front legs lose their separation against the dark body at phone size."
+    ],
+    "faults_B": [
+     "At phone size the curled tail and rear leg merge into a dark, crowded cluster.",
+     "The front paws are difficult to distinguish individually at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have excellent expressions, clean wing silhouettes and polished painting. A fills slightly more of the available space, making the face and wing details marginally easier to read on a phone."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower leather straps and gold buckles become difficult to distinguish individually at phone size."
+    ],
+    "faults_B": [
+     "The lower leather straps and gold buckles become difficult to distinguish individually at phone size.",
+     "The smaller silhouette leaves more unused space around the armour, reducing its visual presence on a phone."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have convincing metal facets, clean gold edging and immediately recognisable armour silhouettes. A's larger presentation preserves slightly more definition in the shoulder plates and waist fastenings at phone size."
+   }
+  ]
+ }
+}

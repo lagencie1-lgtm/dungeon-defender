@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blue banner overlaps the arrowhead at its lower edge.",
+     "The small green pennant is crowded between the wooden supports and the blue banner."
+    ],
+    "faults_B": [
+     "The silver pole cap covers the tip of the loaded bolt.",
+     "The banner pole projects below the ballista's feet, making the base look uneven.",
+     "The tiny silver tassels and fittings become indistinct specks at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "The ballista silhouette and loaded bolt are easier to recognise in A. The simpler banner also retains its diamond emblem more clearly at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The firing gallery beneath the roof is an almost empty dark opening.",
+     "The foliage and stones around the bottom edge merge into irregular blurry clumps.",
+     "The roof tiles and gold trim have soft, uneven edges that lose definition at phone size."
+    ],
+    "faults_B": [
+     "The archer's overlapping arrows and bow become a cluster of thin lines at phone size.",
+     "The heavy dark outlines around the roof and gallery flatten their depth."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner architectural forms, stronger separation between storeys and a visible archer that communicates the tower's purpose. A looks softer and less distinctive."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The silver finial intrudes into the lower edge of the cannon muzzle.",
+     "The tall orange banner pole obscures the right side of the cannon support and stone base.",
+     "The silver tassels and small fittings dissolve into visual noise at phone size."
+    ],
+    "faults_B": [
+     "The three pointed banner tails crowd the lower edge of the icon.",
+     "The two smaller diamonds become tiny pale dots at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the glowing muzzle a cleaner silhouette and keeps the purple badge visually separate from the cannon barrel. Its main forms survive reduction better."
+   },
+   {
+    "number": 4,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean gold band, sharply faceted green gemstone and convincing painted highlights. A occupies slightly more space, but both remain immediately recognisable at phone size."
+   }
+  ]
+ }
+}

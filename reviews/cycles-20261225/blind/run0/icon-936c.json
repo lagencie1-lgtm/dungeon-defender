@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the fine inner purple rings and gold streaks merge around the bright centre."
+    ],
+    "faults_B": [
+     "At phone size several small gold streaks disappear into the glowing rings."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B's larger spiral preserves more separation between the luminous rings and the central star at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark soles and rear heel lose definition against the background at phone size."
+    ],
+    "faults_B": [
+     "The dark soles and rear heel lose definition against the background at phone size.",
+     "The smaller buckles and overlapping brown straps become difficult to distinguish at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the boots more presence at phone size, with clearer buckles and better separation between the two boots."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "At phone size the thin crank nearly disappears against the background.",
+     "The roof shingles merge into a dark brown strip at phone size."
+    ],
+    "faults_B": [
+     "The small floating purple sparks are barely distinguishable at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B's larger silhouette makes the crank, glowing water and individual stone courses easier to recognise immediately."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner has a heavy dark outline that stands out against the more softly painted wooden wall.",
+     "The banner's horizontal rod extends beyond the right post without a visible attachment at that end."
+    ],
+    "faults_B": [
+     "The silver finial and hanging tassel overlap the shield's gold rim, cluttering its outline.",
+     "The banner pole projects below the wall as a narrow pointed spike.",
+     "At phone size the silver fittings and tassels collapse into small bright specks."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a cleaner shield silhouette and a simpler, more legible blue emblem. B's elaborate mounting hardware competes with the shield and becomes visual clutter on a phone."
+   }
+  ]
+ }
+}

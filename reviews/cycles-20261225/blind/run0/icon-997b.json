@@ -1,0 +1,66 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the small purple streaks and lower sparkle become indistinct.",
+     "The lower ribbon merges into the bright centre of the bolt."
+    ],
+    "faults_B": [
+     "The lower ribbon merges into the bright centre of the bolt."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The larger bolt and more distinct surrounding sparkles give B a stronger phone-size silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The belt buckle sits slightly left of the central gold trim."
+    ],
+    "faults_B": [
+     "The belt buckle sits slightly left of the central gold trim.",
+     "At phone size the buckle tongue nearly disappears into the belt."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves more of the collar, buckle and sleeve detail at phone size. The underlying painting is equally strong."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "At phone size the overlapping straw along the bottom becomes a dark, busy band."
+    ],
+    "faults_B": [
+     "The darkest strands at the bottom of the nest lose their individual edges at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the spotted egg more visual presence and keeps the golden strands of the nest slightly easier to distinguish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The two pale blades blend together slightly at their intersection at phone size."
+    ],
+    "faults_B": [
+     "The two pale blades blend together slightly at their intersection at phone size.",
+     "The small gold guards become difficult to distinguish from the shield rim at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a slight advantage in phone-size clarity around the grips and guards. Both have clean silhouettes and polished material rendering."
+   }
+  ]
+ }
+}

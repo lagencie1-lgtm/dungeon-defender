@@ -1,0 +1,69 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central heart is tilted, partly obscured by a white curl and difficult to distinguish at phone size.",
+     "The white scrollwork beneath the crystals has irregular, lumpy edges and dark gaps.",
+     "The foliage around the stone base breaks into messy yellow-green speckles."
+    ],
+    "faults_B": [
+     "The small leaves around the base become scattered bright flecks at phone size."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much clearer heart silhouette, sharply separated crystal facets and more deliberate ornamental shapes. Its identity survives the reduction to phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The thin white orbit crosses the central blue crystal and becomes difficult to separate from its highlights at phone size."
+    ],
+    "faults_B": [
+     "The central crystal has an indistinct, cloudy surface with a dark recess behind it.",
+     "The pale crystal tips blend into their snow caps, losing the distinction between ice and snow.",
+     "The snow around the base forms an uneven cluster of soft, lumpy white patches."
+    ],
+    "A": 9,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a recognizable blue crystal crown, gold framework and snowy foundation at phone size. B loses much of its crystal structure in the pale highlights."
+   },
+   {
+    "number": 3,
+    "faults_A": [],
+    "faults_B": [
+     "The pink orb has cloudy, mottled patches with no clearly defined electrical streak.",
+     "The lightning emblem sits off to the left and is interrupted by the horizontal bands.",
+     "The foliage along the foundation looks tangled and smeared against the stone edges."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A communicates electricity immediately through its clean lightning bolt and sharply painted orb. The tower's bands and supports remain distinct even at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner hangs from a horizontal rod with no visible upright support or attachment to the tower.",
+     "The banner's heavy dark outline is noticeably thicker than the tower's edges."
+    ],
+    "faults_B": [
+     "The small tassels and finial become indistinct grey specks at phone size.",
+     "The banner's wooden post and crossbar have finer, noisier surface detail than the tower."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The tower is equally strong in both versions. B's banner has a visible supporting post and a coherent physical structure, while A's banner appears to float beside the tower."
+   }
+  ]
+ }
+}

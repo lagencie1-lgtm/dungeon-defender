@@ -85,24 +85,27 @@ def fit(im, side=0.94, weight=0.62):
     return out
 
 
-def banner(tower, rarity):
-    t = clean(Image.open(os.path.join(ROOT, "art", "icons", f"tower_{tower}.png")))
-    b = clean(Image.open(os.path.join(RAW, f"banner_{rarity}.png")))
-    out = Image.new("RGBA", (SIZE, SIZE))
-    t = scale(t, min(452 / t.width, 488 / t.height))
-    out.paste(t, (max(12, 206 - t.width // 2), (SIZE - t.height) // 2))
-    b = scale(b, 196 / b.height)
-    # a dark rim keeps the banner apart from the tower
+def pole_banner(rarity):
+    """the old icons' banner with its pole (blind check 2026-12-25: a banner without a pole, in a dark rim, looked pasted on): it stands
+    free beside the obelisk, so it is cut out there"""
     import cv2
-    a = np.zeros((SIZE, SIZE), "uint8")
-    x, y = SIZE - b.width - 10, SIZE - b.height - 12
-    a[y:y + b.height, x:x + b.width] = np.asarray(b)[..., 3]
-    rim = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
-    dark = Image.new("RGBA", (SIZE, SIZE), (43, 28, 20, 255))
-    dark.putalpha(Image.fromarray(rim))
-    out = Image.alpha_composite(out, dark)
+    a = np.asarray(Image.open(os.path.join(ROOT, U % ("thunderobelisk" if rarity == "rare" else "staticobelisk"))).convert("RGBA")).copy()
+    n, lab, stat, _ = cv2.connectedComponentsWithStats((a[..., 3] > 0).astype("uint8"), connectivity=8)
+    b = max((i for i in range(1, n) if stat[i, 0] > 200), key=lambda i: stat[i, 4])
+    a[lab != b] = 0
+    return clean(Image.fromarray(a))
+
+
+def banner(tower, rarity):
+    """the tower as big as the square allows, the banner a fifth smaller than before and at the edge, so that it leaves the weapon free"""
+    t = clean(Image.open(os.path.join(ROOT, "art", "icons", f"tower_{tower}.png")))
+    b = scale(pole_banner(rarity), 0.8)
+    room = SIZE - 20 - b.width + {"flame": 104, "barricade": 112, "ballista": 84}.get(tower, 62)     # (how far the pole may stand before the tower's foot)
+    t = scale(t, min(room / t.width, 488 / t.height))
+    out = Image.new("RGBA", (SIZE, SIZE))
+    out.paste(t, (10 + max(0, (room - t.width) // 2), SIZE - 12 - t.height))
     top = Image.new("RGBA", (SIZE, SIZE))
-    top.paste(b, (x, y))
+    top.paste(b, (SIZE - b.width - 10, SIZE - b.height - 12))
     return Image.alpha_composite(out, top)
 
 
@@ -115,7 +118,7 @@ def main_fit():
         new = fit(old)
         o, w = np.asarray(old.resize((SIZE, SIZE)))[..., 3] > 128, np.asarray(new)[..., 3] > 128
         grow = (w.sum() / o.sum()) ** 0.5
-        if grow > 1.04 or k in ("item_sandals", "hero_mage", "pet_voiddrake", "tower_storm"):
+        if grow > 1.04 or k in ("item_sandals", "pet_voiddrake", "tower_storm"):
             new.save(os.path.join(OUT, k + ".png"))
             n += 1
             print("%-22s %+3.0f %%" % (k, grow * 100 - 100))
@@ -124,10 +127,9 @@ def main_fit():
         if k.startswith("unit_") and os.path.exists(p):
             fit(Image.open(p)).save(os.path.join(OUT, k + ".png"))
             n += 1
-    if all(os.path.exists(os.path.join(RAW, f"banner_{r}.png")) for r in ("rare", "epic")):
-        for u, (t, r) in PLAIN.items():
-            banner(t, r).save(os.path.join(OUT, f"unit_{u}.png"))
-            n += 1
+    for u, (t, r) in PLAIN.items():
+        banner(t, r).save(os.path.join(OUT, f"unit_{u}.png"))
+        n += 1
     print(n, "icons in art/cycles/icons")
 
 

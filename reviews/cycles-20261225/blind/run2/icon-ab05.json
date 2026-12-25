@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner finial overlaps the gold muzzle rim, breaking its circular outline.",
+     "The large blue banner hides much of the cannon's right support and stone base."
+    ],
+    "faults_B": [
+     "The banner finial touches the bottom of the muzzle rim.",
+     "The silver diamond loses some definition at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B shows more of the cannon's construction and gives the fiery muzzle a cleaner silhouette while keeping the blue emblem readable."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The banner's left tassel overlaps the shield's gold rim.",
+     "The oversized banner conceals most of the right wooden post and extends below the wall."
+    ],
+    "faults_B": [
+     "The banner pole obscures the lower metal band on the right post."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the complete round shield and the rectangular barricade silhouette. The banner remains distinct at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner hardware and left tassel overlap the shield's gold rim.",
+     "The large purple banner obscures most of the right post and hangs below the barricade."
+    ],
+    "faults_B": [
+     "The two smaller white diamonds become indistinct specks at phone size.",
+     "The banner pole covers part of the right post's lower metal band."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the shield from the banner and makes the wooden barricade easier to recognise. The smaller rank symbols lose a little clarity."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner finial touches the lower edge of the cannon muzzle.",
+     "The two smaller diamonds are difficult to distinguish at phone size."
+    ],
+    "faults_B": [
+     "The banner finial intrudes into the gold muzzle rim.",
+     "The large purple banner hides the right support and a substantial section of the stone base."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the cannon a cleaner outline and exposes more of its mounting. B has a more legible rank emblem but crowds the muzzle."
+   }
+  ]
+ }
+}

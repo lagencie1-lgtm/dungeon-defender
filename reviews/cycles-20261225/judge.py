@@ -1,8 +1,9 @@
 """Old against new, blind, by Astra 6.3 (2026-12-25). Both versions were photographed by the same camera, in the same light and with
 the same surface; the judge sees "A" (above) and "B" (below), never which one is new, and the order is turned from run to run.
 
-  python judge.py pictures <old take> <new take>    pair pictures in blind/pairs/, key.json
+  python judge.py pictures <old take> <new takes>    pair pictures in blind/pairs/, key.json
   python judge.py run <n> [regex]                   one run over all pairs (run 0 and 1: every piece once in each order)
+  python judge.py again <regex> <n>                 pieces changed after judging: only the runs from n on count
   python judge.py table                             result.json: grades, wins, faults named"""
 import json
 import os
@@ -78,17 +79,21 @@ def pair(a, b, f):
 
 def pictures(old, new):
     os.makedirs(os.path.join(OUT, "pairs"), exist_ok=True)
-    old, new = os.path.join(GAL, old), os.path.join(GAL, new)
+    old = os.path.join(GAL, old)
     key = json.load(open(KEY)) if os.path.exists(KEY) else {}
-    todo = []
-    for f in sorted(os.listdir(new)):
-        n = f[:-4]
-        if n.startswith("new_") and n.endswith("-sides"):
-            k = n[4:-6]
-            todo.append((k, "model", row_of(old, k), row_of(new, "new_" + k)))
-        elif n.endswith("-wornfront"):
-            k = n[:-10]
-            todo.append(("worn " + k, "worn", worn(old, k), worn(new, k)))
+    todo, seen = [], set()
+    for new in [os.path.join(GAL, t) for t in new.split(",") if t != "-"]:      # (the newest take first)
+        for f in sorted(os.listdir(new)):
+            n = f[:-4]
+            if n in seen or not n.endswith(("-sides", "-wornfront")):
+                continue
+            seen.add(n)
+            if n.startswith("new_") and n.endswith("-sides"):
+                k = n[4:-6]
+                todo.append((k, "model", row_of(old, k), row_of(new, "new_" + k)))
+            elif n.endswith("-wornfront"):
+                k = n[:-10]
+                todo.append(("worn " + k, "worn", worn(old, k), worn(new, k)))
     icons = os.path.join(ROOT, "art", "cycles", "icons")
     for f in sorted(os.listdir(icons)):
         if f.endswith(".png"):
@@ -99,16 +104,25 @@ def pictures(old, new):
             print("no pair", k, "old" if not a else "new")
             continue
         code = (key.get(k) or {}).get("code") or "%04x" % random.randrange(65536)
-        key[k] = {"code": code, "kind": kind}
+        key[k] = {**key.get(k, {}), "code": code, "kind": kind}
         pair(a, b, os.path.join(OUT, "pairs", code + "-0.jpg"))   # old above
         pair(b, a, os.path.join(OUT, "pairs", code + "-1.jpg"))   # new above
     json.dump(key, open(KEY, "w"), indent=1)
     print(len(key), "pairs")
 
 
+def again(rx, first):
+    """pieces that changed after they were judged: only the runs from this one on count"""
+    key = json.load(open(KEY))
+    for k in key:
+        if re.search(rx, k):
+            key[k]["from"] = int(first)
+    json.dump(key, open(KEY, "w"), indent=1)
+
+
 def turned(k, run):
     """is the new one above?  (half of the pieces each way in one run, the other way round in the next)"""
-    return (sorted(json.load(open(KEY))).index(k) + run) % 2
+    return (int(json.load(open(KEY))[k]["code"], 16) + run) % 2
 
 
 def what(k, kind):
@@ -124,7 +138,7 @@ def run(n, rx=""):
     n, key = int(n), json.load(open(KEY))
     d = os.path.join(OUT, "run%d" % n)
     os.makedirs(d, exist_ok=True)
-    asked = {k for f in os.listdir(d) if f.endswith(".list") and os.path.exists(os.path.join(d, f[:-5] + ".json")) for k in json.load(open(os.path.join(d, f)))}
+    asked = {k for f in os.listdir(d) if f.endswith(".list") and os.path.exists(os.path.join(d, f[:-5] + ".json")) for k, _ in json.load(open(os.path.join(d, f)))}
     rnd = random.Random(n + 7)
     jobs = []
     for kind, how in (("model", SIDES), ("worn", HERO), ("icon", ICON)):
@@ -134,7 +148,7 @@ def run(n, rx=""):
         for i in range(0, len(ks), size):
             g = ks[i:i + size]
             t = os.path.join(d, "%s-%04x" % (kind, rnd.randrange(65536)))
-            json.dump(g, open(t + ".list", "w"))
+            json.dump([[k, turned(k, n)] for k in g], open(t + ".list", "w"))        # (which way round is written down with the question)
             files = [os.path.join(OUT, "pairs", "%s-%d.jpg" % (key[k]["code"], turned(k, n))) for k in g]
             jobs.append((t + ".json", ASK.format(n=len(g), how=how, list="; ".join("%d: %s" % (j + 1, what(k, kind)) for j, k in enumerate(g))), files))
     print(len(jobs), "questions", flush=True)
@@ -164,8 +178,10 @@ def table():
                 continue
             ks = json.load(open(os.path.join(OUT, d, f[:-5] + ".list")))
             for p in json.load(open(os.path.join(OUT, d, f)))["data"]["pictures"]:
-                k = ks[p["number"] - 1]
-                new = "A" if turned(k, n) else "B"
+                k, above = ks[p["number"] - 1]
+                if k not in key or n < key[k].get("from", 0):
+                    continue
+                new = "A" if above else "B"
                 old = "B" if new == "A" else "A"
                 r = res.setdefault(k, {"old": [], "new": [], "won": 0, "lost": 0, "clearly": 0, "faults_old": [], "faults_new": [], "why": []})
                 r["old"].append(p[old])
@@ -185,4 +201,4 @@ def table():
 
 
 if __name__ == "__main__":
-    {"pictures": pictures, "run": run, "table": table}[sys.argv[1]](*sys.argv[2:])
+    {"pictures": pictures, "run": run, "again": again, "table": table}[sys.argv[1]](*sys.argv[2:])

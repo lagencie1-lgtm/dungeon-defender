@@ -1,0 +1,238 @@
+{
+ "icon ab_bolt": {
+  "code": "757e",
+  "kind": "icon"
+ },
+ "icon ab_meteor": {
+  "code": "74ee",
+  "kind": "icon"
+ },
+ "icon ab_nova": {
+  "code": "b0a6",
+  "kind": "icon"
+ },
+ "icon ab_sword": {
+  "code": "ea84",
+  "kind": "icon"
+ },
+ "icon ab_whirl": {
+  "code": "76d2",
+  "kind": "icon"
+ },
+ "icon chest_open": {
+  "code": "f774",
+  "kind": "icon"
+ },
+ "icon egg_crystal": {
+  "code": "0b87",
+  "kind": "icon"
+ },
+ "icon gem": {
+  "code": "b8af",
+  "kind": "icon"
+ },
+ "icon gold": {
+  "code": "0d60",
+  "kind": "icon"
+ },
+ "icon guild": {
+  "code": "174f",
+  "kind": "icon"
+ },
+ "icon heroes": {
+  "code": "0f11",
+  "kind": "icon"
+ },
+ "icon hexlantern": {
+  "code": "e429",
+  "kind": "icon"
+ },
+ "icon item_boots": {
+  "code": "3405",
+  "kind": "icon"
+ },
+ "icon item_chestplate": {
+  "code": "2a0e",
+  "kind": "icon"
+ },
+ "icon item_crown": {
+  "code": "ac95",
+  "kind": "icon"
+ },
+ "icon item_longsword": {
+  "code": "3c74",
+  "kind": "icon"
+ },
+ "icon item_ring": {
+  "code": "ab56",
+  "kind": "icon"
+ },
+ "icon item_sandals": {
+  "code": "6c1d",
+  "kind": "icon"
+ },
+ "icon looks": {
+  "code": "1ce0",
+  "kind": "icon"
+ },
+ "icon mana": {
+  "code": "876e",
+  "kind": "icon"
+ },
+ "icon pet_leafling": {
+  "code": "968a",
+  "kind": "icon"
+ },
+ "icon pet_phoenix": {
+  "code": "affd",
+  "kind": "icon"
+ },
+ "icon pets": {
+  "code": "bd8c",
+  "kind": "icon"
+ },
+ "icon reward_cape": {
+  "code": "f96f",
+  "kind": "icon"
+ },
+ "icon reward_gems_small": {
+  "code": "acd2",
+  "kind": "icon"
+ },
+ "icon reward_gold_small": {
+  "code": "9e8e",
+  "kind": "icon"
+ },
+ "icon shop": {
+  "code": "74c4",
+  "kind": "icon"
+ },
+ "icon summon": {
+  "code": "de9c",
+  "kind": "icon"
+ },
+ "icon tower_flame": {
+  "code": "8e2b",
+  "kind": "icon"
+ },
+ "icon tower_gale": {
+  "code": "286c",
+  "kind": "icon"
+ },
+ "icon tower_manawell": {
+  "code": "df02",
+  "kind": "icon"
+ },
+ "icon tower_prism": {
+  "code": "06a5",
+  "kind": "icon"
+ },
+ "icon tower_storm": {
+  "code": "5cfc",
+  "kind": "icon"
+ },
+ "icon tower_venom": {
+  "code": "2b42",
+  "kind": "icon"
+ },
+ "icon trade": {
+  "code": "b11d",
+  "kind": "icon"
+ },
+ "icon unit_blazecannon": {
+  "code": "c674",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_blizzardcrystal": {
+  "code": "ec11",
+  "kind": "icon"
+ },
+ "icon unit_bramblebarricade": {
+  "code": "eb11",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_cindermortar": {
+  "code": "7314",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_emberranger": {
+  "code": "eb9f",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_glaciercrystal": {
+  "code": "d748",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_ironoakwall": {
+  "code": "5afc",
+  "kind": "icon"
+ },
+ "icon unit_keenranger": {
+  "code": "f2ba",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_longbowballista": {
+  "code": "4b0f",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_phoenixcannon": {
+  "code": "e187",
+  "kind": "icon"
+ },
+ "icon unit_piercerballista": {
+  "code": "588e",
+  "kind": "icon"
+ },
+ "icon unit_rimecrystal": {
+  "code": "23fa",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_siegeballista": {
+  "code": "2faa",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_skybreakerobelisk": {
+  "code": "c245",
+  "kind": "icon"
+ },
+ "icon unit_starfallranger": {
+  "code": "0e39",
+  "kind": "icon"
+ },
+ "icon unit_staticobelisk": {
+  "code": "8d31",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_stonebarricade": {
+  "code": "6bb1",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_tempestobelisk": {
+  "code": "8787",
+  "kind": "icon"
+ },
+ "icon unit_thunderobelisk": {
+  "code": "4d86",
+  "kind": "icon",
+  "from": 2
+ },
+ "icon unit_volleyranger": {
+  "code": "204d",
+  "kind": "icon"
+ },
+ "icon unit_winterheart": {
+  "code": "d67b",
+  "kind": "icon"
+ }
+}

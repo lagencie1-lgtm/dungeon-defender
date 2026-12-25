@@ -1,0 +1,73 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The right eye is noticeably narrower than the left.",
+     "The lower edges of both feet merge into the green body at phone size."
+    ],
+    "faults_B": [
+     "The right eye is noticeably narrower than the left.",
+     "The tiny mouth and cheeks lose definition at phone size.",
+     "The feet are barely distinguishable from the body at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "The larger footprint preserves more of the cheerful expression and makes the little limbs easier to distinguish."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The pale central crystal blends into the surrounding ice and white orbital ring.",
+     "The ice spikes have soft, indistinct facets, particularly on the right.",
+     "The snowy base and white pedestal merge into a single pale mass at phone size."
+    ],
+    "faults_B": [
+     "The small blue shards beside the central crystal crowd the inner gold ring.",
+     "The snowflake emblem becomes indistinct at phone size."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "The sharply defined crystal facets, dark contours and separation between blue ice, gold and snow make B immediately recognizable as an ice tower."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The individual wing feathers and curling tail flames collapse into a busy orange cluster at phone size.",
+     "The feet are barely visible at phone size."
+    ],
+    "faults_B": [
+     "The overlapping tail curls still lose some definition at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the face, spread wings and flame-shaped tail enough screen space to read distinctly while retaining the polished feather painting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The thin weather vane and its small cups become difficult to separate at phone size.",
+     "The curled moustache and cheek markings run together at phone size."
+    ],
+    "faults_B": [
+     "The weather vane becomes a tiny cluster of gold marks at phone size.",
+     "The eyes, moustache and mouth are difficult to distinguish at phone size.",
+     "The lower carved cloud ornament blends into the surrounding wood at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have appealing carved forms and convincing painted materials. A preserves more of the blowing face and weather vane at actual phone size."
+   }
+  ]
+ }
+}

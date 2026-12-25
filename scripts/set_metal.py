@@ -21,6 +21,7 @@ SETS = {"moonstone": ((219, 0.13), 0.27, (196, 250, 212, 0.5, 0.92, 1.0)),
 LIFT = {"gear_cuisse_moonstone": 1.55}          # (painted much darker than its set)
 RICH = {"gear_helm_riftkeeper": (0.22, 1.35, 0.86)}  # (its plates were nearly as pale as the bands: pale up to, saturation x, value x)
 PIECES = ("mail", "chestplate", "helm", "crown", "boot", "bracer", "cuisse", "greave", "padr", "sleeve")
+ARMS = ("sword_long", "sword_great", "sword_twin", "staff", "bow", "wrench")   # (Rimewarden's are cool already)
 
 
 def soft(x, lo, hi, w):
@@ -48,7 +49,7 @@ def rgb(h, s, v):
 os.makedirs(KEEP, exist_ok=True)
 for s in sys.argv[1:]:
     (sh, ss), pale, plate = SETS[s]
-    for k in PIECES:
+    for k in PIECES + (() if s == "rimewarden" else ARMS):
         key = f"gear_{k}_{s}"
         kept = os.path.join(KEEP, key + "_paint.png")
         if not os.path.exists(kept):

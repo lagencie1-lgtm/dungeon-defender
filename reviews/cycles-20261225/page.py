@@ -139,13 +139,16 @@ def shots(c):
 
 cs, rest = K.cards()
 assert not rest, rest
+NUM = {c["id"]: i + 1 for i, c in enumerate(cs)}
 if "--html" not in sys.argv:
     for c in cs:
-        a, b = shots(c)
-        for v, im in (("old", a), ("new", b)):
-            if im.width > W:
-                im = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS)
-            im.save(os.path.join(out, "p", "%s-%s.jpg" % (c["id"], v)), quality=82, optimize=True)
+        a, b = [im.convert("RGB") if im.width <= W else im.convert("RGB").resize((W, int(im.height * W / im.width)), Image.LANCZOS) for im in shots(c)]
+        assert a.size == b.size, c["id"]
+        # (old above, new below in one file: one download for each card, and the artifact stays under 256 files)
+        s = Image.new("RGB", (a.width, a.height * 2))
+        s.paste(a, (0, 0))
+        s.paste(b, (0, a.height))
+        s.save(os.path.join(out, "p", "%d.jpg" % NUM[c["id"]]), quality=82, optimize=True)
 E = html.escape
 mean = lambda l: sum(l) / len(l)  # noqa: E731
 nav, body, missing = "", "", []
@@ -161,12 +164,12 @@ for n, g in enumerate(K.GROUPS):
         note = NOTES.get(c["id"], "")
         if not note and c["kind"] != "icon":
             missing.append(c["id"])
-        size = Image.open(os.path.join(out, "p", c["id"] + "-new.jpg")).size
+        w, h = Image.open(os.path.join(out, "p", "%d.jpg" % NUM[c["id"]])).size
         fig = ""
         for v in ("old", "new"):
             grade = '<small>%.1f</small>' % mean([mean(r[v]) for r in rs]) if rs else ""
-            fig += ('<label class="v"><input type="radio" name="%s" value="%s"%s><img src="p/%s-%s.jpg" width="%d" height="%d" loading="lazy" alt="%s, %s"><span class="cap"><b>%s</b>%s</span></label>'
-                    % (c["id"], v, " checked" if v == "new" else "", c["id"], v, *size, E(c["title"]), v, v.capitalize(), grade))
+            fig += ('<label class="v"><input type="radio" name="%s" value="%s"%s><img class="%s" src="p/%d.jpg" style="aspect-ratio:%d/%d" loading="lazy" alt="%s, %s"><span class="cap"><b>%s</b>%s</span></label>'
+                    % (c["id"], v, " checked" if v == "new" else "", v, NUM[c["id"]], w, h // 2, E(c["title"]), v, v.capitalize(), grade))
         inner += ('<article class="%s" id="%s"><div class="t"><h3>%s</h3>%s</div><fieldset><legend class="sr">%s</legend>%s</fieldset><button type="button" class="big" data-id="%s">Look closer</button></article>'
                   % (c["kind"], c["id"], E(c["title"]), "<p>%s</p>" % E(note) if note else "", E(c["title"]), fig, c["id"]))
     both_ = "" if len(l) == 1 else '<div class="all"><button type="button" data-all="new">All new</button><button type="button" data-all="old">All old</button></div>'

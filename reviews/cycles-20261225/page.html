@@ -20,7 +20,7 @@ button{font:700 15px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;padd
 .all{display:flex;gap:8px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:20px;margin-top:16px}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start}article p{margin:2px 0 0;font-size:15px;color:var(--soft)}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.v{position:relative;display:flex;flex-direction:column-reverse;cursor:pointer;border-radius:9px;border:4px solid transparent;background:#181b22;overflow:hidden}
-.v img{display:block;width:100%;height:auto}.v input{position:absolute;opacity:0;inset:0}.cap{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#181b22;color:#fff;padding:3px 10px 5px;font-size:15px}.cap small{opacity:.75;font-size:13px}
+.v img{display:block;width:100%;height:auto}.old,.new{object-fit:cover;object-position:top}.new{object-position:bottom}.v input{position:absolute;opacity:0;inset:0}.cap{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#181b22;color:#fff;padding:3px 10px 5px;font-size:15px}.cap small{opacity:.75;font-size:13px}
 .v:has(:checked){border-color:var(--pick)}.v:has(:checked) .cap{background:var(--pick);color:var(--on)}.v:has(:checked) .cap small{opacity:1}.v:has(:checked) .cap b::after{content:", chosen"}.v:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 .big{justify-self:start}#g12 .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.icon fieldset{grid-template-columns:1fr 1fr}.icon .big{display:none}
 #bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--bar);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px max(10px,env(safe-area-inset-bottom))}
@@ -41,7 +41,7 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 <li>The level 1 Venom Bloom looked backwards. Now it looks to the front like levels 2 and 3.</li>
 <li>The slime looked past the road. Now it looks where it walks.</li></ul></section>
 <div id="bar"><div aria-live="polite"><b id="sum"></b><span id="state">Loading your choices</span></div><button type="button" id="copy">Copy my choices</button></div>
-<dialog id="look" aria-label="Look closer"><div id="stage"><img id="io" alt=""><img id="in" alt=""></div><div id="tools"><button type="button" id="flip"></button><button type="button" id="close">Close</button></div></dialog>
+<dialog id="look" aria-label="Look closer"><div id="stage"><img id="io" class="old" alt=""><img id="in" class="new" alt=""></div><div id="tools"><button type="button" id="flip"></button><button type="button" id="close">Close</button></div></dialog>
 <script>
 const $ = s => document.querySelector(s), all = [...document.querySelectorAll('input[type=radio]')], ids = [...new Set(all.map(i => i.name))]
 const pick = id => document.querySelector(`input[name="${id}"]:checked`).value
@@ -68,7 +68,7 @@ document.addEventListener('change', e => { if (e.target.type === 'radio') choose
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-all]'), b = e.target.closest('.big')
   if (a) { for (const id of new Set([...a.closest('section').querySelectorAll('input')].map(i => i.name))) if (pick(id) !== a.dataset.all) choose(id, a.dataset.all) }
-  if (b) { $('#io').src = `p/${b.dataset.id}-old.jpg`; $('#in').src = `p/${b.dataset.id}-new.jpg`; show('new'); $('#look').showModal(); $('#stage').scrollTo(0, 0) }
+  if (b) { const p = b.closest('article').querySelector('img'); for (const i of [$('#io'), $('#in')]) { i.src = p.src; i.style.aspectRatio = p.style.aspectRatio } show('new'); $('#look').showModal(); $('#stage').scrollTo(0, 0) }
 })
 let shown = 'new'
 function show(v) { shown = v; $('#io').classList.toggle('off', v !== 'old'); $('#in').classList.toggle('off', v !== 'new'); $('#flip').textContent = v === 'new' ? 'This is new. Show old' : 'This is old. Show new' }

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The top terminal is lumpy and its metal bands blur together.",
+     "The rear lightning bolt runs into the diagonal stitching, making the emblem hard to distinguish.",
+     "The pale stone foundation has blown-out highlights along its upper edges."
+    ],
+    "faults_B": [
+     "The top terminal has an uneven, indistinct outline.",
+     "The gears on the side blend into the similarly coloured panels.",
+     "The lower wooden panels have broad, blurry patches, especially on the right side."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A separates the metal, timber and painted panels more convincingly. Its lightning emblem and mechanical details remain more legible at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white circular spot fills the opening in the crescent guard on both broad faces.",
+     "The guard and pommel appear as thick, separated slabs in the edge-on views.",
+     "The blade has very little tonal separation between its bevel and central surface."
+    ],
+    "faults_B": [
+     "A conspicuous white circular spot sits on the front blade just above the guard and is also visible from the right.",
+     "The pommel splits into two chunky parallel pieces in the edge-on views.",
+     "The upper blade has a broad, nearly featureless pale strip in the first edge-on view."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the crescent guard and pommel more definition against the blade and grip. The stray white spot remains conspicuous."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The white top surface is overbright, obscuring detail around the crystal bases.",
+     "The rear red panel has a soft, streaky patch down its centre.",
+     "The snowflake is confined to the front, leaving the other views with little indication of an ice attack."
+    ],
+    "faults_B": [
+     "The large crystal has a blurry horizontal band across its rear and right faces.",
+     "The smaller crystals merge into the main crystal in the side views.",
+     "The front snowflake looks dull and unevenly shaded against the red panel."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has crisper crystal facets and a more immediately readable snowflake. Both have a strong silhouette, although the pink crystals alone give a weak ice cue."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back of the hood is a broad, blurry purple surface with little fabric definition.",
+     "The rear robe and sleeves have soft, indistinct folds.",
+     "The dark angular holes on the side of the hood have abrupt, poorly defined edges."
+    ],
+    "faults_B": [
+     "The hood has conspicuous triangular patches and horizontal bands across the forehead and back.",
+     "The upper sleeve has a bright pink streak that interrupts the fabric shading.",
+     "The glowing eyes are dimmer and less distinct at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the hood rim, collar, sleeves and torn hem more convincing painted depth from every angle. A has the stronger eyes, but its rear surfaces look unfinished."
+   }
+  ]
+ }
+}

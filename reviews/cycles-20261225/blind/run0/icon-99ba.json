@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The dark rear support blends into the underside of the barrel at phone size.",
+     "The lower stone blocks have soft, indistinct edges along the bottom."
+    ],
+    "faults_B": [
+     "The dark rear support blends into the underside of the barrel at phone size.",
+     "The lower stone blocks have soft, indistinct edges along the bottom."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong cannon silhouette, convincing painted materials and an immediately readable fiery muzzle. The slight size difference has little effect on recognition."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The archer and bow become tiny, indistinct marks at phone size.",
+     "The overlapping leaves and loose stones clutter the lower silhouette."
+    ],
+    "faults_B": [
+     "The rooftop star is compressed into an irregular, folded-looking gold lump.",
+     "The firing balcony is empty, with no visible archer or weapon.",
+     "The pale masonry has patchy shading and soft, uneven brick edges, especially on the right."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a crisp star, deliberate masonry, stronger separation between architectural layers and a visible archer. B loses much of the tower's identity and painted precision."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The detached orange flame above the main trail becomes a stray speck at phone size."
+    ],
+    "faults_B": [
+     "The detached orange flame above the main trail becomes a stray speck at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an unmistakable flaming projectile silhouette, sharply faceted rock and excellent contrast between the hot rim and dark core. The small framing difference barely affects readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner hangs beside the tower without any visible support or attachment.",
+     "The banner's heavy dark outline contrasts awkwardly with the softer painted edges of the tower."
+    ],
+    "faults_B": [
+     "The narrow gap between the banner pole and tower makes them look like separate objects.",
+     "The silver tassels and pole fittings become indistinct bright flecks at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the banner a convincing physical support and a more consistent painted finish. The lightning orb remains instantly recognizable at phone size despite the extra hardware."
+   }
+  ]
+ }
+}

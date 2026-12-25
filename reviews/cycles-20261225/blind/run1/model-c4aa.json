@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The side beneath the trailing plume has tangled, uneven bands and muddy brown patches.",
+     "The back has an isolated red smear and dark spots above the lower rim.",
+     "The cheek guards and lower gold edging are uneven and wobbly."
+    ],
+    "faults_B": [
+     "Green background shows through the lower front opening between the cheek guards.",
+     "The rear tip of the plume has a ragged, dark edge.",
+     "The red cloth bunches unevenly beneath the lower rim."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner armour contours, a more coherent plume and much clearer flame emblems. Its gold trim remains distinct at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper wooden boards have broad, blurry orange patches with little visible grain.",
+     "The lantern glass and surrounding brass blend together in pale yellow.",
+     "The stone footing is heavily orange-tinted and barely separates from the wood."
+    ],
+    "faults_B": [
+     "The lantern's upper hanging ring has a dark, irregular join beneath the bracket.",
+     "The rope has several bright, nearly white patches along its upper edges."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates wood, iron, rope, stone and glowing glass convincingly. The lantern remains a distinct focal point in the phone view."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front and back both carry a full belt buckle, making the fastening look duplicated.",
+     "The lower side plates have lumpy, smeared edges around the rivets.",
+     "The orange cracks fade into broad muddy patches on the sides."
+    ],
+    "faults_B": [
+     "The belt buckle is repeated on the back.",
+     "The upper opening appears filled by a flat reddish surface.",
+     "The straight cylindrical silhouette makes the greave resemble an armoured barrel."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has sharper overlapping plates, more deliberate metallic highlights and cleaner glowing cracks across all views. The duplicated fastening and ambiguous silhouette still weaken its identity as leg armour."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back is a largely featureless, blurry grey surface with a thin uneven seam across the waist.",
+     "The shoulder on the first side view has a large washed-out yellow-white patch.",
+     "A stray white angular patch sits above and left of the chest medallion."
+    ],
+    "faults_B": [
+     "The chest medallion is a solid white disc with no visible internal detail.",
+     "The rear collar has an uneven, slightly jagged upper edge.",
+     "The dark openings beneath the shoulder plates are uneven between the two side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more consistent steel shading, clearer gold borders and a deliberately painted back with readable leather straps and buckles. The armour retains its structure from every angle."
+   }
+  ]
+ }
+}

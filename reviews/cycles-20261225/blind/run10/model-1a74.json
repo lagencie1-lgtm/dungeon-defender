@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chain links across the back and sides merge into dense visual noise at small size.",
+     "The front shield's glowing centre loses its faceted detail.",
+     "The lower red plate has an abrupt square edge where it meets the mail on both sides."
+    ],
+    "faults_B": [
+     "The chain links across the back and sides merge into dense visual noise at small size.",
+     "The pale centre of the front emblem blends into its gold surround.",
+     "A thin red sliver projects beyond the lower plate in the left side view."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous emblem gives the front a stronger focal point at phone size. The silhouette and material detail are otherwise closely matched."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower half pinches sharply inward, leaving a disproportionately narrow bottom rim.",
+     "The broad gold front plate has blurry diagonal patches.",
+     "The lantern's pale inner bars have little separation from the surrounding gold."
+    ],
+    "faults_B": [
+     "The nearly cylindrical silhouette resembles a small barrel.",
+     "The lantern glow washes out much of its inner framing.",
+     "The large dark rear panel is featureless and softly mottled."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more balanced proportions and a more immediately recognizable lantern. A's extreme taper makes the side plates look cramped near the bottom."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front upper plate and central jewel have glaring white spots that obscure their forms.",
+     "The pale pink trim blends into the underlying plates, especially on the sides.",
+     "The horizontal side bands have uneven, swollen edges and blurry junctions."
+    ],
+    "faults_B": [
+     "The upper rim has broad white highlights that obscure its thickness.",
+     "The horizontal side bands look wavy and uneven, particularly beneath the upper plate.",
+     "The upper front oval has a cloudy, indistinct surface."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the overlapping armour plates much more effectively through light and dark values. Its jewels and layered construction remain readable at smaller sizes, while A loses substantial detail to glare."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The viewer-right sleeve is largely missing from the front, with detached fragments hanging beside the torso.",
+     "Both side views expose large ragged openings and thin strands beneath the shoulder plates.",
+     "The chest medallion looks like a blank faceted gold disc."
+    ],
+    "faults_B": [
+     "The viewer-right sleeve is largely missing from the front, leaving a dark detached piece beside the torso.",
+     "Both side views show torn-looking armhole edges and stray fragments beneath the shoulder plates.",
+     "The mail texture stretches into large blurry loops along the sides and lower back."
+    ],
+    "A": 3,
+    "B": 4,
+    "better": "B",
+    "clearly": false,
+    "why": "B's flame medallion gives the armour a stronger identity and a clearer front focal point. Both versions have severe missing sleeve geometry that compromises the silhouette."
+   }
+  ]
+ }
+}

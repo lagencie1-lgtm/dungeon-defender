@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear staircase ends against a solid wall with no opening.",
+     "The small gears, ropes and red ornaments crowd the lower walls and become specks at phone size.",
+     "The roof tiles have uneven, bulbous edges around the eaves."
+    ],
+    "faults_B": [
+     "The rear staircase ends against a solid wall with no opening.",
+     "The orange roof panels, ribs and circular ornaments blend together under the bright highlights.",
+     "The gears and hanging metal ornaments are close in colour to the wood and lose definition at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has stronger separation between the roof, metal bands, wooden walls and decorative fittings. Its main structural features remain more distinct at gameplay size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The foliage on the pillars forms soft, flattened lumps with little leaf definition.",
+     "A loose rectangular block sticks straight out from the front of the bottom course.",
+     "The middle and lower stone courses merge into a fairly uniform brown strip."
+    ],
+    "faults_B": [
+     "A loose rectangular block sticks straight out from the front of the bottom course.",
+     "The foliage forms nearly identical flattened clumps on all three pillars.",
+     "Small bright green patches along the front mortar joints look like isolated flecks."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more distinct stone faces, clearer mortar lines and better separation between the foliage and masonry. The silhouette is equally simple in both."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central rocks in the first side view collapse into a tangle of dark angular slivers.",
+     "The shovel blade blends into the pale rock faces in the front view.",
+     "At gameplay size the shovel is barely visible and the contents become a dark patch."
+    ],
+    "faults_B": [
+     "Several rocks in the first side view overlap in thin, pointed fragments.",
+     "The shovel blade is difficult to distinguish from the lighter rocks in the front view.",
+     "At gameplay size the shovel handle nearly disappears."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's bright wooden rim, dark reinforced corners and more clearly lit rock facets make the container and its contents easier to distinguish from every angle, including the phone view."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The centre stone has a large cloudy white patch that obscures its facets.",
+     "The rear leaf and thorn engraving has jagged dark grooves and several pinched intersections.",
+     "The silver rim and hanging loop have uneven, angular contours and broad washed-out highlights."
+    ],
+    "faults_B": [
+     "The hanging loop has a visibly polygonal inner opening and uneven shoulders.",
+     "The lower outside rim disappears against the dark green background in places.",
+     "The small green tufts between the vines look fuzzy beside the sharply defined gold leaves."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much clearer focal gem, more convincing material highlights and a coherent raised pattern on the back. The gold loop and leaves keep the amulet recognizable at small size."
+   }
+  ]
+ }
+}

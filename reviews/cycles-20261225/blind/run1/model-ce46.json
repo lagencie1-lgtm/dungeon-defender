@@ -1,0 +1,73 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The broad, nearly rectangular body reads more like a pouch than thigh armour.",
+     "Both narrow sides have a conspicuous dark vertical seam through the foliage and lower rim.",
+     "The gold edging and leaves merge into the muddy yellow-green surface, especially on the sides."
+    ],
+    "faults_B": [
+     "The front jewel is a blown-out white spot with a jagged edge.",
+     "The narrow sides have dark vertical seams through the green surface."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The tapered silhouette suggests a leg more convincingly. The dark leather straps separate the gold leaves from the green base, and the buckles and stitching are much sharper."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back of the cape is a broad, nearly featureless red sheet.",
+     "The fur collar and hem have blurry, blotchy pink-brown patches.",
+     "The belly and arms have washed-out yellow highlights that flatten their forms."
+    ],
+    "faults_B": [
+     "The white fur collar has a few sharp, scratch-like dark marks on both sides.",
+     "The fingers gripping the club blend together into a rounded green mass."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "The sweeping cape folds give the king weight and character from behind. The richer shadows, distinct fur trim and sharper facial features make him exceptionally readable from every angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright white bowstring is thick and uneven along its length.",
+     "The lower limb has a small rough protrusion along its outer curve."
+    ],
+    "faults_B": [
+     "Two separate parallel strings run between the limbs in both broad views.",
+     "A large pale disc protrudes beside the grip in the narrow views.",
+     "The inner string extends past the lower tip in the third view."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean, immediately recognizable bow silhouette. B's doubled strings and conspicuous disc interrupt the open space and obscure the grip."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central orb is almost solid white, with a conspicuous strip of triangular facets.",
+     "The orb and the silver prongs merge into a white mass in the side views."
+    ],
+    "faults_B": [
+     "A small white ball sticks out of the upper orb in both side views and appears as a hard white spot from the front."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's blue shading gives the orb convincing volume and separates it from the surrounding silver claws. The protruding white ball is conspicuous enough to keep the advantage modest."
+   }
+  ]
+ }
+}

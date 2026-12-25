@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The broad white glow obliterates much of the painted blade centre on both faces.",
+     "The blade has jagged, uneven edges in the narrow side views.",
+     "The grip wrapping loses definition on the sides."
+    ],
+    "faults_B": [
+     "The cyan glow protrudes beyond the blade in several bright patches on the rightmost view.",
+     "The blade has jagged, uneven edges in the narrow side views.",
+     "The grip wrapping loses definition on the sides."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The narrower luminous channel preserves the blade's painted facets and gives the ice sword a clearer internal structure at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rear consists of two similarly sized rounded rocks with a conspicuous central cleft and little surface detail.",
+     "The small ferns and mushrooms merge into a busy cluster at the front left."
+    ],
+    "faults_B": [
+     "The bright yellow moss loses much of its leaf definition across the upper surfaces.",
+     "The orange root has broad, nearly solid red areas with little painted modelling.",
+     "The rear rocks look unusually smooth and indistinct beneath the moss."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains substantially more painted detail in the foliage, root and stone. The individual materials remain distinguishable from every angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing centre is a featureless white polygon on both faces.",
+     "The glowing studs protrude conspicuously from both sides of the wrench head.",
+     "The narrow sides of the head show abrupt horizontal bands of shading."
+    ],
+    "faults_B": [
+     "The white centre and surrounding bloom obscure the inner edges of the sun emblem.",
+     "The glowing studs protrude conspicuously from both sides of the wrench head.",
+     "The narrow sides of the head show abrupt horizontal bands of shading."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong wrench silhouette and readable leather grip. The modest lighting difference leaves the same distracting white studs and uneven side painting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright yellow orb sits off-centre on the blade just above the guard, separate from the visible metal rivet.",
+     "The orb sticks out beside the blade in both side views and disappears entirely on the back.",
+     "The rightmost blade face has long, blurry vertical streaks."
+    ],
+    "faults_B": [
+     "The glowing guard studs appear as two conspicuous yellow bumps in the narrow side view.",
+     "The flat yellow glow obscures the guard's central rivet detail.",
+     "The rightmost blade face has long, blurry vertical streaks."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the luminous detail consistently in the centre of the guard on both faces. A's misplaced orb looks like a detached effect and distracts from an otherwise appealing curved sword."
+   }
+  ]
+ }
+}

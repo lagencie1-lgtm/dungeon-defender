@@ -1,0 +1,42 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The helmet's side and back are blurry orange patches, losing the dark metal and painted cracks visible on the front.",
+     "The shoulder plates have uneven, angular edges and smeared highlights, especially from the side and back.",
+     "The outer forearms and backs of the shins have indistinct, flattened patches between the metal bands."
+    ],
+    "faults_B": [
+     "The circular chest ornament is crossed by a dark diagonal line and has a rather flat orange centre.",
+     "The sword guard has soft, indistinct orange shapes around the base of the blade."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner shoulder silhouettes, sharper layered armour and substantially more consistent painting around the entire body. Its dark plates and bright trim remain distinct at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A large section of the helmet is missing on the side, exposing the head from the brow almost to the neck.",
+     "Both shoulder plates look broken, with jagged overlapping dark slabs and small holes through the surface.",
+     "The shin guards have uneven, incomplete red panels and displaced gold emblems, especially on the left of the front view."
+    ],
+    "faults_B": [
+     "The front helmet opening exposes a conspicuous black curved facial line between the cheek plates.",
+     "The outer forearm has a broad streak of stretched orange paint interrupting the red panels and gold bands.",
+     "The sword guard has blurry, uneven brown detailing at the blade socket."
+    ],
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a complete helmet, rounded symmetrical shoulder armour and clearly defined matching shin guards. Its red plume and gold-edged plates give it a strong, instantly recognisable knight silhouette. A has conspicuous missing and broken armour."
+   }
+  ]
+ }
+}

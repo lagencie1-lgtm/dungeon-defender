@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Large sections of the shell are missing, exposing dark hollow interiors in three views.",
+     "The gold edging breaks into thin floating strips around the opening.",
+     "The remaining leaf emblem and gold bands look blurry and stretched."
+    ],
+    "faults_B": [
+     "The two lower gold bands end abruptly beneath the dome in both profile views.",
+     "The raised leaf on top has a rough, uneven edge.",
+     "The olive dome has faint streaks and muddy shading along its lower half."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent rounded armour silhouette, distinct layered trim and a readable leaf emblem. A looks like disconnected fragments."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower two gold bands terminate abruptly in both profile views.",
+     "The red dome has a few thin, pale streaks across its sides."
+    ],
+    "faults_B": [
+     "Most of the shell is missing in the rightmost view, leaving isolated curved fragments.",
+     "Both profile views have jagged cut edges and thin detached slivers.",
+     "The broad visible interior is dark maroon with indistinct, smeared forms."
+    ],
+    "A": 8,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A immediately reads as a complete red and gold shoulder pad from every angle. B loses almost its entire silhouette from one side."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The helmet's front band has conspicuous irregular black pits near the centre.",
+     "The lower torso has broad pale, blurry patches with little fabric definition.",
+     "The shield's red rings are dark and less distinct in the side view."
+    ],
+    "faults_B": [
+     "The helmet and neck plates have rather uniform grey shading, weakening the separation between them.",
+     "The straw around the lower torso forms a dense cluster of uneven spikes."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both read well at phone size. B has cleaner helmet detailing, more consistent painted wood and fabric, and a brighter, more legible bullseye."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright white faceted piece projects onto the blade above the guard in the first view and is absent from the opposite face.",
+     "The guard and pommel appear as separated parallel plates in the edge-on views.",
+     "The blade has broad washed-out highlights that obscure some of its painted bevels."
+    ],
+    "faults_B": [
+     "The circular guard contains a glaring flat white spot on both broad faces.",
+     "The guard and pommel appear as separated parallel plates in the edge-on views.",
+     "The silver guard blends into the blade, making the crescent ornament difficult to distinguish at small size."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong curved blade silhouette and readable wrapped grip. A separates the fittings better, but its conspicuously displaced bright detail offsets that advantage."
+   }
+  ]
+ }
+}

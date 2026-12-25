@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white ball protrudes from the front jewel, especially obvious in both side views.",
+     "The central jewel is washed out, losing its diamond design.",
+     "The lower side band has broad, blurry blue patches around the small gems."
+    ],
+    "faults_B": [
+     "The lower side band has soft, indistinct shading around the small gems.",
+     "The tall central ornament has a plain, flat blue back.",
+     "The snowflake decorations nearly disappear against the silver band at small size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a clean central diamond and an uninterrupted side silhouette. The conspicuous white protrusion makes A look unfinished."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The branching wooden braces have soft, smeared grain where they split near the ground.",
+     "The four exposed log ends on each side are almost featureless tan circles.",
+     "The leafy top merges into a continuous lumpy green strip."
+    ],
+    "faults_B": [
+     "The branching wooden braces have soft, smeared grain where they split near the ground.",
+     "The four exposed log ends on each side are almost featureless tan circles.",
+     "The leafy top merges into a continuous lumpy green strip."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong barricade silhouette, distinct materials and a readable central shield at phone size. Neither shows a meaningful advantage in construction or paint."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A small pale block projects awkwardly above the outer slope in the front and back views.",
+     "The blue shell has broad, blurry diagonal brush streaks.",
+     "The silver edging ends in thin, uneven strips around the open underside."
+    ],
+    "faults_B": [
+     "Most of the shoulder shell is missing, leaving enormous open gaps in every view.",
+     "Several detached pieces float above and beside the main shape.",
+     "The remaining surfaces have severely stretched, smeared beige and grey textures."
+    ],
+    "A": 7,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a complete armoured shoulder piece with a recognisable crescent emblem. B is fragmented beyond recognition."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The horizontal support arm is almost entirely flat orange-gold, with little visible wood grain.",
+     "The rear of the post has broad, muddy brown patches with indistinct grain.",
+     "The lantern panes have uneven cloudy grey patches that weaken the glow."
+    ],
+    "faults_B": [
+     "The small grass blades between the front stones look like isolated yellow-green spikes.",
+     "The wood grain forms a conspicuously regular diamond-shaped knot on the post.",
+     "At phone size the silhouette still reads primarily as a decorative lamp post rather than a defender."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate wood grain, clearer separation between timber and metal, and a brighter, more coherent lantern glow. The painted detail holds up better around the sides and back."
+   }
+  ]
+ }
+}

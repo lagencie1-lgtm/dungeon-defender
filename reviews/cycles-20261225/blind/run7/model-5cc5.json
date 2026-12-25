@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central yellow gem has flat, hard-edged facets that contrast with the painted surround.",
+     "The gem projects conspicuously far beyond its setting in both side views.",
+     "The outer rim looks uneven and lumpy in profile."
+    ],
+    "faults_B": [
+     "The central glow washes out nearly all the gem's shape and surface detail.",
+     "Bright yellow streaks float outside the silhouette in the right-hand view.",
+     "Scattered yellow patches obscure the silver rim and hanging loop, even from behind."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a distinct gemstone and a clean outline from every angle. B's excessive glow and detached streaks make the asset look unfinished."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright yellow blob sits inside the jaw opening, above and to the side of the pivot.",
+     "The inner face of the shorter jaw is a large, nearly featureless grey patch.",
+     "The red wrapping loses its diagonal structure and looks lumpy in both side views."
+    ],
+    "faults_B": [
+     "The bright faceted pivot caps protrude abruptly from both sides of the head.",
+     "The inner face of the shorter jaw is a large, nearly featureless grey patch.",
+     "The red wrapping looks soft and uneven in profile."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B places its bright accent directly on the mechanical pivot, leaving the wrench opening clean and immediately readable. A's isolated glow looks misplaced."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central yellow mark is blown out and uneven, with almost no readable detail.",
+     "A thin luminous sliver appears detached from the setting in the first side view.",
+     "The chain links beneath the central shield blur together into brown lumps."
+    ],
+    "faults_B": [
+     "The oversized orange gem has flat, unpainted-looking facets against the detailed metalwork.",
+     "The gem sticks far out of the shield in both profiles.",
+     "The chain links beneath the central shield are soft and poorly separated."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent central jewel that stays attached visually from every angle. A's small glaring mark and detached side sliver undermine an otherwise strong shield design."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A glaring white spot protrudes into the jaw opening and remains visible from behind and in profile.",
+     "A thin jagged white line crosses the broad upper jaw.",
+     "The narrow side faces of the head have uneven, smeared-looking metal shading."
+    ],
+    "faults_B": [
+     "The jaws, adjustment screw, trim and shaft merge into similar pale grey values.",
+     "The bright white spot inside the crescent obscures its inner contour.",
+     "A thin jagged white line crosses the broad upper jaw."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's brass adjustment screw, blue inset and crescent remain distinct at small size. B has a cleaner jaw opening, but its mechanical details and ornament lose definition against the surrounding silver."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Large sections of the shoulder shell are missing, leaving an open, hollow silhouette.",
+     "Thin disconnected strips of gold float around the outer edges.",
+     "The side panels have severely stretched gold markings and broad muddy brown patches."
+    ],
+    "faults_B": [
+     "The rear opening ends in thin, uneven hanging strips of trim.",
+     "The upper leaf decoration looks almost completely flat from the sides.",
+     "The broad green panels have faint, streaky diagonal marks."
+    ],
+    "A": 1,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent rounded shoulder plate, readable layered armour and distinct gold detailing. A is visibly fragmented."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The entire supporting frame is nearly black, with almost no visible surface detail.",
+     "The diagonal braces merge into the uprights and dark ground.",
+     "The brightly painted winch and crate look visually disconnected from the unpainted-looking frame."
+    ],
+    "faults_B": [
+     "The long uprights have repetitive, streaky vertical wood grain.",
+     "The diagonal supports extend beyond the stone feet and end abruptly on the ground.",
+     "The thin suspension rope is difficult to follow against the frame in the end views."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the crane's construction immediately understandable. Its timber faces, braces and lifting mechanism remain distinct against the dark ground."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The striped bow arms, snow caps and gold joints crowd together around the front-facing arrowhead.",
+     "The garland, ribbons and small ornaments around the middle collapse into a speckled band at phone size.",
+     "The rear crank visually merges with the gold fittings directly above and below it."
+    ],
+    "faults_B": [
+     "The dark brown bow arms merge with the wooden central housing in the front view.",
+     "The snow forms a heavy, uneven mass over the front of the weapon, obscuring its construction.",
+     "The small decorations around the waist and base become indistinct at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's striped bow arms make the weapon easier to distinguish from its wooden support and give the festive design a stronger identity. Both versions are crowded at gameplay scale."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The crystal, surrounding dishes and upper mounting ring share nearly the same bright gold values, blurring their boundaries.",
+     "The shallow gold markings on the front stonework are faint and indistinct.",
+     "The rear wall has a broad, softly shaded area with very little definition between masonry blocks."
+    ],
+    "faults_B": [
+     "The central rear wall has soft, low-contrast masonry detailing compared with the front.",
+     "The gold wall ornaments become indistinct against the pale stone at phone size.",
+     "The large forward-facing dish obscures much of the lower crystal in the rear view."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the luminous crystal, reflective dishes and darker bronze supports convincingly. The stronger shading gives the tower depth and keeps its distinctive upper mechanism readable at phone size."
+   }
+  ]
+ }
+}

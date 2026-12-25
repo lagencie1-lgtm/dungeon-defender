@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The glowing blade centre has conspicuous rectangular steps and breaks on both faces.",
+     "Bright yellow and green fragments stick out beside the blade in both side views.",
+     "The glow washes out the lower blade ornament and parts of the vine."
+    ],
+    "faults_B": [
+     "The bright centre obscures much of the painted blade detail.",
+     "The moss clumps look lumpy and indistinct, especially from the sides.",
+     "The side faces of the pommel have blurry, streaked gold shading."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner luminous inset, preserves the gold ornament above the guard and eliminates the conspicuous stray lights in profile."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The string is excessively bright and thick, particularly on the back face.",
+     "In the last view the white glare obscures the edge of the grip and both limbs.",
+     "The broad side of the upper limb has stretched, soft wood shading."
+    ],
+    "faults_B": [
+     "The glowing string stops short of both tips, leaving conspicuous thin brown sections.",
+     "The string runs at a pronounced diagonal relative to the grip on both broad faces.",
+     "The broad side of the upper limb has stretched, soft wood shading."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a more balanced bow silhouette and a more continuous string. B's uneven string brightness and skewed alignment are distracting even at reduced size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Two distinct parallel strings are visible on both broad faces.",
+     "The yellow glow sits beside the pale string, leaving a dark strip between them.",
+     "The gold ornament centres look like uneven blobs in the narrow side view."
+    ],
+    "faults_B": [
+     "The string has uneven yellow hotspots along its length.",
+     "In the last view the bright string washes across the grip and lower limb.",
+     "The gold ornament centres look like uneven blobs in the narrow side view."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads as a single taut string connected to the bow. A's conspicuous doubled lines make an otherwise attractive weapon look incorrectly assembled."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The white centre is blown out, losing most of its internal detail.",
+     "The blade bevels have scattered rough, mottled patches, especially on the back.",
+     "The guard and pommel look angular and indistinct in profile."
+    ],
+    "faults_B": [
+     "A long open slit exposes the green background through most of the blade on both faces.",
+     "A bright white spot at the base of the slit obscures the crescent ornament.",
+     "The blade sides have rough, streaky patches and uneven shading."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a solid enchanted sword. B's conspicuous background-coloured gap makes the blade look split, and the isolated glare at the guard compounds the problem."
+   }
+  ]
+ }
+}

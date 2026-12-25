@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The glowing orb is almost solid yellow-white, with little visible surface or volume.",
+     "The ribbons form a thick, straight red slab over the grip in the rightmost view.",
+     "The two ribbon tails become extremely thin and jagged in the back view."
+    ],
+    "faults_B": [
+     "The glowing orb is almost solid yellow-white, with little visible surface or volume.",
+     "The ribbons form a thick, straight red slab over the grip in the rightmost view.",
+     "The two ribbon tails become extremely thin and jagged in the back view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong magical silhouette and readable red-and-gold grip. The slight difference in orb brightness barely changes their quality."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The red roof shingles have blurry, blotchy highlights and uneven dark edges.",
+     "The blue wall plates have broad, irregular orange smears across both sides.",
+     "The emblem above the front door is fuzzy and loses its shape at phone size."
+    ],
+    "faults_B": [
+     "The roof, balcony and upper wall trim blend into a similar orange-brown mass at phone size.",
+     "The front banner has an indistinct orange marking against the yellow cloth.",
+     "The rear steps lead directly into a solid brick wall."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially sharper shingles, rivets, masonry and metal fittings across all four views. A has stronger colour separation at a distance, but its uneven paint is conspicuous."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The chainmail forms a dense, irregular tangle of chunky grey loops.",
+     "The blue sole has an uneven, broken-looking upper edge across the heel.",
+     "The front toe plates meet in a deep, awkward central crease."
+    ],
+    "faults_B": [
+     "The chainmail forms a dense, irregular tangle of chunky grey loops.",
+     "The front jewel is blown out into a nearly featureless white patch.",
+     "Small bright streaks protrude from the cuff and side edges."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's contrasting sole and trim make the boot's construction easier to distinguish at small size. Both suffer from noisy chainmail and an overly squat silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The crescent guard and pommel blend into the dark blue grip.",
+     "The pommel looks like two disconnected blocky prongs in the edge-on views.",
+     "The blade has broad, nearly flat pale areas with faint, uneven bevel lines."
+    ],
+    "faults_B": [
+     "A bright white glare obscures the blade-to-guard junction in the front view.",
+     "The pommel looks like two disconnected blocky prongs in the edge-on views.",
+     "The guard has harsh white highlights that obscure its smaller forms from the sides."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the crescent fittings, wrapped grip and blade more clearly, making the decorative silhouette easier to read on a phone. Its excessive glare limits the improvement."
+   }
+  ]
+ }
+}

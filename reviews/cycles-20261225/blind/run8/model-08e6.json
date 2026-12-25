@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright yellow orb sits off-centre above the guard and sticks out beside the blade in both side views.",
+     "The narrow blade face in the rightmost view has long, blurry reddish streaks.",
+     "The guard and pommel lose their painted detail in the side views."
+    ],
+    "faults_B": [
+     "The narrow blade face in the rightmost view has long, blurry reddish streaks.",
+     "The guard and pommel lose their painted detail in the side views.",
+     "The gold guard studs protrude noticeably in the narrow side view."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent gold fitting centred on the guard. A's conspicuous yellow light looks detached from the weapon's construction."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Several lightning stones overlap or appear doubled in the second and fourth views.",
+     "An upright pale stone sticks up across the green glass in both side views.",
+     "At phone size the lightning symbols become indistinct and the tower resembles a decorative lantern."
+    ],
+    "faults_B": [
+     "Several lightning stones overlap or appear doubled in the second and fourth views.",
+     "An upright pale stone sticks up across the green glass in both side views.",
+     "At phone size the lightning symbols become indistinct and the tower resembles a decorative lantern."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing silhouette and clear material separation, but the same awkward stone arrangement and weak electrical identity at gameplay size. The warmer gold in B makes little practical difference."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The upper jaws have uneven, chipped-looking contours and rough white edges.",
+     "The rightmost view has smeared grey patches around the jaw assembly and neck.",
+     "The pale silver head and shaft have little colour separation."
+    ],
+    "faults_B": [
+     "A glaring white spot protrudes from the jaw opening in the side and rear views.",
+     "The upper jaws have uneven, chipped-looking contours and rough white edges.",
+     "The rightmost view has smeared patches around the jaw assembly and neck."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the wrench opening and mechanical details unobstructed. B has attractive warm metal accents, but the isolated white glare looks misplaced and disrupts the jaw silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The outer jaw has a blotchy, unevenly painted lower edge.",
+     "The narrow side faces of the head and shaft have broad, blurry brown streaks.",
+     "The red wrapping becomes lumpy and loses its diagonal pattern in the side views."
+    ],
+    "faults_B": [
+     "A bright yellow orb sits inside the jaw opening and protrudes sideways from the head.",
+     "The narrow side faces of the head and shaft have broad, blurry brown streaks.",
+     "The red wrapping becomes lumpy and loses its diagonal pattern in the side views."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's gold pivot is centred and visually integrated with the wrench. B's yellow spot competes with the flame emblem and looks particularly misplaced from the side."
+   }
+  ]
+ }
+}

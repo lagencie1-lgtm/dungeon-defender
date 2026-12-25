@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The guard's central jewel is blown out to solid white on both faces, hiding its shape and painted detail.",
+     "In both side views the glowing jewels protrude conspicuously beyond the guard.",
+     "The blade has broad, softly blended peach patches, especially along its outer edge."
+    ],
+    "faults_B": [
+     "A bright white spot sits above the front jewel and sticks out beside the blade in both side views.",
+     "The back jewel is dull while the front has a brilliant glow displaced above its socket.",
+     "The blade has broad, softly blended peach patches along its outer edge."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the magical glow centred in the guard from both faces. B has an obvious misplaced light that breaks the silhouette from the sides."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal is almost entirely featureless white, losing its facets and surface detail.",
+     "The crescent arms look stepped and blocky in profile.",
+     "The blue shaft has long, soft vertical streaks with little painted definition."
+    ],
+    "faults_B": [
+     "The crystal is almost entirely featureless white, losing its facets and surface detail.",
+     "The crescent arms look stepped and blocky in profile.",
+     "The blue shaft has long, soft vertical streaks with little painted definition."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive crescent silhouette and strong separation between the shaft and metal fittings. The warmer metal in B leaves the same weaknesses in the crystal and side views."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The guard jewel is a flat white glare on both faces and projects as bright tabs in profile.",
+     "The guard has a chunky, stair-stepped rectangular profile.",
+     "The blade's central blue strip has soft, uneven edges and little surface detail."
+    ],
+    "faults_B": [
+     "The guard jewel is a flat white glare on both faces and projects as bright tabs in profile.",
+     "The guard has a chunky, stair-stepped rectangular profile.",
+     "The blade's central blue strip has soft, uneven edges and little surface detail."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read immediately as swords, but the blunt guard profile, featureless glow and plain blade hold them back equally. The warmer highlights in B make little difference at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The jewels are blown out to white discs with almost no visible internal detail.",
+     "In the second and fourth views the outer jewels sit conspicuously higher on the band than the nearer jewels.",
+     "The broad orange band has blurry, patchy shading, particularly on the fourth view."
+    ],
+    "faults_B": [
+     "The jewels are blown out to white discs with almost no visible internal detail.",
+     "In the fourth view two glowing jewels crowd together at the right edge, forming a doubled white blob.",
+     "The broad orange band has blurry, patchy shading, particularly on the fourth view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong crown silhouette and similarly muddy band shading. A has a slight advantage because the jewels remain more distinct at the right edge of the fourth view."
+   }
+  ]
+ }
+}

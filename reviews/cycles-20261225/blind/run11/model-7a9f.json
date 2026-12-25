@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The nearly straight sides and wide bottom rim give it a barrel-like silhouette rather than thigh armour.",
+     "The glowing front emblem loses its inner details in a bright yellow-white patch.",
+     "The broad dark back panel has little painted definition compared with the front."
+    ],
+    "faults_B": [
+     "The side plates pinch inward abruptly near the bottom, leaving angular steps in the silhouette.",
+     "The lower corners of the front flap stick out from the side plates.",
+     "The dark back panel looks flat and softly painted beside the sharply outlined buckle."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's tapered shape reads more convincingly as thigh armour from every angle, and its front emblem remains distinct at small size. A has cleaner side contours but looks more like a decorated bucket."
+   }
+  ]
+ }
+}

@@ -26,4 +26,13 @@ return {
 	gear_cuisse_riftkeeper = { centre = Vector3.new(-0.000, 0, 0.003), w = 0.808, d = 0.675 },
 	gear_cuisse_rimewarden = { centre = Vector3.new(0.001, 0, -0.003), w = 0.818, d = 0.603 },
 	gear_cuisse_suncrest = { centre = Vector3.new(-0.000, 0, 0.023), w = 0.673, d = 0.600 },
+	-- (the upper-arm sleeves, art/blender/redo_gear.py: closed tubes, fitted by their outside only)
+	gear_sleeve_brambleguard = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_cinderforge = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_hearthwatch = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_lanternwood = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_moonstone = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_riftkeeper = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_rimewarden = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
+	gear_sleeve_suncrest = { centre = Vector3.new(0, 0, 0), w = 0.9, d = 0.9 },
 }

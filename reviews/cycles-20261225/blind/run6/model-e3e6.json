@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chest clasp is a solid white glare with no visible surface detail.",
+     "The back shoulder cape has broad, blurry green shading compared with the front.",
+     "The gold hem varies noticeably in thickness around the front notches."
+    ],
+    "faults_B": [
+     "The chest clasp is blown out and sits noticeably left of the front silhouette's centre.",
+     "The front belt buckle and central hem notch are offset toward the left.",
+     "The far-right side view has a thin, pinched projection at the front of the skirt."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a more balanced frontal silhouette and a cleaner alignment of the collar, clasp, buckle and hem. Both have strong colour separation and readable garment shapes."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Several front-facing arrow feathers have conspicuous hard white patches interrupting the painted feather texture.",
+     "The left side of the leather body has a broad, smeared yellow-orange highlight.",
+     "The back leather panel is unusually flat and featureless compared with the front."
+    ],
+    "faults_B": [
+     "The left side of the leather body has a broad, smeared yellow-orange highlight.",
+     "The back leather panel loses much of the painted variation visible on the front.",
+     "The arrow feathers overlap into a single irregular white mass in the first side view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner, more consistently painted feathers. The three arrows remain distinct from the front without the distracting white patches in A."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing insert is nearly solid white and obscures its inner detail.",
+     "The side of the wrench head shows conspicuous horizontal bands and angular shading breaks.",
+     "The leather wrapping has thin, bright, irregular seams in the far-right view."
+    ],
+    "faults_B": [
+     "The glowing inserts are blown out on both broad faces, with particularly strong glare on the back.",
+     "The side of the wrench head shows conspicuous horizontal bands and angular shading breaks.",
+     "The leather wrapping has thin, bright, irregular seams in the far-right view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognisable wrench silhouette, distinct materials and essentially identical surface flaws. The difference in the rear glow has little effect on overall quality."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bright central blade stripe washes out much of the inner bevel on both broad faces.",
+     "The first side view has a large cream-white patch across the blade tip and another on the guard.",
+     "The blade edges have small visible steps and irregularities along their length."
+    ],
+    "faults_B": [
+     "The central blade highlight is almost pure white, obscuring the painted surface beneath it.",
+     "The pale blade and its faint rune markings have little contrast, especially in the first side view.",
+     "The blade edges have small visible steps and irregularities along their length."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing, unmistakable sword silhouette and a strong gemstone focal point. A has more pronounced blade shading, while B has more consistent side lighting. Neither has a decisive advantage at phone size."
+   }
+  ]
+ }
+}

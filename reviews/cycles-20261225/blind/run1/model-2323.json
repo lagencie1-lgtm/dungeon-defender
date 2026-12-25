@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Large sections of the shell are missing in the front and back views, exposing a dark red interior.",
+     "Thin disconnected strips hang below the cut edges on both sides.",
+     "The cream dome has broad angular patches and a blown-out white highlight."
+    ],
+    "faults_B": [
+     "The cream surface has a broad grey horizontal shadow across both side views.",
+     "The rear gold rim ends in two uneven, narrow downward projections."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent rounded shell, distinct gold edging and a readable sun emblem. A looks severely broken from three directions."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A thin white shard sticks out beside the toe in the front view.",
+     "The white trim above the sole has jagged bright fragments along the first side view.",
+     "The toe cap has conspicuous angular grey patches."
+    ],
+    "faults_B": [
+     "The toe cap has conspicuous angular grey patches.",
+     "The white trim above the sole becomes uneven where it meets the toe on the first side."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "Both read immediately as ice boots. B has cleaner toe and sole edges, particularly on the first side, while preserving the snowflake details."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The gold upright on the first side widens into a broad smeared patch that swallows the strap ends.",
+     "The lower strap visible on the back disappears on the opposite side.",
+     "The front rim has uneven, dented highlights along its upper edge."
+    ],
+    "faults_B": [
+     "The gold upright on the first side is stretched into a broad irregular streak across the straps.",
+     "The lower back strap disappears on the opposite side.",
+     "A detached white crescent appears beside the upper left edge of the last view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong flame emblem and an attractive buckled back, but the distorted side trim and inconsistent straps are equally distracting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The lightning emblem on the last side has a doubled, fragmented lower stroke.",
+     "The roof's back lightning bolt has an extra narrow stroke crossing its middle.",
+     "A thin pale seam is visible beneath the gold roof cap."
+    ],
+    "faults_B": [
+     "The front lightning emblem is reduced to a faint brown smudge and a partial bolt at the right edge.",
+     "The first side has only a thin diagonal gold streak across the roof.",
+     "The back lightning emblem breaks into branching strokes and a detached gold diamond."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's bold gold lightning bolt remains recognizable beside the hero at phone size. B loses its defining symbol from the main gameplay angle, and the other views show incomplete or distorted markings."
+   }
+  ]
+ }
+}

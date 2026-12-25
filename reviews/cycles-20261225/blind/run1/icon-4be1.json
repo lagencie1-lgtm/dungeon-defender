@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the dark purple hat tip nearly disappears against the background.",
+     "The fingers gripping the staff merge into a single pale shape at phone size."
+    ],
+    "faults_B": [
+     "At phone size the dark purple hat tip nearly disappears against the background.",
+     "The fingers gripping the staff merge into a single pale shape at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The slightly larger portrait makes the face and glowing crystal easier to distinguish on a phone. The underlying artwork is equally strong."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The small gaps between the castle battlements become indistinct at phone size."
+    ],
+    "faults_B": [
+     "The small gaps between the castle battlements become indistinct at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have an excellent shield silhouette and strong gold-blue separation. B uses slightly more of the available space, making the castle marginally clearer."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The gold leaf ornaments and gemstone claws blend together at phone size."
+    ],
+    "faults_B": [
+     "The gold leaf ornaments and gemstone claws blend together at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have convincing gold surfaces, a distinct ring opening and a luminous gemstone. B gives the gemstone slightly more presence at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The two crossbows overlap visually in the centre, obscuring their individual bow shapes.",
+     "The red bolts lack clearly distinguishable projecting arrowheads.",
+     "At phone size the weapons, gold fittings and dark platform collapse into a cluttered mass."
+    ],
+    "faults_B": [
+     "The small gold rivets and horizontal trim become visually crowded across the lower tower at phone size.",
+     "The thick dark outline around the bow ends and base is heavier than the internal painted edges."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "The single oversized crossbow, prominent arrowhead and broad curved limbs give B an immediately recognizable weapon silhouette. A reads as a fortified tower, but its weapon type is much harder to identify on a phone."
+   }
+  ]
+ }
+}

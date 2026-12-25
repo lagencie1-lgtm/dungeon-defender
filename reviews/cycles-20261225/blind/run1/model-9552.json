@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade's central strip is blown out to solid white on both broad faces, obscuring all surface detail.",
+     "The rightmost side view has a thin, uneven white streak along the blade edge.",
+     "The grip and pommel lose most of their painted detail in the side views."
+    ],
+    "faults_B": [
+     "The central white strip ends in an abrupt horizontal cutoff beneath the pointed blade cap on both broad faces.",
+     "The rightmost side view has a thin white streak along the blade edge.",
+     "The grip and pommel look soft and indistinct from the sides."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's luminous strip follows the pointed recess more convincingly. B's conspicuous square cutoff interrupts the blade design."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white faceted ball sticks out beyond the thorn above the guard, especially conspicuous in both side views.",
+     "The thorn wrapping around the grip has jagged, uneven projections.",
+     "The green grip and gold fittings blend into a muddy yellow-green patch beneath the guard in the rightmost view."
+    ],
+    "faults_B": [
+     "The white spots on both faces of the guard are featureless and excessively bright.",
+     "Small white fragments protrude around the guard in the side views.",
+     "The thorn wrapping around the grip has jagged, uneven projections."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the bright accents close to the guard and preserves the curved blade silhouette. A's conspicuous projecting white ball looks misplaced from several angles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The chest clasp has a nearly solid white centre with a visible grey diagonal division.",
+     "The back of the shoulder cape has soft, smeared horizontal bands compared with the sharper front folds.",
+     "The rear skirt has broad blurry vertical streaks with little defined fabric detail."
+    ],
+    "faults_B": [
+     "The chest clasp is a flat white spot with almost no visible surface detail.",
+     "The clasp projects as a conspicuous white wedge in the left side view.",
+     "The back of the cape and skirt have noticeably softer, less defined folds than the front."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong tunic silhouette, readable gold edging and a distinct leather belt. The slight differences in clasp appearance and viewing angle do little to change the overall quality."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The guard has a featureless pure-white polygon on both broad faces.",
+     "White pieces protrude from both sides of the guard in the narrow views.",
+     "The rightmost blade face has broad, blurry reddish patches and a thin dark longitudinal line."
+    ],
+    "faults_B": [
+     "A conspicuous white faceted ball sits off-centre on the front blade just above the guard.",
+     "The white ball sticks out beyond the blade in both side views and is absent from the back face.",
+     "The rightmost blade face has broad, blurry reddish patches and a thin dark longitudinal line."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's white accents are centred consistently on the guard. B's displaced white ball interrupts the blade and looks like an accidental attachment."
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lower wooden pedestal is soft and dark, losing its grain at phone size."
+    ],
+    "faults_B": [
+     "The lower wooden pedestal is soft and dark, losing its grain at phone size.",
+     "The smaller framing makes the central gold diamond less distinct at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have an appealing silhouette and convincing luminous glass. A fills the available space better and preserves more of the gold setting at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The overlapping brown straps between the two sandals become difficult to separate at phone size.",
+     "The dark leather soles blend into the background along their lower edges."
+    ],
+    "faults_B": [
+     "The sandals occupy too little of the available icon space.",
+     "The crossing straps and ankle openings collapse into a dark cluster at phone size.",
+     "The gold fasteners and sole stitching are barely distinguishable at phone size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A makes the two sandals much easier to recognize immediately. B sacrifices considerable phone-size readability through its smaller framing."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The green droplet becomes a tiny speck beside the flower at phone size.",
+     "The dark lower edge of the barrel nearly disappears into the background."
+    ],
+    "faults_B": [
+     "The luminous droplet is still difficult to distinguish from the flower tip at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the distinctive purple flower, spreading leaves and banded barrel a stronger phone-size silhouette. The poisonous droplet also survives reduction better."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rooftop star has an irregular, crumpled silhouette with indistinct points.",
+     "The open upper platform is an empty dark recess with no visible defender.",
+     "The pale masonry has soft, washed-out shading, particularly across the lower front and right side."
+    ],
+    "faults_B": [
+     "The archer and bow become difficult to distinguish inside the dark opening at phone size.",
+     "The small flowers around the base merge into an uneven pink fringe at phone size."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a crisp five-pointed star, deliberate painted masonry, stronger separation between architectural elements and a visible archer that communicates the tower's function. A looks substantially less finished."
+   }
+  ]
+ }
+}

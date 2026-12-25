@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The side and back crown leaves have large washed-out cream patches that obscure their overlapping edges.",
+     "The broad side leaf blends into the body, with a blurry lower edge.",
+     "At phone size the face and body merge into a pale yellow blob."
+    ],
+    "faults_B": [
+     "The dark vein on the large top leaf is unusually thick near the stem.",
+     "The fine painted strokes across the back disappear at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much clearer overlapping leaves, more deliberate painted shading around the body and a more readable face at gameplay size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central stone is almost solid white, with most of its facets invisible.",
+     "The stone projects far beyond the setting in both side views, with a blunt angular profile.",
+     "The suspension loop has a visibly polygonal outline."
+    ],
+    "faults_B": [
+     "Detached white slivers surround the outer rim and suspension loop, especially in the rightmost view.",
+     "The central stone has a ragged white patch across its face and broken-looking edges in profile.",
+     "Bright angular patches interrupt the upper left rim and loop."
+    ],
+    "A": 6,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a continuous silhouette and a cleaner setting from every angle. B has conspicuous stray fragments and irregular highlights that make the amulet look damaged."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The second view shows a largely missing shell with disconnected white fragments floating around it.",
+     "The third view ends abruptly in a straight vertical cut through the armour.",
+     "The blue-grey upper surface has blurry, stretched, lumpy markings, especially in the rightmost view."
+    ],
+    "faults_B": [
+     "The lower silver bands end abruptly in thin uneven tabs at the open end.",
+     "The small star beside the crescent looks like an angular bolt."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads immediately as a complete curved armour plate, with distinct silver edging, painted blue surfaces and a recognizable crescent. A is visibly incomplete from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central purple jewel has a large jagged white patch obscuring its facets.",
+     "Small white shards appear across the upper purple stones and beyond the setting in profile.",
+     "The gold outer rim is uneven and visibly faceted along both sides."
+    ],
+    "faults_B": [
+     "The entire centre of the teardrop jewel is blown out to flat white.",
+     "The white centre protrudes as a bright block in both side views, with a detached white fleck in the left profile.",
+     "The gold outer rim is uneven and visibly faceted along both sides."
+    ],
+    "A": 5,
+    "B": 5,
+    "better": "same",
+    "clearly": false,
+    "why": "A preserves more purple modelling in the central jewel but has more scattered white artifacts. B has cleaner surrounding stones but loses nearly all detail in the focal gem. Both have similarly strong outlines and engraved backs."
+   }
+  ]
+ }
+}

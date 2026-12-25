@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear band and spikes have broad, nearly featureless orange surfaces.",
+     "The front jewel has a cloudy grey centre and indistinct facets."
+    ],
+    "faults_B": [
+     "The front jewel is blown out to a flat white disc, losing its facets.",
+     "The white jewel protrudes visibly beyond the gold setting in both side views.",
+     "The rear band and spikes have broad, nearly featureless orange surfaces."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's jewel retains shading and depth. B's bright white disc looks disconnected from the painted gold setting."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The long central blade inset is nearly solid white, with little visible surface detail.",
+     "A small dark notch interrupts the lower end of the white inset.",
+     "The side views have overexposed white patches on the blade near the tip."
+    ],
+    "faults_B": [
+     "A long rectangular opening through the blade exposes the green background from both front and back.",
+     "Flat white rectangular blocks interrupt both ends of the opening.",
+     "Small white tabs stick out beside the blade above the guard in the side views."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a complete enchanted ice sword. B's open centre and conspicuous square white blocks make the blade look unfinished."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The warning stripes along the bottom are muddy brown and olive, almost disappearing against the wood at phone size.",
+     "The central shield, gears and metal braces blend into the reddish timber.",
+     "The exposed log ends on both sides are flat, softly painted circles."
+    ],
+    "faults_B": [
+     "The exposed log ends on both sides have much less painted detail than the plank faces.",
+     "The small gears and rivets crowd the front face around the central shield."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the dark metal, gold fittings and wood much more effectively. Its warning stripes and central shield remain distinct beside the hero at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The pivot has a completely white, unshaded polygon on both faces, with white ends projecting in the side views.",
+     "The moss on the upper jaw and lower handle looks like soft, indistinct yellow-green lumps.",
+     "The broad outer jaw faces have blurry, streaky grey-brown shading."
+    ],
+    "faults_B": [
+     "A solid white blob sits on the inner jaw rail, projects out from the side and peeks over the back edge.",
+     "The moss on the upper jaw and lower handle looks like soft, indistinct yellow-green lumps.",
+     "The broad outer jaw faces have blurry, streaky grey-brown shading."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's white spot at least follows the circular pivot housing. B retains a better-painted pivot but puts a conspicuous white lump across the clean edge of the wrench jaw."
+   }
+  ]
+ }
+}

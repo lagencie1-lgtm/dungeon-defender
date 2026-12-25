@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front of the white orb has an irregular cluster of flat white flecks.",
+     "The silver collar beneath the crystals looks lumpy and indistinct from both sides.",
+     "The purple wrapping on the lower shaft has soft, poorly defined edges."
+    ],
+    "faults_B": [
+     "The orb is almost solid white, with conspicuous angular grey patches across its front.",
+     "The bright orb loses its rounded form in both side views.",
+     "The silver collar beneath the crystals looks lumpy and indistinct from both sides."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's shaded orb has more convincing volume and sits more naturally among the purple crystals. B's glaring white centre overwhelms the painted detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white diamond protrudes substantially from both faces of the wrench in the side views.",
+     "The broad outer faces of the jaws have blurry, uneven purple streaks.",
+     "The nearly circular opening and rounded jaw tips make the head resemble a crescent ornament at small size."
+    ],
+    "faults_B": [
+     "The central diamond is almost featureless white and protrudes substantially from both faces.",
+     "The pale highlights along the inner jaws form uneven, cloudy patches.",
+     "The nearly circular opening and rounded jaw tips make the head resemble a crescent ornament at small size."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more visible facets on the diamond and separates the grip fittings from the purple body slightly better. Both share the same ambiguous wrench silhouette."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central floating crystal and its surrounding rings merge into the pale crown at phone size.",
+     "The white crystal tips, pedestal highlights and snowy base are washed out across multiple views.",
+     "The bottom ring consists of uneven, lumpy white blocks with poorly defined boundaries."
+    ],
+    "faults_B": [
+     "The bottom ring has an uneven, lumpy outline, particularly along the sides.",
+     "The thin orbital rings overlap the upright crystals in both side views, making the centre difficult to distinguish."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves a distinct blue magical core, gold framework and shaded stone pedestal even beside the hero at phone size. A loses much of that structure in its white highlights."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central blade inset is a flat, featureless white strip with slightly ragged edges.",
+     "The yellow-green moss forms blurry clumps around the blade and guard.",
+     "The narrow sides of the blade have stretched, streaky beige shading."
+    ],
+    "faults_B": [
+     "The central blade inset breaks into conspicuous staggered white rectangles with gaps between them.",
+     "White fragments stick out beyond the blade edges in both side views.",
+     "The white strip extends down into the guard and interrupts its gold ornament."
+    ],
+    "A": 6,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a continuous, contained blade inset. B's broken white segments and protruding fragments look like a serious rendering defect from several angles."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The top copper ball has a ragged, lumpy outline, especially from the front.",
+     "The rear diagonal panel has a muddy brown patch around the stitching and gear.",
+     "The wood and rope around the base lose definition in the side views."
+    ],
+    "faults_B": [
+     "The top copper ball has uneven protrusions and broken-looking painted bands.",
+     "The rear lightning bolt blends into the pale diagonal stripe.",
+     "The gold rim has very bright patches that obscure its bevels."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has stronger separation between the timber, metal and painted panels. The lightning motif is visible from more angles and the tower stands out slightly better at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front upper gem is a featureless white polygon that protrudes conspicuously in both side views.",
+     "The chain links become tangled and stretched around the side plates and rear buckle.",
+     "The upper and lower rims have uneven, angular outlines."
+    ],
+    "faults_B": [
+     "Small white fragments stick out beside the upper rim and along the sides.",
+     "The chainmail looks like a mass of irregular stone chips, particularly on the back.",
+     "The side plates have distorted, angular borders and broad smeared patches inside them."
+    ],
+    "A": 6,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more convincing interlocking mail, cleaner metalwork and a more legible buckle. Both have a cylindrical silhouette that makes the greave difficult to identify, but B also has conspicuous stray fragments and damaged-looking surfaces."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The fingers merge into blunt, uneven tips in the side views.",
+     "The back of the head has a conspicuous vertical band of darker green.",
+     "The rear boot heels have soft, indistinct painted edges."
+    ],
+    "faults_B": [
+     "The back of the tunic is a broad, nearly featureless brown surface.",
+     "The hands have squared-off, fused-looking fingers in the side views.",
+     "The hair, wrist guards and boots have flat, blurry shading with little material definition."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains the expressive face and immediately recognizable goblin silhouette while giving the leather, hair and boots substantially more definition. Its rear stitching and patches make the back feel as deliberately painted as the front."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The jars turn into opaque blue cylinders from the sides and back, with their crystal contents disappearing.",
+     "The rear counter and side panels are broad, flat brown patches with little visible wood grain.",
+     "The canopy has washed-out white highlights that obscure the fabric folds."
+    ],
+    "faults_B": [
+     "The left side of the large front jar has a cloudy grey patch that obscures part of the glass.",
+     "The crystals inside several jars merge into indistinct cyan clumps.",
+     "The canopy's thin outer edges look jagged in the side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the crystal merchandise recognizable from every direction. The painted planks, crate braces, glass reflections and fabric folds give the stall a much more consistent finish across all four views."
+   }
+  ]
+ }
+}

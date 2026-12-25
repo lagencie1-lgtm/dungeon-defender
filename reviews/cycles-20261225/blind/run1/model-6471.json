@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade has uneven, patchy shading along its bevels, especially near the guard.",
+     "The side views show a thick, blunt blade profile with little surface definition.",
+     "The gold pommel loses its circular detailing on both sides."
+    ],
+    "faults_B": [
+     "The glowing blade inset starts with an abrupt horizontal cutoff below the rounded recess on both faces.",
+     "A bright white sliver protrudes beside the blade just above the guard in the rightmost view.",
+     "The blade bevels have uneven, patchy shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a continuous luminous inset that follows the blade recess cleanly. B has visibly mismatched glow boundaries on both faces."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rear collar has a second prominent paw medallion directly opposite the hanging front tag.",
+     "The moss edges on the ears and back are fuzzy and uneven.",
+     "The paws and lower legs merge into a small brown mass at phone size."
+    ],
+    "faults_B": [
+     "The rear collar repeats the front paw medallion.",
+     "The near ear in the first side view has a conspicuous pale patch surrounded by blurry yellow moss.",
+     "The bright angular highlights across the head, back and legs break up the puppy's rounded forms."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has more cohesive painted forms and more distinct moss detail. Both have an appealing puppy silhouette, although much of the facial expression disappears at gameplay size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The green-and-white striped cloth on the back sits diagonally across the metal plate and disappears behind the copper ring.",
+     "The rope and small metal fittings on the sides blend into the wooden body.",
+     "The top has two noticeably different projections, one pointed and one hollow."
+    ],
+    "faults_B": [
+     "The striped cloth on the back is skewed across the metal plate and partly buried behind the copper ring.",
+     "The copper coils, wooden supports and ropes merge into a reddish-brown mass on the sides and back.",
+     "The lightning emblem has weak contrast against its pale purple backing at gameplay size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A separates the copper coils, dark metal plates and timber more convincingly. Its bright lightning symbol remains easier to identify beside the hero at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The front jewel is a nearly featureless white disc and appears as a bright white protrusion in both side views.",
+     "The inside wall has conspicuous vertical streaks and dark patches.",
+     "The dark strips between the armour bands have a blurry, mottled texture."
+    ],
+    "faults_B": [
+     "Several small white triangular flecks interrupt the left edges of the front armour bands and the rear buckle.",
+     "The front jewel has irregular white and grey patches with poorly defined facets.",
+     "The inner wall and outer plates show abrupt polygonal shading changes, especially around the upper rim and sides."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner overlapping plates, more convincing metallic highlights and a legible lower gemstone. B has conspicuous white artifacts and uneven shading that make the armour look unfinished."
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The oversized blue banner competes with the archer for attention.",
+     "The banner pole overlaps the tower's right support and obscures its outline."
+    ],
+    "faults_B": [
+     "The silver tassel merges with the tower's right edge at phone size."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a cleaner tower silhouette and a better balance between the building and its badge. The blue diamond remains legible at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The two small outer diamonds become tiny pale specks at phone size.",
+     "The purple cloth loses much of its internal detail in the thumbnail."
+    ],
+    "faults_B": [
+     "The large banner crowds the tower's right support.",
+     "The bright purple cloth draws attention away from the little archer."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B makes the three-diamond emblem easier to distinguish at phone size, although the larger banner slightly weakens the tower's visual prominence."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner pole conceals much of the lower right wooden post.",
+     "The small outer diamonds are barely distinguishable at phone size."
+    ],
+    "faults_B": [
+     "The banner's left tassel overlaps the gold shield rim.",
+     "The oversized banner conceals nearly the entire lower right post and breaks up the wall's rectangular silhouette."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the complete circular shield and a more immediately recognizable wooden barricade. B crowds both major identifying shapes."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner pole masks the lower section of the right wooden post."
+    ],
+    "faults_B": [
+     "The silver tassel intrudes across the gold shield rim.",
+     "The large cyan banner obscures the lower right corner of the barricade and rivals the shield for attention."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the shield outline clean and the barricade visually dominant. Its single white diamond is already clear at phone size."
+   }
+  ]
+ }
+}

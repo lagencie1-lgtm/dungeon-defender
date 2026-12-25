@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front lightning bolt has soft, muddy edges against its purple backing.",
+     "The rear gears, ropes and copper bands blend into a cluttered reddish mass.",
+     "The orb has large washed-out white patches along its upper edge."
+    ],
+    "faults_B": [
+     "The small rear gears are crowded behind the horizontal copper bands.",
+     "The painted swirls inside the orb look blurry."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the dark metal, timber and copper more convincingly. The lightning emblem remains much clearer at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The gauge face has a bright angular white patch across its upper half.",
+     "The large rear leather panel is noticeably plain compared with the front.",
+     "The shoulder straps appear uneven in the rear view."
+    ],
+    "faults_B": [
+     "The gauge needle has a conspicuous solid white spot at its pivot.",
+     "The large rear leather panel has little painted detail.",
+     "The shoulder straps appear uneven in the rear view."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have appealing, readable forms. A has a more convincing brass gauge pivot, while B's white spot interrupts the main focal detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front spikes obscure much of the central gold medallion.",
+     "The small gifts and icicles along the bottom merge into visual clutter at phone size."
+    ],
+    "faults_B": [
+     "Several red spikes protrude across the rear gold medallion and wooden panel.",
+     "Both side views show a second cluster of spikes projecting from the rear.",
+     "The small gifts and icicles along the bottom merge into visual clutter at phone size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent spiked front and a clean, finished rear. B's additional rear spikes visibly intersect the central decoration and confuse the wall's construction."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Large sections of the armour are missing, leaving abrupt vertical cuts and open gaps.",
+     "Detached pale fragments float above and beside the main shell.",
+     "The pale outer surface has severely stretched, blurry paint and irregular lumps."
+    ],
+    "faults_B": [
+     "A small rectangular silver projection sticks out of the blue shell near its outer end.",
+     "The lower silver bands terminate abruptly at the open ends of the armour."
+    ],
+    "A": 1,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads immediately as a complete curved armour piece with distinct blue and silver surfaces. A is fragmented and almost unrecognisable from every angle."
+   }
+  ]
+ }
+}

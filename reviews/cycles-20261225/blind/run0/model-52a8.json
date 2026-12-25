@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white blade inset ends in a conspicuous rectangular block over the central gold guard spike.",
+     "White slivers protrude from both sides of the blade above the guard in profile.",
+     "The blade faces have broad, blurry pink-grey patches."
+    ],
+    "faults_B": [
+     "The bright white blade inset loses all surface detail.",
+     "The broad blade faces have soft, patchy shading, particularly near the guard."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a continuous inset that follows the blade shape and leaves the gold guard ornament intact. The conspicuous white protrusions are gone."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Both lenses are almost entirely blown out to white.",
+     "The strap has a conspicuous angular step where it narrows near the buckle."
+    ],
+    "faults_B": [
+     "Both lenses contain jagged grey patches with irregular white edges.",
+     "The strap has a conspicuous angular step where it narrows near the buckle."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's bright lenses read more consistently as reflective glass. The irregular patches in B look like damaged lens surfaces."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front-facing arrowhead overlaps the bow and rope in a crowded cluster.",
+     "The small gifts and striped supports merge into a red-and-white mass at phone size.",
+     "The snow along the stone base has uneven, blurry grey shading."
+    ],
+    "faults_B": [
+     "The front-facing arrowhead overlaps the bow and rope in a crowded cluster.",
+     "Bright white highlights obscure the contours of the bow and its bindings.",
+     "The gifts and striped supports merge into a red-and-white mass at phone size."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing festive crossbow silhouette from the sides and similarly crowded front views. Neither has a convincing advantage at gameplay size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The smaller flower is almost completely hidden behind the large stem in the first side view.",
+     "The vine across the back of the barrel has a comparatively plain, smooth surface."
+    ],
+    "faults_B": [
+     "The rear petals have conspicuous blurry tan and pink patches.",
+     "The stems and leaves have broad yellow highlights that flatten their overlapping forms.",
+     "The smaller flower is almost completely hidden behind the large stem in the first side view."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much more deliberate petal strokes, deeper folds and clearer separation between the stems and leaves. The flower heads retain their volume from every angle."
+   }
+  ]
+ }
+}

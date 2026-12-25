@@ -1,0 +1,64 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner's top rail slopes down to the right while its supporting post stands upright, giving the assembly a slightly crooked appearance.",
+     "The pale finial and dangling tassels become indistinct specks at phone size."
+    ],
+    "faults_B": [
+     "The banner has no visible supporting post or attachment to the crystal base.",
+     "The heavy black outline around the banner contrasts sharply with the softly painted crystal.",
+     "The narrow pointed hem becomes a jagged dark fringe at phone size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's banner looks physically supported and belongs with the crystal pedestal. B's banner looks like a separate icon placed over the artwork."
+   },
+   {
+    "number": 2,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong breastplate silhouette, cleanly painted metal and leather, and immediately recognizable gold edging. The slight difference in displayed size has little effect on recognition."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lower-right edge has a thin, uneven brown fringe."
+    ],
+    "faults_B": [
+     "The lower-right edge has a thin, uneven brown fringe."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both gems have crisp facets, convincing highlights and an unmistakable silhouette at phone size. A occupies slightly more space, but the painting quality is effectively identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The dark bow limbs partly merge with the dark battlements at phone size."
+    ],
+    "faults_B": [
+     "The two crossbows crowd together into an indistinct cluster at phone size.",
+     "The red shafts end in blunt, irregular shapes with no clearly defined arrowheads.",
+     "The small gold arrow emblem on the left banner has a distorted shaft and uneven edges."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's broad bow, taut string and prominent gold arrowhead communicate the tower's weapon immediately. B's paired mechanisms are much harder to identify at playing size."
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lantern occupies relatively little of the available space, making the glowing glass less distinct at phone size."
+    ],
+    "faults_B": [],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B's larger silhouette makes the lantern, hanging ring and stone footing easier to distinguish at phone size. Both have equally polished paint."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The banner's tall silver finial and hanging tassel crowd the right side of the tower.",
+     "The narrow pole, ropes and tassels collapse into tiny indistinct marks at phone size."
+    ],
+    "faults_B": [
+     "The banner's heavy dark outline contrasts abruptly with the softer painted edges of the tower.",
+     "The banner's right end projects into empty space without visible support."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the tower a cleaner silhouette and the diamond a more immediately readable shape. A's elaborate banner hardware competes with the archer for attention."
+   },
+   {
+    "number": 3,
+    "faults_A": [],
+    "faults_B": [
+     "The smaller portrait leaves the eyes, smile and staff crystal slightly less distinct at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A uses the available space more effectively. The expressive face and luminous crystal remain clearer in the small preview, with no apparent loss of silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The banner covers nearly the entire lower section of the right wooden post.",
+     "The thick dark outline around the banner makes it look visually separate from the painted wall."
+    ],
+    "faults_B": [
+     "The silver finial and left tassel overlap the shield's gold rim, interrupting its circular outline.",
+     "The narrow pole, ropes and dangling ornaments merge into visual clutter at phone size.",
+     "The three diamonds sit at noticeably different heights across the sloping banner."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves more of the shield's circular silhouette and presents the three diamonds in a clean, legible row. B's overlapping hardware makes the wall and banner harder to separate at phone size."
+   }
+  ]
+ }
+}

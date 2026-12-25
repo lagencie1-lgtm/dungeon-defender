@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The green outer rim blends into the grass, especially along the lower edges.",
+     "The back is nearly all dark olive, making the raised leaves and thorns hard to distinguish.",
+     "The hanging loop has a chunky, uneven inner opening."
+    ],
+    "faults_B": [
+     "The centre stone is washed out to almost white, losing its facet definition.",
+     "The silver rim and hanging loop have broad, uneven grey patches.",
+     "The white back has harsh dark creases around the raised leaves and vines."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much stronger focal stone and clearer separation between the gold leaves, brown thorns and green centre. B loses much of that definition in its pale highlights."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The narrow blade views show broad, streaky patches of orange and mauve.",
+     "The guard and pommel look blocky and indistinct from the right side."
+    ],
+    "faults_B": [
+     "A bright yellow ball sits off-centre above the guard and sticks out beside the blade in both side views.",
+     "The narrow blade views show broad, streaky patches of orange and mauve.",
+     "The guard and pommel look blocky and indistinct from the right side."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the curved blade and ornate guard clean and easy to read. B's conspicuous yellow spot looks detached from the weapon in profile."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A brilliant white spot sits above the purple guard jewel and protrudes beside the blade in both side views.",
+     "The blade has patchy pink and grey shading, particularly along the narrow side facing the viewer.",
+     "The purple pommel is noticeably skewed relative to the grip."
+    ],
+    "faults_B": [
+     "The broad blade faces are pale and low-contrast, with the engraved marks barely visible on the back.",
+     "The guard jewels protrude conspicuously from both sides in profile.",
+     "The purple pommel is noticeably skewed relative to the grip."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the guard jewel a clear, centred focal point and preserves the blade outline from every angle. A's stray white light competes with the jewel and breaks the side silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The large cyan orb has conspicuous triangular facets across its front and back.",
+     "The snowflake on the back plate nearly disappears into the grey metal.",
+     "The thin hanging icicles have ragged lower edges."
+    ],
+    "faults_B": [
+     "A bright white ball projects beyond the orb in both side views and obscures its upper front surface.",
+     "The orb is washed out to pale grey-white, blending into the surrounding silver claws.",
+     "The snowflake on the back plate nearly disappears into the grey metal."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's cyan orb reads immediately as the icy centre of the staff and stays contained within the claws. B's misplaced white glow disrupts the silhouette and weakens the orb's definition."
+   }
+  ]
+ }
+}

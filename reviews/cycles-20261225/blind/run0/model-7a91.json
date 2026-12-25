@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lower limb ends noticeably closer to the grip axis than the upper limb, making the bow look skewed.",
+     "The string becomes thin, brown and uneven near both gold tips.",
+     "The broad wooden surface in the second view has long, smeared vertical highlights."
+    ],
+    "faults_B": [
+     "The string has uneven thickness and a doubled white edge in the rightmost view.",
+     "The broad wooden surface in the second view has stretched, indistinct grain.",
+     "The lower gold tip looks bulbous and uneven in the rightmost view."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a more balanced bow silhouette and a straighter, more consistently visible string. A looks noticeably crooked from the front and back."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystals inside the larger jars merge into blurry cyan patches.",
+     "The front counter cloth has an uneven, slightly twisted lower edge.",
+     "The small blue goods and wooden edges around the side crates become visually crowded."
+    ],
+    "faults_B": [
+     "The jars turn into opaque, featureless blue cylinders from the side and back, losing their glass and crystal detail.",
+     "The rear counter and side panels have large flat brown areas with little visible wood grain.",
+     "The canopy has washed-out white highlights that obscure the painted fabric detail."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A maintains convincing painted wood, glass and merchandise around the entire stall. B loses substantial material detail outside the front view, especially on the jars."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The copper arms overlap almost completely in the side views, obscuring much of the central crystal.",
+     "The orange side panels have broad, slightly streaky patches.",
+     "At phone size the purple crystal and copper terminals are difficult to distinguish individually."
+    ],
+    "faults_B": [
+     "The copper arms overlap almost completely in the side views, obscuring much of the central crystal.",
+     "The orange side panels have broad, slightly streaky patches.",
+     "At phone size the purple crystal and copper terminals are difficult to distinguish individually."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have essentially the same strong silhouette, readable lightning emblem and painted material definition. The minor lighting differences produce no meaningful advantage at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A conspicuous white spherical lump protrudes from the upper orb, particularly in both side views.",
+     "The rear snowflake emblem nearly disappears into the grey metal.",
+     "The shaft has slightly uneven edges and a subtle sideways bend."
+    ],
+    "faults_B": [
+     "The central orb is almost solid white, losing most of its icy blue shading and volume.",
+     "A conspicuous diagonal strip of triangular facets runs across the orb in the front and rear views.",
+     "The rear snowflake emblem nearly disappears into the grey metal."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a cleaner orb silhouette from every angle. A has more convincing icy shading, but the protruding white lump looks like an accidental extra part. B's overbright, visibly faceted orb keeps the improvement marginal."
+   }
+  ]
+ }
+}

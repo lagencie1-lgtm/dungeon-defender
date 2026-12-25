@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The guard's glowing centre is blown out to flat yellow, concealing the gem's facets.",
+     "In both side views, bright yellow blocks protrude from the guard.",
+     "The blade has soft, uneven streaks along its central bevel."
+    ],
+    "faults_B": [
+     "The blade has soft, uneven streaks along its central bevel.",
+     "The central gem blends into the surrounding gold at small size.",
+     "The guard's side faces look blocky and comparatively plain."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the faceted centre and has cleaner side views. A has a stronger magical accent but the excessive glow obscures detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The orb has a washed-out white centre with uneven yellow patches, especially from behind.",
+     "The orb's glow forms a concentrated bright spot in the rightmost view.",
+     "The small leaves and twisting vines merge into a cluttered mass below the orb."
+    ],
+    "faults_B": [
+     "The orb has conspicuously flat triangular facets beside the richly painted wood.",
+     "The lime-green orb looks uniformly bright around its edges, giving it little depth.",
+     "The small leaves and twisting vines merge into a cluttered mass below the orb."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's softer luminous orb feels more integrated with the elaborate painted branches. B reads clearly at a distance, but its flat geometric centre looks comparatively unfinished."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear steps lead directly into a solid bricked-up arch.",
+     "The front hanging banner has an indistinct, irregular orange marking.",
+     "The warm metal wall plates and orange roof lose some separation in the phone view."
+    ],
+    "faults_B": [
+     "Both side views have smeared, doubled-looking gear teeth and surrounding wall details.",
+     "Dark, uneven streaks and blurred tile edges run across the side and rear roof slopes.",
+     "The rear steps lead directly into a solid bricked-up arch."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially cleaner painted shingles, gears, rivets and wall panels across the rotation. B separates the roof and base well at phone size, but its side and rear painting is visibly degraded."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad outer edge of the wrench head has a blurry horizontal band of pale paint in the first side view.",
+     "The rightmost view has an abrupt horizontal seam across the orange head.",
+     "The rear leather wrapping has softer, less distinct strap edges than the front."
+    ],
+    "faults_B": [
+     "A bright yellow light sits above the gear on the jaw crossbar, visibly displaced from the circular hub.",
+     "The misplaced light protrudes from the head in both side views and disappears from the rear face.",
+     "The broad outer edge of the wrench head has a blurry horizontal band of pale paint in the first side view."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's bright centre sits precisely inside the gear on both faces. B has an obvious misplaced glowing spot that disrupts the mechanical design and draws attention away from the hub."
+   }
+  ]
+ }
+}

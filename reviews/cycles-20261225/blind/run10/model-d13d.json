@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white upper plate has a jagged, uneven top edge beneath the gold rim.",
+     "Both side views show an awkward triangular gap between the upper and lower white plates.",
+     "The exposed brown leather across the back has broad, blurry diagonal brush marks."
+    ],
+    "faults_B": [
+     "The white upper plate has a jagged, uneven top edge beneath the gold rim.",
+     "Both side views show an awkward triangular gap between the upper and lower white plates.",
+     "The sun emblem has a blown-out white centre that obscures the jewel's facets."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves more detail in the sun emblem. Both have a strong colour hierarchy and readable construction, with nearly identical flaws around the side plates."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The raised green decorations on the first side and around the collar look like indistinct, lumpy clumps.",
+     "The opposite side has a large muddy patch with poorly defined fabric folds.",
+     "The lower edge of the face opening has overlapping, uneven strips of fabric."
+    ],
+    "faults_B": [
+     "The raised green decorations on the first side and around the collar look like indistinct, lumpy clumps.",
+     "The opposite side has a large muddy patch with poorly defined fabric folds.",
+     "The lower edge of the face opening has overlapping, uneven strips of fabric."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing hood silhouette and attractive gold leaf ornamentation. The small change to the forehead jewel makes little difference to readability or finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The boot opening is largely filled by a pale rounded mass, with a conspicuous notch in the cuff.",
+     "The front toe has a broad, blurry horizontal shadow that makes its surface look dented.",
+     "The pale straps and underlying fabric merge together across the sides and back."
+    ],
+    "faults_B": [
+     "The boot opening is largely filled by a pale rounded mass, with a conspicuous notch in the cuff.",
+     "The front jewel is an overexposed white spot with pink light bleeding across the surrounding trim.",
+     "The front toe has a broad, blurry horizontal shadow that makes its surface look dented."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has stronger separation between the raised straps, recessed fabric and sole, making the boot easier to read at small size. The excessive jewel glow and awkward cuff remain distracting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The front jewel is almost entirely blown out, with conspicuous white glare in the side views.",
+     "The dark horizontal insets contain irregular, noisy grey marks and several isolated bright specks.",
+     "The rear buckle has a distorted, uneven outline, and its tongue merges into the blue strap."
+    ],
+    "faults_B": [
+     "The dark horizontal insets have a noisy, indistinct texture around both sides.",
+     "The inner wall beneath the top rim has visible vertical streaks and abrupt colour breaks.",
+     "The rear buckle and strap have uneven edges, with several irregular dark holes."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more convincing painted metal, clearer separation between the silver trim and blue plates, and a much more legible front jewel. A's scattered glare and rough surface detail make the armour look unfinished."
+   }
+  ]
+ }
+}

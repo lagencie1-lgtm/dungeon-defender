@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front jewel is blown out into a white glowing spot.",
+     "The rear cuff has a conspicuous notch in its upper rim.",
+     "The toe and rear panels have soft, indistinct shading that merges with the surrounding trim."
+    ],
+    "faults_B": [
+     "The rear cuff has a conspicuous notch in its upper rim.",
+     "The front jewel looks pale and flat against its socket.",
+     "The broad toe and rear cuff have blurry, uneven shading."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable chunky boot silhouette but similarly soft surface painting and uneven cuff geometry. B preserves more jewel detail without materially improving the whole asset."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The side beneath the plume is cluttered with overlapping straps, studs and indistinct brown marks.",
+     "The back has an isolated red smear and several dark spots above the lower rim.",
+     "The forehead jewel is overexposed, obscuring its facets."
+    ],
+    "faults_B": [
+     "The forehead jewel has a conspicuous white diagonal streak across its face.",
+     "The rear plume ends in uneven, ragged points.",
+     "The red cloth beneath the helmet forms a thin, uneven projecting lip."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner helmet silhouette, stronger visor definition and more consistent side ornamentation. Its gold edging and flame emblems remain legible at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The nearly rectangular front and flat tan top make the piece resemble a decorated container.",
+     "Both narrow sides have heavy dark vertical seams cutting through the painted foliage.",
+     "The green panels have muddy, mottled patches around the leaves and lower edges."
+    ],
+    "faults_B": [
+     "The dark, flat upper surface still makes the piece resemble a closed container.",
+     "The narrow sides have conspicuous dark vertical seams.",
+     "The small front buckle and intersecting straps become difficult to distinguish among the leaves."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's tapered shape reads more convincingly as limb armour. The darker leather straps, sharper leaves and better-defined rear buckle give the decoration a clearer hierarchy, although the equipment type remains ambiguous."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear spikes merge into a broad, nearly unpainted orange surface at their bases.",
+     "The side views show blunt, uneven transitions between overlapping points.",
+     "The front jewel has a mostly featureless bright yellow centre."
+    ],
+    "faults_B": [
+     "The rear spikes merge into a broad, nearly unpainted orange surface at their bases.",
+     "The side views show blunt, uneven transitions between overlapping points.",
+     "The front jewel has a blown-out white centre and a bright white protrusion in the side views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read immediately as crowns and have equally strong silhouettes. The jewel brightness changes slightly, while the sparse rear painting and uneven spike junctions remain essentially identical."
+   }
+  ]
+ }
+}

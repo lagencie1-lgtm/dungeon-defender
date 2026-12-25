@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The crystal is blown out to solid white, hiding its facets.",
+     "The glow obscures the inner edges of the crescent in both side views.",
+     "The long blue shaft has little painted detail between the metal bands."
+    ],
+    "faults_B": [
+     "The crystal has flat, nearly white faces with very little shading.",
+     "The silver socket beneath the crescent looks uneven and pinched.",
+     "The shaft has repetitive, weakly defined surface detail."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A reads more immediately as a magical staff at phone size, although B preserves the crystal's shape better."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central gemstone has a washed-out grey centre and barely visible green facets.",
+     "The entire back is pale silver, with little separation between the leaves, branches and background.",
+     "The silver outer rim has broad, uneven grey patches along the sides."
+    ],
+    "faults_B": [
+     "The dark green relief on the back blends into the surrounding metal.",
+     "The hanging loop has a visibly angular, uneven inner opening.",
+     "The small green clusters between the branches look blurry and shapeless."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a distinct gemstone, stronger separation of the decorative layers and a coherent woodland theme that survives reduction to phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The shoulder plates have broad, blurry diagonal streaks.",
+     "The chest gemstone loses most of its internal detail to white highlights.",
+     "The lower front edge has an uneven transition between the belt and pointed armour plates."
+    ],
+    "faults_B": [
+     "The back is largely featureless, with no visible straps, buckles or vertical plate detailing.",
+     "The chest light is blown out and obscures its surrounding gold rim.",
+     "Broad peach and purple highlights wash across the shoulder plates and sides, obscuring the metal texture."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has convincing armour construction from every angle. Its back straps, buckles and distinct plate boundaries give it considerably more character and clarity."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade has broad, nearly uniform pale surfaces with weakly defined bevels.",
+     "The silver guard and its central gemstone blend together.",
+     "The pommel looks like two separated slabs in the side views."
+    ],
+    "faults_B": [
+     "A bright white flare obscures the junction between the blade and guard.",
+     "The blade's long central groove has faint, uneven shading.",
+     "The pommel looks split into parallel slabs in the side views."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the guard, grip and pommel better visual separation. Both have a recognizable curved silhouette, but neither has particularly rich blade painting."
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The shaft has broad, flat brown facets with very little painted stone detail.",
+     "The moss on the top and fallen stone looks like overlapping rounded blobs.",
+     "The ends of the fallen column are blurry and almost featureless."
+    ],
+    "faults_B": [
+     "The middle shaft segment has a conspicuous grey-purple band across every view.",
+     "The vertical streaks on the shaft look stretched, particularly on the uppermost block.",
+     "The moss has indistinct, lumpy edges."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a more coherent stone surface. B has slightly stronger edge definition, but the alternating shaft colours and vertical streaks make the pillar look patchy."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal tips and smaller surrounding shards wash into nearly solid white.",
+     "The large rear panel is blank, with faint, uneven shading.",
+     "The lower gold trim has irregular white protrusions in both side views."
+    ],
+    "faults_B": [
+     "The gold trim has excessively bright orange patches around the upper brackets.",
+     "The small crystals merge into a jagged, indistinct cluster at the base of the main crystal.",
+     "The lower gold trim is interrupted by irregular grey-white lumps on both sides."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves distinct crystal facets, separates the ice from the snow and carries the snowflake emblem onto the back. Its ice-tower identity survives much better at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The dark front masonry nearly disappears against the brown ground.",
+     "The walkway planks have broad, blurry shading with little visible wood grain.",
+     "The dark rails and corner posts blend together in the end views."
+    ],
+    "faults_B": [
+     "The entire walkway is intensely orange, with very little variation between planks.",
+     "The rear view shows conspicuous broken black lines between several planks.",
+     "The walkway is so bright that the small flames lose their visual prominence."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B makes the crossing and its masonry boundaries easier to distinguish at a glance. The uniformly glowing deck and broken plank seams still look crude."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The circular shield blends into the orange timber, especially at phone size.",
+     "The exposed log ends on both sides look like flat cream discs with orange dots.",
+     "The front garland and presents are blurry and merge into the lower logs."
+    ],
+    "faults_B": [
+     "The small decorations beneath the shield become a crowded strip of colour at phone size.",
+     "The upper log ends in the side views have soft, indistinct edges against the surrounding snow."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate wood grain, convincing cut-log ends and stronger separation between the shield, timber, snow and decorations. The central shield remains immediately readable at gameplay size."
+   }
+  ]
+ }
+}

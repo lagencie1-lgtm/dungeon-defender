@@ -1,0 +1,74 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner pole overlaps the tower's right support, making the two wooden uprights difficult to distinguish.",
+     "The small tassels and silver fittings become indistinct specks at phone size.",
+     "The banner competes with the archer for attention."
+    ],
+    "faults_B": [
+     "The banner's horizontal rod appears suspended beside the tower without a visible supporting post.",
+     "The heavy dark outline around the banner is inconsistent with the softer painted edges of the tower.",
+     "The banner's pointed bottom extends below the tower foundation."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more convincing banner structure and more consistent painted detailing. B has a cleaner tower silhouette, but its detached-looking banner weakens the composition."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The gold clasp and blue gemstone nearly disappear at phone size.",
+     "The pale folds across the right half of the cape lose definition at phone size."
+    ],
+    "faults_B": [
+     "The blue gemstone in the clasp is barely distinguishable at phone size.",
+     "The broad white area on the right has little tonal separation between folds."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The artwork is nearly identical. B fills more of the available space, making the collar, flowing hem and individual folds slightly easier to recognise on a phone."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The dark soles and tread merge into the background at phone size.",
+     "The rear boot's inner edge blends into the front boot around the ankle."
+    ],
+    "faults_B": [
+     "The dark tread along the bottom of both boots loses definition at phone size.",
+     "The overlapping brown ankle sections have weak separation."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have strong material rendering and immediately recognisable silhouettes. B's larger presentation gives the gold buckles and cream cuffs better visibility at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The dark right roof slope blends into the background at phone size.",
+     "The thin crank becomes difficult to distinguish at phone size."
+    ],
+    "faults_B": [
+     "The smaller presentation leaves substantial empty space around the well.",
+     "The crank and floating purple sparks are barely distinguishable at phone size.",
+     "The individual stones in the lower wall merge into broad bands at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": true,
+    "why": "A makes better use of the icon area. The magical water, masonry and wooden roof remain more distinct at phone size, with equally strong painted materials."
+   }
+  ]
+ }
+}

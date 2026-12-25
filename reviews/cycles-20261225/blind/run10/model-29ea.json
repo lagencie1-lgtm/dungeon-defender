@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front gem is blown out to solid white, with a bright halo spilling over its setting.",
+     "The chainmail looks like a jumble of angular grey fragments, especially on the sides.",
+     "The side plates have uneven, chunky borders and muddy patches where they meet the strap."
+    ],
+    "faults_B": [
+     "The chainmail breaks into tangled, dark streaks around the side straps and rear buckle.",
+     "The front gem looks like a flat, stark white polygon against the painted metal.",
+     "A bright white spot obscures part of the rear buckle and strap."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more recognizable interlocking rings, cleaner plate edges and a more legible buckle. Both have distracting texture noise and a very cylindrical silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front lantern blends into the similarly bright orange plate at small size.",
+     "The upper rim has an uneven dark streak along its inner edge in the side views.",
+     "The projecting lantern looks like a plain rectangular block from either side."
+    ],
+    "faults_B": [
+     "The lantern's bright centre loses much of the painted pane detail.",
+     "The upper rim has an uneven dark streak along its inner edge in the side views.",
+     "The projecting lantern looks like a plain rectangular block from either side."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's illuminated lantern gives the front a much clearer focal point at phone size. The underlying shapes and other views are virtually identical."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front toe plate has a conspicuous angular split down its centre.",
+     "The chainmail forms irregular grey clumps, especially beneath the ankle band on the sides.",
+     "The pale sole, toe trim and ankle rim have little tonal separation, making the boot look washed out."
+    ],
+    "faults_B": [
+     "The front ankle gem is almost entirely white, obscuring its facets and setting.",
+     "The front toe plate has a conspicuous angular split down its centre.",
+     "The chainmail beneath the ankle band looks tangled and uneven on both sides."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the blue armour, metal borders and chainmail more effectively. Its boot silhouette reads slightly better, although the glaring gem and rough mail remain distracting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear shell is a broad, nearly featureless pink surface with soft, indistinct shading.",
+     "The front diamond is blown out to white, with glare across the surrounding brow.",
+     "The pale crown trim and pink shell merge together in the brighter side view."
+    ],
+    "faults_B": [
+     "The rear crossing bands have abrupt rectangular patches of light and dark paint.",
+     "The rear shell has conspicuous blurry magenta highlights beneath the bands.",
+     "The crown crystals merge into a dense purple mass at their bases, especially from behind."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has stronger crystal facets, a more distinct visor and much clearer separation between the silver trim and purple shell. The rear ornament also gives the back a recognizable design."
+   }
+  ]
+ }
+}

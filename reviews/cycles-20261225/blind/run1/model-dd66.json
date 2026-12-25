@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Large sections of the blue and silver shell are missing, exposing the hollow interior.",
+     "The lower silver panels overlap in jagged, disconnected triangles.",
+     "A thin white arc floats above the shell in the rightmost view."
+    ],
+    "faults_B": [
+     "The silver lower rim splits into thin, uneven strips at the open ends.",
+     "The broad blue side panels have soft, streaky shading."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent armour silhouette, distinct ice crystals and a readable snowflake emblem. A is visibly broken from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back of the hood has conspicuous angular patches of lighter purple.",
+     "The right-facing hood edge has small, sharp rectangular notches."
+    ],
+    "faults_B": [
+     "The back of the hood and robe have broad, blurry purple patches with little fabric definition.",
+     "The torn sleeve edges blend into the dark interiors in the side views.",
+     "The hood has a large, flat bright magenta patch above the face."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate painted folds, clearer fabric edges and stronger definition across the back and sleeves. Both retain a recognizable hooded silhouette at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade's central white strip is blown out, obscuring its surface detail.",
+     "The narrow blade faces have smeared orange markings, particularly near the guard.",
+     "The side faces of the pommel are flat orange slabs compared with the detailed front."
+    ],
+    "faults_B": [
+     "The central blade strip has an abrupt horizontal break in shading near the tip.",
+     "The narrow blade faces have smeared orange markings, particularly near the guard.",
+     "The side faces of the pommel lack the painted definition of the front."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "The silhouettes, ornate guards, wrapped grips and side-view weaknesses are essentially identical. The difference in blade brightness has little effect on readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade has broad angular shading bands across its curved face.",
+     "The white guard gem loses most of its facet detail in the bright highlight.",
+     "The blade tip is visibly squared off in the narrow side views."
+    ],
+    "faults_B": [
+     "The blade face has soft, uneven shading with little definition along the cutting edge.",
+     "The white guard gem has a nearly featureless bright centre.",
+     "The blade tip is visibly squared off in the narrow side views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clear curved sword silhouette and good separation between blade, guard and grip. Their similarly plain blade painting and blunt side profiles limit the finish."
+   }
+  ]
+ }
+}

@@ -1757,18 +1757,22 @@ step("second road: the north pass", function()
 		EnemyService.Clear()
 		task.wait(0.3)
 		-- a barricade on the pass stops a goblin on the pass
+		local began = os.clock()
 		local okPass, whyPass = TowerService.Place(player, "Barricade", Vector3.new(18, 0, -40))
+		local first = os.clock() - began
 		assert(okPass, "no barricade on the pass: " .. tostring(whyPass))
-		-- (16 studs before it, like the two at the shared wall: their 60-times hits break a wall in a few seconds, so
-		-- a goblin that starts far back reached its wall only after the others had smashed theirs, 2026-12-18)
+		-- (16 studs before it, like the two at the shared wall. 5-times hits: with 60-times hits one goblin broke its wall
+		-- in about a second, so all three were only held at the same moment when nothing hitched, 2026-12-25)
 		local passAt = Config.PathSpot(Vector3.new(18, 0, -40)).At[2]
-		local onPass = EnemyService.Spawn("Goblin", 60, passAt - 16, 2)
+		local onPass = EnemyService.Spawn("Goblin", 5, passAt - 16, 2)
 		-- and one on the shared stretch stops both roads
 		local shared = Config.PathSpot(Vector3.new(30, 0, 30))
+		began = os.clock()
 		local okShared, whyShared = TowerService.Place(player, "Barricade", Vector3.new(30, 0, 30))
+		log("barricades placed in", string.format("%.2f and %.2f s", first, os.clock() - began))
 		assert(okShared, "no barricade on the shared stretch: " .. tostring(whyShared))
-		local fromCliff = EnemyService.Spawn("Goblin", 60, shared.At[1] - 16, 1)
-		local fromPass = EnemyService.Spawn("Goblin", 60, shared.At[2] - 22, 2)
+		local fromCliff = EnemyService.Spawn("Goblin", 5, shared.At[1] - 16, 1)
+		local fromPass = EnemyService.Spawn("Goblin", 5, shared.At[2] - 22, 2)
 		Clock.scale = 2
 		local held = waitFor(10, function()
 			return onPass.wall ~= nil and fromCliff.wall ~= nil and fromPass.wall ~= nil

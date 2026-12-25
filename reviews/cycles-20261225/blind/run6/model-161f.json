@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The crystal is almost solid yellow, with little visible facet shading.",
+     "The front-facing gold claw blends into the crystal in the rear view.",
+     "The bottom gold cap is uneven and off-centre."
+    ],
+    "faults_B": [
+     "The crystal's broad yellow glow obscures its edges and facets.",
+     "The rear central claw nearly disappears into the glow.",
+     "The bottom gold cap is uneven and off-centre."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains slightly clearer separation between the crystal and its gold supports across the four views."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Detached white streaks and specks appear beside the pendant in both side views.",
+     "The central jewel has a large blown-out white patch.",
+     "The rear crescent and surrounding scrollwork have low contrast against the gold backing."
+    ],
+    "faults_B": [
+     "The central jewel is an almost featureless white disc.",
+     "The jewel's glow obscures its mounting and protrudes prominently in both side views.",
+     "The rear crescent and surrounding scrollwork have low contrast against the gold backing."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a cleaner outline without A's conspicuous stray white fragments, although its jewel loses more surface detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright central blade stripe washes out much of the surrounding metal shading.",
+     "The moss clumps around the guard have soft, indistinct edges.",
+     "The blade's narrow sides have streaky, uneven grey-brown shading."
+    ],
+    "faults_B": [
+     "Bright rectangular yellow fragments protrude from both narrow sides of the blade.",
+     "The luminous stripe has conspicuous square ends and broken, stepped edges.",
+     "The glow spills across the lower blade ornament and obscures its shape."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's luminous inset follows the blade more convincingly. B's exposed rectangular fragments interrupt the silhouette and make the sword look unfinished."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The foliage on the column and fallen stone merges into soft, lumpy masses.",
+     "The column's uppermost stone has an uneven, pinched rim beneath the foliage.",
+     "The fallen stone has a broad, nearly blank brown end face."
+    ],
+    "faults_B": [
+     "Repeated vertical bands across the column drums make the stone look striped.",
+     "The bright horizontal rims have jagged, uneven edges.",
+     "The foliage forms soft overlapping lumps with little separation between leaves."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's broader painted shadows give the stone drums a more cohesive appearance. B's repeated vertical stripes and bright seams distract from the simple silhouette."
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The first side view has an enormous hole through the upper shell, with crystal fragments hanging above it.",
+     "The edges around the hole are jagged, with thin white slivers sticking out on the right.",
+     "The lower armour bands are uneven and pinched at the corners."
+    ],
+    "faults_B": [
+     "The two lower bands end abruptly beneath the curved shell in the front and back views.",
+     "The smaller crystals on top are crowded together and merge visually at phone size.",
+     "The broad purple shell has soft, streaky shading."
+    ],
+    "A": 2,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent armour silhouette, distinct crystal points and clean contrasting trim. A is visibly broken from one side."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front white jewel has an irregular grey patch across its face.",
+     "The broad plates on the front and back have conspicuous angular patches of uneven shading.",
+     "The lower plates beneath the belt look crumpled and uneven in both side views."
+    ],
+    "faults_B": [
+     "The front jewel is almost entirely flat white, with little visible internal detail.",
+     "The broad upper side plates have noticeably soft, sparse shading compared with the front."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner overlapping plates, sharper belt details and stronger separation between the armour layers from every angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The entire back is blank stone, losing the lightning symbol that identifies the tower.",
+     "The pale lightning engraving nearly disappears against the stone in the phone view.",
+     "The upper stone has broad, washed-out highlights, especially from the first side."
+    ],
+    "faults_B": [
+     "The lightning symbol becomes almost invisible from the narrow side views.",
+     "The small plants and loose stones around the base merge into a mottled fringe at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B communicates its lightning theme from both broad faces, and the glowing rune remains much more legible beside the hero. The stone, wood and gold also separate more clearly."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The twisting trunks and roots have soft, smeared bark detail, especially along the sides.",
+     "The stacked log ends on both sides are nearly blank pale discs.",
+     "The presents are partially buried behind the roots and become indistinct coloured spots at phone size."
+    ],
+    "faults_B": [
+     "The orange trunks blend into the central wooden panels, weakening the outline of the central round ornament.",
+     "The overlapping roots form a crowded mass of spikes in both side views.",
+     "The small presents and garland decorations lose their individual shapes at phone size."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's darker trunks frame the central barrier more distinctly at gameplay size. B has more deliberate detail on the cut logs, but its warmer wood tones make the main structure harder to separate visually."
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Broad triangular shading patches break up the curved blade on both faces.",
+     "The guard's glowing white centre loses all internal detail.",
+     "The guard looks like a thick rectangular block from the sides."
+    ],
+    "faults_B": [
+     "Broad triangular shading patches break up the curved blade on both faces.",
+     "The guard's glowing white centre loses all internal detail.",
+     "The guard looks like a thick rectangular block from the sides."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable curved silhouette and strong gold-to-leather separation, but the same coarse blade shading and bulky side profile."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white glow obscures the centre of the guard on both faces.",
+     "The guard has a conspicuous stack of rectangular steps in side view.",
+     "The grip has scattered pale flecks along the edges of its blue wraps."
+    ],
+    "faults_B": [
+     "The white glow obscures the centre of the guard on both faces.",
+     "The guard has a conspicuous stack of rectangular steps in side view.",
+     "The grip has scattered pale flecks along the edges of its blue wraps."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read immediately as swords. The cooler steel in B changes the palette without materially improving the forms or painted detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The luminous blade inset has an uneven, hazy yellow centre and a small white spot at its lower end.",
+     "The guard's side faces have soft, streaky gold shading.",
+     "The blade tip has a small notch in both edge-on views."
+    ],
+    "faults_B": [
+     "The luminous blade inset is nearly solid white through much of its length, obscuring the inner bevel.",
+     "The guard's side faces have soft, streaky gold shading.",
+     "The blade tip has a small notch in both edge-on views."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "The distinctive lantern, shaped guard and leather wrapping are strong in both. A retains slightly more definition inside the glowing blade."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bowstring splits into parallel white and yellow strands in the front and back views.",
+     "The yellow glow sits visibly beside the white string, with red streaks between them.",
+     "The string appears predominantly white from the right side, losing the luminous effect visible on the broad faces."
+    ],
+    "faults_B": [
+     "The string's yellow halo washes over the grip and limb edges in the right-side view.",
+     "The gold fittings around the grip have soft, unevenly defined edges."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has one continuous luminous string that connects the limb tips cleanly across the visible angles. A's conspicuously doubled string makes the bow look misassembled."
+   }
+  ]
+ }
+}

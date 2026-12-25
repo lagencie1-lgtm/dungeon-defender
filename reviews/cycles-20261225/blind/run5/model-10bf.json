@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright white glow sits inside the wrench jaws and protrudes from the side profile.",
+     "The adjustment screw has blurry, unevenly shaded grooves.",
+     "The blue grip wrapping loses definition on the sides."
+    ],
+    "faults_B": [
+     "The bright centre of the snowflake obscures some of its branches.",
+     "The adjustment screw has blurry, unevenly shaded grooves.",
+     "The blue grip wrapping loses definition on the sides."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the glow on the engraved snowflake, leaving the distinctive wrench opening clean and readable."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white glow partially obscures the snowflake engraving.",
+     "The blue grip wrapping looks soft and indistinct from the side."
+    ],
+    "faults_B": [
+     "A bright white orb sticks out beside the blade in both side views.",
+     "The glow sits above and left of the front snowflake, leaving the back engraving unlit.",
+     "The blue grip wrapping looks soft and indistinct from the side."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A centres the light on the guard ornament from both faces. B has conspicuous floating white blobs that disrupt the silhouette."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright blade stripe washes out much of the central groove.",
+     "The rear grip has a dark, ragged patch near the upper wrapping.",
+     "The pommel looks blunt and unevenly shaded from the sides."
+    ],
+    "faults_B": [
+     "The blade glow ends abruptly below the rounded top of the groove.",
+     "The rear grip has a dark, ragged patch near the upper wrapping.",
+     "The pommel looks blunt and unevenly shaded from the sides."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous stripe follows the full blade recess slightly more convincingly. Both have equally strong silhouettes and similar paint weaknesses."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The white lens centres obscure nearly all glass detail.",
+     "The rear eyecups have soft, muddy interior shading.",
+     "The strap has a conspicuous raised overlap on one side."
+    ],
+    "faults_B": [
+     "The intense white glow spills beyond the lens housings in both side views.",
+     "The front lenses are almost featureless white discs.",
+     "The rear eyecups have soft, muddy interior shading."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the light largely inside the gold rims, preserving the circular lens construction and the side silhouette. B's excessive bloom obscures both."
+   }
+  ]
+ }
+}

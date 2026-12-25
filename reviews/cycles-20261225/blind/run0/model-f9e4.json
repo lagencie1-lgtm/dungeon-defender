@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front spikes obscure much of the central shield and lower timberwork.",
+     "The pale circular log ends on both sides look flat and softly painted.",
+     "The small gears and striped plate dissolve into visual noise at phone size."
+    ],
+    "faults_B": [
+     "The orange spikes blend into the timber and central shield, making their individual outlines harder to distinguish.",
+     "The spike tips turn abruptly dark red against the orange shafts.",
+     "The lower front edge is a crowded jumble of dark brackets and red timber ends."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "The steel-coloured spikes separate cleanly from the wooden wall and communicate danger more immediately at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark lower back feathers merge into a dense reddish mass at small scale.",
+     "The blue crown and wing feathers become difficult to distinguish individually in the phone view."
+    ],
+    "faults_B": [
+     "The right-facing profile has a large washed-out cream patch across its head, back and wing.",
+     "The upper back and crown tips lose feather detail in near-white highlights.",
+     "The pale forehead, crown and facial feathers merge at phone size."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has exceptionally expressive eyes, distinct feather layers and consistent warm and cool colour separation across all four views. B loses considerable definition on one side."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The round jewels are almost featureless white discs.",
+     "The side views show broad, softly shaded orange areas with little painted definition.",
+     "The central front jewel has an uneven, slightly ragged gold setting."
+    ],
+    "faults_B": [
+     "The bright white jewels retain very little internal detail.",
+     "The side panels have broad blurry patches and indistinct shading.",
+     "The lower gold rim varies noticeably in thickness around the crown."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognisable crown silhouette and similarly plain metal surfaces. The slight difference in jewel shading has little effect on readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The lower trim ends abruptly in both broad profile views.",
+     "The narrow end view has two thin, uneven dangling edges beneath the gold border.",
+     "The large dark upper panels have soft, streaky patches around the painted scratches."
+    ],
+    "faults_B": [
+     "The narrow end view exposes a large dark hollow with broken edges and detached slivers.",
+     "The upper shell is severely misshapen, with abrupt flat cuts and an uneven bulging outline.",
+     "The orange decoration and surrounding surface are smeared together, with large blurry pink patches across the shell."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a coherent armoured shoulder pad with a distinct inset jewel and painted metal edging. B has visibly broken geometry and badly distorted surface detail."
+   }
+  ]
+ }
+}

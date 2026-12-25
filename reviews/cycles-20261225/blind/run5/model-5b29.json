@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central gemstone has a blown-out white centre that hides its facets.",
+     "Small disconnected white streaks and specks appear around the protruding gem in the side views.",
+     "The outer gold rim has uneven, angular bumps along both lower edges."
+    ],
+    "faults_B": [
+     "The central gemstone is almost entirely featureless white, obscuring its cut and colour.",
+     "Both side views show a large white glow swallowing the gemstone's profile.",
+     "The outer gold rim has uneven, angular bumps along both lower edges."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more visible gemstone facets and a stronger purple setting, although its scattered white highlights are distracting."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back plate is largely blank, with soft, muddy shading and a faint irregular horizontal seam.",
+     "The shoulder in the first side view has a broad yellow-white glare that obscures the steel surface.",
+     "The chest ornament is a featureless white disc with light spilling across the surrounding plate."
+    ],
+    "faults_B": [
+     "The chest ornament is a featureless white disc, particularly conspicuous in profile.",
+     "The shoulder caps have broad, slightly streaky patches of paint in both side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially better-defined steel plates, stronger material separation and a deliberately detailed back with readable straps, buckles and trim."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The first side view has a broad, smeared yellow-orange highlight across the leather.",
+     "The rear leather panel is flat and sparsely painted compared with the stitched front.",
+     "The three arrow feathers overlap into a single crowded shape in the first side view."
+    ],
+    "faults_B": [
+     "Several front-facing feathers have stark white patches that interrupt their painted grooves.",
+     "The first side view has a broad, smeared yellow-orange highlight across the leather.",
+     "The rear leather panel is flat and sparsely painted compared with the stitched front."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a clean, immediately recognizable silhouette and appealing leather details. A has slightly more coherent feather shading."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bowstring appears doubled in the broad views, with separate bright parallel lines.",
+     "In the far-right view the string becomes a thick purple strip that conceals the grip and much of the limbs.",
+     "The narrow central view has a dark oval blemish on the lower limb and irregular pale patches above the grip."
+    ],
+    "faults_B": [
+     "The far-right view has an intense white streak that washes out parts of the grip and limbs.",
+     "The narrow central view has a dark oval blemish on the lower limb and irregular pale patches above the grip.",
+     "The bowstring has uneven bright bulges along its length in the leftmost view."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner single-string silhouette and preserves the recognizable bow construction from more angles. A's thick, doubled string is a conspicuous structural distraction."
+   }
+  ]
+ }
+}

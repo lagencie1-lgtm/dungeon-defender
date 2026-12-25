@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both shoulder plates have jagged, uneven layers, with small detached-looking pieces sticking up beside the neck.",
+     "The shoulder armour looks crushed and lumpy from the side and back, with chainmail spilling over the plate edges.",
+     "Dark, irregular gaps run across the fronts of both knees between the thigh plates and greaves."
+    ],
+    "faults_B": [
+     "The shoulder pads are disproportionately wide and bulky, almost swallowing the upper arms.",
+     "The blue shoulder surfaces have soft, streaky patches, especially across the back.",
+     "Jagged dark gaps remain above both kneecaps, particularly visible in the feet close-up."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner knight silhouette, coherent shoulder construction and stronger separation between blue plate, silver trim and chainmail. A's broken-looking shoulders undermine the whole character from multiple angles."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The shoulder armour forms thin, jutting shelves with exposed, oversized chainmail and awkward overlapping pieces beside the neck.",
+     "The outer forearms have broad, blurry pale-blue patches with much less definition than the front.",
+     "The chunky chainmail across the chest and waist looks like tangled rope and overwhelms the smaller armour details."
+    ],
+    "faults_B": [
+     "The oversized shoulder domes and stacked upper-arm bands make the arms look unusually heavy and crowded.",
+     "The chainmail around the waist and back forms large, uneven loops that compete with the plate armour.",
+     "The lower legs are congested with small overlapping buckles, chainmail and crystal panels, especially from behind."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads immediately as an ice knight. The crystal-tipped shoulder pads echo the crown, the side-facing armour has more deliberate painted detail, and the silhouette holds together better from every angle."
+   }
+  ]
+ }
+}

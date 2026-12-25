@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The back of the head, rump and tail have broad, blurry red patches with little painted definition.",
+     "The fingers and toes merge into rounded lumps, particularly in the side views.",
+     "The wing membranes and upper arms blend together at phone size."
+    ],
+    "faults_B": [
+     "The fingers still merge into blunt, uneven clusters.",
+     "The back of the head has several indistinct dark red blotches between the horns.",
+     "The tail has a broad streak of light running down its back."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate shading around the horns, wings, limbs and belly. The face and individual body parts remain more distinct at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest clasp has a completely white, featureless centre.",
+     "The folds across the back of the shoulder cape look blurry and streaked.",
+     "The buckle and belt holes have soft, indistinct edges."
+    ],
+    "faults_B": [
+     "The white chest clasp has an irregular grey diagonal mark across its centre.",
+     "The clasp and buckle sit visibly left of the front hem's central notch.",
+     "The back of the shoulder cape has broad, blurred bands of shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A presents a more balanced front silhouette and better alignment of the clasp, buckle and hem. The fabric painting is otherwise very similar."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white spot obscures the centre of the snowflake emblem on both broad faces.",
+     "The blue grip wrapping becomes blurry and nearly horizontal on the narrow sides.",
+     "The crystal at the bottom projects to one side in profile and disappears behind the end cap in the rear view."
+    ],
+    "faults_B": [
+     "A conspicuous white ball protrudes from the inner jaw, visible from the front and right side.",
+     "The blue grip wrapping loses its crisp diagonal pattern on the narrow sides.",
+     "The bottom crystal sits off-centre in profile and is hidden in the rear view."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's white spot is contained within the snowflake and resembles a decorative centre. B's white ball visibly interrupts the working surface of the wrench and looks misplaced."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The leafy strip along the top resembles a row of fused green lumps.",
+     "The exposed log ends on both sides are nearly blank beige discs.",
+     "The branching wooden supports have soft, smeared grain where they meet the ground."
+    ],
+    "faults_B": [
+     "The leafy strip along the top has poorly separated, swollen green forms.",
+     "The four exposed log ends on each side have almost no visible wood grain.",
+     "The lower roots merge into thick, blunt prongs with indistinct painted edges."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong barricade silhouette, a recognisable central shield and equally clear phone-scale readability. The slight differences in highlights do little to change the quality of the forms or painting."
+   }
+  ]
+ }
+}

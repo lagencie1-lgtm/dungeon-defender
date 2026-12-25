@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white flare obscures the blade-to-guard junction on the front.",
+     "The pommel looks like two disconnected metal tabs in the side views.",
+     "The blade has broad, nearly blank reflective areas with little painted definition."
+    ],
+    "faults_B": [
+     "The blade, guard and pommel share nearly identical silver values, making the ornamentation difficult to distinguish.",
+     "The small jewel in the guard is almost solid white.",
+     "The pommel looks split into two separate metal tabs from the sides."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "The warm metal accents give the guard and pommel stronger visual separation at phone size. Both have an appealing curved silhouette, but A loses some detail to glare."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest jewel is blown out into a white disk, obscuring its rim and surface.",
+     "The back is a broad, blurry expanse with a thin irregular horizontal seam and very little painted structure.",
+     "The shoulder plates have large washed-out patches, particularly on the first side view."
+    ],
+    "faults_B": [
+     "The chest jewel has a conspicuously flat white highlight and an angular blue perimeter.",
+     "The shoulder plates show broad, streaky brush marks that soften their surface definition."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially better painted structure across the entire armour. The rear straps, buckles and panel divisions make the back feel finished, and the darker steel keeps the gold edging readable."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central orb has conspicuous triangular facets that give it a coarse, polygonal appearance.",
+     "The silver wrapping on the upper shaft looks uneven and lumpy, especially from behind.",
+     "The rear crystal cluster merges into a dense purple mass with little separation between individual points."
+    ],
+    "faults_B": [
+     "The central orb is washed almost completely white, losing its purple colour and surface definition.",
+     "The upper shaft's silver wrapping has uneven, swollen edges in the side and rear views.",
+     "The rear crystal cluster has several overlapping purple points that are difficult to distinguish."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves the central crystal's purple identity and visible volume across more angles. B's bright orb attracts attention but looks unusually blank against the more detailed surrounding crystals."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central crystal has large, flat yellow faces with very little internal painted detail.",
+     "The gold prongs merge into an uneven, bulbous junction above the wooden shaft.",
+     "The bottom gold cap has an irregular diagonal boundary with the wood in the rear and side views."
+    ],
+    "faults_B": [
+     "The crystal's intense white-yellow glow erases most of its facets in all four views.",
+     "The glow reduces separation between the crystal and the inner edges of the gold prongs.",
+     "The bottom gold cap has an irregular diagonal boundary with the wood in the rear and side views."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a distinct cut-crystal shape and clearer separation from the gold mount. B reads immediately as magical, but the excessive brightness turns its main decorative feature into a largely featureless light."
+   }
+  ]
+ }
+}

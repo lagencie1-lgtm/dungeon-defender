@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The large orange centre stone has broad, flat polygon faces with almost no painted detail.",
+     "The back is washed-out lavender-grey, with little separation between the flame, brickwork and rim.",
+     "The chains below the stone look soft and lumpy, with individual links running together."
+    ],
+    "faults_B": [
+     "The centre has a ragged, blown-out yellow patch surrounded by a pale, washed-out socket.",
+     "Both side views show a thin bright sliver visibly separated from the face of the amulet.",
+     "The back is almost entirely pale lavender-grey, making the flame and brick relief difficult to distinguish at small size."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a substantial, clearly defined gemstone that sits convincingly in its frame from every angle. B loses the central form in glare and has conspicuous detached-looking light along its profile."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The green crystal has flat triangular colour patches that look unfinished beside the painted wood.",
+     "The yellow-green foliage around the neck and down the shaft forms indistinct clumps.",
+     "In the side views, the thin thorny vines merge into the similarly coloured twisted shaft."
+    ],
+    "faults_B": [
+     "The crystal is bleached nearly white across much of its front and back, obscuring its facets.",
+     "The side views have bright yellow glare spilling beyond the crystal's edge.",
+     "The yellow-green foliage around the neck and down the shaft forms indistinct clumps."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have an appealing curved crown and a recognisable enchanted staff silhouette. A keeps the crystal's shape and green identity clearer against the golden foliage, while B's glare obscures some of that detail."
+   }
+  ]
+ }
+}

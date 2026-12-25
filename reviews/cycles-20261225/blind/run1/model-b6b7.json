@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The orange roots blend into the reddish planks and posts, obscuring the wall's construction at phone size.",
+     "The roots along the bottom split into crowded, uneven pointed fingers.",
+     "The exposed log ends on both sides are pale, flat discs with very faint grain."
+    ],
+    "faults_B": [
+     "The lower roots form a crowded fringe of long, claw-like points, especially in the side views.",
+     "The exposed log ends are much flatter and less detailed than the surrounding bark.",
+     "The dark intertwined roots obscure much of the central wooden wall at phone size."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "The darker bark separates the living roots from the constructed timber, and the gold centre stands out more distinctly. The wall is easier to understand at gameplay size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "From the front, the gold bow arms merge visually with the gold fittings, weakening the crossbow silhouette.",
+     "The rear winding mechanism is a crowded cluster of gold shapes with little separation.",
+     "The dark wooden supports blend together beneath the firing platform."
+    ],
+    "faults_B": [
+     "The rear crank overlaps the central mounting hardware, making the mechanism difficult to distinguish.",
+     "The arrowhead appears almost white and loses its facets in the front view.",
+     "The red bow arms and red central housing merge somewhat in the side views."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has slightly clearer separation between the bow limbs, metal fittings and wooden supports in the gameplay view. Both are polished, recognisable towers."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The large brown rear surface has soft, cloudy shading with little deliberate material detail.",
+     "The white front plates have muddy grey patches, particularly on the lower plate.",
+     "The side edges of the white plates end abruptly, with a conspicuous triangular gap between them."
+    ],
+    "faults_B": [
+     "Both rear buckles have dark, doubled-looking outlines protruding along their left edges.",
+     "The white plates leave a conspicuous triangular opening between their side edges.",
+     "The centre of the front sun emblem is a flat white spot with almost no visible facet detail."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate painted strokes across the leather, sharper plate edges and better-defined straps. The rear buckles are visibly less clean, but the overall material treatment is stronger."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Most of the crystal is featureless white, especially from the back and right side.",
+     "The front-facing gold prong in the rear view obscures much of the crystal's centre.",
+     "The gold socket beneath the crystal has soft, uneven patches of colour."
+    ],
+    "faults_B": [
+     "The crystal is almost completely blown out to white, losing even the front-facing facets.",
+     "The bright gold highlights flatten the curved socket and several shaft rings.",
+     "The rear-facing central prong overlaps the crystal almost to its tip."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more visible crystal facets and stronger shading on the gold fittings. Both have a clear staff silhouette, but the brightest part of B loses too much form."
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white stud sits awkwardly on the blade above the guard and protrudes from one side.",
+     "The blade has broad, uneven grey and pink smears along its outer bevel."
+    ],
+    "faults_B": [
+     "The guard's central stud is a flat, glaring white polygon on both faces.",
+     "White studs stick out conspicuously from both sides of the guard.",
+     "The blade has broad, uneven grey and pink smears along its outer bevel."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The central ornament sits more naturally on the guard in B, although its stark white finish still looks unfinished."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Large sections of the shell are missing in the front and back views, leaving abrupt vertical cuts.",
+     "The underside has jagged, disconnected strips and thin floating fragments.",
+     "The outer gold surface has broad blurry patches and distorted angular highlights."
+    ],
+    "faults_B": [
+     "The lower rim ends abruptly in squared-off strips in both side-facing views.",
+     "The underside has a thin, uneven dangling edge on the right."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent rounded armour shell, readable gold edging and deliberate painted detail. A looks severely broken from three angles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade's central strip is blown out to nearly solid white on both broad faces.",
+     "The narrow blade faces have uneven, blotchy shading and small dark blemishes."
+    ],
+    "faults_B": [
+     "A long open slit exposes the green background through the middle of the blade on both broad faces.",
+     "The slit ends in an abrupt bright white patch above the guard.",
+     "The narrow blade faces have uneven, blotchy shading and small dark blemishes."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a complete sword with a bright central inlay. B's exposed background and abrupt white remnant make the blade look split and unfinished."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The shield's inner face is a flat orange surface with almost no painted detail.",
+     "The helmet dome has conspicuous patchy, faceted shading, especially from behind.",
+     "The spear hand looks like a smooth lump in the second view, with little finger definition."
+    ],
+    "faults_B": [
+     "The shield is visibly doubled in the last view, with two offset circular rims, wooden faces and bosses.",
+     "The helmet dome and spearhead have broad, washed-out highlights with little surface detail.",
+     "The shield's wooden face has lost much of its painted grain and shading."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a convincing single shield and richer painted material detail. B's overlapping shields seriously undermine an otherwise appealing and immediately readable character."
+   }
+  ]
+ }
+}

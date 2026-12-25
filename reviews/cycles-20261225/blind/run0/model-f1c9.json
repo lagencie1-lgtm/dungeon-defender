@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lower front opening exposes a conspicuous green gap between the cheek plates.",
+     "The white forehead gem loses its internal detail in the bright highlight.",
+     "The red cloth around the base forms an uneven, flattened lip."
+    ],
+    "faults_B": [
+     "The first side view has tangled, broken-looking gold bands and muddy brown patches across the helmet.",
+     "The rear lower panel has an irregular red and dark brown blotch and a stray white streak.",
+     "The plume hangs crookedly across the back, with ragged, lumpy feather ends."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much cleaner armour contours, a stronger plume silhouette and more consistent painted detailing around the entire helmet."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The bright white bowstring has harsh, slightly jagged edges.",
+     "The inner surfaces in the rightmost view have blurry yellow-green blotches."
+    ],
+    "faults_B": [
+     "Two separate parallel bowstrings are visible in both broadside views.",
+     "The outer white string extends past the binding wraps to the curled tips.",
+     "The overlapping strings form an unusually thick white stripe in the rightmost view."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a single convincing string attached at the bindings. B's doubled string is an obvious construction fault that distracts from the otherwise attractive painted bow."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade has an intensely white central streak with an abrupt rounded end above the guard.",
+     "The blade looks unusually thick and blunt in both side views.",
+     "The thorny wrapping around the grip has uneven, loosely protruding ends."
+    ],
+    "faults_B": [
+     "Long white rectangular strips protrude beyond both blade edges in the front and back views.",
+     "The side views show stark white bars with square ends across the blade surface.",
+     "The blade looks unusually thick and blunt in both side views."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves a coherent blade outline. B has conspicuous rectangular white strips that break the silhouette and obscure the painted metal from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The guard appears as a bulky stepped rectangular block in profile.",
+     "The central white jewel is almost featureless in the brightest areas.",
+     "The broad blade faces have very little painted surface detail."
+    ],
+    "faults_B": [
+     "The guard appears as a bulky stepped rectangular block in profile.",
+     "The central white jewel is almost featureless in the brightest areas.",
+     "The broad blade faces have very little painted surface detail."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean, immediately recognizable sword silhouette and a distinct blue grip. The cooler silver colouring in B makes little difference to the underlying forms or painted detail."
+   }
+  ]
+ }
+}

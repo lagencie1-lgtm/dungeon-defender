@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Orange light washes across the stone, roof, railings and barrels, flattening their material differences.",
+     "The rear wall has broad, softly shaded stone courses with very little painted variation.",
+     "The upper front window arch extends into a blank section of wall on its right."
+    ],
+    "faults_B": [
+     "The upper front window arch extends into a blank section of wall on its right.",
+     "The rear wall has a large, relatively featureless expanse of masonry.",
+     "Dark shading beneath the balcony forms a heavy, uneven band."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The dark dome, luminous lantern, pale masonry and distinct wooden details give B a much stronger visual hierarchy. The lighthouse reads immediately from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A large white-grey streak runs from the tip down the entire first side, interrupting the green surface.",
+     "The highlights on the forehead and upper back are blown out into broad white patches.",
+     "The opposite side has a long, pale vertical smear beneath the curled tip."
+    ],
+    "faults_B": [
+     "The first side has streaky, vertically stretched shading beneath the tip.",
+     "The back has a dark circular blemish and broad, muddy brush marks.",
+     "The dark green lower body blends into the grass at actual phone size."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the appealing expression and curled silhouette while avoiding A's conspicuous white side streak. Its uneven surface painting and weaker ground contrast still hold it back."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lower layered trim ends in uneven, exposed strips on both sides of the opening.",
+     "Several small white flecks and irregular edges interrupt the pale border.",
+     "The broad purple shell has soft, streaky shading between the crystals."
+    ],
+    "faults_B": [
+     "Much of the shell disappears in the fourth view, leaving large holes and apparently suspended crystal fragments.",
+     "Both profile views have abruptly sliced vertical edges with thin, disconnected scraps of geometry.",
+     "The central crystal and surrounding pale armour have blurry, melted transitions and irregular facets."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent armour shell, individually readable crystals and orderly layered trim. B is visibly broken from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The orange roof panels, wooden frame and ladder merge into similar warm tones at phone size.",
+     "The small gears and metal plates have soft, indistinct edges.",
+     "The bright right-hand foundation stones lose much of their surface detail."
+    ],
+    "faults_B": [
+     "The small gears and rivets crowd the narrow horizontal beam and become specks at phone size.",
+     "The right-hand foundation stones have harsh, nearly white highlights.",
+     "The roof patches have uneven, slightly smeared edges around their fasteners."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's darker roof edging, distinct metal fittings, lighter ladder and deeper recesses keep the tower's structure legible at gameplay distance. Both versions have an appealing, consistent silhouette."
+   }
+  ]
+ }
+}

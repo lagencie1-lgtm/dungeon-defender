@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front parapet has muddy purple blocks with poorly defined lower edges.",
+     "The wooden deck has broad, blurry streaks, especially in the side views.",
+     "The crystals on the corner posts are tiny and merge into the post caps."
+    ],
+    "faults_B": [
+     "The wooden deck still has soft, streaky grain in both side views.",
+     "The front parapet has an unusually dark recessed patch near its middle.",
+     "The corner crystals have indistinct, jagged outlines."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more distinct masonry, better defined post caps and clearer separation between the deck and railings."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing mark in the centre is a blurry orange smear with no clear shape.",
+     "The outer stone ring has uneven, chipped-looking edges and irregular gaps.",
+     "Several glowing cracks narrow abruptly or disappear between adjacent stones."
+    ],
+    "faults_B": [
+     "The central slab is a featureless pink disc with a cloudy patch across it.",
+     "The narrow red cracks disappear into the brown stone in several places.",
+     "The outer rim has a thin, uneven silhouette with little separation from the ground."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A immediately reads as a heated or magical stone platform. B loses that identity at phone size and resembles ordinary paving."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "From the front, the bolt head overlaps the central gold fittings and obscures the firing mechanism.",
+     "The rear crank and gear merge into a crowded cluster of gold and brown shapes.",
+     "The grass around the stone base breaks into tiny, noisy yellow-green flecks."
+    ],
+    "faults_B": [
+     "The reddish bow limbs blend into the wooden stock, particularly from the front.",
+     "The rear winding mechanism has little contrast against the timber behind it.",
+     "The bright yellow highlights around the stone base wash out some of the individual blocks."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A separates the steel bow, timber frame and gold hardware more convincingly. Its crossbow silhouette remains easier to recognise beside the hero at actual play size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The pale centre has a soft, cloudy surface with no distinct focal detail.",
+     "The crystals along the near rim merge into irregular blue-purple blobs.",
+     "The stone rings are very similar in brightness, flattening the platform."
+    ],
+    "faults_B": [
+     "The blue central diamond has blurry edges and a smeared glow.",
+     "Several crystal clusters appear attached to the vertical outside edge of the platform.",
+     "The dark joints between the stones vary noticeably in width."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a clear magical centre, stronger separation between the stone rings and more recognisable crystal silhouettes. Its purpose reads much faster at small size."
+   }
+  ]
+ }
+}

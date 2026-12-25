@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both shoulder plates are flattened, jagged and almost black across the front, with very little readable decoration.",
+     "The outer forearm is a large, blurry olive rectangle in profile, visibly less detailed than the front.",
+     "The raised boot rims are oversized and uneven, with conspicuous gaps around the shins."
+    ],
+    "faults_B": [
+     "The shoulder plates are disproportionately bulky, crowding the hood and obscuring the upper arms.",
+     "The sword guard is a muddy cluster of brown and gold shapes with an indistinct outline.",
+     "The dense overlapping vines and gold trim on the legs become visually noisy at small size."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has clean, rounded shoulder armour, more consistent painting around the limbs and stronger separation between the green panels and gold edging. A's dark, collapsed shoulders substantially weaken the silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The circular chest ornament has a pale, indistinct centre that blends into the surrounding chainmail.",
+     "The outer forearm has a broad streaky orange patch beside the flame decoration.",
+     "The sword guard has chunky, irregular brown projections with poorly defined edges."
+    ],
+    "faults_B": [
+     "A large section of the helmet is missing in profile, exposing the side of the head beneath the crest.",
+     "Both shoulder plates appear crushed into dark, jagged overlapping slabs with broken gold edging.",
+     "The knee armour has doubled, intersecting rims and partially buried emblems, especially on the viewer's left."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a red, plumed knight from every angle. Its continuous helmet, rounded pauldrons and clearly separated greaves give it a much stronger silhouette. B has conspicuous missing and overlapping armour."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A long, uneven opening down the blade exposes the green background from both front and back.",
+     "The blade faces have patchy grey and beige streaks, especially along the right bevel.",
+     "The guard and pommel look lumpy and poorly defined from the sides."
+    ],
+    "faults_B": [
+     "The central white glow washes out much of the blade's inner detail.",
+     "The outer blade bevels have uneven, mottled grey patches.",
+     "The guard and pommel look lumpy and poorly defined from the sides."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads immediately as a solid enchanted sword. The conspicuous strip of visible background in A makes the blade look incomplete."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The yellow glow spreads unevenly across the blade and obscures the lower end of the recessed channel.",
+     "The narrow blade sides have broad, flat peach-coloured patches.",
+     "The hanging lantern loses its separation from the grip in the rightmost view."
+    ],
+    "faults_B": [
+     "The luminous channel has a slightly uneven outline near its lower tip.",
+     "The narrow blade sides have broad, flat peach-coloured patches.",
+     "The hanging lantern loses its separation from the grip in the rightmost view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's more contained glow preserves the shape of the recessed channel and leaves a clearer separation between the blade and guard. Both have an appealing silhouette and distinctive lantern."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The broad white glow obscures the sides and lower boundary of the blade recess.",
+     "The blade's upper bevels have irregular grey patches and jagged shading.",
+     "The back of the grip has much less distinct wrapping than the front."
+    ],
+    "faults_B": [
+     "The centre of the blade is blown out to featureless white.",
+     "The blade's upper bevels have irregular grey patches and jagged shading.",
+     "The back of the grip has much less distinct wrapping than the front."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's slightly narrower glow makes the pointed ends of the recess more legible. The difference is small, and both swords have the same strong silhouette and uneven surface finish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The circular jewels are featureless white spots with bright halos that obscure their gold settings.",
+     "The band has broad, blurry orange and brown patches, especially in the rightmost view.",
+     "The lower gold rim varies noticeably in thickness and becomes indistinct along the sides."
+    ],
+    "faults_B": [
+     "The circular jewels are featureless white spots with bright halos that obscure their gold settings.",
+     "The band has broad, blurry orange and brown patches, especially in the rightmost view.",
+     "The lower gold rim varies noticeably in thickness and becomes indistinct along the sides."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an instantly recognisable crown silhouette, but the glaring jewels and soft, uneven band painting dominate both versions. There is no meaningful difference in visual quality."
+   }
+  ]
+ }
+}

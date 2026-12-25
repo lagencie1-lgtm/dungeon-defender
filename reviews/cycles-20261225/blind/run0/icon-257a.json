@@ -1,0 +1,68 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner's heavy dark outline makes it look pasted over the cannon.",
+     "The banner rail has no visible support at its right end."
+    ],
+    "faults_B": [
+     "The silver finial overlaps the cannon muzzle.",
+     "The small tassels and post fittings become indistinct specks at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's wooden post gives the banner a convincing attachment, and its painted metalwork fits the cannon better. A has a slightly cleaner phone silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark legs and curled tail blend together at phone size.",
+     "The small gold claws and floating sparkles break into scattered bright dots at phone size."
+    ],
+    "faults_B": [
+     "The dark legs and curled tail blend together at phone size.",
+     "The small gold claws and floating sparkles break into scattered bright dots at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an expressive face, strong wing silhouette and polished scale painting. The slight size difference does little to change readability."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The pale upper-left facets merge into a broad white highlight at phone size.",
+     "The pink central facets lose definition at phone size."
+    ],
+    "faults_B": [
+     "The pale upper-left facets merge into a broad white highlight at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B fills more of the phone icon and retains slightly clearer crystalline facets while preserving the attractive egg silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The brown right face of the pedestal blends into the background at phone size."
+    ],
+    "faults_B": [
+     "The brown right face of the pedestal blends into the background at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean tapered silhouette, crisp gold framing and an immediately recognizable electrified orb. The minor positioning difference has no meaningful effect on the phone icon."
+   }
+  ]
+ }
+}

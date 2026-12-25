@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The back of the leather pouch is almost featureless compared with the stitched front.",
+     "The left side has a broad, smeared orange highlight beneath the brass rim.",
+     "The arrow feathers overlap into a narrow, indistinct cluster in both side views."
+    ],
+    "faults_B": [
+     "Several conspicuous pure white patches interrupt the feather painting in the front view.",
+     "The back of the leather pouch is almost featureless compared with the stitched front.",
+     "The left side has a broad, smeared orange highlight beneath the brass rim."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has cleaner, more consistently shaded feathers. The pouch and silhouette are otherwise nearly identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The blade has a nearly solid white central streak that obscures its surface detail.",
+     "The guard forms an awkward, bulky cluster of overlapping silver points in both side views.",
+     "The small purple markings near the base of the blade are faint and indistinct."
+    ],
+    "faults_B": [
+     "Broad cream-coloured highlights on the blade tip and left side wash out the painted facets.",
+     "The guard forms an awkward, bulky cluster of overlapping silver points in both side views.",
+     "The small purple markings near the base of the blade are faint and indistinct."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable fantasy sword silhouette and the same crowded guard. The differing blade highlights offer no decisive improvement in readability or finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Bright white highlights flatten the snow and obscure the wooden bow arms, especially from the front.",
+     "The front-facing bolt blends into the crossing bow pieces and snow.",
+     "At phone size the gifts, striped supports and decorations merge into a busy red-and-white mass."
+    ],
+    "faults_B": [
+     "The front-facing bolt is difficult to distinguish from the crossing bow pieces.",
+     "At phone size the gifts, striped supports and decorations compete with the weapon for attention.",
+     "The small hanging ornaments and icicles become indistinct specks at gameplay scale."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves more shadow beneath the snow and gives the wooden bow, supports and stone base clearer separation. The weapon remains easier to pick out at gameplay scale."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The backs of the flower heads have broad, soft patches with little painted petal detail.",
+     "The yellow-green stems, leaves and flower mouths blend together under the brightest lighting.",
+     "The rear barrel planks have little visible wood texture."
+    ],
+    "faults_B": [
+     "The dark olive flower mouths lose some definition against the shadowed petals, particularly from the right.",
+     "The smaller flower is almost completely concealed behind the large stem in the left-side view."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has deliberate brushwork following the petals, stems and wood grain across all four views. Stronger shadows separate the overlapping leaves and flower heads even at phone size."
+   }
+  ]
+ }
+}

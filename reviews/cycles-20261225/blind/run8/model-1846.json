@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade's side views have broad, washed-out white streaks with abrupt breaks in the shading.",
+     "The purple runes are faint and blurry, particularly on the back.",
+     "The grip wrapping becomes muddy and indistinct on the far-right side."
+    ],
+    "faults_B": [
+     "A bright white spot sits above the purple guard jewel and sticks out beside the blade in both side views.",
+     "The blade has a large bleached patch down the middle of the first side view.",
+     "The grip wrapping becomes muddy and indistinct on the far-right side."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the jewel and guard visually connected from every angle. B has stronger runes, but the displaced white glow is conspicuous and looks detached from the weapon."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The blade faces have soft, streaky shading along the central ridge.",
+     "The guard's central stud protrudes noticeably from both faces in the side view."
+    ],
+    "faults_B": [
+     "The guard's central stud is a flat, intensely yellow hexagon with its facets completely lost.",
+     "Bright yellow light spills beyond both sides of the guard in profile.",
+     "The blade faces have soft, streaky shading along the central ridge."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have an excellent small-screen silhouette. A's faceted stud looks more deliberately painted and preserves the guard's depth, while B's glow overwhelms that detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The first side view has a large smeared cream-white patch running down the crown.",
+     "The glowing star loses its inner shape and much of its gold border.",
+     "The back of the crown has broad blurry pink shading with little definition in the folds."
+    ],
+    "faults_B": [
+     "The first side view has a large smeared cream-white patch running down the crown.",
+     "The back of the crown has broad blurry pink shading with little definition in the folds.",
+     "The star projects as a thin pale sliver beyond the band in the side views."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's outlined star has a cleaner, more recognizable shape and sits more convincingly on the band. Both share the conspicuous smeared highlight on the crown."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The adjustment wheel has blurry, unevenly shaded grooves on both faces.",
+     "The snowflake's fine dark branches are partly obscured by a bright cyan center.",
+     "The blue grip's diagonal wrapping fades into broad horizontal bands in the side views."
+    ],
+    "faults_B": [
+     "A bright white-cyan spot sits inside the wrench jaw and projects beyond the metal in the first side view.",
+     "The adjustment wheel has blurry, unevenly shaded grooves on both faces.",
+     "The blue grip's diagonal wrapping fades into broad horizontal bands in the side views."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the icy accent centered on the snowflake and the wrench opening clean. B's isolated glow looks misplaced, particularly in profile, and distracts from the otherwise strong silhouette."
+   }
+  ]
+ }
+}

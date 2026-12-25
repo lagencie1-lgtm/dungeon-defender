@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright yellow spot floats over the inner jaw and spills beyond its edge in the side views.",
+     "The broad outer faces of the jaws have soft, smeared pink-grey shading."
+    ],
+    "faults_B": [
+     "The broad outer faces of the jaws have soft, smeared pink-grey shading.",
+     "The glowing gear centres are blown out to solid white."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The light sits neatly inside the gear on both faces, leaving the wrench opening clean and immediately readable."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The raised vines and leaves on the back merge into the olive backing.",
+     "The hanging loop has a visibly angular, uneven inner edge.",
+     "The small lime-green clusters around the front vines look blurry and lumpy."
+    ],
+    "faults_B": [
+     "The centre gemstone has a large milky white patch that obscures its facets.",
+     "The silver rim and hanging loop have broad washed-out highlights and uneven edges.",
+     "The side view has a nearly featureless white strip along the frame."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The emerald centre, gold leaves and dark recesses establish a much stronger focal point at phone size. B loses much of the gemstone's definition."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The column shaft has conspicuous straight vertical colour bands across otherwise plain stone drums.",
+     "The moss on the column and fallen stone consists of blurry, rounded clumps.",
+     "The fallen stone has a largely blank, softly shaded circular end."
+    ],
+    "faults_B": [
+     "The moss on the column and fallen stone consists of blurry, rounded clumps.",
+     "The uppermost drum has an uneven, pinched edge beneath the moss.",
+     "The fallen stone has a largely blank, softly shaded circular end."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more varied stone shading and stronger depth around the joints and base. Both retain the same repetitive stacked silhouette and soft foliage."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bowstring blooms into a thick white stripe that obscures the grip and limb edges in the last view.",
+     "Several white limb highlights lose their surface detail."
+    ],
+    "faults_B": [
+     "Two separate parallel strings are visible across the bow opening, one cyan and one white.",
+     "The cyan string passes through the curled tips and protrudes below the lower tip.",
+     "A large pale paddle-shaped piece sticks out beside the grip in the narrow views and appears as a white lump on the string in profile."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent single string and a clean bow silhouette. B's doubled string, protruding glow and conspicuous central attachment make the construction look broken."
+   }
+  ]
+ }
+}

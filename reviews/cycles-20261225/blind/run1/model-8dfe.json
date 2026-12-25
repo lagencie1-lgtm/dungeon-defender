@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The heel and inner side have muddy olive patches with little defined texture.",
+     "The gold leaf ornament on the toe looks cramped and partially buried in the trim.",
+     "The thorn vine ends abruptly on the inner side."
+    ],
+    "faults_B": [
+     "The heel and inner side have muddy olive patches with little defined texture.",
+     "The gold leaf ornament on the toe looks cramped and partially buried in the trim.",
+     "The thorn vine ends abruptly on the inner side."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong boot silhouette and appealing woodland decoration, but the rear and inner side lack the front's painted definition. The differences are negligible at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The two cannon mouths have bright, cloudy yellow interiors that make them look like lamps.",
+     "The pale gold rims and stone foundation lose detail in bright highlights.",
+     "The rear red housing has faint, washed-out panel divisions and decoration."
+    ],
+    "faults_B": [
+     "The ornament directly above the two cannon mouths has a conspicuous irregular white patch.",
+     "The overlapping gold and red feathers beneath the barrels become visually congested."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's dark barrel openings make the twin cannons immediately recognizable in the phone view. Stronger shading also separates the rotating housing, gold fittings and glowing base."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Both front lenses have jagged, irregular grey patches around their reflections.",
+     "The backs of the lenses look like opaque brown plugs.",
+     "The strap has a conspicuous angular step where it narrows beside the lens housing."
+    ],
+    "faults_B": [
+     "Both lenses are blown out to nearly solid white, with little visible glass detail.",
+     "Bright angular white wedges protrude beyond the gold rims in both side views.",
+     "The backs of the lenses look like opaque brown plugs."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the lenses more convincingly contained within their frames. B's glaring white projections visibly break the side silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central jewel is an almost featureless white polygon.",
+     "A thin light diagonal sliver is visible inside the upper opening from the back.",
+     "The white front plate has uneven, slightly wavy edges along the gold rails."
+    ],
+    "faults_B": [
+     "The central jewel has a large flat white highlight and coarse grey facets.",
+     "An irregular light patch is visible inside the upper opening from the back.",
+     "The white front plate has uneven, slightly wavy edges along the gold rails."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have clean, substantial forms, readable sun emblems and convincing leather straps. B shows slightly more jewel definition, while A has sharper painted grain. Neither has a meaningful overall advantage."
+   }
+  ]
+ }
+}

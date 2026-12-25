@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front lantern is blown out to white, obscuring its internal detail.",
+     "The front plate has broad, uneven diagonal patches of paint.",
+     "The side views show a boxy lantern housing with a flat, poorly defined underside."
+    ],
+    "faults_B": [
+     "The front lantern's bright centre obscures much of its internal detail.",
+     "The front plate has broad, uneven diagonal patches of paint.",
+     "The side views show a boxy lantern housing with a flat, poorly defined underside."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean, substantial silhouette and readable gold trim. The slight difference in lantern brightness barely affects readability."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The orb has conspicuous triangular facets with abrupt changes in shading.",
+     "The red ribbons become extremely thin and jagged in the front and back views.",
+     "In the rightmost view, the ribbons overlap into a stiff rectangular mass that obscures the shaft."
+    ],
+    "faults_B": [
+     "The orb is an almost featureless yellow disc, with its surface detail lost in the glow.",
+     "The red ribbons become extremely thin and jagged in the front and back views.",
+     "In the rightmost view, the ribbons overlap into a stiff rectangular mass that obscures the shaft."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B immediately reads as a magical staff at phone size. Its luminous orb separates strongly from the gold prongs, although the glow sacrifices surface detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front right sleeve is largely missing, leaving disconnected dark scraps beneath the shoulder plate.",
+     "Both side views expose large, ragged openings with thin floating strands and dark fragments above the belt.",
+     "The chest flame has a harsh, pixelated yellow edge against a dull medallion."
+    ],
+    "faults_B": [
+     "The front right sleeve is largely missing, with a detached dark patch below the shoulder.",
+     "Both side views expose large, ragged openings with dangling strips and dark fragments above the belt.",
+     "The glowing chest medallion washes out the flame's inner contours."
+    ],
+    "A": 4,
+    "B": 5,
+    "better": "B",
+    "clearly": false,
+    "why": "B's chest emblem looks more integrated and magical. Both versions have severe missing sleeve geometry that overwhelms the otherwise attractive painted armour."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Both armholes have ragged outer edges with dangling blue and silver fragments.",
+     "The lower chain links are oversized, uneven and fused into a lumpy hem.",
+     "The chest gem has conspicuous flat polygonal patches and a nearly white upper edge."
+    ],
+    "faults_B": [
+     "Both armholes have ragged outer edges with dangling blue and silver fragments.",
+     "The lower chain links are oversized, uneven and fused into a lumpy hem.",
+     "The chest medallion has a cloudy, indistinct centre that blends into its silver surround."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's distinct cyan gemstone gives the chest a recognizable focal point at phone size. B's medallion looks empty. Both suffer from visibly broken armhole edges."
+   }
+  ]
+ }
+}

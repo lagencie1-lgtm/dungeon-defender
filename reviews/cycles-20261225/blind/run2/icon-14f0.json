@@ -1,0 +1,71 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The small blue banner loses its diamond's faceted shape at phone size.",
+     "The left tassel overlaps the icy ledge and blends into it."
+    ],
+    "faults_B": [
+     "The enlarged banner pole obscures the right edge of the stone base.",
+     "The left tassel merges with the icicles behind it."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The larger banner and brighter, more legible diamond improve recognition at phone size while the crystal remains dominant."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The archer's face and bow become difficult to distinguish at phone size.",
+     "The small banner diamond loses definition at phone size."
+    ],
+    "faults_B": [
+     "The banner pole covers part of the tower's right support and stone footing.",
+     "The archer's bow is barely distinguishable at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The larger blue banner reads more distinctly against the warm timber, although its overlap makes the tower silhouette slightly less clean."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The two smaller banner diamonds shrink into indistinct white specks at phone size.",
+     "The dark right face of the pedestal has little separation from the background."
+    ],
+    "faults_B": [
+     "The enlarged banner competes with the narrow tower for visual prominence.",
+     "The dark right face of the pedestal has little separation from the background."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The three-diamond emblem is easier to distinguish at phone size, and the gap between the pole and tower keeps both silhouettes readable."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The two smaller banner diamonds become tiny white flecks at phone size.",
+     "The left tassel overlaps the icy ledge."
+    ],
+    "faults_B": [
+     "The banner pole obscures the right corner of the stone base.",
+     "The left tassel blends into the pale icicles."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "The larger purple banner makes the three-diamond emblem substantially clearer at phone size, with strong separation from the pale crystal."
+   }
+  ]
+ }
+}

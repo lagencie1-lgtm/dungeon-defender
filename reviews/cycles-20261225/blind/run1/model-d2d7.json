@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front of the pearl has a conspicuous jagged white highlight.",
+     "The gold claws have blunt, uneven edges where they overlap the pearl.",
+     "The wood grain becomes blurry and indistinct on the sides."
+    ],
+    "faults_B": [
+     "The central crystal is almost entirely blown out white, especially from both sides.",
+     "Large pale triangular facets across the crystal look unfinished against the painted gold.",
+     "The wood grain becomes blurry and indistinct on the sides."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A gives the pearl convincing rounded volume and keeps the gold setting distinct from every angle. B loses most of the crystal's surface detail in a flat white mass."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central orb is nearly solid white, with conspicuous pale triangular facets.",
+     "The rear purple spikes obscure almost the entire orb.",
+     "The silver collar beneath the crystals looks lumpy and indistinct from the sides."
+    ],
+    "faults_B": [
+     "The front of the orb has several ragged white patches across its grey shading.",
+     "The rear purple spikes obscure almost the entire orb.",
+     "The silver collar beneath the crystals looks lumpy and indistinct from the sides."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's shaded orb has more depth and sits more convincingly among the purple crystals. Its broken highlights still detract from the finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The first side view has a large washed-out cream streak running down the crown.",
+     "The back of the crown has much less defined folds than the front.",
+     "The opposite side of the crown looks crumpled, with the hooked tip merging into the folds."
+    ],
+    "faults_B": [
+     "The first side view has a large washed-out cream streak running down the crown.",
+     "The back of the crown has much less defined folds than the front.",
+     "The opposite side of the crown looks crumpled, with the hooked tip merging into the folds."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing, instantly recognisable wizard-hat silhouette and a strong gold band. The uneven crown shading and weaker side views are equally apparent in both."
+   }
+  ]
+ }
+}

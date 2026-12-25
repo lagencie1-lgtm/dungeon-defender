@@ -343,6 +343,9 @@ local MODEL_MUZZLE = { Ranger = Vector3.new(0, 8.25, -2.8), FlameCannon = Vector
 -- Mark: where the tower mastery banner stands on this look (Config.TowerMastery), its feet relative to the tower's spot:
 -- measured clear of the look for both banners (art/blender/mastery_clip.py, reviews/mastery/clip_*.json: nothing above
 -- the spike crosses the look). Y above 0 is on the look's footing; -0.2 is on the ground beside it, the spike sunk in.
+-- Foot: the look's own stone foot, x and z off the middle of its box, y how wide the plinth under it may be (measured
+-- 2026-12-25): the hives and the first lantern hang out to one side, so their foot is up to 2 studs off the spot and
+-- the plinth showed beside it; a few level 1 feet are narrower than the plinth's 4.2 studs.
 local LEVEL_LOOKS = {
 	-- (2026-12-08, Lemp "upload": every level look except Ballista 3 and the Barricade is now the Tripo model that won the
 	-- blind judge, art/tripo/<name>/game/final.fbx from art/tripo/tower_game.py, at the same height as the kit look it
@@ -408,7 +411,7 @@ local LEVEL_LOOKS = {
 	-- heights from their briefs in art/tripo/items.py). Light: the lantern glass, where its PointLight shines (level 1's
 	-- lantern hangs off the arm, measured from the model's geometry; levels 2 and 3 carry it on top of the post)
 	HexLantern = {
-		{ Name = "tower_lantern_l1", Height = 6.00, Mark = Vector3.new(-3.77, -0.20, 0.45), Muzzle = Vector3.new(1.50, 2.60, 0.00), Light = Vector3.new(1.50, 2.60, 0.00) },
+		{ Name = "tower_lantern_l1", Height = 6.00, Foot = Vector3.new(-0.85, 2.50, 0.00), Mark = Vector3.new(-3.77, -0.20, 0.45), Muzzle = Vector3.new(1.50, 2.60, 0.00), Light = Vector3.new(1.50, 2.60, 0.00) },
 		{ Name = "tower_lantern_l2", Height = 8.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 5.80, 0.00), Light = Vector3.new(0.00, 5.80, 0.00) },
 		{ Name = "tower_lantern_l3", Height = 10.00, Mark = Vector3.new(-4.37, -0.20, 0.52), Muzzle = Vector3.new(0.00, 7.40, 0.00), Light = Vector3.new(0.00, 7.40, 0.00) },
 	},
@@ -437,7 +440,7 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_catapult_l3", Height = 8.58, Mark = Vector3.new(-5.64, -0.20, 0.67), Muzzle = Vector3.new(-3.62, 8.14, 0.04) },   -- (the trebuchet's sling cup, out to the side)
 	},
 	VenomBloom = {
-		{ Name = "tower_bloom_l1", Height = 6.50, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 5.07, -1.17) },
+		{ Name = "tower_bloom_l1", Height = 6.50, Foot = Vector3.new(0.00, 3.55, 0.00), Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 5.10, -1.80), Yaw = 180 },   -- (2026-12-25: this model's flower looks backwards, levels 2 and 3 look to the front)
 		{ Name = "tower_bloom_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.48, 7.67, -1.04) },
 		{ Name = "tower_bloom_l3", Height = 11.05, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.78, 10.27, 0.13) },   -- (the open middle bulb)
 	},
@@ -458,34 +461,35 @@ local LEVEL_LOOKS = {
 	-- wide). The totem's gust starts at its foot, so its Muzzle is only where labels sit. The hive's Muzzle is a
 	-- hive's entrance hole, where the stings leave (level 1 and 2: the big hanging hive; level 3: the front hive).
 	GaleTotem = {
-		{ Name = "tower_gale_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 6.44, 0.00) },
-		{ Name = "tower_gale_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.60, 0.00) },
+		{ Name = "tower_gale_l1", Height = 7.15, Foot = Vector3.new(0.00, 3.45, 0.00), Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 6.44, 0.00) },
+		{ Name = "tower_gale_l2", Height = 8.45, Foot = Vector3.new(-0.15, 3.80, 0.00), Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.60, 0.00) },
 		{ Name = "tower_gale_l3", Height = 10.40, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 9.36, 0.00) },
 	},
 	HornetHive = {
-		{ Name = "tower_hive_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-1.00, 3.30, -1.70) },
-		{ Name = "tower_hive_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-0.50, 3.90, -1.35) },
-		{ Name = "tower_hive_l3", Height = 9.40, Mark = Vector3.new(-5.20, -0.20, 0.62), Muzzle = Vector3.new(-0.30, 4.40, -1.90) },
+		{ Name = "tower_hive_l1", Height = 7.15, Foot = Vector3.new(0.98, 2.95, 0.12), Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-1.00, 3.30, -1.70) },
+		{ Name = "tower_hive_l2", Height = 8.45, Foot = Vector3.new(2.02, 3.20, 0.00), Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(-0.50, 3.90, -1.35) },
+		{ Name = "tower_hive_l3", Height = 9.40, Foot = Vector3.new(1.99, 3.75, 0.09), Mark = Vector3.new(-5.20, -0.20, 0.62), Muzzle = Vector3.new(-0.30, 4.40, -1.90) },
 	},
 	-- the Guard Post's Tripo looks (3.6 to 5.6 studs wide); its guards are their own model (guardFigure)
 	GuardPost = {
-		{ Name = "tower_guard_l1", Height = 7.15, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 6.44, 0.00) },
+		{ Name = "tower_guard_l1", Height = 7.15, Foot = Vector3.new(0.07, 3.20, 0.00), Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 6.44, 0.00) },
 		{ Name = "tower_guard_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 7.60, 0.00) },
 		{ Name = "tower_guard_l3", Height = 10.40, Mark = Vector3.new(-4.65, -0.20, 0.56), Muzzle = Vector3.new(0.00, 9.36, 0.00) },
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
-	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
+	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees); SkinYaw turns only its skins and units
+	-- (2026-12-25: those were built with the spikes on the player's side)
 	Barricade = {
 		{ Name = "tower_barricade_l1", Height = 4.65, Muzzle = Vector3.new(0, 3, 0) },
-		{ Name = "tower_barricade_l2", Height = 6.23, Muzzle = Vector3.new(0, 4, 0) },
-		{ Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
+		{ Name = "tower_barricade_l2", Height = 6.23, Muzzle = Vector3.new(0, 4, 0), SkinYaw = 180 },
+		{ Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0), SkinYaw = 180 },
 	},
 }
 TowerService.LevelLooks = LEVEL_LOOKS
 -- level 3 looks of a branching defender, by branch
 local BRANCH_LOOKS = {
 	Barricade = {
-		Thornwall = { Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
+		Thornwall = { Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0), SkinYaw = 180 },
 		-- (2026-12-24: the root wall built again is lower; the looks made earlier keep their height)
 		Rootwall = { Name = "tower_barricade_root", Height = 7.65, Muzzle = Vector3.new(0, 4, 0), Heights = {
 			tower_barricade_root_frostfall = 9.50, tower_barricade_root_ancientrootwall = 9.50, tower_barricade_root_ironoakwall = 9.50 } },
@@ -555,6 +559,7 @@ local function masteryLookName(towerType, level, tier)
 	return nil
 end
 
+local PLINTH = 4.2         -- (studs across, inside every look's own round foot but those with a Foot entry)
 local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	local name, height = lookFor(towerType, level, branch)
 	local skinTheme -- the themed skin worn, when its model is in (its lookout has its own archer spots)
@@ -591,8 +596,9 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	look:ScaleTo(look:GetScale() * height / size.Y)
 	-- a path defender turns to span the path (`at` carries its turn; the others stand as built)
 	local entry = levelEntry(towerType, level, branch)
-	local turn = at.Rotation * CFrame.Angles(0, math.rad(entry and entry.Yaw or 0), 0)
-	if Config.Towers[towerType].OnPath then
+	local yaw = entry and ((entry.Yaw or 0) + (name ~= entry.Name and entry.SkinYaw or 0)) or 0
+	local turn = at.Rotation * CFrame.Angles(0, math.rad(yaw), 0)
+	if Config.Towers[towerType].OnPath or yaw ~= 0 then
 		local pivot = look:GetPivot()
 		look:PivotTo(CFrame.new(pivot.Position) * turn * pivot.Rotation)
 	end
@@ -628,8 +634,15 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	-- the stone plinth keeps upgrades, labels and effects working; on a gentle slope it reaches down to the
 	-- lowest ground under the footprint (drop studs below the stand), so no edge ever floats
 	drop = drop or 0
+	local foot = entry and entry.Foot or Vector3.new(0, PLINTH, 0)
 	if model:FindFirstChild("Base") then
-		return true -- an upgrade swaps only the look; the plinth stays
+		-- an upgrade swaps only the look; the plinth stays, under the new look's foot
+		local plinth = model:FindFirstChild("Plinth")
+		if plinth then
+			plinth.Size = Vector3.new(plinth.Size.X, foot.Y, foot.Y)
+			plinth.CFrame = CFrame.new(at.X + foot.X, plinth.Position.Y, at.Z + foot.Z) * plinth.CFrame.Rotation
+		end
+		return true
 	end
 	if Config.Towers[towerType].OnPath then
 		-- on the path it stands on the road itself: an invisible base keeps labels and selection working
@@ -645,8 +658,8 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	-- round feet of Ballista 1, Flame Cannon 1 and Storm Obelisk 1. (A Cylinder's length runs along X.)
 	newPart(model, { Name = "Base", Size = Vector3.new(5, 0.55 + drop, 5), CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0),
 		Transparency = 1, CanCollide = false })
-	newPart(model, { Name = "Plinth", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.55 + drop, 4.2, 4.2),
-		CFrame = at * CFrame.new(0, (0.55 - drop) / 2, 0) * CFrame.Angles(0, 0, math.pi / 2), Material = Enum.Material.Slate,
+	newPart(model, { Name = "Plinth", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.55 + drop, foot.Y, foot.Y),
+		CFrame = at * CFrame.new(foot.X, (0.55 - drop) / 2, foot.Z) * CFrame.Angles(0, 0, math.pi / 2), Material = Enum.Material.Slate,
 		Color = Color3.fromRGB(81, 74, 66), CanCollide = false, CanQuery = false })
 	return true
 end

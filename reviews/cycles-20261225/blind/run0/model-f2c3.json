@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The metal patches on the front rim and side planks look like muddy brown stains.",
+     "The white highlights wash out several crystal facets, especially at the top.",
+     "The lower wooden panels and exposed gears have soft, uneven edges."
+    ],
+    "faults_B": [
+     "The overlapping crystal blades merge into a single blue mass in both side views.",
+     "The lower edges of the exposed gears disappear into the base rim.",
+     "The rear banner has a blurry, uneven colour transition."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the metal fittings, wooden body and crystal facets more convincingly. The tower retains a stronger focal point at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front emblem has two nearly featureless white strips with blown-out highlights.",
+     "The large rear leather panels have very little painted definition.",
+     "The edges of the two rear straps are rough and uneven."
+    ],
+    "faults_B": [
+     "The front emblem has two flat white strips with little internal detail.",
+     "The large rear leather panels have very little painted definition.",
+     "The edges of the two rear straps are rough and uneven."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "The silhouette, fittings and surface detail are effectively identical. The slight difference in brightness does little to change readability or finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The mail links around the shoulders and sleeve sides bunch together into irregular, melted shapes.",
+     "The rear links are broader, softer and less individually defined than those on the front.",
+     "The chest jewel has a large washed-out white centre."
+    ],
+    "faults_B": [
+     "The chest jewel sits left of the collar and belt buckle in the front view and protrudes conspicuously in profile.",
+     "The mail links around the sleeve sides are stretched and tangled.",
+     "The chest jewel is almost entirely featureless white."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more balanced chest ornament and a cleaner relationship between the collar, jewel and buckle. B's displaced jewel makes the torso look crooked."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The helmet, sword and shield rim share a dull reddish finish that blends into the leather equipment.",
+     "The helmet dome has cloudy, smeared patches and an abrupt dark hole on the sword side.",
+     "The rear shoulder strap fades into the green cape halfway across the back."
+    ],
+    "faults_B": [
+     "The helmet has a conspicuous dark, ragged hole near the upper side.",
+     "The fingers of the hanging hand merge into thick, rounded lumps in profile.",
+     "The back of the cape has broad, softly shaded areas with little fabric definition."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the sword, helmet, shield, bones and leather immediately distinguishable. The stronger eye glow and bright blade remain readable beside the hero at phone size."
+   }
+  ]
+ }
+}

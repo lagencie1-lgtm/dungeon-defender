@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bright yellow-green leaves across the back compete with the face for attention.",
+     "The whiskers break into thin, jagged strands in both side views.",
+     "At phone size the face and leaf detail merge into a small orange-green patch."
+    ],
+    "faults_B": [
+     "The pale yellow leaves blend into the cream fur on the back and sides.",
+     "The highlights on the tail tip and rear of the head wash out some fur detail.",
+     "At phone size the face and flower are difficult to distinguish."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A has stronger separation between the leafy mantle and striped fur, especially from behind. Both have an appealing kitten silhouette and expressive face."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Most of the shell is missing in three views, leaving disconnected strips and floating fragments.",
+     "The remaining surfaces are dark brown with almost no readable painted detail.",
+     "The lower plates terminate in exposed straight cuts and large open gaps."
+    ],
+    "faults_B": [
+     "The gold edging ends in small dangling rectangular pieces at the open ends of the shell.",
+     "The broad red upper surface has soft, indistinct patches of shading compared with the crisp gold trim."
+    ],
+    "A": 1,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B presents a coherent red-and-gold armour piece with a readable crest and layered plates. A is severely fragmented and barely identifiable."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Both armholes have ragged, broken-looking strips hanging beneath the shoulder plates.",
+     "The chain links around the lower hem fuse into irregular, oversized loops.",
+     "The large front medallion has a flat, nearly featureless centre."
+    ],
+    "faults_B": [
+     "Both armholes have ragged, broken-looking strips hanging beneath the shoulder plates.",
+     "The lower chain links merge into uneven lumps, particularly across the back.",
+     "The front medallion has a cloudy, indistinct centre."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognisable armoured torso and strong blue belt, but the damaged-looking armhole edges and tangled chain forms remain equally distracting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The raised green decoration on the left side forms an indistinct, lumpy streak.",
+     "The fabric on the opposite side has broad, blurry shading with little defined fold detail.",
+     "The gold leaf ornaments and mustard-green cloth have weak tonal separation."
+    ],
+    "faults_B": [
+     "The raised green decoration on the left side forms an indistinct, lumpy streak.",
+     "The fabric on the opposite side has broad, blurry shading with little defined fold detail.",
+     "The gold leaf ornaments and mustard-green cloth have weak tonal separation."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean hood silhouette, a well-defined opening and readable rear ornamentation. B's brighter forehead gem makes little difference to the overall quality."
+   }
+  ]
+ }
+}

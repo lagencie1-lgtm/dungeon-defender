@@ -121,6 +121,18 @@ local function buildStage(mapId)
 		f.Parent = stage
 	end
 end
+-- (cycle 20: the judge saw flat white stones) the glowing part of a hero's piece in the colour HeroService gives it
+local function stoneColor(name)
+	if not string.find(name, "gear_", 1, true) then
+		return nil
+	end
+	for _, set in require(ReplicatedStorage.Shared.GearLooks).Sets do
+		if string.find(name, "_" .. string.lower(set.Id), 1, true) then
+			return set.Color
+		end
+	end
+	return Config.Swords[1].Color
+end
 local function put(name, at, yaw, height)
 	local m = plainModel(name):Clone()
 	local _, size = m:GetBoundingBox()
@@ -135,10 +147,16 @@ local function put(name, at, yaw, height)
 	local box, s = m:GetBoundingBox()
 	local feet = CFrame.new(box.Position - Vector3.new(0, s.Y / 2, 0))
 	m:PivotTo(CFrame.new(at) * CFrame.Angles(0, yaw, 0) * feet:Inverse() * m:GetPivot())
+	local shine = stoneColor(name)
 	for _, p in m:GetDescendants() do
 		if p:IsA("BasePart") then
 			p.Anchored = true
 			p.CanCollide = false
+			if shine and p.Name == "c_255_255_255" then
+				p.Color = shine
+				p.Material = ReplicatedStorage:GetAttribute("GalleryLive") and Enum.Material.Neon
+					or require(ReplicatedStorage.Shared.GearLooks).StoneMaterial(name, p.Size)
+			end
 		end
 	end
 	return m, s
@@ -253,25 +271,35 @@ if trials then
 		local m
 		if t.mesh then
 			m = Instance.new("Model")
-			local p = Instance.new("Part")
-			p.Name = "Body"
-			p.Size = Vector3.new(t.size[1], t.size[2], t.size[3])
-			p.Color = Color3.new(1, 1, 1)
-			p.Material = Enum.Material.SmoothPlastic
-			p.Anchored = true
-			p.Parent = m
-			local mesh = Instance.new("SpecialMesh")
-			mesh.Name = "TrialMesh"
-			mesh.MeshType = Enum.MeshType.FileMesh
-			mesh.MeshId = t.mesh
-			mesh.TextureId = t.texture
-			mesh:SetAttribute("Raw", p.Size)
-			mesh.Parent = p
+			local function piece(name, id, size, at, paint)
+				local p = Instance.new("Part")
+				p.Name = name
+				p.Size = Vector3.new(size[1], size[2], size[3])
+				p.Color = Color3.new(1, 1, 1)
+				p.Material = Enum.Material.Fabric   -- (as ArtService makes every painted part)
+				p.Anchored = true
+				p.CFrame = CFrame.new(Vector3.new(at and at[1] or 0, at and at[2] or 0, at and at[3] or 0))
+				p.Parent = m
+				local mesh = Instance.new("SpecialMesh")
+				mesh.Name = "TrialMesh"
+				mesh.MeshType = Enum.MeshType.FileMesh
+				mesh.MeshId = id
+				mesh.TextureId = paint
+				mesh:SetAttribute("Raw", p.Size)
+				mesh.Parent = p
+			end
+			piece("Body", t.mesh, t.size, t.at, t.texture)
+			if t.glow then   -- (the glowing part is a part of its own, as in an uploaded model)
+				piece("c_255_255_255", t.glow, t.glowsize, t.glowat, "")
+			end
 		else
 			m = live(t.like):Clone()
 			for _, p in m:GetDescendants() do
 				if p:IsA("MeshPart") and p.TextureID ~= "" then
-					p.TextureID = t.texture
+					p.TextureID = t.texture or p.TextureID
+					if t.material then   -- (the same model with another surface: how much the sun shines on it)
+						p.Material = Enum.Material[t.material]
+					end
 				end
 			end
 		end
@@ -383,6 +411,18 @@ if string.find(parts, "sets") then
 			local h = player.Character:FindFirstChild(side .. "Hand")
 			local g = h and h:FindFirstChild(side .. "GripAttachment")
 			log("HAND", side, h and h.Size, g and g.Position, h and h:IsA("MeshPart") and h.MeshId)
+		end
+		-- (every worn piece and body part where it really sits, for art/blender/dress.py: the hero put together in Blender)
+		local root = player.Character:FindFirstChild("HumanoidRootPart")
+		for _, p in player.Character:GetDescendants() do
+			if root and p:IsA("BasePart") and p.Transparency < 1 or root and p:IsA("BasePart") and p:GetAttribute("ArmourHidden") then
+				local r = root.CFrame:ToObjectSpace(p.CFrame)
+				local n = {}
+				for i, v in { p.Size.X, p.Size.Y, p.Size.Z, r:GetComponents() } do
+					n[i] = string.format("%.4f", v)
+				end
+				log("WORN", id, p:GetAttribute("Gear") or p.Name, table.concat(n, " "))
+			end
 		end
 		local mid = at + Vector3.new(0, 2.9, 0)
 		view(id, "wornfront", mid + Vector3.new(-3.2, 1.6, -7.4), mid, 45)

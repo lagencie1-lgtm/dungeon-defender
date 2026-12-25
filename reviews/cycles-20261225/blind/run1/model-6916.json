@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white stones on the guard are featureless bright polygons, especially in the side views.",
+     "The blade has cloudy, uneven streaks along its inner bevel."
+    ],
+    "faults_B": [
+     "The white stone sits on the blade above the guard and sticks out awkwardly in both side views.",
+     "The blade has cloudy, uneven streaks along its inner bevel."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The stone sits centrally on the gold guard in A and looks like part of the weapon. In B it looks misplaced on the blade."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front jewel is a blown-out white disc with almost no visible facets.",
+     "The chain links along the lower side panels blur together into irregular lumps.",
+     "The upper rim is uneven and pinched near the side corners."
+    ],
+    "faults_B": [
+     "The chain links along the lower side panels blur together into irregular lumps.",
+     "The upper rim is uneven and pinched near the side corners.",
+     "The broad brown side bands have soft, indistinct shading around their edges."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a more dimensional front jewel and a slightly cleaner lower silhouette. Both share the same weaknesses in the chainmail and rim."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear banner has a conspicuous thin gold streak running down its left side outside the main border.",
+     "The lower gold diamonds are cut off at the base of both front pillars."
+    ],
+    "faults_B": [
+     "The rear banner is a flat, bright red rectangle with an abrupt bottom edge and no visible trim.",
+     "The front hammer emblem blends into the brightly lit banner.",
+     "The lower gold diamonds are cut off at the base of both front pillars."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has stronger separation between the emblem, banner and masonry. Its rear banner also looks substantially more finished."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bright molten areas on both fists merge the fingers into glowing masses.",
+     "The mouth is a nearly solid yellow strip with little internal definition."
+    ],
+    "faults_B": [
+     "The shoulders, chest and back have broad, blurry purple patches with little visible rock structure.",
+     "The molten bands around the forearms and lower legs have soft, smeared edges.",
+     "The glowing fists lose most of their finger separation."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's angular highlights and darker creases make the individual rocks legible from every angle. B retains the strong silhouette but loses much of the painted stone definition."
+   }
+  ]
+ }
+}

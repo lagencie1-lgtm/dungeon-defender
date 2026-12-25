@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front toe has a broad, blurry grey patch on its left half.",
+     "The rear cuff has a conspicuous notch in its upper rim.",
+     "The pink straps, ankle panels and sole blend together, especially at the heel."
+    ],
+    "faults_B": [
+     "The front jewel is a nearly solid white spot with little visible faceting.",
+     "The rear cuff has a conspicuous notch in its upper rim.",
+     "The pale toe and cuff highlights lose much of their surface detail."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has slightly clearer separation between the pale armour and the purple inset panels, making the overlapping straps easier to read."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white lump sits off-centre on the flat metal between the jaws and protrudes in the side views.",
+     "The outer jaw faces have broad, blurry patches of brown shading."
+    ],
+    "faults_B": [
+     "The gear centres are flat, glaring white circles on both faces.",
+     "The outer jaw faces have broad, blurry patches of brown shading."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the wrench jaws clean and places the bright accent precisely within the gear on both faces. A's misplaced lump looks detached from the design."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade's central groove is blown out into a solid white stripe on both broad faces.",
+     "The guard ends look swollen and lose their carved detail in the narrow side views."
+    ],
+    "faults_B": [
+     "The central blade inset has visible horizontal breaks in its shading, especially on the back.",
+     "The guard ends look swollen and lose their carved detail in the narrow side views."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B retains more definition inside the blade groove. Both have a strong sword silhouette and a clearly separated gold guard and leather grip."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Several isolated white flecks interrupt the toe trim and sole, particularly in the first side view.",
+     "The chainmail forms a dense, irregular tangle across the ankle.",
+     "The front toe plates meet in a deep, uneven central crease."
+    ],
+    "faults_B": [
+     "The front jewel is a featureless white polygon that protrudes conspicuously in the side views.",
+     "The chainmail forms a dense, irregular tangle across the ankle.",
+     "The front toe plates meet in a deep, uneven central crease."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "B has cleaner toe trim, but its glaring jewel loses the facets visible in A. Both suffer from the same cluttered ankle and awkward toe construction."
+   }
+  ]
+ }
+}

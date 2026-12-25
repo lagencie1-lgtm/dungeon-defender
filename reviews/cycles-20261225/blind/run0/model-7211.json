@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lightning bolt projects awkwardly beyond the stone face in the side views.",
+     "The rear lightning bolt overlaps a protruding purple rock facet.",
+     "The gold bands have uneven edges and swollen rivets."
+    ],
+    "faults_B": [
+     "The back has a large, blunt purple slab jutting out of the centre.",
+     "The front lightning bolt loses definition against the purple stone at phone size.",
+     "The side facing away from the lightning bolt has broad, indistinct purple patches."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The bold lightning emblem reads immediately at phone size and gives the tower a recognisable attack identity from both major directions."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Two separate bowstrings run between the tips, conspicuously visible from both broad sides.",
+     "The extra string passes through the inside of the upper wooden curl.",
+     "The two strings obscure the centre of the grip in the rightmost view."
+    ],
+    "faults_B": [
+     "The upper string attachment ends against a small, irregular gold projection.",
+     "The wood grain becomes soft and streaky along the upper limb in the second view."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a single taut string and a clean, unmistakable bow silhouette. A's doubled string looks like an obvious construction error."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear silver bands merge into a broad, poorly defined strip.",
+     "The back of the helmet is largely featureless, with soft pink shading.",
+     "The front diamond has a washed-out centre and an uneven grey outline."
+    ],
+    "faults_B": [
+     "The upper rear band has conspicuous rectangular patches of mismatched shading.",
+     "The rear diamond sits noticeably to the right of centre.",
+     "The lower rear shell has a broad, blurry magenta highlight."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the crystal facets, metal trim and helmet shell more convincingly. The face guard and crystal crown remain easier to distinguish at a glance."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The left side has long, smeared vertical streaks running down from the curl.",
+     "The opposite side has a dark crease and stretched green paint beneath the curl.",
+     "The lower body becomes difficult to distinguish from the grass at phone size."
+    ],
+    "faults_B": [
+     "A large white-grey vertical smear covers much of the left side from the curl to the base.",
+     "The upper back has an overexposed white patch that obscures the green shading.",
+     "The right side has several angular pale patches with rough edges."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves the appealing face and cohesive green body from more angles. B conveys a glossy jelly material better, but the large discoloured stripe on its side is distracting."
+   }
+  ]
+ }
+}

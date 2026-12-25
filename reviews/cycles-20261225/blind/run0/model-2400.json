@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both side views have a conspicuous dark vertical crease running down the middle.",
+     "The front clasp is a blown-out white spot, with white slivers projecting from the side views.",
+     "The lower front straps and thorn branches overlap into a busy knot of brown lines."
+    ],
+    "faults_B": [
+     "The lower front rim is uneven and buckled, especially at the left corner.",
+     "The gold straps merge into the gold leaves and olive backing, obscuring their separate shapes.",
+     "Both sides have a pronounced vertical seam and muddy, mottled patches around the straps."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner contours, much stronger separation between leather, foliage and metal, and a more convincing painted buckle. B loses considerable detail at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front jewel is an almost featureless white disc.",
+     "The toe has a broad, blurry grey-purple shadow with visible angular patches.",
+     "The white cuff and raised trim blend together across the upper front."
+    ],
+    "faults_B": [
+     "The toe has a muddy grey patch on its left half and an abrupt pink shadow across its base.",
+     "The upper cuff is overexposed along its top edge.",
+     "The rear ankle panel has soft, uneven shading and little painted definition."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have a strong, immediately recognizable boot silhouette. B narrowly wins because its front jewel retains a visible setting and its overlapping straps are easier to distinguish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central jewel is nearly solid white on both faces.",
+     "The narrow side of the wrench head has conspicuous horizontal bands and angular shading.",
+     "The upper left jaw has a pale, smeared-looking highlight."
+    ],
+    "faults_B": [
+     "The central jewel is a flat white polygon with almost no internal detail.",
+     "The side of the wrench head has obvious rectangular bands of orange and yellow.",
+     "The lower edge of the head meets the shaft with an abrupt squared-off transition in profile."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both read immediately as fantasy wrenches. A has slightly more convincing depth in the metal and a smoother transition from the head into the shaft."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The orb is almost completely blown out, with only a faint diagonal streak describing its surface.",
+     "The red ribbons become extremely thin, jagged strands in the third view.",
+     "In the last view the ribbons overlap the grip in a stiff rectangular mass."
+    ],
+    "faults_B": [
+     "The orb has visible horizontal shading bands beneath a broad diagonal grey streak.",
+     "The red ribbons look like thin, disconnected-looking lines in the third view.",
+     "The last view shows a blocky red strip obscuring much of the upper shaft and grip."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable staff silhouette and attractive gold framing, but the featureless orb and awkward ribbons dominate the same areas in both versions. B gains some orb shading at the cost of visible banding."
+   }
+  ]
+ }
+}

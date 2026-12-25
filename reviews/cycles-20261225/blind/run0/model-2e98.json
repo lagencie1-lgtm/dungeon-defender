@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The raised leaf on top has a jagged, uneven outline and a dark crease underneath.",
+     "The lower gold bands end abruptly at the open side.",
+     "The olive shell has faint scratchy streaks and a muddy lower half."
+    ],
+    "faults_B": [
+     "Large sections of the shell are missing, exposing a dark, hollow interior.",
+     "The gold trim breaks into thin floating strips around the opening.",
+     "The leaf and gold bands are stretched and blurred across the remaining side panel."
+    ],
+    "A": 7,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded armour silhouette and readable gold detailing. B looks like broken fragments from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white blade inset has a small crossed grey mark at its lower end in the front view.",
+     "The blade bevels have uneven, slightly mottled shading near the tip.",
+     "The gold guard has cramped, indistinct facets in both narrow side views."
+    ],
+    "faults_B": [
+     "The central white stripe is extremely bright and loses its internal detail.",
+     "The lower end of the stripe has an uneven, jagged edge.",
+     "The blade bevels have uneven, slightly mottled shading near the tip."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong sword silhouette, a distinctive winged guard and clear material separation. The different blade inset treatments have comparable minor flaws."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The small gears and rivets crowd together into specks at phone size.",
+     "The ladder's pale rungs blend into the bright stone foundation at the bottom.",
+     "The grass around the foundation has very bright, noisy yellow highlights."
+    ],
+    "faults_B": [
+     "The orange roof boards, wooden supports and ladder merge into similar warm tones at phone size.",
+     "The small gears and rivets become indistinct at phone size.",
+     "The upper roof panels have broad bright patches that obscure the wood grain."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both are appealing, complete towers with convincing painted construction details. A's darker roof, contrasting metal plates and lighter ladder make its individual structures easier to distinguish at gameplay size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The side shell has broad, soft diagonal streaks with little painted definition.",
+     "The silver lower trim has uneven, stepped edges near the corners.",
+     "The upper blue surface and crystal edges lose detail in very bright cyan highlights."
+    ],
+    "faults_B": [
+     "Both profile views have large vertical cutoffs through the upper armour.",
+     "The rear opening exposes broken overlapping blue surfaces and detached white slivers above the shell.",
+     "The middle silver forms are crushed together into a lumpy, smeared mass."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as ice-themed shoulder armour, with a clean dome, distinct crystals and a recognizable snowflake. B has severe gaps and distorted forms that destroy the silhouette."
+   }
+  ]
+ }
+}

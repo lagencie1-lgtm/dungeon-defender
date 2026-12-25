@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright white glare obscures much of the gauge face and its markings.",
+     "The broad rear leather panel is flat and lacks the painted detail of the front.",
+     "The shoulder straps have uneven, angular bends at the top."
+    ],
+    "faults_B": [
+     "A bright white spot obscures the centre of the gauge.",
+     "The rear leather panel has very little surface detail.",
+     "The shoulder straps have uneven, angular bends at the top."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves more of the coloured gauge markings, making the pack's distinctive feature easier to recognise. The remaining forms are closely matched."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing blade stripe washes out the central upper point of the gold sun ornament.",
+     "Bright yellow-white patches protrude from both sides of the blade above the guard in profile.",
+     "The luminous stripe has abrupt rectangular ends and an uneven bright spot near its base."
+    ],
+    "faults_B": [
+     "The centre of the blade is blown out to featureless white.",
+     "The guard and pommel look angular and roughly faceted in profile."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a complete, legible sun ornament and a cleaner blade profile. A's glow visibly interrupts the gold detailing and sticks out in the side views."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear gable shows a large open triangle with a thin, irregular vertical strand hanging from the ridge.",
+     "The rear horizontal beam has a ragged, streaky upper edge.",
+     "The roof tiles bunch together unevenly beneath the raised right end of the ridge."
+    ],
+    "faults_B": [
+     "Visible gaps between tiles near the middle of the side roof expose green and pale patches underneath.",
+     "The roof tiles and wooden side wall have broad, flat areas with little painted texture.",
+     "The open rear gable contains a thin, irregular strand descending from the ridge."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially richer painted shingles, timber and masonry, with stronger separation between overlapping forms. B's roof gaps and flat surfaces are conspicuous even at reduced size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A green glow spills outside the upper blade edge in the rightmost profile.",
+     "The luminous stripe ends abruptly in a flat horizontal cut below the tip.",
+     "The guard and pommel lose their defined decorative shapes in profile."
+    ],
+    "faults_B": [
+     "The bright white blade centre obscures much of the inner bevel.",
+     "The guard and pommel look lumpy and indistinct in profile."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's luminous inset follows the pointed recess more convincingly and has no stray green light outside the blade. The silhouettes and painted surfaces are otherwise very similar."
+   }
+  ]
+ }
+}

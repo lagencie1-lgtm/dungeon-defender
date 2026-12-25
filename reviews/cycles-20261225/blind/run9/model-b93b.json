@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The first side has a broad, stretched orange strip obscuring the ends of the straps.",
+     "The lower strap on the back disappears around the sides.",
+     "The opposite side has a largely blank red panel with angular shading patches."
+    ],
+    "faults_B": [
+     "The glowing diamond protrudes as a detached-looking yellow sliver on the opposite side.",
+     "The first side has a broad, stretched orange strip obscuring the strap ends.",
+     "The lower back strap disappears around the sides."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains the diamond's facets and avoids the conspicuous yellow sliver visible in B's side view. Both have uneven side detailing."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front jewel is blown out to a featureless white disc.",
+     "The chainmail forms a dense jumble of irregular grey fragments on both sides.",
+     "The front toe has a deep angular crease down its centre."
+    ],
+    "faults_B": [
+     "The chainmail forms a dense jumble of irregular grey fragments on both sides.",
+     "The pale trim blends into the chainmail, particularly around the heel.",
+     "The jewel projects as a bright white block in the opposite side view."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's warmer trim separates the blue armour, mail and sole more clearly at small size. B has a better-defined front jewel but weaker overall separation."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The first side has a ragged yellow-green growth that merges into the cloth folds.",
+     "The opposite side has a broad muddy patch with little definition.",
+     "A thin strip of green background shows through the bottom of the face opening."
+    ],
+    "faults_B": [
+     "The first side has a ragged yellow-green growth that merges into the cloth folds.",
+     "The opposite side has a broad muddy patch with little definition.",
+     "The forehead jewel looks flat and grey inside its gold setting."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a distinctive hood silhouette and attractive rear ornament. A's small green jewel gives the face opening a slightly clearer focal point."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The side straps terminate in separate rectangular tabs with a conspicuous gap between them.",
+     "The lower front plate has a slightly uneven, soft painted edge.",
+     "The front jewel has a bright angular highlight covering much of its surface."
+    ],
+    "faults_B": [
+     "The lower edges on both sides have conspicuous jagged triangular streaks.",
+     "The side straps and their rectangular ends look melted together and lack clear edges.",
+     "The rear buckle has irregular, smeared holes and a distorted tongue."
+    ],
+    "A": 9,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has crisp stitched borders, distinct leather straps and clearly painted hardware across the rotation. B loses much of that definition and has visibly ragged side panels."
+   }
+  ]
+ }
+}

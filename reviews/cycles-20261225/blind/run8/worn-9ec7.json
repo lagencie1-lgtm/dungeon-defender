@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The sword guard has a blurry, bulbous gold shape with poorly defined edges.",
+     "The sun emblems on the thighs look stretched and are set at different angles.",
+     "The rear forearm and shin straps have much softer painted detail than the front armour."
+    ],
+    "faults_B": [
+     "The shoulder plates have jagged open edges and conspicuous dark gaps beside the neck, especially from behind.",
+     "The tall boot cuffs overlap the knee plates unevenly, cutting through the sun emblem on the viewer's left.",
+     "The glowing arm and thigh jewels are blown out to flat white spots."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has complete, rounded shoulder armour and a much cleaner transition from knees to boots. B's broken shoulder silhouette and overlapping leg armour are visible even at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Both shoulders have dark, jagged slabs with pointed edges sticking out behind the hood.",
+     "The boot fronts have uneven, overlapping bands and blurry ornaments, especially on the viewer's left.",
+     "The sword guard has a smeared, rounded gold lump beside the blade."
+    ],
+    "faults_B": [
+     "The hood has broad, blurry streaks across the side and back.",
+     "The sword guard has a bulbous gold section with indistinct painted ridges.",
+     "The front boot panels have small green marks beside the jewels that are difficult to distinguish at phone size."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's rounded shoulder plates give the hero a strong, complete silhouette from every angle. The boots also have clearer layered panels and more deliberate strap detail. A's dark, fragmented shoulders look unfinished."
+   }
+  ]
+ }
+}

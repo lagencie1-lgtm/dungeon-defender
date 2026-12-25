@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear banner has a faint, misshapen blue emblem.",
+     "The pale crystal facets blend into the snow along the crown.",
+     "The side panels have broad, blurry beige patches with little surface definition."
+    ],
+    "faults_B": [
+     "The coloured bulbs and gold trim beneath the snow merge into a busy, uneven strip.",
+     "The small presents and foliage around the base become indistinct at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more distinct crystal facets, legible snowflakes on both banners and stronger separation between the ice, snow and supporting structure at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central stone is nearly featureless and blends into the surrounding ring.",
+     "The outer stone edges disappear against the similarly dark ground.",
+     "The glowing seams are thin and intermittently indistinct."
+    ],
+    "faults_B": [
+     "The central orange marking is blurry and becomes an indistinct streak from either side.",
+     "The shaded outer rim blends into the ground."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's illuminated centre and more continuous glowing seams make the circular structure much easier to recognize as a magical floor feature."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front of the flower has a conspicuous pinched, smeared patch where the petals meet.",
+     "The bright yellow leaves and stem lose much of their internal definition.",
+     "The barrel staves have broad, flat brown areas with little visible wood texture."
+    ],
+    "faults_B": [
+     "The front petals converge into a stretched, vertically streaked crease.",
+     "The yellow opening on the back has an irregular, dark pinhole at its centre."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's layered petals, shaded leaves and painted wood grain give the plant substantially better volume and material definition. The flower remains distinct at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear banner has two stacked gear emblems with uneven outlines and a ragged lower edge.",
+     "The side balcony railings contain tangled, doubled-looking diagonal bars.",
+     "The side wall gears and surrounding metal plates have rough, smeared edges."
+    ],
+    "faults_B": [
+     "The front banner has an irregular orange and cream blotch with no clearly readable emblem.",
+     "The rear banner is largely blank, with a muddy dark patch across its upper section.",
+     "The roof, timber balcony and lower metalwork share similar orange-brown tones, weakening their separation at phone size."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has cleaner roof shingles, more orderly railings and more distinct mechanical fittings. A has stronger colour separation and a more recognizable front emblem, making the advantage narrow."
+   }
+  ]
+ }
+}

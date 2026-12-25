@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both knee guards have jagged black gaps beneath the upper blue plates.",
+     "The backs of the boots have crowded, uneven overlapping straps and chain links.",
+     "The sword guard is a blunt, blocky shape with very little painted detail."
+    ],
+    "faults_B": [
+     "The shoulder plates look crushed and uneven, with disconnected-looking spikes protruding above them and a plate projecting into the side of the head.",
+     "Both knees have conspicuous dark slits between the armour plates.",
+     "Bright white glare obscures the painted detail on the sword guard, chest and knee ornaments."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially cleaner, more imposing shoulder shapes from every angle. Its blue plates and silver edging remain distinct at phone size, while B's shoulders look broken and its highlights obscure detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The torso chain links are oversized and lumpy, especially around the lower hem and back.",
+     "The large circular chest ornament looks blank and flat.",
+     "The white boot toes have broad, blurry grey shading with little definition."
+    ],
+    "faults_B": [
+     "The shoulders have uneven stacks of flattened plates and exposed lumps of chain mail, with conspicuous gaps visible from behind.",
+     "The bright blue knee bands sit unevenly across the guards and project well beyond the shins.",
+     "The outer forearm plates have broad, streaky pale-blue patches with much less detail than the fronts."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's rounded, crystal-tipped shoulders give the ice knight an immediately recognizable silhouette. Its fitted knee guards and decorated forearms also look more coherent from the side and back."
+   }
+  ]
+ }
+}

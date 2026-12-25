@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The crystal has flat, nearly featureless orange faces that blend into the gold claws.",
+     "The rear claw obscures much of the crystal in the back view.",
+     "The bottom gold cap sits crooked against the shaft in the side views."
+    ],
+    "faults_B": [
+     "The saturated yellow glow erases almost all the crystal's facets.",
+     "The glow washes out the inner edges of the gold claws.",
+     "The bottom gold cap sits crooked against the shaft in the side views."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves the crystal's dimensional shape and cleaner claw edges. B reads as magical immediately, but the solid yellow glare sacrifices too much detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The moss on top forms a cluster of repetitive, swollen lumps with blurry boundaries.",
+     "The fallen column fragment has a soft, largely featureless exposed end.",
+     "The tall column's repeated stone sections have thin, uneven dark seams."
+    ],
+    "faults_B": [
+     "The moss on top forms a cluster of repetitive, swollen lumps with blurry boundaries.",
+     "The fallen column fragment has a soft, largely featureless exposed end.",
+     "Dark, grainy lines run around several joints between the stone sections."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable ruined-column silhouette and readable moss. The warmer stone and stronger joint shadows in B make little difference to the underlying quality."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The side folds have broad, smeared brown-orange streaks, especially beneath the pointed tip.",
+     "The back has much smoother, less detailed painted folds than the sides.",
+     "The forehead jewel has a bright white hotspot that obscures its surface."
+    ],
+    "faults_B": [
+     "The side folds have broad, smeared brown-orange streaks, especially beneath the pointed tip.",
+     "The back has much smoother, less detailed painted folds than the sides.",
+     "The lower gold edging around the face opening is uneven and wavy."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's small blue jewel retains a clearer boundary and more visible facets. The hood's silhouette and fabric painting are otherwise nearly identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The crystal is completely blown out to white, with no visible internal faces.",
+     "White glare swallows sections of the gold claws in both side views and the back view.",
+     "The thin shaft has repetitive, blurry diagonal wood streaks between the gold bands."
+    ],
+    "faults_B": [
+     "The crystal faces are flat and lack painted surface detail.",
+     "The narrow rear claw cuts directly across the middle of the crystal in the back view.",
+     "The thin shaft has repetitive, blurry diagonal wood streaks between the gold bands."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the icy crystal facets distinct from the gold mount at every angle. A loses the defining details of the staff head in white glare."
+   }
+  ]
+ }
+}

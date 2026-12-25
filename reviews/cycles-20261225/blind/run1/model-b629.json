@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The second view is a hollow dark shell with detached strips floating above and below it.",
+     "The third view ends in an abrupt vertical cut through the shell and gold rim.",
+     "The broad outer face has blurry pink patches and a dark triangular smear near the lower right."
+    ],
+    "faults_B": [
+     "The lower gold band ends abruptly in both profile views.",
+     "The dark outer shell has broad, uneven reddish brush patches."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent rounded armour silhouette, distinct layered trim and a readable jewel. A appears torn apart from several angles."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central jewel is almost solid white, with little visible facet detail.",
+     "The narrow side of the wrench head shows conspicuous horizontal bands of shading."
+    ],
+    "faults_B": [
+     "The narrow side of the wrench head shows conspicuous horizontal bands of shading.",
+     "The lower grip has thin, bright uneven seams between several wraps."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong wrench silhouette, clean gold edging and a distinct wrapped handle. B retains slightly more jewel detail, but the difference is negligible at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white jewel sits below the central circular setting, overlapping the lower decorative band.",
+     "The white jewel projects conspicuously beyond the crown in both side views.",
+     "The backs of the tall decorative points are flat and largely unpainted."
+    ],
+    "faults_B": [
+     "The backs of the tall decorative points are flat and largely unpainted.",
+     "The pale silver ornament loses some definition against the light blue top in the side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the jewel inside the central setting and keeps the lower ornament unobstructed. A's displaced jewel visibly disrupts the design from three angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Small disconnected gold fragments hang beneath the raised rim in the first view.",
+     "The lower gold strips terminate in blunt, uneven ends in the last view.",
+     "The top leaf decoration has jagged, dark edges where it meets the shell."
+    ],
+    "faults_B": [
+     "Large portions of the shell are missing, leaving abrupt vertical cuts in the first and third views.",
+     "The second view has stretched, indistinct gold markings across a dark, misshapen surface.",
+     "The last view is an almost entirely dark hollow shell with detached slivers tracing its outer edge."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as layered shoulder armour with a distinct leaf emblem and gold trim. B has severe gaps, distorted paint and an incomplete silhouette."
+   }
+  ]
+ }
+}

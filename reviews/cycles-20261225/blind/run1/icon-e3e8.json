@@ -1,0 +1,74 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bottom coin of the stack disappears into a dark brown strip behind the front coin.",
+     "The individual coin rims become difficult to distinguish at phone size."
+    ],
+    "faults_B": [
+     "The bottom coin of the stack is heavily shadowed and partly obscured by the front coin."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The slightly larger silhouette makes the stacked rims and star impressions easier to recognise on a phone. The painting is otherwise virtually identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark wooden crosspiece beneath the barrel blends into the surrounding shadows.",
+     "The lower stone faces look softer and less deliberately painted than the metal fittings."
+    ],
+    "faults_B": [
+     "The dark wooden crosspiece beneath the barrel blends into the surrounding shadows.",
+     "The lower stone faces look softer and less deliberately painted than the metal fittings.",
+     "The rear barrel and support details become crowded together at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the flaming muzzle and wooden mounting slightly more presence at phone size. Both have a strong cannon silhouette and convincing material separation."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lower-right edge has an uneven brown fringe.",
+     "The broad central cyan facet contains soft, cloudy patches that weaken its angular form.",
+     "The upper-left highlight washes out much of the facet boundary."
+    ],
+    "faults_B": [
+     "The lower-right edge has an uneven brown fringe.",
+     "The broad central cyan facet contains soft, cloudy patches that weaken its angular form.",
+     "The upper-left highlight washes out much of the facet boundary."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The larger phone-size rendering preserves more of the angular silhouette and facet separation. Both share the same visible paint weaknesses."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The brown outline varies noticeably in thickness around the outer right and bottom edges.",
+     "The bottom sparkle overlaps the junction of the two foreground crystals, obscuring their contours."
+    ],
+    "faults_B": [
+     "The brown outline varies noticeably in thickness around the outer right and bottom edges.",
+     "The bottom sparkle overlaps the junction of the two foreground crystals, obscuring their contours.",
+     "At phone size the smaller sparkles are reduced to tiny bright specks."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A makes the three separate crystals and their highlights more immediately legible on a phone. The underlying forms and painting appear equally accomplished."
+   }
+  ]
+ }
+}

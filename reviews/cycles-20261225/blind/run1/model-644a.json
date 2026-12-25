@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A narrow green gap shows through the lower rear edge of the armhole in the first side view.",
+     "The outer shoulder trim tapers into a thin dangling strip in the last side view.",
+     "The pale chest emblem has very little contrast against its backing."
+    ],
+    "faults_B": [
+     "The chest medallion is a blown-out white disc with no readable emblem.",
+     "The white centre protrudes conspicuously beyond the medallion rim in both side views.",
+     "The outer shoulder trim ends in a thin, uneven point in the last side view."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a discernible chest emblem and a more convincing inset medallion. B's glaring white centre dominates the armour and looks detached from its setting."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central blade opening shows green background along most of its length, followed by an abrupt white patch near the guard.",
+     "The inner blade edges are uneven and slightly jagged in the front and back views.",
+     "The broad blade faces in the side views have soft, streaky shading."
+    ],
+    "faults_B": [
+     "The luminous blade centre is almost completely white, with a visible grey horizontal band near its base.",
+     "The broad blade faces in the side views have soft, streaky shading.",
+     "The small flame ornament on the guard has indistinct, muddled edges."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's continuous luminous centre gives the blade a coherent magical identity that survives at phone size. A's partly empty channel and isolated white patch look unfinished."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The orb is nearly featureless white with a broad diagonal grey stripe and visible horizontal bands.",
+     "The ribbons form a flat rectangular red mass over the shaft in the last view.",
+     "The ribbon tails become extremely thin and jagged in the first and third views."
+    ],
+    "faults_B": [
+     "The orb is overwhelmingly white with a conspicuous diagonal pale-blue stripe.",
+     "The ribbons overlap into a stiff rectangular block in the last view.",
+     "The ribbon tails narrow to jagged threads in the first and third views."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable staff silhouette and attractive gold framing, but the washed-out orb and awkward ribbons remain equally distracting. B's smoother orb shading makes little difference at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The crystal facets have soft, blurred transitions, especially on the blue crystal in the second view.",
+     "The purple base has a swollen, indistinct front edge with little surface definition.",
+     "The smaller purple crystals blend into the similarly coloured base."
+    ],
+    "faults_B": [
+     "The top faces of several blue crystals have dull peach-grey patches.",
+     "The small purple stones around the base are difficult to distinguish from the surrounding rock."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much sharper facet boundaries, stronger separation between overlapping crystals and a deliberately painted rocky base. The individual crystal shapes remain distinct from every angle."
+   }
+  ]
+ }
+}

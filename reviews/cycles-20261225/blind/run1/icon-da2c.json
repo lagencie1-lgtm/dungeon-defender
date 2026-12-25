@@ -1,0 +1,64 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner pole crosses the shield's right rim and obscures its outline.",
+     "The silver finial, tassels and rope loops become a cluster of indistinct specks at phone size."
+    ],
+    "faults_B": [
+     "The banner has a heavy dark outline that stands out against the softer painted edges of the barricade.",
+     "The banner's three lower points become very small and crowded at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the circular shield silhouette and makes the barricade easier to recognise immediately. The simpler banner competes less with the main object."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The banner's thick dark border looks pasted over the softly painted stone base."
+    ],
+    "faults_B": [
+     "The banner finial overlaps the lower edge of the cannon muzzle.",
+     "The tall orange pole obscures much of the right side of the stone base.",
+     "The small ropes and tassels lose definition at phone size."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A gives the cannon a stronger uninterrupted silhouette and keeps the glowing muzzle firmly in focus. B's elaborate banner crowds the cannon."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "At phone size the small feet and hands barely separate from the body.",
+     "The facial expression is harder to distinguish at the smaller scale."
+    ],
+    "faults_B": [],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B uses the available space more effectively. The cheerful face, little limbs and curved leaf remain more legible on a phone."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The green jewel and the wrapping on the grip lose definition at phone size."
+    ],
+    "faults_B": [],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have a clean sword silhouette and convincing painted highlights. B's slightly larger presentation gives the blade, guard and green slash more presence at phone size."
+   }
+  ]
+ }
+}

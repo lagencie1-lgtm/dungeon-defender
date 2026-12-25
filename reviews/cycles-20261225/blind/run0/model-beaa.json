@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front spikes obscure most of the circular shield, breaking up its outline.",
+     "The exposed log ends on both sides have blurry, uneven concentric rings.",
+     "At phone size the dark red spikes blend into the wooden crossbar."
+    ],
+    "faults_B": [
+     "The wooden centre of the shield blends into the wall behind it, especially from the front.",
+     "The front spikes overlap the shield and run together near their bases.",
+     "The small gold decorations along the bottom of the back wall look like indistinct blobs."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both read immediately as spiked barricades. A has a more distinct shield and clearer separation between the central wall and its fittings at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower bricks are close in value to the ground, weakening the bottom outline.",
+     "Several glowing marks on the lower course look like soft orange streaks without distinct crack edges.",
+     "The end views show broad, softly painted brick faces with little surface definition."
+    ],
+    "faults_B": [
+     "The lower two courses merge into the brown ground, particularly in the side views.",
+     "The pale tops of the battlements stand out much more strongly than their dark supporting bricks.",
+     "The orange marks on the lower course are faint, blurry slivers."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more legible masonry, stronger bevel lighting and a clearer volcanic character. B loses much of the wall below its battlements."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear staircase leads directly into a sealed arch filled with stone blocks.",
+     "The gold emblem above the front door has tangled, indistinct edges.",
+     "The vines on the side walls have several swollen, poorly separated leaves."
+    ],
+    "faults_B": [
+     "The rear staircase ends against a blocked stone arch.",
+     "Bright highlights wash out portions of the lower masonry and the rocks around the base.",
+     "The orange symbols on the pale side banners have soft, irregular edges."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have an excellent tower silhouette and retain their identity beside the hero. A has better depth beneath the roof and more distinct stonework, foliage and banners. Both share the conspicuous blocked rear entrance."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The top drum sits at a pronounced angle against the otherwise level stack.",
+     "The glowing fissures repeat nearly identical zigzag shapes across separate drums.",
+     "The joints between several drums form thick, dark, uneven bands."
+    ],
+    "faults_B": [
+     "The top drum sits visibly crooked on the stack.",
+     "The fallen drum's exposed circular face is almost featureless, with a barely visible crack.",
+     "The dark lower drums and base blend together against the brown ground."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads convincingly as a ruined volcanic pillar. Its illuminated fractures remain distinct across the standing and fallen pieces, while B loses much of that visual information and surface depth."
+   }
+  ]
+ }
+}

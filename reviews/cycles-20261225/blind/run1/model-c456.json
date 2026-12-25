@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The tallest crystal has uneven, streaky highlights around its pointed cap, especially in the second view.",
+     "The small central crystals in the back view merge into a confusing patch of overlapping blue and purple slivers.",
+     "The bottom edges of the rock base disappear into dark, indistinct shading."
+    ],
+    "faults_B": [
+     "The broad blue crystal faces have cloudy, smeared shading that obscures their facets.",
+     "The purple rock base looks soft and lumpy, with poorly defined individual stones.",
+     "The smaller purple crystals blend into the similarly coloured base, especially in the fourth view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has distinctly cut crystal faces, stronger material separation and much more convincing painted stonework. B loses considerable definition across every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white hexagonal jewel on the guard is almost completely featureless and projects conspicuously from both sides.",
+     "The blade has broad, hazy diagonal patches with little definition along the cutting edge.",
+     "The gold guard looks unusually thick and boxy in both narrow views."
+    ],
+    "faults_B": [
+     "The white hexagonal jewel on the guard is almost completely featureless and projects conspicuously from both sides.",
+     "The blade has broad, hazy diagonal patches with little definition along the cutting edge.",
+     "The gold guard looks unusually thick and boxy in both narrow views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognisable curved sword silhouette and a convincing wrapped grip. Their visible weaknesses are effectively identical."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lightning emblem on the back is very faint against the purple roof.",
+     "The broad side panels have soft, indistinct paint and scattered dark marks.",
+     "The small grass clumps around the foundation break into noisy yellow-green specks at phone size."
+    ],
+    "faults_B": [
+     "The back lightning emblem has an uneven, blotchy interior and small dark rectangular marks beside it.",
+     "The fourth view shows pale scratch-like streaks across the broad purple panel.",
+     "The grass around the foundation becomes a noisy fringe at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the lightning symbol more consistently across the front and back. Its stronger separation between the gold bands, purple panels and wooden supports makes the tower easier to identify in the phone view."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bowstring is excessively thick and has parallel bright and grey edges that make it resemble a rigid white rod.",
+     "The second view has a broad, blurry yellow-orange band with little surface definition.",
+     "The upper and lower limb decorations become dark, indistinct patches in the fourth view."
+    ],
+    "faults_B": [
+     "The bowstring is stark white with visibly jagged edges, particularly in the fourth view.",
+     "The second view has a broad, blurry yellow-orange band with little surface definition.",
+     "The upper and lower limb decorations become dark, indistinct patches in the fourth view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's thinner string gives the bow a cleaner, more believable silhouette and keeps attention on the painted limbs and leather grip. A's heavy string competes with the bow itself."
+   }
+  ]
+ }
+}

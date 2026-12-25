@@ -1,0 +1,69 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The purple banner has a heavy black outline that clashes with the softer painted ballista.",
+     "The banner hangs across the arrowhead with no visible attachment to the wooden frame.",
+     "The small green pennant competes with the much larger purple banner."
+    ],
+    "faults_B": [
+     "The silver finial and banner pole obscure the arrowhead and front of the firing mechanism.",
+     "The thin tassels and rope loops become indistinct specks at phone size.",
+     "The green pennant is crowded behind the orange banner pole."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves more of the ballista's distinctive silhouette and has a simpler, more legible purple emblem at phone size. B has more convincing banner hardware but significantly more visual clutter."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The intense white-yellow highlights across the crystal's centre obscure several facet boundaries."
+    ],
+    "faults_B": [
+     "The intense white-yellow highlights across the crystal's centre obscure several facet boundaries.",
+     "At phone size the stone blocks and wooden supports compress into a small brown cluster."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": true,
+    "why": "The painting appears equivalent, but A's larger footprint makes the crystal, gold mounting ring and supporting tower easier to distinguish immediately."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lower left and right banner tips are slightly uneven, with the right tip hanging lower."
+    ],
+    "faults_B": [
+     "The lower left and right banner tips are slightly uneven, with the right tip hanging lower.",
+     "At phone size the lower point of the gold star nearly merges with the gold hem."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have strong silhouettes and attractive painted folds. A's larger presentation gives the central star and forked hem slightly better separation on a phone."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "At phone size the narrow brown grip nearly disappears against the dark background."
+    ],
+    "faults_B": [
+     "At phone size the narrow brown grip nearly disappears against the dark background."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean blade silhouette, convincing metallic bevels and a distinctive gold guard. The small difference in displayed size makes no meaningful difference to recognition."
+   }
+  ]
+ }
+}

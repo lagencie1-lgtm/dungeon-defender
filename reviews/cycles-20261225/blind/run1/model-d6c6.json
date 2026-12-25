@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The broad blue surfaces have blurry streaks and little painted definition.",
+     "The lower silver rim ends abruptly in both profile views.",
+     "The snowflake has chunky, uneven arms and indistinct edges."
+    ],
+    "faults_B": [
+     "The second view exposes a huge hole with torn blue surfaces and floating white fragments.",
+     "The back has stretched triangular faces and an abrupt vertical cutoff.",
+     "The silver middle section is a jumble of melted, overlapping shapes."
+    ],
+    "A": 7,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded armour silhouette and recognizable ice crystals. B is visibly broken from multiple angles."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Several red spikes protrude through the rear wall, including across the central gold shield.",
+     "The front spikes overlap the central ornament and obscure its shape.",
+     "The small decorations along the bottom merge into a noisy strip at phone size."
+    ],
+    "faults_B": [
+     "The front spikes obscure much of the central shield.",
+     "The gifts and small ornaments along the base become indistinct at phone size.",
+     "The side views are crowded with overlapping spikes, posts and log ends."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a clean, intact rear shield and wooden wall. A has conspicuous spikes piercing the rear face. Both read as festive barricades."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front diamond is blown out to nearly solid white.",
+     "The rear purple shell has a broad, soft gradient with little painted detail.",
+     "The silver band across the back has patchy, angular shading."
+    ],
+    "faults_B": [
+     "The pale pink shell and trim blend together, particularly around the visor and sides.",
+     "The rear band has an irregular dark seam and blurry shading.",
+     "The front brow has broken-looking highlights and uneven edges around the diamond."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A separates the crystal crown, silver framework and visor more convincingly. Its stronger value contrast and defined rear ornament hold up better at small size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central guard jewel is featureless bright white on both broad faces.",
+     "The white jewel protrudes noticeably beyond the guard in both edge views.",
+     "The blade has soft, streaky shading along its curved bevel."
+    ],
+    "faults_B": [
+     "A bright white circular piece sits above the front jewel, overlapping the gold rays.",
+     "The misplaced white piece projects out from one side in both edge views.",
+     "The blade has soft, streaky shading along its curved bevel."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A centers the bright jewel inside the guard. B has an obvious stray white piece above the socket that disrupts an otherwise strong sword design."
+   }
+  ]
+ }
+}

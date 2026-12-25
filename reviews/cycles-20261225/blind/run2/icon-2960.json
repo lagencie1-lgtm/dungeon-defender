@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner finial and pole obscure the bolt tip, making the crossbow look incomplete.",
+     "The oversized purple banner covers much of the right support and competes with the weapon at phone size."
+    ],
+    "faults_B": [
+     "The left banner tassel crowds the arrowhead.",
+     "The two smaller diamonds are barely distinguishable at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The exposed arrowhead and more complete wooden frame make the weapon immediately recognizable. The smaller banner preserves the silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The silver finial and orange pole conceal the arrowhead.",
+     "The bright blue banner dominates the right half of the phone icon and hides the front support."
+    ],
+    "faults_B": [
+     "The silver tassel sits directly against the arrowhead, cluttering its outline."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The visible bolt gives the crossbow a clear firing direction, and the blue rank marker remains legible without overwhelming the weapon."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner overlaps the tower's right-hand railing and obscures part of the rear support.",
+     "The large purple cloth competes with the archer for attention at phone size."
+    ],
+    "faults_B": [
+     "The archer's face and bow become difficult to distinguish at phone size.",
+     "The small outer diamonds lose definition in the miniature."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The lower banner leaves the guard platform and its gold corner fitting visible. The tower reads more cleanly while retaining its size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The wide gap between the tower shaft and banner makes them look like separate objects.",
+     "The large cyan banner rivals the glowing purple orb for attention at phone size."
+    ],
+    "faults_B": [
+     "The banner pole still appears detached from the tower base.",
+     "The dark brown shaft loses some definition against the background at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The tighter grouping and smaller banner give the lightning orb stronger visual priority. Both versions have clean, appealing painted forms."
+   }
+  ]
+ }
+}

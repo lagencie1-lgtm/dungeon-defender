@@ -557,8 +557,15 @@ local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 -- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
 -- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
 -- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
+-- (2026-12-25, the 20 cycles: measured on the dressed hero, boot and shin guard cut through each other over half of the
+-- shin, the thigh guard reached the ankle inside the shin guard, the sleeve the wrist inside the arm guard: the limbs'
+-- boxes overlap far, most on avatars with big feet) every guard now ends where its limb ends: the shin guard at the
+-- middle of the foot over a low boot (gear_shoe), the thigh guard and the sleeve JOINT_PAST of the limb's width past
+-- the knee and the elbow; SHIN_BELOW and THIGH_BELOW only for a body without those joints
+local JOINT_PAST = 0.2
+local SHOE_HIGH = 0.52     -- (the low boot under a shin guard, this share of the tall one: art/blender/boot_shaft.py)
 local SHIN_BELOW = 0.06   -- (round 3 at 0.14: it came out through the heel; the "band" was the avatar's own black shoe top)
-local SHIN_OUTER = 1.03
+local SHIN_OUTER = 1.08    -- (1.03 until the low boots: the thigh guard, 1.04, stood out of it at the knee)
 local THIGH_BELOW = 0.04   -- (2026-12-17 boot rounds 2-3 at 0.12 and 0.2 for "trouser at the back of the knee": judge
 -- 7-8 either way; 0.2 also broke the sets film's length check, 1.16)
 local THIGH_OUTER = 1.04   -- (round 3 at 1.1: "a dark band / step at the knee")
@@ -581,13 +588,16 @@ local BOOT_HIGH = 1.55
 -- "sits a little low"; with the old amulets the colour was the problem, not the size). Round 2 at 0.38 high, hung
 -- 0.2 below a knot 0.04 higher: 7-8 (total 62 against 64), "too high" and "too low", "too large" and "too small" at
 -- once: back to the round 1 values.
-local AMULET_HIGH = 0.3
-local AMULET_DROP = 0.35
--- (blind check 2026-12-24: on Lanternwood, Moonstone, Rimewarden, Suncrest and Cinderforge the amulet floated in front of
--- the chest: it hung on the front of the armour's whole box, belt and collar included) where the chest really is under it,
--- a share of the armour's depth in front of the torso's middle (art/blender/chest_front.py)
-local CHEST_FRONT = { Brambleguard = 0.455, Cinderforge = 0.519, Hearthwatch = 0.422, Lanternwood = 0.327, Moonstone = 0.364,
-	Riftkeeper = 0.417, Rimewarden = 0.411, Suncrest = 0.468 }
+-- (2026-12-25, the 20 cycles: the cord was two loose sticks in front of the chest and the amulet lay over the armour's own
+-- emblem) the cord now runs from behind the neck over the collar and down the chest to the amulet's ring, below the emblem:
+-- AmuletCords, found with rays on every chest piece (art/blender/chest_cord.py); a little smaller to fit above the belt
+local AMULET_HIGH = 0.26
+local AmuletCords = require(ReplicatedStorage.Shared.AmuletCords)
+local BARE_CORD = {   -- (no armour worn: over the avatar's own chest, fractions of UpperTorso)
+	hang = Vector3.new(0, -0.02, -0.5),
+	{ Vector3.new(-0.01, -0.02, -0.51), Vector3.new(-0.09, 0.10, -0.51), Vector3.new(-0.16, 0.30, -0.51), Vector3.new(-0.19, 0.5, -0.5), Vector3.new(-0.2, 0.51, 0), Vector3.new(-0.13, 0.51, 0.34), Vector3.new(0, 0.51, 0.42) },
+	{ Vector3.new(0.01, -0.02, -0.51), Vector3.new(0.09, 0.10, -0.51), Vector3.new(0.16, 0.30, -0.51), Vector3.new(0.19, 0.5, -0.5), Vector3.new(0.2, 0.51, 0), Vector3.new(0.13, 0.51, 0.34), Vector3.new(0, 0.51, 0.42) },
+}
 local BRACER_LENGTH = 1.0   -- (a bracer: this share of the forearm's length; 0.72-0.8 of it with the forearm showing until bracer cycle 4)
 local ARMOUR_DROP = 1.04   -- (body armour: its shoulders to its lower edge, this times the torso's shoulders to hips)
 local ARMOUR_STRETCH = 1.6 -- (body armour is stretched sideways at most this much; 1.4 left the wide-body avatar's arms bare, cycle 7)
@@ -604,6 +614,19 @@ local ARMOUR_REACH_OF = { gear_tunic_lanternwood = 0.65 }
 -- (a crown's inside as a share of its outer width, where its measured ring is much wider than CROWN_INNER: the Moonstone
 -- crown's band "overhangs narrower heads" in cycles 12-13 at 0.85; ring 0.946)
 local CROWN_INNER_OF = { gear_crown_moonstone = 0.94 }   -- (cycle 14 at 0.9: "the rim overhangs smaller heads")
+-- where a guard on this limb ends, in the limb's own height: a little past the joint to the next limb (or, with `foot`, at
+-- the middle of the foot); nil for a body without those joints
+local function guardEnd(limb, nextLimb, joint, foot)
+	local here = limb and limb:FindFirstChild(joint .. "RigAttachment")
+	if not here then
+		return nil
+	end
+	if foot then
+		local there = nextLimb and nextLimb:FindFirstChild(joint .. "RigAttachment")
+		return there and math.min(here.Position.Y - there.Position.Y, limb.Size.Y * 0.1)
+	end
+	return math.clamp(here.Position.Y - JOINT_PAST * limb.Size.X, -limb.Size.Y / 2, 0)
+end
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -688,7 +711,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local a = foot.Size
 		look:ScaleTo(look:GetScale() * a.X * BOOT_OUTER / fitted.X)
 		box, fitted = look:GetBoundingBox()
-		stretch(box, a.X * BOOT_OUTER / fitted.X, a.Y * BOOT_HIGH / fitted.Y, a.Z * BOOT_DEEP / fitted.Z)
+		stretch(box, a.X * BOOT_OUTER / fitted.X, a.Y * BOOT_HIGH * (minWidth.high or 1) / fitted.Y, a.Z * BOOT_DEEP / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		look:PivotTo(foot.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * box:ToObjectSpace(look:GetPivot()))
 		look:SetAttribute("BootFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
@@ -696,7 +719,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		look:ScaleTo(look:GetScale() * minWidth.unit * AMULET_HIGH / fitted.Y)
 		box, fitted = look:GetBoundingBox()
 		-- its back on the chest's front (the armour's, when worn)
-		look:PivotTo(minWidth.mount * CFrame.new(0, -fitted.Y * AMULET_DROP, -fitted.Z * 0.45) * box:ToObjectSpace(look:GetPivot()))
+		look:PivotTo(minWidth.mount * CFrame.new(0, -fitted.Y * 0.5, -fitted.Z * 0.45) * box:ToObjectSpace(look:GetPivot()))
 	elseif cavity and minWidth.bracer then
 		-- (2026-12-14, Lemp: arm guards so the sets cover more than the torso) a bracer round the forearm, fitted like
 		-- a helm round the head (until bracer cycle 4: its measured inside, bracer_centre.py, round the arm)
@@ -715,11 +738,12 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- (2026-12-15, leg round 1, judge: "a thin band above the shoes") a shin guard reaches this share further down,
 		-- over the top of the shoe
 		local below = minWidth.below or 0
-		stretch(box, a.X * outer / fitted.X, a.Y * (BRACER_LENGTH + below) / fitted.Y, a.Z * outer / fitted.Z)
+		local long = minWidth.low and a.Y / 2 - minWidth.low or a.Y * (BRACER_LENGTH + below)
+		stretch(box, a.X * outer / fitted.X, long / fitted.Y, a.Z * outer / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		-- (BRACER_FLIP: a model wider at its wrist end turned end over end, wide end at the elbow like a vambrace)
 		local flip = BRACER_FLIP[key] and CFrame.Angles(0, 0, math.pi) or CFrame.new()
-		local dy = below > 0 and -(fitted.Y - a.Y) / 2 or (fitted.Y - a.Y) / 2
+		local dy = (below > 0 or minWidth.low) and -(fitted.Y - a.Y) / 2 or (fitted.Y - a.Y) / 2
 		look:PivotTo(arm.CFrame * CFrame.new(0, dy, 0) * flip * box:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)
 		look:SetAttribute("BracerFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
@@ -745,7 +769,14 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local kz = math.max(1, body.torso.Z * 1.08 / fitted.Z)
 		local shell = box * CFrame.new(cavity.centre.X * fitted.X, cavity.centre.Y * fitted.Y, cavity.centre.Z * fitted.Z)
 		stretch(shell, kx, 1, kz)
-		look:PivotTo(body.top * CFrame.new(0, 0.03 * body.span, 0) * shell:ToObjectSpace(look:GetPivot()))
+		local seat = body.top * CFrame.new(0, 0.03 * body.span, 0)
+		look:PivotTo(seat * shell:ToObjectSpace(look:GetPivot()))
+		-- (2026-12-25) a spot of the armour, given in fractions of its unstretched box, in the world: the amulet's cord
+		body.key = key
+		body.at = function(p)
+			local c = cavity.centre
+			return seat * Vector3.new((p.X - c.X) * fitted.X * kx, (p.Y - c.Y) * fitted.Y, (p.Z - c.Z) * fitted.Z * kz)
+		end
 		-- (for the sets film's checks: waist over the hips, shoulders over the arms, height over shoulders to hips)
 		look:SetAttribute("ArmourFit", Vector3.new(cavity.waist * fitted.X * kx / body.hips, fitted.X * kx / body.reach,
 			(cavity.centre.Y - cavity.bottom) * fitted.Y / body.span))
@@ -842,16 +873,17 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			part.Massless = true
 			if part.Name == "c_255_255_255" and own then
 				part.Color = skin.Color or color
-				part.Material = Enum.Material.Neon
+				part.Material = GearLooks.StoneMaterial(key, part.Size)
 			elseif part.Name == "c_255_255_255" then
 				part.Color = skin and skin.Color or color
-				part.Material = skin and skin.PaintTint and Enum.Material.SmoothPlastic or Enum.Material.Neon
+				part.Material = skin and skin.PaintTint and Enum.Material.SmoothPlastic or GearLooks.StoneMaterial(key, part.Size)
 				if skin and skin.Rainbow then
 					rainbowParts[part] = true
 				end
 			elseif part.Name == "Body" and skin and skin.PaintTint and not own then
 				part.Color = Color3.new(1, 1, 1):Lerp(skin.PaintTint, 0.65)
 			end
+			part:SetAttribute("Gear", key .. "/" .. part.Name)   -- (for the tests: which model it is from)
 			-- (2026-12-17) boots and amulets keep their own names (cleared with the rest in giveWeapon, found by the tests)
 			part.Name = typeof(minWidth) == "table" and minWidth.name or "HeroWeapon"
 			if turn then
@@ -1037,7 +1069,7 @@ local function giveArmor(player, character)
 	end
 	local armorSkin = GearLooks.Worn(player, "ArmorSkins", "ArmorSkin")
 	base, rarity = wornGear(player, "Armor", armorSkin)
-	local armorSize
+	local chest
 	if base and torso then
 		-- (body armour replaces the torso: shoulders on UpperTorso's top, down to LowerTorso's bottom, see attachGear)
 		local lowerTorso = character:FindFirstChild("LowerTorso")
@@ -1055,9 +1087,9 @@ local function giveArmor(player, character)
 			-- avatars", "the lower edge flares at the waist")
 			reach = padded and torso.Size.X * ARMOUR_TORSO or torso.Size.X + ARMOUR_REACH * arm.Size.X,
 		}
-		local armourOn, fitted = attachGear(character, torso, "gear_" .. string.lower(base), torso.CFrame, torso.Size.X * 1.22, "X",
+		local armourOn = attachGear(character, torso, "gear_" .. string.lower(base), torso.CFrame, torso.Size.X * 1.22, "X",
 			rarity.Color, armorSkin, body)
-		armorSize = fitted
+		chest = armourOn and body and body.at and body
 		if armourOn and body then
 			for _, part in { torso, lowerTorso } do
 				part:SetAttribute("ArmourHidden", part:GetAttribute("ArmourHidden") or part.Transparency)
@@ -1081,8 +1113,12 @@ local function giveArmor(player, character)
 				-- (21:49, Lemp: "the front looks very nice but the back looks like just a square in the same colour") the set's
 				-- own painted arm guard round the upper arm instead, as an upper-arm guard under the pad; the plain sleeve
 				-- only for a set without a bracer model
-				local guard = on and attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color,
-					armorSkin, { bracer = true, arm = arm })
+				-- (2026-12-25, the 20 cycles: the forearm's guard worn twice read as two boxes, rims standing out) the set's own
+				-- sleeve (art/blender/redo_gear.py sleeve): narrower at the elbow, so the forearm guard's rim closes over it
+				local guard = on and (attachGear(character, arm, "gear_sleeve", arm.CFrame, arm.Size.Y, "Y", rarity.Color,
+					armorSkin, { bracer = true, arm = arm, low = guardEnd(arm, nil, side .. "Elbow") })
+					or attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color,
+						armorSkin, { bracer = true, arm = arm }))
 				local cloth = on and not guard and SleeveColours[string.lower(armorSkin.Id)]
 				if guard then
 					arm:SetAttribute("ArmourHidden", arm:GetAttribute("ArmourHidden") or arm.Transparency)
@@ -1117,19 +1153,23 @@ local function giveArmor(player, character)
 	-- (2026-12-15, Lemp: "do we also have leg plates?") a faction set's armour brings its leg guards: the thigh guard
 	-- (cuisse) round each UpperLeg and the greave round each LowerLeg, fitted and hidden like the bracers
 	-- (art/tripo/legguards.py; measured insides in BracerCentres)
+	local shinGuard = {}   -- (the sides with a shin guard on: their boot is the low one)
 	if armorSkin and armorSkin.PaintTint and armorSkin.Id and rarity then
 		for _, side in { "Left", "Right" } do
 			for _, piece in { { "UpperLeg", "gear_cuisse" }, { "LowerLeg", "gear_greave" } } do
 				local leg = character:FindFirstChild(side .. piece[1])
+				local low = piece[1] == "LowerLeg" and guardEnd(leg, character:FindFirstChild(side .. "Foot"), side .. "Ankle", true)
+					or piece[1] == "UpperLeg" and guardEnd(leg, nil, side .. "Knee") or nil
 				local function wear(model)
 					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
-						{ bracer = true, arm = leg, below = piece[1] == "LowerLeg" and SHIN_BELOW or THIGH_BELOW,
+						{ bracer = true, arm = leg, low = low, below = piece[1] == "LowerLeg" and SHIN_BELOW or THIGH_BELOW,
 							outer = piece[1] == "LowerLeg" and SHIN_OUTER or THIGH_OUTER })
 				end
 				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm;
 				-- 2026-12-15, Lemp: "can you do something similar within claude models" while Codex is out: a set without
 				-- leg pieces wears its arm guard, already painted all round, on both leg parts)
 				if leg and (wear(piece[2]) or piece[2] == "gear_cuisse" and wear("gear_greave") or wear("gear_bracer")) then
+					shinGuard[side] = shinGuard[side] or piece[1] == "LowerLeg"
 					leg:SetAttribute("ArmourHidden", leg:GetAttribute("ArmourHidden") or leg.Transparency)
 					leg.Transparency = 1
 				end
@@ -1146,8 +1186,11 @@ local function giveArmor(player, character)
 				continue
 			end
 			-- (2026-12-17) the set's own Tripo boot over the foot, the foot hidden; the blocks below for a set without one
-			if foot and attachGear(character, foot, "gear_boot", nil, 1, "Y", bootSkin.Color, bootSkin,
-				{ boot = true, foot = foot, name = "HeroBoot" }) then
+			-- (2026-12-25) under a shin guard its low version, so the shaft doesn't come through the guard
+			if foot and (shinGuard[side] and attachGear(character, foot, "gear_shoe", nil, 1, "Y", bootSkin.Color, bootSkin,
+					{ boot = true, foot = foot, name = "HeroBoot", high = SHOE_HIGH })
+				or attachGear(character, foot, "gear_boot", nil, 1, "Y", bootSkin.Color, bootSkin,
+					{ boot = true, foot = foot, name = "HeroBoot" })) then
 				foot:SetAttribute("ArmourHidden", foot:GetAttribute("ArmourHidden") or foot.Transparency)
 				foot.Transparency = 1
 				continue
@@ -1172,21 +1215,33 @@ local function giveArmor(player, character)
 	local amulet = GearLooks.Worn(player, "AmuletSkins", "AmuletSkin")
 	if amulet and torso then
 		local unit = torso.Size.X
-		local chest = armorSize and armorSkin and CHEST_FRONT[armorSkin.Id]
-		local front = (chest and chest * armorSize.Z or math.max(torso.Size.Z, armorSize and armorSize.Z or 0) * 0.5) + unit * 0.035
-		local mount = torso.CFrame * CFrame.new(0, torso.Size.Y * 0.31, -front)
+		local cord = chest and AmuletCords[chest.key] or BARE_CORD
+		local function at(p)
+			return chest and AmuletCords[chest.key] and chest.at(p) or torso.CFrame * (p * torso.Size)
+		end
+		local mount = torso.CFrame.Rotation + at(cord.hang)
+		if cord.foot and chest and AmuletCords[chest.key] then
+			-- (2026-12-25) the pendant lies on the chest: it leans the way the armour falls back under it
+			mount = CFrame.fromMatrix(at(cord.hang), torso.CFrame.RightVector, (at(cord.hang) - at(cord.foot)).Unit)
+		end
 		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
 		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,
-			{ amulet = true, name = "HeroAmulet", unit = unit, mount = mount * CFrame.new(0, -unit * 0.06, unit * 0.035) })
-		for _, side in { -1, 1 } do
-			weld(character, torso, newPart({ Name = "HeroAmulet",
-				Size = Vector3.new(unit * 0.028, unit * 0.21, unit * 0.025), Color = amulet.Metal,
-				CFrame = mount * CFrame.new(side * unit * 0.05, 0, 0) * CFrame.Angles(0, 0, math.rad(-side * 30)) }))
+			{ amulet = true, name = "HeroAmulet", unit = unit, mount = mount })
+		local thick = unit * 0.02
+		for _, half in cord do
+			if type(half) == "table" then
+				for i = 1, #half - 1 do
+					local from, to = at(half[i]), at(half[i + 1])
+					weld(character, torso, newPart({ Name = "HeroAmulet", Shape = Enum.PartType.Cylinder, Color = amulet.Metal,
+						Size = Vector3.new((to - from).Magnitude + thick * 0.6, thick, thick),
+						CFrame = CFrame.lookAt((from + to) / 2, to, torso.CFrame.UpVector + torso.CFrame.LookVector * 0.01) * CFrame.Angles(0, math.pi / 2, 0) }))
+				end
+			end
 		end
 		if meshed then
 			return worn
 		end
-		local clasp = mount * CFrame.new(0, -unit * 0.105, 0)
+		local clasp = mount * CFrame.new(0, -unit * 0.07, -unit * 0.02)
 		if amulet.Jewel == Enum.PartType.Block then
 			clasp *= CFrame.Angles(0, 0, math.rad(45))
 		end
@@ -1199,6 +1254,23 @@ local function giveArmor(player, character)
 	return worn
 end
 
+-- (2026-12-25, the 20 cycles: every blade was held by the last half stud of its handle, the wrench by its very end) where the
+-- guard starts on each sword, a share of its length from the pommel (art/blender/grip_find.py): the fist sits right under it
+local GUARD = { gear_sword_long = 0.34, gear_sword_long_brambleguard = 0.30, gear_sword_long_cinderforge = 0.32, gear_sword_long_hearthwatch = 0.28,
+	gear_sword_long_lanternwood = 0.32, gear_sword_long_moonstone = 0.22, gear_sword_long_riftkeeper = 0.28, gear_sword_long_rimewarden = 0.24,
+	gear_sword_long_suncrest = 0.32,
+	gear_sword_great = 0.34, gear_sword_great_brambleguard = 0.34, gear_sword_great_cinderforge = 0.30, gear_sword_great_hearthwatch = 0.22,
+	gear_sword_great_lanternwood = 0.24, gear_sword_great_moonstone = 0.34, gear_sword_great_riftkeeper = 0.32, gear_sword_great_rimewarden = 0.32,
+	gear_sword_great_suncrest = 0.32,
+	gear_sword_twin = 0.26, gear_sword_twin_brambleguard = 0.22, gear_sword_twin_cinderforge = 0.26, gear_sword_twin_hearthwatch = 0.26,
+	gear_sword_twin_lanternwood = 0.26, gear_sword_twin_moonstone = 0.26, gear_sword_twin_riftkeeper = 0.26, gear_sword_twin_rimewarden = 0.22,
+	gear_sword_twin_suncrest = 0.30 }
+local FIST = 0.5          -- (half the hand's depth: from the fist's middle to the guard, studs)
+local WRENCH_HOLD = 0.95  -- (from the wrench's end to the fist's middle, studs)
+local function swordHold(model, skin, length)
+	local own = skin and skin.PaintTint and skin.Id and GUARD[model .. "_" .. string.lower(skin.Id)]
+	return math.max(0.45, (own or GUARD[model] or 0.2) * length - FIST)
+end
 local BOW_HANDLE = { Brambleguard = 0.22, Cinderforge = 0.12, Hearthwatch = 0.20, Lanternwood = 0.08, Moonstone = 0.32,
 	Riftkeeper = 0.18, Rimewarden = 0.26, Suncrest = 0.31 }
 -- builds the hero's weapon: shape from the hero (and weapon type), colour from
@@ -1247,7 +1319,7 @@ local function giveWeapon(player, character)
 	-- (Lemp 2026-12-24) the bow's wooden handle in the fist, not the middle of its box, which is the air between the wood
 	-- and the string: how far the handle stands from the middle in studs, measured on each set's model
 	-- (turned so the string is on the archer's side: it hung to the left, the bow flat to the enemy in every shot)
-	bowGrip *= CFrame.Angles(0, math.pi / 2, 0) * CFrame.new(-(skin.PaintTint and BOW_HANDLE[skin.Id] or 0.32), 0, 0)
+	bowGrip *= CFrame.Angles(0, math.pi / 2, 0) * CFrame.new(-(skin.PaintTint and BOW_HANDLE[skin.Id] or 0.18), 0, 0)
 	local headScale = head and head.Size.Y / 1.2 or 1
 	local function hat(model, height, lift)
 		if not helmetWorn and head then
@@ -1267,7 +1339,7 @@ local function giveWeapon(player, character)
 				2.6, "Y", accessoryColor)
 		end
 		return
-	elseif heroId == "Engineer" and attachGear(character, hand, "gear_wrench", up * CFrame.new(0, 1.5, 0), 3.4, "Y", color, skin) then
+	elseif heroId == "Engineer" and attachGear(character, hand, "gear_wrench", up * CFrame.new(0, 3.4 / 2 - WRENCH_HOLD, 0), 3.4, "Y", color, skin) then
 		hat("gear_goggles", 0.55, 0.25)
 		if torso then
 			attachGear(character, torso, "gear_pack", torso.CFrame * CFrame.new(0, 0.2, 0.95), 2.4, "Y", accessoryColor)
@@ -1289,11 +1361,12 @@ local function giveWeapon(player, character)
 		if ownModel and ArtService.Model(ownModel) then
 			model, gearSkin = ownModel, {}
 		end
-		if attachGear(character, hand, model, up * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, gearSkin) then
+		local reach = length / 2 - swordHold(model, gearSkin, length)
+		if attachGear(character, hand, model, up * CFrame.new(0, reach, 0), length, "Y", color, gearSkin) then
 			local left = character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
 			if weaponLook == "Twin" and left then
 				local leftUp = left.CFrame * CFrame.new(HeroMoves.Grip(left)) * CFrame.Angles(-math.pi / 2, 0, 0)
-				attachGear(character, left, model, leftUp * CFrame.new(0, length / 2 - 0.5, 0), length, "Y", color, gearSkin)
+				attachGear(character, left, model, leftUp * CFrame.new(0, reach, 0), length, "Y", color, gearSkin)
 			end
 			return
 		end

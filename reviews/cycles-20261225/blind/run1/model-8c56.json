@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front gem has an irregular flat white patch in its centre.",
+     "Both side views show a bright white sliver separated from the gem.",
+     "The rear flame and brickwork are pale and lose definition against the surrounding metal."
+    ],
+    "faults_B": [
+     "The front gem is almost entirely blank white, with its facets washed out.",
+     "The gem forms a glaring white protrusion in both side views.",
+     "The rear flame and brickwork have little tonal separation from the frame."
+    ],
+    "A": 6,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains some painted depth and shading in the central gem. B loses its main focal detail to a large white patch."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The orange bow blends into the wooden firing mechanism, especially at phone size.",
+     "The bowstring ends appear disconnected from the outer bow tips in the front and rear views.",
+     "The rear crank and fittings merge into a cluttered orange mass."
+    ],
+    "faults_B": [
+     "The bowstring ends appear disconnected from the outer bow tips in the front and rear views.",
+     "The rear crank and small wooden fittings are difficult to distinguish from one another."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's dark bow separates the weapon from its wooden support and makes the crossbow immediately recognizable in the phone view."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade has a stark white central stripe with almost no painted detail.",
+     "The broad blade faces have uneven, mottled patches along their bevels.",
+     "The silver crescent blends into the surrounding guard."
+    ],
+    "faults_B": [
+     "A long open slit exposes the green background through nearly the entire blade in both broad views.",
+     "The blade bevels have scattered rough, mottled patches.",
+     "The upper blade is heavily washed out in the first side view."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a solid, substantial sword. The conspicuous opening in B makes the blade look split, despite the better separation around its guard."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The front jewel has a flat white centre with little visible facet detail.",
+     "The upper side panels have uneven, angular folds beneath the rim."
+    ],
+    "faults_B": [
+     "The lower side panels have conspicuous triangular streaks and dark pinches beneath the horizontal trim.",
+     "The side straps and their rectangular ends look soft and fused into the surrounding leather.",
+     "The rear buckle holes are irregular and the belt edges are poorly defined."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has crisp stitching, distinct overlapping leather panels and convincing hardware across all four views. B's smeared edges and angular surface defects make the greave look unfinished."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright white knobs protrude from the sides above the guard, out of alignment with the snowflake decoration.",
+     "The upper blade loses its surface detail in broad white highlights.",
+     "The blue grip wrapping looks soft and uneven near the pommel."
+    ],
+    "faults_B": [
+     "A bright white spot obscures the centre of the snowflake on both faces of the guard.",
+     "The upper blade loses its surface detail in broad white highlights.",
+     "The blue grip wrapping looks soft and uneven near the pommel."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the decoration centred on the guard and has a cleaner side silhouette. A has conspicuous misplaced white protrusions."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central jewel is almost entirely flat white, with little visible facet detail.",
+     "The jewel projects as a large, stark white lump in both side views.",
+     "The chain links below the jewel look muddy and blurred."
+    ],
+    "faults_B": [
+     "A jagged white patch interrupts the painted facets at the centre of the jewel.",
+     "Small white slivers protrude from the jewel in the side views.",
+     "The chain links below the jewel look muddy and blurred."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves more of the jewel's facets and surrounding painted depth. A's oversized white centre overwhelms the rest of the amulet."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The guard jewel is a nearly featureless white hexagon on both faces.",
+     "The jewel protrudes as bright white tabs on either side of the guard.",
+     "The blade has soft, indistinct patches of shading along its central ridge."
+    ],
+    "faults_B": [
+     "The guard jewel is very pale, with only faintly visible facets.",
+     "The jewel protrudes as bright white tabs on either side of the guard.",
+     "The blade has soft, indistinct patches of shading along its central ridge."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B shows slightly more facet definition in the guard jewel. The sword silhouette, painted materials and phone-size readability are otherwise effectively identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade has broad, uneven diagonal patches of shading across its faces.",
+     "The guard looks like a thick rectangular block in profile.",
+     "The white guard jewel has little internal detail and protrudes noticeably in profile."
+    ],
+    "faults_B": [
+     "The blade has broad, uneven diagonal patches of shading across its faces.",
+     "The guard looks like a thick rectangular block in profile.",
+     "The white guard jewel has little internal detail and protrudes noticeably in profile."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have the same readable curved silhouette, strong material separation and visible weaknesses. The slight difference in jewel shading has no meaningful effect on the asset's quality."
+   }
+  ]
+ }
+}

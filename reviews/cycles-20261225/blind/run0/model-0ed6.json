@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear banner is a flat, bright red rectangle with no edging or fabric shading.",
+     "The brickwork on the side pillars is soft and blurry around the joints.",
+     "The lower gold diamonds run into the bottom edges of the pillars."
+    ],
+    "faults_B": [
+     "The rear banner has a thin, uneven extra gold line running down its left side.",
+     "The dark chain links lose definition against the front brickwork.",
+     "The lower gold diamonds are cut off at the feet of both pillars."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate masonry shading, cleaner pillar edges and a substantially more finished rear banner. The wall holds its form better from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The pale shape inside the upper central round fitting looks irregular and smeared.",
+     "The gold feather-like details beneath the barrels bunch together into an indistinct mass at the sides."
+    ],
+    "faults_B": [
+     "Both large barrel openings are filled with bright yellow-orange discs, making them look closed.",
+     "The gold rims and pale highlights blend together around the barrel mouths.",
+     "The rear housing has a broad pink highlight that obscures the panel shading."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's deep, dark barrel openings make the cannon immediately recognizable at phone size. B loses that essential depth and looks more like a pair of glowing lamps from the front."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lightning rune has soft, hazy edges, especially on the rear face.",
+     "The central side face is a broad, nearly featureless strip of stone.",
+     "The small plants and loose stones around the base merge into a busy fringe at phone size."
+    ],
+    "faults_B": [
+     "The entire rear face lacks the lightning emblem, leaving the tower looking like an ordinary rock from behind.",
+     "The front lightning mark is faint and difficult to distinguish at phone size.",
+     "The upper side of the stone has a large pale highlight with little visible surface detail."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A communicates magical lightning power from both principal viewing directions. B has attractive stone facets, but its blank back and subdued front symbol weaken recognition during play."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The lantern's front pane has a dull grey-yellow patch in the middle of the glow.",
+     "The hollow top of the post is unusually deep and dark.",
+     "The rope twists become soft and indistinct where they wrap around the sides."
+    ],
+    "faults_B": [
+     "The upper wooden boards are broad, flat orange patches with very little grain.",
+     "The wood, rope, lantern and stone base share so much orange light that their materials blend together.",
+     "The lantern panes look cloudy and barely brighter than the surrounding metal."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has richer wood grain, convincing metal shading and much stronger separation between the timber, rope, stone and glowing lantern. Those distinctions survive at phone size."
+   }
+  ]
+ }
+}

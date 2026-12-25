@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The ribbons merge into a jagged red slab over the grip in the rightmost view.",
+     "The ribbon ends are extremely thin and uneven in the front and back views.",
+     "The glowing orb has a nearly featureless yellow centre."
+    ],
+    "faults_B": [
+     "The ribbons merge into a jagged red slab over the grip in the rightmost view.",
+     "The ribbon ends are extremely thin and uneven in the front and back views.",
+     "The glowing orb has a nearly featureless yellow centre."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong staff silhouette and readable gold fittings, but the same awkward ribbon geometry and overbright orb."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lightning symbols on the purple stones are blurry and faint.",
+     "Adjacent stones crowd together into a double-width lump in both side views.",
+     "The pale swirl inside the turquoise chamber is indistinct."
+    ],
+    "faults_B": [
+     "Adjacent stones crowd together into a double-width lump in both side views.",
+     "The lightning symbol in the base has a small detached glowing mark above it.",
+     "The turquoise chamber looks pale and cloudy in the side views."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's sharper lightning symbols and more distinct chamber swirl communicate the tower's magical function better, although the crowded stones remain."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white glare obscures the blade immediately above the front guard.",
+     "The guard and pommel appear as thick, separated plates in the edge-on views.",
+     "The grip wrapping is muddy and uneven in the second view."
+    ],
+    "faults_B": [
+     "White glare obscures the crescent guard's centre on both broad faces.",
+     "The guard and pommel appear as thick, separated plates in the edge-on views.",
+     "The silver guard blends into the blade, weakening the distinction between them."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's warmer fittings separate the crescent guard and pommel from the blade more clearly. Both have an appealing curved silhouette and awkward edge-on details."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A long open slit exposes the green background through both broad faces of the blade.",
+     "An isolated bright yellow rectangle sits near the bottom of the slit.",
+     "The blade's side faces have uneven, cloudy pink-grey streaks."
+    ],
+    "faults_B": [
+     "The glowing centre washes out much of the inner blade bevel.",
+     "The blade's side faces have uneven, cloudy pink-grey streaks.",
+     "The flame emblem on the guard has soft, indistinct edges."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's continuous luminous core gives the sword an immediately readable magical identity. A looks incomplete, with a conspicuous open channel and a disconnected bright spot."
+   }
+  ]
+ }
+}

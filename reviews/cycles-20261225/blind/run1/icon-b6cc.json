@@ -1,0 +1,63 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner's horizontal rod has no visible upright support.",
+     "The heavy dark outline around the banner contrasts awkwardly with the softly painted crystal base.",
+     "The banner obscures the right edge of the pedestal."
+    ],
+    "faults_B": [
+     "The silver tassels and pole fittings become indistinct specks at phone size.",
+     "The banner pole crowds the right side of the icy pedestal."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The supported banner has convincing construction, perspective and material highlights that match the crystal pedestal. A's banner looks detached from the illustration."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The weather vane and its small cups become a cluster of gold flecks at phone size.",
+     "The carved facial features merge together at phone size."
+    ],
+    "faults_B": [
+     "The small weather vane cups are difficult to distinguish at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's larger presentation makes the blowing face, curling wind and wooden body easier to distinguish immediately. Both have similarly accomplished paintwork."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central star's lower point nearly touches the gold border, leaving a very narrow purple gap."
+    ],
+    "faults_B": [
+     "The central star's lower point nearly touches the gold border."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have a clean silhouette, rich fabric shading and convincing gold highlights. B's larger star and broader visible fabric give it slightly stronger presence at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognizable flaming meteor silhouette, well-separated rock facets and a bright molten rim. The slight difference in scale and placement has little effect on phone readability."
+   }
+  ]
+ }
+}

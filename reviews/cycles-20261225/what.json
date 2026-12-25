@@ -1,0 +1,1325 @@
+{
+ "gear_padr_brambleguard": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "moss-green leather plates with a fine leaf-vein pattern, warm brass edges, a golden oak leaf, three fresh green leaves on top; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_cinderforge": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "near-black iron plates with a few thin glowing orange cracks, copper trim, a glowing orange ember diamond with a white stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_hearthwatch": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "deep red enamelled plates, warm brass edges, a golden hearth flame on a small shield; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_lanternwood": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "golden-yellow cloth-covered plates, warm brown leather edges, a warmly glowing little lantern; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_moonstone": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "night-blue plates with a soft marbled tone, polished silver edges, a silver crescent moon with a white stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_riftkeeper": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "mauve-lilac stone plates, pale pink-silver edges, vivid violet crystals with clear light and dark facets, a violet rift stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_rimewarden": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "ice-blue plates, polished silver edges, clear light-blue ice crystals with bright facets, a white snowflake; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_suncrest": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "cream-white enamelled plates, polished gold edges, a golden sun with a white stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_sleeve_brambleguard": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "moss-green cloth with soft folds and a fine leaf-vein weave, brass hem, brown leather strap with a brass buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_cinderforge": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "overlapping near-black iron plates with two or three thin glowing orange cracks, copper edges and rivets; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_hearthwatch": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "warm grey-brown chain mail of clear round rings in neat rows, brass hem, dark red leather strap with a brass buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_lanternwood": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "golden-yellow cloth with soft folds, brown leather hem and strap with a golden buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_moonstone": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "grey-blue chain mail of clear round rings in neat rows, polished silver hem, night-blue leather strap with a silver buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_riftkeeper": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "overlapping amethyst-purple plates with a few faint glowing violet veins, pale pink-silver edges and rivets; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_rimewarden": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "icy light-blue chain mail of clear round rings in neat rows, white-silver hem, deep blue leather strap with a silver buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_suncrest": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "overlapping cream-white enamelled plates, polished gold edges and rivets; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_helm": [
+  "a knight's helm of blue-grey steel with warm brass bands and a white plume, a hollow armour piece seen alone, exactly this design",
+  "blue-grey steel plates all round (both sides and the back the same blue-grey, no beige), warm brass bands, brass discs over the ears, white plume; on the back: blue-grey steel plates like the front, the brass band running over the top down to the neck, a second brass band round the back at ear height with four rivets, an overlapping neck plate with a brass edge; the white plume stays white; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_cinderforge": [
+  "an ember-forged helm of dark iron with copper bands and thin glowing cracks, a hollow armour piece seen alone, exactly this design",
+  "dark iron plates all round (both sides and the back the same dark iron) with thin glowing orange cracks, copper bands and rivets, a white-hot diamond stone in front; on the back: dark iron plates like the front with two or three thin glowing orange cracks, the copper band running over the top down to the neck, copper edge with rivets at the bottom, an overlapping neck plate; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_hearthwatch": [
+  "a guard's helm of brushed bronze-grey steel with a red crest and a red neck cloth, a hollow armour piece seen alone, exactly this design",
+  "brushed bronze-grey steel, bronze edges, a red feather crest with clear layered feathers, a red neck cloth, a white diamond stone in front; on the back: clean bronze-grey steel plates, one bronze band round the back at ear height with four rivets, one bronze ridge under the crest down to the neck, a neat leather neck strap with one buckle in the middle, clean red cloth with soft folds; the red crest with clear layered feathers; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_riftkeeper": [
+  "a fantasy knight's helmet with a crown of violet crystals",
+  "amethyst-violet plates with a soft lighter centre and calm shading, the bands of polished pale silver: smooth, one clear bright highlight along the top edge and an even lavender shadow below, clean straight borders between silver and violet, no dry brush strokes and no violet scrapes on the silver, violet crystals with clear flat facets (light, middle, dark), a dark plum inside behind the visor slits, the same care on the back; no pink",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_chestplate": [
+  "a knight's chestplate of blue-grey steel with warm brass edges and a brown leather belt, a hollow armour piece seen alone, exactly this design",
+  "blue-grey steel plates all round, warm brass edges, brown leather belt, a round white stone in front; on the back: blue-grey steel back plates like the front, a raised spine ridge, brass edges round the shoulder plates and along the lower rib plates, two brown leather straps with brass buckles, the leather belt all round; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "mapkit_hoist_crystal": [
+  "a wooden mine hoist: two leaning posts with a beam, a rope over a wheel, a crate of crystals and a rope drum, exactly this design",
+  "warm mid-brown timber with visible wood grain and lighter cut ends (the posts and beams are clearly brown, never black), light brown rope, a grey-violet stone wheel, violet stone feet, blue and violet crystals in an orange-brown crate; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 25,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "mapkit_arch_forest": [
+  "a round stone gate arch of a sunny forest ruin, exactly this design",
+  "large warm sand-coloured stone blocks with soft painted bevels and thin darker joints, the same sandstone as an old sunny ruin, wedge stones round the arch, small tufts of fresh green moss on some ledges, a few small sand-coloured stones on the ground; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 20,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "mapkit_bridge_forest": [
+  "a flat bridge of a sunny forest ruin: a wooden deck between two low stone walls, exactly this design",
+  "deck of single warm honey-brown planks with grain, dark gaps between them and nail heads at the ends; low walls and corner posts of warm sand-coloured stone blocks with soft bevels and thin joints, small tufts of fresh green moss on the corners; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 32,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "hub_training_dummy": [
+  "a straw training dummy on a wooden cross foot with a steel helmet, a breast guard and a round wooden target shield, exactly this design",
+  "golden straw and burlap, warm brown wood with grain, clean blue-grey steel helmet with rivets and no holes in it, a red and cream target shield, brown leather straps; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_leafling": [
+  "a cute round green seedling creature with one big leaf on its head, seen alone, exactly this creature and this face",
+  "fresh spring-green round body, slightly lighter belly, a collar of darker green leaves round the top of the head with clear leaf edges, one big leaf with a clear middle vein, big friendly brown eyes and an open smile only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_slimey": [
+  "a cute green slime drop creature, seen alone, exactly this creature and this face",
+  "glossy clear apple-green jelly, darker green towards the bottom, a few small round lighter bubbles, one small soft highlight near the top, big friendly brown eyes and an open smile only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_voiddrake": [
+  "a small purple night dragon with wings, seen alone, exactly this creature and this face",
+  "deep violet scales, a darker violet back, lilac belly plates, warm cream horns and claws, violet wing skin with small star dots, the tail violet on top and lilac below; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_minigolem": [
+  "a cute little golem of brown stones, seen alone, exactly this creature and this face",
+  "warm sandy brown and mid brown stones with clear flat faces and darker gaps between them, friendly amber eyes and a glowing amber stone on the chest only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_emberfox": [
+  "a cute sitting fox with a big flame-like tail, seen alone, exactly this creature and this face",
+  "bright orange fur in clear tufts, cream chest, cream cheeks and tail tip, dark brown ear tips and paws, big amber eyes only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_mosskitten": [
+  "a cute brown and cream forest kitten with green moss on its back and little flowers at the ear, seen alone, exactly this creature and this face",
+  "cream fur with warm brown stripes in clear tufts, fresh green moss leaves on neck and back, brown ears, cream tail with brown rings, big amber eyes only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_crystalowl": [
+  "a cute round owl with ice crystal feathers, seen alone, exactly this creature and this face",
+  "cream face and belly, warm brown layered back feathers with clear edges, pale blue crystal feathers on the brows and wings, big amber eyes and a small beak only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_stonepup": [
+  "a cute sitting puppy of grey stone with moss, seen alone, exactly this creature and this face",
+  "warm light grey stone with clear flat faces and darker cracks, fresh green moss patches on the head and back, a brown collar with a gold tag, big brown eyes and a smile only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_brambleguard": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "moss-green leather with a fine leaf-vein pattern, brass edges, a golden oak leaf and a small pale stone in front, brown lacing on the back, on each plain side one slim thorn vine with a small golden leaf climbing from the lower edge, small moss tufts at the corners; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_cinderforge": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "dark iron plates with two or three thin glowing orange cracks, copper edges and copper rivets, a red-brown leather strap all the way round, a white-hot stone in a copper ring in front; the plain sides and the back get overlapping dark iron plates with one thin orange crack each; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_moonstone": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "night-blue enamel with a soft marbled tone, polished silver scalloped edges, a silver crescent with a white stone in front and a silver crescent on the back, one slim silver line and three tiny silver stars on each side; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_riftkeeper": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "deep amethyst plates with a soft lighter centre, pale rose-silver bands, violet diamond crystals with clear light and dark facets, thin glowing violet rune marks; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_rimewarden": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "light ice-blue plates, polished white-silver edges, a deep blue strap with a silver buckle, a white snowflake and light-blue ice crystals in front; sides and back get faint frost ferns and one ice crystal each, the inside dark blue; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_moonstone": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "grey-blue chain mail of clear round rings in neat rows, night-blue plates with a soft marbled tone, polished cool silver edges (never pink), silver crescents, a white stone in front, a night-blue strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_rimewarden": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "white-silver chain mail of clear thick rings over deep blue cloth, light ice-blue plates with polished silver edges, a round ice stone in front, ice crystals at the corners, a deep blue strap with a silver buckle, white snowflakes; the sides the same light ice-blue plates as the front, no flat dark blue areas; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_cinderforge": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "overlapping dark iron plates with a few thin glowing orange cracks, copper edges and rivets, red-brown leather straps with copper buckles, a white-hot stone in front; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_riftkeeper": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "deep amethyst plates with a soft lighter centre, pale rose-silver bands with a clear silver shine, violet diamond crystals with light and dark facets, a dark plum strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_rimewarden": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "light ice-blue plates with polished white-silver edges, small light-blue ice teeth, white snowflakes and frost ferns, a deep blue strap with a silver buckle, a round ice stone in front; the sides the same light ice-blue plates as the front, no flat dark blue areas; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l1": [
+  "a small storm tower: one pointed standing stone in a wooden collar on a round stone base, exactly this shape",
+  "pale grey-lilac stone with clear flat faces, one big clear glowing violet lightning bolt carved into the front face and the same bolt on the back face, a few thin glowing violet veins running from it over the sides, warm brown planks with golden bands, sand-coloured base stones with fresh grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l1_frostfall": [
+  "a small storm tower in winter dress: one pointed standing stone in a wooden collar on a round stone base with snow, exactly this shape",
+  "pale blue-grey stone with clear flat faces and clean white snow caps, one big clear glowing violet lightning bolt carved into the front face and the same bolt on the back face, warm brown planks with golden bands, red and white candy canes, green fir twigs with red berries; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2": [
+  "a storm tower: a tall four-sided slate spire with a golden finial on a wooden and stone base, exactly this shape",
+  "deep violet slate panels with a soft lighter centre, one big clear glowing light-violet lightning bolt on each of the four panels, polished golden bands, warm brown wood panels, pale stone frames, sand-coloured base stones with fresh grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_forest_mushrooms": [
+  "a group of forest toadstools on a mossy mound, exactly this design",
+  "one big bright red cap with round cream spots all the way round (the whole cap the same red, no orange or white patches), cream gills and stems, two small magenta caps, fresh green moss mound with brown earth; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_forest_outcrop": [
+  "a group of round grey forest rocks with moss and one thick brown root, exactly this design",
+  "cool grey stone with clear flat faces and a few darker cracks, fresh green moss caps with clear leafy edges, a warm brown root with bark lines, small green ferns; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 180
+  }
+ ],
+ "map_magma_brazier": [
+  "a square stone fire bowl of a lava forge with coals and a flame, exactly this design",
+  "dark basalt blocks in grey-brown with clear flat faces, iron bands with copper diamond studs, thin glowing orange joints between the stones, glowing orange coals, a yellow-orange flame; the stone clearly dark and grey-brown, never plain red; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_cave_crystals_b": [
+  "a cluster of big cave crystals on a rock foot, exactly this design",
+  "light blue and violet crystals, every crystal with clear flat facets, one light facet, one middle and one dark, a thin bright edge between them, a dark blue-violet rock foot with small crystal chips; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "enemy_goblin_rigged": [
+  "a grinning green goblin in a brown leather vest, seen alone, exactly this creature and this face",
+  "fresh green skin with soft darker shading, lighter inner ears, dark brown tuft of hair, brown leather vest with stitched seams, brown belt with a golden buckle, brown wrist straps and boots; on the back: the vest with a stitched middle seam, two leather patches, the belt going round, shoulder blades softly shaded; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "enemy_imp_rigged": [
+  "a cheeky little red fire imp with horns, small wings and a tail, seen alone, exactly this creature and this face",
+  "warm red skin with softly darker back and arms, orange glowing belly cracks only on the front, dark maroon horns and claws with light tips, wings with darker bones and lighter orange skin, a row of small darker spots down the back, a dark tail tip; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "enemy_shade_rigged": [
+  "a small floating ghost in a torn violet hooded cloak with glowing eyes, seen alone, exactly this creature",
+  "violet cloth with clear painted folds, darker violet in the folds and at the torn lower edges, a lighter violet hem, the inside of the hood nearly black, two white-violet eyes, a golden clasp; the inside of every hole in the cloth very dark violet, never white or grey; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "boss_molten_golem_rigged": [
+  "a huge golem of dark volcanic rock with glowing lava between the plates, seen alone, exactly this creature and this face",
+  "dark plum-brown basalt plates with clear flat faces and one crisp light edge, glowing lava in the gaps from deep orange to yellow in the middle, fists glowing hot; on the back: the same clear rock plates with lava gaps; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "boss_shadow_queen_rigged": [
+  "a proud shadow queen in a long violet gown with a high collar and a crown, seen alone, exactly this figure and this face",
+  "deep violet gown with clear long folds, lighter lilac trim lines, pale lilac skin, dark violet hair with soft strands, a crystal crown in violet; on the back: long hair in clear strands, a cape with folds and a lilac trim, the hem fading into light lilac smoke; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "guard_post_guard": [
+  "a young town guard with a round helmet, a spear and a round wooden shield, seen alone, exactly this figure and this face",
+  "brown-grey steel helmet with a golden brim and rivets, red tunic with a white castle tower and white trim, grey chain mail sleeves, brown belt and boots with straps, a wooden spear with a steel tip, one oval wooden shield with a golden rim, rivets and boss, its inner side plain brown wood with a leather strap; hands with clearly separated fingers; on the back: the tunic with a middle seam, belt going round; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_moonstone": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "night-blue plates with a soft marbled tone and a lighter centre, polished cool silver edges and rivets (never pink or gold), silver crescents, a white stone in front, dark chain mail between the plates, a night-blue strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_riftkeeper": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "deep amethyst plates with a soft lighter centre, pale rose-silver bands with a clear silver shine and rivets, violet diamond crystals with clear light and dark facets, a dark plum strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_cinderforge": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "overlapping dark iron plates (dark grey-brown, clearly darker than the copper) with a few thin glowing orange cracks, bright copper edges and rivets, a red-brown leather strap with a copper buckle, a white-hot stone in a copper ring in front; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_brambleguard": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "moss-green leather with a fine leaf-vein pattern, brass edges, three big golden oak leaves with clear veins, one slim dark thorn vine, a pale stone in front, a dark brown leather strap with a brass buckle; the flat top is dark brown and quiet; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_lanternwood": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "honey-yellow leather with fine stitching along its edges and a soft darker tone toward the lower end, dark brown leather straps and rims with stitches, copper rivets, a lantern sign on the back, a white stone in a copper star in front; the sides get the same stitched seams and one small painted leaf each, no empty areas; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_thorn_frostfall": [
+  "a log barricade in winter dress with a row of sharp spikes in front, a round wooden shield with a golden rim, snow, fairy lights and presents, exactly this shape",
+  "warm brown logs with clear bark lines, clean white snow, white icing lines, candy cane stripes in red and white, the spikes dark red with black-brown tips so that they stand out clearly, a golden shield rim and boss on both sides, green fir garland with red berries; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_root_ironoakwall": [
+  "a log barricade overgrown by thick tree roots, with a small green tree on top and a round shield in the middle, exactly this shape",
+  "the thick roots dark grey-brown with clear bark lines, the logs behind them lighter warm honey-brown so that roots and wall can be told apart, bright golden bands, post caps, shield rim and boss, fresh green leaves and moss, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_root_frostfall": [
+  "a log barricade overgrown by thick tree roots in winter dress, with a small snowy tree on top and a round shield in the middle, exactly this shape",
+  "the thick roots dark grey-brown with clear bark lines, the logs behind them lighter warm honey-brown so that roots and wall can be told apart, clean white snow, candy cane posts in red and white, a green garland with red berries, small presents, a golden shield rim and boss; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l2_scrapworks": [
+  "a big crossbow tower built from scrap parts on a round stone base, exactly this shape",
+  "the big bow of dark blue-grey steel with bright worn edges, a cream string, a bright steel bolt tip and red feathers that stand out, the stock and frame of warm brown wood with rust-red metal plates and copper bolts, olive-green plates with cream stripes, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l2_frostfall": [
+  "a big crossbow tower in winter dress on a round snowy stone base, exactly this shape",
+  "the big bow with clear red and white candy cane stripes under clean white snow, a cream string, a bright steel bolt tip and red feathers that stand out, frame of dark warm brown wood with white icing lines, golden fittings, a green garland with red berries, light-blue icicles, small presents; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l3_frostfall": [
+  "a round fortress tower with two big crossbows in winter dress, exactly this shape",
+  "the two bows dark green with golden ends and fittings so that they stand out clearly from the red floor, cream strings, bright steel bolt tips with red feathers, cream stone walls with clear joints, clean white snow, red banners with a white snowflake, a green garland, small presents; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l2_winterheart": [
+  "a pink frost tower with a crown of big crystals on a round stone base, exactly this shape",
+  "pink-violet crystals with clear flat facets, on every crystal one light, one middle and one dark facet and a thin bright edge between them, no clouds in them, golden curls clearly drawn, crimson ribs, lilac panels with one big clear white snowflake each, cream-gold bands, white icicles, a lilac stone base with moss; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l3_blizzardcrystal": [
+  "an ice crystal shrine with golden rings on a snowy round tower, exactly this shape",
+  "clear saturated light-blue ice crystals with flat facets (light, middle and deeper blue, thin white edge between them), the middle crystal a deeper glowing blue, golden rings and bands, the tower's stones pale grey-blue so that they stand apart from the clean white snow, a golden snowflake on the white banner; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2_frostfall": [
+  "a storm tower in winter dress: a tall four-sided slate spire with a striped lightning rod on a wooden and stone base, exactly this shape",
+  "deep blue slate panels with a soft lighter centre, one big clear glowing light-violet lightning bolt on each of the four panels, clean white snow and light-blue icicles, red and white candy cane rod with golden ball and prongs, warm brown wood, white icing lines, small presents, pale base stones with snow; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2_scrapworks": [
+  "a storm tower built from scrap metal: a tall four-sided spire with a copper lightning rod on a wooden and stone base, exactly this shape",
+  "rust-red and olive-green metal plates with rivets and seams, blue-grey steel patches, one big clear glowing light-yellow lightning bolt on each of the four panels, bright polished copper rod and ball, brass bands, dark warm brown wood, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "plaza_counter": [
+  "a merchant's wooden counter with a pair of scales on it, stone feet and rope-bound posts, exactly this design",
+  "dark warm brown planks with clear wood lines, a lighter counter top, the scales of polished bright gold standing out clearly, cream ropes with clear twisted strands, cool light grey stone blocks with clear joints, a red cloth with a golden border; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "plaza_lighthouse": [
+  "a round stone lighthouse with a lantern room and a dome on a square base, with barrels beside the door, exactly this design",
+  "cream stone blocks with clear joints and a few darker and lighter stones all the way round, the dome in deep teal-green with golden ribs, the lantern glass glowing pale yellow, golden railings, dark brown wooden door, window frames and barrels with iron bands, cool grey base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_bloom_l2": [
+  "two big closed purple flowers growing from a wooden barrel on a round stone base, exactly this shape",
+  "purple petals with soft lighter edges and fine darker lines, the puckered flower mouths dark poison green outside with a bright glowing yellow-green opening and one glowing drop, fresh green stems and leaves with a light middle line, dark brown barrel wood with clear lines, golden bands, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_sower_l1": [
+  "a wooden seed thrower: a barrel base with a throwing arm and a scoop full of spiky bramble balls, exactly this shape",
+  "the bramble balls dark green with bright crimson thorn tips so that each ball can be told apart, the scoop of light honey-brown wood with clear lines, cream ropes, dark brown barrel wood, golden bands with rivets, a fresh light-green vine, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_sower_l2": [
+  "a wooden seed thrower: a barrel base with a throwing arm and a scoop full of spiky bramble balls, exactly this shape",
+  "the bramble balls dark green with bright crimson thorn tips so that each ball can be told apart, the scoop of light honey-brown wood with clear lines, cream ropes, dark brown barrel wood, golden bands with rivets, a fresh light-green vine, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_sower_l3": [
+  "a big wooden seed thrower: a barrel base with one big and one small throwing arm with scoops full of spiky bramble balls, exactly this shape",
+  "the bramble balls dark green with bright crimson thorn tips so that each ball can be told apart, the scoops of light honey-brown wood with clear lines, cream ropes, dark brown barrel wood, golden bands with rivets, a fresh light-green vine, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l1_frostfall": [
+  "a small crossbow tower in winter dress on a round snowy stone base, exactly this shape",
+  "the bow arms with clear red and white candy cane stripes, only a thin clean edge of white snow on top of them, a cream string, a bright steel arrow tip with a dark edge so that it stands out in front of the bow, red feathers, stand of dark warm brown wood with a few white icing lines, golden fittings, a green garland with red berries, light-blue icicles, pale grey-blue base stones under white snow; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l2_titanballista": [
+  "a big crimson crossbow tower on a round stone base, exactly this shape",
+  "the big bow arms bright gold with ivory ends so that they stand apart from the crimson stock, a cream string, a big bright steel bolt tip and ivory feathers that stand out, crimson plates with a thin golden edge and one small golden star, stand of dark warm brown wood, polished golden bolts and crank, pale cream base stones with clear joints and grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l3_titanballista": [
+  "a round fortress tower with two big crimson crossbows, exactly this shape",
+  "the round wall and its battlements of warm cream-white stone blocks with clear joints and a few darker stones (not pink), the floor of dark brown planks, the two crossbows with crimson stocks and bright golden bow arms so that they stand out clearly, cream strings, bright steel bolt tips, crimson banners with a golden edge and a golden star, golden fittings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_l1_frostfall": [
+  "a low log barricade in winter dress, exactly this shape",
+  "warm brown logs with clear bark lines, the round log ends pale with clear growth rings and a dark bark edge, clean white snow with icicles, candy cane stripes in red and white with sharp edges, cream ropes with clear twisted strands, green fir garland with red berries, small presents with golden bows; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_l2_scrapworks": [
+  "a log barricade mended with scrap metal, with a round metal shield in the middle, exactly this shape",
+  "warm honey-brown logs with clear bark lines, the round shield of dark blue-grey steel with a bright copper rim and boss so that it stands out at once, bright brass gears, blue-grey patches with rivets, one clean plate with straight yellow and dark stripes, cream ropes, copper post caps, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_thorn_scrapworks": [
+  "a log barricade mended with scrap metal, with a row of sharp spikes in front and a round metal shield, exactly this shape",
+  "warm honey-brown logs with clear bark lines, the front spikes of blue-grey steel with bright sharp tips so that they stand out clearly from the wood, the round shield copper with a bright rim, brass gears, olive-green patches with rivets, cream ropes, copper post caps, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_flame_l1_frostfall": [
+  "a small cannon tower in winter dress on a round snowy stone base, exactly this shape",
+  "the inside of the barrel deep dark brown-black at the back with a warm orange glow only on its inner rim, so that it reads as a deep round hole, the barrel of polished copper-brown with clean golden bands, a thin clean cap of white snow, light-blue icicles, candy cane posts in red and white, a green garland with fairy lights, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_flame_l3_phoenixcannon": [
+  "a crimson and gold cannon tower with three barrels and a boiler on a round stone base, exactly this shape",
+  "the inside of every barrel deep dark red-black at the back with an orange glow on the inner rim, so that each reads as a deep round hole, crimson barrels with ivory-gold rings, the feathers under the barrels bright orange with golden edges so that every feather can be told apart, crimson plates with a thin golden edge, glowing yellow slots, pale cream base stones with clear joints; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l3_scrapworks": [
+  "an ice crystal shrine built from scrap metal on a round tower, exactly this shape",
+  "clear light-blue ice crystals with flat facets (light, middle and deeper blue, thin white edge between them), the middle crystal a deeper glowing blue, the big bowl of clean polished copper with a bright rim and a few neat blue-grey patches with rivets (no muddy spots), warm brown planks, brass gears, cream ropes, one cream cloth with an olive stripe on the back, pale warm base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l3_winterheart": [
+  "a pink crystal shrine with a big crystal heart inside a ring on a round tower, exactly this shape",
+  "the big crystal heart bright white-pink with clear facets and a thin golden edge so that it stands out at once, the tall crystals round it deep magenta with flat facets (light, middle, dark, thin bright edge), ring and curls of polished gold, lilac panels with one big clear white snowflake each, crimson ribs, a lilac stone base with moss; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_drum_l2": [
+  "a big war drum on a wooden stand with two flags on a square stone base, exactly this shape",
+  "the drum's shell of light honey-coloured wooden staves with clear lines, clearly lighter than the stand, golden bands, the cream drum skin with a soft darker edge and two dark brown drumsticks with cream ends, the stand of dark chocolate-brown wood, golden corner fittings and bolts, bright red flags with a golden edge, pale base stones with clear joints and grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_lantern_l1": [
+  "a wooden post with an arm and a hanging lantern on a stone foot, exactly this shape",
+  "the lantern's panes one clear even glowing turquoise, brightest in the middle, with a clean dark golden frame, the post of warm brown wood with clear long grain lines all the way round, golden fittings with bolts, pale foot stones with clear joints and grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_prism_l3": [
+  "a round stone tower with a big crystal and three round mirrors on top, exactly this shape",
+  "the big crystal a glowing pale yellow, almost white at its tip, with clear flat facets (white-yellow, yellow, warm honey, thin white edge), clearly lighter than everything round it, the three round mirrors with a pale silver-blue shiny inside and a dark bronze rim, the bands of darker bronze-gold with bright rivets, dark brown wooden ribs, warm cream stone blocks with clear joints, a small golden sun sign, a dark wooden door; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ranger_l1_scrapworks": [
+  "a small wooden watch tower mended with scrap metal on a round stone base, exactly this shape",
+  "the roof of deep rust-red metal plates with clean seams and rivets, clearly redder and darker than the wood, with two neat olive-green patches and blue-grey steel edges, the posts and beams of warm honey-brown wood with clear lines, the platform's fence of lighter planks, bright brass gears, blue-grey steel plates, a pale wooden ladder that stands out from the frame, cream ropes, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l3_scrapworks": [
+  "a tall storm tower built from scrap metal with a big violet glass ball on top, exactly this shape",
+  "calm big plates: dark blue-grey steel and warm rust-red, bright polished copper pipes and rings that stand out, a few brass gears, one big clear glowing violet lightning bolt on the front plate, the cloth on the back cream with straight olive stripes and a clean edge, the violet glass ball with a clear light and dark side, dark brown wood, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2_tempestobelisk": [
+  "a storm tower: a tall four-sided dark slate spire with a golden lightning rod and a turquoise jewel, on a wooden and stone base, exactly this shape",
+  "deep blue-black slate panels with a soft lighter centre and clean edges, on EACH of the four panels the same big clear bright-gold lightning bolt in the middle, golden bands and prongs, a bright glowing turquoise jewel, dark red-brown wood, cream arches, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l1_skybreakerobelisk": [
+  "a broad violet storm stone held by wooden wedges and golden bands on a round stone base, exactly this shape",
+  "deep violet stone with big flat facets (light, middle, dark, thin light edge), a pink-violet tip, one big clear glowing golden lightning bolt on the front and the same on the back, dark red-brown wood wedges with clear lines, golden bands, lilac-grey base stones with clear joints and grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_cave_crystals": [
+  "a group of big cave crystals growing from a rock, exactly this shape",
+  "every crystal with clean flat facets: one light, one middle and one dark side and a thin bright edge between them, no clouds in them, the big ones clear light blue, the smaller ones violet, a soft glow at their feet, the rock underneath dark slate-violet with clear cracks and flat planes so that single stones can be told apart; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_cave_lantern": [
+  "a wooden post with an arm and a hanging lantern on a heap of cave stones, exactly this shape",
+  "the post of warm brown wood (not orange) with clear long grain lines all the way round and pale cut ends, cream rope with twisted strands, the lantern's frame dark violet iron with clean edges, its panes one even warm yellow glow, the stones slate-violet with flat planes and clear dark gaps between them; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_magma_forge": [
+  "a big stone forge with a chimney, an anvil and a water trough, exactly this shape",
+  "dark charcoal-red bricks with clear lighter joints, all four sides alike, the iron bands and the anvil dark blue-grey steel with bright edges so that they stand out, golden-orange rims, inside the front arch clear painted flames: yellow core, orange tongues, dark red behind, light blue water in the trough; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_magma_wall": [
+  "a piece of castle wall with two pillars, a banner, chains and a fire bowl, exactly this shape",
+  "dark charcoal-red bricks with clear lighter joints, the chains dark iron with bright edges, the banner deep crimson with a golden edge and a golden hammer, the cloth on the back side crimson with the same golden edge all round, golden diamonds on the pillars, the flame yellow in the middle and orange outside; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "plaza_lantern": [
+  "a thick wooden mooring post with a rope and a hanging lantern on a stone foot, exactly this shape",
+  "the post of dark warm brown planks with clear grain lines, clean dark gaps and pale cut tops, cream rope with clear twisted strands, dark iron band and arm with bright bolts, the lantern with a dark golden frame and one even bright yellow glow in its panes, cool light grey foot stones with clear joints; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "crypt_skeleton": [
+  "a cartoon skeleton warrior with a helmet, a round shield on the back and a broken sword, exactly this character",
+  "the helmet of dark blue-grey iron with clean broad bands, bright edges and a few rivets, no clouds, the sword blade of cool light steel with a bright cutting edge and only small rust spots near the grip, ivory bones with soft warm shadows between them, glowing green eyes in dark sockets, an old moss-green cloth, dark brown leather boots and belt, a wooden shield with an iron rim; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 8,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "boss_goblin_king_rigged": [
+  "a fat cartoon goblin king with a crown, a red cape with fur trim and a spiked club, exactly this character",
+  "the fur trim clean cream-white in soft tufts with a few small neat black-brown ermine tails, no brown blotches, the cape rich crimson with long clear folds (light ridge, dark valley) all over the back, fresh green skin with a lighter belly, golden crown with red stones, golden bracelets, dark brown leather, the club dark wood with bright steel spikes; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 8,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_greave_brambleguard": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "moss-green leather with a fine leaf-vein pattern on every side, brass edges, golden oak leaves with clear veins, one slim dark thorn vine, a pale stone in front, a dark brown leather strap with a brass buckle; the flat top and the inside are dark brown and quiet; the two sides show the same green leather and one small painted leaf, no dark strips; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "keep_hero": [
+  "a stone statue of a young hero with a raised sword and a green cape on a round base, exactly this statue",
+  "the statue of warm light stone with soft grey-brown shadows in every fold, clear eyes, brows and mouth, the hair a little darker stone with clear locks, the armour plates a slightly cooler grey stone with thin golden edges, a polished steel-white sword with a golden grip, the cape rich leaf-green with long clear folds (light ridge, dark valley) all over the back, light grey rock with cracks, a dark wooden base with a golden band; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "keep_shop": [
+  "a wooden market stall with a striped cloth roof and glass jars full of blue gems, exactly this design",
+  "the roof with straight clean stripes in sky blue and cream on both sides, the glass jars showing the blue gems inside from every side, also from behind, with a white shine and a golden lid, dark warm brown wood with clear grain lines, planks with clear gaps on the counter's back, golden fittings, crates full of blue gems, light stone feet; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "keep_forge": [
+  "an open blacksmith's hut with a red tile roof, a stone chimney and an anvil, exactly this design",
+  "red roof tiles, each tile with a light lower edge, a soft shadow under the next one and slightly different reds, dark warm brown beams with clear grain lines, cream wall stones with clear joints, the forge fire glowing orange, dark steel anvil with bright edges, golden fittings, a warm yellow window; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tree_oak": [
+  "a round oak tree",
+  "warm brown bark whose grain follows the trunk and roots, a full round crown of grouped painted leaves, warm yellow-green on top, mid green at the sides, cool dark green below, leaf groups that run across the clumps so that the crown reads as one mass, never as separate balls",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_hearthwatch_shell": [
+  "the back of a knight's helmet: a round brown iron shell with a golden rim, a red feather crest cut short on top and a red neck cloth, seen from behind",
+  "this first view is the BACK of the helmet: one calm warm brown iron surface with soft brushed light, exactly ONE golden band running once round the head at half height with one golden rivet in the middle, one narrow golden rib going straight down the middle of the back from the crest to the band, one single golden flame sign in the middle under the band, the golden rim at the bottom; everything symmetrical, no buckles, no second rib, no red marks, no white dotted line, nothing else; the red cloth below without any sign",
+  {
+   "elev": 8,
+   "span": 1.2,
+   "az0": 180
+  }
+ ],
+ "mapkit_face_crystal": [
+  "a retaining wall with a rim of flagstones in a crystal cave",
+  "slate-violet blocks, every stone with its own clear value (from deep indigo to light lavender, neighbours never the same), a pale lit upper edge and dark joints, light-blue crystals with clear flat facets and a soft glow at their feet, the flagstones on top clearly lighter than the wall; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_face_forest": [
+  "a retaining wall with a rim of flagstones",
+  "warm pale sandstone blocks, every stone with its own clear value (cream, honey, grey-beige, neighbours never the same), a softly lit upper edge, a few painted chips and darker joints, moss cushions painted as many small leafy tufts with a clear light and dark side, the flagstones on top clearly lighter than the wall; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_face_magma": [
+  "a retaining wall with a rim of flagstones in a lava fortress",
+  "dark charcoal basalt blocks, every stone with its own clear value (from slate grey to warm plum-brown, neighbours never the same), a warm lighter upper edge and deep dark joints, a few broad cracks with a yellow core and an orange-red edge that glow softly on the stone beside them, on the front as well as on the back, the flagstones on top clearly lighter grey than the wall; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "keep_coal": [
+  "a wooden box full of coal with a shovel stuck in it",
+  "every lump of coal with clear flat facets: one light blue-grey, one middle grey, one black side; the box of light honey-brown planks with clear lines and dark iron corners, the shovel with a bright steel blade and a pale wooden handle that stands out from the coal; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "keep_ring": [
+  "a flat ring of paving stones on the ground",
+  "paving stones each with its own clear value (cream, honey, grey-beige) and soft wear in the middle, dark even joints, the four bigger marker stones pale blue-grey with one big simple golden sun sign each; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 40,
+   "span": 1.1,
+   "az0": 0
+  }
+ ],
+ "mapkit_flags_forest": [
+  "a few flat flagstones lying in the grass",
+  "flagstones each with its own clear value (cream, honey, grey-beige), a light upper edge all round of even width, a soft worn middle, one or two fine cracks, a little moss in the gaps, no clouds; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 40,
+   "span": 1.1,
+   "az0": 0
+  }
+ ],
+ "mapkit_low_forest": [
+  "a low ruined garden wall with moss on top",
+  "warm pale sandstone blocks, every stone with its own clear value (cream, honey, grey-beige, neighbours never the same), a softly lit upper edge, a few painted chips and darker joints, moss cushions painted as many small leafy tufts with a clear light and dark side; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_low_magma": [
+  "a low broken wall in a lava fortress",
+  "dark charcoal basalt blocks, every stone with its own clear value (from slate grey to warm plum-brown, neighbours never the same), a warm lighter upper edge and deep dark joints, a few broad cracks with a yellow core and an orange-red edge that glow softly on the stone beside them, on the front as well as on the back; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_pad_magma": [
+  "a round stone platform of three rings in a lava fortress",
+  "dark basalt stones, the outer ring dark charcoal, the middle ring lighter grey-plum, the middle disc dark again with one big simple flame sign carved in it and filled with a soft orange glow, the glowing joints all of one even width; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 40,
+   "span": 1.1,
+   "az0": 0
+  }
+ ],
+ "mapkit_pillar_forest": [
+  "a broken stone pillar with moss and a fallen piece beside it",
+  "warm pale sandstone blocks, every stone with its own clear value (cream, honey, grey-beige, neighbours never the same), a softly lit upper edge, a few painted chips and darker joints, moss cushions painted as many small leafy tufts with a clear light and dark side, the shaft with soft upright flutes painted across the joints so that it reads as one pillar; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 15,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "tree_dead": [
+  "a twisted dead tree without leaves",
+  "grey-brown bark whose lines follow the trunk, the roots and every branch, light grey ridges and dark plum hollows, one dark knot hole, paler broken tips, a little moss at the foot; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "map_magma_spires": [
+  "a group of dark volcanic rock spires",
+  "dark plum-brown volcanic rock with big clear flat planes: one lit warm side, one middle, one dark side, a thin warm edge between them, a few glowing orange cracks at the foot, single stones at the foot told apart by dark gaps, no white or grey streaks; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 15,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_furnace_magma": [
+  "a stone furnace with a chimney, two flames inside its glowing mouth and a lava runnel in a lava fortress",
+  "dark charcoal basalt blocks, every stone with its own clear value (from slate grey to warm plum-brown, neighbours never the same), a warm lighter upper edge and deep dark joints, a few broad cracks with a yellow core and an orange-red edge that glow softly on the stone beside them, on the front as well as on the back, the wall beside the mouth is plain stone without any flame on it, the metal bands of blue-grey steel with bright edges and rivets, the lava in the mouth and the runnel yellow in the middle and orange at the edge; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_pillar_magma": [
+  "a broken stone pillar with a fallen piece beside it in a lava fortress",
+  "dark charcoal basalt blocks, every stone with its own clear value (from slate grey to warm plum-brown, neighbours never the same), a warm lighter upper edge and deep dark joints, a few broad cracks with a yellow core and an orange-red edge that glow softly on the stone beside them, on the front as well as on the back, every crack different, two calm shaft pieces without any crack; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 15,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_wall_magma": [
+  "a ruined wall run in a lava fortress",
+  "dark charcoal basalt blocks, every stone with its own clear value (from slate grey to warm plum-brown, neighbours never the same), a warm lighter upper edge and deep dark joints, a few broad cracks with a yellow core and an orange-red edge that glow softly on the stone beside them, on the front as well as on the back; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "keep_watchtower": [
+  "a stone watchtower with a timber lookout, a shingled roof and a pennant",
+  "warm pale stone blocks each with its own value and even dark joints, no bright specks in the joints, railings of light honey-brown wood and floor boards of dark brown wood so that they can be told apart, roof shingles in calm overlapping rows of warm red-brown with one soft lighter lower edge, no black outlines, a royal blue pennant with a golden edge; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 20,
+   "span": 1.1,
+   "az0": 0
+  }
+ ],
+ "mapkit_bridge_crystal": [
+  "a stone bridge with a wooden deck in a crystal cave",
+  "slate-violet blocks, every stone with its own clear value (from deep indigo to light lavender, neighbours never the same), a pale lit upper edge and dark joints, light-blue crystals with clear flat facets and a soft glow at their feet, the deck of warm brown planks, each plank with its own value and a few clear grain lines, thin dark brown gaps; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_bridge_magma": [
+  "a stone bridge with a wooden deck in a lava fortress",
+  "dark charcoal basalt blocks, every stone with its own clear value (from slate grey to warm plum-brown, neighbours never the same), a warm lighter upper edge and deep dark joints, a few broad cracks with a yellow core and an orange-red edge that glow softly on the stone beside them, on the front as well as on the back, the deck of lighter warm brown planks that stand out clearly from the dark stone, each plank with its own value and a few clear grain lines, dark iron nails, small clear flames, yellow inside and orange outside; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_pad_crystal": [
+  "a round stone platform of three rings in a crystal cave",
+  "slate-violet blocks, every stone with its own clear value (from deep indigo to light lavender, neighbours never the same), a pale lit upper edge and dark joints, light-blue crystals with clear flat facets and a soft glow at their feet, the outer ring deep indigo, the middle ring light lavender, the disc in the middle indigo again with one big simple crystal sign that glows light blue; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 40,
+   "span": 1.1,
+   "az0": 0
+  }
+ ],
+ "mapkit_set_forest": [
+  "an old stone doorway with moss and a fallen block",
+  "warm pale sandstone blocks, every stone with its own clear value (cream, honey, grey-beige, neighbours never the same), a softly lit upper edge, a few painted chips and darker joints, moss cushions painted as many small leafy tufts with a clear light and dark side, big blocks painted as several stones with cracks and one simple carved leaf sign on the lintel; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 15,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_stairs_forest": [
+  "a ruined stone staircase with a side wall",
+  "warm pale sandstone blocks, every stone with its own clear value (cream, honey, grey-beige, neighbours never the same), a softly lit upper edge, a few painted chips and darker joints, moss cushions painted as many small leafy tufts with a clear light and dark side, the treads clearly lighter than the wall below, no white; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 25,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "mapkit_tower_forest": [
+  "a ruined stone keep tower with an old tree grown through it and a dark open doorway",
+  "warm pale sandstone blocks, every stone with its own clear value (cream, honey, grey-beige, neighbours never the same), a softly lit upper edge, a few painted chips and darker joints, moss cushions painted as many small leafy tufts with a clear light and dark side, dark brown round roots with painted ridges climbing down the walls that stand out from the pale stone, a full oak crown of grouped painted leaves, warm yellow-green on top, cool dark green below, the doorway evenly dark; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 15,
+   "span": 1.1,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l2": [
+  "a big crossbow tower on a round stone base, exactly this shape",
+  "the big bow arms of dark blue-grey steel with bright worn edges, a cream string, a bright steel bolt tip and red feathers that stand out, stock and stand of warm brown wood with clear lines, golden fittings, bolts and crank, pale base stones with clear joints and grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_bloom_l1": [
+  "one big closed purple flower with a puckered mouth in front, growing from a wooden barrel on a round stone base, exactly this shape",
+  "ALL petals purple with soft lighter edges and fine darker lines, no green and no drops on the petals, the round puckered flower mouth fresh yellow-green with a dark opening, fresh green stem and leaves with a light middle line, dark brown barrel wood with clear lines, golden bands, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 180
+  }
+ ],
+ "tower_lantern_l2": [
+  "a big lantern on a wooden post with a ring of small rune stones on a round stone base, exactly this shape",
+  "the lantern's panes one clear even glowing turquoise, brightest in the middle, no smoke or clouds, clean golden frame with crisp edges, the small stones slate-grey with one clear glowing violet lightning sign each, dark warm brown wood with clear lines, pale cream base stones with clear joints; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_l2_frostfall": [
+  "a log barricade in winter dress with a round wooden shield in the middle, exactly this shape",
+  "warm brown logs with clear bark lines, clean white snow with small icicles, candy cane stripes in red and white with sharp edges, the round shield deep red with a golden rim and a golden boss so that it stands out at once, on both sides, dark iron bands, green fir garland with red berries, presents with golden bows, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l2_frostfall": [
+  "a frost tower in winter dress with a crown of ice crystals on a round stone base, seen from its back, exactly this shape",
+  "keep every colour as it is; the cream banner on this side carries one big clean light-blue snowflake with six equal arms; clean white snow and icicles, clear light-blue ice crystals with flat facets; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 180
+  }
+ ],
+ "tower_ranger_l3_scrapworks": [
+  "a round watch tower mended with scrap metal, with a wide round roof, exactly this shape",
+  "the roof of deep rust-red metal plates with clean seams, clearly redder and darker than the wall, a few blue-grey steel patches, the wall of warm honey-brown planks, broad blue-grey steel bands with rivets, a few bright brass gears, the striped awning cream and olive-green with a clean edge, olive-green flags with one simple golden gear, a dark wooden door in pale stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l1_piercerballista": [
+  "a small dark crossbow tower with golden fittings on a round base, exactly this shape",
+  "midnight-blue lacquered wood with soft light edges, bright gold fittings and rivets with a crisp shine, a cream string, a big bright steel arrow tip with a dark edge that stands out in front of the bow, crimson feathers, crimson shields with one simple golden arrow, small crimson flowers; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_thorn_ironoakwall": [
+  "a log barricade with a row of sharp spikes in front, golden bands and a round shield, exactly this shape",
+  "dark warm brown oak logs with clear bark lines, bright golden bands, caps and shield rim, the front spikes deep crimson with bright golden tips so that every spike can be told apart, the shield dark green with a golden boss on both sides, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l1_blizzardcrystal": [
+  "a small frost tower with one big ice crystal on a snowy round base, exactly this shape",
+  "the big ice crystal clear saturated light blue with flat facets (light, middle and deeper blue, thin white edge between them), the tower's stones pale grey-blue with clear joints so that they stand apart from the clean white snow, golden bands with rivets, a white banner with one big golden snowflake, small light-blue ice crystals round the foot; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ranger_l3_volleyranger": [
+  "a round stone watch tower with a wide golden-ribbed roof, exactly this shape",
+  "roof tiles in warm orange-red, clearly darker than the golden ribs, the ribs bright gold with a crisp shine, cream stone wall with clear joints and a few darker stones, dark brown wooden beams, white and orange awning with a clean edge, orange flags with one simple golden arrow, green ivy, a dark brown wooden door at the front and one painted on the wall at the top of the back stairs; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_babydragon": [
+  "a cute purple baby dragon pet, exactly this animal",
+  "saturated violet scales with soft lighter edges, a darker violet back, the belly and the muzzle pale cream so that the face stands out, big dark eyes with one big white shine and a violet ring, a pink open mouth, the inside of the wings light pink-lilac so that they stand apart from the body, golden horns and claws; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 8,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "gear_amulet_brambleguard": [
+  "a fantasy amulet: a round pendant of golden oak leaves and thorn twigs with a green stone, exactly this design",
+  "bright gold oak leaves with clear veins on the front and on the back, slim dark brown thorn twigs between them, the round backing dark moss-green (never grey), a clear green stone with flat facets and one white shine in a clean golden ring, an even golden loop on top; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 8,
+   "span": 1.15,
+   "az0": 0
+  }
+ ],
+ "tower_bloom_l3": [
+  "a big open purple flower with two closed ones beside it on a wooden barrel wrapped in thorny vines, on a round stone base, exactly this shape",
+  "purple-pink petals with soft lighter edges and fine darker lines, the open flower's middle bright glowing yellow-green, the closed flowers' puckered mouths dark green outside and bright yellow-green inside, fresh green vines and leaves with a light middle line and pale thorns, dark brown barrel wood with clear lines, golden bands, pale stones, pink mushrooms with white dots; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l2_blizzardcrystal": [
+  "a frost tower with a crown of ice crystals on a snowy round base, exactly this shape",
+  "the ice crystals clear saturated light blue with flat facets (light, middle and deeper blue, thin white edge between them), the tower's stones pale grey-blue with clear joints so that they stand apart from the clean white snow, golden bands and frames with rivets and light-blue gems, a white banner with one big golden snowflake, on the front and on the back; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ranger_l2_scrapworks": [
+  "a round watch tower mended with scrap metal, with a pointed roof and a pennant, exactly this shape",
+  "the roof of deep rust-red metal shingles with clean seams, clearly redder and darker than the wall, a few blue-grey steel patches, the wall of blue-grey steel plates with rivets and a few warm copper plates, bright brass gears, the railing of warm honey-brown wood, olive-green cloth with one simple golden gear, the pennant cream and olive-green, a dark wooden door in pale stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_l2_ironoakwall": [
+  "a log barricade with golden bands and a round shield in the middle, exactly this shape",
+  "dark warm brown oak logs with clear bark lines, bright golden bands and pointed golden caps, the round shield dark green with a bright golden rim, a golden boss and golden oak leaves on both sides, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_lantern_l3": [
+  "a tall lantern tower with a big round glowing glass under a golden crown and four small hanging lanterns, exactly this shape",
+  "the big glass one clear even glowing turquoise with one simple golden eye sign at the front, brightest in the middle, no smoke or clouds, the small lanterns and windows the same turquoise, clean golden frames with crisp edges, dark warm brown beams with clear lines, pale cream stones with clear joints, one simple carved diamond on each base stone; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_magma_spires_b": [
+  "one leaning red rock spire with a smaller one beside it in a lava land",
+  "warm deep red volcanic rock with big clear flat planes: one lit orange-red side, one middle red, one dark wine-red side, the flat tops plain orange-red with a thin yellow edge, one glowing yellow lava crack at the foot, no pink, no white and no grey patches; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 15,
+   "span": 1.15,
+   "az0": 0
+  }
+ ]
+}

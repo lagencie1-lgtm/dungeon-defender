@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The red gem in the guard becomes a tiny indistinct spot at phone size."
+    ],
+    "faults_B": [
+     "The red gem in the guard becomes a tiny indistinct spot at phone size."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean sword silhouette, convincing metallic highlights and a clearly separated leather grip. The slight size difference barely affects recognition."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The banner pole and silver ornament obscure the front of the bolt.",
+     "The silver fittings and tassels have noticeably softer, less defined edges than the crossbow.",
+     "At phone size the overlapping fittings form a cluttered patch in the centre."
+    ],
+    "faults_B": [
+     "The banner has a heavy dark outline that stands out against the more softly edged crossbow.",
+     "The bolt tip meets the banner rail in an awkward tangent."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B exposes the bolt and preserves the crossbow silhouette. Its simpler banner remains much easier to distinguish at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The individual toes become indistinct at phone size."
+    ],
+    "faults_B": [
+     "The bird occupies noticeably less of the available icon area.",
+     "At phone size the wing feathers and curled tail blend into a dense orange mass.",
+     "The feet are barely distinguishable at phone size."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A gives the expressive face, flame crest and sweeping tail enough space to remain distinct on a phone. Both versions have attractive, deliberate feather painting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The exposed log ends on the right are flat and softly painted compared with the front.",
+     "The lower ends of several upright posts fade into dark, blurry patches.",
+     "At phone size the overlapping posts crowd the central shield."
+    ],
+    "faults_B": [
+     "The oversized central shield obscures most of the middle post and much of the horizontal timber."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a stronger, simpler barricade silhouette, sharper wood grain and cleaner gold fittings. The three posts and shield remain immediately legible at phone size."
+   }
+  ]
+ }
+}

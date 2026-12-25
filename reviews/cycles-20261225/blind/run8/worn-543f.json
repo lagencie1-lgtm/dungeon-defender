@@ -1,0 +1,42 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The shoulder crystals form uneven clusters of tiny spikes, especially along the inner edges.",
+     "The back of the helmet has a broad, nearly featureless purple patch.",
+     "The sword guard has blurry, overlapping silver facets around the purple crystal."
+    ],
+    "faults_B": [
+     "The shoulder plates have uneven, pinched edges and lumpy crystal clusters, particularly in profile.",
+     "The rear helmet and outer forearms lose much of the painted shading and contrast visible from the front.",
+     "The chest jewel and several leg ornaments blow out into featureless white spots."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner shoulder forms, stronger separation between silver trim and purple armour, and more consistent painted detail around the limbs. Its crystal knight identity survives better at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The sword guard has a blunt, blurry orange block beside the grip.",
+     "The closely packed straps and narrow bands around the shins become visually tangled."
+    ],
+    "faults_B": [
+     "The side and back of the helmet turn into a largely featureless orange dome with a conspicuous vertical seam.",
+     "The shoulder plates have irregular angular edges and a muddy pale patch in profile.",
+     "A large dark gap is visible between the shoulder plate and upper arm in profile."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A carries the dark volcanic metal, glowing cracks and sharply defined copper edging around the entire figure. B loses that material definition across the helmet and shoulders, with a visibly rougher arm silhouette."
+   }
+  ]
+ }
+}

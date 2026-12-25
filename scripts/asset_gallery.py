@@ -72,6 +72,8 @@ def main():
         attrs = {"GalleryParts": arg("--parts", "models sets icons")}
         if arg("--only"):
             attrs["GalleryOnly"] = arg("--only")
+        if arg("--art"):
+            attrs["GalleryLive"] = True
         if arg("--settle"):
             attrs["GallerySettle"] = float(arg("--settle"))
         if arg("--wait"):
@@ -80,8 +82,8 @@ def main():
             os.makedirs(lent(), exist_ok=True)
             list_ = json.load(open(arg("--trials")))
             for t in list_:
-                for k in ("mesh", "texture"):
-                    if t.get(k):
+                for k in ("mesh", "glow", "texture"):
+                    if t.get(k) and not t[k].startswith("rbxassetid:"):     # (a new mesh in its live paint)
                         # (Studio keeps files by name: a fresh name for every run)
                         name = "%d_%s" % (time.time(), os.path.basename(t[k]))
                         shutil.copy(os.path.join(ROOT, t[k]), os.path.join(lent(), name))
@@ -93,7 +95,16 @@ def main():
         open(project, "w", encoding="utf-8").write(text)
         os.makedirs(os.path.join(ROOT, "tools"), exist_ok=True)
         place = os.path.join(ROOT, "tools", NAME + ".rbxl")
-        subprocess.run([os.path.join(ROOT, "tools", "rojo.exe"), "build", project, "-o", place], check=True)
+        # --art <git ref>: the pieces of that version (origin/main: as they are live) in today's photo rig
+        table = os.path.join(ROOT, "src", "shared", "Art.luau")
+        kept = open(table, "rb").read()
+        try:
+            if arg("--art"):
+                open(table, "wb").write(subprocess.run(["git", "-C", ROOT, "show", arg("--art") + ":src/shared/Art.luau"],
+                                                       check=True, capture_output=True).stdout)
+            subprocess.run([os.path.join(ROOT, "tools", "rojo.exe"), "build", project, "-o", place], check=True)
+        finally:
+            open(table, "wb").write(kept)
         os.remove(project)
         shutil.copy(os.path.join(ROOT, "test", "film", "HTD_Film.plugin.lua"),
                     os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Plugins\HTD_Film.lua"))

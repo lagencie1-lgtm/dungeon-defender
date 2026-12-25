@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A dark round pit interrupts the upper front fork.",
+     "The side view shows a hard horizontal seam where the trunk meets the roots.",
+     "Bright pink streaks run through the trunk and wash out the bark detail."
+    ],
+    "faults_B": [
+     "The upper front fork has a dark, knotted lump.",
+     "The trunk meets the roots along a visible horizontal seam in the side view.",
+     "Several long bark stripes look stretched around the rear trunk."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more convincing bark shading and fewer distracting bright patches. Both have an awkward upper fork and an obvious root junction."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The moss is nearly solid bright yellow across the upper surfaces, obscuring individual leaf shapes.",
+     "The rear rock faces are broad, blurry purple patches with little painted definition.",
+     "The orange root loses its surface detail along the front curve."
+    ],
+    "faults_B": [
+     "The root ends in a conspicuous rounded lump on top when viewed from behind.",
+     "The foliage at the front base merges into a dense cluster that partly obscures the mushrooms."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the moss, root and stone with much more deliberate painted shading. The rock facets and cracks remain legible even from behind."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lower blocks have uneven, wavy edges and irregular joints across the front.",
+     "The broad side faces look flat and softly smeared.",
+     "The pale stair tops lose much of their edge detail in the brightest areas."
+    ],
+    "faults_B": [
+     "Several front block joints are pinched or uneven, especially near the middle.",
+     "The broad side faces have conspicuous diagonal bands of shading.",
+     "The moss on the highest post looks like a flattened, indistinct clump."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the individual stones more convincing volume and clearer separation. Both retain uneven masonry, but the staircase reads more cleanly in B."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The eye on the front globe is a pale, blurry patch with a dark dot that almost disappears at phone size.",
+     "The rear globe has a conspicuous horizontal colour break across its middle.",
+     "The small orbiting globes have muddy, uneven transitions between their green centres and gold rims."
+    ],
+    "faults_B": [
+     "The small globes overlap the central globe and crown in the side views, obscuring their outlines.",
+     "The rear globe has a cloudy grey-green patch in its centre.",
+     "The gold ornament around the crown and small globes becomes visually crowded at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's outlined eye remains recognisable beside the hero, giving the tower a distinctive identity. Its stronger separation of glowing glass, gold trim and dark supports also holds up better at phone size."
+   }
+  ]
+ }
+}

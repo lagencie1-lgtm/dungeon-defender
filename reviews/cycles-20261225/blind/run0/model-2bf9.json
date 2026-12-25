@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The large front oval has a cloudy, indistinct surface with an abrupt white reflection.",
+     "The overlapping bands on both sides have soft, wavy edges that blend together.",
+     "The pale pink trim and body are difficult to distinguish at small size."
+    ],
+    "faults_B": [
+     "The round front jewel has a blown-out white centre with almost no visible facets.",
+     "The broad front oval has blurry, patchy shading.",
+     "The upper side plates have uneven, drooping lower edges."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the armour bands, recessed panels and gemstones more convincingly at phone size. Both have rather cylindrical silhouettes and soft side detailing."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The blue dome has broad, blurry streaks across both side views.",
+     "The lower silver bands end abruptly in thin, exposed strips at the open end.",
+     "The small centre stud inside the crescent looks angular and uneven."
+    ],
+    "faults_B": [
+     "The second view shows a large dark hollow surface surrounded by disconnected floating fragments.",
+     "The third view cuts off abruptly along an almost vertical edge, leaving much of the pad missing.",
+     "The tall upper section has stretched, lumpy grey texture and an irregular white cap."
+    ],
+    "A": 7,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded shoulder plate with readable layered metal trim. B is visibly broken from multiple angles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The broad back panel has faint, blurry diagonal streaks and little defined surface detail.",
+     "The dark lower body and feet blend into the brown ground at small size."
+    ],
+    "faults_B": [
+     "The intense red wash across the pedestal and feet makes the stone look almost as hot as the coals.",
+     "The individual coals merge into a soft orange-red mass beneath the flame.",
+     "The rear pedestal panel has broad, indistinct patches of red shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a stronger visual hierarchy. The bright flame and individually defined coals stand out against the darker bowl and solid pedestal. B loses some of that material distinction."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central heart has muddy grey-pink shading and blends into its surrounding frame at phone size.",
+     "The snowflake on the rear banner is a blurred pink blot compared with the front emblem.",
+     "The pale ornamental curls and crystal edges merge into a crowded cluster in the side views."
+    ],
+    "faults_B": [
+     "The pale snowflake on the rear banner is faint and poorly defined.",
+     "The central heart has cloudy, uneven shading across its lobes.",
+     "The small gold curls overlap the pink crystal cluster in the side views, obscuring their individual shapes."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the heart, gold ring, crystal crown and pedestal visually distinct in the actual phone-size view. A loses much of its central motif and ornamental structure at that distance."
+   }
+  ]
+ }
+}

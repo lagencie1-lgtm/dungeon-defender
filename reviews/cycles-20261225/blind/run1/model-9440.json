@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The orange drum body and gold bands blend together at phone size.",
+     "The rear rope ends abruptly against the stone base."
+    ],
+    "faults_B": [
+     "The rear rope ends abruptly against the stone base.",
+     "The flags have relatively flat, featureless red surfaces."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The darker drum panels give the gold bands better separation and preserve the drum's structure at phone size. Both have appealing, clean silhouettes."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal is almost solid white, with most of its facets lost.",
+     "The silver socket below the crystal looks pinched and uneven.",
+     "The side views largely hide the crystal behind a thick, flat-looking prong."
+    ],
+    "faults_B": [
+     "The crystal has large featureless white faces.",
+     "The socket below the crystal looks pinched and uneven.",
+     "The side views largely hide the crystal behind a thick, flat-looking prong."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable magical staff silhouette and the same weaknesses in the crystal and metalwork. The warmer trim makes little difference to overall quality."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The broad cream panels have little painted surface detail.",
+     "The gold trim ends in thin, uneven tips around the open underside."
+    ],
+    "faults_B": [
+     "The underside has enormous missing sections, with detached slivers of white and red geometry around the opening.",
+     "The outer shell is heavily dented and pinched into irregular angular folds.",
+     "The gold lower border is distorted, with blurry edges and stray fragments beneath it."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded armour shell, defined trim and a readable sun emblem. B looks visibly broken from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The orange front spikes merge visually with the timber and central shield at phone size.",
+     "The spike tips have conspicuous dark patches.",
+     "The rear diagonal brace and surrounding timber have muddy, indistinct edges."
+    ],
+    "faults_B": [
+     "The small gears, rivets and timber joints become crowded together at phone size.",
+     "The exposed log ends on both sides have relatively flat, pale centres."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "The steel spikes remain individually readable against the warm timber even at gameplay distance. The shield, metal bands and wooden supports also have clearer material definition."
+   }
+  ]
+ }
+}

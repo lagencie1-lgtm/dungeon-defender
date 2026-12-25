@@ -1,0 +1,1420 @@
+{
+ "ab_bolt": {
+  "icon": "130407175641363",
+  "icon_of": "71cd019d4a"
+ },
+ "ab_meteor": {
+  "icon": "79706123517505",
+  "icon_of": "461344afa2"
+ },
+ "ab_nova": {
+  "icon": "132011412768249",
+  "icon_of": "964c68605e"
+ },
+ "ab_sword": {
+  "icon": "108546298192134",
+  "icon_of": "37e35a8df1"
+ },
+ "ab_whirl": {
+  "icon": "111075718505837",
+  "icon_of": "ddd7042758"
+ },
+ "boss_goblin_king_rigged": {
+  "paint": "92972205597454",
+  "paint_of": "96f82a969d"
+ },
+ "boss_molten_golem_rigged": {
+  "paint": "134596328730664",
+  "paint_of": "d349d26a05"
+ },
+ "boss_shadow_queen_rigged": {
+  "paint": "139361305413600",
+  "paint_of": "5f729b0246"
+ },
+ "chest_open": {
+  "icon": "128423386660437",
+  "icon_of": "bfe58b9429"
+ },
+ "crypt_skeleton": {
+  "paint": "103083849617045",
+  "paint_of": "ae92b94ce0"
+ },
+ "egg_crystal": {
+  "icon": "137602091805222",
+  "icon_of": "961727d95f"
+ },
+ "enemy_goblin_rigged": {
+  "paint": "105511712582320",
+  "paint_of": "f1407119a7"
+ },
+ "enemy_imp_rigged": {
+  "paint": "133799751316002",
+  "paint_of": "253c11696d"
+ },
+ "enemy_shade_rigged": {
+  "paint": "114337232197506",
+  "paint_of": "edb7f6e9b9"
+ },
+ "gear_amulet_brambleguard": {
+  "paint": "102389491702902",
+  "paint_of": "d91858ca92"
+ },
+ "gear_amulet_hearthwatch": {
+  "model": "94324716681621",
+  "model_of": "a65971dad5"
+ },
+ "gear_amulet_lanternwood": {
+  "model": "128761570944697",
+  "model_of": "be86a3b8ef"
+ },
+ "gear_amulet_moonstone": {
+  "model": "125101803678310",
+  "model_of": "dea1a6ce0e"
+ },
+ "gear_amulet_riftkeeper": {
+  "model": "91251030101840",
+  "model_of": "b1e6e2d275"
+ },
+ "gear_boot_brambleguard": {
+  "model": "127193403132066",
+  "model_of": "2d442557ac"
+ },
+ "gear_boot_moonstone": {
+  "model": "99398435503034",
+  "model_of": "d23bf26267",
+  "paint": "73253414029545",
+  "paint_of": "5895ef431c"
+ },
+ "gear_boot_riftkeeper": {
+  "model": "131569895919419",
+  "model_of": "208d20e5a4",
+  "paint": "89966353164603",
+  "paint_of": "8d94b0c472"
+ },
+ "gear_boot_rimewarden": {
+  "model": "81037916841907",
+  "model_of": "08d671cd23",
+  "paint": "95472364270526",
+  "paint_of": "414efbf83e"
+ },
+ "gear_boot_suncrest": {
+  "model": "118097647332539",
+  "model_of": "abc92d01d4"
+ },
+ "gear_bow": {
+  "model": "85028619356535",
+  "model_of": "069e1a0cab"
+ },
+ "gear_bow_brambleguard": {
+  "model": "99267448487029",
+  "model_of": "86107d022e"
+ },
+ "gear_bow_cinderforge": {
+  "model": "81978575670739",
+  "model_of": "d2a4c43c92"
+ },
+ "gear_bow_hearthwatch": {
+  "model": "80383537939073",
+  "model_of": "5d99f3b871"
+ },
+ "gear_bow_lanternwood": {
+  "model": "81760355333936",
+  "model_of": "daf9454621"
+ },
+ "gear_bow_moonstone": {
+  "paint": "82973799156505",
+  "paint_of": "1608e745fd"
+ },
+ "gear_bow_riftkeeper": {
+  "model": "128868743071009",
+  "model_of": "0b3947bca5",
+  "paint": "82200398252006",
+  "paint_of": "cfb197fcee"
+ },
+ "gear_bow_rimewarden": {
+  "model": "118080802297271",
+  "model_of": "5cc77744fc"
+ },
+ "gear_bow_suncrest": {
+  "model": "98017081277810",
+  "model_of": "e159fbffbd"
+ },
+ "gear_bracer_brambleguard": {
+  "model": "95905876623904",
+  "model_of": "f83bd70c19",
+  "paint": "92235667663208",
+  "paint_of": "e7509a507f"
+ },
+ "gear_bracer_cinderforge": {
+  "model": "83159734599087",
+  "model_of": "264bc397cb",
+  "paint": "70951652030423",
+  "paint_of": "2e2daa3092"
+ },
+ "gear_bracer_hearthwatch": {
+  "model": "105318293442493",
+  "model_of": "4cfa3af9ad"
+ },
+ "gear_bracer_lanternwood": {
+  "model": "77970432338199",
+  "model_of": "a378caea0a"
+ },
+ "gear_bracer_moonstone": {
+  "model": "127540194817301",
+  "model_of": "a346e31a2c",
+  "paint": "72574606376990",
+  "paint_of": "e2eda2ec98"
+ },
+ "gear_bracer_riftkeeper": {
+  "model": "101756879033480",
+  "model_of": "53a7d9f8de",
+  "paint": "129328646067951",
+  "paint_of": "2f10a60781"
+ },
+ "gear_bracer_rimewarden": {
+  "model": "70811829611444",
+  "model_of": "0c3c9ae657",
+  "paint": "77033279431357",
+  "paint_of": "cafc5ff2df"
+ },
+ "gear_bracer_suncrest": {
+  "model": "125532986559296",
+  "model_of": "83dd7fd716"
+ },
+ "gear_chestplate": {
+  "model": "125639898992082",
+  "model_of": "5db4282501",
+  "paint": "135809874376496",
+  "paint_of": "5d44385dff"
+ },
+ "gear_chestplate_cinderforge": {
+  "model": "86267849215762",
+  "model_of": "0eddd1d3f4"
+ },
+ "gear_chestplate_riftkeeper": {
+  "model": "100877449472540",
+  "model_of": "1e48542ca3",
+  "paint": "114235181400077",
+  "paint_of": "037899ccb6"
+ },
+ "gear_chestplate_suncrest": {
+  "model": "113442041386544",
+  "model_of": "83c5647032"
+ },
+ "gear_crown": {
+  "model": "79097979737998",
+  "model_of": "632107bc9c"
+ },
+ "gear_crown_moonstone": {
+  "model": "101564385617543",
+  "model_of": "1a33bb28f7",
+  "paint": "105544485193204",
+  "paint_of": "337d4a1a1e"
+ },
+ "gear_crown_rimewarden": {
+  "model": "136425389010039",
+  "model_of": "652b37b416",
+  "paint": "78277169761715",
+  "paint_of": "6f5b004087"
+ },
+ "gear_crown_suncrest": {
+  "model": "101414747199100",
+  "model_of": "5fa54d24e1"
+ },
+ "gear_cuisse_brambleguard": {
+  "model": "134682550780000",
+  "model_of": "be2d6c2153",
+  "paint": "74651251084391",
+  "paint_of": "ceb867fc7b"
+ },
+ "gear_cuisse_cinderforge": {
+  "model": "108037802684778",
+  "model_of": "4320d3cafc",
+  "paint": "107433237517974",
+  "paint_of": "838c3db5f8"
+ },
+ "gear_cuisse_hearthwatch": {
+  "model": "82153585794804",
+  "model_of": "a823f7865d"
+ },
+ "gear_cuisse_lanternwood": {
+  "model": "131514915287724",
+  "model_of": "f401b99358"
+ },
+ "gear_cuisse_moonstone": {
+  "model": "126754999632621",
+  "model_of": "b86484c29d",
+  "paint": "138186680005366",
+  "paint_of": "a3ee92d0a7"
+ },
+ "gear_cuisse_riftkeeper": {
+  "model": "89878185260522",
+  "model_of": "5f30763bc1",
+  "paint": "129796490168562",
+  "paint_of": "9c0ead2d95"
+ },
+ "gear_cuisse_rimewarden": {
+  "model": "105609931502599",
+  "model_of": "886902799d",
+  "paint": "90338983655448",
+  "paint_of": "2b05c7b4dd"
+ },
+ "gear_cuisse_suncrest": {
+  "model": "138110008390658",
+  "model_of": "da9b8a2fbb"
+ },
+ "gear_goggles": {
+  "model": "107571994658193",
+  "model_of": "c7858703e1"
+ },
+ "gear_greave_brambleguard": {
+  "paint": "140620322442420",
+  "paint_of": "cca26d76fb"
+ },
+ "gear_greave_cinderforge": {
+  "model": "115532071101894",
+  "model_of": "e63cc65de3",
+  "paint": "101598086654706",
+  "paint_of": "d354d1243c"
+ },
+ "gear_greave_hearthwatch": {
+  "model": "114461418145255",
+  "model_of": "665f7c1f8e"
+ },
+ "gear_greave_lanternwood": {
+  "model": "108532635315424",
+  "model_of": "16aa0f4d0d",
+  "paint": "135336559907485",
+  "paint_of": "1952540ba6"
+ },
+ "gear_greave_moonstone": {
+  "model": "87660716704157",
+  "model_of": "292d240e88",
+  "paint": "117115387755770",
+  "paint_of": "ea196961ac"
+ },
+ "gear_greave_riftkeeper": {
+  "model": "130139755958911",
+  "model_of": "5e967c6317",
+  "paint": "137799057660457",
+  "paint_of": "6202e82b3a"
+ },
+ "gear_greave_rimewarden": {
+  "model": "86962025992447",
+  "model_of": "955d396f68",
+  "paint": "137216095168846",
+  "paint_of": "8fbbd833b8"
+ },
+ "gear_greave_suncrest": {
+  "model": "114633811610074",
+  "model_of": "c02be6096b"
+ },
+ "gear_hat_wizard": {
+  "model": "138642601800543",
+  "model_of": "cd15fed7a0"
+ },
+ "gear_helm": {
+  "model": "102373979451111",
+  "model_of": "3161537eda",
+  "paint": "131117162850574",
+  "paint_of": "e9d4af2411"
+ },
+ "gear_helm_cinderforge": {
+  "model": "90498485003404",
+  "model_of": "5556418f0c",
+  "paint": "81502525278179",
+  "paint_of": "60aa98b9ce"
+ },
+ "gear_helm_hearthwatch": {
+  "model": "74226791697928",
+  "model_of": "61a165a016",
+  "paint": "70396747132132",
+  "paint_of": "5b125cbb44"
+ },
+ "gear_helm_riftkeeper": {
+  "model": "127458029054942",
+  "model_of": "39e98524ff",
+  "paint": "136438878717782",
+  "paint_of": "6ebce6b06b"
+ },
+ "gear_hood": {
+  "model": "133596106431260",
+  "model_of": "b6276c2084"
+ },
+ "gear_hood_brambleguard": {
+  "model": "134244902949054",
+  "model_of": "19171bc3f8",
+  "paint": "92812403317514",
+  "paint_of": "2cfdf9bffc"
+ },
+ "gear_hood_lanternwood": {
+  "model": "121136201467877",
+  "model_of": "8b04e95a79"
+ },
+ "gear_mail": {
+  "model": "113943380264575",
+  "model_of": "6630f00c29"
+ },
+ "gear_mail_hearthwatch": {
+  "model": "129808163886216",
+  "model_of": "ac70ea5428"
+ },
+ "gear_mail_moonstone": {
+  "model": "124324257717384",
+  "model_of": "1fd354cc90",
+  "paint": "101100152879505",
+  "paint_of": "768f74aeb0"
+ },
+ "gear_mail_rimewarden": {
+  "model": "125986311274386",
+  "model_of": "9b14e23351",
+  "paint": "89108200139765",
+  "paint_of": "75f81ef8fe"
+ },
+ "gear_pack": {
+  "model": "117802722490366",
+  "model_of": "200de44bd9"
+ },
+ "gear_padl_brambleguard": {
+  "model": "120566286646252",
+  "model_of": "dbfb24b56c"
+ },
+ "gear_padl_cinderforge": {
+  "model": "120538934302769",
+  "model_of": "a9cc219f0e"
+ },
+ "gear_padl_hearthwatch": {
+  "model": "77885635559873",
+  "model_of": "f38c66fda6"
+ },
+ "gear_padl_lanternwood": {
+  "model": "112376639003693",
+  "model_of": "5e3a0052e6"
+ },
+ "gear_padl_moonstone": {
+  "model": "93439568622166",
+  "model_of": "c2cd9d9495"
+ },
+ "gear_padl_riftkeeper": {
+  "model": "80766690678012",
+  "model_of": "42f515d42e"
+ },
+ "gear_padl_rimewarden": {
+  "model": "116141099348052",
+  "model_of": "ab1b864854"
+ },
+ "gear_padl_suncrest": {
+  "model": "131336338568835",
+  "model_of": "8a44dfbc3a"
+ },
+ "gear_padr_brambleguard": {
+  "model": "136599549380578",
+  "model_of": "5fd4191cf6",
+  "paint": "120211579633106",
+  "paint_of": "89d4e25444"
+ },
+ "gear_padr_cinderforge": {
+  "model": "102439720200850",
+  "model_of": "7126f0cc44",
+  "paint": "132157873977473",
+  "paint_of": "decec630cf"
+ },
+ "gear_padr_hearthwatch": {
+  "model": "139258555631335",
+  "model_of": "e82e1274d6",
+  "paint": "94241541286165",
+  "paint_of": "9e7fa133a9"
+ },
+ "gear_padr_lanternwood": {
+  "model": "80394508565649",
+  "model_of": "bb342c67c3",
+  "paint": "98452214346999",
+  "paint_of": "16ea71c4e8"
+ },
+ "gear_padr_moonstone": {
+  "model": "128676018092374",
+  "model_of": "4fa43e57f1",
+  "paint": "131125195824308",
+  "paint_of": "cadcfb28ab"
+ },
+ "gear_padr_riftkeeper": {
+  "model": "102215768362130",
+  "model_of": "3ae635d583",
+  "paint": "89815951924210",
+  "paint_of": "2768706057"
+ },
+ "gear_padr_rimewarden": {
+  "model": "103153616710371",
+  "model_of": "b3ebedf35d",
+  "paint": "139632338253944",
+  "paint_of": "579c50e23d"
+ },
+ "gear_padr_suncrest": {
+  "model": "79204269565333",
+  "model_of": "9d5c15ecbc",
+  "paint": "84551181412948",
+  "paint_of": "1a14e28358"
+ },
+ "gear_quiver": {
+  "model": "113854285467686",
+  "model_of": "03e6cf1a76"
+ },
+ "gear_shoe_brambleguard": {
+  "model": "99182027239864",
+  "model_of": "3115096b9b"
+ },
+ "gear_shoe_cinderforge": {
+  "model": "131484146124552",
+  "model_of": "271a526de1"
+ },
+ "gear_shoe_hearthwatch": {
+  "model": "124534179332348",
+  "model_of": "7f134aa153"
+ },
+ "gear_shoe_lanternwood": {
+  "model": "124322473295015",
+  "model_of": "4c1714ba9c"
+ },
+ "gear_shoe_moonstone": {
+  "model": "112700434896537",
+  "model_of": "c2a178e621"
+ },
+ "gear_shoe_riftkeeper": {
+  "model": "136182290435481",
+  "model_of": "d87d8d99c2"
+ },
+ "gear_shoe_rimewarden": {
+  "model": "78677442771474",
+  "model_of": "43d947aa4d"
+ },
+ "gear_shoe_suncrest": {
+  "model": "138315196563931",
+  "model_of": "6dfa789bfb"
+ },
+ "gear_sleeve_brambleguard": {
+  "model": "75412085694661",
+  "model_of": "ff7f6da901",
+  "paint": "121074601590893",
+  "paint_of": "b30b23440b"
+ },
+ "gear_sleeve_cinderforge": {
+  "model": "74009176993358",
+  "model_of": "28356b22d3",
+  "paint": "94150341265962",
+  "paint_of": "c11d51a406"
+ },
+ "gear_sleeve_hearthwatch": {
+  "model": "134854470199372",
+  "model_of": "877752e076",
+  "paint": "99109595885357",
+  "paint_of": "188e961bce"
+ },
+ "gear_sleeve_lanternwood": {
+  "model": "114016351050314",
+  "model_of": "9013d40ad4",
+  "paint": "74076234663546",
+  "paint_of": "86dacb8999"
+ },
+ "gear_sleeve_moonstone": {
+  "model": "125997389137163",
+  "model_of": "8e759a24ad",
+  "paint": "107235690726370",
+  "paint_of": "16bb987751"
+ },
+ "gear_sleeve_riftkeeper": {
+  "model": "87522384596940",
+  "model_of": "2f06174c75",
+  "paint": "83871437953801",
+  "paint_of": "7960b414d0"
+ },
+ "gear_sleeve_rimewarden": {
+  "model": "90644573848989",
+  "model_of": "c52daf056e",
+  "paint": "137902742336857",
+  "paint_of": "acc2dde09b"
+ },
+ "gear_sleeve_suncrest": {
+  "model": "92251142252494",
+  "model_of": "5ff9e06c87",
+  "paint": "105140545107347",
+  "paint_of": "a199e94c16"
+ },
+ "gear_staff": {
+  "model": "107978618952941",
+  "model_of": "b154421307"
+ },
+ "gear_staff_brambleguard": {
+  "model": "112172556431398",
+  "model_of": "ce60ae3f4d"
+ },
+ "gear_staff_cinderforge": {
+  "model": "137172055661694",
+  "model_of": "52a5b53ae9"
+ },
+ "gear_staff_hearthwatch": {
+  "model": "99423625826345",
+  "model_of": "6a4cd6ffe8"
+ },
+ "gear_staff_lanternwood": {
+  "model": "89187266153157",
+  "model_of": "ca4dd7f7e8"
+ },
+ "gear_staff_moonstone": {
+  "model": "133426843214602",
+  "model_of": "b85f02ee0c",
+  "paint": "94706279686487",
+  "paint_of": "d70727830c"
+ },
+ "gear_staff_riftkeeper": {
+  "model": "109615492311523",
+  "model_of": "a63f4efa4c",
+  "paint": "111375032307934",
+  "paint_of": "555f876058"
+ },
+ "gear_staff_rimewarden": {
+  "model": "74225257058481",
+  "model_of": "85e75039e5"
+ },
+ "gear_staff_suncrest": {
+  "model": "122049450065162",
+  "model_of": "293e614ec2"
+ },
+ "gear_sword_great": {
+  "model": "129331247593090",
+  "model_of": "c284674a1e"
+ },
+ "gear_sword_great_brambleguard": {
+  "model": "97302144484661",
+  "model_of": "f61e6e5b75"
+ },
+ "gear_sword_great_cinderforge": {
+  "model": "76089656689876",
+  "model_of": "9285d519d7"
+ },
+ "gear_sword_great_hearthwatch": {
+  "model": "134834317196241",
+  "model_of": "5a160c85ff"
+ },
+ "gear_sword_great_lanternwood": {
+  "model": "104827704278729",
+  "model_of": "b7e434ceea"
+ },
+ "gear_sword_great_moonstone": {
+  "model": "113850880020124",
+  "model_of": "2d37e4542c",
+  "paint": "117616004953168",
+  "paint_of": "44352c8577"
+ },
+ "gear_sword_great_riftkeeper": {
+  "model": "128602476853068",
+  "model_of": "469972e564",
+  "paint": "97481195960216",
+  "paint_of": "843bcc7e03"
+ },
+ "gear_sword_great_rimewarden": {
+  "model": "136692843384659",
+  "model_of": "72bdd9aef3"
+ },
+ "gear_sword_great_suncrest": {
+  "model": "105086665758039",
+  "model_of": "be20f008fa"
+ },
+ "gear_sword_long": {
+  "model": "91791893675622",
+  "model_of": "c9abc169e1"
+ },
+ "gear_sword_long_brambleguard": {
+  "model": "76546572975760",
+  "model_of": "c1726263cc"
+ },
+ "gear_sword_long_cinderforge": {
+  "model": "114160545046548",
+  "model_of": "c9e45e164f"
+ },
+ "gear_sword_long_hearthwatch": {
+  "model": "106884910673581",
+  "model_of": "d2efeb8de6"
+ },
+ "gear_sword_long_lanternwood": {
+  "model": "138630181806032",
+  "model_of": "82b7799c77"
+ },
+ "gear_sword_long_moonstone": {
+  "model": "86842420914318",
+  "model_of": "3953589c15",
+  "paint": "138130864557725",
+  "paint_of": "0d455ea8d2"
+ },
+ "gear_sword_long_riftkeeper": {
+  "model": "79862973066462",
+  "model_of": "ca1c3b09bf",
+  "paint": "109973082538420",
+  "paint_of": "46cc0f17dc"
+ },
+ "gear_sword_long_rimewarden": {
+  "model": "131697704818404",
+  "model_of": "10bfc5b7df"
+ },
+ "gear_sword_long_suncrest": {
+  "model": "126886139349896",
+  "model_of": "8c766252b4"
+ },
+ "gear_sword_twin": {
+  "model": "118732927616606",
+  "model_of": "87464b29f0"
+ },
+ "gear_sword_twin_brambleguard": {
+  "model": "113980758913785",
+  "model_of": "ab79221073"
+ },
+ "gear_sword_twin_cinderforge": {
+  "model": "135726715602541",
+  "model_of": "d29af67299"
+ },
+ "gear_sword_twin_hearthwatch": {
+  "model": "75874386251469",
+  "model_of": "1f4cf869dc"
+ },
+ "gear_sword_twin_lanternwood": {
+  "model": "125178412826927",
+  "model_of": "ea4eac378a"
+ },
+ "gear_sword_twin_moonstone": {
+  "model": "90513133050605",
+  "model_of": "d8e8fb05b2",
+  "paint": "132231079880232",
+  "paint_of": "4416169efc"
+ },
+ "gear_sword_twin_riftkeeper": {
+  "model": "71098733176953",
+  "model_of": "800c95667f",
+  "paint": "124846416544469",
+  "paint_of": "3b544954c7"
+ },
+ "gear_sword_twin_rimewarden": {
+  "model": "124438049510617",
+  "model_of": "437a2841e4"
+ },
+ "gear_sword_twin_suncrest": {
+  "model": "126118128389285",
+  "model_of": "7d8b96716b"
+ },
+ "gear_tunic": {
+  "model": "99413662570807",
+  "model_of": "cc2403f536"
+ },
+ "gear_tunic_brambleguard": {
+  "model": "81938449842289",
+  "model_of": "44c60c09b3"
+ },
+ "gear_tunic_lanternwood": {
+  "model": "80200627423245",
+  "model_of": "7530cc1490"
+ },
+ "gear_wrench": {
+  "model": "107302777193595",
+  "model_of": "6635277c1c"
+ },
+ "gear_wrench_brambleguard": {
+  "model": "128521220318394",
+  "model_of": "2ad1bddc66"
+ },
+ "gear_wrench_cinderforge": {
+  "model": "74260207403474",
+  "model_of": "968cc80067"
+ },
+ "gear_wrench_hearthwatch": {
+  "model": "132129624358923",
+  "model_of": "d4bc791a2a"
+ },
+ "gear_wrench_lanternwood": {
+  "model": "82569166875617",
+  "model_of": "80958a3fc9"
+ },
+ "gear_wrench_moonstone": {
+  "model": "117350955853009",
+  "model_of": "db0c0f42d6",
+  "paint": "72053728278755",
+  "paint_of": "3b5a478e93"
+ },
+ "gear_wrench_riftkeeper": {
+  "model": "92200477929934",
+  "model_of": "54aff0b54a",
+  "paint": "123149742297271",
+  "paint_of": "67850c8691"
+ },
+ "gear_wrench_rimewarden": {
+  "model": "94043165267463",
+  "model_of": "3c1cca9854"
+ },
+ "gear_wrench_suncrest": {
+  "model": "120246278487870",
+  "model_of": "1a44e0690d"
+ },
+ "gem": {
+  "icon": "79261811470698",
+  "icon_of": "e9792287de"
+ },
+ "gold": {
+  "icon": "83385423521569",
+  "icon_of": "d6acffda39"
+ },
+ "guard_post_guard": {
+  "model": "75293584881043",
+  "model_of": "da325f667c",
+  "paint": "127755741304824",
+  "paint_of": "fa8a264dd3"
+ },
+ "guild": {
+  "icon": "109976893213950",
+  "icon_of": "09eac7befc"
+ },
+ "heroes": {
+  "icon": "133858807158840",
+  "icon_of": "b501a25cf6"
+ },
+ "hexlantern": {
+  "icon": "128671361711768",
+  "icon_of": "e5a6505eab"
+ },
+ "hub_training_dummy": {
+  "model": "77414260354851",
+  "model_of": "87b1a91fde",
+  "paint": "113864555665623",
+  "paint_of": "9fe15656b7"
+ },
+ "item_boots": {
+  "icon": "70869935123557",
+  "icon_of": "c2ef9a0400"
+ },
+ "item_chestplate": {
+  "icon": "139398146586779",
+  "icon_of": "24fbc08c8b"
+ },
+ "item_crown": {
+  "icon": "84036584546309",
+  "icon_of": "e23a921d61"
+ },
+ "item_longsword": {
+  "icon": "78003150222050",
+  "icon_of": "94d564d15f"
+ },
+ "item_ring": {
+  "icon": "71831994458335",
+  "icon_of": "d4f4ac11aa"
+ },
+ "item_sandals": {
+  "icon": "120817176972815",
+  "icon_of": "086ae54278"
+ },
+ "keep_coal": {
+  "paint": "120539456019052",
+  "paint_of": "607fe728bc"
+ },
+ "keep_forge": {
+  "model": "114966547311868",
+  "model_of": "a51d0b332e",
+  "paint": "73422979357888",
+  "paint_of": "39df0337ae"
+ },
+ "keep_hero": {
+  "paint": "94353841812718",
+  "paint_of": "7c92fa5419"
+ },
+ "keep_ring": {
+  "paint": "129830819656138",
+  "paint_of": "652a927628"
+ },
+ "keep_shop": {
+  "paint": "114181735205226",
+  "paint_of": "9cdef6a06d"
+ },
+ "keep_watchtower": {
+  "paint": "112501131051199",
+  "paint_of": "5d6fdc640b"
+ },
+ "looks": {
+  "icon": "82274178926962",
+  "icon_of": "c465090772"
+ },
+ "mana": {
+  "icon": "139580871894380",
+  "icon_of": "2ead6292c8"
+ },
+ "map_cave_crystals": {
+  "paint": "135832618372349",
+  "paint_of": "8fd3e118b6"
+ },
+ "map_cave_crystals_b": {
+  "model": "138710987277521",
+  "model_of": "4e19093b8e",
+  "paint": "122661162479616",
+  "paint_of": "9e908da2ae"
+ },
+ "map_cave_lantern": {
+  "paint": "87399761105410",
+  "paint_of": "2eaf10226d"
+ },
+ "map_forest_mushrooms": {
+  "model": "89484828241778",
+  "model_of": "4128a9ae0c",
+  "paint": "70515570589260",
+  "paint_of": "11e15163dd"
+ },
+ "map_forest_outcrop": {
+  "model": "111914263600683",
+  "model_of": "d864ae0df6",
+  "paint": "115034844688846",
+  "paint_of": "2a96b0e97a"
+ },
+ "map_magma_brazier": {
+  "model": "126971577424661",
+  "model_of": "334f671e4b",
+  "paint": "85449614817799",
+  "paint_of": "830d28d772"
+ },
+ "map_magma_forge": {
+  "paint": "99780631147580",
+  "paint_of": "e9c547b650"
+ },
+ "map_magma_spires_b": {
+  "paint": "86628154871303",
+  "paint_of": "743dba5fd0"
+ },
+ "map_magma_wall": {
+  "paint": "117051132423639",
+  "paint_of": "bdfbc58255"
+ },
+ "mapkit_arch_forest": {
+  "model": "97774061491186",
+  "model_of": "ebd02ed2dd",
+  "paint": "118643468677509",
+  "paint_of": "5575a97ee5"
+ },
+ "mapkit_bridge_crystal": {
+  "paint": "87035001147298",
+  "paint_of": "03dd76f675"
+ },
+ "mapkit_bridge_forest": {
+  "model": "80608514506668",
+  "model_of": "259ab7bd30",
+  "paint": "110062240876033",
+  "paint_of": "b76ac1acdf"
+ },
+ "mapkit_bridge_magma": {
+  "paint": "81486467833725",
+  "paint_of": "b5ff48b4a2"
+ },
+ "mapkit_face_crystal": {
+  "paint": "93201751736676",
+  "paint_of": "f94b9d3edb"
+ },
+ "mapkit_face_forest": {
+  "paint": "74796328228385",
+  "paint_of": "ba626c79e1"
+ },
+ "mapkit_face_magma": {
+  "paint": "81584497463695",
+  "paint_of": "bc7beba5fe"
+ },
+ "mapkit_flags_forest": {
+  "paint": "71510347793435",
+  "paint_of": "b421780781"
+ },
+ "mapkit_furnace_magma": {
+  "model": "76304115833940",
+  "model_of": "3dadc3ed38",
+  "paint": "71188462888408",
+  "paint_of": "44be04b456"
+ },
+ "mapkit_hoist_crystal": {
+  "model": "98287866398477",
+  "model_of": "efec1d74ea"
+ },
+ "mapkit_low_forest": {
+  "paint": "109583107339973",
+  "paint_of": "a6091c66a5"
+ },
+ "mapkit_low_magma": {
+  "paint": "119196032582084",
+  "paint_of": "c578bf7437"
+ },
+ "mapkit_pad_crystal": {
+  "paint": "91847834496694",
+  "paint_of": "7315c87607"
+ },
+ "mapkit_pad_magma": {
+  "paint": "100039329458353",
+  "paint_of": "2876e2e2b3"
+ },
+ "mapkit_pillar_forest": {
+  "paint": "100720938024463",
+  "paint_of": "dfa40cff46"
+ },
+ "mapkit_pillar_magma": {
+  "paint": "89064382755285",
+  "paint_of": "1d5d45fb21"
+ },
+ "mapkit_set_forest": {
+  "paint": "96462458672595",
+  "paint_of": "bd706ef80c"
+ },
+ "mapkit_stairs_forest": {
+  "paint": "99237504138886",
+  "paint_of": "4e6faffb7c"
+ },
+ "mapkit_tower_forest": {
+  "model": "108676446821084",
+  "model_of": "4c7d7eebc7",
+  "paint": "93627930077342",
+  "paint_of": "9c3a5f37d6"
+ },
+ "mapkit_wall_magma": {
+  "paint": "131727696749855",
+  "paint_of": "a92615d768"
+ },
+ "pet_babydragon": {
+  "paint": "92687036890802",
+  "paint_of": "c04b12e393"
+ },
+ "pet_crystalowl": {
+  "model": "86013073218986",
+  "model_of": "8a6c77502c",
+  "paint": "100712733548072",
+  "paint_of": "5f2dba005d"
+ },
+ "pet_emberfox": {
+  "model": "87254919602820",
+  "model_of": "9d09149321",
+  "paint": "105642109725047",
+  "paint_of": "fa00df86c6"
+ },
+ "pet_leafling": {
+  "icon": "94152011933728",
+  "icon_of": "55665e0be5",
+  "model": "71555400007893",
+  "model_of": "7b11d3cc8d",
+  "paint": "122473227056385",
+  "paint_of": "51ebf32d90"
+ },
+ "pet_minigolem": {
+  "model": "140067830870378",
+  "model_of": "f837abc18b",
+  "paint": "116827800170238",
+  "paint_of": "dc112da64c"
+ },
+ "pet_mosskitten": {
+  "model": "127026906018940",
+  "model_of": "3fec1cba9d",
+  "paint": "133705353604502",
+  "paint_of": "8c08f2c62e"
+ },
+ "pet_phoenix": {
+  "icon": "110024229415160",
+  "icon_of": "5372c4a29a"
+ },
+ "pet_slimey": {
+  "model": "117102271556028",
+  "model_of": "93a21a107a",
+  "paint": "101736768831831",
+  "paint_of": "be765263a2"
+ },
+ "pet_stonepup": {
+  "model": "89517801482187",
+  "model_of": "2b49e38d0d",
+  "paint": "127666626173117",
+  "paint_of": "c07fcbbde3"
+ },
+ "pet_voiddrake": {
+  "model": "132268443238755",
+  "model_of": "b95869845e",
+  "paint": "137960409138191",
+  "paint_of": "f10d19f5ef"
+ },
+ "pets": {
+  "icon": "135526964514456",
+  "icon_of": "05d5a69034"
+ },
+ "plaza_counter": {
+  "paint": "140259177784646",
+  "paint_of": "20fd3de0d5"
+ },
+ "plaza_lantern": {
+  "paint": "99131182877456",
+  "paint_of": "86ec9df1e0"
+ },
+ "plaza_lighthouse": {
+  "paint": "134232169088682",
+  "paint_of": "91b6666890"
+ },
+ "reward_cape": {
+  "icon": "127719333323871",
+  "icon_of": "f2cfcfad80"
+ },
+ "reward_gems_small": {
+  "icon": "115165355103940",
+  "icon_of": "3a17217f1b"
+ },
+ "reward_gold_small": {
+  "icon": "102445027189472",
+  "icon_of": "ca259d94fe"
+ },
+ "shop": {
+  "icon": "105607447890566",
+  "icon_of": "807d65fead"
+ },
+ "summon": {
+  "icon": "114180557137451",
+  "icon_of": "6e778c1029"
+ },
+ "tower_ballista_l1_frostfall": {
+  "paint": "74796100476596",
+  "paint_of": "d14896b186"
+ },
+ "tower_ballista_l1_piercerballista": {
+  "paint": "132036133069602",
+  "paint_of": "30a0bb137b"
+ },
+ "tower_ballista_l2": {
+  "paint": "118587499300345",
+  "paint_of": "17f4ba6711"
+ },
+ "tower_ballista_l2_frostfall": {
+  "paint": "139233362611954",
+  "paint_of": "8915dddc5c"
+ },
+ "tower_ballista_l2_scrapworks": {
+  "paint": "87402120917423",
+  "paint_of": "57de86f19c"
+ },
+ "tower_ballista_l2_titanballista": {
+  "paint": "114225087420610",
+  "paint_of": "8ea367ed8e"
+ },
+ "tower_ballista_l3_frostfall": {
+  "paint": "101458828187114",
+  "paint_of": "d0606dbefb"
+ },
+ "tower_ballista_l3_scrapworks": {
+  "model": "107043941410302",
+  "model_of": "2128a1d270"
+ },
+ "tower_ballista_l3_titanballista": {
+  "paint": "111266209834679",
+  "paint_of": "8d385f9990"
+ },
+ "tower_barricade_l1_frostfall": {
+  "paint": "84521816636141",
+  "paint_of": "371c9d7c58"
+ },
+ "tower_barricade_l2_frostfall": {
+  "paint": "86625578929288",
+  "paint_of": "c34619768d"
+ },
+ "tower_barricade_l2_ironoakwall": {
+  "paint": "138376332296689",
+  "paint_of": "085be7cbcd"
+ },
+ "tower_barricade_l2_scrapworks": {
+  "paint": "125963968458133",
+  "paint_of": "dffcb450fb"
+ },
+ "tower_barricade_root": {
+  "model": "99911539021862",
+  "model_of": "7b9cfdb71a"
+ },
+ "tower_barricade_root_frostfall": {
+  "paint": "112069372981276",
+  "paint_of": "48b697cc74"
+ },
+ "tower_barricade_root_ironoakwall": {
+  "paint": "86264219816647",
+  "paint_of": "e76ab23df8"
+ },
+ "tower_barricade_root_scrapworks": {
+  "model": "90303538695161",
+  "model_of": "c6f28071f9"
+ },
+ "tower_barricade_thorn_frostfall": {
+  "model": "80941077787792",
+  "model_of": "2358851e37",
+  "paint": "77683737987819",
+  "paint_of": "e54b877026"
+ },
+ "tower_barricade_thorn_ironoakwall": {
+  "paint": "94960806420552",
+  "paint_of": "e8d92629c7"
+ },
+ "tower_barricade_thorn_scrapworks": {
+  "paint": "132560784367111",
+  "paint_of": "4cab467492"
+ },
+ "tower_bloom_l1": {
+  "paint": "110547674136529",
+  "paint_of": "278757bf21"
+ },
+ "tower_bloom_l2": {
+  "paint": "135949297382198",
+  "paint_of": "c265fccd58"
+ },
+ "tower_bloom_l3": {
+  "paint": "86669459982739",
+  "paint_of": "0d6f2df669"
+ },
+ "tower_drum_l2": {
+  "paint": "129179586157698",
+  "paint_of": "8d77c8ff7e"
+ },
+ "tower_flame": {
+  "icon": "84512660671927",
+  "icon_of": "456491c818"
+ },
+ "tower_flame_l1_frostfall": {
+  "paint": "71990541380883",
+  "paint_of": "3e4e73e958"
+ },
+ "tower_flame_l3_phoenixcannon": {
+  "paint": "124666807756463",
+  "paint_of": "1c104df58d"
+ },
+ "tower_frost_l1_blizzardcrystal": {
+  "paint": "121556477644859",
+  "paint_of": "3f0a07489d"
+ },
+ "tower_frost_l1_winterheart": {
+  "model": "98251480195503",
+  "model_of": "6894ea7b00"
+ },
+ "tower_frost_l2_blizzardcrystal": {
+  "paint": "112913188151714",
+  "paint_of": "8c193f5c91"
+ },
+ "tower_frost_l2_frostfall": {
+  "paint": "76305900291067",
+  "paint_of": "825238583c"
+ },
+ "tower_frost_l2_winterheart": {
+  "paint": "102991342783790",
+  "paint_of": "a186b62c94"
+ },
+ "tower_frost_l3_blizzardcrystal": {
+  "paint": "118593123771301",
+  "paint_of": "c0edae2608"
+ },
+ "tower_frost_l3_scrapworks": {
+  "paint": "92027521205901",
+  "paint_of": "8155a7f7b2"
+ },
+ "tower_frost_l3_winterheart": {
+  "paint": "74782197639784",
+  "paint_of": "4e27166c7c"
+ },
+ "tower_gale": {
+  "icon": "132869776046965",
+  "icon_of": "1f6a0bace6"
+ },
+ "tower_guard_l2": {
+  "model": "134802457269023",
+  "model_of": "ce5721a903"
+ },
+ "tower_lantern_l1": {
+  "paint": "93469155665614",
+  "paint_of": "534dd876f8"
+ },
+ "tower_lantern_l2": {
+  "paint": "107250578196528",
+  "paint_of": "719fb59b7c"
+ },
+ "tower_lantern_l3": {
+  "paint": "104124512238828",
+  "paint_of": "17e5f6c793"
+ },
+ "tower_manawell": {
+  "icon": "97433842240711",
+  "icon_of": "fb4318fc30"
+ },
+ "tower_prism": {
+  "icon": "80021506584755",
+  "icon_of": "4269c09744"
+ },
+ "tower_prism_l3": {
+  "paint": "78753363729009",
+  "paint_of": "eada67a09d"
+ },
+ "tower_ranger_l1_scrapworks": {
+  "paint": "137717380244156",
+  "paint_of": "870cc16d35"
+ },
+ "tower_ranger_l2_scrapworks": {
+  "paint": "91873898620269",
+  "paint_of": "3823d561c1"
+ },
+ "tower_ranger_l3_scrapworks": {
+  "paint": "100460027392252",
+  "paint_of": "0e966e6eaa"
+ },
+ "tower_ranger_l3_volleyranger": {
+  "paint": "81147287038392",
+  "paint_of": "1d04ff8d3a"
+ },
+ "tower_sower_l1": {
+  "paint": "102702870245883",
+  "paint_of": "429be61e51"
+ },
+ "tower_sower_l2": {
+  "paint": "132229318505627",
+  "paint_of": "78d91f3fd3"
+ },
+ "tower_sower_l3": {
+  "paint": "135500205107801",
+  "paint_of": "1742e722e5"
+ },
+ "tower_storm": {
+  "icon": "79668318906272",
+  "icon_of": "d7e9e2c297"
+ },
+ "tower_storm_l1": {
+  "model": "87834813783244",
+  "model_of": "a6d92e6b3e",
+  "paint": "81950074228330",
+  "paint_of": "c323466f7e"
+ },
+ "tower_storm_l1_frostfall": {
+  "model": "88616614022393",
+  "model_of": "049004dde0",
+  "paint": "107992170187888",
+  "paint_of": "b7ae3e24f7"
+ },
+ "tower_storm_l1_scrapworks": {
+  "model": "112036999063534",
+  "model_of": "9ef63e622d"
+ },
+ "tower_storm_l1_skybreakerobelisk": {
+  "paint": "92812910531146",
+  "paint_of": "469598ecae"
+ },
+ "tower_storm_l2": {
+  "model": "78528912458720",
+  "model_of": "6034868af5",
+  "paint": "99782475086240",
+  "paint_of": "da75fac1b1"
+ },
+ "tower_storm_l2_frostfall": {
+  "paint": "117057767171778",
+  "paint_of": "3c5eb7911d"
+ },
+ "tower_storm_l2_scrapworks": {
+  "paint": "102355672945368",
+  "paint_of": "e7ece45e14"
+ },
+ "tower_storm_l2_tempestobelisk": {
+  "paint": "107155730647754",
+  "paint_of": "2e5bac2890"
+ },
+ "tower_storm_l3_scrapworks": {
+  "paint": "121213663732292",
+  "paint_of": "f3626a8d4e"
+ },
+ "tower_venom": {
+  "icon": "127910856905551",
+  "icon_of": "f634889132"
+ },
+ "trade": {
+  "icon": "71452703759475",
+  "icon_of": "d9be0d06e1"
+ },
+ "tree_dead": {
+  "model": "77784018869190",
+  "model_of": "93944b6bd9"
+ },
+ "tree_oak": {
+  "model": "125022992617098",
+  "model_of": "00de8c7235",
+  "paint": "87453701182087",
+  "paint_of": "92228bb2af"
+ },
+ "unit_blazecannon": {
+  "icon": "139923841264073",
+  "icon_of": "c27d9f3737"
+ },
+ "unit_blizzardcrystal": {
+  "icon": "96496445909317",
+  "icon_of": "dec8bf9ea4"
+ },
+ "unit_bramblebarricade": {
+  "icon": "78288865250878",
+  "icon_of": "06a48d4bbc"
+ },
+ "unit_cindermortar": {
+  "icon": "72109935843541",
+  "icon_of": "e6d720c772"
+ },
+ "unit_emberranger": {
+  "icon": "127124708713946",
+  "icon_of": "fc7f1a6c29"
+ },
+ "unit_glaciercrystal": {
+  "icon": "138093255093870",
+  "icon_of": "d3b246abc2"
+ },
+ "unit_ironoakwall": {
+  "icon": "97180075373295",
+  "icon_of": "adb0a26566"
+ },
+ "unit_keenranger": {
+  "icon": "134447789983965",
+  "icon_of": "29893346ed"
+ },
+ "unit_longbowballista": {
+  "icon": "102134184553759",
+  "icon_of": "21d407f5f7"
+ },
+ "unit_phoenixcannon": {
+  "icon": "85307794785845",
+  "icon_of": "7cc468f87f"
+ },
+ "unit_piercerballista": {
+  "icon": "120602328846596",
+  "icon_of": "06e01b2a0e"
+ },
+ "unit_rimecrystal": {
+  "icon": "125207070110307",
+  "icon_of": "492378d00b"
+ },
+ "unit_siegeballista": {
+  "icon": "123956734449990",
+  "icon_of": "240667b42e"
+ },
+ "unit_skybreakerobelisk": {
+  "icon": "131686149295890",
+  "icon_of": "13edcb6e59"
+ },
+ "unit_starfallranger": {
+  "icon": "84894171274011",
+  "icon_of": "0b2649963b"
+ },
+ "unit_staticobelisk": {
+  "icon": "120847321663254",
+  "icon_of": "dd7996121d"
+ },
+ "unit_stonebarricade": {
+  "icon": "95391368879087",
+  "icon_of": "37c456d726"
+ },
+ "unit_tempestobelisk": {
+  "icon": "110574778011202",
+  "icon_of": "b73c01ee97"
+ },
+ "unit_thunderobelisk": {
+  "icon": "102120473561276",
+  "icon_of": "32a8be394c"
+ },
+ "unit_volleyranger": {
+  "icon": "109978701184224",
+  "icon_of": "0098505db4"
+ },
+ "unit_winterheart": {
+  "icon": "101596830715926",
+  "icon_of": "d66705b00d"
+ }
+}

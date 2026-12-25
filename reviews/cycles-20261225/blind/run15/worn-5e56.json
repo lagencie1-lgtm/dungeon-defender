@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Dark, jagged gaps between the thigh plates and both knee guards.",
+     "The sword guard is a chunky, nearly unpainted grey block with little definition.",
+     "The oversized shoulder domes crowd the head and obscure much of the upper arms from the side."
+    ],
+    "faults_B": [
+     "Small detached pieces of armour float above the shoulders, especially visible beside the head in profile.",
+     "The shoulder plates have uneven, crumpled tops and overlapping pointed edges, particularly from behind.",
+     "Bright white glare obscures the painted detail on the knee guards, chest jewel and sword guard."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a stronger, cleaner knight silhouette and more coherent armour from every angle. B's broken-looking shoulders and blown-out highlights make it considerably less polished at phone size."
+   }
+  ]
+ }
+}

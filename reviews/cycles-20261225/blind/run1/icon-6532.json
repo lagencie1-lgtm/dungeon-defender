@@ -1,0 +1,66 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The gold shading on the central peak is slightly streaky."
+    ],
+    "faults_B": [
+     "The gold shading on the central peak is slightly streaky."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong silhouette, convincing gold highlights and immediately recognizable red jewels. The slight size difference barely affects phone readability."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The small gold fittings and coils merge together at phone size."
+    ],
+    "faults_B": [
+     "The turquoise orb has cloudy, blotchy shading and an indistinct surface.",
+     "The right edges of the gold coils look soft and uneven.",
+     "The scattered foliage around the stone base creates a cluttered outline."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has sharper painted forms, cleaner material separation and a much more convincing electrical orb. The lightning remains identifiable at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright interior glow washes out the inner front rim."
+    ],
+    "faults_B": [
+     "The bright interior glow washes out the inner front rim."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have excellent wood grain, solid construction and a distinctive open silhouette. The slightly larger rendering in B makes little practical difference."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Several thin inner purple wisps disappear into the surrounding glow at phone size."
+    ],
+    "faults_B": [
+     "The thin inner purple wisps merge at phone size.",
+     "The smaller outer sparkles become indistinct specks."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "The artwork is essentially identical, but A's larger footprint gives the concentric rings and peripheral sparkles slightly better separation on a phone."
+   }
+  ]
+ }
+}

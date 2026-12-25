@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rim is extremely thin, especially along the far edge, where individual stones become difficult to distinguish.",
+     "The bright white patches on the four grey blocks obscure their surface detail.",
+     "The inner edge has an uneven, broken-looking dark outline."
+    ],
+    "faults_B": [
+     "The four marker blocks blend into the surrounding orange stones.",
+     "The far edge becomes a narrow strip with very little readable surface detail.",
+     "The dark gaps between stones vary conspicuously in width."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "The contrasting marker blocks make A's circular arrangement slightly easier to understand at phone size. Both versions have a very thin silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front-facing bolt overlaps the central mounting hardware, making the firing mechanism difficult to distinguish.",
+     "The bow arms and wooden stock have similar reddish midtones, particularly in the side views.",
+     "The rear crank and gear merge into a cluster of orange shapes."
+    ],
+    "faults_B": [
+     "The front-facing bolt still disappears into the central mounting hardware at phone size.",
+     "The rear crank overlaps the gear, obscuring its individual shapes.",
+     "The brightest gold fittings have small patches of nearly white highlights."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the steel bow, wooden frame and gold fittings more convincingly. The stronger shadows around the supports and sharper painted edges hold up better in the phone view."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Both side views reveal a very thin supporting wall beneath a disproportionately deep overhanging slab.",
+     "The middle courses on the back are compressed into irregular horizontal strips.",
+     "The front stone faces have faint, muddy patches and poorly defined joints."
+    ],
+    "faults_B": [
+     "The side silhouette still resembles a shelf with a large unsupported overhang.",
+     "The back has a narrow, uneven band of masonry beneath the capstones.",
+     "The moss on the front joint reads as a small isolated green smear."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate stone shading, clearer bevels and better separation between courses. The awkward side profile remains a substantial weakness in both."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The low end post projects awkwardly away from the first stair in the third view.",
+     "The side masonry has several pinched, irregular intersections between adjacent blocks.",
+     "The upper moss forms a flattened yellow-green clump with little discernible leaf detail."
+    ],
+    "faults_B": [
+     "The low end post appears detached from the first stair in the third view.",
+     "The warm, similarly shaded stone faces make adjacent blocks blend together, particularly on the right-facing side.",
+     "Several joints across the lower side wall have conspicuous bright, pinched corners."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's darker recesses and more distinct stone faces make the stair structure easier to read. Both share the awkward end-post placement and uneven masonry."
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The pale frame blends into the pink panels, especially on the sides and back.",
+     "The front upper gem is blown out to white, hiding its facets.",
+     "The side panels have broad, muddy patches of uneven shading."
+    ],
+    "faults_B": [
+     "The side runes look fuzzy and fragmented.",
+     "The lower side crossbars have thin dark scratches along their edges.",
+     "The upper front gem has a harsh white patch across its face."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much clearer separation between the frame and inset panels. Its stronger gem facets and painted highlights hold up better at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The cream side panels have conspicuous angular patches of shading.",
+     "The gold piping on the sides has slightly ragged edges."
+    ],
+    "faults_B": [
+     "The sun emblem has a blown-out white centre and a conspicuous glow in both side views.",
+     "The lower edge of the front flap has a speckled gold outline.",
+     "The cream side panels have uneven, blocky shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves more detail in the sun emblem and has cleaner-looking trim. Both versions have an appealing silhouette and a convincing leather-and-gold finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front jewel is obscured by a large white glow.",
+     "The rear panels have sharp white and pink streaks beside the buckle.",
+     "The overlapping side plates have uneven, lumpy edges and deep gaps."
+    ],
+    "faults_B": [
+     "The front circular jewel looks flat and has a conspicuous segmented highlight.",
+     "The middle side plates have jagged, uneven lower edges.",
+     "The rear buckle and surrounding strap have soft, indistinct edges."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the layered armour and gemstone settings much easier to distinguish. A loses substantial detail to glare and washed-out shading."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright white spot obscures the lower front ornament and protrudes beyond the crown in both side views.",
+     "The tall front crest looks extremely thin and uneven in profile.",
+     "The rear faces of the ornamental points are flat and largely unpainted."
+    ],
+    "faults_B": [
+     "The rear faces of the ornamental points are flat and largely unpainted.",
+     "The tall front crest has a thin, jagged profile.",
+     "The central jewel blends into its silver surround at small size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B retains the complete front ornament without the distracting white glare. Its silver filigree reads cleanly against the blue crown from multiple angles."
+   }
+  ]
+ }
+}

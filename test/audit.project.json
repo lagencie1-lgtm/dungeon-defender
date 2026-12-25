@@ -1,0 +1,29 @@
+{
+  "name": "htd-film-pc-audit",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "../src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "../src/server"
+      },
+      "Audit": {
+        "$path": "audit/Audit.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "../src/client"
+        }
+      }
+    },
+    "MaterialService": {
+      "$path": "../src/materials"
+    }
+  }
+}

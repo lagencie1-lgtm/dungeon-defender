@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The green tufts between the front vines look like blurry, uneven blobs.",
+     "The raised vines and leaves on the back merge into the olive background.",
+     "The gold hanging loop has a visibly angular, uneven inner edge."
+    ],
+    "faults_B": [
+     "The central gemstone has a large washed-out white centre with barely visible facets.",
+     "The silver rim and hanging loop have broad, nearly white patches that obscure their bevels.",
+     "The back is almost entirely pale grey, with thin dark creases doing most of the work of defining the decoration."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much stronger gemstone focal point, clearer material definition and more legible front decoration at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The moss on the front mortar joint looks like a blurry cluster of yellow-green lumps.",
+     "The back has a cramped band of thin, uneven stone courses beneath the cap.",
+     "The cap projects far beyond the thin supporting wall on one side, giving the side profile a top-heavy appearance."
+    ],
+    "faults_B": [
+     "The moss on the cap and front joint has soft, indistinct edges.",
+     "The thin stone courses immediately beneath the rear cap blend together.",
+     "The large one-sided cap overhang makes the wall look disproportionately thin from the side."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have essentially the same silhouette, masonry detail and weaknesses. The warmer stone colour in B makes little difference to readability."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The dark rear bricks lose most of their separation against the brown ground.",
+     "The three orange cracks on the front are thin, isolated strokes with very little surrounding glow.",
+     "The pale cap and dark wall appear visually disconnected, especially from the side."
+    ],
+    "faults_B": [
+     "The orange marks on the cap are blurry streaks compared with the sharply defined cracks on the front.",
+     "The rear wall has much less visible fiery detail than the front.",
+     "The cap extends disproportionately far beyond the narrow wall in both side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's glowing fissures, illuminated brick edges and stronger separation between individual stones make the volcanic theme much easier to recognise at small size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The front-facing flower is a closed round bud with no visible firing opening.",
+     "The green opening on the back has a thick, unevenly lobed rim around a very small dark centre.",
+     "At phone size the flower reads more readily as a decorative potted plant than a defensive tower."
+    ],
+    "faults_B": [
+     "The front and sides of the pink bud have conspicuous pale, blotchy patches across the petals.",
+     "The yellow-green leaves and stem lose much of their internal shading and blend together at phone size.",
+     "The closed bud and small rear opening give little indication of the tower's attacking function."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate petal shading, richer foliage, clearer wood grain and better separation between the plant and barrel. Its forms retain more depth in the phone view."
+   }
+  ]
+ }
+}

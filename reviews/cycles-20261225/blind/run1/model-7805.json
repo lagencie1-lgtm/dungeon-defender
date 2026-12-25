@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear staircase climbs directly into a solid stone wall.",
+     "The right side of the lower masonry is washed out, losing several block edges.",
+     "The roof tiles and gold ribs blend together in the brightest areas."
+    ],
+    "faults_B": [
+     "The rear staircase climbs directly into a solid stone wall.",
+     "The ivy on both sides forms bulky green clumps with indistinct leaves.",
+     "The small gold emblem above the front door nearly disappears at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more distinct roof tiles, deeper recesses and better separation between the stone, wood and gold at phone size. Both share the conspicuous blocked rear staircase."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The gold bands on the inner posts poke through the rear logs as two isolated gold slivers.",
+     "The exposed log ends on both sides are flat pale discs with little wood grain.",
+     "The central shield blends into the surrounding brown logs at phone size."
+    ],
+    "faults_B": [
+     "Two isolated gold patches protrude through the rear logs beside the shield.",
+     "The exposed log ends have much less painted detail than the bark.",
+     "The small gold decorations inside the front shield become indistinct at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B makes the shield immediately distinguishable from the timber and gives the log surfaces more depth. The silhouette and awkward rear protrusions are essentially identical."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear staircase ends against a solid vertical stack of stone blocks.",
+     "The copper roof ornaments blend into the orange tiles, especially from the sides.",
+     "The pale gears, ropes and fittings on the lower walls merge into a busy orange mass at phone size."
+    ],
+    "faults_B": [
+     "The rear staircase ends against a solid vertical stack of stone blocks.",
+     "The circular roof ornaments have uneven, dented-looking rims.",
+     "The numerous small gears, plates and fittings compete for attention on both lower side walls."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the red roof, blue-grey ironwork, gold gears and wooden body more convincingly. The tower retains its mechanical character better when reduced to phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The small ice shards around the base merge into irregular blue-white lumps.",
+     "The snowflake on the front banner loses definition at phone size."
+    ],
+    "faults_B": [
+     "Large crystal facets turn almost completely white in the side and rear views.",
+     "The snow-covered rim and base lose their edges in broad patches of white.",
+     "The smaller ice shards blend into the surrounding snow and stone."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads instantly as an ice tower. Its crystal facets, snow, shaded stone and gold trim remain distinct from every angle. B loses considerable surface detail and elemental identity in the bright highlights."
+   }
+  ]
+ }
+}

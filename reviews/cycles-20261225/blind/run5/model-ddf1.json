@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central jewel is blown out to solid white, hiding its facets.",
+     "In both side views the jewel projects far beyond the frame as a bright angular block.",
+     "The rear lantern and leaf engraving has uneven, muddy brown outlines."
+    ],
+    "faults_B": [
+     "Thin yellow streaks float outside the amulet in both side views.",
+     "Isolated yellow patches interrupt the silver rim, hanging loop and rear engraving.",
+     "The central jewel has a cloudy yellow face with little visible facet detail."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a cleaner outline and more coherent metalwork from every angle. B has conspicuous stray light fragments."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The luminous blade channel loses nearly all inner detail to white glare.",
+     "The guard and pommel look lumpy and indistinct in profile."
+    ],
+    "faults_B": [
+     "A green glow hangs off the blade edge near the tip in the rightmost view.",
+     "The luminous channel ends abruptly below the pointed recess on the front face.",
+     "The guard and pommel look lumpy and indistinct in profile."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong sword silhouette and readable leather wrapping. A's blade light follows the recess more convincingly across the views."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The lower hood interior has a broad, muddy brown smear.",
+     "The dark folds beside the opening in the left profile are streaky and poorly defined.",
+     "A thin vertical seam runs down the crown in the rear view."
+    ],
+    "faults_B": [
+     "The forehead jewel is a blown-out white spot that spills beyond the hood in profile.",
+     "The lower hood interior has a broad, muddy brown smear.",
+     "A thin vertical seam runs down the crown in the rear view."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains a distinct jewel and setting. B's glare obscures that small focal detail, while the cloth looks essentially identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade tip has a small split visible in both profiles.",
+     "The glowing channel ends in a ragged white fleck above the guard.",
+     "The guard's central ornament looks pinched and smeared in profile."
+    ],
+    "faults_B": [
+     "The blade tip has a small split visible in both profiles.",
+     "The glowing channel ends in a ragged white fleck above the guard.",
+     "The guard's central ornament looks pinched and smeared in profile."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have the same recognizable blade, distinctive hanging lantern and minor profile defects. The slight difference in blade glow does not materially change readability or finish."
+   }
+  ]
+ }
+}

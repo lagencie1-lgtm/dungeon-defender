@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white ball sits off-centre above the guard and sticks out beside the blade in both side views.",
+     "The blade's central ridge has uneven, broken highlights near the guard."
+    ],
+    "faults_B": [
+     "The guard jewel has a featureless white centre, with white slabs protruding from both sides in profile.",
+     "The pale blade bevels blend together, particularly on the back.",
+     "The glowing rune is faint and indistinct on the reverse."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a more convincing faceted jewel and stronger blade definition, although the stray white ball is conspicuous."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Two flat white rectangular blocks interrupt the blade opening at its top and bottom on both faces.",
+     "A narrow crooked white strip runs down one edge of the opening.",
+     "The side view has an almost featureless white face at the blade tip."
+    ],
+    "faults_B": [
+     "The long central inset is blown out to solid white on both faces.",
+     "A small dark mark interrupts the lower end of the white inset.",
+     "The blade tip loses its painted detail in the bright side view."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner continuous centre that reads as an enchanted blade. A's square blocks and crooked strip look like misplaced parts."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central diamond is almost entirely flat white, with oversized white projections in both side views.",
+     "The rounded crescent jaws resemble a horseshoe more than a wrench.",
+     "The broad side faces of the head have blurry, uneven purple patches."
+    ],
+    "faults_B": [
+     "The central diamond still has large flat white faces projecting from the head in profile.",
+     "The rounded crescent jaws make the wrench difficult to identify at small size.",
+     "The side faces of the head have broad, indistinct patches of paint."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves more visible facets in the diamond and separates its mounting from the head more clearly. Both have the same weak wrench silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Both sleeve sides have large dark panels with jagged diagonal edges cutting through the chainmail.",
+     "The front clasp has a nearly blank white centre.",
+     "The chain links become blurry and stretched across the lower side panels."
+    ],
+    "faults_B": [
+     "Both sleeve sides have large dark panels with ragged diagonal boundaries and thin dangling fragments.",
+     "The chest clasp is blown out to a solid white disc.",
+     "The chainmail on the lower sides dissolves into blurry, irregular loops."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A separates the armour trim, blue panels and chainmail more effectively at phone size, and its clasp retains some shading. Both suffer from conspicuous sleeve defects."
+   }
+  ]
+ }
+}

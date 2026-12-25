@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The helmet rim and neck guard have uneven, wavy edges, especially from behind.",
+     "The straw fringe beneath the sack forms a congested cluster of overlapping spikes.",
+     "The lower front of the sack has blurry brown patches and indistinct stitching."
+    ],
+    "faults_B": [
+     "The front helmet band has a conspicuous dark dent beneath the central ridge.",
+     "The helmet crown has an uneven, deeply creased profile in the shield-side view.",
+     "The exposed sack on the opposite side has a lumpy, indistinct patch near its centre."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a cleaner helmet silhouette and more consistently finished metalwork. Both are immediately recognizable at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The bowstring is a flat, glaring white line with visibly jagged edges.",
+     "The lower limb has an abrupt angular step immediately below the grip.",
+     "The broad edge-on surfaces have blurry orange shading with little material definition."
+    ],
+    "faults_B": [
+     "The bowstring is unusually thick and resembles a rigid white rod, especially in the rightmost view.",
+     "The lower limb has an abrupt angular step immediately below the grip.",
+     "The broad edge-on surfaces have blurry orange shading with little material definition."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B gives the string visible volume and more convincing attachment to the tips. Its excessive thickness keeps the improvement modest."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front jewel is a blown-out white polygon with almost no visible internal detail.",
+     "The chainmail forms a dense, irregular tangle of chunky grey shapes across both sides.",
+     "The rear cuff has a conspicuous central crease, and the sole has an uneven lower edge."
+    ],
+    "faults_B": [
+     "Small white slivers protrude from the cuff and along the sole in the side views.",
+     "The chainmail forms a dense, irregular tangle of chunky grey shapes across both sides.",
+     "The rear cuff has a conspicuous central crease, and the front toe plating has angular seams."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the trim, blue plates and chainmail more effectively. The front jewel also has a more legible setting. Both suffer from rough geometry and excessive chainmail noise."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The overlapping crossbow limbs and bolts are difficult to distinguish from the front at phone size.",
+     "The garland beneath the battlements becomes a cluttered band of tiny coloured shapes.",
+     "The rear stonework has soft, indistinct mortar lines across its lower centre."
+    ],
+    "faults_B": [
+     "The striped crossbow limbs blend into the red platform and decorations, obscuring the weapons at phone size.",
+     "The overlapping red and white shapes on the front of the crossbows make their individual forms difficult to follow.",
+     "The garland beneath the battlements becomes a cluttered band of tiny coloured shapes."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's dark green crossbows stand apart from the red platform and snowy stonework. The weapons remain easier to locate at gameplay distance, while B's extensive red-and-white patterning competes with the tower's structure."
+   }
+  ]
+ }
+}

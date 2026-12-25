@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade has cloudy, streaky shading, especially on the rightmost side.",
+     "The green grip and thorn wrapping merge into an uneven lump beneath the guard."
+    ],
+    "faults_B": [
+     "The yellow orb floats beside the blade in both side views and disappears from the back.",
+     "The blade has cloudy, streaky shading, especially on the rightmost side.",
+     "The green grip and thorn wrapping merge into an uneven lump beneath the guard."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's glow sits convincingly within the decorated guard. B's detached orb looks misplaced and disrupts the silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper central surface in the second view has a lumpy yellow-green patch with indistinct edges.",
+     "The glowing string washes out some of the bow's interior detail in the rightmost view."
+    ],
+    "faults_B": [
+     "A bright second string runs beside the thin physical string in both broad views.",
+     "The glowing string extends beyond the wrapped attachment points onto the curved tips.",
+     "The upper central surface in the second view has a lumpy yellow-green patch with indistinct edges."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a single convincing luminous string between the bindings. B has an obvious doubled string that makes the construction look broken."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The white glow partially obscures the snowflake engraving on both broad faces.",
+     "The crystal at the bottom of the grip projects noticeably toward one side in profile.",
+     "The pale metal on the side of the upper jaw has broad, blurry shading."
+    ],
+    "faults_B": [
+     "The bright cyan spot sits inside the jaw opening and protrudes beyond the metal in the second view.",
+     "The crystal at the bottom of the grip projects noticeably toward one side in profile.",
+     "The pale metal on the side of the upper jaw has broad, blurry shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's glow has a recognizable source in the snowflake emblem. B preserves the engraving more clearly, but its conspicuous light in the jaws looks disconnected from the design."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The moss on the upper jaw and lower grip forms blurry, mustard-green clumps in profile.",
+     "The metal across the broad upper jaw has muddy brown patches and indistinct surface detail."
+    ],
+    "faults_B": [
+     "The yellow glow sits awkwardly across the inner jaw and sticks out beside the moss in profile.",
+     "Only a small bright fragment of the glow is visible above the rear jaw.",
+     "The moss on the upper jaw and lower grip forms blurry, mustard-green clumps in profile."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's illuminated circular pivots follow the mechanical construction on both faces and in profile. B's glow looks arbitrarily placed and nearly disappears from the back."
+   }
+  ]
+ }
+}

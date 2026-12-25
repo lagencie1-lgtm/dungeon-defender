@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Old or new?</title>
+<meta name="claude:search" content="Old and new pictures of every changed model, armour set, weapon and icon of a Roblox tower defence game, with a choice for each one.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f4f1ea;--card:#fffdf8;--ink:#2a2440;--soft:#655d7d;--line:#d9d2c4;--pick:#c2560a;--on:#fff;--bar:#fffdf8}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1934;--card:#27234a;--ink:#f3f0ff;--soft:#b9b1db;--line:#443d78;--pick:#ffb347;--on:#241a05;--bar:#27234a}}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1ea;--card:#fffdf8;--ink:#2a2440;--soft:#655d7d;--line:#d9d2c4;--pick:#c2560a;--on:#fff;--bar:#fffdf8}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1934;--card:#27234a;--ink:#f3f0ff;--soft:#b9b1db;--line:#443d78;--pick:#ffb347;--on:#241a05;--bar:#27234a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;padding-bottom:88px;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(25px,4vw,32px)}h3{font-size:19px}
+#also p,#also li{max-width:66ch}#also ul{padding-left:20px;margin:10px 0 0}#also li{margin:6px 0}
+.lead,section{max-width:1280px;margin:0 auto;padding:28px 16px}.lead{padding-bottom:12px}.lead p{max-width:66ch;margin:10px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;font-size:15px;min-height:44px}nav a:hover{color:var(--pick)}
+section>header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}section>p{max-width:66ch;margin:4px 0 0;color:var(--soft)}
+button{font:700 15px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}button:hover{border-color:var(--pick)}
+.all{display:flex;gap:8px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:20px;margin-top:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start}article p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.v{position:relative;display:flex;flex-direction:column-reverse;cursor:pointer;border-radius:9px;border:4px solid transparent;background:#181b22;overflow:hidden}
+.v img{display:block;width:100%;height:auto}.old,.new{object-fit:cover;object-position:top}.new{object-position:bottom}.v input{position:absolute;opacity:0;inset:0}.cap{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#181b22;color:#fff;padding:3px 10px 5px;font-size:15px}.cap small{opacity:.75;font-size:13px}
+.v:has(:checked){border-color:var(--pick)}.v:has(:checked) .cap{background:var(--pick);color:var(--on)}.v:has(:checked) .cap small{opacity:1}.v:has(:checked) .cap b::after{content:", chosen"}.v:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.big{justify-self:start}#g12 .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.icon fieldset{grid-template-columns:1fr 1fr}.icon .big{display:none}
+#bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--bar);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+#bar b{font-family:"Baloo 2",sans-serif;font-size:19px;line-height:1.1;display:block}#bar span{font-size:14px;color:var(--soft);display:block}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#181b22;color:#fff}dialog[open]{display:grid;grid-template-rows:1fr auto}
+#stage{overflow:auto;display:grid;align-items:safe center;justify-items:safe center}#stage img{grid-area:1/1;width:max(100%,900px);height:auto;max-width:1600px}#stage img.off{visibility:hidden}
+#tools{display:flex;gap:8px;padding:10px 16px max(10px,env(safe-area-inset-bottom));align-items:center}#tools button{color:#fff;border-color:#59607a}#flip{flex:1;max-width:420px}
+</style></head><body>
+<div class="lead"><h1>Old or new?</h1>
+<p>I went over every model, armour set, weapon and icon in 20 rounds, and each round looked for another kind of mistake. These {{count}} cards show what changed. Nothing here is in the live game yet.</p>
+<p><strong>New is already chosen everywhere. Tap the old picture where you like the old one better.</strong> Look closer opens a card big, and there you can flip between old and new.</p>
+<p>The small numbers are grades out of 10 from a judge (Astra 6.3) who did not know which picture was new.</p></div>
+<nav aria-label="Groups">{{nav}}</nav>
+{{body}}
+<section id="also"><h2>Fixed without a card</h2><p>These are plain mistakes, so there is nothing to choose. They come with the next update.</p>
+<ul><li>Hives, the first lantern and a few other defenders stood beside their stone base. Now they stand on it.</li>
+<li>The skins of the barricade had their spikes on your side. Now they point at the monsters.</li>
+<li>The level 1 Venom Bloom looked backwards. Now it looks to the front like levels 2 and 3.</li>
+<li>The slime looked past the road. Now it looks where it walks.</li></ul></section>
+<div id="bar"><div aria-live="polite"><b id="sum"></b><span id="state">Loading your choices</span></div><button type="button" id="copy">Copy my choices</button></div>
+<dialog id="look" aria-label="Look closer"><div id="stage"><img id="io" class="old" alt=""><img id="in" class="new" alt=""></div><div id="tools"><button type="button" id="flip"></button><button type="button" id="close">Close</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), all = [...document.querySelectorAll('input[type=radio]')], ids = [...new Set(all.map(i => i.name))]
+const pick = id => document.querySelector(`input[name="${id}"]:checked`).value
+const title = id => document.querySelector(`#${id} h3`).textContent
+let db = null, busy = false
+const waiting = new Map(), state = t => { $('#state').textContent = t }
+const put = (id, v) => { const i = document.querySelector(`input[name="${id}"][value="${v}"]`); if (i) i.checked = true }
+function sum() { const o = ids.filter(id => pick(id) === 'old').length; $('#sum').textContent = `${ids.length - o} new, ${o} old` }
+async function save() {
+  if (!db || busy) return
+  busy = true
+  while (waiting.size) {
+    const [id, v] = waiting.entries().next().value
+    state('Saving')
+    try { await db.doc('choices/' + id).set({ pick: v, title: title(id), at: new Date().toISOString() }) }
+    catch (e) { state('Could not save. Tap Copy my choices and send them in the chat.'); busy = false; return }
+    if (waiting.get(id) === v) waiting.delete(id)
+  }
+  busy = false
+  state('Saved')
+}
+function choose(id, v) { put(id, v); waiting.set(id, v); sum(); save() }
+document.addEventListener('change', e => { if (e.target.type === 'radio') choose(e.target.name, e.target.value) })
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-all]'), b = e.target.closest('.big')
+  if (a) { for (const id of new Set([...a.closest('section').querySelectorAll('input')].map(i => i.name))) if (pick(id) !== a.dataset.all) choose(id, a.dataset.all) }
+  if (b) { const p = b.closest('article').querySelector('img'); for (const i of [$('#io'), $('#in')]) { i.src = p.src; i.style.aspectRatio = p.style.aspectRatio } show('new'); $('#look').showModal(); $('#stage').scrollTo(0, 0) }
+})
+let shown = 'new'
+function show(v) { shown = v; $('#io').classList.toggle('off', v !== 'old'); $('#in').classList.toggle('off', v !== 'new'); $('#flip').textContent = v === 'new' ? 'This is new. Show old' : 'This is old. Show new' }
+$('#flip').onclick = $('#stage').onclick = () => show(shown === 'new' ? 'old' : 'new')
+$('#close').onclick = () => $('#look').close()
+$('#copy').onclick = async () => {
+  const old = ids.filter(id => pick(id) === 'old')
+  const text = old.length ? 'Keep the old version of: ' + old.map(title).join('; ') + '. Take the new version of everything else.' : 'Take the new version of everything.'
+  try { await navigator.clipboard.writeText(text); state('Copied. Paste it in the chat.') } catch (e) { prompt('Copy this text:', text) }
+}
+sum()
+const late = setTimeout(() => state('New is chosen where you tap nothing'), 10000)
+;(async () => {
+  db = window.claude ? await claude.use('db') : null
+  if (!db) { clearTimeout(late); state('Not saved here. Tap Copy my choices when you are done.'); return }
+  db.collection('choices').onSnapshot(s => {
+    clearTimeout(late)
+    for (const d of s.docs) if (!waiting.has(d.id)) put(d.id, d.data().pick)
+    sum()
+    if (!waiting.size) state(s.docs.length ? 'Saved' : 'New is chosen where you tap nothing')
+  }, () => { clearTimeout(late); state('Could not load. Tap Copy my choices when you are done.') })
+  save()
+})()
+</script></body></html>

@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have crisp gold rims, convincing depth and an immediately recognisable silhouette. B fills slightly more of the phone icon, making the stamped star easier to see."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark lower-right edge of the pouch blends into the background at phone size."
+    ],
+    "faults_B": [
+     "The dark lower-right edge of the pouch loses definition at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The painting is equally strong in both. B's larger presentation makes the exposed coins, gathered mouth and dangling cords easier to distinguish on a phone."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The snowflake on the front banner becomes a tiny pink blot at phone size."
+    ],
+    "faults_B": [
+     "The central heart is small, pale and partly obscured by the curled trim, with a conspicuous dark gap above it.",
+     "The front crest and surrounding gold scrollwork are skewed and crowded together.",
+     "The crystal edges and pale trim have blurry, uneven patches that merge at phone size."
+    ],
+    "A": 9,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a bold, unmistakable heart, clean crystal facets and well-separated ornamental layers. B loses its central symbol among irregular overlapping forms and washed-out highlights."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The top orb has cloudy, smeared pink and white patches with no distinct lightning detail.",
+     "The lightning marking sits off to the left and is crowded between the horizontal rings.",
+     "The right ends of the upper rings have irregular protrusions and patchy highlights."
+    ],
+    "faults_B": [],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B's centred yellow bolt, sharply painted electric orb and clean concentric bands communicate the tower's function much more clearly. A remains recognisable as a tower, but its electrical identity is weak at phone size."
+   }
+  ]
+ }
+}

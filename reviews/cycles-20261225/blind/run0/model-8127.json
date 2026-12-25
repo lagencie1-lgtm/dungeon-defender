@@ -1,0 +1,73 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The shoulder plates and large back plates have soft, blurry shading with little rock texture.",
+     "The toes blend together into rounded purple lumps.",
+     "The bright molten areas on both fists obscure the finger shapes."
+    ],
+    "faults_B": [
+     "The bright yellow areas on the fists still merge several fingers together.",
+     "The backs of the heels are dark, nearly featureless blocks."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The sharper rock facets, defined toes and stronger separation between stone and lava give B a more convincing painted finish across all four views."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest jewel is an almost entirely white disc with a jagged edge.",
+     "The lower front breastplate has broad, noticeably angular patches of shading."
+    ],
+    "faults_B": [
+     "The back is a broad, blurry grey surface with almost no painted construction detail.",
+     "An isolated white streak sits on the shoulder in the rightmost view.",
+     "The left side view has a large washed-out yellow-white patch across the shoulder plate."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much more deliberate metal shading, distinct gold edging and a fully painted back with readable leather straps and buckles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The gear centre is a stark white circle on both broad faces, with almost no visible surface detail.",
+     "The outer metal jaw has broad, soft patches of shading in the rightmost view."
+    ],
+    "faults_B": [
+     "A bright white lump sits off-centre on the sloping metal face between the jaws and protrudes visibly in the side views.",
+     "The outer metal jaw has broad, soft patches of shading in the rightmost view."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "The white element sits neatly inside the gear in A. In B it appears misplaced on the wrench head, interrupting an otherwise clean design."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The pale spikes and green ammunition blend into a single leafy mass at phone size.",
+     "The rear of the throwing cup has soft, indistinct wood shading."
+    ],
+    "faults_B": [
+     "The overlapping ammunition in the cup becomes a busy cluster of tiny red and green shapes at phone size.",
+     "The rear of the throwing cup has less distinct painted grain than the barrel below it."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has slightly stronger definition in the barrel planks, metal bands and ammunition. Both have an appealing, immediately readable catapult silhouette, and the difference is modest at gameplay size."
+   }
+  ]
+ }
+}

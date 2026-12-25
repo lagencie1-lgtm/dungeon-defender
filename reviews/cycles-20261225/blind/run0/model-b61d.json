@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The upper red shell has a slightly uneven, lumpy contour.",
+     "The lower gold bands end abruptly in squared-off edges on both profiles.",
+     "The small shield emblem looks thick and sticks out awkwardly in profile."
+    ],
+    "faults_B": [
+     "Almost the entire second view is missing, leaving disconnected strips and floating fragments.",
+     "Both profiles are severely distorted, with folded, jagged surfaces.",
+     "Dark brown shading obscures nearly all the painted detail and gold trim."
+    ],
+    "A": 8,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded armour silhouette and readable gold detailing. B is visibly broken from multiple angles."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white blade inset has abrupt square ends inside a pointed recess.",
+     "The blade edges look slightly uneven in profile.",
+     "The gold guard and pommel have soft, indistinct patches in the side views."
+    ],
+    "faults_B": [
+     "The white blade inset is extremely bright and loses its internal shading.",
+     "The blade edges look slightly uneven in profile.",
+     "The gold guard and pommel have soft, indistinct patches in the side views."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's rounded inset follows the blade recess more naturally. Both have equally strong silhouettes and immediately readable sword proportions."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Several front-facing feathers have conspicuous irregular white patches.",
+     "The leather below the rim in the second view has a broad smeared highlight.",
+     "The rear leather panel is noticeably flatter and less detailed than the front."
+    ],
+    "faults_B": [
+     "The leather below the rim in the second view has a broad smeared highlight.",
+     "The rear leather panel is noticeably flatter and less detailed than the front.",
+     "The feathers overlap into a crowded, jagged silhouette in the side views."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B has cleaner feather surfaces with more consistent painted shading. The readable arrow arrangement and distinctive leather construction are strong in both."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Green background shows through two conspicuous gaps in the shoulder layers in the second view.",
+     "The shoulder covering ends in thin, ragged projections on both sides.",
+     "The front skirt has muddy, irregular patches around the central folds."
+    ],
+    "faults_B": [
+     "A small green slit remains in the shoulder covering in the second view.",
+     "The shoulder layers still have thin, pointed hanging edges in profile.",
+     "The front clasp has an uneven pale centre with a visible diagonal mark."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B substantially reduces the visible shoulder gaps and has a more continuous sleeve silhouette. Both retain an attractive collar, belt and readable flared tunic shape."
+   }
+  ]
+ }
+}

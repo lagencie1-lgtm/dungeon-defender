@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The red deck boards look flat, with little visible wood grain or shading.",
+     "The grey wall faces have a noisy, mottled texture that obscures individual stones.",
+     "The dark gaps between deck boards are much more pronounced in the rear view."
+    ],
+    "faults_B": [
+     "The side-facing posts have blurry, horizontally stretched stone markings.",
+     "The deck boards have broad, soft streaks with little fine wood detail.",
+     "The small moss clumps look like indistinct yellow-green blobs."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more convincing depth across the deck, clearer stone courses and stronger separation between the illuminated edges and recessed surfaces."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white hexagonal guard ornament protrudes conspicuously from both sides in profile.",
+     "The blade has broad, cloudy patches across its blue-grey faces.",
+     "The grip wrapping looks like a stack of rounded rings."
+    ],
+    "faults_B": [
+     "The guard ornament is almost featureless white and sticks out on both sides in profile.",
+     "The blade has soft, uneven streaks across its broad faces.",
+     "The grip wrapping looks like a stack of rounded rings."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong, immediately readable sword silhouette and essentially identical weaknesses. B's brighter highlights add little at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright central blade inset loses almost all surface detail to solid white.",
+     "The gold guard has smeared, uneven facets in both side views.",
+     "The rear grip wrapping is considerably darker and less distinct than the front."
+    ],
+    "faults_B": [
+     "The white blade inset ends abruptly in a square edge beneath the pointed recess, leaving a conspicuous dark gap above it.",
+     "The gold guard has smeared, uneven facets in both side views.",
+     "The rear grip wrapping is considerably darker and less distinct than the front."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's luminous inset follows the shape of the blade recess much more convincingly. B's rectangular cutoff looks like a misplaced strip on both broad faces."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bright white bowstring has a flat, harsh appearance against the painted wood.",
+     "The upper tip looks blunt and lumpy in the side views.",
+     "The gold bands have soft, uneven edges where they meet the wood."
+    ],
+    "faults_B": [
+     "Two separate strings run between the limbs, visibly diverging in the front, back and angled views.",
+     "The white string passes through the upper decorative curl instead of meeting the same attachment as the other string.",
+     "The upper tip looks blunt and lumpy in the side views."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean, unmistakable bow silhouette. B's doubled strings and conflicting attachment points are conspicuous even at reduced size."
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The banner pole overlaps the right edge of the pedestal, obscuring its shape.",
+     "The tiny silver tassels and pole fittings become indistinct specks at phone size."
+    ],
+    "faults_B": [
+     "The banner hangs from a short horizontal bar with no visible supporting pole.",
+     "The heavy dark outline around the banner contrasts sharply with the softly painted crystal.",
+     "The banner's lower points extend below the pedestal."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more convincing banner attachment and more consistent painted materials. The crystal and banner remain distinct at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The dark bottom edge of the barrel nearly disappears against the background at phone size."
+    ],
+    "faults_B": [
+     "The smaller silhouette leaves considerably more empty space around the plant.",
+     "The green droplet is barely distinguishable from the flower at phone size.",
+     "The barrel's wooden staves lose definition at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": true,
+    "why": "A makes better use of the icon area. The purple flower, poisonous droplet and barrel are easier to distinguish at a glance."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The upper horizontal log slopes down toward the right while the lower log is nearly level.",
+     "The central post and large shield obscure much of the horizontal timber."
+    ],
+    "faults_B": [
+     "The closely spaced front and rear posts merge into a cluttered silhouette at phone size.",
+     "The exposed pale log ends on the right compete with the central shield.",
+     "The small gold decorations on the shield become indistinct at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a fortified wooden barrier. B has convincing depth, but its numerous overlapping posts and angled logs weaken the small icon."
+   },
+   {
+    "number": 4,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean three-point silhouette, convincing gold highlights and clearly separated red gems. The slight size difference has little effect on recognition."
+   }
+  ]
+ }
+}

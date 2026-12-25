@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white glare on the front gauge obscures the needle pivot and several markings.",
+     "The broad back panel has very little painted detail compared with the front.",
+     "The shoulder straps have uneven curves and abrupt, squared-off lower ends."
+    ],
+    "faults_B": [
+     "A bright white patch washes out much of the upper-left gauge face.",
+     "The back panel is flat and sparsely painted.",
+     "The shoulder straps have uneven curves and blunt lower ends."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive, readable mechanical backpack silhouette and appealing brass detailing. The small differences in alignment and gauge glare do not establish a meaningful winner."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The wood grain becomes soft and streaky on the narrow upper limb in the second view.",
+     "The glowing string has uneven yellow hotspots that obscure its edges."
+    ],
+    "faults_B": [
+     "Two separate parallel strings run between the tips in both broadside views.",
+     "The brighter string cuts through the upper curled tip instead of meeting its outer attachment.",
+     "The doubled strings overlap the bow body in the fourth view, creating a cluttered bright stripe."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean, continuous string and a convincing bow silhouette. B's visibly duplicated string makes the construction look faulty."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade's central glow is blown out to solid white across most of its length.",
+     "The upper blade shoulders have jagged, uneven surface details near the tip.",
+     "The guard and central gemstone look crowded and irregular in the narrow side views."
+    ],
+    "faults_B": [
+     "A long open slot exposes the background through almost the entire blade.",
+     "Small irregular holes break through the metal near the blade tip.",
+     "A conspicuous white rectangular glow protrudes above the guard, especially in the side views."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a magical sword despite excessive bloom. B's exposed gaps and bright rectangular patch make the blade look incomplete."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The lower limb has a dark, blurry maroon patch in the second view.",
+     "The gold end caps have uneven, pinched contours.",
+     "The string glow has isolated orange hotspots along its length."
+    ],
+    "faults_B": [
+     "A pale physical string runs alongside a separate glowing yellow string in both broadside views.",
+     "The fourth view shows a thick white stripe covering the bow body and grip.",
+     "The lower limb has a dark, blurry maroon patch in the second view."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's single luminous string preserves the clean red-and-gold silhouette. B's offset strings are conspicuous even at reduced size and make the bow look incorrectly assembled."
+   }
+  ]
+ }
+}

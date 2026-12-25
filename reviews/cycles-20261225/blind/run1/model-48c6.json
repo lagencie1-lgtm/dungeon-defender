@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both end views show an enormous unsupported overhang on one side of the thin wall.",
+     "The back has a dark, uneven horizontal strip beneath the capstones, with overlapping rectangular shapes.",
+     "The lower front bricks have soft, indistinct patches of purple paint."
+    ],
+    "faults_B": [
+     "Both end views show the capstones projecting far beyond one side of the wall.",
+     "The underside of the rear capstones has a heavy dark band and uneven block edges.",
+     "The blue crystal facets look washed out against the pale upper stones."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more distinct brick faces, stronger bevels and clearer separation between courses. Both share the awkward, conspicuously unbalanced end silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front-facing bolt tip overlaps the central bow assembly and is difficult to distinguish at gameplay size.",
+     "The red leaf-like decorations around the base merge into irregular clumps.",
+     "The gold rails, rivets and bindings compete for attention with the weapon at phone size."
+    ],
+    "faults_B": [
+     "The red decorations around the base form crowded, indistinct clusters.",
+     "The dark central housing in the rear view has broad, nearly featureless panels.",
+     "The numerous gold bands and studs merge into thin stripes at gameplay size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's brighter bolt head makes the weapon direction easier to pick out against the grass. Both have a strong crossbow silhouette and convincing construction, with similarly crowded ornamentation."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The right-facing profile has conspicuous pale yellow-white patches across the purple thigh and flank.",
+     "The rear scales soften into broad, indistinct purple patches around the rump and tail.",
+     "At gameplay size the face and forelegs merge into a tiny purple cluster."
+    ],
+    "faults_B": [
+     "The overlapping scales along the rear neck and spine create a crowded, jagged pattern.",
+     "The wings nearly disappear against the body in both side views.",
+     "At gameplay size the eyes and muzzle are difficult to distinguish."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more consistent scale painting across the flank, legs and tail, with better-defined claws and facial features. A's conspicuous pale flank patches break up the body unnaturally."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bottom course almost disappears into the brown ground, particularly from the back.",
+     "The orange fissures are faint, isolated streaks that barely register at small size.",
+     "The pale battlement tops have broad flat patches with little visible surface detail."
+    ],
+    "faults_B": [
+     "The bright orange fissures look like isolated painted slashes across otherwise intact brick faces.",
+     "Several battlement tops have conspicuously similar bright horizontal edge highlights.",
+     "The lowest bricks still blend into the ground in the end views."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the masonry courses and battlements more convincingly, and the glowing cracks remain legible at a distance. A loses much of its lower silhouette against the terrain."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade tip looks rounded and blunt in the first side view.",
+     "The pale blade highlights wash out part of the central ridge.",
+     "The snowflake engraving on the guard has fuzzy, uneven edges."
+    ],
+    "faults_B": [
+     "Bright white orbs sit outside the blade base in both side views.",
+     "The front glow sits above and left of the snowflake instead of in its centre.",
+     "The blade tip looks rounded and blunt in the first side view."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the icy jewel centred on the guard from both broad faces. B has conspicuous misplaced lights that break the silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest clasp is a featureless white disc with glare spilling over its gold rim.",
+     "The rear shoulder cape has broad, blurry horizontal streaks.",
+     "The lower front fabric has muddy, indistinct folds beneath the belt."
+    ],
+    "faults_B": [
+     "The rear shoulder cape has broad, blurry horizontal streaks.",
+     "The lower front fabric has muddy, indistinct folds beneath the belt.",
+     "The chest jewel has a blocky, angular profile in the first side view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the jewel facets and gold setting at the focal point. Both have a strong tunic silhouette and comparatively soft fabric painting."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright blue-white spot on the gauge covers the needle pivot.",
+     "The broad rear panel is flat and sparsely painted compared with the front.",
+     "The two shoulder straps have uneven, bulbous bends at the top."
+    ],
+    "faults_B": [
+     "A large white flare obscures the gauge markings and part of the red needle.",
+     "The glare remains conspicuous across the gauge in the rightmost view.",
+     "The broad rear panel is flat and sparsely painted compared with the front."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a legible pressure gauge, the pack's strongest identifying detail. B loses much of that detail to glare."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The mail rings merge into tangled, irregular lumps around the sleeves.",
+     "The rear rings are much larger and softer than those on the front.",
+     "The chest jewel projects from its setting as a chunky, angular shape in profile."
+    ],
+    "faults_B": [
+     "The chest ornament is blown out to a solid white circle, obscuring its surface and part of its rim.",
+     "The mail rings merge into tangled, irregular lumps around the sleeves.",
+     "The rear rings are much larger and softer than those on the front."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more readable chest ornament with visible facets and a distinct setting. B's glare dominates the armour, while both versions suffer from uneven mail painting."
+   }
+  ]
+ }
+}

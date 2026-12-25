@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The tall rectangular silhouette looks more like a hollow box than a bracer.",
+     "The glowing runes have fuzzy, broken edges on the front and back.",
+     "The upper front diamond is washed out against its pale frame."
+    ],
+    "faults_B": [
+     "The side panels have large, uneven angular patches, especially on the right side.",
+     "The pink frame blends into the purple panels, weakening the ornamental pattern.",
+     "The upper front diamond is blown out to white."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner panel surfaces, stronger separation between the frame and inset panels, and more legible ornamentation at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The overlapping plates leave conspicuous rectangular notches in both side silhouettes.",
+     "The central front jewel is pale and loses its faceted detail.",
+     "The horizontal side bands have uneven, wavy edges."
+    ],
+    "faults_B": [
+     "The front jewel is almost entirely white, with glare spilling across its mounting.",
+     "The rear purple panels have abrupt angular patches and bright white streaks.",
+     "Both side views show conspicuous gaps between protruding armour plates."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the richness and depth of the painted panels across all four views. B loses considerable detail to glare and uneven shading."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front and back both carry a prominent belt buckle, making the fastening look duplicated.",
+     "The upper side plates have broad, softly shaded areas with little painted detail."
+    ],
+    "faults_B": [
+     "The rear centre plate has conspicuous triangular patches of light and dark paint.",
+     "The middle plates on both sides look crumpled beneath the upper armour.",
+     "The front and back both carry a prominent belt buckle."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate metal highlights, cleaner overlapping plates and a more convincing distinction between leather and metal. B has a stronger glowing centre but noticeably rougher surfaces."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The forehead diamond has an uneven pale highlight that obscures part of its shape.",
+     "The dome shows broad diagonal brush streaks in the left-facing side view."
+    ],
+    "faults_B": [
+     "The back of the dome is almost entirely orange, with the central reinforcing strip barely distinguishable.",
+     "A thin irregular seam runs down the rear centre strip.",
+     "The side domes lose most of the dark painted metal and glowing crack detail visible on the front."
+    ],
+    "A": 9,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A maintains a crisp helmet silhouette, convincing painted metal and clearly separated gold trim from every angle. B's side and rear surfaces look substantially less finished."
+   }
+  ]
+ }
+}

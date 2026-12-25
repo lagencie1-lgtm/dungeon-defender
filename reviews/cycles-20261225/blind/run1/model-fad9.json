@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The first side view is almost entirely missing, leaving thin floating arcs and disconnected scraps.",
+     "The front and back have jagged edges and large, uneven folds.",
+     "Nearly the entire surface is muddy brown, with barely distinguishable trim and decoration."
+    ],
+    "faults_B": [
+     "The lower gold bands end abruptly at the open edges.",
+     "The red dome has a few thin, pale scratch-like streaks."
+    ],
+    "A": 1,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a complete, rounded armour silhouette, distinct layered gold trim and a readable shield emblem. A is visibly broken."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central blade highlight ends in a conspicuous flat horizontal cutoff.",
+     "The snowflake on the back of the guard loses definition against the darker metal.",
+     "The side views have uneven, jagged highlights along the blade edges."
+    ],
+    "faults_B": [
+     "The front and back of the blade have a large, featureless white stripe that overwhelms the surrounding painted facets.",
+     "The snowflake on the back of the guard loses definition against the darker metal.",
+     "The side views have uneven, jagged highlights along the blade edges."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong ice-sword silhouette. A retains more of the blade's painted depth and metallic shading, while B's white centre looks flat and overexposed."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The upper heart has soft, cloudy shading that obscures its facets.",
+     "The pale snowflake on the rear banner is barely distinguishable.",
+     "The tiny yellow foliage around the base becomes scattered specks at phone size."
+    ],
+    "faults_B": [
+     "The central heart is dark and blends into the surrounding pink crystals at phone size.",
+     "The pale upper scrollwork has patchy grey and brown shading, particularly on the sides.",
+     "The rear banner's snowflake looks like a blurry red blot."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's gold framing separates the heart, crystals and pedestal more effectively. Its central ornament remains much easier to recognize beside the hero at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Several white gems are blown out, especially across the back.",
+     "The fourth view has a broad, blurry reddish patch across the gold band.",
+     "The crown points have uneven thickness and slightly rounded, lumpy tips."
+    ],
+    "faults_B": [
+     "The outer gems protrude conspicuously beyond their gold settings in the side views, creating doubled white shapes.",
+     "The gems are nearly solid white, with little visible facet detail.",
+     "The fourth view has a broad, blurry reddish patch across the gold band."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's gems sit more convincingly within their settings. B has conspicuous protruding white pieces that disrupt the crown's otherwise recognizable silhouette."
+   }
+  ]
+ }
+}

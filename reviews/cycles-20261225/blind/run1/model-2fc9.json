@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Large yellow-orange smear across the left side of the main cap nearly swallows its cream spots.",
+     "The back and right side of the cap have blotchy pink and purple patches.",
+     "The moss and exposed roots merge into a muddy yellow-brown lump around the base."
+    ],
+    "faults_B": [
+     "The smaller mushroom on the right side has a conspicuous dark, angular patch across its cap.",
+     "The moss around the base is lumpy and loses definition on the left side."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner spots, more deliberate cap shading and much stronger separation between the red cap, cream stems and green moss."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The snow and grey stone blend together along the upper ridge.",
+     "The central stone has a large, relatively flat triangular patch on its left side.",
+     "The gifts, holly and striped supports crowd together at phone size."
+    ],
+    "faults_B": [
+     "The back has a large blank, faceted stone face with no lightning emblem.",
+     "The front lightning emblem is faint against the warm stone at phone size.",
+     "The coloured bulbs along the upper garland blend into the orange stone."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A communicates the tower's lightning identity from both broad faces. Its cool stone also separates the festive decorations and glowing emblem more clearly."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The thin rope running from the winch toward the overhead beam disappears behind the upright in the side views.",
+     "The hanging crate obscures much of the winch in the front view.",
+     "The purple footings sit under only part of the frame, leaving the angled braces visibly bare at ground level."
+    ],
+    "faults_B": [
+     "Nearly the entire supporting frame is solid blue-black, with no visible wood grain or meaningful shading.",
+     "The uprights and diagonal braces disappear into the dark ground, especially in the back view.",
+     "Bright rope segments stand out in isolation against the blacked-out beams."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a wooden crane carrying crystals. B loses almost the entire supporting structure against the environment and looks visibly unfinished."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The wood, stone blocks, ropes and scales all share an overpowering orange-yellow cast.",
+     "The front wooden panels have broad, soft shading with very little visible grain.",
+     "The balance scales blend into the bright countertop and posts at phone size."
+    ],
+    "faults_B": [
+     "The balance scales become difficult to distinguish from the countertop in the side views.",
+     "The rope wraps around the posts have uneven, swollen edges.",
+     "The gold scales are still quite small relative to the counter at phone size."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially clearer material separation, convincing painted wood grain and better-defined cloth folds. The counter retains its structure much better at phone size."
+   }
+  ]
+ }
+}

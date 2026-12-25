@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front chain links merge into thick, irregular loops through the middle.",
+     "The right-side ice panel has a conspicuous dark triangular patch cutting into its lower half.",
+     "The circular front gem has a cloudy, indistinct centre."
+    ],
+    "faults_B": [
+     "The chain links on the front and back look broken into angular chunks with dark gaps between them.",
+     "Both side views have broad dark blue patches that obscure the ice panels and metal trim.",
+     "The front gem has a pale vertical split, and the back crest has an uneven, overlapping upper edge."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more convincing interlocking mail, cleaner silver framing and much more legible ice panels from both sides. B loses considerable detail in its shadows."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The purple lightning bolt fades into the pale blue roof at phone size.",
+     "The back and sides of the roof have faint, unevenly defined cracks and almost invisible purple markings.",
+     "The white snow around the base merges with the pale stone edging."
+    ],
+    "faults_B": [
+     "The lightning bolt is confined to the front, leaving the broad side faces without an equally readable power symbol.",
+     "The small presents, foliage and bright snow highlights around the base become a busy fringe at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the glowing lightning symbol much easier to recognise at gameplay distance. The dark roof, snow, timber and ornaments remain distinct, and the rear paint has more definition."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front roof has a barely visible brown streak where the lightning motif almost disappears.",
+     "The side markings are thin, irregular slashes that are difficult to identify as lightning.",
+     "The rear lightning marking branches into an awkward, fragmented shape with a detached diamond below it."
+    ],
+    "faults_B": [
+     "The back and right-side lightning bolts have extra thin, offset gold strokes that make their outlines look doubled.",
+     "Partial gold markings crowd the outer edges of the roof beside the main bolts."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B communicates an electric tower immediately, even in the small phone view. A has a strong tower silhouette but its defining symbol practically vanishes from the front."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The two branching wooden braces have swollen, finger-like ends that blend into the wall.",
+     "The paired pointed posts overlap in the front view, producing crowded double peaks.",
+     "The exposed side of the central wall looks very thin between the much heavier posts."
+    ],
+    "faults_B": [
+     "The branching braces still end in thick, uneven finger-like shapes.",
+     "The paired pointed posts overlap in the front view, producing crowded double peaks.",
+     "The exposed side of the central wall looks very thin between the much heavier posts."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read immediately as wooden barricades and share the same awkward brace shapes and crowded posts. The slight differences in wood shading have little effect at phone size."
+   }
+  ]
+ }
+}

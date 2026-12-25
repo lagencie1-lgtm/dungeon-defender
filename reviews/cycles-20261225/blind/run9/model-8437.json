@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The side plates have uneven, lumpy edges and muddy shading beneath the belt.",
+     "The front gem has a blown-out yellow centre that obscures its facets.",
+     "The back plate has conspicuous patchy highlights across its middle."
+    ],
+    "faults_B": [
+     "The side plates merge into dark, indistinct folds immediately above the belt.",
+     "The nearly cylindrical silhouette makes the piece difficult to identify as thigh armour."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner plate contours, more deliberate shading and better separation between the overlapping armour sections across all four views."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing front emblem loses most of its internal detail in white-yellow glare.",
+     "The rear leather panel is very plain, with little painted definition between the straps.",
+     "The narrow vertical gold rails look thin and uneven where they meet the lower rim."
+    ],
+    "faults_B": [
+     "The front emblem blends into the similarly coloured gold plate at small sizes.",
+     "The rear leather panel is very plain, with little painted definition between the straps.",
+     "The narrow vertical gold rails look thin and uneven where they meet the lower rim."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous emblem gives the bracer a more immediately recognisable focal point on a phone, although some detail is lost. The underlying forms are equally strong."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The sun emblem has a featureless white centre and a bright halo visible from both sides.",
+     "The white upper plate ends abruptly in thin, uneven edges on both sides.",
+     "The broad rear leather surface has soft diagonal streaks with little material definition."
+    ],
+    "faults_B": [
+     "The white upper plate ends abruptly in thin, uneven edges on both sides.",
+     "The broad rear leather surface has soft diagonal streaks with little material definition.",
+     "The sun's yellow centre has relatively weak contrast against its gold surround."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the faceted centre and the concentric gold detailing of the sun while keeping the white-and-gold armour easy to distinguish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Both arm openings contain stray thin slivers and curved strips crossing the empty space.",
+     "The shoulder plates taper into ragged, needle-thin projections in the side views.",
+     "The central setting on the back has a flat, dull grey patch surrounded by blurry purple ornament."
+    ],
+    "faults_B": [
+     "Both arm openings contain stray thin slivers and curved strips crossing the empty space.",
+     "The shoulder plates taper into ragged, needle-thin projections in the side views.",
+     "The chest gem is almost entirely blown out, with conspicuous white glare spilling beyond the armour in both side views."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a visibly faceted purple gemstone and a more coherent chest design. B's intense glare overwhelms the surrounding painted detail. Both suffer from conspicuous unfinished-looking geometry around the arm openings."
+   }
+  ]
+ }
+}

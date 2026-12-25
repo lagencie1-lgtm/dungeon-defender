@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The crystal is almost solid white across all four views, with barely visible triangular facets.",
+     "The yellow-green foliage below the crystal forms a lumpy, indistinct mass in the side views.",
+     "The thin thorny vines merge into the brown shaft in several places."
+    ],
+    "faults_B": [
+     "The crystal has irregular, hard-edged white reflections, especially on the front and back.",
+     "The foliage immediately below the crystal is clumped and poorly defined from the sides.",
+     "The brown vines and shaft lose separation along the lower half."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's crystal has visible volume, shaded edges and a clearer relationship to its wooden surround. A's glaring white centre obscures much of that form."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The forehead jewel becomes a featureless white protrusion in both side views.",
+     "The rear central band has a conspicuous pale greenish patch near the crown.",
+     "The upper dome has broad, uneven diagonal paint streaks in the left side view."
+    ],
+    "faults_B": [
+     "The back is dominated by blurry orange shading, with the central reinforcement almost disappearing into the dome.",
+     "Both sides have large washed-out orange patches that obscure the dark metal and glowing cracks.",
+     "A thin irregular seam runs down the rear crown beside the central band."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A maintains distinct dark metal, bright copper reinforcement and glowing fissures around the entire helmet. B loses much of its painted detail and material separation beyond the front."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "From the front, the red bow limbs merge into the red housing, making the weapon resemble a peaked roof at phone size.",
+     "The front-facing arrowhead is nearly solid white and blends into the bright trim.",
+     "The rear crank and central fittings overlap into a crowded cluster of gold shapes."
+    ],
+    "faults_B": [
+     "The rear crank and central fittings are difficult to distinguish from one another.",
+     "The dark wooden supports merge with the recessed wood behind them, particularly from the back.",
+     "The front-facing arrowhead is small and partly obscured by the surrounding fittings."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the sweeping bow limbs from the central weapon housing more effectively, making the crossbow easier to identify in the small gameplay view. Both have strong painted detailing."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The two crossbows overlap heavily in both side views, especially where their arrowheads nearly coincide on the right.",
+     "The thin dark lines crossing the wooden platform converge into a messy central junction.",
+     "At phone size the bulky cylindrical base dominates the much smaller weapons."
+    ],
+    "faults_B": [
+     "The two crossbows overlap heavily in the side views, with nearly doubled arrowheads on the right.",
+     "The platform has a conspicuous tangle of thin dark lines between the weapon mounts.",
+     "At phone size the weapons are difficult to distinguish above the bright battlements."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "The silhouette, weapon overlap and gameplay readability are effectively identical. B's brighter wood and stone do little to change the asset's strengths or weaknesses."
+   }
+  ]
+ }
+}

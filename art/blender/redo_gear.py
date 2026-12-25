@@ -244,6 +244,230 @@ def guard(kind, which):
         emblem(sign, y_at(0.42, 0.075), 0.43, 0.155, trim, plate, stone)
 
 
+# ---- shoulder pads (2026-12-25, the 20 cycles: the cut Tripo pads were torn and black in front) ----------------------------
+# One closed cap round the blocky upper arm: the arm is 1 x 1 x 1.17, its top at z = 0, its middle at x = y = 0. Built for
+# the right arm (outward = -x); the left one is its mirror image with the same paint. PadCentres gets the arm's box.
+PAD_STYLE = {   # lames under the dome, pointed edges, standing collar at the neck side, something on top
+    "brambleguard": (2, 0.10, False, "leaves"), "cinderforge": (1, 0.0, True, None), "hearthwatch": (2, 0.05, False, None),
+    "lanternwood": (1, 0.12, False, None), "moonstone": (2, 0.09, True, None), "riftkeeper": (2, 0.07, True, "crystals"),
+    "rimewarden": (1, 0.08, True, "ice"), "suncrest": (1, 0.0, True, None)}
+
+
+def pad(which):
+    shell, plate, trim, strap, stone, sign = SETS[which]
+    lames, point, collar, top = PAD_STYLE[which]
+    if which == "lanternwood":
+        trim = (0.58, 0.33, 0.16)       # (the brown hem of its cape)
+    OUT, CROWN = math.pi, 0.25
+
+    def P(a, s, off=0.0):
+        """a point of the cap: s < 0 down the arm's side (studs), 0 to 1 over the crown"""
+        th = max(0.0, min(1.0, s)) * math.pi / 2
+        n = 5.0 - 2.0 * math.sin(th)
+        ca, sa = math.cos(a), math.sin(a)
+        ex = 2 / n
+        ux, uy = math.copysign(abs(ca) ** ex, ca), math.copysign(abs(sa) ** ex, sa)
+        k, up = math.cos(th) ** 0.8, math.sin(th) ** 0.9
+        side = 0.5 - 0.5 * ux * k                                               # (1 outside, 0 at the neck: the shoulder falls away outwards)
+        rx = 0.53 + (0.05 if ca < 0 else 0.0) + max(0.0, -s) * (0.16 if ca < 0 else 0.0)       # (flares a little outside)
+        ry = 0.545 + max(0.0, -s) * 0.09
+        lean = 0.10 * math.sin(th)
+        up *= 1.25 - 0.45 * side
+        return Vector((ux * (rx * k + off * max(0.15, math.cos(th))) + lean, uy * (ry * k + off * max(0.15, math.cos(th))), min(s, 0.0) + CROWN * up + off * math.sin(th)))
+
+    def patch(a0, a1, lo, hi, off, thick, c, n=36, m=6, edge=0.55):
+        full = a1 - a0 > TAU - 0.01
+        lo = lo if callable(lo) else (lambda q, k=lo: k)
+        hi = hi if callable(hi) else (lambda q, k=hi: k)
+        v, cols = [], n if full else n + 1
+        for side in (0, 1):
+            for j in range(m + 1):
+                for i in range(cols):
+                    a = a0 + (a1 - a0) * i / n
+                    q = (a - OUT + math.pi) % TAU - math.pi
+                    s = lo(q) + (hi(q) - lo(q)) * j / m
+                    rim = edge if side and (j == 0 or (j == m and hi(q) < 0.98) or (not full and i in (0, n))) else 1.0
+                    v.append(P(a, s, off + (thick * rim if side else 0)))
+        k = cols * (m + 1)
+        f = []
+        for j in range(m):
+            for i in range(n):
+                p, r = j * cols + i, j * cols + (i + 1) % cols
+                f += [[p, r, r + cols, p + cols], [k + p, k + r, k + r + cols, k + p + cols]]
+        for i in range(n):
+            for j in (0, m):
+                p, r = j * cols + i, j * cols + (i + 1) % cols
+                f.append([p, r, k + r, k + p])
+        if not full:
+            for j in range(m):
+                for i in (0, n):
+                    p = j * cols + i
+                    f.append([p, p + cols, k + p + cols, k + p])
+        return flat(smooth(S.mesh(v, f), 42), c)
+
+    def rivet(q, s, off, r=0.026):
+        o = lib.sphere("r", r, P(OUT + q, s, off), W, segments=6)
+        flat(o, tuple(min(1, k * 1.2) for k in trim))
+
+    def tip(q, wide=1.0):          # a soft point in the middle of the outside
+        return max(0.0, 1 - abs(q) / wide)
+    A = (OUT - math.pi, OUT + math.pi)
+    reach = 1.95                    # (the lames: from the chest's edge round the outside to the back)
+    dark = tuple(q * 0.72 for q in plate)
+    low = [-0.30 - 0.15 * i for i in range(lames + 1)]
+    # the lames, the lowest first, each one under the plate above it
+    for i in range(lames, 0, -1):
+        off = 0.075 - 0.035 * i
+        edge = lambda q, b=low[i]: b - point * tip(q)
+        patch(OUT - reach, OUT + reach, edge, lambda q, b=low[i - 1]: b + 0.08, off, 0.045, dark if i % 2 else plate, m=3)
+        patch(OUT - reach - 0.03, OUT + reach + 0.03, lambda q, e=edge: e(q) - 0.012, lambda q, e=edge: e(q) + 0.055, off, 0.066, trim, m=1, edge=0.8)
+        for q in (1.55, -1.55):
+            rivet(q, low[i] + 0.11, off + 0.05)
+    # the dome, all round; at the neck side it ends on the chest piece's shoulder
+    inner = lambda q: 0.5 - 0.5 * math.cos(min(math.pi, max(0.0, abs(q) - 1.35) * 1.9))      # (0 outside, 1 at the neck side)
+    edge = lambda q: (low[0] - point * tip(q)) * (1 - inner(q)) - 0.02 * inner(q)
+    patch(*A, edge, 0.9999, 0.06, 0.055, plate, n=44, m=10)
+    patch(*A, lambda q: edge(q) - 0.015, lambda q: edge(q) + 0.105, 0.06, 0.09, trim, n=44, m=2, edge=0.75)
+    if collar:                      # the raised band that keeps blows off the neck
+        def arch(x0, x1, h, w, c, r):
+            pts = [(-w, -0.10)]
+            for i in range(17):
+                t = math.pi - i / 16 * math.pi
+                pts.append((math.copysign(abs(math.cos(t)) ** 0.62, math.cos(t)) * w, math.sin(t) ** 0.62 * h))
+            pts.append((w, -0.10))
+            v = [(x, y, z) for x in (x0, x1) for y, z in pts]
+            n = len(pts)
+            o = S.mesh(v, [list(range(n)), list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)], r, 2)
+            return flat(o, c)
+        arch(0.36, 0.62, 0.43, 0.60, trim, 0.035)
+        arch(0.43, 0.56, 0.455, 0.622, plate, 0.015)
+    # the set's sign on the outside
+    before = set(bpy.context.scene.objects)
+    z = -0.045
+    emblem(sign, 0.0, 0.0, 0.225, trim, plate, stone)
+    made = [o for o in bpy.context.scene.objects if o not in before]
+    spot = P(OUT, z, 0.115)
+    from mathutils import Matrix
+    turn = Matrix.Translation((spot.x - 0.012, 0, z)) @ Matrix.Rotation(math.radians(-90), 4, "Z") @ Matrix.Rotation(math.radians(-7), 4, "X")
+    bpy.context.view_layer.update()
+    for o in made:
+        o.matrix_world = turn @ o.matrix_world
+    for q in (0.95, -0.95):
+        rivet(q, low[0] + 0.15, 0.115)
+    def spike(q, at, h, r, c, stand=0.55):
+        """a crystal growing out of the dome at angle q (0 outside) and height at (0 to 1 over the crown), leaning with it"""
+        foot, tipp = P(OUT + q, at, 0.05), P(OUT + q, at, 0.4)
+        d = (tipp - foot).normalized() * (1 - stand) + Vector((0, 0, stand))
+        o = S.crystal((0, 0, 0), h, r, (0, 0), q, c)
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = d.to_track_quat("Z", "Y")
+        o.location = foot
+    if top == "crystals":
+        c = (0.62, 0.28, 0.88)
+        for q, at, h, r in ((0.0, 0.62, 0.52, 0.125), (0.75, 0.50, 0.36, 0.10), (-0.75, 0.50, 0.40, 0.105), (0.35, 0.36, 0.22, 0.07), (-0.4, 0.34, 0.24, 0.07), (1.9, 0.80, 0.34, 0.09), (-1.9, 0.80, 0.30, 0.09)):
+            spike(q, at, h, r, c)
+    elif top == "ice":
+        c = (0.50, 0.80, 0.98)
+        for q, at, h, r in ((0.0, 0.64, 0.46, 0.13), (0.8, 0.52, 0.30, 0.10), (-0.8, 0.52, 0.30, 0.10)):
+            spike(q, at, h, r, c)
+    elif top == "leaves":           # broad leaves lying over the crown, points outwards
+        for a, size, lift in ((0.95, 0.9, 0.0), (-0.95, 0.9, 0.0), (0.0, 1.0, 0.02)):
+            half = ((0.0, 0.0), (0.09, 0.10), (0.17, 0.24), (0.13, 0.30), (0.17, 0.42), (0.08, 0.54), (0.0, 0.70))
+            v, f = [], []
+            for t in (0.0, 0.028):
+                for x, d in half:
+                    for k in (-1, 0, 1):
+                        px, py = k * x * size, d * size
+                        ang = OUT + a
+                        X, Y = 0.24 + math.cos(ang) * py - math.sin(ang) * px, math.sin(ang) * py + math.cos(ang) * px
+                        # down onto the dome: the cap's height above this spot
+                        best = min((P(OUT + i * 0.1, j / 24, 0.118) for i in range(-31, 32) for j in range(0, 25)), key=lambda p: (p.x - X) ** 2 + (p.y - Y) ** 2)
+                        v.append((X, Y, best.z + lift + t + (0.022 if k == 0 else 0.0)))
+            n = len(half) * 3
+            for t in (0, n):
+                for i in range(len(half) - 1):
+                    for k in (0, 1):
+                        p = t + i * 3 + k
+                        f.append([p, p + 1, p + 4, p + 3])
+            for i in range(len(half) - 1):
+                for k in (0, 2):
+                    p = i * 3 + k
+                    f.append([p, p + 3, n + p + 3, n + p])
+            flat(S.mesh(v, f), tuple(min(1, q * (1.2 if a else 1.45)) for q in plate))
+
+
+# ---- sleeves (2026-12-25, the 20 cycles: the upper arm wore the forearm's guard a second time, so the arm read as two boxes with
+# their rims standing out). What shows between shoulder pad and forearm guard, 1 x 1 x 1.17 like the blocky arm: plate sets get
+# lames, mail sets a mail sleeve, cloth sets a folded sleeve. It narrows to the elbow, so the forearm guard's rim goes over it.
+SLEEVE_STYLE = {"cinderforge": "lames", "riftkeeper": "lames", "suncrest": "lames", "hearthwatch": "mail", "moonstone": "mail", "rimewarden": "mail",
+                "brambleguard": "cloth", "lanternwood": "cloth"}
+
+
+def sleeve(which):
+    shell, plate, trim, strap, stone, sign = SETS[which]
+    style = SLEEVE_STYLE[which]
+    H = 1.17
+    if which == "lanternwood":
+        trim = (0.58, 0.33, 0.16)
+
+    def P(a, z, off=0.0, fold=0.0):
+        t = min(1.0, max(0.0, z / H))
+        k = 0.405 + 0.055 * min(1.0, t / 0.35) ** 0.8                 # (half width: 0.405 at the elbow, 0.46 from a third up)
+        c, s_ = math.cos(a), math.sin(a)
+        e = 2 / 4.6
+        k += off + fold * math.sin(3 * a + 5.0 * t + 0.6) * (1 - t) ** 0.4
+        return Vector((math.copysign(abs(c) ** e, c) * k, math.copysign(abs(s_) ** e, s_) * k, z))
+
+    def tube(lo, hi, off, thick, c, n=40, m=2, edge=0.5, fold=0.0, closed=False):
+        """a band round the arm; lo and hi give its edges by angle from the front; closed: a solid plug, no inside"""
+        lo = lo if callable(lo) else (lambda q, k=lo: k)
+        hi = hi if callable(hi) else (lambda q, k=hi: k)
+        v = []
+        for side in ((1,) if closed else (0, 1)):
+            for j in range(m + 1):
+                for i in range(n):
+                    a = i / n * TAU
+                    q = (a - FRONT + math.pi) % TAU - math.pi
+                    rim = edge if j in (0, m) else 1.0
+                    v.append(P(a, lo(q) + (hi(q) - lo(q)) * j / m, off + (thick * rim if side else 0), fold))
+        k, f = n * (m + 1), []
+        for j in range(m):
+            for i in range(n):
+                p, r = j * n + i, j * n + (i + 1) % n
+                f.append([p, r, r + n, p + n])
+                if not closed:
+                    f.append([k + p, k + r, k + r + n, k + p + n])
+        if closed:
+            f += [list(range(n)), [m * n + i for i in range(n)]]
+        else:
+            for i in range(n):
+                for j in (0, m):
+                    p, r = j * n + i, j * n + (i + 1) % n
+                    f.append([p, r, k + r, k + p])
+        return flat(smooth(S.mesh(v, f), 40), c)
+
+    def rivet(q, z, off, r=0.028):
+        flat(lib.sphere("r", r, P(FRONT + q, z, off), W, segments=6), tuple(min(1, k * 1.2) for k in trim))
+    under = {"lames": tuple(q * 0.62 for q in plate), "mail": tuple(0.55 + 0.25 * q for q in shell), "cloth": tuple(q * 0.95 for q in plate)}[style]
+    tube(0.0, H, 0.0, 0.0, under, m=14, edge=1.0, fold=0.012 if style == "cloth" else 0.0, closed=True)
+    if style == "lames":            # the higher plate lies over the lower one, each with its bright edge and a soft point outside
+        dip = lambda q: 0.035 * max(0.0, 1 - abs(abs(q) - math.pi / 2) / 0.9)
+        for i, (z, off) in enumerate(((0.10, 0.004), (0.36, 0.014), (0.62, 0.024), (0.88, 0.034))):
+            low = lambda q, z=z: z - dip(q)
+            tube(low, lambda q, z=z: z + 0.30, off - 0.02, 0.036, plate, m=3, edge=0.8)
+            tube(lambda q, l=low: l(q) - 0.012, lambda q, l=low: l(q) + 0.045, off - 0.02, 0.05, trim, m=1, edge=1.0)
+            for q in (0.0, math.pi):
+                rivet(q, z + 0.105, off + 0.012)
+    else:
+        tube(0.05, 0.15, -0.01, 0.036, trim, m=3, edge=0.55)                     # the hem
+        tube(0.40, 0.52, -0.01, 0.034, strap, m=3, edge=0.6)                     # one strap with its buckle in front
+        b = P(FRONT, 0.46, 0.028)
+        flat(bevel(lib.box("Buckle", (0.19, 0.035, 0.17), b, W), 0.015, 1), tuple(min(1, k * 1.1) for k in trim))
+        flat(lib.box("Hole", (0.10, 0.04, 0.085), b, W), tuple(q * 0.6 for q in strap))
+        for q in (0.8, -0.8, 2.4, -2.4):
+            rivet(q, 0.46, 0.022, 0.024)
+
+
 # ---- weapons ----------------------------------------------------------------------------------------------------------
 def blade(stations, c, edge, groove, fuller=0.0):
     """a blade along +Z. stations: (z, middle x, half width, half thickness); a flat, two true bevels and a sunk groove"""
@@ -459,6 +683,10 @@ kind, which = p[1], (p[-1] if p[-1] in SETS else "")
 STEEL, EDGE, GROOVE = (0.66, 0.70, 0.77), (0.88, 0.91, 0.96), (0.42, 0.47, 0.56)
 if kind in ("bracer", "greave", "cuisse"):
     guard(kind, which)
+elif kind == "padr":
+    pad(which)
+elif kind == "sleeve":
+    sleeve(which)
 elif kind == "staff":
     staff(which)
 elif kind == "wrench":
@@ -483,3 +711,17 @@ co = [v.co for v in parts[0].data.vertices]
 print("BOX", [round(f(c[i] for c in co), 2) for i in range(3) for f in (min, max)])
 lib.export_fbx(out)
 print("EXPORTED", out)
+if kind == "padr":      # the left pad: the mirror image, wearing the same paint
+    b = parts[0].data
+    lo, hi = [min(v.co[i] for v in b.vertices) for i in range(3)], [max(v.co[i] for v in b.vertices) for i in range(3)]
+    size, mid = [q - p for p, q in zip(lo, hi)], [(p + q) / 2 for p, q in zip(lo, hi)]
+    for side, m in (("padr", 1), ("padl", -1)):         # (Roblox x = -Blender x; centre: the arm's middle and top in the pad's box)
+        print("PADCENTRE gear_%s_%s = { centre = Vector3.new(%.3f, %.3f, %.3f), w = %.3f, d = %.3f }," % (
+            side, which, m * mid[0] / size[0], -mid[2] / size[2], -mid[1] / size[1], 1 / size[0], 1 / size[1]))
+    for v in b.vertices:
+        v.co.x = -v.co.x
+    b.flip_normals()
+    b.update()
+    left = out.replace("padr", "padl")
+    lib.export_fbx(left)
+    print("EXPORTED", left)

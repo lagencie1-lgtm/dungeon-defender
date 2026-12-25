@@ -1,0 +1,64 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "At phone size the overlapping brown straps merge into dark patches.",
+     "The teal cross-straps are barely distinguishable in the small icon."
+    ],
+    "faults_B": [
+     "The inner edges of the two sandals merge where the front sandal overlaps the rear sole."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The larger silhouette makes the open toes, ankle cuffs and crossing straps easier to recognise on a phone."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The ornament inside the upper barrel is a blurry cream-coloured lump.",
+     "The right side of the turret has muddy shading and poorly defined red fins.",
+     "Bright highlights wash out the left barrel rim and the front-left foundation stones."
+    ],
+    "faults_B": [
+     "At phone size the eagle head and surrounding flame ornaments merge into the barrel assembly."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much cleaner barrel openings, a recognisable eagle ornament and sharply separated stone, metal and glowing furnace panels. Its weapon silhouette remains convincing at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [],
+    "faults_B": [],
+    "A": 9,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have immediately recognisable opposing arrows and clean painted bevels. B's slightly larger footprint gives it a small readability advantage."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blue sphere has cloudy, blotchy patches and a soft lower edge.",
+     "The gold coils on the right have uneven, smeared shading around their bends.",
+     "The scattered foliage around the foundation becomes a noisy green fringe at phone size."
+    ],
+    "faults_B": [
+     "At phone size the central lightning emblem becomes difficult to distinguish from the nearby gold fittings."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "The electric arcs give B an immediately identifiable attack type. The crisp coils, distinct stone blocks and stronger separation between gold and dark metal hold together much better on a phone."
+   }
+  ]
+ }
+}

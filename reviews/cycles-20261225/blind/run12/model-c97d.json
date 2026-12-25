@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lower half narrows abruptly into a pinched waist, especially from the sides.",
+     "The side plates flare away from the narrow lower rim.",
+     "The front lantern has uneven, slightly crooked gold borders."
+    ],
+    "faults_B": [
+     "The nearly cylindrical silhouette resembles a small barrel more than thigh armour.",
+     "The glowing lantern loses its internal detail in a bright yellow patch."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner, more continuous side plates and a more convincing lower rim. Its lantern also reads more readily at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Both armholes have ragged, broken-looking edges with thin dangling fragments.",
+     "The chain links around the lower hem merge into irregular, swollen loops.",
+     "The large front medallion looks like a blank, flat grey disc."
+    ],
+    "faults_B": [
+     "Both armholes have ragged, broken-looking edges with thin dangling fragments.",
+     "The lower chain links are uneven and fused together in places.",
+     "The front medallion has a cloudy, indistinct centre."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable mail silhouette and strong blue accents, but the same damaged-looking armholes and lumpy links dominate the side views. The medallion difference is minor."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The viewer-right sleeve is largely missing from the front, leaving isolated scraps beside the shoulder.",
+     "The side views expose enormous gaps bordered by thin, torn strips of armour.",
+     "The chest medallion contains a conspicuously faceted orange disc without a readable emblem."
+    ],
+    "faults_B": [
+     "The viewer-right sleeve is largely missing from the front, with stray fragments beyond its edge.",
+     "The side views show large open gaps and ragged, nearly invisible strips beneath the shoulder plates.",
+     "The bright yellow centre of the chest flame loses much of its painted detail."
+    ],
+    "A": 3,
+    "B": 4,
+    "better": "B",
+    "clearly": true,
+    "why": "B's flame is immediately recognizable and matches the shoulder and back motifs. Both versions have severe sleeve and side geometry defects that overwhelm the otherwise attractive paint."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The orb has a broad diagonal stripe that makes its surface look uneven.",
+     "The ribbons become thin, disconnected-looking red lines from the back.",
+     "In the last view the ribbons form a stiff rectangular slab over the grip."
+    ],
+    "faults_B": [
+     "The orb is almost uniformly bright yellow, obscuring its spherical shading and the upper edges of the gold claws.",
+     "The ribbons become thin, disconnected-looking red lines from the back.",
+     "In the last view the ribbons form a stiff rectangular slab over the grip."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's luminous orb gives the staff an unmistakable magical focal point at phone size. The glow sacrifices some surface detail, but the silhouette remains strong and immediately readable."
+   }
+  ]
+ }
+}

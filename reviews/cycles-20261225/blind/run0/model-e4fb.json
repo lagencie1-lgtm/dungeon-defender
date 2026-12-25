@@ -1,0 +1,60 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white blade inset has an abrupt horizontal cutoff below its rounded upper recess on both broad faces.",
+     "The blade bevels have patchy, blurred pink-grey shading.",
+     "The pommel loses its circular detailing in both side views."
+    ],
+    "faults_B": [
+     "The bright white blade inset washes out its inner surface detail.",
+     "The blade bevels have patchy, blurred pink-grey shading.",
+     "The pommel loses its circular detailing in both side views."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's luminous inset follows the rounded recess more cleanly. Both have an immediately recognizable silhouette and strong separation between the blade, guard and grip."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central jewel appears as a flat, overexposed white disc.",
+     "The rear blue band has soft, indistinct shading compared with the front ornamentation."
+    ],
+    "faults_B": [
+     "A bright white jewel sits below the central circular setting, overlapping the lower ornament.",
+     "Both side views show the white jewel projecting conspicuously beyond the crown's front.",
+     "The rear blue band has soft, indistinct shading."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's jewel sits within its setting and the front ornament reads as one coherent design. B's displaced white jewel is conspicuous from three angles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The curved upper plate floats above the main shell in the rightmost view, with a separate sliver above it.",
+     "The front and back have large missing sections, exposed edges and overlapping thin plates.",
+     "Most surfaces are murky brown with broad, indistinct shading and little readable material detail."
+    ],
+    "faults_B": [
+     "The yellow upper surface has broad, blurry diagonal streaks in the side views.",
+     "The underside in the rightmost view ends in thin, uneven hanging edges.",
+     "The brightest yellow highlights flatten the curvature across the top."
+    ],
+    "A": 2,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads immediately as a solid rounded shoulder pad with a distinct rim and lantern emblem. A looks fragmented and incomplete from multiple directions."
+   }
+  ]
+ }
+}

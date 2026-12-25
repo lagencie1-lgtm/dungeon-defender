@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white stone has a harsh bright spot on its upper left and looks dull from behind.",
+     "The wooden shaft has a swollen, knotted middle with muddy grain on the sides."
+    ],
+    "faults_B": [
+     "The entire stone is blown out to flat white from every angle, losing its rounded form.",
+     "The glow washes out the inner edges of the gold claws.",
+     "The wooden shaft has a swollen, knotted middle with muddy grain on the sides."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the shape and shading of the stone and the gold surrounding it. B sacrifices too much painted detail to glare."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing guard jewel loses its surface detail to a white hotspot.",
+     "The blade has patchy, angular shading along its curved outer bevel."
+    ],
+    "faults_B": [
+     "The glowing spot sits above the guard on the blade and protrudes beside it in both side views.",
+     "The glow disappears from the back.",
+     "The blade has patchy, angular shading along its curved outer bevel."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's jewel sits convincingly in the guard and reads consistently from every side. B's light looks misplaced."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The chest light forms an uneven white blob inside the gold rim.",
+     "The mail rings merge into tangled, irregular lumps around the shoulders and sleeve sides.",
+     "The back rings are softer and less distinct than the front rings."
+    ],
+    "faults_B": [
+     "The chest light is flat white with no visible surface detail.",
+     "The mail rings merge into tangled, irregular lumps around the shoulders and sleeve sides.",
+     "The back rings are softer and less distinct than the front rings."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a cleaner, rounder chest ornament. Both versions have the same uneven mail texture, especially on the sleeves."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright yellow orb hangs beside the blade with a visible gap in the rightmost view.",
+     "The reddish thorn vine has thin, jagged ends sticking out around the blade and grip.",
+     "The green grip has muddy, indistinct wrapping in the side views."
+    ],
+    "faults_B": [
+     "The reddish thorn vine has thin, jagged ends sticking out around the blade and grip.",
+     "The green grip has muddy, indistinct wrapping in the side views.",
+     "The bright guard light obscures the centre of the gold leaf ornament."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the light within the guard ornament from both broad views and removes the conspicuous floating orb visible in A."
+   }
+  ]
+ }
+}

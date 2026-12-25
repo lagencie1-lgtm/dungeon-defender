@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white stone sits above the guard's central socket, visibly sticking out on one side in profile.",
+     "The central oval looks pale and cloudy, with little definition.",
+     "The side faces of the guard and pommel have uneven, lumpy orange shading."
+    ],
+    "faults_B": [
+     "The central stones are blown out to solid white on both faces, losing all painted detail.",
+     "The white stones protrude conspicuously from both sides of the guard in profile.",
+     "The side faces of the guard and pommel have uneven, lumpy orange shading."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B seats the stones symmetrically in the guard, eliminating A's conspicuously misplaced white ornament. The curved blade and wrapped grip read well in both."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Several small white flecks interrupt the front plate edges and dark horizontal bands.",
+     "The upper rim and interior have conspicuous angular segments and uneven patches of shading.",
+     "The broad, nearly cylindrical lower section makes the armour resemble a barrel."
+    ],
+    "faults_B": [
+     "The front stone is featureless white and sticks out prominently in both side views.",
+     "The inner wall has vertical streaks and a dark patch near the upper rim.",
+     "The dark strips between plates have a busy, mottled texture that becomes indistinct at small size."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a more convincing tapered leg-armour silhouette, stronger separation between plates and trim, and more deliberate painted highlights across the side and back."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The forehead diamond is solid white with no visible facets or shading.",
+     "The helmet dome has conspicuous polygonal patches, particularly above the ear discs.",
+     "The green background shows through the front visor opening."
+    ],
+    "faults_B": [
+     "A broad orange smear covers most of the back and one side, obscuring the dark shell, rear bands and rivets.",
+     "Irregular bright white patches break up the plume and front of the dome.",
+     "The side ear disc and surrounding shell blend into a blurry orange mass."
+    ],
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A maintains a readable dark steel shell, gold framework and sculpted plume from every angle. B loses most of the helmet's construction and painted detail across the rear."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The pale fingers are thin and crowded together, especially in the side views.",
+     "The glowing skirt ends in a few ragged slivers and isolated specks around the back hem.",
+     "The face is relatively dark beneath the crown, making the eyes difficult to distinguish at small size."
+    ],
+    "faults_B": [
+     "The back of the hair becomes a smooth, lumpy purple mass with almost no individual locks.",
+     "The rear dress and side panels lose much of their fold shading and ornamental detail.",
+     "The skirt's lower edge washes out to nearly white, swallowing the smaller painted curls."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A carries distinct painted hair locks, layered fabric and decorative contours around the entire character. B has a readable face and silhouette, but its side and rear painting is substantially less finished."
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The thin inner blue slash above the blade almost disappears at phone size.",
+     "The brown grip wraps merge into a dark patch at phone size."
+    ],
+    "faults_B": [
+     "The thin inner blue slash above the blade loses definition at phone size.",
+     "The shadowed grip wraps are difficult to distinguish at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "The larger sword and surrounding slashes give B a stronger silhouette and make the gold guard easier to distinguish on a phone."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The brightest part of the green slash blends into the upper edge of the blade near its tip.",
+     "The green jewel becomes a tiny indistinct spot at phone size."
+    ],
+    "faults_B": [
+     "The bright green slash and pale blade merge near the upper right.",
+     "The smaller guard and green jewel lose their distinct shapes at phone size."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A uses more of the available space. Its blade, gold guard and pommel remain more substantial and recognizable at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The banner's horizontal rod ends against the tower with no visible bracket or supporting post.",
+     "The banner has a heavy dark outline that contrasts sharply with the softer painted tower.",
+     "The archer's face and bow become difficult to separate at phone size."
+    ],
+    "faults_B": [
+     "The pale tassels and numerous gold suspension rings become scattered bright flecks at phone size.",
+     "The banner post obscures part of the tower's right support and stone footing.",
+     "The archer's face and bow become difficult to separate at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the banner a convincing physical support and a perspective consistent with the tower. Its painted materials feel more cohesive despite the extra small details."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad white central folds have very little tonal separation at phone size.",
+     "The blue jewel in the clasp almost disappears at phone size."
+    ],
+    "faults_B": [
+     "The broad white central folds blend together at phone size.",
+     "The smaller clasp loses its blue jewel and most of its gold detailing at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have graceful fabric folds and a clean flowing silhouette. A's slightly larger presentation makes the collar opening, clasp and curled hem easier to recognize on a phone."
+   }
+  ]
+ }
+}

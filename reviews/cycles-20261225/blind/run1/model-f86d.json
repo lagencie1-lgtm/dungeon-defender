@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both side panels have broad, blurry olive streaks with little defined texture.",
+     "The front leaf and surrounding gold trim blend into the yellow-green leather.",
+     "The rear stitching and buckles have soft, indistinct edges."
+    ],
+    "faults_B": [
+     "The front diamond is almost solid white, losing its facets.",
+     "The inner back wall has a conspicuous thin diagonal line visible from the right side.",
+     "The fine vines on the side panels largely disappear at small size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much sharper material separation, more deliberate painting around the entire cuff and a more legible leaf emblem."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The helmet has a conspicuous dark, irregular hole on the sword side.",
+     "In the side views, the fingers around the sword grip merge into thick, rounded bands.",
+     "The rear green cloth has a broad, relatively featureless patch beneath the shield strap."
+    ],
+    "faults_B": [
+     "The helmet has a dark angular hole surrounded by blotchy reddish shading on the sword side.",
+     "The sword, helmet, shield rim, leather straps and boots share nearly the same rusty red, obscuring their different materials.",
+     "The sword blade has broad muddy patches and loses its cutting edge at phone size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's steel blade, dark helmet, bright eyes and distinct leather equipment make the skeleton warrior substantially easier to recognize at gameplay size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The overlapping green projectiles in the scoop merge into a dense cluster of leaves and red points.",
+     "From behind, the scoop hides most of the ammunition and the throwing mechanism."
+    ],
+    "faults_B": [
+     "The pale spikes blend into the green projectiles, making the scoop resemble a bowl of foliage at phone size.",
+     "The rivets on the side-facing gold bands are faint and unevenly defined.",
+     "From behind, the scoop hides most of the ammunition and throwing mechanism."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's contrasting spike tips and more distinct barrel hardware give the ammunition and launcher slightly better definition. The silhouettes are equally strong."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "In the side views, the copper arms overlap and obscure most of the purple crystal.",
+     "The broad orange side panels have little identifying detail beyond the edge rivets."
+    ],
+    "faults_B": [
+     "In the side views, the copper arms overlap and obscure most of the purple crystal.",
+     "The orange side panels show conspicuous angular patches of darker paint.",
+     "The dark base has thin, uneven light streaks along several panel joints."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive electrical silhouette, a readable lightning emblem and strong separation between the crystal, insulator and housing. The minor paint differences have little effect at phone size."
+   }
+  ]
+ }
+}

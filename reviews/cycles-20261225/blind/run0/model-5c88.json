@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The narrow side has a dark triangular patch beneath the upper ledge that looks like a hole.",
+     "The glowing fissure runs into the outer edge on the narrow side, leaving a clipped yellow stripe.",
+     "The rear and opposite side have large, nearly featureless dark red faces."
+    ],
+    "faults_B": [
+     "The upper ledges have blurry pink and orange patches that soften their edges.",
+     "The narrow side has a dark, smeared recess beneath the upper ledge.",
+     "The opposite side has a broad, muddy red centre with little definition between rock faces."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has sharper rock planes, more deliberate edge highlights and a stronger separation between the molten cracks and surrounding stone."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rear turquoise orb has a cloudy grey patch across its centre.",
+     "The small hanging orbs overlap the central gold supports in the side views, obscuring their outlines.",
+     "The engraved diamonds around the stone base are uneven and faint."
+    ],
+    "faults_B": [
+     "The front eye is pale and blurry, with a green pupil that nearly disappears at phone size.",
+     "The central orb has conspicuous horizontal bands and abrupt angular changes in shading across the sides and back.",
+     "The base engravings form crowded, uneven lines that become visual noise at small size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's gold eye remains recognisable against the luminous turquoise orb at gameplay size. B loses that defining feature and its orb looks visibly patchier from several angles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright vertical orange streak crosses the brickwork to the left of the furnace opening.",
+     "The dark horizontal rail cuts across the brightest part of the fire.",
+     "The small rubble pieces beside the front track merge into the ground."
+    ],
+    "faults_B": [
+     "Two jagged yellow flames hang against the front brickwork above and beside the opening.",
+     "The furnace interior looks like a flat orange semicircle with a dark curved band.",
+     "The rear metal straps and rivets are dark and difficult to distinguish from the bricks."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more convincing illuminated furnace, cleaner metalwork and better brick definition around the entire building. B's detached-looking flames are particularly distracting."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The diagonal joints repeat at very regular intervals along both pillars, giving the stone a striped appearance.",
+     "The moss across the lintel forms several similarly sized bright yellow-green lumps.",
+     "The small leaf carving on the front lintel is faint and disappears at small size."
+    ],
+    "faults_B": [
+     "The pillar faces contain broad, blurry diagonal colour patches with little stone detail.",
+     "Dark smudges run beneath the moss along the front lintel and fallen block.",
+     "The rear pillars and lintel look unusually plain, with barely visible surface definition."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's defined stone joints, chipped edges and carved motif give the ruin a more finished hand-painted appearance from multiple angles. B retains the readable silhouette but loses much of the material detail."
+   }
+  ]
+ }
+}

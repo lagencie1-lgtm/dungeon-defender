@@ -5,7 +5,7 @@ four-view sheet, and both are thrown back onto the model. Every painting job run
   python scripts/redo_paint.py paint [keys...]     paint and project (skips what is painted already; --again redoes it)
   python scripts/redo_paint.py project [keys...]   the paintings thrown on again (no new painting)
   python scripts/redo_paint.py sheet out.png [--after] keys...
-What each piece is and how it is painted: reviews/redo-20261224/what.json {key: [what, materials, {span, elev, az0, strength}]}"""
+What each piece is and how it is painted: reviews/redo-20261224/what.json and reviews/cycles-20261225/what.json {key: [what, materials, {span, elev, az0, strength}]}"""
 import concurrent.futures as cf
 import json
 import os
@@ -22,7 +22,9 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import prop_paint as P  # noqa: E402
 
 T = os.path.join(ROOT, "tools", "redo")
-WHAT = json.load(open(os.path.join(ROOT, "reviews", "redo-20261224", "what.json"), encoding="utf-8"))
+WHAT = {}
+for folder in ("redo-20261224", "cycles-20261225"):
+    WHAT.update(json.load(open(os.path.join(ROOT, "reviews", folder, "what.json"), encoding="utf-8")))
 MODEL = os.environ.get("CODEX_MODEL", "gpt-6.2-sol")
 
 

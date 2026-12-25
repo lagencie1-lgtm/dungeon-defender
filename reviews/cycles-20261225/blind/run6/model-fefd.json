@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white glare inside the circular guard obscures its central detail on both faces.",
+     "The guard and pommel look like separated parallel plates in the side views.",
+     "The pale blade and guard blend together, weakening the distinction between them."
+    ],
+    "faults_B": [
+     "A bright white spot on the front blade just above the guard obscures the bevel.",
+     "The guard and pommel look like separated parallel plates in the side views.",
+     "The blade is almost featureless white through much of the first side view."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the guard and pommel from the blade more effectively and preserves more of the circular guard detail. Both have awkward side profiles."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central guard jewel is blown out to white on both faces, hiding its facets.",
+     "Bright halos protrude from both sides of the guard in the first side view.",
+     "The lower blade has uneven, cloudy purple shading around the rune."
+    ],
+    "faults_B": [
+     "A conspicuous white light spot sits above the front guard jewel and protrudes beside the blade in both side views.",
+     "The blade has an abrupt angular transition across its upper third.",
+     "The pale blade bevel loses definition in the first side view."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a much more legible faceted jewel and stronger separation between the blade bevels and rune panel. The misplaced white light remains distracting."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white orb visibly hangs beside the blade in both side views.",
+     "The front glow spills across the upper left of the guard, away from the snowflake's centre.",
+     "The blade tip loses most of its surface detail to white glare in the first side view."
+    ],
+    "faults_B": [
+     "The white centre of the glowing snowflake obscures some of its branches on both faces.",
+     "The blade tip loses most of its surface detail to white glare in the first side view."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B centres the light on the snowflake and eliminates the conspicuous floating orb in the side views. The icy sword reads cleanly from every angle."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The entire central stone is a featureless white mass on both faces.",
+     "The glow washes over the gold retaining claws and obscures their inner edges.",
+     "Both side views have broad white flares that swallow the outline of the stone."
+    ],
+    "faults_B": [
+     "A concentrated white glare obscures the upper left of the front stone.",
+     "The back of the large oval stone has soft, nearly featureless shading.",
+     "The wood grain becomes much less distinct in the narrow side views."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the oval stone, surrounding gold claws and sunburst silhouette across all four views. A's excessive glow erases much of the staff's defining ornament."
+   }
+  ]
+ }
+}

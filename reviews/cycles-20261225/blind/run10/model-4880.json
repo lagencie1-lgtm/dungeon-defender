@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Left side view has green gaps through the shoulder flap above the sleeve.",
+     "Both shoulder flaps end in thin, ragged points around the sleeves.",
+     "The front skirt and side panels have muddy, smeared yellow-grey patches."
+    ],
+    "faults_B": [
+     "Left side view has a small green slit through the shoulder flap.",
+     "Both shoulder flaps have ragged, hanging edges around the sleeves.",
+     "The glowing chest clasp loses its painted detail in a bright yellow disc."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable tunic silhouette and attractive belt, but the damaged-looking shoulders and uneven cloth painting remain conspicuous. The brighter clasp adds little."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front chest jewel is blown out into a large white circle.",
+     "Both side views expose extremely thin, broken-looking armour edges around the arm openings.",
+     "The rear central jewel has a flat grey centre with an irregular outline."
+    ],
+    "faults_B": [
+     "Both side views expose extremely thin, broken-looking armour edges around the arm openings.",
+     "The front chest jewel looks flat and crudely faceted.",
+     "The rear crossed straps, buckles and central ornament are noticeably blurry."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has sharper rear detailing, stronger separation between silver plates and purple recesses, and more legible magical markings. Its excessive chest glow still costs it polish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The top and sides have muddy green-grey streaks mixed into the golden folds.",
+     "The lower front rim has uneven, smeared orange and yellow patches.",
+     "The forehead jewel is almost entirely obscured by its glow."
+    ],
+    "faults_B": [
+     "The top and sides have muddy green-grey streaks mixed into the golden folds.",
+     "The lower front rim has uneven, smeared orange and yellow patches.",
+     "The rear folds have broad, soft streaks with little cloth definition."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "Both read immediately as a golden hood. B preserves the jewel's facets and surrounding metalwork, giving the front a slightly more deliberate painted finish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The tallest central point has a plain, flat blue reverse face.",
+     "The side views show broad, softly shaded blank sections between the small blue gems.",
+     "The fine snowflake decorations nearly disappear against the silver band."
+    ],
+    "faults_B": [
+     "Both side views show a conspicuous round white light protruding beyond the front of the crown.",
+     "The front diamond is overwhelmed by white bloom that obscures its facets and setting.",
+     "The tallest central point has a plain, flat blue reverse face."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a clean crystalline silhouette and a distinct diamond setting from every angle. B's glowing orb looks misplaced in profile and overwhelms the front ornament."
+   }
+  ]
+ }
+}

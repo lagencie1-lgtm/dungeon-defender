@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear face has a broad stretch of nearly featureless dark brickwork.",
+     "The loose stones at the foot of the wall have soft, indistinct edges.",
+     "The orange highlights along the upper bricks are unusually bright and uniform."
+    ],
+    "faults_B": [
+     "The lower courses of bricks merge into the brown ground.",
+     "The rear face is muddy, with little separation between individual bricks.",
+     "The side views lose much of the brick and rubble detail in dark reddish shading."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has stronger separation between brick courses, more convincing glowing fissures and a more readable broken outline against the ground."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal has large, nearly pure white facets that obscure its internal structure.",
+     "The snow, stone pedestal and icy fragments blend together across the sides and base.",
+     "The gold snowflake and its pale backing lose definition at phone size."
+    ],
+    "faults_B": [
+     "The small ice fragments around the bottom form uneven, lumpy clusters.",
+     "The rear stone panels have softer, less distinct painted detail than the front."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B immediately reads as an ice tower at phone size. Its crystal facets, snow, shaded masonry and gold fittings remain visually distinct from every direction."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The exposed log ends on both sides are unusually pale and flat, with barely visible grain.",
+     "The two small gold shapes on the rear logs look like isolated smudges.",
+     "The gold decoration inside the front shield becomes indistinct at phone size."
+    ],
+    "faults_B": [
+     "The brown shield centre merges with the surrounding timber at phone size.",
+     "The exposed log ends on both sides look flat and softly painted.",
+     "The two small gold shapes on the back have indistinct, flattened outlines."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have an appealing, unmistakable barricade silhouette. A's green shield separates the central emblem from the logs more effectively, especially in the gameplay view."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The gold arrowhead blends into the gold bow fittings in the front view.",
+     "The red clusters around the base have crowded, indistinct individual shapes.",
+     "The numerous narrow gold rails and studs become visually busy at phone size."
+    ],
+    "faults_B": [
+     "The dark grey arrowhead loses contrast against the grass in the side views.",
+     "The intensely bright gold edging competes with the bow and projectile for attention.",
+     "The red clusters and hanging banners around the base merge into a busy band at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong crossbow silhouette and consistent detailing around the tower. B's silver point is more distinct from the fittings head-on, while A's gold point is clearer from the sides. Neither has a decisive overall advantage."
+   }
+  ]
+ }
+}

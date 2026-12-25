@@ -1,0 +1,39 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The castle's small battlements merge into the gold roofline at phone size.",
+     "The shield's upper-left rim has a broad, nearly white highlight that obscures its bevel."
+    ],
+    "faults_B": [
+     "The castle's small battlements merge into the gold roofline at phone size.",
+     "The shield's upper-left rim has a broad, nearly white highlight that obscures its bevel."
+    ],
+    "A": 9,
+    "B": 9,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong silhouette and excellent gold-blue separation. A fills slightly more of the phone icon, making the castle windows and gateway easier to distinguish."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The wooden base becomes a dark, indistinct strip at phone size.",
+     "The central diamond blends into the surrounding gold cradle at phone size."
+    ],
+    "faults_B": [
+     "The wooden base becomes a dark, indistinct strip at phone size.",
+     "The central diamond blends into the surrounding gold cradle at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B's larger orb and cradle give the purple swirl and gold supports more presence at phone size. Both have convincing glass highlights and a clean, recognizable silhouette."
+   }
+  ]
+ }
+}

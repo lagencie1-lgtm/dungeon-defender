@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Two separate strings run between the tips, one cyan and one white.",
+     "The cyan string protrudes below the lower tip in the back view.",
+     "A large pale, flat-looking ornament sticks out behind the grip in both side views."
+    ],
+    "faults_B": [
+     "The white string's glow washes out the grip and limb edges in the rightmost view.",
+     "The string has uneven bright patches along its length."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner silhouette and a single convincing string. A's doubled string and protruding ornament look like misplaced parts."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper trunk has a bulky, knotted junction beneath the broken crown.",
+     "The bark highlights form repetitive diagonal stripes down the trunk.",
+     "Several roots end in blunt points above the ground."
+    ],
+    "faults_B": [
+     "The upper trunk has a conspicuous dark horizontal crease beneath the broken crown in the front view.",
+     "The bark looks smeared around the upper bend in the back view.",
+     "The base has an abrupt, flat bottom edge."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read immediately as a dead tree and have similarly appealing twisted silhouettes. Neither resolves the uneven bark and awkward branch junctions convincingly."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing orb is nearly featureless, with a large flat yellow centre.",
+     "The ribbons look like thick rectangular slabs against the shaft in the rightmost view.",
+     "The gold prongs have thin, jagged tips that disappear into the glow."
+    ],
+    "faults_B": [
+     "The glowing orb is nearly featureless, with a large flat yellow centre.",
+     "The ribbons look like thick rectangular slabs against the shaft in the rightmost view.",
+     "The gold prongs have thin, jagged tips that disappear into the glow."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong, instantly readable staff silhouette and clear red and gold separation. The visible differences are too slight to affect quality."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The yellow glow spills across the grip and metal fittings in the rightmost view.",
+     "The string has uneven bright concentrations near its ends.",
+     "The broad outer limb surfaces in the left side view have stretched, indistinct shading."
+    ],
+    "faults_B": [
+     "A thick white string and a thinner yellow line run alongside each other in the front and back views.",
+     "The red glow appears in disconnected patches along the string.",
+     "The broad outer limb surfaces in the left side view have stretched, indistinct shading."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's string reads as one continuous magical element from every angle. B's offset parallel lines and patchy glow make the construction look inconsistent."
+   }
+  ]
+ }
+}

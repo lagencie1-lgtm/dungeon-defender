@@ -8,7 +8,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=src)
 pieces = []
 for o in bpy.data.objects:
-    if o.type != "MESH":
+    if o.type != "MESH" or o.name.startswith("c_"):      # (the light part wears no paint)
         continue
     me = o.data
     me.transform(o.matrix_world)

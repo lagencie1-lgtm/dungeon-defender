@@ -72,6 +72,8 @@ def main():
         attrs = {"GalleryParts": arg("--parts", "models sets icons")}
         if arg("--only"):
             attrs["GalleryOnly"] = arg("--only")
+        if arg("--art"):
+            attrs["GalleryLive"] = True
         if arg("--settle"):
             attrs["GallerySettle"] = float(arg("--settle"))
         if arg("--wait"):

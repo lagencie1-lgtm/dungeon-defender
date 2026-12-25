@@ -1,0 +1,59 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rounded head and narrow, parallel-sided opening resemble a tuning fork more than a wrench.",
+     "The outer edge of the head has conspicuous horizontal bands of flat orange shading in both side views.",
+     "The white centre of the sun ornament is blown out and obscures its surrounding gold rim."
+    ],
+    "faults_B": [
+     "The rounded head and narrow, parallel-sided opening resemble a tuning fork more than a wrench.",
+     "The broad orange side of the head has a soft, indistinct patch below the upper highlight.",
+     "The white centre of the sun ornament loses most of its surface detail."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B has smoother, more continuous shading around the thick outer edge. Both share the same ambiguous wrench silhouette and overpowering central glow."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The broad blade faces have soft, cloudy streaks along the central ridge.",
+     "In the side views, the glowing stones protrude conspicuously beyond both faces of the guard."
+    ],
+    "faults_B": [
+     "The broad blade faces have soft, cloudy streaks along the central ridge.",
+     "In the side views, the glowing stones protrude beyond the guard and their yellow halos obscure its edges."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognizable sword silhouette, a well-defined blade and strong separation between steel, gold and leather. The slight differences in brightness do not materially change the asset quality."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing spot on the front jaw sits directly across the metal surface without a visible socket and nearly disappears from the back.",
+     "The narrow side views show lumpy yellow-green moss with indistinct edges, especially around the lower handle.",
+     "The small gears, crossing straps and leaf decoration crowd the handle and merge together at small scale."
+    ],
+    "faults_B": [
+     "The narrow side views show lumpy yellow-green moss with indistinct edges, especially around the lower handle.",
+     "The small gears, crossing straps and leaf decoration crowd the handle and merge together at small scale.",
+     "The glowing pivot has a featureless bright centre that obscures the bolt detail."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the glow inside an existing circular pivot on both faces, making it look integrated into the mechanism. The jaws remain unobstructed and the illuminated detail reads consistently from every angle."
+   }
+  ]
+ }
+}

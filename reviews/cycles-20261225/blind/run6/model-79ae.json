@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The roof has conspicuous pale grey blotches across the red shingles, especially in the front and right views.",
+     "The gears and metal plates on both sides have blurry, ragged edges and smeared shading.",
+     "The rear doorway is a muddy dark patch with poorly defined bricks and an indistinct upper edge."
+    ],
+    "faults_B": [
+     "The front banner has an irregular orange and cream patch that is difficult to identify.",
+     "The rear doorway appears bricked shut above a projecting doorstep.",
+     "The roof, balcony and lower metalwork share very similar orange-brown tones at phone size."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially sharper shingles, masonry, gears, rivets and wooden railings across all four views. Its construction feels more deliberate and consistent, although A has stronger colour separation."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing crystal is almost entirely featureless white, with its lower end disappearing into the socket.",
+     "In both side views the crystal protrudes visibly to one side of the narrow metal frame.",
+     "The neck and bottom cap have coarse, angular transitions between their faces."
+    ],
+    "faults_B": [
+     "The glowing crystal is almost entirely featureless white, with its lower end merging into the silver socket.",
+     "In both side views the crystal protrudes visibly to one side of the narrow metal frame.",
+     "The neck and bottom cap have coarse, angular transitions between their faces."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong, immediately recognisable staff silhouette and the same visible weaknesses around the crystal and fittings. The warmer and cooler metal treatments offer comparable readability."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The upper and lower string attachments have rough, dark, knotted-looking patches, particularly in the rightmost view.",
+     "The central ornament has an uneven inner opening and a jagged projecting edge beside the grip.",
+     "The edge-on faces of the limbs have streaky brown-grey shading and much less defined decoration than the broad faces."
+    ],
+    "faults_B": [
+     "The upper and lower string attachments have rough, dark, knotted-looking patches, particularly in the rightmost view.",
+     "The central ornament has an uneven inner opening and a jagged projecting edge beside the grip.",
+     "The pale silver ornament and surrounding limb blend together around the central curl."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "The sweeping limbs and luminous string make both bows easy to recognise. Both retain the same awkward tips and uneven central detailing. The colour difference provides no decisive improvement."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The second view has a large chalky white-grey streak running down the purple crown.",
+     "The brim has broad blown-out pink-white highlights that obscure the fabric shading in the side and rear views.",
+     "The glowing star loses most of its internal detail and part of its gold outline."
+    ],
+    "faults_B": [
+     "The second view has a large chalky white-grey streak running down the purple crown.",
+     "The brim has broad blown-out pink-white highlights that obscure the fabric shading in the side and rear views.",
+     "The glowing star loses most of its internal detail."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing floppy wizard-hat silhouette and strong purple-gold separation, but the conspicuous pale streak and harsh highlights remain equally distracting. The slight difference around the star is negligible at phone size."
+   }
+  ]
+ }
+}

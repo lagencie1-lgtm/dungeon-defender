@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white blade centre is overexposed, losing almost all surface detail.",
+     "The side faces of the blade have uneven, streaky beige shading.",
+     "The gold guard has soft, indistinct folds around its centre."
+    ],
+    "faults_B": [
+     "The white blade centre is overexposed and ends in a conspicuously flat horizontal edge near the tip.",
+     "The side faces of the blade have uneven, streaky beige shading.",
+     "The gold guard has soft, indistinct folds around its centre."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's central highlight follows the pointed blade more naturally. The silhouette, handle and side views are otherwise nearly identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rear steps lead directly into a solid bricked-up arch.",
+     "The front hanging banner has an irregular, indistinct painted emblem.",
+     "The numerous small rivets and overlapping wall plates become visually busy at phone size."
+    ],
+    "faults_B": [
+     "The gears, rivets and balcony braces are blurry and irregular, particularly on both side views.",
+     "The roof has conspicuous grey patches and smeared dark shading between shingles.",
+     "The rear steps lead into a solid wall beneath a blurry hanging banner."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially sharper painted construction details, cleaner material boundaries and more convincing shingles from every angle. B's stronger roof contrast helps at phone size, but its surface quality is noticeably weaker."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Bright rectangular yellow strips protrude beyond both blade edges in the front and back views.",
+     "The side views expose isolated glowing bars with abrupt square ends.",
+     "Green and yellow luminous patches interrupt the blade outline unevenly."
+    ],
+    "faults_B": [
+     "The magical glow disappears almost completely in both side views.",
+     "A conspicuous diagonal line crosses the middle of the blade on the side.",
+     "The thorn wrapping around the grip has irregular, lumpy projections."
+    ],
+    "A": 4,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's glow follows the blade and preserves its pointed silhouette. A's exposed rectangular strips look like misplaced parts and visibly break the weapon's outline."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The crystal is almost entirely flat, saturated yellow, with little visible facet definition.",
+     "The broad glow obscures the inner edges of the gold claws, especially in the angled views.",
+     "The shaft's orange spiral has uneven thickness and rough edges."
+    ],
+    "faults_B": [
+     "The crystal remains largely featureless yellow with little visible facet definition.",
+     "The forward claw merges into the bright crystal in the rear view.",
+     "The shaft's orange spiral has uneven thickness and rough edges."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's more contained glow gives the crystal a cleaner outline and makes the surrounding claws easier to distinguish. Both versions still lose considerable detail in the brightest area."
+   }
+  ]
+ }
+}

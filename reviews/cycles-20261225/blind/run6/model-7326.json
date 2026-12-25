@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chest light is a blown-out white disc with almost no interior detail.",
+     "The mail scales bunch into irregular lumps around the shoulders and sleeve edges.",
+     "The lower hem has uneven, overlapping scallops, especially on the sides."
+    ],
+    "faults_B": [
+     "The glowing chest piece sits noticeably left of the collar centre in the front view.",
+     "The chest light protrudes as a bright white blob in both side views.",
+     "The scales merge into lumpy, indistinct patches around the sleeves and lower sides."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a more balanced front and a less distracting chest-piece silhouette from the sides."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The silver head and shaft blend together into a washed-out grey mass.",
+     "The jaw edges are uneven and chipped-looking, particularly in profile.",
+     "The bright white spot below the adjustment wheel obscures the circular ornament."
+    ],
+    "faults_B": [
+     "A bright white spot sticks out beside the jaw in both side views.",
+     "The upper jaw has a conspicuous irregular white line across its front face.",
+     "The narrow side of the shaft has blurry brown streaks and uneven shading."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the adjustment wheel, central ornament and wrapped grip much more clearly. The wrench retains its identity at a smaller size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The white blade highlight washes out much of the central groove on the front.",
+     "The rear grip has a dark, ragged patch across the leather wrapping.",
+     "The guard and pommel lose most of their painted definition in profile."
+    ],
+    "faults_B": [
+     "The white blade strip has a rough, broken-looking lower end on the back.",
+     "The rear grip has a dark, ragged patch across the leather wrapping.",
+     "The guard and pommel look flat and blocky in profile."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong, instantly recognisable silhouette and essentially identical paint quality. The slight difference in blade glow has little effect on readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade has a blunt, squared-off tip in both side views.",
+     "The orange fissures become smeared vertical streaks along the blade sides.",
+     "The central guard ornament becomes an indistinct rectangular block in profile."
+    ],
+    "faults_B": [
+     "The intense yellow glow washes over the inner blade bevels on both broad faces.",
+     "The blade has a blunt, squared-off tip in both side views.",
+     "The orange fissures become smeared vertical streaks along the blade sides."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A keeps the glowing core distinct from the surrounding metal and fiery cracks. B's broader glow obscures some of that painted structure."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The orb has a dull grey lower half and an uneven yellow patch on the back.",
+     "The leaves below the orb merge into a lumpy yellow-green mass in the side views.",
+     "The thin thorny vine becomes difficult to distinguish from the wooden shaft."
+    ],
+    "faults_B": [
+     "The orb is almost entirely blown out, losing its rounded surface shading.",
+     "The yellow glow obscures the leaves crossing the orb in the first side view.",
+     "The foliage immediately below the orb looks lumpy and indistinct."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a stronger magical focal point that remains legible from every angle at phone size, despite losing some surface detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The orb is a featureless white mass with almost no visible surface shading.",
+     "The intense glare washes out the inner edges of the purple crystals, particularly in both side views.",
+     "The silver fittings beneath the crystal crown look soft and uneven from the side."
+    ],
+    "faults_B": [
+     "The orb has a cloudy grey patch on its right side in the front view.",
+     "The silver fittings beneath the crown have indistinct, unevenly painted facets in the side views.",
+     "The central rear crystal conceals most of the orb."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the distinction between the pearl-like orb and the surrounding crystal petals. A loses much of the crown's painted detail to white glare."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing string washes across the grip and lower limb in the rightmost view.",
+     "The pale outer limbs lose much of their bevel definition in the second view.",
+     "The curled centre ornaments have soft, uneven inner edges."
+    ],
+    "faults_B": [
+     "The glowing string obscures parts of the grip and lower limb in the rightmost view.",
+     "The central fitting in the second view has a dark, streaky brown patch.",
+     "The curled centre ornaments have soft, uneven inner edges."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive curved silhouette and readable blue inlays. The warmer metal in B changes the palette without materially improving the forms, finish or small-screen readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bright blade inset loses its internal shading across most of its length.",
+     "The gold guard becomes a bulky, indistinct orange block in the side views.",
+     "The leather wrapping looks soft and uneven along the back of the grip."
+    ],
+    "faults_B": [
+     "Bright rectangular strips protrude beyond both faces of the blade just above the guard in the side views.",
+     "The glowing inset has an abrupt flat upper edge inside the pointed recess.",
+     "The lower end of the glow covers the central gold sunburst ray in the front and back views."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the luminous inset contained within the blade and preserves the sunburst ornament. B has conspicuous misplaced glowing geometry visible from both sides."
+   }
+  ]
+ }
+}

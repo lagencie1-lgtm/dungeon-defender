@@ -297,19 +297,23 @@
  },
  "gear_amulet_hearthwatch": {
   "code": "ac87",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_amulet_lanternwood": {
   "code": "f648",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_amulet_moonstone": {
   "code": "cab2",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_amulet_riftkeeper": {
   "code": "fe25",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_boot_brambleguard": {
   "code": "ab47",
@@ -333,23 +337,28 @@
  },
  "gear_bow": {
   "code": "e5ee",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_brambleguard": {
   "code": "99ff",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_cinderforge": {
   "code": "af01",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_hearthwatch": {
   "code": "e036",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_lanternwood": {
   "code": "4dcc",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_moonstone": {
   "code": "905c",
@@ -358,15 +367,18 @@
  },
  "gear_bow_riftkeeper": {
   "code": "4799",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_rimewarden": {
   "code": "7fca",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bow_suncrest": {
   "code": "6f41",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_bracer_brambleguard": {
   "code": "5d61",
@@ -402,7 +414,8 @@
  },
  "gear_chestplate": {
   "code": "c517",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_chestplate_cinderforge": {
   "code": "f8b7",
@@ -418,7 +431,8 @@
  },
  "gear_crown": {
   "code": "a15b",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_crown_moonstone": {
   "code": "aa87",
@@ -466,7 +480,8 @@
  },
  "gear_goggles": {
   "code": "00d3",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_greave_brambleguard": {
   "code": "b0bb",
@@ -502,11 +517,13 @@
  },
  "gear_hat_wizard": {
   "code": "5922",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_helm": {
   "code": "9b29",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_helm_cinderforge": {
   "code": "f98f",
@@ -522,7 +539,8 @@
  },
  "gear_hood": {
   "code": "ee8b",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_hood_brambleguard": {
   "code": "62ac",
@@ -534,7 +552,8 @@
  },
  "gear_mail": {
   "code": "6bd8",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_mail_hearthwatch": {
   "code": "389d",
@@ -550,7 +569,8 @@
  },
  "gear_pack": {
   "code": "0032",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_padl_brambleguard": {
   "code": "048d",
@@ -618,155 +638,193 @@
  },
  "gear_quiver": {
   "code": "35a0",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff": {
   "code": "1641",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_brambleguard": {
   "code": "e74f",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_cinderforge": {
   "code": "679c",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_hearthwatch": {
   "code": "1293",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_lanternwood": {
   "code": "5f30",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_moonstone": {
   "code": "4146",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_riftkeeper": {
   "code": "28d4",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_rimewarden": {
   "code": "d036",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_staff_suncrest": {
   "code": "8895",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great": {
   "code": "3f9c",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_brambleguard": {
   "code": "1075",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_cinderforge": {
   "code": "58a2",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_hearthwatch": {
   "code": "d333",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_lanternwood": {
   "code": "c40c",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_moonstone": {
   "code": "e97e",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_riftkeeper": {
   "code": "14f0",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_rimewarden": {
   "code": "13c3",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_great_suncrest": {
   "code": "2a0a",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long": {
   "code": "fe8e",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_brambleguard": {
   "code": "c2d1",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_cinderforge": {
   "code": "4bb0",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_hearthwatch": {
   "code": "75ab",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_lanternwood": {
   "code": "79ce",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_moonstone": {
   "code": "6cf8",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_riftkeeper": {
   "code": "c6f2",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_rimewarden": {
   "code": "d20d",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_long_suncrest": {
   "code": "5aaa",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin": {
   "code": "d98e",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_brambleguard": {
   "code": "d289",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_cinderforge": {
   "code": "9abc",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_hearthwatch": {
   "code": "69f8",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_lanternwood": {
   "code": "6b30",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_moonstone": {
   "code": "a94f",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_riftkeeper": {
   "code": "ddc7",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_rimewarden": {
   "code": "1728",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_sword_twin_suncrest": {
   "code": "0d12",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_tunic": {
   "code": "0a19",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_tunic_brambleguard": {
   "code": "0759",
@@ -778,39 +836,48 @@
  },
  "gear_wrench": {
   "code": "0ec8",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_brambleguard": {
   "code": "b389",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_cinderforge": {
   "code": "2106",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_hearthwatch": {
   "code": "2ee5",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_lanternwood": {
   "code": "8503",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_moonstone": {
   "code": "5971",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_riftkeeper": {
   "code": "21aa",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_rimewarden": {
   "code": "fb5f",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "gear_wrench_suncrest": {
   "code": "7d7e",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "guard_post_guard": {
   "code": "a941",
@@ -822,7 +889,8 @@
  },
  "keep_forge": {
   "code": "b20b",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "keep_hero": {
   "code": "1b59",
@@ -850,7 +918,8 @@
  },
  "map_forest_outcrop": {
   "code": "370f",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "map_magma_brazier": {
   "code": "52bb",
@@ -1086,7 +1155,8 @@
  },
  "gear_amulet_brambleguard": {
   "code": "22fa",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "keep_coal": {
   "code": "61ce",
@@ -1150,7 +1220,8 @@
  },
  "mapkit_pillar_forest": {
   "code": "04ea",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "mapkit_pillar_magma": {
   "code": "359b",
@@ -1218,7 +1289,8 @@
  },
  "tower_lantern_l2": {
   "code": "6826",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "tower_lantern_l3": {
   "code": "e2d7",
@@ -1226,7 +1298,8 @@
  },
  "tower_ranger_l2_scrapworks": {
   "code": "b9af",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  },
  "tower_ranger_l3_scrapworks": {
   "code": "b3ff",
@@ -1238,6 +1311,7 @@
  },
  "tree_dead": {
   "code": "075e",
-  "kind": "model"
+  "kind": "model",
+  "from": 5
  }
 }

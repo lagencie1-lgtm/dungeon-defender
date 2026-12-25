@@ -159,4 +159,14 @@ function GearLooks.FoundWorn(who, itemSlot)
 	return look and look.Found and look or nil
 end
 
+-- The glowing part of a piece (c_255_255_255): the long core of a blade or a bow's string is light and stays Neon. A cut
+-- stone, lens or crystal is a stone in the set's colour: as Neon it was a white blot without facets (2026-12-25, cycle 20).
+-- (the curved blades and the wrenches carry one stone on each face: their part is long too, from face to face)
+function GearLooks.StoneMaterial(model: string, size: Vector3)
+	local a = { size.X, size.Y, size.Z }
+	table.sort(a)
+	local light = string.find(model, "_bow") or string.find(model, "sword_long") or string.find(model, "sword_great")
+	return light and a[3] > 3.2 * a[2] and Enum.Material.Neon or Enum.Material.SmoothPlastic
+end
+
 return GearLooks

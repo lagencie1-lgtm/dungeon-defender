@@ -1,0 +1,74 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear boulders have broad, blurry purple faces with almost no painted rock detail.",
+     "The bright yellow moss loses its leaf definition across the tops.",
+     "The orange root looks smooth and rubbery, especially where it curls over the rear."
+    ],
+    "faults_B": [
+     "The rear root ends in a blunt, knotted lump above the moss.",
+     "The small leaves and mushrooms at the front run together in a dense patch."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has convincingly painted stone facets, layered moss and visible wood grain. The materials remain distinct from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The broad blade faces have faint, uneven diagonal patches and little definition along the cutting edge.",
+     "The glowing stones protrude conspicuously from both sides of the guard in profile."
+    ],
+    "faults_B": [
+     "The blade faces have dull, patchy blue-grey shading with little cutting-edge definition.",
+     "The glowing stones protrude conspicuously from both sides of the guard in profile."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong curved sword silhouette and a readable gold guard and wrapped grip. The slight difference in blade brightness and glow does little to change their quality."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A conspicuous triangular hole interrupts the shingles near the middle of the left roof face.",
+     "The rear gable has a thin, ragged vertical strip hanging across the open space.",
+     "The side door and foundation stones have broad, flat areas with little painted surface detail."
+    ],
+    "faults_B": [
+     "A thin, ragged vertical strip and several pale flecks remain visible inside the open rear gable.",
+     "The upper-right corner of the left roof face has an awkward raised, pointed shingle beneath the ridge."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner roof, richly defined overlapping shingles, convincing timber and stone, and a brighter, more recognizable working forge. The rear opening still looks unfinished."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The front and reverse views show two separated strings, a thin pale line and a thick glowing yellow line.",
+     "The glowing line extends past the wrapped string anchors to the outer hooks.",
+     "In the rightmost view the excessive yellow glow obscures much of the bow's inner edge."
+    ],
+    "faults_B": [
+     "The string's yellow bloom washes out portions of the inner limb in the rightmost view.",
+     "The thorn and leaf details bunch into indistinct lumps in the narrow side view."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a single coherent luminous string that meets the wrapped anchors and leaves both curved tips visible. A's doubled string is a conspicuous structural distraction."
+   }
+  ]
+ }
+}

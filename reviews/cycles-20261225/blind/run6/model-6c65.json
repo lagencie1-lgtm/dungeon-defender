@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The orb is blown out to flat white-yellow, losing its surface and volume.",
+     "The glow swallows the inner leaves and branch edges in both side views.",
+     "The vine and leaf clusters below the head merge into a tangled yellow-brown mass."
+    ],
+    "faults_B": [
+     "The orb has a dull grey patch across its lower half, particularly from the back.",
+     "The leaves below the head form a lumpy, indistinct cluster in the first side view.",
+     "The thin thorny vine becomes difficult to distinguish from the wooden shaft."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the rounded orb and the intricate wooden frame more clearly from multiple angles. A has a stronger magical presence but loses considerable detail to the glare."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "There is a conspicuous irregular hole through one shoulder of the blade near the tip, visible from front and back.",
+     "The long open centre splits the blade into two narrow prongs that visually merge with the background.",
+     "A bright rectangular white patch sits immediately above the guard and protrudes sideways in the profile views."
+    ],
+    "faults_B": [
+     "The luminous centre is almost entirely flat white, obscuring its internal form.",
+     "The upper blade shoulders have small jagged, uneven facets near the point.",
+     "The first side view has a washed-out white strip with little readable surface detail."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads immediately as a complete enchanted sword. A has a visibly perforated tip and an awkward bright block above the guard that make the blade look unfinished."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing strip ends abruptly in a flat horizontal line below the pointed recess at the tip.",
+     "The blade sides have broad, streaky grey-brown patches with indistinct painted detail.",
+     "The round pommel ornament looks blurry and muddy compared with the guard."
+    ],
+    "faults_B": [
+     "The yellow glow spreads over the inner bevels near the tip, flattening their definition.",
+     "The blade sides have broad, streaky grey-brown patches with indistinct painted detail.",
+     "The round pommel ornament looks blurry and muddy compared with the guard."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's luminous core follows the pointed recess more convincingly and gives the sword a stronger fire identity at phone size. The side and handle weaknesses remain."
+   }
+  ]
+ }
+}

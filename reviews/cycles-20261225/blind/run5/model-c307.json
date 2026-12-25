@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front bowstring has parallel white and yellow lines that look doubled.",
+     "The back bowstring has an uneven red glow concentrated near its lower end.",
+     "The narrow side view has broad, blurry orange patches across the limbs."
+    ],
+    "faults_B": [
+     "The bright yellow string glow spills over the grip and limb edges in the rightmost view.",
+     "Several conspicuous yellow hotspots interrupt the front string.",
+     "The narrow side view has broad, blurry orange patches across the limbs."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a more consistent, easily readable magical string across the visible angles, although its glow is overpowering."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white glare down the front blade obscures much of its central surface.",
+     "The engraved markings near the guard are faint and indistinct.",
+     "The side views show bulky purple protrusions around the guard with little surface definition."
+    ],
+    "faults_B": [
+     "The pink-white glare obscures the central blade detail on both broad faces.",
+     "The left side view has a large pale cream highlight that washes out the blade bevel.",
+     "The side views show bulky purple protrusions around the guard with little surface definition."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive silhouette and readable purple accents. The changed highlights offer little improvement in blade or guard definition."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The crystal is almost entirely blown out to solid white in all four views, erasing its facets.",
+     "The bright crystal merges with the central gold prong in the back view.",
+     "The bottom gold cap meets the wooden shaft along an uneven diagonal edge in the rear and right views."
+    ],
+    "faults_B": [
+     "The crystal tip remains blown out to white across all four views.",
+     "The central gold prong loses definition against the yellow crystal in the back view.",
+     "The bottom gold cap meets the wooden shaft along an uneven diagonal edge in the rear and right views."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B reveals the crystal's upper facet boundary and gives its lower body visible volume. A reads as a flat white light shape."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad blade faces have large, dull grey patches with very little painted edge definition.",
+     "The guard jewel is a featureless white hotspot with glare extending beyond the guard in side views.",
+     "The guard looks like a thick rectangular block from either side."
+    ],
+    "faults_B": [
+     "The broad blade faces have large, dull grey patches with very little painted edge definition.",
+     "The guard jewel is a featureless white hotspot with glare extending beyond the guard in side views.",
+     "The guard looks like a thick rectangular block from either side."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognizable curved sword silhouette, but equally plain blade surfaces and overexposed jewels. There is no meaningful visible quality difference."
+   }
+  ]
+ }
+}

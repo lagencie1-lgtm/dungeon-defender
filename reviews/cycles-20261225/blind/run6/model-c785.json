@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central gemstone has a cloudy white centre and barely visible pale green facets.",
+     "The silver back has broad flat grey areas and thin, scratchy dark outlines around the vines.",
+     "The hanging loop has a lumpy outer contour and an uneven polygonal opening."
+    ],
+    "faults_B": [
+     "The dark olive rim loses its outline against the grass, especially at the bottom point.",
+     "The back's leaves and vines merge into the olive base in shadow.",
+     "The hanging loop has an uneven, angular opening."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's jewel has much clearer facets, a distinct gold setting and stronger separation from the surrounding ornament. The painted relief on the back also looks more substantial."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal's upper facets disappear into a broad white highlight.",
+     "The central gold prong blends into the glowing crystal in the rear view.",
+     "The bottom gold cap looks uneven and partly covered by wood in the side views."
+    ],
+    "faults_B": [
+     "The crystal is almost entirely blown out to flat white from every angle.",
+     "The rear gold prong disappears into the white glow near its tip.",
+     "The bottom gold cap looks uneven and partly covered by wood in the side views."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains some yellow shading and a visible division between the crystal's upper and lower faces. B loses nearly all interior crystal detail. The shaft and fittings are equally convincing."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The luminous string stops short of both tips, leaving thin, patchy brown sections at the attachments.",
+     "The string slants noticeably relative to the grip in both broad views.",
+     "The wood on the broad side has a long, soft orange streak with very little grain definition."
+    ],
+    "faults_B": [
+     "The string's thick white glow overwhelms the fine attachment details at both tips.",
+     "In the rightmost view the glowing string washes across the edge of the wooden limb.",
+     "The broad side of the upper limb has a long, blurry orange highlight."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a straighter, more continuous string between the tips and a more balanced bow silhouette. A's conspicuously uneven string attachments weaken the illusion of a taut bow."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright white spot sits above the front guard jewel, covering the gold ornament.",
+     "In both side views the bright spot projects beyond the guard like a separate glowing ball.",
+     "The blade's broad faces have soft, cloudy pink and cream patches."
+    ],
+    "faults_B": [
+     "The guard jewels are blown out to featureless white ovals on both faces.",
+     "The glowing jewels protrude conspicuously from both sides of the guard in profile.",
+     "The blade's broad faces have soft, cloudy pink and cream patches."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B centres the glow consistently inside the guard settings on both faces. A has an obviously misplaced bright spot that looks detached in profile and leaves the actual jewel dull."
+   }
+  ]
+ }
+}

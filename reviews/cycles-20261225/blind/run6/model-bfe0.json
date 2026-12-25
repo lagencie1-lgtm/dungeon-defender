@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The forehead diamond is blown out to pure white, losing its facets.",
+     "The dark blue dome has visible angular shading patches, especially on the sides.",
+     "The rear plume overlaps much of the helmet's central gold strip."
+    ],
+    "faults_B": [
+     "The back and one side of the dome dissolve into a blurry orange gradient, losing the blue metal and gold band detail.",
+     "Large white glare patches obscure the plume and dome.",
+     "The rear rivets and central reinforcing strip are absent."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much stronger material separation, more deliberate painted detail and a consistent design from every angle. B looks unfinished from behind."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central hexagon is almost entirely flat yellow-white, with no visible internal detail.",
+     "The yellow glow spills beyond the central setting in both side views.",
+     "The rear flame and brick relief have soft, low-contrast edges."
+    ],
+    "faults_B": [
+     "The central light forms an irregular, jagged yellow blotch.",
+     "A thin bright yellow sliver visibly floats in front of the setting in the first side view.",
+     "The rear flame and brick relief have soft, low-contrast edges."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent, immediately readable magical centerpiece. B preserves more of the setting but its detached and irregular light looks broken."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade's central glow is a featureless white column that obscures the surrounding painted detail.",
+     "The upper blade facets are washed out in the side views.",
+     "The small lower ice spikes have uneven, jagged tips."
+    ],
+    "faults_B": [
+     "A long rectangular opening exposes the green background through the middle of the blade on both faces.",
+     "Bright cyan rectangular blocks abruptly terminate the opening at both ends.",
+     "Small bright protrusions interrupt the blade's side silhouette near the guard."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a complete enchanted ice sword. B's exposed central gap and disconnected-looking blocks undermine the blade's construction."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The yellow blade core has a blown-out white streak and uneven glow along its length.",
+     "The blade's broad metal faces have blurry, mottled patches, particularly in the side views.",
+     "The flame emblem on the guard has indistinct interior edges."
+    ],
+    "faults_B": [
+     "A long, narrow gap exposes the green background through most of the blade's center.",
+     "A conspicuous bright yellow square sits near the bottom of the gap on both faces.",
+     "The blade's side faces have blurry, uneven metal shading."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A's continuous luminous core gives the sword a strong magical identity at phone size. B looks like a split blade with a stray glowing square."
+   }
+  ]
+ }
+}

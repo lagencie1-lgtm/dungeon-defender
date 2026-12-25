@@ -873,10 +873,10 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			part.Massless = true
 			if part.Name == "c_255_255_255" and own then
 				part.Color = skin.Color or color
-				part.Material = Enum.Material.Neon
+				part.Material = GearLooks.StoneMaterial(modelName, part.Size)
 			elseif part.Name == "c_255_255_255" then
 				part.Color = skin and skin.Color or color
-				part.Material = skin and skin.PaintTint and Enum.Material.SmoothPlastic or Enum.Material.Neon
+				part.Material = skin and skin.PaintTint and Enum.Material.SmoothPlastic or GearLooks.StoneMaterial(modelName, part.Size)
 				if skin and skin.Rainbow then
 					rainbowParts[part] = true
 				end

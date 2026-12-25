@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The upper forks merge into a confusing cluster of spikes in both side views.",
+     "The roots end in a broad, abruptly flattened skirt.",
+     "Several bark highlights stretch into long, soft streaks down the trunk."
+    ],
+    "faults_B": [
+     "The upper trunk narrows abruptly into a pinched, angular joint below the crown, especially from behind.",
+     "The central branches overlap into a jagged bundle in the first side view.",
+     "The roots form a broad, flat-bottomed skirt."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more continuous, convincing trunk silhouette through the upper forks. B's pinched crown looks disconnected from the thicker trunk."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The yellow guard lights protrude as bright dots on both edges in the first side view.",
+     "The rear edge of the guard and pommel has softer, less distinct paint than the broad faces."
+    ],
+    "faults_B": [
+     "The yellow light sits above the guard on the blade, visibly offset from the central stud.",
+     "The light sticks out beside the blade in both side views and disappears from the back.",
+     "The rear edge of the guard and pommel has soft, indistinct paint."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's glow is centered on the guard ornament and reads consistently from both broad faces. B has an obvious misplaced light."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The crystal is blown out to solid white, with virtually no visible facets.",
+     "The glow swallows sections of the gold prongs in the angled views."
+    ],
+    "faults_B": [
+     "The crystal is blown out to solid white, with virtually no visible facets.",
+     "The glow swallows sections of the gold prongs in the angled views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable silhouette and clear gold bands against the wooden shaft. The same overpowering crystal glow obscures the head detail in both."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright white spot sits on the blade above and to the right of the purple guard gem.",
+     "The white spot protrudes beyond the blade in both side views and is absent from the back.",
+     "The narrow blade faces have washed-out, irregular patches through the middle."
+    ],
+    "faults_B": [
+     "The guard gem is blown out to white, obscuring its purple facets.",
+     "The glow forms conspicuous white lobes on both sides of the guard in the narrow views.",
+     "The pale blade bevels have weak tonal separation, especially on the back."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's glow belongs to the guard gem and stays aligned across the views. A preserves more gem detail but has a conspicuously misplaced white spot."
+   }
+  ]
+ }
+}

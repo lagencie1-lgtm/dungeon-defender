@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bright blade core washes out the painted edges of the central channel.",
+     "The blade looks unusually thick and blunt from both sides.",
+     "The orange cracks on the narrow blade faces look smeared and uneven."
+    ],
+    "faults_B": [
+     "The glowing blade strip has an abrupt flat cutoff near the tip.",
+     "The blade looks unusually thick and blunt from both sides.",
+     "The orange cracks on the narrow blade faces look smeared and uneven."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A's tapered glow follows the pointed blade more naturally. Both have a strong sword silhouette and a distinctive, well-separated hilt."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A thin yellow sliver floats visibly clear of the central setting in the first side view.",
+     "The glowing front emblem is an irregular, overexposed yellow patch.",
+     "The rear brickwork has soft, uneven edges and several cramped fragments."
+    ],
+    "faults_B": [
+     "The entire central face is blown out to a featureless yellow hexagon.",
+     "The luminous centre protrudes conspicuously beyond the setting in both side views.",
+     "The rear brickwork has soft, uneven edges and several cramped fragments."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B's luminous centre fills its setting and reads as a single gem at small size. A preserves more of the front plate but has a conspicuous detached strip of light."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rounded crescent jaws resemble a magical fork more than a wrench.",
+     "The central diamond is almost entirely white, with glare obscuring its facets.",
+     "The two projecting diamonds appear as oversized white tabs in the side views."
+    ],
+    "faults_B": [
+     "The rounded crescent jaws lack recognisable flat wrench gripping surfaces.",
+     "The central diamond is overexposed and loses its internal detail.",
+     "The broad sides of the jaws have blurry diagonal streaks and uneven patches."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean, chunky silhouette but weak wrench recognition. The different trim colours do little to change readability or finish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The entire orb is a featureless white mass across all four views.",
+     "The glow swallows the inner edges of the curved silver prongs.",
+     "The hanging icicles have thin, ragged edges and uneven painted streaks."
+    ],
+    "faults_B": [
+     "A small bright white ball sticks out beyond the orb near the top in both side views.",
+     "The orb has a conspicuous isolated white hotspot on its upper front.",
+     "The hanging icicles have thin, ragged edges and uneven painted streaks."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the icy orb's volume, blue shading and surrounding silver prongs. The stray bright spot is distracting, but the staff head is substantially clearer from every angle."
+   }
+  ]
+ }
+}

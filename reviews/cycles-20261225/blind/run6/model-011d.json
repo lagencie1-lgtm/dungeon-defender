@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright yellow fragments float outside the upper rim and hanging loop in the side views.",
+     "The central jewel has a ragged, broken-looking luminous outline in profile.",
+     "Bright yellow spots obscure parts of the silver rim and rear engraving."
+    ],
+    "faults_B": [
+     "The central jewel is blown out to flat white, losing its facets.",
+     "The hanging loop has a chunky, uneven inner contour."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a cleaner silhouette and more controlled lighting from every angle. A has conspicuous stray luminous fragments."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest jewel is featureless white.",
+     "The broad shoulder plates have slightly blurry, streaky painted highlights."
+    ],
+    "faults_B": [
+     "The back is largely blank, with a blurry grey-brown surface and an uneven dark line above the belt.",
+     "The shoulder plates have broad, washed-out pink and orange patches that obscure the metal shading.",
+     "The chest glow spills across the upper breastplate and obscures its edges."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much stronger material separation, more deliberate shoulder shading and a convincingly finished back with distinct straps, buckles and trim."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing guard jewel loses its internal detail.",
+     "The blade faces have faint, blurry vertical paint streaks."
+    ],
+    "faults_B": [
+     "The glowing guard jewel loses its internal detail.",
+     "The blade faces have faint, blurry vertical paint streaks."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an equally readable blade, strong guard silhouette and clearly wrapped grip. The slight difference in glow colour has no meaningful effect on quality."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The narrow view of the upper limb has irregular dark slash-like marks and a small dark pit.",
+     "The lower limb has a conspicuous dark oval spot in the narrow view.",
+     "The white string blooms heavily over the grip and limb edges in the rightmost view."
+    ],
+    "faults_B": [
+     "The string appears doubled into parallel bright lines in the broad views and becomes a thick purple strip in the rightmost view.",
+     "The narrow view of the upper limb has irregular dark slash-like marks and a small dark pit.",
+     "The lower limb has a conspicuous dark oval spot in the narrow view."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a recognizable single bowstring and cleaner negative space. B's doubled string and broad side-on strip visibly compromise the bow's construction."
+   }
+  ]
+ }
+}

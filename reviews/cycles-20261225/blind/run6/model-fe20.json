@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lightning stones bunch together and overlap in both side views.",
+     "A pale upright stone interrupts the green glass panel in both side views.",
+     "The green glass and its pale swirl lose definition at phone size."
+    ],
+    "faults_B": [
+     "The lightning stones bunch together and overlap in both side views.",
+     "A pale upright stone interrupts the green glass panel in both side views.",
+     "The lightning symbols look soft and indistinct against the purple stones."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has more legible lightning symbols and cleaner separation between the gold fittings and wooden shaft. Both share the awkward stone arrangement."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The tall rear crystal has irregular pale blotches along its side.",
+     "The silver wrapping becomes uneven and lumpy around the upper shaft in the rear view.",
+     "The side-facing crystal facets have soft, smeared colour transitions."
+    ],
+    "faults_B": [
+     "The orb is blown out into a featureless white mass that obscures the surrounding crystal edges.",
+     "The tall rear crystal has irregular pale blotches along its side.",
+     "The silver wrapping becomes uneven and lumpy around the upper shaft in the rear view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the rounded orb, its pearly shading and the individual crystal points. B's glare overwhelms the most important part of the staff."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The forehead jewel is a bright white spot with a halo that obscures its setting.",
+     "The side folds have broad, smeared brown streaks and uneven highlights.",
+     "The lower edge of the face opening is wavy and pinched at the corners."
+    ],
+    "faults_B": [
+     "The side folds have broad, smeared brown streaks and uneven highlights.",
+     "The lower edge of the face opening is wavy and pinched at the corners.",
+     "A thin seam runs down the crown in the rear view."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's forehead jewel has a readable rounded surface and a visible gold setting. The uneven cloth painting and irregular opening remain in both."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A small glowing white ball sticks out beyond the staff head in both side views.",
+     "The rear snowflake is faint and difficult to distinguish from its metal backing.",
+     "The hanging icicles have thin, ragged-looking tips."
+    ],
+    "faults_B": [
+     "The central orb is completely blown out, losing its blue shading and spherical form.",
+     "The white glare swallows the inner edges of the silver prongs and spreads beyond the head in both side views.",
+     "The rear snowflake is faint and difficult to distinguish from its metal backing."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a recognisable ice orb and distinct silver prongs despite the conspicuous offset light. B loses much of the head's painted detail to glare from every angle."
+   }
+  ]
+ }
+}

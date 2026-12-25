@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central jewel is a featureless white disc with its surface detail completely blown out.",
+     "In both side views the jewel projects as a glaring white lump.",
+     "The gold engraving on the back has weak contrast against the surrounding gold."
+    ],
+    "faults_B": [
+     "Detached white streaks and specks float beside the jewel and upper rim in both side views.",
+     "Bright white patches interrupt the gold finish on the loop and upper rim.",
+     "The central jewel still loses much of its surface detail to white glare."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner edges and a more coherent finish from every angle. B preserves some shading on the jewel but introduces conspicuous stray white fragments."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A large pale, smeared-looking highlight obscures the purple folds in the first side view.",
+     "The back of the crown has broad, soft patches with little painted definition.",
+     "The front star has a blown-out white centre."
+    ],
+    "faults_B": [
+     "A large pale, smeared-looking highlight obscures the purple folds in the first side view.",
+     "The back of the crown has broad, soft patches with little painted definition.",
+     "The front star's glare obscures much of its gold outline."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing, instantly recognisable crooked silhouette and essentially identical painted strengths and weaknesses. The slight difference in star brightness barely affects readability."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A long open slot exposes the green background through the middle of the blade on both faces.",
+     "Hard-edged white glowing blocks sit at either end of the slot.",
+     "Bright cyan and white spots protrude from the blade near the guard in the side views."
+    ],
+    "faults_B": [
+     "The centre of the blade is flooded with featureless white light on both faces.",
+     "The upper blade becomes almost solid white in the first side view, losing its facet detail."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B reads as a complete enchanted sword. A's exposed background and disconnected glowing blocks make the blade look unfinished, particularly at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back is an almost featureless orange dome, with the blue shell and reinforcing bands disappearing.",
+     "A broad orange wash covers most of the first side, obscuring the metal panels and ear disc.",
+     "Large blown-out white patches erase the feather detail on the front and sides."
+    ],
+    "faults_B": [
+     "The forehead diamond is blown out to solid white and produces a conspicuous bright projection in profile.",
+     "The ends of the horizontal gold band fade unevenly into the blue shell near the sides."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B maintains strong blue-and-gold separation around the entire helmet, with readable rivets, reinforcing bands and individually shaded feather locks. A loses most of that definition across the side and back."
+   }
+  ]
+ }
+}

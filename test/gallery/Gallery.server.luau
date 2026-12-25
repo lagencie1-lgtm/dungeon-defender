@@ -154,7 +154,8 @@ local function put(name, at, yaw, height)
 			p.CanCollide = false
 			if shine and p.Name == "c_255_255_255" then
 				p.Color = shine
-				p.Material = Enum.Material.Neon
+				p.Material = ReplicatedStorage:GetAttribute("GalleryLive") and Enum.Material.Neon
+					or require(ReplicatedStorage.Shared.GearLooks).StoneMaterial(name, p.Size)
 			end
 		end
 	end

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The yellow glow floods the upper blade recess and obscures its painted bevels.",
+     "The side faces of the blade have stretched, streaky patches of metal.",
+     "The grip wrapping loses definition on the sides."
+    ],
+    "faults_B": [
+     "The glowing strip ends abruptly in a flat line below the pointed recess.",
+     "The side faces of the blade have stretched, streaky patches of metal.",
+     "The grip wrapping loses definition on the sides."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The narrower glow preserves more of the blade's painted structure while remaining bright enough to read on a phone."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white centre of the glowing bolt is completely blown out.",
+     "The wide side of the wrench head shows conspicuous horizontal bands and flat facets.",
+     "The leather wrapping becomes blurry and uneven in the second view."
+    ],
+    "faults_B": [
+     "The white centre of the glowing bolt is completely blown out.",
+     "The wide side of the wrench head shows conspicuous horizontal bands and flat facets.",
+     "The leather wrapping becomes blurry and uneven in the second view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognisable silhouette and strong material separation. The slight difference around the glowing bolt has little effect on readability or finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright yellow blob sits inside the jaw opening, partly disappearing behind the metal on the back.",
+     "The outer side of the large jaw has broad, blurry vertical paint patches.",
+     "The red wrapping turns into indistinct horizontal lumps in the side views."
+    ],
+    "faults_B": [
+     "The glowing pivot protrudes conspicuously from both sides of the head.",
+     "The outer side of the large jaw has broad, blurry vertical paint patches.",
+     "The red wrapping turns into indistinct horizontal lumps in the side views."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B centres the light inside the circular pivot on both faces. A has a conspicuously misplaced light that interrupts the distinctive jaw opening."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A brilliant white spot interrupts the inner jaw edge and protrudes visibly in profile.",
+     "The upper jaw has a jagged white line running across its broad face.",
+     "The narrow side of the shaft has blurry, patchy beige shading."
+    ],
+    "faults_B": [
+     "The white glow obscures the crescent emblem beneath the adjustment screw.",
+     "The jaws, adjustment screw and shaft blend into similar pale grey values.",
+     "The upper jaw has a jagged white line running across its broad face."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B keeps the jaw opening clean from every angle and places the light within an existing decorative setting. A has stronger material separation and a clearer crescent, but the stray jaw light is distracting."
+   }
+  ]
+ }
+}

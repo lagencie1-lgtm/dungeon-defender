@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chest clasp is blown out to a featureless white disc.",
+     "The back of the shoulder cape has blurry, concentric green streaks.",
+     "The gold edging around the lower side notches is uneven and pinched."
+    ],
+    "faults_B": [
+     "The chest clasp is blown out and casts a conspicuous white halo in both side views.",
+     "The back cape has muddy, indistinct folds and a dark mark at the centre of its gold trim.",
+     "The sleeves look flattened against the belt in the side views, obscuring their openings."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has cleaner sleeve openings, more distinct painted folds and better separation between the sleeves and waist."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The luminous blade inset has a nearly featureless white centre.",
+     "The side faces of the guard and pommel are noticeably flatter and less detailed than the front.",
+     "The blade has faint, uneven pink streaks along its side faces."
+    ],
+    "faults_B": [
+     "The yellow glow spreads beyond the recessed channel near the guard and obscures its lower edge.",
+     "The side faces of the guard and pommel are noticeably flatter and less detailed than the front.",
+     "The blade has faint, uneven pink streaks along its side faces."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous strip follows the recessed channel more precisely, preserving the blade's construction and the separation above the guard."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The broad outer edge of the wrench head has blurry horizontal bands of pale orange and cream.",
+     "The leather wrapping loses its crisp diagonal pattern in both side views.",
+     "The bright yellow gear centre obscures the smaller mechanical detail inside it."
+    ],
+    "faults_B": [
+     "A bright yellow orb sits off-centre on the front jaw crossbar, well above the gear, and protrudes visibly in the side views.",
+     "The broad outer edge of the wrench head has blurry horizontal bands of pale orange and cream.",
+     "The leather wrapping loses its crisp diagonal pattern in both side views."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's light sits inside the gear on both faces. B has an unmistakably misplaced glowing spot on the jaw that distracts from the mechanical centre."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Several bright cyan patches extend beyond the blade edge in the rightmost side view.",
+     "The luminous channel has a hard, squared-off lower end above the guard.",
+     "The grip wrapping becomes indistinct in the side views."
+    ],
+    "faults_B": [
+     "The broad white glow washes out the blade's central facets, particularly in the front view.",
+     "The luminous area ends substantially above the bottom of the recessed blade channel.",
+     "The grip wrapping becomes indistinct in the side views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A preserves more of the blade's bevels and gives the icy channel a clearer shape at phone size, although the stray side glow is conspicuous."
+   }
+  ]
+ }
+}

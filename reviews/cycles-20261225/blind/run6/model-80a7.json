@@ -1,0 +1,74 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The crystal is blown out to solid white, losing its painted facets in every view.",
+     "The gold prongs disappear into the glare in both side views."
+    ],
+    "faults_B": [
+     "The crystal is blown out to solid white, losing its painted facets in every view.",
+     "The gold prongs disappear into the glare in both side views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable staff silhouette and attractive wood grain, with essentially identical loss of detail around the crystal."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The broad blade faces have faint, uneven diagonal patches and little definition along the cutting edge.",
+     "The gold guard looks like a blunt rectangular block in both side views."
+    ],
+    "faults_B": [
+     "The broad blade faces have faint, uneven diagonal patches and little definition along the cutting edge.",
+     "The gold guard looks like a blunt rectangular block in both side views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong curved sword silhouette and a clearly separated grip and guard. The slight brightness difference does little to change their quality."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing yellow spot sits awkwardly across the upper jaw seam, above the gear.",
+     "The glow is missing from the corresponding back face and protrudes beside the jaw in profile.",
+     "The outer jaw edges have broad, blurry bands of orange paint in the side views."
+    ],
+    "faults_B": [
+     "The outer jaw edges have broad, blurry bands of orange paint in the side views.",
+     "The leather wrapping loses much of its crisp diagonal definition around the sides."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the luminous core squarely inside the gear on both faces. The mechanical detail reads as a single coherent focal point even at small size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The upper jaw surfaces have cloudy, mottled patches with poorly defined edges.",
+     "The red wrapping becomes soft and uneven in the side views.",
+     "The glowing pivot sticks out noticeably on both sides in profile."
+    ],
+    "faults_B": [
+     "The glowing spot sits above the circular pivot, partly inside the jaw opening.",
+     "The light is almost entirely hidden on the back and appears as an isolated bright spot in profile.",
+     "The upper jaw surfaces have cloudy, mottled patches with poorly defined edges."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a centered luminous pivot that reads consistently from both broad faces. B's displaced light looks disconnected from the wrench mechanism."
+   }
+  ]
+ }
+}

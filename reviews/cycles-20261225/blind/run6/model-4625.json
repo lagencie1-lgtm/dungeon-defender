@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The yellow glow sits above the guard on one face of the blade and disappears on the opposite face.",
+     "The blade has broad, uneven grey-pink streaks, especially on the back."
+    ],
+    "faults_B": [
+     "The glowing studs protrude conspicuously from both sides of the guard in profile.",
+     "The blade has broad, uneven grey-pink streaks, especially on the back."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The light is centred on the guard and reads as an intentional ornament from both faces. The curved blade and wrapped grip remain easy to recognise."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Two separate parallel strings run between the bow tips, particularly obvious from the front and back.",
+     "The lanterns crowd the central grip and overlap each other in the broad views.",
+     "The wood grain becomes soft and streaky along the upper limb in the end-on view."
+    ],
+    "faults_B": [
+     "The lanterns crowd the central grip and overlap each other in the broad views.",
+     "The wood grain becomes soft and streaky along the upper limb in the end-on view."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a single clean string connecting the tips. A's visibly doubled string makes the bow look incorrectly assembled."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rounded crescent jaws lack distinct gripping faces and resemble a horseshoe.",
+     "The central diamond is blown out to solid white and bulges prominently on both sides.",
+     "The broad purple side faces have patchy, indistinct painted shading."
+    ],
+    "faults_B": [
+     "The rounded crescent jaws lack distinct gripping faces and resemble a horseshoe.",
+     "The central diamond is blown out to solid white and bulges prominently on both sides.",
+     "The broad purple side faces have patchy, indistinct painted shading."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have the same ambiguous wrench silhouette and overpowering jewel. The different trim colours make little difference to recognition or finish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central stone is a large featureless white patch that obscures its facets.",
+     "The gold rim looks uneven and dented along both lower edges, especially in profile."
+    ],
+    "faults_B": [
+     "Thin detached white flecks and broken bright edges are visible around the stone in profile.",
+     "The central stone loses most of its facets in a white glare.",
+     "The gold rim looks uneven and dented along both lower edges, especially in profile."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a cleaner outline around the luminous stone from both sides. B shows distracting white fragments outside the setting, despite retaining more of the front jewel's border."
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The string has uneven yellow hotspots along its length, especially near the lower tip.",
+     "In the rightmost view, the bright string washes out much of the bow's inner edge.",
+     "The gold ornaments look lumpy and indistinct in the narrow side view."
+    ],
+    "faults_B": [
+     "The front and back show two separated parallel strings instead of one clean strand.",
+     "The bright yellow strand sits noticeably beside the thinner string at the upper and lower attachments.",
+     "The gold ornaments look lumpy and indistinct in the narrow side view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much cleaner single-string silhouette. B's doubled string looks like misplaced geometry and distracts from the painted limbs."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The silver jaw has broad, blurry pink-grey patches, particularly on the rightmost side.",
+     "The wood grain becomes smeared and indistinct on the narrow sides of the handle."
+    ],
+    "faults_B": [
+     "A bright yellow spot sits arbitrarily on the flat inner jaw, visibly spilling over its edge in the side views.",
+     "The silver jaw has broad, blurry pink-grey patches, particularly on the rightmost side.",
+     "The wood grain becomes smeared and indistinct on the narrow sides of the handle."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's light sits neatly inside the gear hub on both faces. B's isolated glare on the jaw looks misplaced and obscures the metal surface."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Both front lenses are blown out to nearly featureless white discs.",
+     "In both side views, the glow extends beyond the lens rims and obscures their outlines.",
+     "The red strap has broad, soft patches with little painted definition."
+    ],
+    "faults_B": [
+     "The lens centres remain almost completely white, losing most of the glass detail.",
+     "The red strap has broad, soft patches with little painted definition."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the luminous lenses visibly seated inside their gold rims. The cleaner side profiles and more distinct lens borders make the goggles easier to recognise at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The yellow glow obscures much of the blade's central ridge on the broad faces.",
+     "The rightmost blade face has muddy grey-brown streaks and uneven shading.",
+     "The thorn wrapping around the grip looks irregular and merges into the dark green handle."
+    ],
+    "faults_B": [
+     "Bright rectangular strips protrude beyond both blade edges, with conspicuous square ends and gaps.",
+     "The narrow views show an abruptly cut-off luminous bar across the middle of the blade.",
+     "The thorn wrapping around the grip looks irregular and merges into the dark green handle."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A's glow follows the blade's central channel and preserves its silhouette. B's exposed, blocky light strips look like separate pieces stuck beside the sword."
+   }
+  ]
+ }
+}

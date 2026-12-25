@@ -1,0 +1,75 @@
+{
+ "_pendant": 0.24,
+ "gear_tunic_brambleguard": [
+  0.075,
+  0.17,
+  0.4,
+  0.0
+ ],
+ "gear_chestplate_cinderforge": [
+  -0.02,
+  0.17,
+  0.36,
+  0.0
+ ],
+ "gear_mail_hearthwatch": [
+  0.095,
+  0.19,
+  0.4,
+  0.0
+ ],
+ "gear_tunic_lanternwood": [
+  0.16,
+  0.2,
+  0.36,
+  0.0
+ ],
+ "gear_mail_moonstone": [
+  0.11,
+  0.18,
+  0.39,
+  0.0
+ ],
+ "gear_chestplate_riftkeeper": [
+  0.02,
+  0.22,
+  0.38,
+  0.0
+ ],
+ "gear_mail_rimewarden": [
+  0.06,
+  0.24,
+  0.4,
+  0.0
+ ],
+ "gear_chestplate_suncrest": [
+  -0.06,
+  0.18,
+  0.38,
+  0.0
+ ],
+ "gear_tunic": [
+  0.16,
+  0.15,
+  0.36,
+  0.0,
+  0.44,
+  0.19
+ ],
+ "gear_mail": [
+  0.235,
+  0.17,
+  0.3,
+  0.0,
+  0.415,
+  0.18
+ ],
+ "gear_chestplate": [
+  -0.05,
+  0.14,
+  0.36,
+  0.0,
+  0.45,
+  0.19
+ ]
+}

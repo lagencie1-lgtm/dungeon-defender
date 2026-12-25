@@ -1,0 +1,74 @@
+{
+ "gear_padr_brambleguard": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "moss-green leather plates with a fine leaf-vein pattern, warm brass edges, a golden oak leaf, three fresh green leaves on top; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_cinderforge": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "near-black iron plates with a few thin glowing orange cracks, copper trim, a glowing orange ember diamond with a white stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_hearthwatch": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "deep red enamelled plates, warm brass edges, a golden hearth flame on a small shield; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_lanternwood": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "golden-yellow cloth-covered plates, warm brown leather edges, a warmly glowing little lantern; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_moonstone": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "night-blue plates with a soft marbled tone, polished silver edges, a silver crescent moon with a white stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_riftkeeper": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "mauve-lilac stone plates, pale pink-silver edges, vivid violet crystals with clear light and dark facets, a violet rift stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_rimewarden": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "ice-blue plates, polished silver edges, clear light-blue ice crystals with bright facets, a white snowflake; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ],
+ "gear_padr_suncrest": [
+  "a fantasy shoulder pad for the right shoulder, seen alone (the round opening below is where the arm goes)",
+  "cream-white enamelled plates, polished gold edges, a golden sun with a white stone; every plate edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the inside dark",
+  {
+   "elev": 18,
+   "span": 1.4,
+   "az0": -105
+  }
+ ]
+}

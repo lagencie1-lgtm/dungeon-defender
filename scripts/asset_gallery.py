@@ -81,7 +81,7 @@ def main():
             list_ = json.load(open(arg("--trials")))
             for t in list_:
                 for k in ("mesh", "texture"):
-                    if t.get(k):
+                    if t.get(k) and not t[k].startswith("rbxassetid:"):     # (a new mesh in its live paint)
                         # (Studio keeps files by name: a fresh name for every run)
                         name = "%d_%s" % (time.time(), os.path.basename(t[k]))
                         shutil.copy(os.path.join(ROOT, t[k]), os.path.join(lent(), name))

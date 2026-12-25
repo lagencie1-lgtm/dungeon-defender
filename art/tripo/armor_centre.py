@@ -37,6 +37,17 @@ for kind in ("chestplate", "mail", "tunic"):
         s = path.replace("\\", "/").split("/")[-4]
         jobs.append(("gear_%s_%s" % (kind, s.lower()), path))
 
+# (2026-12-25, the 20 cycles: pieces turned straight, art/blender/symmetry.py) with "-- cycles" only the pieces in art/cycles
+# are measured and only their lines in the table change
+import sys  # noqa: E402
+CYCLES = "cycles" in sys.argv
+if CYCLES:
+    jobs = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "art", "cycles", "gear_*.fbx"))):
+        name = os.path.basename(path)[:-4]
+        if name.split("_")[1] in ("chestplate", "mail", "tunic"):
+            jobs.append((name, path))
+
 rows = []
 for name, path in jobs:
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -127,6 +138,16 @@ for name, path in jobs:
     print("ARMOUR %-28s %s cx %+.3f cz %+.3f ceiling %+.3f bottom %+.3f inner w %.3f d %.3f | size %.2f %.2f %.2f "
           "inner/height w %.2f d %.2f waist %.2f" % (name, "solid%d" % solids, r["cx"], r["cz"], r["ceiling"], r["bottom"], r["w"], r["d"],
                                           size.x, size.y, size.z, inner_w / span, inner_d / span, r["waist"]))
+
+if CYCLES:
+    text = open(OUT, encoding="utf-8").read().split("\n")
+    for r in rows:
+        line = ("\t%s = { centre = Vector3.new(%.3f, %.3f, %.3f), bottom = %.3f, w = %.3f, d = %.3f, waist = %.3f, front = 0, back = 0 },\n"
+                % (r["name"], r["cx"], r["ceiling"], r["cz"], r["bottom"], r["w"], r["d"], r["waist"])).rstrip("\n")
+        text = [line if ln.startswith("\t" + r["name"] + " =") else ln for ln in text]
+    open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(text))
+    print("changed", OUT, len(rows))
+    sys.exit()
 
 with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write("-- Where the torso goes inside each armour model (art/tripo/armor_centre.py, Blender rays; do not edit).\n"

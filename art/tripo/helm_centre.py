@@ -34,6 +34,17 @@ for kind in ("helm", "hood", "crown"):
         s = path.split(os.sep)[-4]
         jobs.append(("gear_%s_%s" % (kind, s.lower()), kind, path))
 
+# (2026-12-25, the 20 cycles: pieces turned straight, art/blender/symmetry.py) with "-- cycles" only the pieces in art/cycles
+# are measured and only their lines in the table change
+import sys  # noqa: E402
+CYCLES = "cycles" in sys.argv
+if CYCLES:
+    jobs = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "art", "cycles", "gear_*.fbx"))):
+        name = os.path.basename(path)[:-4]
+        if name.split("_")[1] in ("helm", "hood", "crown"):
+            jobs.append((name, name.split("_")[1], path))
+
 rows = []
 for name, kind, path in jobs:
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -106,6 +117,10 @@ for name, kind, path in jobs:
             else:
                 h = tree.ray_cast(Vector((cx, cy, probe_z)), d, max(size.x, size.y) * 2)
                 walls[key] = (h[0] - Vector((cx, cy, probe_z))).length if h[0] else None
+                if CYCLES and key == "front" and not h[0]:     # (a T-shaped visor: the ray went out through the slot)
+                    side = [tree.ray_cast(Vector((cx + k * size.x, cy, probe_z)), d, max(size.x, size.y) * 2)[0] for k in (-0.16, 0.16)]
+                    side = [cy - q.y for q in side if q]
+                    walls[key] = sum(side) / len(side) if side else None
         return ceiling, walls, solid
     # (cycle 2: the widest ring can be a plume's: the middle is then refined from the inner walls the rays find,
     # three times, so it is the middle of the space the head goes into)
@@ -177,6 +192,16 @@ for name, kind, path in jobs:
     print("rim %+.3f" % r["rim"], end=" ")
     print("CENTRE %-30s cx %+.3f cz %+.3f ceiling %+.3f inner w %.3f d %.3f front %.3f back %.3f size %.2f %.2f %.2f"
           % (name, r["cx"], r["cz"], r["ceiling"], r["w"], r["d"], r["front"], r["back"], *size))
+
+if CYCLES:
+    text = open(OUT, encoding="utf-8").read().split("\n")
+    for r in rows:
+        line = ("\t%s = { centre = Vector3.new(%.3f, %.3f, %.3f), w = %.3f, d = %.3f, front = %.3f, back = %.3f, rim = %.3f },\n"
+                % (r["name"], r["cx"], r["ceiling"], r["cz"], r["w"], r["d"], r["front"], r["back"], r["rim"])).rstrip("\n")
+        text = [line if ln.startswith("\t" + r["name"] + " =") else ln for ln in text]
+    open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(text))
+    print("changed", OUT, len(rows))
+    sys.exit()
 
 with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write("-- Where the head goes inside each headwear model (art/tripo/helm_centre.py, Blender rays; do not edit).\n"

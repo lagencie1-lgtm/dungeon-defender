@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The nearly straight sides and wide bottom rim give the piece a barrel-like silhouette.",
+     "The back has a large, flat dark brown patch with very little painted detail.",
+     "The glowing front emblem is washed out in the centre, obscuring its internal shapes."
+    ],
+    "faults_B": [
+     "The side plates pinch inward abruptly above the bottom rim, especially in the rightmost view.",
+     "The back has a broad, softly shaded brown patch with little surface detail.",
+     "The glowing front emblem is washed out in the centre."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's narrower lower opening and tapered plates give it a more convincing thigh-armour silhouette from every angle. A looks more like a decorated barrel, particularly from the sides."
+   }
+  ]
+ }
+}

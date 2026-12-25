@@ -1,0 +1,74 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white spot protrudes beyond the orb in both side views.",
+     "The front of the orb is washed out almost completely white.",
+     "The snowflake on the back is blurry and barely visible."
+    ],
+    "faults_B": [
+     "Large triangular facets break up the surface of the cyan orb.",
+     "The snowflake on the back is blurry and barely visible."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a distinct ice-blue core that stays centred inside the silver claws from every angle. A has a conspicuous stray light and loses much of the orb's shape."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal is almost solid yellow, with its individual faces lost in the glare.",
+     "The glow obscures the tips of the gold claws where they cross the crystal."
+    ],
+    "faults_B": [
+     "The crystal has flat, nearly uniform orange faces with much less painted detail than the shaft.",
+     "A dark brown patch is visible between the crystal and its gold setting."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A reads more immediately as a magical fire staff at phone size. B has a cleaner crystal outline, but its flat orange faces look unfinished beside the painted wood and gold."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white dot sits above the central guard jewel and sticks out beside the blade in both side views.",
+     "The rear guard jewel looks cloudy and has little definition."
+    ],
+    "faults_B": [
+     "The guard jewel has a flat yellow centre with a visibly angular inner edge.",
+     "The leather wrapping becomes indistinct on the sides of the grip."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the luminous detail inside the guard setting on both faces. A's displaced white spot is particularly distracting in profile."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The roof shingles become blurry and streaked on the sides and back.",
+     "The side gears have soft, muddled teeth and centres.",
+     "The rear steps lead directly into a sealed brick arch."
+    ],
+    "faults_B": [
+     "The banner above the front door has an indistinct orange blotch across its pale stripes.",
+     "The rear steps lead directly into a sealed brick arch.",
+     "The orange roof, wooden balcony and copper wall plates blend together in the phone view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more sharply defined shingles, gears and metal edges across the turnarounds. A has stronger colour separation and a clearer front emblem at phone size, making this a close choice."
+   }
+  ]
+ }
+}

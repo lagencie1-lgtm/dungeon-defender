@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The broad cylindrical silhouette and waist-like belt make it difficult to identify as thigh armour.",
+     "The chain links along the lower edge merge into uneven, blurry clumps on both sides.",
+     "The front belt buckle has a thick, irregular tongue that blends into the strap."
+    ],
+    "faults_B": [
+     "The broad cylindrical silhouette and waist-like belt make it difficult to identify as thigh armour.",
+     "The chain links along the lower edge merge into uneven, blurry clumps on both sides.",
+     "The glowing front jewel loses its facets and produces a conspicuous yellow spot in profile."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more detail in the central jewel and has a slightly cleaner profile. Both share the same ambiguous shape and rough lower trim."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Both side views expose large dark wedges across the sleeves, with jagged edges interrupting the chainmail.",
+     "The chest medallion is blown out into a featureless white disc.",
+     "The chainmail on the lower side panels becomes smeared and uneven."
+    ],
+    "faults_B": [
+     "Both side views expose large dark wedges across the sleeves, with jagged edges interrupting the chainmail.",
+     "The lower side panels have blurry, stretched chainmail links.",
+     "The pale shoulder plates and silver edging blend together, weakening the layered shapes."
+    ],
+    "A": 5,
+    "B": 5,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the chest jewel's shape and some surface detail. The conspicuous sleeve gaps seriously undermine both versions."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear diamond ornament sits noticeably to the right of the helmet's centre.",
+     "The silver band across the back has patchy, uneven highlights.",
+     "The front visor openings have uneven widths and slightly crooked edges."
+    ],
+    "faults_B": [
+     "The two rear bands merge into a broad, indistinct pink ridge.",
+     "The front diamond is washed out by a bright white glare.",
+     "The pale shell and trim blend together across the sides and back, flattening the forms."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much stronger separation between the crystal crown, metal trim and helmet shell. Its silhouette and decorative layers remain readable from every angle."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The dense chainmail pattern across the sides and back becomes visually noisy at small size.",
+     "The nearly cylindrical silhouette gives little indication of a shin or ankle."
+    ],
+    "faults_B": [
+     "The dense chainmail pattern across the sides and back becomes visually noisy at small size.",
+     "The nearly cylindrical silhouette gives little indication of a shin or ankle.",
+     "The glowing centre of the front emblem appears as an isolated bright yellow speck in both side views."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have clean plate boundaries, convincing straps and strong colour separation. A preserves the small emblem's painted detail more consistently across views."
+   }
+  ]
+ }
+}

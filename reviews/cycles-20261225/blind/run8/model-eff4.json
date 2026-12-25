@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The orb has a broad diagonal stripe that makes its surface look uneven.",
+     "The red ribbons become thin, jagged strands from the back and broad, stiff strips from the side.",
+     "The gold claws have very thin, uneven tips."
+    ],
+    "faults_B": [
+     "The bright yellow orb loses nearly all its surface shading.",
+     "The red ribbons become thin, jagged strands from the back and broad, stiff strips from the side.",
+     "The glow partially obscures the gold claw tips."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The luminous orb gives the staff a much stronger magical identity at phone size, despite its flattened shading."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest jewel is blown out to solid white, obscuring its facets and much of its gold setting.",
+     "The mail scales bunch into irregular, lumpy clusters around the sleeves and sides.",
+     "The back scales are broader, softer and less distinct than those on the front."
+    ],
+    "faults_B": [
+     "The mail scales bunch into irregular, lumpy clusters around the sleeves and sides.",
+     "The back scales are broader, softer and less distinct than those on the front.",
+     "The lower hem has uneven, bulbous scale clusters at both sides."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "The faceted jewel and visible gold setting give B a more deliberate focal point. A's white glare obscures the craftsmanship."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Detached white streaks and specks appear beyond the pendant's outline in both side views.",
+     "The central jewel is largely washed out to white.",
+     "Bright white patches interrupt the gold rim and hanging loop."
+    ],
+    "faults_B": [
+     "The central jewel projects conspicuously far beyond the face in both side views.",
+     "The central jewel has a large, flat pale centre with little tonal variation.",
+     "The gold hanging loop has a chunky, angular inner contour."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the jewel's facets and the clean gold silhouette from every angle. A has conspicuous stray white marks and excessive glare."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The jewel is almost uniformly white, with glare spilling across its gold socket.",
+     "The jewel produces bright protruding white blobs on both sides of the head in profile.",
+     "The broad metal head has a dull, patchy centre with little painted definition."
+    ],
+    "faults_B": [
+     "The broad metal head has a dull, patchy centre with little painted definition.",
+     "The jewels protrude noticeably from both faces of the head in profile.",
+     "The leather wrapping has thin, broken bright lines along several ridges in the rightmost view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B retains the instantly recognisable wrench silhouette while giving the jewel and gold socket cleaner, more distinct forms."
+   }
+  ]
+ }
+}

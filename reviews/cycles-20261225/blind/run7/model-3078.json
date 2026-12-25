@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The glowing yellow orb floats beside the blade in both side views.",
+     "The glow obscures the leaf ornament at the base of the blade.",
+     "The green grip and thorn wrapping look muddy and uneven from the sides."
+    ],
+    "faults_B": [
+     "The green grip and thorn wrapping look muddy and uneven from the sides.",
+     "The bright green stones look flat against the painted gold guard."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the magical accents attached to the guard and preserves the intricate leaf shapes from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The bright cyan spot sits on the inner jaw without a visible setting and protrudes beyond the metal in profile.",
+     "The adjustment screw has blurry, uneven grooves.",
+     "The blue grip loses much of its painted wrap definition in the side views."
+    ],
+    "faults_B": [
+     "The adjustment screw has blurry, uneven grooves.",
+     "The blue grip loses much of its painted wrap definition in the side views.",
+     "The cyan centre partially obscures the fine snowflake design."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the icy accent within the snowflake on both faces, leaving the wrench jaws clean and immediately readable."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The jewels are blown out to featureless white circles.",
+     "Bright halos wash over the gold settings and extend beyond the crown silhouette.",
+     "The broad side panels have soft, patchy orange shading."
+    ],
+    "faults_B": [
+     "The broad side panels have soft, patchy orange shading.",
+     "The pale blue jewels have uneven, jagged-looking facets."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B retains distinct blue gemstones, gold rims and a clean crown silhouette. A's intense bloom makes the jewels resemble light bulbs."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright yellow spot sits on the plain inner jaw and spills beyond its edge in profile.",
+     "The outer jaw surfaces have broad, blurry pink-grey patches.",
+     "The centre of the gear reads as a dark, indistinct hole."
+    ],
+    "faults_B": [
+     "The outer jaw surfaces have broad, blurry pink-grey patches.",
+     "The small hanging lantern has soft, indistinct frame details."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B anchors the bright detail in the gear hub on both faces, making the mechanical design more coherent and keeping the jaw surfaces clear."
+   }
+  ]
+ }
+}

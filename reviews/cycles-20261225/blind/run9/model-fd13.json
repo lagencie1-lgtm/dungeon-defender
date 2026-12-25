@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear dome is almost entirely flat orange, with the central band barely distinguishable.",
+     "The right-facing side loses much of the dark metal shading and painted fissure detail.",
+     "The forehead gem has a blown-out yellow centre."
+    ],
+    "faults_B": [
+     "The forehead gem has an uneven, angular highlight with a dull lower half.",
+     "The rear central band has a conspicuous pale greenish patch near the top."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the dark shell, bright metal bands and glowing fissures distinct through every rotation. Its rear and side views look substantially more finished."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Small green gaps interrupt the shoulder trim in the right-facing view.",
+     "The shoulder covering ends in thin, dangling points on both sides.",
+     "The front clasp is a bright featureless disc."
+    ],
+    "faults_B": [
+     "Two conspicuous green gaps cut through the shoulder covering in the right-facing view.",
+     "The front clasp has a jagged, off-centre pale patch.",
+     "The shoulder covering splits into thin, uneven strips in the side views."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has smaller shoulder gaps and a cleaner, more immediately readable clasp. The otherwise appealing silhouette and painted folds are very similar."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front circular gem has a jagged white centre with little internal detail.",
+     "The dark strips between plates have a blurry, mottled texture.",
+     "The upper opening has visible vertical streaks along its inner wall."
+    ],
+    "faults_B": [
+     "The front gem is almost completely blown out, with stray white flecks on the surrounding plates.",
+     "The side plates have abrupt triangular shading breaks and distorted dark borders.",
+     "The inner wall of the upper opening has conspicuous rectangular colour seams."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more coherent metal shading, cleaner plate boundaries and stronger separation between the blue armour and silver ornament. B looks visibly patchy and faceted."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The viewer-right sleeve is largely missing from the front, leaving disconnected dark fragments.",
+     "Both side views expose enormous holes beneath the shoulder plates, with ragged strands across the openings.",
+     "The chain links become blurry and stretched along the sides of the torso."
+    ],
+    "faults_B": [
+     "The viewer-right sleeve is missing from the front, with isolated scraps floating beside the shoulder.",
+     "Both sides have large torn-looking openings with thin dangling fragments beneath the shoulder plates.",
+     "The chest medallion is a blank, heavily faceted disc with a blocky protruding side profile."
+    ],
+    "A": 4,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "Both versions have severe missing sections that break the silhouette. A retains a recognizable glowing flame emblem and a cleaner medallion profile, giving it a stronger front view."
+   }
+  ]
+ }
+}

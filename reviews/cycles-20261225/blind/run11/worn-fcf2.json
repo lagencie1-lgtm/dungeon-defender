@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chainmail around the waist forms a bulky, uneven row of oversized loops.",
+     "The silver boot toes have broad, blurry patches of shading with little surface definition.",
+     "The crown's central crystal has a dark, irregular hollow beneath its tip."
+    ],
+    "faults_B": [
+     "The shoulder armour collapses into thin, angular shelves with exposed chainmail and awkward gaps beneath the upper plates.",
+     "The blue boot cuffs protrude unevenly around the legs and obscure the knee armour.",
+     "The outer forearms have broad, blurry blue-grey patches with almost no painted detail."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a stronger ice-knight silhouette, properly rounded crystal-studded shoulders and more coherent armour from every angle. B's fragmented shoulders and oversized boot cuffs weaken the design considerably."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The sword guard has a swollen, indistinct gold lump with smeared horizontal shading.",
+     "The back of the hood has broad, soft streaks of orange and yellow with poorly defined folds.",
+     "The boot toes have blurry, nearly featureless orange shading."
+    ],
+    "faults_B": [
+     "Both shoulders have jagged dark-brown plates that stick out sideways, with large exposed gaps and overlapping pieces around the neck.",
+     "The boot cuffs flare unevenly away from the shins, especially on the outer sides.",
+     "The glowing lanterns on the arms and thighs have blown-out yellow centres that obscure their painted divisions."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's rounded golden pauldrons give the hero a complete, immediately readable armoured silhouette. B's broken-looking shoulder shapes dominate the front, side and back views and make the set look unfinished."
+   }
+  ]
+ }
+}

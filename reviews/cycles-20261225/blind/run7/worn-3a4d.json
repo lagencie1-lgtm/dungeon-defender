@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The sword guard is a lumpy cluster of brown and gold shapes with poorly separated edges.",
+     "The lower front edges of the shoulder plates have small dark gaps between the gold bands.",
+     "The hood's side has a blurry dark green streak beside the leaf decoration."
+    ],
+    "faults_B": [
+     "Both shoulder plates collapse into flat, nearly black, jagged slabs from the front.",
+     "The outer forearm is a broad, blurry olive patch with almost no painted detail.",
+     "The knee guards flare unevenly beyond the legs, leaving conspicuous open rims."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much cleaner armoured silhouette, rounded layered shoulders and more consistent leaf decoration from every angle. B's dark, flattened shoulders dominate the character at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Dark jagged gaps are visible immediately above both knee guards.",
+     "The outer forearm has thin broken-looking white streaks across the blue paint.",
+     "The sword guard is a plain, angular grey block with little surface definition."
+    ],
+    "faults_B": [
+     "Small silver pieces float above the shoulder armour, especially obvious in the side view.",
+     "The shoulder tops look crumpled and uneven, with irregular overlapping plates and muddy grey patches across the back.",
+     "Bright white glare obscures the chest jewel, knee ornaments and sword guard."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's rounded pauldrons, orderly silver bands and distinct crescent emblems make the knight immediately readable. B has visibly detached shoulder pieces and substantially less coherent shoulder forms."
+   }
+  ]
+ }
+}

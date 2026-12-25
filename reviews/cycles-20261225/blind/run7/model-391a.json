@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The centre of the purple jewel is blown out to solid white, obscuring its facets.",
+     "Thin white fragments appear outside the jewel in both side views.",
+     "The gold rim is uneven and lumpy along the lower sides."
+    ],
+    "faults_B": [
+     "The central jewel has a large, flat lavender face with little internal shading.",
+     "The gold rim is uneven and lumpy along the lower sides.",
+     "The suspension loop has an irregular opening."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the jewel's shape and purple facets from every angle. A's excessive glow conceals the centrepiece and creates conspicuous stray white marks."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright yellow spot sits on the sloping jaw plate without a visible socket and projects beyond the metal in profile.",
+     "The yellow-green growth forms indistinct clumps along the head and lower handle.",
+     "The red wrapping ends in thin, pointed strips sticking out from the handle."
+    ],
+    "faults_B": [
+     "The green pivot stones protrude noticeably from both sides of the metal housing.",
+     "The yellow-green growth forms indistinct clumps along the head and lower handle.",
+     "The red wrapping ends in thin, pointed strips sticking out from the handle."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the bright accent inside a clearly defined mechanical pivot on both faces. A's luminous spot looks disconnected from the wrench's construction."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central stone has a broad, nearly featureless pale-blue face.",
+     "The stone projects abruptly from the setting in profile, with a chunky, flat-ended silhouette.",
+     "The gold scrollwork on the lower front has soft, uneven edges."
+    ],
+    "faults_B": [
+     "The central stone is washed out to white, losing nearly all facet detail.",
+     "Detached white streaks appear beside the stone and above the gold rim in the side views.",
+     "Bright white patches interrupt the painted gold shading on the upper rim and loop."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the moonstone and its setting distinct. B's clipped highlights and floating white streaks undermine an otherwise attractive design."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade has broad, faint diagonal bands that look soft and patchy across both faces.",
+     "The guard's pale stones stick out as angular white tabs in profile.",
+     "The leather grip has thin, uneven bright lines between several wraps."
+    ],
+    "faults_B": [
+     "The guard stones are solid white with bright halos that obscure their facets and surrounding gold.",
+     "The blade has broad, faint diagonal bands that look soft and patchy across both faces.",
+     "The leather grip has thin, uneven bright lines between several wraps."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong, immediately readable sword silhouette. A retains more definition in the guard, while B's glare draws disproportionate attention to a small detail."
+   }
+  ]
+ }
+}

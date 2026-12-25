@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front gem has a flat, sharply divided yellow highlight.",
+     "The lower side plates have abrupt triangular dark patches."
+    ],
+    "faults_B": [
+     "The back is a broad, blurry reddish patch with almost no defined facets.",
+     "Both sides lose the sharp painted planes and glowing cracks visible on the front.",
+     "The front gem has a blown-out yellow spot that also protrudes visually in the side views."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A carries the distinctive dark, faceted armour and fiery cracks around the entire bracer. B looks unfinished from behind."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest emblem is blown out into a yellow-white blob.",
+     "The shoulder rims taper into thin dangling strips in both side views.",
+     "A wedge of green background shows through the left-facing arm opening near the lower rear edge."
+    ],
+    "faults_B": [
+     "The front chest gem looks like a flat orange disc with conspicuous polygonal wedges.",
+     "The shoulder rims have thin, ragged extensions in both side views.",
+     "The upper shoulder plate on the right of the front view ends in a sharp, uneven flap."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves more of the chest emblem's shape and colour at phone size. Both have conspicuous shoulder-edge defects despite the strong painted torso and back."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The nearly straight sides and wide bottom rim give it a bucket-like silhouette.",
+     "The glowing front lantern loses its internal bars in the bright yellow centre.",
+     "The rear centre is a broad, nearly featureless dark panel."
+    ],
+    "faults_B": [
+     "The side bands pinch inward abruptly just above the bottom rim.",
+     "The front lantern leans slightly and its vertical bars are uneven.",
+     "The rear centre has little painted definition."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's taper gives it a more convincing thigh-armour silhouette, and the lantern remains more legible. A reads more readily as a container."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The cream front plate has a slightly uneven curved lower edge.",
+     "A thin pale triangular sliver is visible inside the upper opening in the rear view."
+    ],
+    "faults_B": [
+     "The sun emblem's centre is a featureless white hotspot.",
+     "Bright white glare spills beyond the emblem in both side views.",
+     "A thin pale triangular sliver is visible inside the upper opening in the rear view."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains the faceted centre and clear gold outline of the sun emblem. B's glare obscures that detail, while the underlying bracer is equally readable."
+   }
+  ]
+ }
+}

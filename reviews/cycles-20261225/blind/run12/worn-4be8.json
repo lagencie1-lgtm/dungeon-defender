@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The sword-side forearm has a broad, blurry red panel with stretched vertical shading.",
+     "The chainmail around the waist is coarse and blurry, especially along its lower edge.",
+     "The sword guard has chunky, uneven gold projections with indistinct painted edges."
+    ],
+    "faults_B": [
+     "The helmet is missing most of its side, leaving a huge opening between the brow and neck.",
+     "Both shoulder plates are flattened, jagged dark-brown fragments with broken gold edging.",
+     "The boot cuffs overlap the shin plates unevenly, with conspicuous gaps and partially buried emblems."
+    ],
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a complete helmet, rounded shoulder armour and a strong knight silhouette from every angle. B has severe visible geometry failures across the head, shoulders and boots."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Both shoulders have dark, flattened, irregular plates with sharp projecting fragments and interrupted gold trim.",
+     "The outer boot cuffs have blurry, uneven ornamentation and overlapping bands.",
+     "The sword guard's rounded gold projections have smeared, indistinct surface detail."
+    ],
+    "faults_B": [
+     "The hood and shoulder tops merge into a large mass of nearly identical orange-gold in the rear view.",
+     "The sword guard's rounded gold projections are blurry and poorly defined.",
+     "The broad boot toes have soft, patchy shading compared with the sharply detailed shin armour."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has clean, substantial shoulder plates and more coherent, sharply painted boots. Its armoured silhouette reads immediately at phone size, while A's fragmented shoulders make the upper body look unfinished."
+   }
+  ]
+ }
+}

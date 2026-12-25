@@ -71,8 +71,9 @@ local function verifyGearLooks()
 			and hasAccent("UpperTorso", equippedLooks.ArmorSkins.Color)
 			and hasAccent("Head", equippedLooks.HelmSkins.Color)
 	end), "weapon, armor or helm accent missing")
-	-- (2026-12-17) a set's own Tripo boot is 1-2 parts a foot and its amulet 1-2 parts on 2 cord straps; the block
-	-- boots are 3 a foot and the block amulet 4. Twice that means the old pieces were not cleared.
+	-- (2026-12-17) a set's own Tripo boot is 1-2 parts a foot and its amulet 1-2 parts; the block boots are 3 a foot
+	-- and the block amulet 2. The amulet's cord (2026-12-25) runs round the neck in 12 to 18 thin rods. Twice that means
+	-- the old pieces were not cleared.
 	local function onFoot(side)
 		local count = 0
 		for _, part in player.Character:GetChildren() do
@@ -84,9 +85,16 @@ local function verifyGearLooks()
 		return count
 	end
 	assert(waitFor(function()
-		local left, right, amulets = onFoot("Left"), onFoot("Right"), partCount("HeroAmulet")
+		local left, right, amulets, rods = onFoot("Left"), onFoot("Right"), partCount("HeroAmulet"), 0
+		for _, part in player.Character:GetChildren() do
+			if part.Name == "HeroAmulet" and part:IsA("Part") and part.Shape == Enum.PartType.Cylinder then
+				rods += 1
+			end
+		end
+		amulets -= rods
 		partCount("HeroBoot")   -- (the physics check)
-		return left >= 1 and left <= 3 and left == right and amulets >= 3 and amulets <= 4
+		return left >= 1 and left <= 3 and left == right and amulets >= 1 and amulets <= 2
+			and rods >= 8 and rods <= 20
 	end), "missing or duplicated accessory pieces")
 	for _, slot in GearLooks.Slots do
 		assert(Remotes.EquipItem:InvokeServer(slot.Id, slot.Default))

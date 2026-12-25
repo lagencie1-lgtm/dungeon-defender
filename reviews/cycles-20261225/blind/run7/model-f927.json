@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lightning stones overlap into a doubled central lump in both side views.",
+     "The turquoise chamber's pale swirl is faint and blurry, almost disappearing at phone size.",
+     "The purple lightning marks look soft and smeared around their edges."
+    ],
+    "faults_B": [
+     "The lightning stones overlap into a doubled central lump in both side views.",
+     "The side-facing chamber panels look comparatively blank.",
+     "The finer lightning details disappear at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more legible lightning symbols and a better-defined magical swirl. The silhouette and crowded stone arrangement are essentially identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The blade has long, largely featureless strips of flat shading.",
+     "The guard's central white gem blends into the surrounding silver.",
+     "The side views expose a bulky, squared-off guard with abrupt stepped surfaces."
+    ],
+    "faults_B": [
+     "The central gem is blown out to solid white, losing its facets.",
+     "White halos spill beyond both sides of the guard in profile.",
+     "The blade has long, largely featureless strips of flat shading."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains the gem's geometry and cleaner guard edges. B's conspicuous glare overwhelms the small amount of decorative detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white hotspot obscures the upper-left portion of the front orb.",
+     "The orb looks comparatively dull and grey from the back.",
+     "The wooden shaft's grain becomes soft and indistinct along the sides."
+    ],
+    "faults_B": [
+     "The crystal's large triangular facets look flat beside the richly painted gold frame.",
+     "The bright yellow crystal loses much of its internal definition in profile.",
+     "The wooden shaft's grain becomes soft and indistinct along the sides."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's luminous faceted crystal gives the staff a more immediately recognizable magical focal point from every direction. A's orb alternates between harsh glare and a comparatively lifeless surface."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad blade shows conspicuous diagonal patches of uneven shading.",
+     "The central guard stud blends into the surrounding gold.",
+     "The blade's dark edge becomes an almost featureless blue strip in profile."
+    ],
+    "faults_B": [
+     "The broad blade shows conspicuous diagonal patches of uneven shading.",
+     "The glowing guard stud loses its internal facets and produces yellow halos in profile.",
+     "The blade's dark edge becomes an almost featureless blue strip in profile."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "B makes the guard accent easier to spot at small scale but sacrifices its sculpted detail. Both have the same strong curved silhouette and relatively underdeveloped blade painting."
+   }
+  ]
+ }
+}

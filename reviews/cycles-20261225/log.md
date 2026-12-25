@@ -36,7 +36,7 @@ Every cycle went over all pieces with one question. Old models and paints stay i
 - Every uploaded piece was photographed once more through the game's own loader (take c07). That found one thing no local
   picture could show: the new forge stood there white, because its part was not called "Body" and so got no paint.
   `scripts/turned_check.py` now also reports pieces that lost their colour.
-- Armour on five body shapes (own, big head, long hair, bald, broad): SETTEST
+- Armour on five body shapes (own, big head, long hair, bald, broad): all checks pass for all eight sets
 - A whole run with the new pieces: AUTOTEST
 
 ## Cycle 20: the blind judge
@@ -54,3 +54,8 @@ What it found and what was done about it:
 - the small lightning signs of the level 2 lantern were smeared: the clean strokes of the old paint in the new colours (`scripts/regrade.py`)
 - two gears lay on each other on the back banner of the scrap ranger tower: taken away (`scripts/paint_box.py`)
 - stones looked flat white in the photos because the photo rig did not colour them as the game does: rig corrected, weapons judged again
+- in the game those stones were white light and hid their own shape: now cut stones in the colour of the set
+  (`GearLooks.StoneMaterial`); only blades, bow strings, lantern windows, a flame and a fire ball still shine
+- the ball on the Hearthwatch staff was smooth: cut like the others (`art/blender/cut_stone.py`), and as a ball of fire it still shines
+- the Hearthwatch mail had lost the flame on its medallion, the Rimewarden mail the stone in its medallion: both back
+- the level 2 scrap ranger tower lost clearly (smeared shingles and plates): the old paint itself in the new colours, no stroke painted anew (`scripts/recolour.py`)

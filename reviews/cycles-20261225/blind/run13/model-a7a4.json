@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The orb is blown out to nearly flat yellow, losing its surface detail.",
+     "The ribbons form a thick rectangular mass over the grip in the rightmost view.",
+     "The red grip wraps look uneven and swollen."
+    ],
+    "faults_B": [
+     "The orb has conspicuous triangular facets and little painted surface detail.",
+     "The ribbons form a thick rectangular mass over the grip in the rightmost view.",
+     "The red grip wraps look uneven and swollen."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The luminous orb gives A a much stronger magical identity at phone size. B's exposed polygon facets look unfinished."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing front emblem loses most of its internal detail to white glare.",
+     "The narrow fastening bands have rough, uneven painted edges.",
+     "The broad rear leather panel has very little surface definition."
+    ],
+    "faults_B": [
+     "The glowing front emblem loses most of its internal detail to white glare.",
+     "The narrow fastening bands have rough, uneven painted edges.",
+     "The broad rear leather panel has very little surface definition."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean, substantial cuff silhouette and readable gold trim. The slight lighting difference makes little difference to their quality."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The shoulder edges break into thin dangling fragments around both armholes.",
+     "The front medallion has a blank, cloudy grey centre.",
+     "The chain links along the lower hem are oversized, distorted and fused together."
+    ],
+    "faults_B": [
+     "The shoulder edges break into thin dangling fragments around both armholes.",
+     "The bright cyan chest stone has abrupt polygonal facets and protrudes conspicuously in profile.",
+     "The chain links along the lower hem are oversized, distorted and fused together."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B's jewel gives the chest a distinct focal point that survives reduction to phone size. Both suffer from visibly broken armhole edges and lumpy mail."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The right sleeve in the front view is largely missing, with detached dark scraps beside the torso.",
+     "Both side views expose large gaps and ragged strands beneath the shoulder plates.",
+     "The mail on the sides is blurred into irregular brown lumps."
+    ],
+    "faults_B": [
+     "The right sleeve in the front view is largely missing, with detached dark scraps beside the torso.",
+     "Both side views expose large gaps and ragged strands beneath the shoulder plates.",
+     "The chest flame is a flat, harsh yellow cutout with jagged edges."
+    ],
+    "A": 4,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A's softly illuminated flame sits more convincingly inside the medallion. Both versions have severe missing sleeve geometry that ruins the silhouette from several angles."
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The crystal is blown out to near-white, obscuring its facets.",
+     "The rear gold prong disappears into the crystal's glare.",
+     "Wood protrudes through the gold bottom cap on the right-side view."
+    ],
+    "faults_B": [
+     "Wood protrudes through the gold bottom cap on the right-side view.",
+     "The crystal's broad faces look flat beside the painted gold and wood."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the crystal's angular shape and the separation between the gold prongs and the stone. A has a stronger magical presence but loses considerable detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The silver jaw has soft, muddy brown shading on its outer side.",
+     "The small lantern overlaps the handle collar in the right-side view."
+    ],
+    "faults_B": [
+     "A bright yellow spot sits inexplicably on the silver jaw, away from the gear socket.",
+     "The gear has a conspicuous dark central hole on both faces.",
+     "The silver jaw has soft, muddy brown shading on its outer side."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a convincing central gear pin and clean jaw. B's displaced light and empty socket make the assembly look faulty."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade has broad, uneven grey patches across its cutting face.",
+     "The glowing guard jewel loses its internal facets and spills light beyond the guard in side views."
+    ],
+    "faults_B": [
+     "The blade has broad, uneven grey patches across its cutting face.",
+     "The pale guard jewel blends into the surrounding gold at small size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's compact glow gives the guard a distinct focal point that survives reduction to phone size. Both have a strong curved sword silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central jewel is an almost featureless white patch that washes over the sunburst setting.",
+     "The side views show conspicuous bright white projections from the head.",
+     "The thick outer edge of the wrench head has abrupt horizontal bands of shading."
+    ],
+    "faults_B": [
+     "The thick outer edge of the wrench head has abrupt horizontal bands of shading.",
+     "The gold sunburst points blend into the gold wrench head."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the jewel facets, surrounding rim and sunburst legible from both faces. A's intense white glow obscures the ornament and dominates the side silhouette."
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front jewel has a bright white hotspot that obscures its facets.",
+     "The rear spikes blend into the orange body, with soft, indistinct bases.",
+     "The pale band loses definition around the sides and back."
+    ],
+    "faults_B": [
+     "The rear spikes blend into the orange body, with soft, indistinct bases.",
+     "The pale band loses definition around the sides and back.",
+     "The side spikes overlap heavily, making their individual shapes hard to distinguish."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have a recognizable crown silhouette. B retains more visible structure in the central jewel, but the rest is very similar."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back is a broad, blurry brown patch with vertical streaks and little of the front's painted detail.",
+     "The side panels have smeared, uneven shading, particularly below the belt.",
+     "Bright yellow slivers appear separated from the jewel in the side views."
+    ],
+    "faults_B": [
+     "The glowing cracks on the back end abruptly in isolated orange strokes.",
+     "The large angular facets on the sides compete with the straps and metal edging."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B carries deliberate painted facets and strong material separation around the entire bracer. A loses considerable texture quality as soon as it turns away from the front."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The sun emblem has a blown-out white centre that hides the jewel's shape.",
+     "The front ivory plate has a slightly uneven lower edge and soft, cloudy shading.",
+     "A small angular sliver is visible inside the opening in the rear view."
+    ],
+    "faults_B": [
+     "The front ivory plate has a slightly uneven lower edge and soft, cloudy shading.",
+     "A small angular sliver is visible inside the opening in the rear view.",
+     "The pale yellow jewel has little contrast against its gold surround."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the faceted centre and concentric gold setting of the sun emblem. Both have clean, readable straps and a comparatively plain front plate."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Both sleeves have large dark exposed patches with jagged chainmail edges in the side views.",
+     "The chainmail becomes blurry and stretched across the lower side panels.",
+     "The silver trim, shoulder plates and mail merge into similar grey values across the front."
+    ],
+    "faults_B": [
+     "Both sleeves have large dark exposed patches with jagged chainmail edges in the side views.",
+     "The chest jewel is an almost featureless white disc with a bright halo.",
+     "The chainmail becomes blurry and stretched across the lower side panels."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the blue armour, pale trim and darker mail more effectively at phone size, especially across the back. The conspicuous sleeve defects seriously hurt both versions."
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The helmet is largely open on the side, with a large missing-looking section beneath the crest.",
+     "Both shoulder plates have jagged, overlapping dark slabs with broken patches of gold trim.",
+     "The shin armour sits unevenly around the legs, with conspicuous gaps and a broken-looking upper rim on the left of the front view."
+    ],
+    "faults_B": [
+     "The outer face of the sword-arm bracer has a broad streak of stretched, blurry orange paint.",
+     "The helmet's front opening is uneven, with a dark slit running down beside the central gold strip.",
+     "The shin guards have uneven lower edges where the red plates meet the chainmail and boots."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner helmet silhouette, rounded layered shoulder plates and more coherent shin armour. Its red and gold forms remain distinct from every angle and read immediately as an armoured knight at phone size. A has conspicuous missing-looking and fragmented armour sections."
+   }
+  ]
+ }
+}

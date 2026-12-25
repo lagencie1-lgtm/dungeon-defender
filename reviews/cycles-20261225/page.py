@@ -102,6 +102,20 @@ def shots(c):
                 ims.append(im.crop((x[0], x[1], x[0] + (x[2] - x[0]) // 2, x[3])))
             r.append(grid(ims, 2, 597, 430))
         return r
+    if k == "stones":                                    # (one front view of six pieces with a stone)
+        r = []
+        for folders in (OLD, NEW):
+            ims = []
+            for n in ("staff_suncrest", "staff_rimewarden", "staff_cinderforge", "staff_riftkeeper", "goggles", "crown"):
+                im = find(folders, "gear_" + n + "-sides")
+                x = box(im)
+                w = (x[2] - x[0]) // 4
+                h = x[3] - x[1]
+                top = "staff" in n
+                l = x[0] if top else x[0] + int(w * 0.24)       # (the wide pieces sit right in their quarter)
+                ims.append(im.crop((l, x[1], l + int(w * (1.05 if top else 0.88)), x[1] + (int(h * 0.38) if top else h))))
+            r.append(grid(ims, 3, 397, 330))
+        return r
     pairs = [p for p in (both(x) for x in c["keys"]) if p]
     if k == "weapons":
         return [grid([p[i].crop((0, 0, p[i].width // 2, p[i].height)) for p in pairs], 3, 397, 380) for i in (0, 1)]

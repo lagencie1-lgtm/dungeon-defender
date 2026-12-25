@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The guard jewel is blown out to solid white, with bright halos sticking out on both sides.",
+     "The broad blade faces have large, dull grey patches with little definition along the cutting edge."
+    ],
+    "faults_B": [
+     "The broad blade faces have large, dull grey patches with little definition along the cutting edge.",
+     "The jewel protrudes conspicuously from both faces of the guard in profile."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B retains the jewel's facets and the surrounding gold detail. Both have an immediately recognisable curved sword silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The side folds dissolve into blurry brown and orange streaks near the lower edge.",
+     "The back has broad, softly blended bands with a conspicuous thin seam running down from the crown.",
+     "The bottom of the face opening has an uneven, pinched outline."
+    ],
+    "faults_B": [
+     "The side folds dissolve into blurry brown and orange streaks near the lower edge.",
+     "The back has broad, softly blended bands with a conspicuous thin seam running down from the crown.",
+     "The forehead jewel loses its blue facets in a pale glowing spot."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a slightly more distinct forehead ornament. The hood silhouette, uneven opening and softer paint on the sides and back are essentially identical."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central lavender stone has a large flat-looking centre surrounded by abrupt polygonal highlights.",
+     "The gold rim is uneven and lumpy along the lower sides, especially in profile.",
+     "The engraved design on the back has weak contrast against the surrounding gold."
+    ],
+    "faults_B": [
+     "The central gemstone is almost entirely blown out to white, obscuring its facets and purple colour.",
+     "Thin disconnected white flecks appear beyond the gemstone in both side views.",
+     "Bright white streaks interrupt the smaller purple stones and their settings."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the central stone's shape, colour and surrounding metalwork. B's glare overwhelms the focal point and creates conspicuous stray marks in profile."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Detached yellow-white slivers float outside the upper rim and hanging loop in the right-hand profile.",
+     "Unrelated bright yellow patches appear on the silver rim, loop and engraved back.",
+     "The central stone is washed into a nearly featureless luminous disc."
+    ],
+    "faults_B": [
+     "The central yellow stone has broad, flat polygonal faces that look crude beside the painted lanterns and leaves.",
+     "The stone projects abruptly from the setting as a thick block in profile.",
+     "The engraved lantern and leaves on the back have soft, uneven outlines."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a clean outer silhouette and a legible central stone. A's scattered luminous fragments and bright patches across the silver frame look like rendering faults."
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bright yellow spot sits above the guard on the blade and protrudes from one side in profile.",
+     "The blade has broad, uneven grey-pink streaks along its bevels."
+    ],
+    "faults_B": [
+     "The guard's central jewel looks like a flat yellow polygon and sticks out on both sides in profile.",
+     "The blade has broad, uneven grey-pink streaks along its bevels."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The jewel sits convincingly in the guard, leaving the curved blade clean and easy to read."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lenses have conspicuous angular patches of white and pale blue.",
+     "The inside faces of the eyepieces look like solid, softly painted brown discs.",
+     "The strap has an abrupt rectangular step where it narrows near the eyepieces."
+    ],
+    "faults_B": [
+     "Both lenses are blown out to nearly solid white, with glare spilling across their gold rims.",
+     "The inside faces of the eyepieces look like solid, softly painted brown discs.",
+     "The strap has an abrupt rectangular step where it narrows near the eyepieces."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The blue reflections preserve the impression of glass and separate the lenses from their rims. B looks more like a pair of headlights."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The green pivot inserts are flat, sharply faceted and protrude from both sides of the wrench.",
+     "The moss around the jaw and lower handle forms blurry yellow-green lumps.",
+     "The thin reddish wrapping ends in awkward projecting spikes along the handle."
+    ],
+    "faults_B": [
+     "The glowing yellow spot sits on the jaw crossbar and appears to hang off its edge in profile.",
+     "The moss around the jaw and lower handle forms blurry yellow-green lumps.",
+     "The thin reddish wrapping ends in awkward projecting spikes along the handle."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The green inserts occupy an identifiable mechanical pivot. B's bright spot obscures the jaw detail and looks detached from the metal in side views."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A large white glare patch obscures the gauge face, including several coloured markings and part of the needle.",
+     "The broad rear panel is plain and softly shaded compared with the detailed front."
+    ],
+    "faults_B": [
+     "The gauge's bright white central hub looks like an angular patch over the needle base.",
+     "The broad rear panel is plain and softly shaded compared with the detailed front."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The red needle and coloured gauge markings are immediately distinguishable in B, giving the pack a stronger mechanical identity at phone size."
+   }
+  ]
+ }
+}

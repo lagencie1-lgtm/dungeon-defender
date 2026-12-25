@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The shoulder plates flare into thin, uneven shelves with exposed, lumpy chain links across the top.",
+     "The outer forearms have broad, blurry blue-grey patches where the detailed front decoration disappears.",
+     "The thick blue boot cuffs sit unevenly over the shin plates and obscure their decoration."
+    ],
+    "faults_B": [
+     "The shoulder domes are oversized and crowd the sides of the head, especially from behind.",
+     "The exposed chain links, straps and small plates around the ankles merge into a noisy grey mass at phone size.",
+     "The pale frost patterns on the outer forearms are faint and blurry compared with the front decoration."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a stronger, more coherent armoured silhouette. The rounded crystal-tipped shoulders read clearly from every angle, and the shin plates and forearms have more consistent detailing around the sides. A's uneven shoulder shelves and poorly defined outer arm surfaces make it look less finished."
+   }
+  ]
+ }
+}

@@ -10,6 +10,7 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;padding-bottom:88px;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(25px,4vw,32px)}h3{font-size:19px}
+#also p,#also li{max-width:66ch}#also ul{padding-left:20px;margin:10px 0 0}#also li{margin:6px 0}
 .lead,section{max-width:1280px;margin:0 auto;padding:28px 16px}.lead{padding-bottom:12px}.lead p{max-width:66ch;margin:10px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
@@ -29,11 +30,16 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 #tools{display:flex;gap:8px;padding:10px 16px max(10px,env(safe-area-inset-bottom));align-items:center}#tools button{color:#fff;border-color:#59607a}#flip{flex:1;max-width:420px}
 </style></head><body>
 <div class="lead"><h1>Old or new?</h1>
-<p>I went over every model, armour set, weapon and icon 20 times. These {{count}} cards show what changed. Nothing here is in the live game yet.</p>
+<p>I went over every model, armour set, weapon and icon in 20 rounds, and each round looked for another kind of mistake. These {{count}} cards show what changed. Nothing here is in the live game yet.</p>
 <p><strong>New is already chosen everywhere. Tap the old picture where you like the old one better.</strong> Look closer opens a card big, and there you can flip between old and new.</p>
 <p>The small numbers are grades out of 10 from a judge (Astra 6.3) who did not know which picture was new.</p></div>
 <nav aria-label="Groups">{{nav}}</nav>
 {{body}}
+<section id="also"><h2>Fixed without a card</h2><p>These are plain mistakes, so there is nothing to choose. They come with the next update.</p>
+<ul><li>Hives, the first lantern and a few other defenders stood beside their stone base. Now they stand on it.</li>
+<li>The skins of the barricade had their spikes on your side. Now they point at the monsters.</li>
+<li>The level 1 Venom Bloom looked backwards. Now it looks to the front like levels 2 and 3.</li>
+<li>The slime looked past the road. Now it looks where it walks.</li></ul></section>
 <div id="bar"><div aria-live="polite"><b id="sum"></b><span id="state">Loading your choices</span></div><button type="button" id="copy">Copy my choices</button></div>
 <dialog id="look" aria-label="Look closer"><div id="stage"><img id="io" alt=""><img id="in" alt=""></div><div id="tools"><button type="button" id="flip"></button><button type="button" id="close">Close</button></div></dialog>
 <script>

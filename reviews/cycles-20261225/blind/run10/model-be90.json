@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The glowing sun centre is blown out, obscuring the gem's facets.",
+     "The white side plates end abruptly beside the horizontal gold bands.",
+     "The rear brown panel has soft, streaky shading compared with the front."
+    ],
+    "faults_B": [
+     "The white side plates end abruptly beside the horizontal gold bands.",
+     "The rear brown panel has soft, streaky shading compared with the front.",
+     "The small gold studs have uneven, slightly jagged edges."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the sun emblem's individual shapes and gem facets while retaining strong separation between the white armour and gold trim."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The side plates have stretched triangular patches and indistinct overlapping edges.",
+     "The side straps and rectangular loops look swollen and poorly defined.",
+     "The rear buckle and belt holes are irregular and smeared."
+    ],
+    "faults_B": [
+     "The side plates still have angular shading patches beneath their overlapping edges.",
+     "The rear lantern emblem has uneven inner divisions.",
+     "The small leaf decorations lose definition against the yellow front panel."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially sharper leatherwork, convincing stitched borders and much clearer separation of the overlapping armour plates from every angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright yellow sliver appears detached from the upper left edge in the fourth view.",
+     "The second view has a broad streak of stretched gold paint down the front edge.",
+     "The rear buckles and strap ends are uneven and soft."
+    ],
+    "faults_B": [
+     "The second view has a broad streak of stretched gold paint down the front edge.",
+     "The rear buckles and strap ends are uneven and soft.",
+     "The upper front diamond has a rough, irregular inner outline."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a cleaner side silhouette and a more contained diamond highlight. The large flame remains immediately readable in both."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The front gem has a blown-out yellow centre and a bright halo extending beyond its setting in profile.",
+     "The chainmail along both sides dissolves into irregular, fused loops.",
+     "The front belt buckle has a distorted opening and a poorly defined tongue."
+    ],
+    "faults_B": [
+     "The chainmail along both sides dissolves into irregular, fused loops.",
+     "The front belt buckle has a distorted opening and a poorly defined tongue.",
+     "The front gem has weak separation from its surrounding gold setting."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's brighter gem gives the crowded front a stronger focal point at phone size. Both share the same weaknesses in the chainmail and belt detailing."
+   }
+  ]
+ }
+}

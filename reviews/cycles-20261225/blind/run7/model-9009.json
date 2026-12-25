@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rounded, inward-curving jaws resemble a crescent staff more than a wrench.",
+     "The diamond projects prominently from both faces, forming chunky protrusions in the side views.",
+     "The pale grip collars have patchy pink and grey shading, especially around the bottom cap."
+    ],
+    "faults_B": [
+     "The rounded, inward-curving jaws resemble a crescent staff more than a wrench.",
+     "The diamond is blown out to solid white on both faces, losing almost all its facets.",
+     "In both side views, the glowing stones appear as bright white lumps sticking out of the head."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the diamond's shape and painted facets from multiple angles. B's intense glow obscures those details and competes with the wrench silhouette. Both have weak wrench recognition."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Both front lenses are almost entirely white, with glare obscuring their surface detail.",
+     "The rear strap has broad, soft patches of red shading with little painted definition.",
+     "The inner eyecups look like blurry orange depressions from behind."
+    ],
+    "faults_B": [
+     "The lenses have abrupt, angular blue and white patches, especially in the front view.",
+     "The rear strap has broad, soft patches of red shading with little painted definition.",
+     "The inner eyecups look like blurry orange depressions from behind."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's blue lenses remain distinguishable from the gold rims and red strap at small size. A's white glare makes the goggles look more like twin headlights."
+   }
+  ]
+ }
+}

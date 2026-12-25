@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Shoulder plates have uneven, crumpled edges and lumpy clusters of purple crystals.",
+     "The back of the helmet is a large, nearly featureless pink surface with a dark streak beneath the upper rim.",
+     "The chest jewel and knee ornaments are blown out to white, obscuring their painted detail."
+    ],
+    "faults_B": [
+     "Small shoulder crystals form a cluttered, irregular row of spikes.",
+     "The back of the helmet has a broad, nearly blank purple surface.",
+     "The silver chest plates have muddy grey patches, particularly around the central jewel."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner shoulder forms, sharper armour borders and stronger separation between purple panels and silver trim. The helmet, arms and boots remain more legible at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chainmail around the waist forms a thick, uneven mass of swollen links.",
+     "The outer forearms have faint, blurry frost patterns that disappear against the pale blue paint.",
+     "The boot fronts have broad, blank white toe caps with angular grey shading."
+    ],
+    "faults_B": [
+     "The shoulder armour looks crushed and uneven, with overlapping plates and exposed lumps of chainmail.",
+     "The blue knee bands sit unevenly across the silver knee plates, obscuring their central ornaments.",
+     "The backs of the forearms have broad, smeared pale-blue patches with little definition."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much cleaner shoulder silhouette, distinct ice crystals and more coherent knee armour. Its ice-warrior identity reads immediately from the front, side and back."
+   }
+  ]
+ }
+}

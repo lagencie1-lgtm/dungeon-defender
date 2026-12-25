@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front diamond is blown out to yellow-white, obscuring its facets.",
+     "The back and inner ankle have muddy, patchy green paint with conspicuous angular shading.",
+     "The moss along the cuff forms uneven, blurry clumps."
+    ],
+    "faults_B": [
+     "The back and inner ankle have muddy, patchy green paint with conspicuous angular shading.",
+     "The moss along the cuff forms uneven, blurry clumps.",
+     "The inner side is much less detailed than the outer side, with a large indistinct green patch above the sole."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have a strong boot silhouette and appealing leaf decoration. B preserves the facets and outline of the front jewel slightly better."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white circular glow projects beyond the crown in both side views.",
+     "The front diamond is overexposed, losing its internal facets and much of its border.",
+     "The large rear-facing crystal has a broad, nearly featureless blue face."
+    ],
+    "faults_B": [
+     "The large rear-facing crystal has a broad, nearly featureless blue face.",
+     "The small side gems have uneven, chunky outlines and indistinct settings.",
+     "The raised front crystal and surrounding smaller points merge together in the side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a cleaner silhouette from both sides and a sharply defined central jewel. A's conspicuous white glow distracts from the crown and obscures its decoration."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front orb and crescent have harsh white glare that spills beyond the ornament in the side view.",
+     "The blue panels show large, uneven polygonal patches, particularly on the front and right side.",
+     "The side panels are largely blank, with vertically stretched shading beneath the upper trim."
+    ],
+    "faults_B": [
+     "The front orb still has a flat white highlight and jagged bright edges in profile.",
+     "The fine hanging star decorations on the sides are faint and unevenly defined.",
+     "The lower edge of the rear blue panel has short, streaky marks against the silver trim."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has deliberate painted highlights across the blue panels, clearer silver edging and more complete side decoration. A looks particularly unfinished in profile."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The upper side plates have soft, uneven edges where the overlapping bands meet.",
+     "The pale runes beneath the front ornament are blurry and difficult to distinguish.",
+     "The top opening appears almost entirely filled by a bright pink surface."
+    ],
+    "faults_B": [
+     "The front circular jewel is blown out to white, with another glaring spot on the upper plate.",
+     "The pale pink trim and underlying armour blend together, particularly in both side views.",
+     "The upper side plates have irregular angular patches and poorly defined overlapping edges."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's stronger light-dark separation makes the layered armour, buckle and diamond settings much easier to distinguish at phone size. B loses considerable form definition in its pale surfaces and glare."
+   }
+  ]
+ }
+}

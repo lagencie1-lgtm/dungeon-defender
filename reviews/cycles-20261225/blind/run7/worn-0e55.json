@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The back of the hood has broad, blurry diagonal streaks with little definition.",
+     "The sword guard has a swollen, blurry gold lump where it meets the blade.",
+     "The gold tunic, thigh plates and boots blend together at small scale."
+    ],
+    "faults_B": [
+     "Both shoulder plates are broken into thin, jagged brown slabs, with large sections missing.",
+     "Dark pointed pieces stick out from beneath the hood behind both shoulders.",
+     "The bright lanterns on the sword arm and thighs are blown out, obscuring their painted detail."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has complete, rounded shoulder armour and a strong heroic silhouette from every angle. B's fragmented shoulders make the upper body look visibly broken."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The shoulder on the viewer's left has a large dark opening beside the neck, visible from both front and back.",
+     "The shoulder plates have uneven, angular edges and smeared highlights, especially in profile.",
+     "The boot on the viewer's left has a broken-looking cuff and a jagged dark opening along its outer side."
+    ],
+    "faults_B": [
+     "The side view of the shin shows disconnected white armour patches against the brown leather.",
+     "The sword guard has a blurry, uneven orange mass around the blade base.",
+     "The white boot toes have broad washed-out highlights with very little painted definition."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner, more symmetrical shoulder plates, distinct gold edging and better-defined leg armour. Its crowned knight silhouette reads immediately at phone size, while A has conspicuous gaps and malformed armour."
+   }
+  ]
+ }
+}

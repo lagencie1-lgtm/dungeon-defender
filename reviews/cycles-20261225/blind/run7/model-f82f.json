@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The silver socket beneath the crystal looks lumpy and uneven.",
+     "The crescent arms almost completely hide the crystal from the side.",
+     "The blue shaft has long, blurry vertical highlights."
+    ],
+    "faults_B": [
+     "The crystal is blown out to solid white, losing its painted facets.",
+     "The side views show bright glare extending beyond the crescent arms.",
+     "The blue shaft has long, blurry vertical highlights."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the crystal's angular construction and gives the staff a more legible, cohesive magical identity. B loses too much detail to glare."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing orb has a nearly flat yellow centre with little visible volume.",
+     "The ribbons collapse into a blocky red strip against the shaft in the rightmost view.",
+     "The thin ribbon ends look jagged and uneven."
+    ],
+    "faults_B": [
+     "The orb has a broad diagonal stripe that looks smeared across its surface.",
+     "The ribbons collapse into a blocky red strip against the shaft in the rightmost view.",
+     "The thin ribbon ends look jagged and uneven."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A immediately reads as a powerful magical staff at small scale. B's conspicuous diagonal shading makes the orb look like a plain reflective ball."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The narrow sides of the wrench head have conspicuous horizontal shading bands.",
+     "The leather wrapping has uneven dark seams, especially in the rightmost view.",
+     "The steel faces have broad, blurry patches of shading."
+    ],
+    "faults_B": [
+     "The central gem is blown out to white, obscuring its facets and part of the gold rim.",
+     "The glowing studs protrude as bright white blobs in the side views.",
+     "The narrow sides of the wrench head have conspicuous horizontal shading bands."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains the distinct steel, gold and faceted gem materials. B's glare distracts from the wrench silhouette and makes the side studs look detached."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The gold head has broad, streaky orange patches across both faces.",
+     "The narrow sides of the head show abrupt horizontal shading bands.",
+     "The gold sunburst points blend into the surrounding gold head."
+    ],
+    "faults_B": [
+     "The central gem is saturated white, losing its facets and obscuring the inner sunburst.",
+     "The side views have bright glowing blobs extending beyond the head.",
+     "The narrow sides of the head show abrupt horizontal shading bands."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A keeps the sunburst and inset gem more precisely defined. B has a stronger magical focal point at phone size, but the glare compromises the ornament from several angles."
+   }
+  ]
+ }
+}

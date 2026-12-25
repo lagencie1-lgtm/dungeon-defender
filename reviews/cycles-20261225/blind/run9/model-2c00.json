@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both side panels have broad, blurry olive streaks with very little defined detail.",
+     "The front leaf, vine and moss look soft and muddy against the green panel.",
+     "The back buckles and lacing have indistinct, rounded edges."
+    ],
+    "faults_B": [
+     "The front gemstone has a harsh white angular reflection.",
+     "The fine veins on the side panels are faint and uneven.",
+     "A thin bright diagonal line crosses the interior in the rightmost view."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much sharper ornamentation, stronger separation between materials and deliberately painted side panels. The leaf and thorn motif reads from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front sun jewel is almost entirely blown out to white.",
+     "The shoulder rims taper into thin, ragged points in both side views.",
+     "The lower inside edges of the armholes have small angular breaks."
+    ],
+    "faults_B": [
+     "The front sun jewel looks like a flat yellow polygon with a stepped highlight.",
+     "The jewel protrudes as a conspicuous angular yellow block in both side views.",
+     "The shoulder rims end in thin, ragged points around the armholes."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong armour silhouette and readable leather straps. A's central jewel looks more rounded and integrated with the painted sun despite its excessive brightness."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The flat closed top and nearly cylindrical body make the greave resemble a decorated canister.",
+     "The front jewel is a large pale faceted disc with very little internal contrast.",
+     "The chain links become tangled and distorted around the side straps and rear buckle."
+    ],
+    "faults_B": [
+     "The flat closed top and straight tubular silhouette give little indication of a shin or ankle.",
+     "The chainmail breaks into jagged, disconnected grey fragments across the front and sides.",
+     "The front jewel is blown out to white and produces bright flares in both side views."
+    ],
+    "A": 6,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more convincing interlocking mail, cleaner curved fittings and a more coherent buckle. B's fragmented mail and angular fittings make the entire surface look damaged."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The crown and rear folds contain broad, blurry yellow-orange streaks.",
+     "A dull greenish patch interrupts the golden fabric near the upper back.",
+     "The lower collar looks uneven and flattened, particularly from the sides."
+    ],
+    "faults_B": [
+     "The forehead jewel is obscured by a bright yellow glow that spills beyond its setting.",
+     "The crown and rear folds contain broad, blurry yellow-orange streaks.",
+     "A dull greenish patch interrupts the golden fabric near the upper back."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognizable hood silhouette and a strong dark opening. B's brighter jewel is more conspicuous at small size but loses its painted detail. The fabric and forms are otherwise virtually identical."
+   }
+  ]
+ }
+}

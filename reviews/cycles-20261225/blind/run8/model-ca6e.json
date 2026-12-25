@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright white orbs sit outside the guard in both side views.",
+     "The front glow is offset above the snowflake emblem and obscures the blade joint.",
+     "The blade tip looks rounded and blunt from the side."
+    ],
+    "faults_B": [
+     "The blade tip looks rounded and blunt from the side.",
+     "The snowflake's fine dark branches become indistinct at small size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The cyan jewel sits neatly inside the snowflake on both faces. The distracting detached lights are gone, leaving a much cleaner silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal has large, flat, nearly white faces with little painted depth.",
+     "The rear gold prong runs prominently up the middle of the crystal, splitting its silhouette."
+    ],
+    "faults_B": [
+     "The crystal is blown out to solid white in all four views, erasing its facets.",
+     "The bright halo obscures the inner edges of the gold prongs and their junction with the crystal."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the crystal's angular construction and the distinction between the jewel and its gold setting. B loses too much of the staff's defining detail to glare."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Green background is visible through the front visor opening.",
+     "The forehead diamond protrudes as a thin white tab in both side views."
+    ],
+    "faults_B": [
+     "Large blurry orange patches cover the helmet's sides and back, swallowing the dark metal and rear bands.",
+     "White glare washes out the plume and parts of the crown.",
+     "Green background is visible through the front visor opening."
+    ],
+    "A": 8,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has distinct navy panels, crisp gold trim, readable rivets and shaded feathers from every angle. B's smeared-looking rear surface and harsh highlights destroy that material separation."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The guard jewel is a featureless white hotspot on both faces.",
+     "Bright white blocks protrude from both sides of the guard in profile.",
+     "The guard and pommel have conspicuously blocky, stepped edges."
+    ],
+    "faults_B": [
+     "The guard looks like a stack of rectangular slabs in profile.",
+     "The broad blade faces have very little painted variation along their length.",
+     "The pale jewel has weak contrast against the silver guard."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B retains the jewel's facets and the guard's edges without distracting glare. Both swords read immediately, but the simple geometry and sparse blade painting limit their finish."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front sun gem has a flat yellow centre with conspicuous polygonal edges.",
+     "Both shoulder rims taper into thin, ragged points around the arm openings.",
+     "The lower front belt buckle and strap edges are soft and uneven."
+    ],
+    "faults_B": [
+     "The bright white glow obscures the front gem's facets and spills beyond its setting in the side views.",
+     "Both shoulder rims taper into thin, ragged points around the arm openings.",
+     "The lower front belt buckle and strap edges are soft and uneven."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's luminous centre gives the sun emblem a stronger focal point at phone size, although the glow loses some detail. The armour forms are equally readable."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper rim has uneven, pinched corners, particularly in the last side view.",
+     "The lower silver band has dark vertical streaks along its upper edge on the back.",
+     "The fine hanging stars on the sides have uneven, broken-looking outlines."
+    ],
+    "faults_B": [
+     "Large angular patches break up the blue paint across the front and sides.",
+     "The side panels are largely bare, with long blurred bands of shading.",
+     "White highlights wash out parts of the front crescent, gem and upper rim."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate painted surfaces, more legible silver trim and a consistent celestial motif around the sides. B looks noticeably unfinished when rotated."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear cuff has a lumpy right corner with a dark crease beneath the rim.",
+     "The heel and inner side have muddy, angular green patches with little definition.",
+     "The gold strip below the cuff on the inner side ends abruptly halfway down the boot."
+    ],
+    "faults_B": [
+     "The rear cuff has a lumpy right corner with a dark crease beneath the rim.",
+     "The heel and inner side have muddy, angular green patches with little definition.",
+     "The front diamond's bright centre obscures most of its coloured facets."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong chunky boot silhouette and attractive outer-side ornamentation. A's green diamond remains more distinct against the gold setting, but the difference is minor."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The inner surface near the upper rim has thin, broken bright lines in the side views.",
+     "The moss along the upper front rim and lower corners looks blotchy.",
+     "The rear stitched borders are wavy and uneven around the laces."
+    ],
+    "faults_B": [
+     "Both side panels have broad, blurry green patches with very little defined ornamentation.",
+     "The gold trim, leaf and green body blend into a similar yellow-brown value, especially on the front.",
+     "The lower front rim is visibly dented and uneven near the centre."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's darker green panels separate the gold leaf, thorn vine and red laces much more clearly. The painted side vines also carry the design around the whole bracer, while B loses definition away from the front."
+   }
+  ]
+ }
+}

@@ -12,7 +12,7 @@ CYC = os.path.join(ROOT, "art", "cycles")
 KEEP = set(json.load(open(os.path.join(HERE, "keep_live.json")))) if os.path.exists(os.path.join(HERE, "keep_live.json")) else set()
 SETS = "Brambleguard Cinderforge Hearthwatch Lanternwood Moonstone Riftkeeper Rimewarden Suncrest".split()
 WEAPONS = ("sword_long", "sword_great", "sword_twin", "bow", "staff", "wrench")
-GROUPS = ["The surface", "Armour sets on the hero", "Weapons", "First armour and bags", "Defenders", "Defender skins", "Monsters and bosses", "Pets",
+GROUPS = ["Surface and stones", "Armour sets on the hero", "Weapons", "First armour and bags", "Defenders", "Defender skins", "Monsters and bosses", "Pets",
           "Forest map", "Lava map", "Crystal map", "Outpost and Plaza", "Icons"]
 TOWER = {"ballista": "Ballista", "barricade": "Oak Barricade", "bloom": "Venom Bloom", "drum": "War Drum", "flame": "Flame Cannon", "frost": "Frost Crystal", "guard": "Guard Post",
          "lantern": "Hex Lantern", "prism": "Sun Prism", "ranger": "Ranger", "sower": "Thorn Sower", "storm": "Storm Obelisk", "gale": "Gale Totem", "hive": "Hornet Hive"}
@@ -65,7 +65,8 @@ def cards():
         if keys:
             left.difference_update(keys)
             out.append(dict(id=id, group=group, title=title, kind=kind, keys=keys))
-    out.append(dict(id="surface", group="The surface", title="Matte instead of shiny", kind="surface", keys=[]))
+    out.append(dict(id="surface", group="Surface and stones", title="Matte instead of shiny", kind="surface", keys=[]))
+    out.append(dict(id="stones", group="Surface and stones", title="Cut stones instead of white light", kind="stones", keys=[]))
     for s in SETS:
         low = s.lower()
         add("weapons_" + low, "Weapons", s + " weapons", "weapons", ["gear_%s_%s" % (w, low) for w in WEAPONS])

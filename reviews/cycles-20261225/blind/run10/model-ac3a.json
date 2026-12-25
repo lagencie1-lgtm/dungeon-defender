@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front chest jewel has conspicuous flat orange facets and a jagged circular highlight.",
+     "The shoulder rims taper into thin, uneven points around the arm openings.",
+     "The rear medallion has an indistinct grey central motif."
+    ],
+    "faults_B": [
+     "The chest jewel is blown out to bright yellow and white, obscuring its design.",
+     "The first side view shows a conspicuous green gap between the shoulder shell and the arm opening.",
+     "The outer shoulder rim ends in a thin detached-looking orange strip in the last view."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more detail in the chest ornament and has slightly cleaner shoulder silhouettes. Both have strong, immediately recognisable armour forms."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A heavy dark vertical seam runs down the centre of both side views.",
+     "The mottled yellow-green patches around the side straps look blurry and dirty.",
+     "The cylindrical silhouette and flat top make the piece resemble a decorated container at small size."
+    ],
+    "faults_B": [
+     "The top is a conspicuously flat, solid tan surface with visible polygon divisions.",
+     "The lower rim and crossing gold bands are uneven and buckled, especially in the side views.",
+     "The gold straps, leaves and olive background merge into a muddy mass in the side views."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner rims, sharper leaf detailing and much stronger separation between leather, foliage and metal. B loses considerable definition at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The red cloth beneath the helmet protrudes unevenly around the lower edge.",
+     "The rear plume has a lumpy, tightly bunched tip at the top.",
+     "The gold lower trim around the side flame motifs is slightly smeared."
+    ],
+    "faults_B": [
+     "The first side view has a tangled cluster of straps, broken-looking gold trim and overlapping flame motifs.",
+     "The back has conspicuous red and dark patches across the lower bronze plate.",
+     "The plume breaks into ragged, angular layers with a muddy brown underside."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a bold sweeping plume, clean gold framing and consistent flame emblems. B's damaged-looking side and rear details substantially weaken its silhouette and finish."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central jewel is almost white and loses its internal detail.",
+     "The tall central point looks extremely thin and jagged in profile.",
+     "The rear blue dome is broad and featureless compared with the ornate front."
+    ],
+    "faults_B": [
+     "A brilliant white orb appears to float outside the crown in both side views.",
+     "The front glow obscures the lower central ornament and spills across the horizontal band.",
+     "The rear central point has an uneven, stepped left edge."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the crown's delicate metalwork and coherent silhouette from every angle. B's conspicuous floating light and obscured front ornament make it look unfinished."
+   }
+  ]
+ }
+}

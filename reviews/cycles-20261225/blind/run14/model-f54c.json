@@ -1,0 +1,25 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The lower side plates taper abruptly inward, giving the armour a pinched, pot-like silhouette.",
+     "The front plate flares away from the lower side bands, leaving a conspicuous dark triangular gap.",
+     "The glowing front emblem is blown out to nearly solid white, obscuring its internal detail."
+    ],
+    "faults_B": [
+     "The nearly cylindrical silhouette reads more like a small barrel than thigh armour.",
+     "The broad dark rear panel has soft, indistinct shading compared with the detailed upper belt.",
+     "The front emblem's bright yellow glow obscures some of its internal detail."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner, more continuous side bands and a better-supported lower rim. Its front plate sits more closely against the body, while A's exaggerated taper and projecting plate make the construction look awkward from both sides."
+   }
+  ]
+ }
+}

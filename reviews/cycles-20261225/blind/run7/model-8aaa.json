@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade's back face has streaky grey patches along the inner curve.",
+     "The lantern's lower rim and hanging loop look uneven and soft."
+    ],
+    "faults_B": [
+     "A bright yellow spot sits on the blade above the guard and protrudes beside the blade in both side views.",
+     "The blade's back face has streaky grey patches along the inner curve.",
+     "The lantern's lower rim and hanging loop look uneven and soft."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean blade-to-guard transition. B's conspicuous misplaced glow interrupts the blade and its side silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The gold guard has blunt, uneven facets in both side views.",
+     "The pommel loses its circular inset detail when viewed from the sides."
+    ],
+    "faults_B": [
+     "A brilliant white orb sits above the central jewel and sticks out beside the blade in both side views.",
+     "The gold guard has blunt, uneven facets in both side views.",
+     "The central jewel looks dull and cloudy beside the bright spot."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's luminous jewel sits neatly inside the guard on both faces. B's displaced light competes with the jewel and looks like an extra attached object."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A broad orange wash obscures the blue shell and gold trim across the back and one side.",
+     "Large white highlights erase the feather detail and part of the side dome.",
+     "The visor opening exposes a conspicuous green strip of background."
+    ],
+    "faults_B": [
+     "The visor opening exposes a conspicuous green strip of background.",
+     "The forehead diamond projects as a white tab in profile.",
+     "The side dome has several conspicuous angular shading patches."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the blue shell, gold bands, rear rivets and painted feather folds from every angle. A loses much of that definition to glare and orange haze."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A large pale, smeared patch runs down the crown in the second view.",
+     "The rear crown has much less painted fold definition than the front.",
+     "The brim has a broad washed-out pink highlight in the side and rear views."
+    ],
+    "faults_B": [
+     "A large pale, smeared patch runs down the crown in the second view.",
+     "The bright white glow obscures the star's inset and spills over its gold border.",
+     "The rear crown has much less painted fold definition than the front."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a distinctive crooked silhouette and the same uneven crown painting. A narrowly wins because the star retains its crisp outline and inset detail."
+   }
+  ]
+ }
+}

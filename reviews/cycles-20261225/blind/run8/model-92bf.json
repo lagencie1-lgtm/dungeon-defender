@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The green stones at the guard look like flat, bright dots against the detailed gold leaves.",
+     "The grip has a lumpy silhouette, especially in the side views.",
+     "The blade has muddy grey streaks near its base."
+    ],
+    "faults_B": [
+     "The glowing yellow orb sits outside the blade silhouette in both side views and disappears from the back.",
+     "The glow obscures the thorn and blade edge in the front view.",
+     "The grip has a lumpy silhouette, especially in the side views."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps its decorative stones seated in the guard across the views. B has a conspicuously displaced light that distracts from the sword."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back of the shoulder cape has broad, blurry green shading with little fabric definition.",
+     "The gold hem varies noticeably in thickness around the front notches."
+    ],
+    "faults_B": [
+     "The chest clasp is blown out to solid white, losing its gemstone detail and much of its gold rim.",
+     "The clasp produces a bright protruding spot in both side views.",
+     "The back of the shoulder cape has broad, blurry green shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the readable blue gemstone, gold setting and surrounding cloth folds. B's glare overwhelms the focal detail."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The large crystal has coarse triangular facets that contrast sharply with the painted wood and gold.",
+     "The crystal becomes nearly solid pale yellow around the side prongs, weakening their separation.",
+     "The wooden shaft loses much of its grain definition in the side views."
+    ],
+    "faults_B": [
+     "The central stone has a dull grey, egg-like appearance from the back.",
+     "A concentrated white glare obscures the upper-left surface of the stone in front and spills over the side setting.",
+     "The wooden shaft loses much of its grain definition in the side views."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads immediately as a magical crystal staff from multiple angles. B's smooth stone and isolated glare make the head look less distinctive, particularly from behind."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad side panels between the jewels have soft, patchy orange shading.",
+     "Several crown points have uneven, slightly rounded edges."
+    ],
+    "faults_B": [
+     "The jewels are blown out into featureless white circles in every view.",
+     "The halos spill beyond the crown silhouette and obscure the gold settings.",
+     "The broad side panels have soft, patchy orange shading."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains distinct faceted jewels and gold settings. B's intense white lights compete with the crown silhouette and make the jewels resemble bulbs."
+   }
+  ]
+ }
+}

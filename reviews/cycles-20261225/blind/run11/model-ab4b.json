@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both shoulder openings have ragged, dangling fragments along their outer edges.",
+     "The chain links merge into thick, irregular lumps around the lower hem and sides.",
+     "The front medallion has a cloudy, indistinct centre."
+    ],
+    "faults_B": [
+     "Both shoulder openings have ragged, dangling fragments along their outer edges.",
+     "The chain links merge into thick, irregular lumps around the lower hem and sides.",
+     "The small buckles and overlapping plates on the back have blurry, uneven outlines."
+    ],
+    "A": 5,
+    "B": 5,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read as chain mail, but the broken shoulder edges and lumpy links dominate the same views. The slight differences in surface shading make little difference at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The glowing orb has an almost featureless yellow centre that flattens its spherical form.",
+     "The red ribbons become thin, jagged strands in the front and back views.",
+     "In the rightmost view the ribbons merge into a blocky red strip across the upper grip."
+    ],
+    "faults_B": [
+     "The orb has a broad diagonal dark band across its face in every view.",
+     "The red ribbons become thin, jagged strands in the front and back views.",
+     "In the rightmost view the ribbons merge into a blocky red strip across the upper grip."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "The luminous orb gives A an immediately recognisable magical focal point at phone size. B's orb reads more like a painted metal ball."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front right sleeve is largely missing, with detached dark scraps below the shoulder plate.",
+     "Both side views expose large gaps through the torso beneath the shoulders, with stray thin fragments around the edges.",
+     "The mail on the sides dissolves into blurry brown lumps compared with the distinct links on the back."
+    ],
+    "faults_B": [
+     "The front right sleeve is largely missing, with detached dark scraps below the shoulder plate.",
+     "Both side views expose large gaps through the torso beneath the shoulders, with stray thin fragments around the edges.",
+     "The chest medallion has a blank, angular orange centre with conspicuous flat facets."
+    ],
+    "A": 5,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A's glowing flame is legible and matches the shoulder and back emblems. B loses that identifying detail. The severely broken sides undermine both versions."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bright white-yellow glow obscures much of the central divider and inner edges of the front lantern.",
+     "The narrow gold uprights have rough, uneven edges where they meet the leather in the side views."
+    ],
+    "faults_B": [
+     "The front lantern's pale orange panels blend into the surrounding gold plate at small size.",
+     "The narrow gold uprights have rough, uneven edges where they meet the leather in the side views."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a clean tapered silhouette and convincing leather and gold separation. A's illuminated lantern stands out more readily at phone size, although B preserves more of its internal detail."
+   }
+  ]
+ }
+}

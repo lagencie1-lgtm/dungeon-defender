@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The foliage on top forms a flattened, lumpy cap with indistinct individual leaves.",
+     "The detached stone beside the pillar has a broad, blurry brown face.",
+     "Several horizontal joints between pillar sections have uneven, dark, ragged edges."
+    ],
+    "faults_B": [
+     "The foliage on top forms a flattened, lumpy cap with indistinct individual leaves.",
+     "The detached stone beside the pillar has a broad, blurry brown face.",
+     "Several horizontal joints between pillar sections have uneven, dark, ragged edges."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable ruined-column silhouette and strong foliage contrast. The visible differences are predominantly framing and scale."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central orb is washed out to nearly solid white, losing much of its surface detail.",
+     "The silver ornament around the upper shaft becomes distorted and indistinct on the back.",
+     "The lower crystal has a dark, uneven junction with the metal cap."
+    ],
+    "faults_B": [
+     "The central crystal has conspicuous flat triangular patches that look unfinished beside the painted surrounding shards.",
+     "The silver ornament around the upper shaft becomes distorted and indistinct on the back.",
+     "The lower crystal has a dark, uneven junction with the metal cap."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous orb stands out immediately from the surrounding petals and gives the staff a stronger magical focal point. B's exposed polygon faces interrupt the painted finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The glowing central diamond is completely blown out, obscuring its facets and mounting.",
+     "From both sides the diamonds appear as oversized white protrusions with bright halos.",
+     "The smoothly curved, rounded jaws resemble a crescent ornament more than a functional wrench."
+    ],
+    "faults_B": [
+     "The smoothly curved, rounded jaws resemble a crescent ornament more than a functional wrench.",
+     "The central diamonds have stark, flat triangular faces against the softer painted metal.",
+     "The pale handle collars have patchy pink and grey marks, particularly around the bottom."
+    ],
+    "A": 5,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the diamond shape and its connection to the head from every angle. A's excessive glow destroys detail and makes the side views particularly distracting. Both struggle to read as wrenches."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright yellow glowing dot sits above the gear on the front jaw crossbar, visibly off-centre from the mechanism.",
+     "The same glowing dot protrudes conspicuously from the head in both side views.",
+     "The gear centre is a dark, blurry orange patch with poorly separated shapes."
+    ],
+    "faults_B": [
+     "The broad outer edges of the jaws have blurry, uneven bands of orange and cream in the side views.",
+     "The gear's central orange insert has a stark, flat polygonal finish compared with the surrounding painted teeth."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the bright accent directly inside the gear on both faces, making the mechanism coherent and readable. A's misplaced light looks like a detached effect and distracts from the otherwise strong wrench design."
+   }
+  ]
+ }
+}

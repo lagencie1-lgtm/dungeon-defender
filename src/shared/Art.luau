@@ -219,7 +219,7 @@ Art.Models = {
 	keep_quests = "77510162718827",
 	keep_pets = "121128722132211",
 	keep_hero = "106266594445058",
-	keep_forge = "112602471022643",   -- (2026-12-25: the 20 cycles, art/cycles) (was 123892425710102)
+	keep_forge = "114966547311868",   -- (2026-12-25: the 20 cycles, art/cycles) (was 123892425710102)
 	hub_training_dummy = "77414260354851",   -- (2026-12-25: the 20 cycles, art/cycles) (was 99649754151446)
 	keep_smith = "103791984289933",   -- (2026-12-17: the Outpost blacksmith, Tripo account 1 text-to-model, art/tripo/keep_smith)
 	-- the five bosses' own weapons (Items.WeaponTypes Model; Tripo, art/tripo/items.py; Lemp 2026-12-18 card: "All 5

@@ -12,10 +12,15 @@ G = os.path.join(ROOT, "reviews", "gallery")
 old, new = [a.split(",") for a in sys.argv[1:3]]
 
 
+def uploaded(t):
+    """a take of the uploaded pieces has them under their own names"""
+    return os.path.exists(os.path.join(G, t, "uploaded.txt"))
+
+
 def find(takes, n):
     for t in takes:
         for e in (".png", ".jpg"):
-            p = os.path.join(G, t, n + "-sides" + e)
+            p = os.path.join(G, t, (n.removeprefix("new_") if uploaded(t) else n) + "-sides" + e)
             if os.path.exists(p):
                 return Image.open(p).convert("RGB")
 
@@ -39,12 +44,23 @@ def iou(a, b):
     return (a & b).sum() / max(1, (a | b).sum())
 
 
-names = sorted({f[4:].rsplit("-sides", 1)[0] for t in new for f in os.listdir(os.path.join(G, t)) if f.startswith("new_") and "-sides" in f})
+def colour(im):
+    """how colourful the piece is: a model that lost its paint stands there white or grey"""
+    a = np.asarray(im).astype(int)[45:]
+    d = np.abs(a - np.median(a, axis=1, keepdims=True)).sum(axis=2) > 60
+    return (a.max(axis=2) - a.min(axis=2))[d].mean()
+
+
+names = sorted({f.removeprefix("new_").rsplit("-sides", 1)[0] for t in new for f in os.listdir(os.path.join(G, t))
+                if "-sides" in f and (f.startswith("new_") or uploaded(t))})
 n = 0
 for k in names:
     a, b = find(old, k), find(new, "new_" + k)
     if not a or not b:
         continue
+    ca, cb = colour(a), colour(b)
+    if cb < 0.6 * ca or cb < 22:
+        print("%-42s colour %.0f, was %.0f   PAINT LOST?" % (k, cb, ca))
     a, b = cells(a), cells(b)
     if not a or not b:
         print("unclear", k)

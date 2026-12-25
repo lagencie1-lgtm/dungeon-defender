@@ -29,3 +29,28 @@ Every cycle went over all pieces with one question. Old models and paints stay i
 | 19 | The running game: phone view, five body shapes | see below |
 | 20 | Blind judge, old against new | see below |
 
+## Cycle 19: the running game
+
+- All new models, paints and icons were uploaded beside the live ones (art/cycles/ids.json) and wired on this branch only
+  (`scripts/cycle_upload.py wire`). The live game was not touched.
+- Every uploaded piece was photographed once more through the game's own loader (take c07). That found one thing no local
+  picture could show: the new forge stood there white, because its part was not called "Body" and so got no paint.
+  `scripts/turned_check.py` now also reports pieces that lost their colour.
+- Armour on five body shapes (own, big head, long hair, bald, broad): SETTEST
+- A whole run with the new pieces: AUTOTEST
+
+## Cycle 20: the blind judge
+
+A picture judge got every pair, old and new, in random order without knowing which is which (`reviews/cycles-20261225/judge.py`).
+Two rounds, the order swapped in the second. Result: RESULT
+
+What it found and what was done about it:
+
+- the string of the Moonstone bow had been cut off: the live model is back, in the new silver
+- loose slivers beside the stones of four amulets: removed
+- dark holes between the shingles of the forge: closed
+- every ring of the forest pillar had another colour: evened out (`scripts/even_pieces.py`)
+- the dead tree had a dark patch, its normals still pointed inwards: fresh normals (`art/blender/lit_faces.py`), and the old bark kept
+- the small lightning signs of the level 2 lantern were smeared: the clean strokes of the old paint in the new colours (`scripts/regrade.py`)
+- two gears lay on each other on the back banner of the scrap ranger tower: taken away (`scripts/paint_box.py`)
+- stones looked flat white in the photos because the photo rig did not colour them as the game does: rig corrected, weapons judged again

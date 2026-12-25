@@ -187,5 +187,113 @@
    "span": 1.2,
    "az0": 0
   }
+ ],
+ "mapkit_hoist_crystal": [
+  "a wooden mine hoist: two leaning posts with a beam, a rope over a wheel, a crate of crystals and a rope drum, exactly this design",
+  "warm mid-brown timber with visible wood grain and lighter cut ends (the posts and beams are clearly brown, never black), light brown rope, a grey-violet stone wheel, violet stone feet, blue and violet crystals in an orange-brown crate; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 25,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "mapkit_arch_forest": [
+  "a round stone gate arch of a sunny forest ruin, exactly this design",
+  "large warm sand-coloured stone blocks with soft painted bevels and thin darker joints, the same sandstone as an old sunny ruin, wedge stones round the arch, small tufts of fresh green moss on some ledges, a few small sand-coloured stones on the ground; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 20,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "mapkit_bridge_forest": [
+  "a flat bridge of a sunny forest ruin: a wooden deck between two low stone walls, exactly this design",
+  "deck of single warm honey-brown planks with grain, dark gaps between them and nail heads at the ends; low walls and corner posts of warm sand-coloured stone blocks with soft bevels and thin joints, small tufts of fresh green moss on the corners; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 32,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "hub_training_dummy": [
+  "a straw training dummy on a wooden cross foot with a steel helmet, a breast guard and a round wooden target shield, exactly this design",
+  "golden straw and burlap, warm brown wood with grain, clean blue-grey steel helmet with rivets and no holes in it, a red and cream target shield, brown leather straps; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_leafling": [
+  "a cute round green seedling creature with one big leaf on its head, seen alone, exactly this creature and this face",
+  "fresh spring-green round body, slightly lighter belly, a collar of darker green leaves round the top of the head with clear leaf edges, one big leaf with a clear middle vein, big friendly brown eyes and an open smile only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_slimey": [
+  "a cute green slime drop creature, seen alone, exactly this creature and this face",
+  "glossy clear apple-green jelly, darker green towards the bottom, a few small round lighter bubbles, one small soft highlight near the top, big friendly brown eyes and an open smile only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_voiddrake": [
+  "a small purple night dragon with wings, seen alone, exactly this creature and this face",
+  "deep violet scales, a darker violet back, lilac belly plates, warm cream horns and claws, violet wing skin with small star dots, the tail violet on top and lilac below; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_minigolem": [
+  "a cute little golem of brown stones, seen alone, exactly this creature and this face",
+  "warm sandy brown and mid brown stones with clear flat faces and darker gaps between them, friendly amber eyes and a glowing amber stone on the chest only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_emberfox": [
+  "a cute sitting fox with a big flame-like tail, seen alone, exactly this creature and this face",
+  "bright orange fur in clear tufts, cream chest, cream cheeks and tail tip, dark brown ear tips and paws, big amber eyes only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_mosskitten": [
+  "a cute brown and cream forest kitten with green moss on its back and little flowers at the ear, seen alone, exactly this creature and this face",
+  "cream fur with warm brown stripes in clear tufts, fresh green moss leaves on neck and back, brown ears, cream tail with brown rings, big amber eyes only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_crystalowl": [
+  "a cute round owl with ice crystal feathers, seen alone, exactly this creature and this face",
+  "cream face and belly, warm brown layered back feathers with clear edges, pale blue crystal feathers on the brows and wings, big amber eyes and a small beak only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "pet_stonepup": [
+  "a cute sitting puppy of grey stone with moss, seen alone, exactly this creature and this face",
+  "warm light grey stone with clear flat faces and darker cracks, fresh green moss patches on the head and back, a brown collar with a gold tag, big brown eyes and a smile only on the front; round soft forms with clear painted light and shadow all the way round, the sides and the back painted as carefully as the front, no white streaks, no pale smears, no cloudy patches",
+  {
+   "elev": 15,
+   "span": 1.2,
+   "az0": 0
+  }
  ]
 }

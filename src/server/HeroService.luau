@@ -557,8 +557,15 @@ local BRACER_FLIP = { gear_bracer_riftkeeper = true }
 -- (leg round 2, Claude judge 7-8: "a thin dark band above the shoes" - the black top of the avatar's own shoe;
 -- "thigh and shin read as one patterned trouser") the shin guard further down over the shoe's top and a hair off the
 -- leg; the thigh guard wider and reaching over the shin guard's top, so the knee reads as two layered pieces
+-- (2026-12-25, the 20 cycles: measured on the dressed hero, boot and shin guard cut through each other over half of the
+-- shin, the thigh guard reached the ankle inside the shin guard, the sleeve the wrist inside the arm guard: the limbs'
+-- boxes overlap far, most on avatars with big feet) every guard now ends where its limb ends: the shin guard at the
+-- middle of the foot over a low boot (gear_shoe), the thigh guard and the sleeve JOINT_PAST of the limb's width past
+-- the knee and the elbow; SHIN_BELOW and THIGH_BELOW only for a body without those joints
+local JOINT_PAST = 0.2
+local SHOE_HIGH = 0.52     -- (the low boot under a shin guard, this share of the tall one: art/blender/boot_shaft.py)
 local SHIN_BELOW = 0.06   -- (round 3 at 0.14: it came out through the heel; the "band" was the avatar's own black shoe top)
-local SHIN_OUTER = 1.03
+local SHIN_OUTER = 1.08    -- (1.03 until the low boots: the thigh guard, 1.04, stood out of it at the knee)
 local THIGH_BELOW = 0.04   -- (2026-12-17 boot rounds 2-3 at 0.12 and 0.2 for "trouser at the back of the knee": judge
 -- 7-8 either way; 0.2 also broke the sets film's length check, 1.16)
 local THIGH_OUTER = 1.04   -- (round 3 at 1.1: "a dark band / step at the knee")
@@ -607,6 +614,19 @@ local ARMOUR_REACH_OF = { gear_tunic_lanternwood = 0.65 }
 -- (a crown's inside as a share of its outer width, where its measured ring is much wider than CROWN_INNER: the Moonstone
 -- crown's band "overhangs narrower heads" in cycles 12-13 at 0.85; ring 0.946)
 local CROWN_INNER_OF = { gear_crown_moonstone = 0.94 }   -- (cycle 14 at 0.9: "the rim overhangs smaller heads")
+-- where a guard on this limb ends, in the limb's own height: a little past the joint to the next limb (or, with `foot`, at
+-- the middle of the foot); nil for a body without those joints
+local function guardEnd(limb, nextLimb, joint, foot)
+	local here = limb and limb:FindFirstChild(joint .. "RigAttachment")
+	if not here then
+		return nil
+	end
+	if foot then
+		local there = nextLimb and nextLimb:FindFirstChild(joint .. "RigAttachment")
+		return there and math.min(here.Position.Y - there.Position.Y, limb.Size.Y * 0.1)
+	end
+	return math.clamp(here.Position.Y - JOINT_PAST * limb.Size.X, -limb.Size.Y / 2, 0)
+end
 local function attachGear(character, limb, modelName, center, fit, axis, color, skin, minWidth)
 	local own = skin and skin.PaintTint and skin.Id and ArtService.Model(modelName .. "_" .. string.lower(skin.Id))
 	local template = own or ArtService.Model(modelName)
@@ -691,7 +711,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		local a = foot.Size
 		look:ScaleTo(look:GetScale() * a.X * BOOT_OUTER / fitted.X)
 		box, fitted = look:GetBoundingBox()
-		stretch(box, a.X * BOOT_OUTER / fitted.X, a.Y * BOOT_HIGH / fitted.Y, a.Z * BOOT_DEEP / fitted.Z)
+		stretch(box, a.X * BOOT_OUTER / fitted.X, a.Y * BOOT_HIGH * (minWidth.high or 1) / fitted.Y, a.Z * BOOT_DEEP / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		look:PivotTo(foot.CFrame * CFrame.new(0, (fitted.Y - a.Y) / 2, 0) * box:ToObjectSpace(look:GetPivot()))
 		look:SetAttribute("BootFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
@@ -718,11 +738,12 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 		-- (2026-12-15, leg round 1, judge: "a thin band above the shoes") a shin guard reaches this share further down,
 		-- over the top of the shoe
 		local below = minWidth.below or 0
-		stretch(box, a.X * outer / fitted.X, a.Y * (BRACER_LENGTH + below) / fitted.Y, a.Z * outer / fitted.Z)
+		local long = minWidth.low and a.Y / 2 - minWidth.low or a.Y * (BRACER_LENGTH + below)
+		stretch(box, a.X * outer / fitted.X, long / fitted.Y, a.Z * outer / fitted.Z)
 		box, fitted = look:GetBoundingBox()
 		-- (BRACER_FLIP: a model wider at its wrist end turned end over end, wide end at the elbow like a vambrace)
 		local flip = BRACER_FLIP[key] and CFrame.Angles(0, 0, math.pi) or CFrame.new()
-		local dy = below > 0 and -(fitted.Y - a.Y) / 2 or (fitted.Y - a.Y) / 2
+		local dy = (below > 0 or minWidth.low) and -(fitted.Y - a.Y) / 2 or (fitted.Y - a.Y) / 2
 		look:PivotTo(arm.CFrame * CFrame.new(0, dy, 0) * flip * box:ToObjectSpace(look:GetPivot()))
 		-- (for the sets film's checks: the outside over the arm, width and depth, and the length over the arm's)
 		look:SetAttribute("BracerFit", Vector3.new(fitted.X / a.X, fitted.Y / a.Y, fitted.Z / a.Z))
@@ -862,6 +883,7 @@ local function attachGear(character, limb, modelName, center, fit, axis, color, 
 			elseif part.Name == "Body" and skin and skin.PaintTint and not own then
 				part.Color = Color3.new(1, 1, 1):Lerp(skin.PaintTint, 0.65)
 			end
+			part:SetAttribute("Gear", key .. "/" .. part.Name)   -- (for the tests: which model it is from)
 			-- (2026-12-17) boots and amulets keep their own names (cleared with the rest in giveWeapon, found by the tests)
 			part.Name = typeof(minWidth) == "table" and minWidth.name or "HeroWeapon"
 			if turn then
@@ -1094,7 +1116,7 @@ local function giveArmor(player, character)
 				-- (2026-12-25, the 20 cycles: the forearm's guard worn twice read as two boxes, rims standing out) the set's own
 				-- sleeve (art/blender/redo_gear.py sleeve): narrower at the elbow, so the forearm guard's rim closes over it
 				local guard = on and (attachGear(character, arm, "gear_sleeve", arm.CFrame, arm.Size.Y, "Y", rarity.Color,
-					armorSkin, { bracer = true, arm = arm })
+					armorSkin, { bracer = true, arm = arm, low = guardEnd(arm, nil, side .. "Elbow") })
 					or attachGear(character, arm, "gear_bracer", arm.CFrame, arm.Size.Y, "Y", rarity.Color,
 						armorSkin, { bracer = true, arm = arm }))
 				local cloth = on and not guard and SleeveColours[string.lower(armorSkin.Id)]
@@ -1131,19 +1153,23 @@ local function giveArmor(player, character)
 	-- (2026-12-15, Lemp: "do we also have leg plates?") a faction set's armour brings its leg guards: the thigh guard
 	-- (cuisse) round each UpperLeg and the greave round each LowerLeg, fitted and hidden like the bracers
 	-- (art/tripo/legguards.py; measured insides in BracerCentres)
+	local shinGuard = {}   -- (the sides with a shin guard on: their boot is the low one)
 	if armorSkin and armorSkin.PaintTint and armorSkin.Id and rarity then
 		for _, side in { "Left", "Right" } do
 			for _, piece in { { "UpperLeg", "gear_cuisse" }, { "LowerLeg", "gear_greave" } } do
 				local leg = character:FindFirstChild(side .. piece[1])
+				local low = piece[1] == "LowerLeg" and guardEnd(leg, character:FindFirstChild(side .. "Foot"), side .. "Ankle", true)
+					or piece[1] == "UpperLeg" and guardEnd(leg, nil, side .. "Knee") or nil
 				local function wear(model)
 					return attachGear(character, leg, model, leg.CFrame, leg.Size.Y, "Y", rarity.Color, armorSkin,
-						{ bracer = true, arm = leg, below = piece[1] == "LowerLeg" and SHIN_BELOW or THIGH_BELOW,
+						{ bracer = true, arm = leg, low = low, below = piece[1] == "LowerLeg" and SHIN_BELOW or THIGH_BELOW,
 							outer = piece[1] == "LowerLeg" and SHIN_OUTER or THIGH_OUTER })
 				end
 				-- (a set without its own thigh guard yet wears its greave on the thigh too, as its bracer on the upper arm;
 				-- 2026-12-15, Lemp: "can you do something similar within claude models" while Codex is out: a set without
 				-- leg pieces wears its arm guard, already painted all round, on both leg parts)
 				if leg and (wear(piece[2]) or piece[2] == "gear_cuisse" and wear("gear_greave") or wear("gear_bracer")) then
+					shinGuard[side] = shinGuard[side] or piece[1] == "LowerLeg"
 					leg:SetAttribute("ArmourHidden", leg:GetAttribute("ArmourHidden") or leg.Transparency)
 					leg.Transparency = 1
 				end
@@ -1160,8 +1186,11 @@ local function giveArmor(player, character)
 				continue
 			end
 			-- (2026-12-17) the set's own Tripo boot over the foot, the foot hidden; the blocks below for a set without one
-			if foot and attachGear(character, foot, "gear_boot", nil, 1, "Y", bootSkin.Color, bootSkin,
-				{ boot = true, foot = foot, name = "HeroBoot" }) then
+			-- (2026-12-25) under a shin guard its low version, so the shaft doesn't come through the guard
+			if foot and (shinGuard[side] and attachGear(character, foot, "gear_shoe", nil, 1, "Y", bootSkin.Color, bootSkin,
+					{ boot = true, foot = foot, name = "HeroBoot", high = SHOE_HIGH })
+				or attachGear(character, foot, "gear_boot", nil, 1, "Y", bootSkin.Color, bootSkin,
+					{ boot = true, foot = foot, name = "HeroBoot" })) then
 				foot:SetAttribute("ArmourHidden", foot:GetAttribute("ArmourHidden") or foot.Transparency)
 				foot.Transparency = 1
 				continue

@@ -25,7 +25,7 @@ for i, item in enumerate(items):
     pts = [v.co for o in made for v in o.data.vertices]
     lo = Vector([min(q[k] for q in pts) for k in range(3)]); hi = Vector([max(q[k] for q in pts) for k in range(3)])
     size = max(hi - lo); mid = (lo + hi) / 2
-    for r, t in enumerate((Matrix(), Matrix.Rotation(-0.6, 4, "Z"))):
+    for r, t in enumerate([Matrix.Rotation(float(q), 4, "Z") for q in os.environ.get("TURN", "0,-0.6").split(",")]):
         for o in made:
             c = o.copy(); sc.collection.objects.link(c)
             c.matrix_world = Matrix.Translation(((i % cols) * 2.1 + r * 1.0, 0, -(i // cols) * 1.06)) @ Matrix.Scale(0.98 / size, 4) @ t @ Matrix.Translation(-mid)

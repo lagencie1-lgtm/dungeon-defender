@@ -25,6 +25,8 @@ GEMS = {
     "gear_staff_brambleguard": [dict(shape="orb", c=[0.076, 0.017, 5.21], r=[0.285, 0.289, 0.394])],
     "gear_staff_riftkeeper": [dict(shape="orb", c=[0.026, -0.05, 5.26], r=[0.38, 0.385, 0.49])],
     "gear_staff_suncrest": [dict(shape="orb", c=[-0.008, 0, 4.864], r=[0.451, 0.44, 0.669])],
+    "gear_crown_moonstone": [dict(shape=R, near=[0.5, 0.47], flat=1, reach=0.08)], "gear_crown_rimewarden": [dict(shape=D, near=[0.5, 0.3], flat=1)],
+    "gear_hood_brambleguard": [dict(shape=D, near=[0.5, 0.89], flat=1)],
     "gear_tunic": [dict(shape=R)], "gear_tunic_brambleguard": [], "gear_tunic_lanternwood": [dict(shape=R, oval=1)],
 }
 TURNED = """gear_chestplate gear_chestplate_cinderforge gear_cuisse_brambleguard gear_cuisse_cinderforge gear_cuisse_hearthwatch gear_cuisse_moonstone gear_cuisse_riftkeeper gear_cuisse_rimewarden gear_helm gear_helm_cinderforge gear_helm_hearthwatch gear_helm_riftkeeper gear_mail gear_mail_hearthwatch gear_mail_moonstone gear_pack gear_tunic gear_tunic_brambleguard gear_tunic_lanternwood""".split()      # (their straightened or tapered mesh comes first)
@@ -44,6 +46,7 @@ EYE = {"gear_amulet_riftkeeper": [{"rx": 0.115, "rz": 0.165, "own": 1, "dx": 0.0
        "gear_pack": [{"own": 1, "rx": 0.03, "dx": 0.018, "dz": -0.05}],
        "gear_crown": [{"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}, {"grow": 1.12}]}      # (set by eye on art/blender/gem_look.py pictures)
 PAINT = {"gear_helm_cinderforge": "tripo_paint_1024.png", "gear_helm_riftkeeper": "tripo_paint_1024.png", "gear_crown_suncrest": "tripo_paint_1024.png"}
+BALL = ["gear_crown_moonstone", "gear_crown_rimewarden", "gear_hood_brambleguard"]     # (their glow was a loose ball beside the gem: it goes)
 
 
 def jobs(keys):
@@ -62,13 +65,16 @@ def jobs(keys):
             whole = d + "/tripo.fbx"
             paint = d + "/" + PAINT.get(k, "final_paint.png")
             if not os.path.exists(os.path.join(ROOT, paint)): paint = d + "/tripo_paint_1024.png"
+            fit = "../dd-helm-fit/%s/final_paint.png" % d          # (the paint that is live: back repainted in December)
+            if os.path.exists(os.path.join(ROOT, fit)): paint = fit
+            if k in BALL: paint = "art/cycles/%s_paint.png" % k
         turned = "art/cycles/%s.fbx" % k
         kept = "tools/redo/seat/%s_turned.fbx" % k                       # (the turned or tapered mesh before the gem)
         if k in TURNED and not os.path.exists(os.path.join(ROOT, kept)):
             import shutil; shutil.copy(os.path.join(ROOT, turned), os.path.join(ROOT, kept))
         gems = [dict(g, **(fix.get(k, [{}] * 20)[i] if i < len(fix.get(k, [])) else {})) for i, g in enumerate(GEMS[k])]
         out.append(dict(key=k, mesh=os.path.join(ROOT, kept if os.path.exists(os.path.join(ROOT, kept)) else live), live=os.path.join(ROOT, live), whole=os.path.join(ROOT, whole),
-                        paint=os.path.join(ROOT, paint), out=os.path.join(ROOT, "tools", "redo", "seat", k + ".fbx"), gems=gems))
+                        paint=os.path.join(ROOT, paint), out=os.path.join(ROOT, "tools", "redo", "seat", k + ".fbx"), gems=gems, ball=k in BALL))
     return out
 
 

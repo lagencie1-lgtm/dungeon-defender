@@ -119,15 +119,9 @@ def paint_at(tree, me, px, o, d):
     return hit, dist, px[int((v % 1) * (H - 1)), int((u % 1) * (W - 1)), :3]
 
 
-def mend(job):
-    uvs, far, push = whole_uv(job["live"], job["whole"])
-    P = load(job["mesh"])
-    body, glow = P["Body"], P["c_255_255_255"]
-    lo, hi = box(P.values()); size = float((hi - lo).max())
-    isl = islands(glow.data, size)
+def put_back(job, body, glow, uvs, push):
+    """the glow's splinters back into the skin and into the painted body"""
     if len(uvs) != len(glow.data.polygons): raise SystemExit("%s: %d glow faces, live has %d" % (job["key"], len(glow.data.polygons), len(uvs)))
-    gname, gmats = glow.data.name, list(glow.data.materials)
-    # the splinters back into the skin and into the painted body
     if len(push) != len(glow.data.vertices): raise SystemExit("%s: other corners" % job["key"])
     back = [v.co - v.normal * d for v, d in zip(glow.data.vertices, push)]
     for v, q in zip(glow.data.vertices, back): v.co = q
@@ -139,7 +133,19 @@ def mend(job):
     bpy.ops.object.select_all(action="DESELECT")
     glow.select_set(True); body.select_set(True); bpy.context.view_layer.objects.active = body
     bpy.ops.object.join()
+
+
+def mend(job):
+    uvs, far, push = whole_uv(job["live"], job["whole"]) if not job.get("ball") else (None, 0, [0])
+    P = load(job["mesh"])
+    body, glow = P["Body"], P["c_255_255_255"]
+    lo, hi = box(P.values()); size = float((hi - lo).max())
+    isl = islands(glow.data, size)
+    gname, gmats = glow.data.name, list(glow.data.materials)
+    if job.get("ball"): bpy.data.objects.remove(glow)          # (a loose ball beside the painted gem: it goes, nothing to put back)
+    else: put_back(job, body, glow, uvs, push)
     body.name = "Body"
+    for a in list(body.data.color_attributes): body.data.color_attributes.remove(a)      # (the game multiplies them into the paint)
     img = bpy.data.images.load(os.path.abspath(job["paint"])); W, H = img.size
     px = np.empty(W * H * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(H, W, 4)
     me = body.data

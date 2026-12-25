@@ -253,20 +253,27 @@ if trials then
 		local m
 		if t.mesh then
 			m = Instance.new("Model")
-			local p = Instance.new("Part")
-			p.Name = "Body"
-			p.Size = Vector3.new(t.size[1], t.size[2], t.size[3])
-			p.Color = Color3.new(1, 1, 1)
-			p.Material = Enum.Material.SmoothPlastic
-			p.Anchored = true
-			p.Parent = m
-			local mesh = Instance.new("SpecialMesh")
-			mesh.Name = "TrialMesh"
-			mesh.MeshType = Enum.MeshType.FileMesh
-			mesh.MeshId = t.mesh
-			mesh.TextureId = t.texture
-			mesh:SetAttribute("Raw", p.Size)
-			mesh.Parent = p
+			local function piece(name, id, size, at, paint)
+				local p = Instance.new("Part")
+				p.Name = name
+				p.Size = Vector3.new(size[1], size[2], size[3])
+				p.Color = Color3.new(1, 1, 1)
+				p.Material = Enum.Material.SmoothPlastic
+				p.Anchored = true
+				p.CFrame = CFrame.new(Vector3.new(at and at[1] or 0, at and at[2] or 0, at and at[3] or 0))
+				p.Parent = m
+				local mesh = Instance.new("SpecialMesh")
+				mesh.Name = "TrialMesh"
+				mesh.MeshType = Enum.MeshType.FileMesh
+				mesh.MeshId = id
+				mesh.TextureId = paint
+				mesh:SetAttribute("Raw", p.Size)
+				mesh.Parent = p
+			end
+			piece("Body", t.mesh, t.size, t.at, t.texture)
+			if t.glow then   -- (the glowing part is a part of its own, as in an uploaded model)
+				piece("c_255_255_255", t.glow, t.glowsize, t.glowat, "")
+			end
 		else
 			m = live(t.like):Clone()
 			for _, p in m:GetDescendants() do
@@ -383,6 +390,18 @@ if string.find(parts, "sets") then
 			local h = player.Character:FindFirstChild(side .. "Hand")
 			local g = h and h:FindFirstChild(side .. "GripAttachment")
 			log("HAND", side, h and h.Size, g and g.Position, h and h:IsA("MeshPart") and h.MeshId)
+		end
+		-- (every worn piece and body part where it really sits, for art/blender/dress.py: the hero put together in Blender)
+		local root = player.Character:FindFirstChild("HumanoidRootPart")
+		for _, p in player.Character:GetDescendants() do
+			if root and p:IsA("BasePart") and p.Transparency < 1 or root and p:IsA("BasePart") and p:GetAttribute("ArmourHidden") then
+				local r = root.CFrame:ToObjectSpace(p.CFrame)
+				local n = {}
+				for i, v in { p.Size.X, p.Size.Y, p.Size.Z, r:GetComponents() } do
+					n[i] = string.format("%.4f", v)
+				end
+				log("WORN", id, p:GetAttribute("Gear") or p.Name, table.concat(n, " "))
+			end
 		end
 		local mid = at + Vector3.new(0, 2.9, 0)
 		view(id, "wornfront", mid + Vector3.new(-3.2, 1.6, -7.4), mid, 45)

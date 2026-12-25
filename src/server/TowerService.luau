@@ -437,7 +437,7 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_catapult_l3", Height = 8.58, Mark = Vector3.new(-5.64, -0.20, 0.67), Muzzle = Vector3.new(-3.62, 8.14, 0.04) },   -- (the trebuchet's sling cup, out to the side)
 	},
 	VenomBloom = {
-		{ Name = "tower_bloom_l1", Height = 6.50, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 5.07, -1.17) },
+		{ Name = "tower_bloom_l1", Height = 6.50, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.00, 5.10, -1.80), Yaw = 180 },   -- (2026-12-25: this model's flower looks backwards, levels 2 and 3 look to the front)
 		{ Name = "tower_bloom_l2", Height = 8.45, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.48, 7.67, -1.04) },
 		{ Name = "tower_bloom_l3", Height = 11.05, Mark = Vector3.new(-4.44, -0.20, 0.53), Muzzle = Vector3.new(0.78, 10.27, 0.13) },   -- (the open middle bulb)
 	},
@@ -594,7 +594,7 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	local entry = levelEntry(towerType, level, branch)
 	local yaw = entry and ((entry.Yaw or 0) + (name ~= entry.Name and entry.SkinYaw or 0)) or 0
 	local turn = at.Rotation * CFrame.Angles(0, math.rad(yaw), 0)
-	if Config.Towers[towerType].OnPath then
+	if Config.Towers[towerType].OnPath or yaw ~= 0 then
 		local pivot = look:GetPivot()
 		look:PivotTo(CFrame.new(pivot.Position) * turn * pivot.Rotation)
 	end

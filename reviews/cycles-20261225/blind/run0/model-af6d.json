@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The two flags overlap in the side views, leaving a prominent bare-looking front pole.",
+     "The drumsticks merge into a single shape in the side views.",
+     "At phone size the drum body blends into the wooden supports."
+    ],
+    "faults_B": [
+     "The two flags overlap in the side views, leaving a prominent bare-looking front pole.",
+     "The drumsticks merge into a single shape in the side views.",
+     "The gold bands and orange drum shell have little tonal separation."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong drum silhouette and convincing construction. B separates the drum from the frame more clearly, while A separates the metal bands from the shell better."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The pale stones on the left-facing side of the head have broad, washed-out patches.",
+     "The centre of the back of the head is a large, softly shaded orange patch with little surface definition.",
+     "At phone size the face and chest crystal are difficult to distinguish."
+    ],
+    "faults_B": [
+     "The forehead stones, fingers and body are very similar in colour, especially from the back.",
+     "At phone size the eyes and chest crystal disappear into the orange body."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more deliberate painted facets and more consistent shading around the head and back. A has stronger separation between the pale stones and the body. Both lose much of their character at gameplay size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The broad cream side panels have soft, indistinct grey shading.",
+     "The lower ends of the gold edging look uneven in the open-side view."
+    ],
+    "faults_B": [
+     "Large sections of the shell are missing in both side views, exposing a dark red interior.",
+     "Thin torn strips and isolated fragments hang below the rim and project from the sides.",
+     "The cream surface has abrupt angular patches, a glaring white spot and a distorted gold border."
+    ],
+    "A": 8,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded armour shell, continuous trim and a legible star emblem. B is visibly fragmented from several angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The near vertical gold border in the second view spreads into a wide, irregular smear.",
+     "The rear straps and buckle details are noticeably soft, particularly around the lower buckle.",
+     "A small white sliver protrudes from the upper left edge in the fourth view."
+    ],
+    "faults_B": [
+     "The near vertical gold border in the second view spreads into a wide, irregular smear.",
+     "The lower rear buckle and surrounding stitching look blurred.",
+     "A bright white spot protrudes from the upper left edge in the fourth view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable flame emblem and attractive leather detailing, but the same stretched side border and soft rear paint keep them below the strongest mobile-game assets."
+   }
+  ]
+ }
+}

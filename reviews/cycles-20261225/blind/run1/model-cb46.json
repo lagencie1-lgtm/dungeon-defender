@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both armholes have ragged, broken-looking shoulder edges with thin dangling fragments.",
+     "The chain links around the lower hem merge into irregular, swollen loops.",
+     "The front medallion has a cloudy, indistinct centre."
+    ],
+    "faults_B": [
+     "Both armholes have jagged gaps and dangling slivers beneath the shoulder plates.",
+     "The lower chain links are uneven and fused together in places.",
+     "The front medallion looks like a blank, flat disc."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both read well as blue-trimmed mail, but the damaged-looking armholes and lumpy links remain equally conspicuous."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The pearl has angular, broken-looking white reflections across its face.",
+     "The yellow-green foliage beneath the pearl merges into a blurry clump in the side views.",
+     "The thin thorny vine becomes difficult to distinguish from the wooden shaft."
+    ],
+    "faults_B": [
+     "The orb is almost solid white, with washed-out facets and little visible depth.",
+     "In both side views the orb forms a stark white patch behind the branches.",
+     "The foliage immediately below the orb is lumpy and indistinct."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's pearl retains rounded shading and sits convincingly inside the wooden crown. B's blown-out orb loses its material and volume."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The crystal facets have cloudy, grey-purple shading that obscures their edges.",
+     "The snowflakes on the front and side panels are faint and unevenly defined.",
+     "The gold ornamentation blends into the crystal and pale rim, especially at phone size."
+    ],
+    "faults_B": [
+     "The front crystal has a broad plain face compared with the elaborately painted sides.",
+     "The small yellow-green plants around the base form busy, irregular patches.",
+     "The snowflake on the side panel is thin and indistinct."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner crystal facets, distinct gold edging and much stronger separation between the crown and pedestal. Those forms remain readable beside the hero."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rightmost side has a broad muddy patch with little defined fabric detail.",
+     "The green growth along the left side seam and collar looks smeared and knobbly.",
+     "The fabric inside the opening ends above a visible green gap at the bottom."
+    ],
+    "faults_B": [
+     "The rightmost side has broad blurry brown-green shading.",
+     "The foliage along the side seam and collar merges into indistinct lumps.",
+     "A green gap is visible between the inner fabric and the lower front rim."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable hood silhouette and attractive gold framing. The brighter gemstone in A makes little difference to the shared fabric and collar flaws."
+   }
+  ]
+ }
+}

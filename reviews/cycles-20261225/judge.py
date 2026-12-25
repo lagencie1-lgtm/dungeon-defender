@@ -81,16 +81,24 @@ def pictures(old, new):
     os.makedirs(os.path.join(OUT, "pairs"), exist_ok=True)
     old = os.path.join(GAL, old)
     key = json.load(open(KEY)) if os.path.exists(KEY) else {}
-    todo, seen = [], set()
+    import cards
+    todo, seen, PIECES = [], set(), set(cards.pieces())
     for new in [os.path.join(GAL, t) for t in new.split(",") if t != "-"]:      # (the newest take first)
         for f in sorted(os.listdir(new)):
             n = f[:-4]
-            if n in seen or not n.endswith(("-sides", "-wornfront")):
+            if not n.endswith(("-sides", "-wornfront")):
+                continue
+            real = n.endswith("-sides") and not n.startswith("new_")
+            if real:                                     # (a take of the uploaded pieces: they stand there under their own names)
+                if not os.path.exists(os.path.join(new, "uploaded.txt")) or n[:-6] not in PIECES:
+                    continue
+                n = "new_" + n
+            if n in seen:
                 continue
             seen.add(n)
             if n.startswith("new_") and n.endswith("-sides"):
                 k = n[4:-6]
-                todo.append((k, "model", row_of(old, k), row_of(new, "new_" + k)))
+                todo.append((k, "model", row_of(old, k), row_of(new, k if real else "new_" + k)))
             elif n.endswith("-wornfront"):
                 k = n[:-10]
                 todo.append(("worn " + k, "worn", worn(old, k), worn(new, k)))

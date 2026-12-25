@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The helmet is missing much of its side, leaving a huge opening beneath the crest.",
+     "Both shoulder plates are jagged, dark, overlapping slabs with broken gold edging.",
+     "The shin guards have uneven, broken-looking upper rims and mismatched front emblems."
+    ],
+    "faults_B": [
+     "The gold trim around the helmet visor is uneven and slightly jagged.",
+     "The sword guard has soft, indistinct painted facets compared with the armour.",
+     "The upper edges of the shin guards sit at noticeably different angles."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a complete helmet, rounded layered shoulders and coherent leg armour. Its red and gold silhouette reads immediately as a knight from every angle. A has conspicuous missing and distorted armour."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The sword guard has a blurry, bulbous gold end with indistinct horizontal streaks.",
+     "The rear forearm guards have large, nearly featureless brown panels.",
+     "The hood, torso and leg armour blend together into a predominantly orange-gold mass."
+    ],
+    "faults_B": [
+     "Both shoulders have dark, jagged plates sticking out at different heights, with large gaps around the upper arms.",
+     "Dark fragments protrude beside the hood and across the upper back.",
+     "The bright lanterns on the arms and thighs have blown-out centres that obscure their painted detail."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has clean, substantial shoulder armour that connects naturally to the arms and preserves a strong silhouette from behind. B's fragmented shoulders make the set look visibly incomplete, even at phone size."
+   }
+  ]
+ }
+}

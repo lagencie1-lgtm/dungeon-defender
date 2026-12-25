@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The raised fingers merge into a cluster of rocks in the side views.",
+     "The chest glow and surrounding orange stones lose their separation at phone size."
+    ],
+    "faults_B": [
+     "The pale highlights on the side of the head and forearm wash out the stone facets.",
+     "The raised fingers merge into a cluster of rocks in the side views.",
+     "The chest glow is difficult to distinguish at phone size."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have an appealing face and a readable chunky silhouette. A retains slightly more painted detail in the brightest stones and a more distinct glowing core."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front diamond becomes a featureless white patch in both side views.",
+     "The lower front rim has a slightly uneven, wavy contour."
+    ],
+    "faults_B": [
+     "The back is a broad, blurry reddish patch with almost none of the front's painted facets.",
+     "The side panels have smeared shading and abrupt vertical transitions beside the copper strips.",
+     "The front diamond has an irregular cloudy shape with thin white fragments visible in profile."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A carries crisp facets, glowing fissures and convincing material separation around the entire bracer. B loses much of that definition beyond the front."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front chain links look jagged and fused together in several places.",
+     "Both side views have broad dark blue patches that obscure the upper trim and side armour.",
+     "The front circular emblem is washed out and has a visible vertical division."
+    ],
+    "faults_B": [
+     "The rightmost view has a dark triangular break across the lower blue crystal panel.",
+     "The chain links have dirty dark edging and several crowded, indistinct intersections.",
+     "The upper turquoise side panels have thin dark seams along their borders."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the icy panels, silver framing and belt much more consistently around the sides. Its chain mail also reads more convincingly, although the surface still has conspicuous blemishes."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The face, hair and sword are washed out to nearly the same cream colour.",
+     "The back of the cape has broad, softly shaded areas with little definition between folds.",
+     "The boots and pale stone beneath them blend together."
+    ],
+    "faults_B": [
+     "The brightest yellow-green streaks on the cape are harsh against the deep green folds.",
+     "The hair forms a crowded mass of small, lumpy curls in the side view."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has stronger sculptural definition, much clearer cape folds and better separation between the figure, sword and pedestal. The heroic pose remains legible from every angle."
+   }
+  ]
+ }
+}

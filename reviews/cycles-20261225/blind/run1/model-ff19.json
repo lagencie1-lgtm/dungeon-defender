@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The purple chest, legs and tail blend together, particularly from behind.",
+     "The rear feet are indistinct beneath the tail in the back view.",
+     "At phone size the face and body collapse into a small purple clump."
+    ],
+    "faults_B": [
+     "Large pale highlights wash out the scales across the lower back and tail.",
+     "The rear feet are indistinct beneath the tail in the back view.",
+     "At phone size the facial features are almost lost."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The lighter chest, wing edges and tail give B better separation between body parts, although the back is excessively bright."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white centre of the blade is broken into uneven rectangular blocks on both broad faces.",
+     "Bright white strips protrude beyond the blade in both narrow views.",
+     "The white blocks interrupt the thorny vine and the gold detail above the guard."
+    ],
+    "faults_B": [
+     "The centre of the blade is a featureless, glaring white strip.",
+     "The moss clumps have blurry, indistinct edges, especially near the guard."
+    ],
+    "A": 4,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a continuous, deliberately shaped blade centre and much cleaner side profiles. A's conspicuous white fragments make the blade look broken."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The string is an unusually bright, thick white line against the painted wood.",
+     "The lower gold tip looks twisted and uneven in the rightmost view."
+    ],
+    "faults_B": [
+     "The upper and lower tips are noticeably offset, leaving the string slanted in both broad views.",
+     "The string changes abruptly from bright white to thin, patchy brown near both ends.",
+     "The lower limb looks pinched and crooked near its gold cap in the second view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more balanced bow silhouette and a consistent string running cleanly between the tips. B looks skewed even at a glance."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Two separate parallel strings are visible in both broad views.",
+     "The extra white string meets the upper limb away from the gold tip.",
+     "The rightmost view has a broad, nearly featureless orange surface along the lower limb."
+    ],
+    "faults_B": [
+     "The string is stark white and flat against the shaded gold and ivory.",
+     "The rightmost view has a broad, nearly featureless orange surface along the lower limb."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has one clean string aligned with the tips. A's doubled, offset strings are an obvious construction fault on an otherwise appealing bow."
+   }
+  ]
+ }
+}

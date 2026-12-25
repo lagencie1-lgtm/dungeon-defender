@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade has a blunt, split-looking tip in both side views.",
+     "The gold guard looks lumpy and loses its sculpted definition from the sides.",
+     "The leather wrapping becomes indistinct on the sides of the grip."
+    ],
+    "faults_B": [
+     "The blade has a blunt, split-looking tip in both side views.",
+     "The central blade groove is blown out to nearly solid white on the front and back.",
+     "The gold guard looks lumpy and loses its sculpted definition from the sides."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains slightly more shading inside the blade groove. Both have an immediately readable silhouette and an appealing lantern detail."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front diamond has a featureless white centre.",
+     "The moss along the upper front rim and lower corners looks fuzzy.",
+     "The thin vine markings on the side panels are faint and uneven."
+    ],
+    "faults_B": [
+     "Both side panels have broad, blurry olive streaks with little defined surface detail.",
+     "The gold rims have uneven, dented-looking edges, especially along the bottom.",
+     "The front leaf, surrounding vine and moss blend into the similarly coloured background."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much stronger separation between the gold trim, green leather and red thorns. The painted side vines give it a more finished appearance from every angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The sleeve on the right of the front view is largely missing, with detached-looking scraps beneath the shoulder.",
+     "Both side views expose enormous irregular holes with ragged, threadlike edges beneath the shoulder plates.",
+     "The chest medallion is a solid white disc with no readable emblem."
+    ],
+    "faults_B": [
+     "The sleeve on the right of the front view is largely missing, leaving an abruptly cut shoulder.",
+     "Both side views expose large holes through the torso with thin, broken-looking strips around the arm openings.",
+     "The chest flame has harsh white patches that obscure its lower contours."
+    ],
+    "A": 3,
+    "B": 4,
+    "better": "B",
+    "clearly": true,
+    "why": "B restores a recognisable flame inside the chest medallion and has a slightly cleaner front silhouette. The severe missing sections under the shoulders compromise both versions."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright white faceted lump sits off-centre on the blade just above the guard.",
+     "The white lump protrudes conspicuously from one face in both side views and is absent from the back.",
+     "The rear edge view of the blade has a broad, smeared pink-brown streak."
+    ],
+    "faults_B": [
+     "The central guard ornament is a flat, glaring white polygon on both faces.",
+     "White protrusions stick out from both sides of the guard in the edge views.",
+     "The rear edge view of the blade has a broad, smeared pink-brown streak."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the ornament consistently at the centre of the guard, preserving the curved blade silhouette. A's isolated white lump looks misplaced. The harsh white finish remains distracting in B."
+   }
+  ]
+ }
+}

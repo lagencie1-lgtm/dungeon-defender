@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The sword guard is a bulky, irregular cluster of brown and gold shapes with blurry edges.",
+     "The hood has a broad, muddy olive patch on its side with little definition.",
+     "The rear shoulder plates have uneven projecting edges and small green slivers between the gold bands."
+    ],
+    "faults_B": [
+     "Both shoulder plates turn almost black across the front and have angular, crumpled-looking surfaces.",
+     "The outer forearm is a large, flat olive panel with streaky paint and almost no detail.",
+     "The boot tops flare unevenly away from the legs, particularly on the right of the feet close-up."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially cleaner, more rounded shoulders and stronger separation between the armour layers. Its leaf and vine decoration remains distinct around the sides and back. B's dark, distorted shoulders dominate the silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The knee plates have jagged missing-looking sections that expose brown patches, especially on the left of the feet close-up.",
+     "The shoulder plates have uneven, angular lower edges and dark gaps beside the neck.",
+     "The glowing sun emblems lose their internal detail to bright white spots across the chest, arms and thighs."
+    ],
+    "faults_B": [
+     "The side of the lower leg has broken-looking white plate edges and exposed brown sections above the boot.",
+     "The white upper-arm bands have small brown flecks and uneven gold edges below the shoulders.",
+     "The sword guard has a soft, swollen orange shape with indistinct painted details."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more coherent rounded shoulder plates, cleaner knee armour and more legible sun emblems. The leather straps and buckles also give the legs a more convincing finish from behind. A's fragmented knees and blown-out highlights make it look less finished."
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bowstring is stark white and visibly jagged along its length.",
+     "The lower limb looks pinched and lumpy in the second view."
+    ],
+    "faults_B": [
+     "Two distinct parallel strings run between the tips in the first and third views.",
+     "The thick white string obscures the grip and limb details in the fourth view.",
+     "The lower limb looks pinched and lumpy in the second view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean, immediately recognizable bow silhouette. B's doubled string looks like an obvious assembly error."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper central front jewel is washed out almost completely white.",
+     "The pale pink trim blends into the body, especially across both side views.",
+     "The rear purple panels have abrupt rectangular white highlights."
+    ],
+    "faults_B": [
+     "The upper central front jewel is a featureless bright white disc.",
+     "The side plates have uneven, wavy lower edges.",
+     "The rear right panel has a conspicuous bright zigzag streak."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the pale armour bands, purple body and gemstones more convincingly at small size. The blown-out front jewel still hurts its finish."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The sleeve on the right of the front view is largely missing, leaving disconnected brown fragments.",
+     "The fourth view exposes a huge open side beneath the shoulder plate, with thin ragged strands hanging down.",
+     "The chest medallion has a harsh white flame with broken-looking edges."
+    ],
+    "faults_B": [
+     "The sleeve on the right of the front view is largely missing, with loose fragments beside the torso.",
+     "Both side views expose large gaps and ragged strips beneath the shoulder plates.",
+     "The chest medallion is blown out into a solid white disc that obliterates its emblem."
+    ],
+    "A": 4,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "Both versions have severely broken sleeve geometry. A retains a recognizable flame emblem and has slightly less distracting debris around the shoulders."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The pink banners lose contrast against the pink masonry at phone size.",
+     "The overlapping crossbow arms, strings and bolts form a crowded cluster in the front view."
+    ],
+    "faults_B": [
+     "The overlapping crossbow arms and bolts are difficult to distinguish individually from the front.",
+     "The dark wooden platform blends into the lower crossbow supports at phone size."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have strong silhouettes and detailed masonry from every angle. B's darker banners, gold fittings and cream stone preserve the tower's separate features more effectively in the gameplay view."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The right side has a jagged white seam running across the belt and down to the hem.",
+     "The armholes have uneven, dark hanging flaps and ragged edges.",
+     "The cloth beneath the chest medallion looks crumpled and smeared."
+    ],
+    "faults_B": [
+     "A bright broken seam crosses the right side of the belt and continues down the skirt.",
+     "The dark lower edges of both armholes protrude unevenly.",
+     "The front waist has muddy, indistinct folds around the belt."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have attractive leaf ornamentation and a readable tunic silhouette, but share conspicuous side seams and malformed armholes."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The bright blade inset ends in a conspicuous flat horizontal cutoff near the tip.",
+     "The blade looks unusually thick and blunt from both sides.",
+     "The side faces of the blade have streaky, indistinct patches of paint."
+    ],
+    "faults_B": [
+     "The blade centre is blown out to featureless white with jagged edges near the tip.",
+     "A thin bright streak runs along the blade in the rightmost view.",
+     "The thick side faces have smeared, uneven metal shading."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more depth around the luminous inset. B's larger white patch overwhelms the painted blade and looks rough at the tip."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The face and hair merge into soft, lumpy shapes in profile.",
+     "The cape has abrupt, streaky yellow-green highlights across its side folds.",
+     "The sword has a chunky, unevenly bevelled tip."
+    ],
+    "faults_B": [
+     "The pale face, hair and armour lose much of their definition in the bright lighting.",
+     "The back of the cape is a broad, nearly flat lime-green surface with little painted detail.",
+     "The stone pedestal has soft, indistinct edges and very little surface detail."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially stronger sculptural definition, richer cape folds and more convincing painted stone. The raised sword and heroic pose remain clear at small size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The overlapping spiked balls in the scoop merge into a busy dark cluster at phone size.",
+     "The balls at the front obscure much of the stone foundation.",
+     "The rear of the scoop has softer, less distinct wood grain than the barrel."
+    ],
+    "faults_B": [
+     "The green ammunition blends into its leafy wrapping and the surrounding vines.",
+     "The balls at the base resemble foliage more than distinct projectiles at phone size.",
+     "The gold barrel bands have broad washed-out patches with faint rivet detail."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's contrasting spike tips, darker barrel and more defined metal bands make the ammunition and launcher easier to distinguish. B's green projectiles get lost among the leaves."
+   }
+  ]
+ }
+}

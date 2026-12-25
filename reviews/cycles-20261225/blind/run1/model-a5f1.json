@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The broad gold surface has blurry, streaky shading, especially across the front and back.",
+     "The lower brown rim is uneven and pinched at the corners.",
+     "The small rectangular ornament on the side has soft, indistinct edges."
+    ],
+    "faults_B": [
+     "The gold outer shell is largely missing, exposing dark brown interior surfaces.",
+     "The curved upper plate floats above the main body in the fourth view, with a detached sliver above it.",
+     "The front and back collapse into jagged vertical sheets with large gaps and razor-thin edges."
+    ],
+    "A": 7,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent rounded armour silhouette from every angle. B is visibly fragmented and barely recognizable as equipment."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The cream toe has broad, angular patches of shading that make its rounded surface look dented.",
+     "The gold sun rays are uneven and their edges blend into the cream panel.",
+     "The rear rectangular panel has blurry, uneven brown shading around its border."
+    ],
+    "faults_B": [
+     "The sun centre in the fourth view has a conspicuous angular white patch, also visible protruding at the right edge of the front view.",
+     "The cream toe has broad, angular patches of shading that make its rounded surface look dented.",
+     "The rear rectangular panel has blurry, uneven brown shading around its border."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have essentially identical, readable boot silhouettes. A has a cleaner sun ornament without the distracting white patch."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade's central white strip is blown out, losing surface detail along almost its entire length.",
+     "The blade faces have broad, cloudy pink and grey patches, particularly below the pointed tip.",
+     "The gold guard and pommel look angular and uneven in the narrow side views."
+    ],
+    "faults_B": [
+     "A bright white rectangular block covers the upper sun ray immediately above the guard on both broad faces.",
+     "White strips stick out from both sides of the blade above the guard in the narrow views.",
+     "The central white strip ends abruptly in a flat horizontal edge beneath the pointed arch."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the sun motif and has a continuous luminous blade inset. B has conspicuous rectangular intrusions that break the ornament and blade silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The fur along the back of the head and neck has several thin, jagged spikes.",
+     "In the second view, the near ear obscures much of the face and the overlapping forehead tufts look crowded.",
+     "At phone size, the facial features largely disappear into the orange head."
+    ],
+    "faults_B": [
+     "The back of the head has a broad, smeared orange patch with a pale vertical streak and very little distinct fur detail.",
+     "The hindquarters and rear ear surfaces have large, washed-out highlights that flatten their forms.",
+     "The cream-to-orange transition on the tail has abrupt, chunky edges in the side and rear views."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A carries deliberate painted fur, richer shadow separation and a convincing sense of volume around the entire fox. B retains the appealing face but loses considerable detail on the sides and back. Both remain recognizable at phone size."
+   }
+  ]
+ }
+}

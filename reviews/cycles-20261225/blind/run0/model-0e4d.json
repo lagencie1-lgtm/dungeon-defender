@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Above the front door, a blank stone arch sits awkwardly beside the paired windows.",
+     "The rear lower stone courses have broad, blurry patches with little individual brick definition.",
+     "The lantern railing has uneven, chunky gold joints."
+    ],
+    "faults_B": [
+     "The roof, lantern frame, stonework and foundation share an overpowering orange wash.",
+     "The roof has lost its distinct ribs and looks like a plain rounded cap.",
+     "The barrels' hoops blend into the wood, and the rear masonry has very little painted detail."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a distinctive dark dome, luminous lantern, convincing stonework and clearly separated materials. The lighthouse reads much more strongly at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white side plates end in thin, abrupt edges with an awkward angular gap at the gold band.",
+     "The central white jewel is almost completely blown out.",
+     "The upper gold rim has a slightly ragged dark edge, especially on the rear view."
+    ],
+    "faults_B": [
+     "The rear leather has large blurry brown patches with little surface definition.",
+     "The gold rims and buckles have visibly angular, uneven edges.",
+     "The white side plates have blocky grey shading and an abrupt notch at the middle band."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has more deliberate leather brushwork, sharper strap edges and better-defined metal highlights. Both retain essentially the same readable silhouette."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The inside of the opening has conspicuous pale triangular spikes and thin vertical streaks.",
+     "The sides and back have stretched, uneven blue-grey patches, particularly below the upper rim.",
+     "The bottom rim is wavy and uneven across the rear."
+    ],
+    "faults_B": [
+     "The dark interior has sharp triangular slivers and thin bright diagonal lines.",
+     "The front snowflake nearly disappears against the pale panel.",
+     "The painted frost branches become faint and blurry along the sides."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate decoration across the sides and back, richer blue shading and better-defined icy facets. A has a clearer front snowflake but looks unfinished from the other angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The large cap has a dark, smudged red patch on the right-side view.",
+     "Several cream spots have conspicuously faceted, uneven outlines.",
+     "The moss and roots merge into indistinct lumps beneath the smaller mushrooms."
+    ],
+    "faults_B": [
+     "A large yellow-orange blotch on the left-side cap obscures the cream spots.",
+     "The opposite side of the cap has a conspicuous muddy purple-red smear.",
+     "The smaller mushroom caps have patchy pink and yellow highlights that obscure their rounded forms."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the iconic spotted mushroom silhouette and separates the red cap, cream spots and green moss cleanly. B's uneven painted highlights compete with the spots and weaken the forms from both sides."
+   }
+  ]
+ }
+}

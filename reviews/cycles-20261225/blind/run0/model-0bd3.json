@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The pivot has a flat, glaring white centre on both faces.",
+     "White polygonal pieces protrude beyond both sides of the pivot in profile.",
+     "The outer jaw surfaces have patchy, smeared brown and pink shading."
+    ],
+    "faults_B": [
+     "A bright white blob sits off-centre inside the wrench opening and peeks through the opposite side.",
+     "The outer jaw surfaces have patchy, smeared brown and pink shading.",
+     "The red wrapping loses its distinct overlapping bands in side view."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A's white detail at least sits symmetrically within the pivot from the front and back. B has a convincing metal pivot but an obviously misplaced white spot inside the jaws."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lantern nearly disappears behind the wooden post in the rear three-quarter view.",
+     "The narrow end of the wooden arm blends into the hanging ring in side view.",
+     "At phone size the structure reads as an ordinary garden lantern with no obvious defensive function."
+    ],
+    "faults_B": [
+     "The wooden arm is almost entirely gold and blends into the metal fittings.",
+     "The post has broad, indistinct orange-brown patches with little visible wood grain, especially around the back.",
+     "At phone size the structure reads as an ordinary garden lantern with no obvious defensive function."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate wood grain, clearer separation between timber and metal, and richer shading around the fittings. Both retain a readable glowing lantern at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The roots extend into long, flat triangular spikes with conspicuously straight edges on every side.",
+     "The canopy consists of visibly separate flattened lumps with dark horizontal gaps between tiers.",
+     "The lower foliage has muddy blue-green patches and abrupt edges beneath the painted leaves."
+    ],
+    "faults_B": [
+     "The uppermost leaves merge into a large bright yellow patch in several views.",
+     "The mossy clumps around the trunk form a conspicuously regular ring.",
+     "The lower canopy has a few dark creases where the rounded foliage masses meet."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner root silhouette and a fuller, more cohesive canopy with distinctly painted leaf clusters. A's pointed ground-level spikes and separated foliage tiers are conspicuous from every angle."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The tall central crest has a broad, nearly featureless blue back face.",
+     "The pale upper crest and silver rim lose surface definition in the brightest highlights.",
+     "The small snowflake motifs have very little contrast against the silver band."
+    ],
+    "faults_B": [
+     "A solid white ball obscures the front diamond and protrudes conspicuously beyond the crown in both side views.",
+     "The tall central crest has a broad, nearly featureless blue back face.",
+     "The small snowflake motifs fade into the silver band."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves the central diamond and a clean crown silhouette from every angle. B's protruding white ball obscures the focal ornament and breaks the side profile."
+   }
+  ]
+ }
+}

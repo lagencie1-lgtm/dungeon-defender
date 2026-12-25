@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The shoulder armour spreads into thin, uneven shelves with exposed chain links and overlapping plates at the back.",
+     "The oversized blue boot cuffs sit unevenly around the shins, with conspicuous gaps visible from the side.",
+     "The backs of the forearm guards have blurry, blocky blue shading and much less detail than the fronts."
+    ],
+    "faults_B": [
+     "The chain links on the torso are disproportionately large beside the fine mail under the shoulder plates.",
+     "The shin guards have crowded, uneven overlapping straps and chain links, especially from the side.",
+     "The small shoulder crystals blend into the pale blue shoulder domes at phone size."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner shoulder silhouette, more coherent armour coverage and better-painted forearms. Its ice theme reads immediately from several angles."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Small pointed pieces visibly float above the shoulders, particularly in the side and rear views.",
+     "The shoulder plates form uneven, flattened stacks with rough brown-grey surfaces exposed across the top and back.",
+     "Jagged black gaps run beneath the thigh plates and above the knee guards."
+    ],
+    "faults_B": [
+     "The shoulder domes are oversized and almost swallow the upper arms in the front view.",
+     "Dark, jagged gaps remain between the segmented thigh plates and knee guards.",
+     "The chainmail around the ankles becomes tangled and uneven where it meets the silver toe plates."
+    ],
+    "A": 4,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has solid, recognisable shoulder armour with a clear crescent emblem and consistent painted surfaces around the body. A's floating pieces and collapsed-looking shoulders substantially weaken its silhouette."
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chainmail around the waist has thick, blurry, unevenly sized links, especially at the sides.",
+     "The orange boot toes have broad, smeared highlights and angular lower edges.",
+     "The sword guard has a lumpy, indistinct shape where the gold pieces meet the blade."
+    ],
+    "faults_B": [
+     "A large section of the helmet is missing at the side, leaving the head exposed from the temple to the neck.",
+     "Both shoulder plates are dark, flattened and jagged, with broken-looking patches of gold trim.",
+     "The boot cuffs overlap the shin plates unevenly, cutting through the front decoration and leaving dark gaps."
+    ],
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a complete helmet, rounded layered shoulders and a strong red-and-gold knight silhouette. B has conspicuous missing and overlapping armour that is visible even at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The helmet faces sharply away from the torso in the front view, hiding most of the visor.",
+     "The small crystals along the shoulder rims are crowded and uneven, with several appearing as tiny purple stubs.",
+     "The sword guard has soft, indistinct silver facets that merge into the blade."
+    ],
+    "faults_B": [
+     "The shoulder crystals merge into irregular purple lumps, particularly in the side view.",
+     "The helmet's rear surface is a broad, nearly featureless pink-grey patch with little painted definition.",
+     "The bright white chest and thigh gems lose their internal detail, especially in the front view."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has cleaner shoulder layers, more distinct crystal shapes and stronger separation between purple armour and silver trim. B has a more immediately readable frontal visor, but its softer, paler surfaces obscure much of the armour detail at phone size."
+   }
+  ]
+ }
+}

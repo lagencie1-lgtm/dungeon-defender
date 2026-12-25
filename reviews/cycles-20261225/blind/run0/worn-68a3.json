@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The sword guard has a lumpy, indistinct shape and blurry orange paint in both hand close-ups.",
+     "The overlapping knee and shin plates become a jumble of narrow dark bands around the ankles.",
+     "The chest medallion has a muddy orange centre with thin lines crossing its face."
+    ],
+    "faults_B": [
+     "A large black gap is visible between the shoulder plate and upper arm in the side view.",
+     "The back of the helmet and shoulder plates have broad, blurry orange patches that lose the dark metal detailing visible from the front.",
+     "The side of the shin has a conspicuous rectangular patch of smeared dark red paint below the bright knee band."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a stronger, more coherent armoured silhouette and carries the dark volcanic metal, glowing cracks and gold edging around the entire body. B loses much of that definition from the side and back, with a particularly distracting shoulder gap."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The shoulder plates look almost black from the front, with irregular, flattened forms and barely visible decoration.",
+     "The outer forearm is a broad, blurry olive rectangle in the side view, despite the detailed leaf decoration on the front.",
+     "The sword guard has uneven, indistinct brown and gold shapes with smeared paint around the blade base."
+    ],
+    "faults_B": [
+     "The shoulder plates are disproportionately bulky, crowding the hood and obscuring much of the upper arms.",
+     "The sword guard has blurry, blocky brown and gold forms around the blade base.",
+     "The dense overlapping vines, straps and gold leaves make the backs of the knees difficult to distinguish."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has clearly defined layered shoulder armour and consistent leaf detailing around the forearms and boots. Its stronger separation of green, gold and brown makes the woodland armour much easier to recognise at phone size."
+   }
+  ]
+ }
+}

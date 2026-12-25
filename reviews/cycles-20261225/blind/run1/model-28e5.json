@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The green ammunition in the upper bowl blends into a yellow-green lump, especially from the side.",
+     "The vines and ammunition around the base are almost identical in colour and brightness.",
+     "The wooden barrel and metal bands have soft, indistinct surface detail."
+    ],
+    "faults_B": [
+     "The ammunition clustered against the front-right base obscures the lower barrel and stone rim.",
+     "The small secondary bowl overlaps the central mechanism in the side view, making its attachment difficult to distinguish."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The darker ammunition, distinct red spikes and sharper wood shading separate the projectile from the decorative vines. The loaded launcher reads more clearly at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rear face has a large, plain, protruding purple facet with very little painted detail.",
+     "The thin lightning emblem loses contrast against the purple stone at phone size.",
+     "The pale metal bands have broad, washed-out highlights."
+    ],
+    "faults_B": [
+     "The narrow side views show mostly plain purple stone between the wooden supports, with very little of the lightning emblem visible.",
+     "The small diagonal markings below the rear lightning bolt look like disconnected scratches."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The bold filled lightning bolt remains legible at gameplay distance and gives the rear face an equally recognizable identity. The stronger separation of stone, wood and gold also improves readability."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central blade stripe is blown out to nearly pure white on both broad faces, obscuring its surface detail.",
+     "The blade bevels have soft, uneven pink and beige patches along their length."
+    ],
+    "faults_B": [
+     "The central stripe ends in an abrupt flat rectangle beneath the pointed recess on both broad faces.",
+     "A horizontal seam crosses the pale stripe near the upper end of the rear blade.",
+     "The blade bevels have soft, uneven pink and beige patches along their length."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's central stripe follows the recessed blade shape more naturally. B's squared-off insert and visible horizontal break make the blade look less finished. The silhouettes are effectively identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The hair across the back forms a broad, blurry purple mass with little separation between curls.",
+     "The glowing skirt hem clips to white in several places, particularly in the side views.",
+     "The rear bodice and overlapping skirt panels have large, nearly featureless purple areas."
+    ],
+    "faults_B": [
+     "The face is dark beneath the crown, making the eyes difficult to distinguish at small size.",
+     "The rear hair and upper sleeves merge into similarly dark purple shapes around the shoulders.",
+     "The thin trailing tips of the skirt look jagged in the side views."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially more deliberate painted hair, clearer garment layering and better-defined crown and sleeve trim. The spectral hem retains visible colour and curling detail across more angles."
+   }
+  ]
+ }
+}

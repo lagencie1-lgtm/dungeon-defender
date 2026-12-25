@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white central bolt protrudes conspicuously from both sides of the head.",
+     "The narrow sides of the metal head have broad, abrupt shading bands.",
+     "The leather wrapping has uneven, slightly swollen ridges and dark seams."
+    ],
+    "faults_B": [
+     "The central bolt is almost solid white, losing its faceted detail.",
+     "The narrow sides of the metal head have broad, abrupt shading bands.",
+     "The leather wrapping has uneven, slightly swollen ridges and dark seams."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong, immediately recognisable wrench silhouette. A retains slightly more definition in the central bolt."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chainmail on the back and sides becomes a dense, noisy pattern.",
+     "The bottom edge of the lower red side plate ends abruptly above the gold rim.",
+     "The white jewel projects noticeably beyond the front emblem in side view."
+    ],
+    "faults_B": [
+     "The chainmail on the back and sides becomes a dense, noisy pattern.",
+     "A thin gold sliver extends below the lower red plate in the first side view.",
+     "The front jewel is a nearly featureless white patch."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have convincing layered armour and readable material separation. A has a slightly cleaner side plate edge and more dimensional jewel."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The thick twisting roots obscure much of the front and back timber wall.",
+     "The three exposed log ends on each side are unusually pale and flat against the surrounding painted wood.",
+     "At phone size the squat silhouette and tree crown resemble a tree stump more than a road barrier."
+    ],
+    "faults_B": [
+     "The roots, timber boards and sharpened posts share very similar orange-red tones, merging together at phone size.",
+     "The exposed side log ends have flat, pale circular faces with little depth.",
+     "At phone size the central emblem and tree crown dominate the short wall silhouette."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A separates the dark roots from the lighter structural timber more effectively. The individual posts and central barricade remain easier to distinguish at gameplay scale."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The small garlands, gifts and gold ornaments beneath the barrel merge into visual clutter at phone size.",
+     "The snow hanging over the rear of the barrel forms a soft, irregular white lump."
+    ],
+    "faults_B": [
+     "The muzzle contains a bright orange and lavender patch that makes the opening look filled in.",
+     "The barrel and gold rim have weak material separation, particularly from the sides and back.",
+     "The small decorations beneath the barrel merge into indistinct coloured spots at phone size."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's deep, dark muzzle makes the cannon immediately recognisable even beside the hero. Its brighter metal trim also defines the barrel and mounting more cleanly from every angle."
+   }
+  ]
+ }
+}

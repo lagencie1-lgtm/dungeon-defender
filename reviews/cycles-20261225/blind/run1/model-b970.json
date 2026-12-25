@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear buckle and leather tongue have jagged, smeared edges and dark triangular marks.",
+     "The side panels have broad, stretched brown streaks with little surface detail.",
+     "The moss and gold leaves blend into muddy yellow-green patches around the edges."
+    ],
+    "faults_B": [
+     "The moss beneath the upper rim has unusually bright yellow patches.",
+     "The raised gold side strips have long, relatively featureless stretches."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner ornamental edges, a much more convincing leather buckle and stronger separation between the leaves, vines and armour."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white blob protrudes from the metal crossbar beneath the wrench jaws, particularly visible from the sides.",
+     "The broad outer jaw has blurry brown-grey staining in the rightmost view.",
+     "The handle's narrow sides have uneven, smeared metal and moss details."
+    ],
+    "faults_B": [
+     "The main pivot has stark white polygonal centres on both faces, with white pieces protruding from both sides.",
+     "The broad outer jaw has blurry brown-grey staining in the rightmost view.",
+     "The handle's narrow sides have uneven, smeared metal and moss details."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "Both have conspicuous white defects, but B loses the painted pivot on both faces and exposes white protrusions from the side. A preserves more of the mechanical detailing."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear diamond-shaped ornament is a blank, softly defined grey patch.",
+     "The central crystal and orbiting rings overlap heavily with the upright ice spikes in both side views.",
+     "The snowy stone base has several lumpy, indistinct protrusions."
+    ],
+    "faults_B": [
+     "The upper crystals, central orb and surrounding rings merge into nearly white highlights.",
+     "The white pedestal and snowy foundation lose much of their surface definition, especially at phone size.",
+     "The rear diamond-shaped ornament is blank and poorly defined."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains distinct blue crystal facets, gold framing and shaded stone at gameplay distance. B's washed-out highlights obscure the structure and weaken the immediate ice-tower read."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The lantern is almost completely concealed behind the upright in the left-side view.",
+     "The rope coil has a slightly blurred, fused lower edge."
+    ],
+    "faults_B": [
+     "The intensely orange timber has broad, smeared grain patches, especially on the rear upright.",
+     "The lantern's dim centre competes with the equally bright timber and saturated pink frame.",
+     "The lantern is almost completely concealed behind the upright in the left-side view."
+    ],
+    "A": 9,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has deliberate wood grain, convincing bevel highlights and a clear glowing focal point. B's oversaturated timber and rocks overwhelm the lantern and flatten the material distinctions."
+   }
+  ]
+ }
+}

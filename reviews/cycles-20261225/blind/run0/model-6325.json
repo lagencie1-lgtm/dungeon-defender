@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white toe cap has broad, uneven grey facets and little painted definition.",
+     "The back has blurry blue diamond shapes between the white straps.",
+     "The snowflakes on the shaft have soft, uneven edges."
+    ],
+    "faults_B": [
+     "Jagged white slivers protrude from the toe and run across the lower side trim.",
+     "Bright white patches break up the side armour around the central snowflake.",
+     "The blue diamond pattern on the back is blurry."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner armour edges and a more coherent icy boot silhouette. B has conspicuous white fragments across the toe and side."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The wooden deck has soft, indistinct grain, especially in the fourth view.",
+     "The stone blocks along the outer walls have rather faint, blurry joints."
+    ],
+    "faults_B": [
+     "The red deck looks flat and largely unpainted, especially in the fourth view.",
+     "Dark plank seams are disproportionately prominent in the second and third views.",
+     "The stone walls have small, mottled grey patches that obscure the individual blocks."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's highlighted planks and shaded stonework give the bridge more depth and make its construction easier to read at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central crystal is almost solid white with very little visible facet shading.",
+     "The crescent tips have uneven, blunt ends.",
+     "The shaft's gold bands have rough, irregular lower edges."
+    ],
+    "faults_B": [
+     "The crystal is blown out to nearly featureless white.",
+     "The pale metal and crystal merge together in the narrow side views.",
+     "The crescent tips have uneven, blunt ends."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a recognizable magical staff silhouette. A has slightly better separation between the crystal and its surrounding metalwork, particularly from the side."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bowstring is a thick, uniformly bright white strip.",
+     "The narrow rear view has long, smeared orange highlights along the limbs.",
+     "The circular ornaments have blurry grey centres."
+    ],
+    "faults_B": [
+     "Two separate parallel bowstrings are visible in both broad views.",
+     "The strings sit at different distances from the bow tips.",
+     "The narrow rear view has long, smeared orange highlights along the limbs."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a clean, recognizable bow outline with a single taut string. B's conspicuous doubled string makes the assembly look faulty."
+   }
+  ]
+ }
+}

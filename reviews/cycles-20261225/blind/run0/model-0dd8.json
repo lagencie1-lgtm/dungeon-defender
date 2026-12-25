@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright white spot fills the centre of the blue inset below the adjustment wheel on both faces.",
+     "Side of the upper jaw has a dark, blotchy patch near the tip.",
+     "Pale metal surfaces blend together around the jaw and neck."
+    ],
+    "faults_B": [
+     "A bright white lump sticks out beside the jaw in both side views.",
+     "Brown streaks run down the narrow side of the wrench below the jaw.",
+     "The blue centre overlaps the upper edge of the gold crescent below the wheel."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a cleaner side silhouette. B separates the wheel and trim better, but the protruding white lump is conspicuous."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The side plates taper abruptly into a very narrow bottom cuff.",
+     "The lower corners of the side bands jut out around the dark rear panel.",
+     "The front emblem has two nearly solid white strips with little internal detail."
+    ],
+    "faults_B": [
+     "The straight sides and broad bottom rim give it a barrel-like silhouette.",
+     "The front emblem has two nearly solid white strips with little internal detail."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more consistent spacing between the bands and cleaner transitions between the side plates and bottom cuff. A has a more distinctive taper."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The crystal is almost solid white, with most of its facets lost in the front and rear views.",
+     "The gold prongs narrow to extremely thin tips that disappear against the background at small size."
+    ],
+    "faults_B": [
+     "The crystal still has large blank white faces, especially in the side views.",
+     "The gold prongs narrow to extremely thin tips that disappear at small size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves more of the crystal's faceted shape through distinct light and dark planes. Both have a strong, immediately recognisable staff silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The guard jewel has a flat white centre on both faces, obscuring its facets.",
+     "Bright white patches protrude from both sides of the guard in profile.",
+     "The blade markings are faint and uneven, especially on the rear face."
+    ],
+    "faults_B": [
+     "A conspicuous white ball sits above the purple guard jewel, sticking out from the blade in profile.",
+     "The blade has a broad washed-out strip through the middle in the first side view."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A keeps the bright centre aligned with the guard jewel. B has a better-defined purple gem and clearer blade markings, but the separate white ball looks visibly misplaced."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central gemstone is almost completely blown out to solid white, hiding its facets.",
+     "Detached white flecks extend beyond the gemstone in the first side view.",
+     "The gold rim has uneven, angular thickness along both sides."
+    ],
+    "faults_B": [
+     "Jagged white patches interrupt the central gemstone and spill onto the surrounding purple setting.",
+     "Both side views show fragmented white shapes projecting beyond the gem.",
+     "The gold rim has uneven, angular thickness along both sides."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a cleaner central jewel outline and fewer distracting white fragments across the front. Both versions lose considerable gemstone detail to excessive brightness."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The first side view has enormous missing sections, exposing a hollow blue interior and disconnected fragments.",
+     "Thin white and blue strips float above the body in the first side view.",
+     "The back and opposite side have large, sharply projecting triangular sheets beneath the armour."
+    ],
+    "faults_B": [
+     "The lower silver trim ends in thin, uneven dangling strips in the second view.",
+     "The broad blue surfaces have soft, streaky shading with little painted definition.",
+     "The snowflake ornament is small and crowded against the lower trim."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent rounded armour silhouette, recognizable ice crystals and consistent construction across all four views. A is visibly broken from multiple angles."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The blade has an unusually thick side profile, making it look almost as deep as it is wide.",
+     "The central guard projects into a bulky, pointed lump in both side views.",
+     "The pale blade highlights wash out portions of the bevels, especially in the first side view."
+    ],
+    "faults_B": [
+     "The blade has an unusually thick side profile, making it look almost as deep as it is wide.",
+     "The central guard projects into a bulky, pointed lump in both side views.",
+     "The blade and guard share very similar pale lavender values, weakening their separation."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable fantasy sword silhouette, a strong purple gem and the same awkward thickness in profile. The shading differences do not materially change their quality or readability."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The nearly cylindrical silhouette has little anatomical taper and resembles a decorated container.",
+     "The front central jewel appears flat and cloudy beside the sharply painted gold frame.",
+     "The moss clusters along the upper rim look soft and lumpy compared with the surrounding leaf details."
+    ],
+    "faults_B": [
+     "The rear buckle is distorted, with angular brown patches cutting across its centre and strap.",
+     "Both side views have broad, stretched dark-gold streaks along the vertical supports.",
+     "The upper opening appears largely filled by a flat orange surface, making the greave resemble a closed container."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially sharper leaf relief, cleaner gold borders, a convincing recessed opening and a more legible leather buckle. B loses painted definition and structural clarity around the sides and back."
+   }
+  ]
+ }
+}

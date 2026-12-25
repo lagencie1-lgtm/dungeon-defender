@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bowstring is stark white with visibly jagged edges.",
+     "The narrow side view has dark horizontal scars across the pale upper limb.",
+     "The lower limb in the narrow side view has a muddy pink patch and a dark oval spot."
+    ],
+    "faults_B": [
+     "Two parallel strings are visible in both broad views.",
+     "The string becomes a thick lavender slab in the rightmost view, obscuring much of the bow.",
+     "The pale upper limb has dark horizontal scars in the narrow side view."
+    ],
+    "A": 7,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a convincing single string and a much cleaner silhouette from every angle. B's doubled string and enormous side profile look like broken geometry."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central stone has an irregular, jagged white patch across its face.",
+     "Detached white streaks appear beyond the central stone in the side views.",
+     "Small angular white patches interrupt the gold rim and hanging loop."
+    ],
+    "faults_B": [
+     "The central stone is almost completely flat white, with very little visible shading.",
+     "The stone projects as a blunt white polygon in the side views.",
+     "Small detached white streaks remain near the upper rim in the rightmost view."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more depth and shading in the focal stone, although its stray white fragments are conspicuous. Both have an appealing silhouette and well-defined crescent decoration."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The chainmail looks like a dense mass of angular grey fragments, especially on the sides.",
+     "The side straps and their gold borders are uneven and heavily distorted.",
+     "The front stone has a jagged white centre, with stray white slivers visible in the side views."
+    ],
+    "faults_B": [
+     "The front stone is a nearly featureless white polygon that protrudes prominently in both side views.",
+     "The chainmail becomes tangled and irregular around the rear buckle and side straps.",
+     "The solid flat top and straight cylindrical body make the greave difficult to distinguish from a decorated container."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more recognizable interlocking mail, cleaner strap shapes and stronger separation between leather and metal. The bright stone and cylindrical silhouette still weaken it."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A bright white circular piece sits off-centre on the diagonal jaw brace and protrudes in both side views.",
+     "The gear centre is a soft, indistinct orange blotch.",
+     "The broad side of the wrench head has smeared horizontal bands of colour."
+    ],
+    "faults_B": [
+     "The gear centre is a stark white polygon on both faces, with no visible internal shading.",
+     "The broad side of the wrench head has smeared horizontal bands of colour.",
+     "The leather wrapping loses its crisp diagonal definition in the narrow side views."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B places the bright centrepiece consistently inside the gear, giving the wrench a more coherent mechanical design. A's misplaced white piece looks accidental."
+   }
+  ]
+ }
+}

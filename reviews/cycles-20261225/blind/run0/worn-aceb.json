@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both shoulder plates have jagged, flattened edges and large dark brown patches, especially from behind.",
+     "The boots have uneven, lumpy cuffs and blurry overlapping straps around the ankles.",
+     "The lanterns on the arms and thighs glow so brightly that their painted detail disappears."
+    ],
+    "faults_B": [
+     "The hood has broad, blurry diagonal streaks across the back.",
+     "The sword guard has a swollen, indistinct shape with smeared golden highlights.",
+     "The shoulders, tunic and boots blend into a nearly continuous orange silhouette."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has complete, rounded shoulder armour, much cleaner boot construction and more legible painted details. Its silhouette holds together considerably better from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The white boot toes have broad washed-out highlights with very little painted definition.",
+     "The rear of the crown is considerably plainer and softer than its decorated front.",
+     "The golden sword guard looks lumpy and poorly defined in the hand close-up."
+    ],
+    "faults_B": [
+     "The shoulder plates have angular, uneven surfaces and conspicuous dark triangular gaps beside the neck, visible from both front and back.",
+     "The boot shells overlap the shin armour unevenly, leaving dark slits and partially obscuring the front decorations.",
+     "The glowing sun emblems on the thighs and forearms lose their central detail in bright white spots."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much cleaner shoulder silhouette, consistent layered armour and better-integrated shin guards. Its sun motifs remain distinct without overwhelming the white and gold paint."
+   }
+  ]
+ }
+}

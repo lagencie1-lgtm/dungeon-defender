@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The forked wooden braces end in swollen, toe-like lumps.",
+     "The side views show a narrow, awkward gap between the two rows of posts.",
+     "The wood grain on the curved braces is soft and smeared."
+    ],
+    "faults_B": [
+     "The forked wooden braces end in swollen, toe-like lumps.",
+     "The side views show a narrow, awkward gap between the two rows of posts.",
+     "The wood grain on the curved braces is soft and smeared."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable barricade silhouette and a strong central emblem. The same awkward wooden supports remain visible in both, with no meaningful difference at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The tall ice shards overlap into a crowded, irregular mass in both side views.",
+     "The hanging banner on the back has a blurry colour transition and an uneven lower edge.",
+     "The small gears disappear partly into the wooden base and bottom rim."
+    ],
+    "faults_B": [
+     "The tall ice shards overlap into a crowded, irregular mass in both side views.",
+     "The front metal patch and side plates have dull, blotchy brown surfaces that blend into the wood.",
+     "The foundation stones have scattered dark stains and uneven, muddy shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner material separation, more distinct metal fittings and a stronger blue crystal focal point. Its magical identity survives the reduction to phone size better."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The red body, rim, straps and feet merge into a nearly continuous field of red.",
+     "The individual coals blend together beneath the flame.",
+     "The central diamond ornament has soft, swollen edges."
+    ],
+    "faults_B": [
+     "The front diamond ornament has slightly uneven, softened corners.",
+     "The broad rear panel has faint, smeared diagonal shading.",
+     "The feet lose definition against the dark ground."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the glowing coals and flame immediately distinguishable from the solid brazier. Its darker body, illuminated edges and clearer straps give the structure substantially more depth."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Bright white rectangular strips protrude beyond both blade edges in the front and back views.",
+     "Both side views have conspicuous straight white bars running down the middle of the blade.",
+     "The thorny wrapping around the grip forms irregular, tangled projections."
+    ],
+    "faults_B": [
+     "The central blade highlight is an extremely bright, nearly featureless white strip.",
+     "The blade has visible diagonal scratches and dull grey patches in the side views.",
+     "The thorny wrapping around the grip forms irregular, tangled projections."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "A has obvious misplaced white strips that break the blade silhouette and look detached from the sword. B keeps the bright detail inside the blade and presents a clean, continuous outline from every angle."
+   }
+  ]
+ }
+}

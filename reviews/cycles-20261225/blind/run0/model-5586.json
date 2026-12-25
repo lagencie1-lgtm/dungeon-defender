@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both sides have dark triangular streaks hanging below the lower armour edge.",
+     "The side straps and fastenings look like soft, uneven blocks with poorly defined edges.",
+     "The rear buckle holes are irregular and the surrounding leather looks smeared."
+    ],
+    "faults_B": [
+     "The broad yellow side panels have visible angular patches of shading.",
+     "The front jewel has a flat white centre that loses its internal detail."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much cleaner overlapping plates, distinct leather straps, convincing stitching and a more legible buckle. Its materials remain distinct from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back has broad, blurry diagonal bands with a muddy greenish patch near the crown.",
+     "The lower rim looks uneven and bunched up around the sides.",
+     "The forehead jewel has a rough, mottled white centre."
+    ],
+    "faults_B": [
+     "The back has broad, blurry diagonal bands with a muddy greenish patch near the crown.",
+     "The lower rim looks uneven and bunched up around the sides.",
+     "The forehead jewel is almost solid white, with a particularly bright protruding spot in profile."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a recognizable hood silhouette and a strong dark opening, but the exterior folds look equally smeared. The brighter jewel makes little difference to the whole asset."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The feet merge into a single flattened shape in the first side view.",
+     "The large leaf on the side blends into the body along its lower edge.",
+     "At phone size the small limbs disappear into the green body."
+    ],
+    "faults_B": [
+     "Large cream-white patches wash out the layered leaves and side of the body.",
+     "The back has a broad pale smear that obscures the rounded body shading.",
+     "The feet merge into a single flattened shape in the first side view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a charming, readable face, stronger leaf veins and much better separation between the leafy crown and body. B loses considerable form and painted detail under its pale highlights."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear lightning emblem has dark speckles and uneven brightness inside the bolt.",
+     "The purple side panels have several thin, scratch-like diagonal streaks.",
+     "Some grass clumps around the stone base break into indistinct yellow-green flecks."
+    ],
+    "faults_B": [
+     "The rear lightning bolt is very faint against the purple panel.",
+     "The pale gold lower trim has broad washed-out highlights that flatten its bevels.",
+     "The purple side panels have patchy, indistinct surface shading."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong tower silhouette and recognizable construction. A's more distinct lightning emblem and better-defined gold trim give it a modest advantage at phone size."
+   }
+  ]
+ }
+}

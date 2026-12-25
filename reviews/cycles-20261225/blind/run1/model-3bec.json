@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Dark blotches on the forearms and lower belly look dirty.",
+     "The wing membranes have muddy, indistinct shading near their roots.",
+     "The toes and claws blend together in the side views."
+    ],
+    "faults_B": [
+     "The back, legs and tail have broad, nearly featureless red surfaces.",
+     "The fingers and toes look blunt and fused.",
+     "The arms lose definition against the similarly coloured wings at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has stronger modelling across the limbs, tail and wings. Its face and glowing belly remain distinct at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The blue helmet shell fades into a large blurry gold patch across one side and almost the entire back.",
+     "Bright white flecks interrupt the paint on the front dome and plume.",
+     "The rear shell lacks the defined metal bands and material separation visible from the front."
+    ],
+    "faults_B": [
+     "The forehead diamond is a featureless white patch that protrudes visibly in profile.",
+     "The rear-facing end of the plume looks pinched and hollow.",
+     "Broad angular patches are visible in the blue dome's shading."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B maintains a convincing blue steel shell, gold framework and sculpted white plume from every angle. A's severely washed-out rear and side undermine the entire helmet."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rear wall is a large pale rectangle with very faint plank definition.",
+     "The shield crowds the doorway and obscures much of the left front timberwork.",
+     "Bright highlights wash out part of the right-facing wall and foundation."
+    ],
+    "faults_B": [
+     "The rear wall has weak, blurry vertical plank lines.",
+     "The bottom stone blocks vary unevenly in height and alignment.",
+     "The roof has a conspicuous bright streak down its right-facing shingles."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an appealing roof silhouette, recognisable shield and readable flag at phone size. The differences in viewing angle and framing outweigh any visible improvement in craftsmanship."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Two parallel white strings run between the bow tips.",
+     "Seen from behind the string, a thick lavender strip spans almost the entire bow and obscures the grip.",
+     "The narrow outer face has jagged dark marks above the grip and a dark oval blemish below it."
+    ],
+    "faults_B": [
+     "The narrow outer face retains jagged dark marks above the grip and a dark oval blemish below it.",
+     "The upper and lower limb ornaments have faint, unevenly defined painted symbols.",
+     "The string has visibly stepped edges along its diagonal length."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a single readable string and an unobstructed grip. A's doubled string and thick rear strip make the construction look defective."
+   }
+  ]
+ }
+}

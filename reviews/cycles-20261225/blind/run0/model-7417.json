@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front centre jewel is a blown-out white disc with no visible facets.",
+     "The overlapping plates on both sides have uneven, stepped ends and dark gaps.",
+     "The purple panels beneath the side plates have soft, streaky shading."
+    ],
+    "faults_B": [
+     "Bright white flecks and broken highlights appear along the side edges and front trim.",
+     "The pale pink metal and purple panels blend together, especially on the sides.",
+     "The rear purple panels have conspicuous angular patches and harsh white reflections."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has stronger separation between the metal, gems and purple armour. Its decorative shapes remain more legible at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The orange post and crossbeam have broad, blurry streaks of wood grain.",
+     "The rope blends into the similarly coloured wooden post.",
+     "The purple rocks and lantern frame have an overpowering pink cast that competes with the light."
+    ],
+    "faults_B": [
+     "The side-facing wooden peg has a broad, nearly featureless end.",
+     "The lantern glass has a flat yellow centre with little painted detail."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate wood grain, clearer material separation and a bright lantern that immediately draws the eye. The post looks substantial from every angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The second view exposes a large dark red hollow with detached white and gold fragments around its edges.",
+     "The first view has a severely overexposed white upper surface that erases its form.",
+     "The third view has a jagged lower edge with thin red fragments protruding beside the gold trim."
+    ],
+    "faults_B": [
+     "The second view has two thin, uneven projections hanging below the lower rim.",
+     "The broad cream panels have soft, largely featureless shading.",
+     "The small gold emblem loses definition against the bright cream surface at reduced size."
+    ],
+    "A": 2,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "A looks visibly broken from multiple angles. B has a coherent rounded armour shell, continuous gold edging and a recognisable decorative emblem."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The brick faces and mortar lines are soft and smeared, particularly across the rear wall.",
+     "The metal straps and anvil share much of the surrounding masonry's reddish colour.",
+     "The furnace opening contains a blurry pale patch with little distinct flame detail."
+    ],
+    "faults_B": [
+     "The bright orange trim competes with the furnace glow, especially around the chimney rim.",
+     "The small rear ledge and projecting block have an awkward stepped silhouette."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has crisp masonry around all four sides, convincing dark metal bands and a vivid furnace opening. The forge and anvil are immediately recognisable even at small size."
+   }
+  ]
+ }
+}

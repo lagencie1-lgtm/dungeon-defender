@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The long opening through the blade exposes a thin strip of green background with uneven edges.",
+     "The blade faces have patchy grey and beige streaks, especially on the back.",
+     "The guard and pommel look lumpy and indistinct from the sides."
+    ],
+    "faults_B": [
+     "The brilliant white strip down the blade has uneven edges and little internal detail.",
+     "The blade faces have blotchy grey patches and rough-looking bevels.",
+     "The silver crescent blends into the guard, weakening its shape."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has better separation between the crescent, guard and blade. B's bright central strip draws attention away from the ornamentation."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central blade inset is completely white, losing its surface detail.",
+     "The snowflake on the back is faint against the shaded metal.",
+     "The overlapping guard spikes form a cluttered silhouette from the sides."
+    ],
+    "faults_B": [
+     "The central blade inset ends in an abrupt flat horizontal edge above the guard.",
+     "The snowflake on the back is faint against the shaded metal.",
+     "The overlapping guard spikes form a cluttered silhouette from the sides."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "A",
+    "clearly": false,
+    "why": "A's central light has more deliberate-looking ends and makes the magical blade immediately recognizable. Both have strong icy silhouettes and clear material separation."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The crystal is almost entirely flat white from the sides and back, with very little visible facet shading.",
+     "The crystal's front face has a large, flat grey polygon.",
+     "The rear claw obscures much of the crystal and merges into the uneven orange socket."
+    ],
+    "faults_B": [
+     "The crystal is blown out to nearly solid white on all four views, erasing most of its facets.",
+     "The rear claw obscures much of the crystal and merges into the uneven orange socket.",
+     "The brightest orange highlights on the claws and bands lose surface detail."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more visible crystal geometry and stronger shading on the gold fittings. Both versions have an unfinished-looking crystal at the main focal point."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The exposed log ends have conspicuous flat brown circles with little wood detail.",
+     "The rope bindings look swollen and irregular, particularly around the side posts.",
+     "The small presents beneath the rails break into scattered red and green specks at phone size."
+    ],
+    "faults_B": [
+     "The rope bindings look swollen and irregular around the side posts.",
+     "The small presents beneath the rails become indistinct coloured specks at phone size.",
+     "The overlapping pointed posts and rails are crowded together in the side views."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more convincing painted wood grain, more detailed cut log ends and stronger separation between the timber, rope and snow. The barricade remains recognizable beside the hero."
+   }
+  ]
+ }
+}

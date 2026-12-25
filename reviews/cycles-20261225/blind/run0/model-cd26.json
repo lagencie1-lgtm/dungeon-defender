@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear brown panel has broad, blurry patches with little painted definition.",
+     "The gold strips on the side plates have uneven, speckled edges.",
+     "The front sun emblem has soft, irregular points and a blown-out white centre."
+    ],
+    "faults_B": [
+     "The white centre of the sun emblem loses all internal detail.",
+     "The lower corners of the overlapping front plate look abrupt in both side views.",
+     "The hollow, nearly cylindrical silhouette makes the piece difficult to identify as thigh armour in isolation."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has cleaner gold edging, more convincing painted materials and stronger separation between the overlapping plates. The improvement holds around the back."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The balance pans and their supports merge into a small gold cluster in the phone view.",
+     "The rope coils around the corner posts have slightly lumpy, blurred ridges."
+    ],
+    "faults_B": [
+     "The orange lighting makes the stone footings, wooden posts and gold fittings look almost like the same material.",
+     "The front wooden panels have weak grain and indistinct shading.",
+     "The gold scales nearly disappear against the bright countertop at phone size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A distinguishes stone, timber, cloth and gold much more effectively. The dark wooden counter and deep red banner retain their identity beside the hero."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The large stones across the arch have broad, nearly blank faces.",
+     "Several mortar lines on the pillars are soft and uneven.",
+     "The small green patches on top of the arch look like isolated bright blobs."
+    ],
+    "faults_B": [
+     "The arch has a second pattern of small masonry joints running across the larger wedge-shaped blocks.",
+     "The pillar faces are crowded with dark, mottled marks that obscure the individual courses.",
+     "The grey-brown stone has weak separation from the grass along the shaded edges."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a cleaner rhythm of large stones and a more immediately readable arch. B has richer surface detail, but its competing masonry patterns become noisy at small sizes."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back is a broad, smeared brown surface with almost none of the front's angular plate definition.",
+     "The side panels have stretched, cloudy patches beneath the upper rim.",
+     "The front gemstone has an irregular, muddy white reflection and thin white fragments visible in profile."
+    ],
+    "faults_B": [
+     "The gemstone becomes a featureless white patch and protrudes conspicuously in both side views.",
+     "The glowing cracks on the back end abruptly in the middle of otherwise intact dark plates."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B carries the angular painted armour around the entire bracer. Its sharper metal highlights, darker plate recesses and distinct leather strap make the construction much easier to understand."
+   }
+  ]
+ }
+}

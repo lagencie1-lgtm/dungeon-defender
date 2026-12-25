@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The upper left jaw has a jagged white streak running across its face.",
+     "The side views show uneven, pinched metal around the neck and adjustment mechanism.",
+     "The handle's end ring has a lumpy, uneven inner edge."
+    ],
+    "faults_B": [
+     "A glaring white spot obscures the crescent ornament on both faces.",
+     "The jaws, adjustment screw and metal frame blend together in pale grey.",
+     "The side views show uneven, pinched metal around the neck and adjustment mechanism."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a more legible adjustment mechanism, a distinct crescent ornament and better separation between the metal components."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The central bolt is almost completely blown out to solid white.",
+     "The broad side of the wrench head has conspicuous horizontal bands and angular shading patches.",
+     "The leather wrapping has uneven, swollen ridges and thin bright seams."
+    ],
+    "faults_B": [
+     "The central bolt remains excessively bright, especially in profile.",
+     "The broad side of the wrench head has conspicuous horizontal bands and angular shading patches.",
+     "The leather wrapping has uneven, swollen ridges and thin bright seams."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong, immediately recognizable silhouette and nearly identical surface flaws. B's slightly clearer bolt facets make little difference at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The muzzle contains a blurry orange, yellow and purple patch that obscures the barrel opening.",
+     "The snow on the rear of the barrel forms a thick, irregular white lump.",
+     "The tiny decorations around the base merge into a noisy strip at phone size."
+    ],
+    "faults_B": [
+     "The snow on the rear of the barrel forms a thick, irregular white lump.",
+     "The tiny decorations around the base merge into a noisy strip at phone size.",
+     "The bright gold highlights on the barrel rim and fittings overpower some of the painted detail."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's dark barrel opening remains unmistakable at gameplay size. Its stronger rim and barrel shading give the cannon convincing depth from several angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back of the helmet is largely featureless orange with broad, blurry shading.",
+     "The central reinforcing band nearly disappears into the shell at the back.",
+     "The side panels have washed-out orange patches that obscure the dark metal and glowing cracks."
+    ],
+    "faults_B": [
+     "The forehead gem is blown out to nearly solid white.",
+     "The lower rim has several unevenly spaced, soft-edged rivets.",
+     "The rear central band has a conspicuous pale yellow-green patch near its top."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B maintains distinct dark metal, bright trim and glowing fissures around the entire helmet. The rear view has substantially more deliberate painted detail and clearer construction."
+   }
+  ]
+ }
+}

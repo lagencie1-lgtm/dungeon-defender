@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The fingers gripping the club blend together into a yellow lump.",
+     "The white cape trim has scattered dark streaks, especially across the back.",
+     "The toes and sandal straps are poorly separated."
+    ],
+    "faults_B": [
+     "The back of the cape is a broad, nearly featureless red sheet.",
+     "The white fur collar and hem have muddy pink-brown blotches.",
+     "The club hand merges into the forearm, with barely distinguishable fingers."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has much more convincing cape folds, cleaner fur and stronger separation of the character's forms from behind."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front medallion's snowflake is faint and blurry.",
+     "The side plates have broad, soft shading that obscures their edges.",
+     "The lower rear snowflake is crowded against the icicles."
+    ],
+    "faults_B": [
+     "The front medallion is washed out to an almost blank white disc.",
+     "The side plates have abrupt dark blue patches and distorted highlights.",
+     "The bottom metal rim is uneven and visibly faceted."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner metal contours, more consistent shading around both sides and a more legible central ornament."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front jewel has a blown-out white centre.",
+     "The broad side plates have much less painted definition than the front.",
+     "The belt has a buckle on both the front and back."
+    ],
+    "faults_B": [
+     "The upper rear plate has conspicuous patchy triangular shading.",
+     "The side plates and lower rim have uneven, angular contours.",
+     "The belt has a buckle on both the front and back."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's smoother overlapping plates and more controlled highlights make the armour look substantially cleaner from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad blade faces have soft, indistinct patches of shading.",
+     "The guard's white jewel has almost no internal detail."
+    ],
+    "faults_B": [
+     "The blade has a jagged boundary between its pale face and dark bevel, particularly on the back.",
+     "The guard's jewel is a nearly solid white hexagon.",
+     "The grip has thin bright horizontal seams in the side view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognisable curved silhouette and strong grip-to-blade separation. B has slightly stronger blade highlights but a rougher bevel, with little difference at phone size."
+   }
+  ]
+ }
+}

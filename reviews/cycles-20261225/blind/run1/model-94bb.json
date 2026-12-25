@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Bright white spots obscure the centres of the snowflakes on both faces of the guard.",
+     "The blade tip is washed out in the narrow side view."
+    ],
+    "faults_B": [
+     "A white lump sits above the snowflake on the front and sticks out conspicuously from the guard in both side views.",
+     "The blade tip is washed out in the narrow side view."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A keeps the bright detail centred on the guard. B has an obvious misplaced protrusion that breaks the silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The pale front snowflake nearly disappears against the silver panel.",
+     "Sharp triangular patches interrupt the dark inner lining.",
+     "The lower rear panel has faint, blurry streaks."
+    ],
+    "faults_B": [
+     "The side and rear panels have broad, uneven bands of smeared blue shading.",
+     "The lower panels show conspicuous vertical streaks and angular patches.",
+     "Sharp triangular patches interrupt the inner lining."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has deliberate frost patterns and cleaner shading around the entire cuff. B has a stronger front snowflake but substantially rougher sides and back."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The nearly straight sides and wide lower opening give the armour a barrel-like silhouette.",
+     "The front plate has a dark triangular gap beneath its lower right edge."
+    ],
+    "faults_B": [
+     "The front lantern emblem leans sideways, with visibly slanted vertical bars.",
+     "The gold side bands kink sharply inward near the lower rear panel.",
+     "The front plate bulges abruptly above the narrow lower rim."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "B has a more recognisable thigh taper, but A has a straighter emblem and cleaner, more consistent armour bands across the different views."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear leather panel is largely featureless between the two straps.",
+     "The projecting lantern looks like a plain rectangular block from either side."
+    ],
+    "faults_B": [
+     "The rear leather panel is largely featureless between the two straps.",
+     "The projecting lantern looks like a plain rectangular block from either side.",
+     "Bright highlights on the front lantern partly merge the gold frame with the white panes."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean cuff silhouette, readable lantern and well-separated straps. The slight lighting difference has little effect on the overall quality."
+   }
+  ]
+ }
+}

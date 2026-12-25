@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "A bright white ball sits inside the wrench jaws, visibly protruding in the right-side view.",
+     "The blue crystal at the bottom of the handle sticks out to one side in profile.",
+     "The blue grip wrapping becomes blurry and uneven on the narrow sides."
+    ],
+    "faults_B": [
+     "A stark white polygon covers the centre of the snowflake on both faces.",
+     "The blue crystal at the bottom of the handle sticks out to one side in profile.",
+     "The blue grip wrapping becomes blurry and uneven on the narrow sides."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a cleaner, more recognisable jaw opening. Its white spot is smaller and sits within an existing ornament."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The forehead jewel is a blown-out white disc with a conspicuous white protrusion in profile.",
+     "The back and sides have broad, smeared yellow-green streaks across the orange folds.",
+     "The lower rim bunches into an uneven, flattened lump beneath the opening."
+    ],
+    "faults_B": [
+     "The forehead jewel has a jagged white patch inside its gold setting.",
+     "The back and sides have broad, smeared yellow-green streaks across the orange folds.",
+     "The lower rim bunches into an uneven, flattened lump beneath the opening."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "B",
+    "clearly": false,
+    "why": "The jewel sits more convincingly within its setting in B. The hood's shape and unevenly painted folds are otherwise nearly identical."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front medallion is washed out to a cloudy white circle, obscuring its snowflake.",
+     "A heavy dark vertical stripe cuts through the stacked plates on both sides.",
+     "The lower plates flare outward into a boxy, almost rectangular silhouette."
+    ],
+    "faults_B": [
+     "The snowflake and branching decorations have soft, indistinct edges.",
+     "The blue belt holes are irregular dark blotches, particularly left of the buckle.",
+     "The side plates have broad, blurry vertical shading beneath the blue insets."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's tapered silhouette reads more convincingly as leg armour. Its cyan medallion retains a visible snowflake, and the side plates separate more cleanly."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear reflector overlaps much of the central crystal in the back view.",
+     "The small gold wall ornaments lose definition against the pale stone at phone size."
+    ],
+    "faults_B": [
+     "The crystal, reflector bowls and upper platform merge into one bright gold mass at phone size.",
+     "The rear reflector obscures much of the central crystal in the back view.",
+     "The gold fasteners and wall ornaments fade into the surrounding warm surfaces."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's silver reflector interiors, darker bronze rims and stronger timber shadows keep the tower's distinctive equipment readable beside the hero. B loses that separation at gameplay scale."
+   }
+  ]
+ }
+}

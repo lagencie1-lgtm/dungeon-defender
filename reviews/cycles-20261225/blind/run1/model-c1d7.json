@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The pale leaves across the back blend together under broad yellow-white highlights.",
+     "The white chest fur and front paws lose much of their painted detail in the brightest areas.",
+     "At phone size the face and flower merge into a small pale patch."
+    ],
+    "faults_B": [
+     "The bright yellow-green leaves dominate the back and compete with the face in profile.",
+     "The fur on the back of the head forms a crowded cluster of similarly sized pointed tufts.",
+     "At phone size the facial features are barely distinguishable."
+    ],
+    "A": 8,
+    "B": 9,
+    "better": "B",
+    "clearly": false,
+    "why": "B has stronger separation between the individual leaves, striped fur and white chest. The eyes and facial markings also hold together better against the surrounding fur."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The crystal is almost solid white across several views, obscuring its facets.",
+     "The gold prongs have uneven, angular tips and broad orange patches with little surface detail.",
+     "The bottom cap has an irregular, blunt outline."
+    ],
+    "faults_B": [
+     "The crystal still loses most of its facet detail to white highlights in the side views.",
+     "The gold prongs have uneven, angular tips and broad orange patches with little surface detail.",
+     "The bottom cap has an irregular, blunt outline."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "The shaded crystal faces in B make the centerpiece more convincingly three-dimensional, especially from the front. The shaft and overall silhouette are essentially equivalent."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "A bright white bead sits inside the open jaws, visibly separate from the central pivot.",
+     "The outer jaw surfaces have cloudy, uneven patches of pink-brown paint.",
+     "The narrow side views show soft, stretched-looking shading along the handle and grip."
+    ],
+    "faults_B": [
+     "The pivot is a flat, glaring white polygon that protrudes beyond both sides of the wrench.",
+     "The outer jaw surfaces have cloudy, uneven patches of pink-brown paint.",
+     "The narrow side views show soft, stretched-looking shading along the handle and grip."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B keeps the jaws clear and places the bright element at the mechanical pivot. A has a conspicuous misplaced white object inside the working end of the wrench."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad cylindrical silhouette resembles an open bucket more readily than thigh armour.",
+     "The center of the sun emblem is a featureless white spot.",
+     "The lower edges of the side plates end abruptly against the exposed brown rear panel."
+    ],
+    "faults_B": [
+     "The broad cylindrical silhouette resembles an open bucket more readily than thigh armour.",
+     "The cream side plates and horizontal gold bands have blurry, uneven edges and scattered bright specks.",
+     "The rear buckle, belt and brown panel have noticeably soft, smudged shading."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has substantially sharper painted edges, cleaner gold trim and more convincing material separation around the entire piece. B loses definition particularly on the sides and back."
+   }
+  ]
+ }
+}

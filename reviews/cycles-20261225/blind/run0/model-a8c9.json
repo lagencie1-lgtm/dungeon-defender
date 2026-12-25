@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The forehead jewel is almost solid white, with a bright white protrusion in both side views.",
+     "The lower edge of the hood opening is uneven and flattened.",
+     "The dark folds beside the opening look smeared in the side views."
+    ],
+    "faults_B": [
+     "The lower edge of the hood opening is uneven and flattened.",
+     "The dark folds beside the opening look smeared in the side views.",
+     "The back has broad, soft orange bands with much less definition than the front."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's forehead jewel has visible shading and sits more naturally within its gold setting. The hood itself is equally readable in both."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower armour strips end abruptly in squared-off edges in the first and third views.",
+     "Several small crystals crowd together near the larger spikes.",
+     "The purple dome has soft, streaky shading across its broad sides."
+    ],
+    "faults_B": [
+     "The second view has a huge see-through gap across the upper shell, with disconnected crystal and armour fragments.",
+     "The lower plates have jagged, uneven rims and pinched corners.",
+     "The large central crystal blends into the shell through blurry purple patches."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent armour shell, distinct crystal silhouettes and crisp contrasting trim. B visibly falls apart from one angle."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The white crystal loses most of its facet detail in the side views.",
+     "The gold prongs meet in a lumpy, uneven junction above the shaft.",
+     "The bottom gold cap has an irregular edge where the wood meets it."
+    ],
+    "faults_B": [
+     "The crystal is nearly featureless white across most views, especially the first and third.",
+     "The gold prongs meet in a lumpy, uneven junction above the shaft.",
+     "The bottom gold cap has an irregular edge where the wood meets it."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more visible crystal facets, particularly from the front. Both have a strong staff silhouette and readable gold bands."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The white stones at the guard are blown out and lack visible surface detail.",
+     "The green wrapping and brown thorns merge into a muddy cluster beneath the guard.",
+     "The blade has patchy grey streaks along its central ridge in the second view."
+    ],
+    "faults_B": [
+     "A bright white ball sits off the blade on a thin thorn, projecting beyond the silhouette in both narrow views.",
+     "The white ball disappears entirely behind the blade in the third view.",
+     "The green wrapping and brown thorns merge into a muddy cluster beneath the guard."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's white accents sit within the guard ornamentation. B's conspicuous off-centre ball looks misplaced and disrupts the sword silhouette."
+   }
+  ]
+ }
+}

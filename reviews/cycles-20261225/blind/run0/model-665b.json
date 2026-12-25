@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The upper front diamond is blown out to solid white, losing its facets.",
+     "The glowing runes have fuzzy, broken edges, especially on the narrow side.",
+     "The horizontal silver band on the right-side view has a dark scratch-like seam."
+    ],
+    "faults_B": [
+     "The upper purple panel on the right-side view has a conspicuous angular indentation.",
+     "The middle side panels have uneven triangular patches of shading behind the runes.",
+     "The pink frame blends into the purple panels, weakening the separation of the armour pieces."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner panel shapes, stronger separation between metal and insets, and more distinct gemstone facets. Its decorative structure survives better at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The broad roof face has a conspicuous triangular gap between the middle shingles.",
+     "A thin dangling strand crosses the open rear gable, with small detached-looking specks nearby.",
+     "The chimney stones have uneven, jagged horizontal joints."
+    ],
+    "faults_B": [
+     "The broad roof face has a dark vertical slit and a triangular opening between the middle shingles.",
+     "The rear gable contains a dangling strand and several isolated bright specks.",
+     "The red shingles and wooden side wall have broad flat areas with little painted surface detail."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's painted shingle edges, timber grain and stronger interior shadows give the forge considerably more depth and readability. Both versions retain visible roof defects."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central sun ornament is blown out to a featureless white disc, also visible as a white protrusion in both side views.",
+     "The outer shoulder trim tapers into thin, disconnected-looking slivers around the arm openings.",
+     "The lower inside edge of the left arm opening has a sharp triangular notch."
+    ],
+    "faults_B": [
+     "The central jewel has an angular white reflection that breaks up its rounded appearance.",
+     "The gold shoulder edges end in thin jagged strips around both arm openings.",
+     "The lower interior of the left arm opening has a conspicuous pointed fold."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves the rounded jewel and its surrounding gold setting more convincingly. The silhouette, leatherwork and remaining shoulder defects are very similar."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The rear wall is a large pale expanse with faint, nearly disappearing plank divisions.",
+     "The bottom of the rear wall has irregular white streaks immediately above the stone foundation.",
+     "At phone size the bell and door fittings merge into the surrounding trim."
+    ],
+    "faults_B": [
+     "The flag almost disappears behind the finial in the second view.",
+     "The rear wall has very faint plank definition and an uneven pale lower edge.",
+     "At phone size the shield, bell and doorway crowd together into a small cluster of bright details."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive tiered roof, an appealing silhouette and a readable shield emblem. The viewing angles differ more than the visible quality, and neither has a decisive advantage at gameplay size."
+   }
+  ]
+ }
+}

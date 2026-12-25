@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The bowstring appears doubled in the front and back views, with a dark slit between two bright strands.",
+     "The thick white string obscures much of the grip in the rightmost view.",
+     "The lower limb looks pinched and uneven in the end-on view."
+    ],
+    "faults_B": [
+     "Small white rectangular tabs protrude at the upper string attachments.",
+     "The lower limb looks pinched and uneven in the end-on view."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a clean, single bowstring that preserves the opening of the bow and keeps the painted limbs visually dominant."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The lower armour flares into a broad, nearly cylindrical skirt shape.",
+     "The chainmail links merge into blurry, irregular brown lumps on both sides.",
+     "The upper rim is uneven and has a visible notch near the middle of the back."
+    ],
+    "faults_B": [
+     "The front jewel is almost completely white, losing its faceted detail.",
+     "The chainmail links merge into blurry, irregular brown lumps on both sides.",
+     "The upper rim has a visible notch near the middle of the back."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's narrower lower section gives the armour a more convincing thigh-shaped silhouette. A has a better-defined jewel, and the painted detail is otherwise very similar."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central crystal is overwhelmingly bright white, especially from both sides, with much of its surface detail lost.",
+     "Large pale triangular facets stand out abruptly against the white crystal in the front and back views.",
+     "The carved wood pattern becomes broad and indistinct along the side views of the shaft."
+    ],
+    "faults_B": [
+     "The front of the orb has a conspicuous jagged white highlight.",
+     "The orb's warm cream colour blends into the surrounding gold claws in the side views.",
+     "The carved wood pattern becomes broad and indistinct along the side views of the shaft."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's shaded orb has convincing volume and sits more naturally inside the gold setting. A's blown-out crystal loses much of its form from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Small jagged slivers protrude beside the string attachments at the limb tips.",
+     "The rightmost view has an angular pale flap projecting below the upper tip.",
+     "The central silver ornament has uneven, muddy shading around its inner edges."
+    ],
+    "faults_B": [
+     "The full-length bowstring is missing, with short white segments running beside the grip instead.",
+     "Large gaps and fragmented silver pieces break up the central ornament in the rightmost view.",
+     "The blue grip is interrupted by exposed white strips and open gaps in the rightmost view."
+    ],
+    "A": 8,
+    "B": 3,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a complete, immediately readable bow silhouette and a solid central assembly. B's misplaced string and broken-looking grip are major defects visible from several angles."
+   }
+  ]
+ }
+}

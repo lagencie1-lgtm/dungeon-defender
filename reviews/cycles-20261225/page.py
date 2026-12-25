@@ -21,7 +21,8 @@ W = 1200
 def find(folders, name):
     for f in folders:
         B.GAL = f
-        im = B.open_(name)
+        # (a take of the uploaded pieces has them under their own names)
+        im = B.open_(name.removeprefix("new_") if os.path.exists(os.path.join(f, "uploaded.txt")) else name)
         if im:
             return im
 
@@ -51,6 +52,12 @@ def both(k):
         raise SystemExit("no new picture of " + k)
     if not a:
         return None
+    if k == "tower_bloom_l1":                       # (turned round in the game's code, not in the model: the back view comes first)
+        h, w = b.height, b.width // 2
+        t = b.copy()
+        t.paste(b.crop((w, 0, 2 * w, h)), (0, 0))
+        t.paste(b.crop((0, 0, w, h)), (w, 0))
+        b = t
     p, q = box(a), box(b)
     u = (min(p[0], q[0]), min(p[1], q[1]), max(p[2], q[2]), max(p[3], q[3]))
     return a.crop(u), b.crop(u)

@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear stone face is a large blank peach patch with broad, flat diagonal facets.",
+     "The front lightning rune has weak contrast against the pale stone and nearly disappears at phone size.",
+     "The pale stone, gingerbread walls and wooden supports blend together along the sides."
+    ],
+    "faults_B": [
+     "The stone on the narrow side has a broad, indistinct grey patch beneath the snow.",
+     "The purple diamond below the rear lightning bolt nearly touches its tip, crowding the design.",
+     "The presents and garland merge into a busy strip around the base at phone size."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the lightning symbol legible from both broad faces. The cool stone separates cleanly from the festive supports and the tower retains its magical identity at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A bright white rectangular block interrupts the blade immediately above the guard on both broad faces.",
+     "There is an irregular triangular hole through the outer blade just below the tip.",
+     "The narrow side has broken-looking white edges and smeared highlights around the upper blade and guard."
+    ],
+    "faults_B": [
+     "The long central blade inset is almost featureless white, with a ragged lower edge.",
+     "Small irregular pits and jagged edges remain on the blade near the tip.",
+     "The pale runes have little contrast against the surrounding silver blade."
+    ],
+    "A": 4,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a much cleaner blade-to-guard junction and a more continuous tip. A's conspicuous white block and open hole make the sword look unfinished."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The small loaded scoop projects sideways from the barrel, visually competing with the main throwing arm.",
+     "The overlapping thorny balls at the front base form a dark, tangled cluster.",
+     "The thin vine and scattered leaves become visual clutter around the barrel at phone size."
+    ],
+    "faults_B": [
+     "The small sideways scoop makes the direction of the throwing mechanism ambiguous.",
+     "The balls in the upper scoop blend into a single yellow-green lump, especially from behind.",
+     "The orange wooden barrel and gold bands have similar brightness, weakening their separation at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's darker wood, brighter metal bands and individually defined thorny ammunition give the mechanism more depth and make its loaded scoop easier to distinguish. Both have a strong silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back of the head, wings and tail lose much of the purple colouring and painted detail visible from the front.",
+     "The rear tail has a broad, washed-out cream patch across its scales.",
+     "At phone size the face, legs and chest collapse into a tiny dark cluster."
+    ],
+    "faults_B": [
+     "The face and surrounding purple cheek scales have little separation at phone size.",
+     "In the first side view the near wing forms a narrow vertical strip that obscures much of the torso.",
+     "The rear wing membranes are comparatively plain beside the sharply defined body scales."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B preserves the dragon's layered scales, golden wing edges and distinctive purple appearance around the entire body. A's rear view looks substantially less finished, which matters for a following pet."
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The white centre of the front badge is blown out and loses its facets.",
+     "The chainmail on the sides and back becomes a busy grey pattern at small size.",
+     "The straight cylindrical silhouette gives little indication of a shin or ankle."
+    ],
+    "faults_B": [
+     "The white centre of the front badge is blown out and loses its facets.",
+     "The chainmail on the sides and back becomes a busy grey pattern at small size.",
+     "The straight cylindrical silhouette gives little indication of a shin or ankle."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have strong red and gold separation, convincing straps and equally readable armour plates. The visible differences are negligible."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "Two separate parallel bowstrings are visible in both broadside views.",
+     "The outer white string extends past the wrapped attachment points to the hooked tips.",
+     "The thick white string obscures much of the bow in the rightmost view."
+    ],
+    "faults_B": [
+     "The bright white bowstring dominates the narrow rightmost view.",
+     "The yellow-green foliage forms indistinct lumps near the upper limb.",
+     "The lower limb has a muddy brown patch in the narrow second view."
+    ],
+    "A": 4,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a single convincing string running between the bindings. A's conspicuous doubled string makes the bow look incorrectly assembled."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The exposed log ends in both side views are pale, nearly featureless discs.",
+     "The small gears and metal patches crowd the front around the central shield."
+    ],
+    "faults_B": [
+     "The hazard stripes blend into the surrounding brown timber, particularly at gameplay size.",
+     "The central shield, gears and metal bands share a rusty orange cast that weakens their separation from the wood.",
+     "The exposed log ends in both side views have flat, repetitive circular markings."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a distinct shield, dark metal reinforcement and bold warning stripes beside the hero. B loses much of that visual information at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The round front jewel has a completely white, featureless centre.",
+     "The upper rim and raised trim have broad blown-out highlights, especially in the second view.",
+     "The closed, nearly cylindrical form resembles a decorated container more than a fitted greave."
+    ],
+    "faults_B": [
+     "Sharp white glare patches interrupt the large upper front panel and surrounding trim.",
+     "The pale pink trim and body merge together across both side views.",
+     "The closed cylindrical shape and flat top make the greave difficult to identify."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A's darker violet recesses separate the layered plates, silver edging and gemstones much more effectively. B looks washed out and has distracting hard reflections across the front."
+   }
+  ]
+ }
+}

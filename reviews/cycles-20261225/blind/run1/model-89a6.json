@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The red-and-white crossbow arms merge with the bolts and snowy battlements at phone size.",
+     "The front banner emblem is soft and uneven around its edges.",
+     "The rear stonework has broad, blurry brown patches beneath the garland."
+    ],
+    "faults_B": [
+     "The dark green crossbow arms lose part of their silhouette against the grass at phone size.",
+     "The small ornaments along the front garland merge into a noisy strip."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the firing mechanisms from the platform more effectively. The snowflake banners and more defined stonework give the tower a more finished appearance across all four views."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The front sun medallion has an irregular white blotch across its centre.",
+     "The outer edges of both shoulder guards taper into thin, disconnected-looking slivers in the side views.",
+     "The lower inside edges of the armholes have jagged, uneven patches."
+    ],
+    "faults_B": [
+     "The front medallion is almost completely blown out to flat white, with a jagged grey patch at its upper edge.",
+     "A bright white shape protrudes from the chest in both side views.",
+     "The shoulder guard edges break into thin, ragged points around the armholes."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains more modelling and depth in the central jewel. B's glaring white disc dominates the chest and looks particularly conspicuous in profile."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The arch and pillars are covered in dense, mottled grey brick detail that obscures the larger stone shapes.",
+     "The masonry across the curved arch has irregular, overlapping-looking joint lines.",
+     "Several small rubble fragments beneath the opening appear suspended against the grass."
+    ],
+    "faults_B": [
+     "The pillar faces have several uneven, partially blurred brick joints.",
+     "The little green patches on top of the arch look like isolated flat dabs.",
+     "Several rubble fragments beneath the opening appear suspended against the grass."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has distinct wedge-shaped arch stones, cleaner bevels and a much clearer hierarchy of forms. A's busy masonry makes the structure look muddier and less legible at a distance."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The green projectiles blend into the surrounding leaves, making the ammunition difficult to distinguish.",
+     "A small pale triangular patch shows beneath the bowl in the rear view.",
+     "The gold barrel bands have soft, indistinct rivets and cloudy highlights."
+    ],
+    "faults_B": [
+     "The red spikes and overlapping leaves become a crowded cluster inside the bowl at phone size.",
+     "The upper and lower gold bands have very bright yellow-orange highlights that flatten some rivet detail.",
+     "A small pale irregular patch is visible beneath the bowl in the rear view."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's pointed red ammunition reads more convincingly as a weapon. The stronger separation between the wooden barrel, metal bands and vegetation also makes the construction easier to understand."
+   }
+  ]
+ }
+}

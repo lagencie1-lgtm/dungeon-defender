@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both armholes have extremely thin, ragged rear edges and stray slivers crossing the openings.",
+     "The front chest jewel has a large jagged white patch obscuring its facets.",
+     "The side waist plates have broad, blurry bands of pink and grey paint."
+    ],
+    "faults_B": [
+     "Both armholes have broken-looking inner edges and thin floating strands.",
+     "The chest jewel is almost completely blown out to solid white.",
+     "The pale front plates and shoulder trim blend together, particularly around the left breast rune."
+    ],
+    "A": 6,
+    "B": 5,
+    "better": "A",
+    "clearly": false,
+    "why": "A retains more depth and separation between the silver trim, purple plates and magical details. Both suffer from conspicuously unfinished-looking armholes."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rear has a second belt buckle almost identical to the front buckle.",
+     "The straight cylindrical silhouette and flat-looking top make it resemble a barrel more than leg armour.",
+     "The lower side plates have indistinct dark patches around the rivets."
+    ],
+    "faults_B": [
+     "The rear repeats the front belt buckle.",
+     "Both sides have muddy, uneven paint and conspicuous dark creases beneath the upper orange trim and lower belt.",
+     "The thick, uneven orange rims and nearly cylindrical body give it a barrel-like silhouette."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner overlapping plates, sharper rivets, more convincing metallic highlights and substantially better side painting. The intended equipment type remains ambiguous."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright blade inset ends abruptly in a flat horizontal cut below the arched recess on both broad faces.",
+     "The side faces of the gold guard and pommel have blurry, featureless patches.",
+     "The leather wrapping becomes indistinct and uneven on the rear and right side."
+    ],
+    "faults_B": [
+     "The bright blade inset has slightly ragged edges near its upper arch and lower tip.",
+     "The side faces of the gold guard and pommel have blurry, featureless patches.",
+     "The leather wrapping becomes indistinct and uneven on the rear and right side."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's luminous inset follows the recessed blade shape more naturally. Both have a strong, immediately recognisable sword silhouette and essentially identical hilt quality."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The snowflake on the first side is thin, uneven and much less defined than the front emblem.",
+     "The gold scrollwork on the rear crystal cluster breaks into small, disconnected-looking marks.",
+     "The bright yellow-green foliage around the base forms distracting spiky patches."
+    ],
+    "faults_B": [
+     "The crystal cluster has broad cloudy grey-purple patches that obscure the individual facets and gold ornament.",
+     "The front snowflake nearly disappears into the pink panel, and the side emblems are faint and smeared.",
+     "The white ice fringe and gold rim have muddy brown-grey shadows that blur their separation."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's distinct crystal facets, bright trim and stronger light-dark separation preserve the tower's identity at actual phone size. B loses much of its crystal definition and decorative detail at that distance."
+   }
+  ]
+ }
+}

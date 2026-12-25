@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front gem is blown out to a flat white disc.",
+     "The silver trim has uneven, fuzzy edges, especially along the lower back.",
+     "The thin hanging star decorations on the sides look stretched and faint."
+    ],
+    "faults_B": [
+     "The front crescent and gem have broken-looking white patches.",
+     "The blue panels show large, uneven polygonal patches, particularly on the front and right side.",
+     "The inner top rim has jagged white marks in the front and side views."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate painted surfaces, cleaner ornamentation and stronger material definition from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back of the tunic is almost completely flat brown, with little definition between its surfaces.",
+     "The fingers merge into blunt, uneven shapes in the side views.",
+     "The boots and wristbands have soft, indistinct edges and very little surface detail."
+    ],
+    "faults_B": [
+     "The fingers have dark, ragged separations and uneven tips in the side views.",
+     "The back of the head has a conspicuous vertical shading line below the hair."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B gives the goblin much stronger facial definition, convincing leather highlights and carefully painted clothing on the back. Its expression and equipment remain distinct at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The centre of the sun emblem is largely featureless white.",
+     "The broad leather panel on the back has soft, indistinct shading."
+    ],
+    "faults_B": [
+     "The centre of the sun emblem is almost solid white, with an irregular polygonal outline.",
+     "The right-side strap rivets have conspicuous offset rings that make them look doubled.",
+     "The leather straps have slightly rough, uneven highlighted edges on the back."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong silhouette and an immediately readable sun emblem. B has richer leather brushwork, but its offset rivet details and flatter gem detract from that improvement."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Both side views expose large, dark, angular gaps beneath the shoulder plates where the sleeves appear cut away.",
+     "The chain links become blurry and stretched around the sides of the lower tunic.",
+     "The chest clasp has a completely white centre with no visible surface detail."
+    ],
+    "faults_B": [
+     "Both sleeves have large black openings with jagged diagonal edges beneath the shoulder plates.",
+     "The chain pattern is smeared and enlarged along the lower sides, especially in the left-side view.",
+     "The front chest clasp has an uneven, nearly featureless white centre."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the blue plates, metal edging and chain mail more effectively, especially across the back. The conspicuous sleeve openings remain a major flaw in both versions."
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The two crossbows overlap visually from the front, making their individual shapes hard to distinguish.",
+     "The rear stonework has broad, softly shaded blocks with little painted surface detail."
+    ],
+    "faults_B": [
+     "The pink stone, red platform and pink banners merge into one colour mass at phone size.",
+     "The two crossbows overlap visually from the front.",
+     "The pale banner emblems lose definition against the bright pink cloth."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A separates the stone foundation, banners and weapons much more clearly. Its defensive structure remains readable at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back of the head and ears has broad, blurry yellow-orange patches with very little fur definition.",
+     "The hindquarters and lower tail look smooth and unfinished compared with the face.",
+     "The cream tail tip has an abrupt, jagged transition into the orange fur."
+    ],
+    "faults_B": [
+     "The outer edge of the tail near its cream tip has several sharp, uneven projections.",
+     "The fur beneath the back of the head forms a crowded cluster of dark spikes."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has deliberate fur strokes and stronger modelling across the ears, back, legs and tail. The appealing face is supported by equally convincing paint from behind."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Almost the entire shell disappears in the rightmost view, exposing the background through the armour.",
+     "The crystal and armour edges terminate in abrupt vertical cuts in the front and rear views.",
+     "Detached-looking purple fragments and thin floating strips surround the open side."
+    ],
+    "faults_B": [
+     "The crystal spikes vary awkwardly in size and spacing across the upper shell.",
+     "The lower layered trim ends in thin, uneven edges in the rightmost view.",
+     "The broad purple shell has soft, indistinct paint compared with the sharply faceted crystals."
+    ],
+    "A": 2,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "A is visibly broken from multiple angles. B has a coherent armour shell, legible crystal decoration and a clearly defined opening."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The orange tree trunks, central wooden planks and circular ornament blend together.",
+     "The exposed log ends on both sides are flat and pale with barely visible grain.",
+     "The numerous thin roots and small presents become a tangled orange cluster at phone size."
+    ],
+    "faults_B": [
+     "The exposed log ends on both sides have much flatter paint than the surrounding bark.",
+     "The roots crowd into the presents at the bottom corners.",
+     "The central ornament and upright tree silhouette make the structure resemble a decorated doorway at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's darker bark distinguishes the supporting trunks from the wooden barrier and gold ornament. The improvement is visible at gameplay scale, although both versions share the same crowded silhouette."
+   }
+  ]
+ }
+}

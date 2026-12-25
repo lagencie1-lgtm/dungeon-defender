@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade's central strip is blown out to featureless white on both broad faces.",
+     "The upper blade has irregular chipped-looking patches and jagged highlights near the tip.",
+     "The side view merges the guard crystals into a crowded purple lump."
+    ],
+    "faults_B": [
+     "A bright white rectangular block interrupts the blade immediately above the guard on both faces.",
+     "Small angular holes reveal the background near the blade tip.",
+     "The narrow side view has large washed-out patches along the blade."
+    ],
+    "A": 6,
+    "B": 4,
+    "better": "A",
+    "clearly": true,
+    "why": "A reads as a complete magical sword. B's conspicuous white block and holes near the tip make the blade look unfinished."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The sword guard collapses into an indistinct gold spike in the side views.",
+     "The tiny presents, foliage and snow around the base merge into a busy fringe at phone size."
+    ],
+    "faults_B": [
+     "The pale roof gives the purple lightning symbol little contrast at phone size.",
+     "The sword guard collapses into an indistinct gold spike in the side views.",
+     "The bright snow and pale stones around the base blend together, obscuring their individual shapes."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's darker roof separates the snow, gold trim and glowing lightning symbol more effectively. Its magical identity survives the phone-size view better."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The low orange step at the rear projects awkwardly from the wall, with a dark gap beneath it.",
+     "The anvil has soft, indistinct edges where it meets its pedestal in the right-side view."
+    ],
+    "faults_B": [
+     "The furnace opening contains a blurry yellow-orange patch with little distinct flame detail.",
+     "The metal bands, anvil and brickwork share a reddish cast that makes their materials difficult to distinguish.",
+     "The side and rear bricks have soft, uneven edges and indistinct mortar lines."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a convincing fiery focal point, sharper masonry and substantially clearer separation between iron, brick and gold. B loses much of that definition."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Small green slits show through the shoulder covering in the first side view.",
+     "The front skirt has broad, mottled yellow-brown patches with poorly defined folds.",
+     "The shoulder covering ends in thin, ragged points around the arm openings."
+    ],
+    "faults_B": [
+     "Two conspicuous green gaps cut through the shoulder covering in the first side view.",
+     "The front brooch has a featureless white hotspot.",
+     "The front skirt has broad, mottled yellow-brown patches with poorly defined folds."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "The silhouettes and painted folds are nearly identical. A has smaller shoulder gaps and retains more detail in the front brooch."
+   }
+  ]
+ }
+}

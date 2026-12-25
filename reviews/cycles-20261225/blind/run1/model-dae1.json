@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The underside has two thin, abruptly cut-off strips hanging down at the corners.",
+     "The broad purple panels have soft, patchy shading beside the sharply painted gold trim.",
+     "The front diamond has a slightly uneven, thick outer frame."
+    ],
+    "faults_B": [
+     "Large sections of the shell are missing, exposing dark interior faces from three angles.",
+     "The side edges end in jagged spikes and disconnected floating slivers.",
+     "The orange surface has badly stretched paint and a large washed-out highlight."
+    ],
+    "A": 8,
+    "B": 2,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a coherent armour silhouette, distinct materials and a readable central ornament. B is visibly broken from almost every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rightmost view shows two overlapping round shield faces with separate gold rims and bosses.",
+     "The helmet dome has broad, blurry vertical patches.",
+     "The rear tunic and boots have noticeably softer, less defined paint than the front."
+    ],
+    "faults_B": [
+     "The shield interior in the rear view is a flat orange surface with almost no painted detail.",
+     "The helmet dome has mottled, angular dark patches.",
+     "The spear hand in the second view has a swollen, poorly separated thumb and fingers."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B removes the conspicuous doubled shield, retains the expressive face and has more clearly defined armour, cloth and wood."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The two crossbows overlap heavily in the rightmost view, merging their limbs and arrowheads.",
+     "Thin dark lines crisscross the wooden deck between the mounts.",
+     "At phone size the crossbows become difficult to distinguish against the bright deck."
+    ],
+    "faults_B": [
+     "The two crossbows overlap heavily in the rightmost view, merging their limbs and arrowheads.",
+     "Thin dark lines crisscross the wooden deck between the mounts.",
+     "At phone size the crossbows become difficult to distinguish against the bright deck."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have equally strong round silhouettes, attractive painted masonry and readable striped banners. The weapon silhouettes and their readability at gameplay scale are effectively identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The central jewel is an almost featureless white spot, especially from the front.",
+     "The rear spikes and their base blend into a broad, nearly uniform orange surface.",
+     "The lower band becomes softly defined and uneven along the sides."
+    ],
+    "faults_B": [
+     "The rear spikes and their base blend into a broad, nearly uniform orange surface.",
+     "The lower band becomes softly defined and uneven along the sides.",
+     "The front jewel has a slightly muddy grey lower edge."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have an immediately recognizable crown silhouette. B narrowly wins because the central jewel retains visible facets and depth where A loses nearly all detail to white glare."
+   }
+  ]
+ }
+}

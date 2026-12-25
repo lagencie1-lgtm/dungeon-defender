@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blade has long, flat bands of grey with very little painted surface detail.",
+     "The central guard jewel is almost solid white, losing its facets.",
+     "From both sides the guard looks like a stack of rectangular blocks."
+    ],
+    "faults_B": [
+     "The blade has long, flat colour bands with little painted surface detail.",
+     "The central guard jewel is almost solid white.",
+     "The guard has a conspicuously blocky, stepped profile from both sides."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a clean, unmistakable sword silhouette and the same weaknesses in surface detail and guard construction. The warmer highlights in B make little difference at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper plate floats completely above the lower shell in the second view.",
+     "Large sections of the shell are missing, leaving jagged openings and thin dangling fragments.",
+     "The broad brown surfaces have dark, muddy patches and almost no readable painted detail."
+    ],
+    "faults_B": [
+     "The broad golden dome has soft, smeared-looking diagonal streaks.",
+     "The upper highlight spreads into a large, nearly featureless yellow patch.",
+     "The low rounded silhouette resembles a padded cushion, making its purpose as shoulder armour unclear."
+    ],
+    "A": 2,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a coherent shell, continuous trim and identifiable decorative details from every angle. A is visibly broken."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front-facing bolt tip blends into the white snow immediately above it.",
+     "The brown bow arms merge visually with the wooden tower behind them.",
+     "At phone size the gifts, garland and snowy base collapse into a busy band of small bright marks."
+    ],
+    "faults_B": [
+     "The front-facing bolt tip is small and partly lost against the snowy upper assembly.",
+     "The rear crank and surrounding gold fittings form a crowded cluster.",
+     "At phone size the decorations around the base become indistinct."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "The striped bow arms remain distinct from the wooden body even in the phone view. Stronger separation of the gold fittings, red bolt and snow also makes the firing mechanism easier to recognise."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The pink frame blends into the muted purple panels, particularly on the sides.",
+     "The side-panel runes have soft, uneven strokes and fuzzy edges.",
+     "The lower rim and vertical rails have visibly uneven, wavy edges."
+    ],
+    "faults_B": [
+     "The rune in the second view breaks into a fuzzy cluster of bright specks.",
+     "There are dark scratches and rough patches along the pale horizontal rails in the fourth view.",
+     "The upper front jewel and adjacent side jewel are washed out to almost pure white."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B separates the pale armour frame, recessed purple panels and faceted gems much more effectively. Its construction remains legible at small size despite rough paint along several edges."
+   }
+  ]
+ }
+}

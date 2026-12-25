@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The chest jewel is blown out to a featureless white disc.",
+     "The scales bunch into irregular lumps around the underarms and lower side seams.",
+     "The back scales are softer and less distinct than the front scales."
+    ],
+    "faults_B": [
+     "The chest medallion and belt buckle sit noticeably to the right of the neckline in the front view.",
+     "The scales merge into lumpy ridges beneath the sleeves.",
+     "The chest jewel loses most of its detail in white glare."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has a better aligned chest ornament and buckle, giving the armour a more balanced front view. Both have similarly uneven scales around the sides."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The rope wraps merge into bulky, uneven knots around the posts.",
+     "The garland, ornaments and presents become a crowded strip of tiny details at phone size.",
+     "The exposed log ends have soft, indistinct painted rings."
+    ],
+    "faults_B": [
+     "The exposed log ends have conspicuous flat brown circles surrounded by pale rims.",
+     "The rope wraps look pinched and uneven where they cross the striped posts.",
+     "The small decorations blur together at phone size."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has more convincing timber ends and slightly clearer separation between the festive decorations. Both retain a strong barricade silhouette at gameplay size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Jagged white patches interrupt the front crescent, jewel and lower trim.",
+     "The blue panels have large, uneven polygonal patches, particularly on the right side.",
+     "The upper and lower bands have wavy edges and uneven thickness around the sides."
+    ],
+    "faults_B": [
+     "The front jewel is almost entirely white glare.",
+     "The fine silver decorations on the side panels are uneven and partially blurred.",
+     "The lower silver band has a ragged upper edge on the back."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate painted highlights, cleaner silver trim and much better finished side panels. A's conspicuous white flecks and patchy surfaces make it look unfinished."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The blade's central strip is blown out to solid white with slightly ragged edges.",
+     "The blade faces have faint streaks and uneven shading near the tip.",
+     "The gold guard has soft, merged folds around its centre."
+    ],
+    "faults_B": [
+     "A conspicuous crossed outline interrupts the bottom of the central blade strip in the front view.",
+     "The central strip has a blunt square top that sits awkwardly inside the pointed recess.",
+     "The blade faces have uneven streaks near the tip."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous centre follows the blade recess more convincingly and reads cleanly at small size. B has a distracting geometric overlap immediately above the guard. The silhouettes are equally strong."
+   }
+  ]
+ }
+}

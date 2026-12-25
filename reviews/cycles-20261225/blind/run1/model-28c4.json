@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The front pressure gauge has a glaring white spot over the needle pivot.",
+     "The rear panel is largely flat brown with very little painted detail.",
+     "The shoulder straps have uneven, slightly pinched curves in the side views."
+    ],
+    "faults_B": [
+     "A bright angular white reflection obscures several markings on the front gauge.",
+     "The rear panel is largely featureless compared with the detailed front.",
+     "The two shoulder straps sit at noticeably different angles in the front view."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a distinctive mechanical backpack silhouette and convincing metal and leather surfaces. Neither consistently improves the gauge, straps or rear detailing."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper canopy has broad yellow highlights that obscure individual leaf shapes.",
+     "Several lower foliage clusters merge into indistinct dark green masses.",
+     "The small green clumps around the roots look like separate rounded lumps."
+    ],
+    "faults_B": [
+     "The roots extend into long, flat triangular spikes on every side.",
+     "The canopy consists of conspicuously separate stacked blobs with dark seams between them.",
+     "The leaf painting becomes blurry and stretched across the lower canopy."
+    ],
+    "A": 8,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a much more natural crown, better-defined painted leaves and a coherent trunk base. B's pointed roots and stacked foliage visibly undermine the silhouette."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The crystal is almost completely blown out to white, losing most of its facets.",
+     "The wooden shaft protrudes down one side of the gold end cap in the fourth view.",
+     "The gold prongs have visibly angular bends and uneven tips."
+    ],
+    "faults_B": [
+     "Most crystal faces remain featureless white, particularly in the side views.",
+     "The wooden shaft protrudes down one side of the gold end cap in the fourth view.",
+     "The gold prongs have visibly angular bends and uneven tips."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B preserves slightly more facet definition on the crystal, especially from the front. The silhouette, shaft painting and end-cap defect are otherwise nearly identical."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The second view has a large washed-out cream patch across the head, back and wing, erasing much of the feather definition.",
+     "The crown and upper feathers lose their edges in intense white highlights.",
+     "At phone size the pale face, crest and body merge into a small indistinct light shape."
+    ],
+    "faults_B": [
+     "The upper back has a concentrated yellow-orange highlight that flattens several feather tips.",
+     "The lower back feathers have heavy dark outlines that become visually crowded.",
+     "At phone size the necklace and chest ornament disappear into the body."
+    ],
+    "A": 7,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B retains deliberate feather painting across all four views, with strong separation between the blue crest, orange plumage and cream face. Its eyes and owl silhouette remain more legible beside the hero."
+   }
+  ]
+ }
+}

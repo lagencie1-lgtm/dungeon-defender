@@ -1,0 +1,75 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The gear centre is a flat, glaring white disc on both faces.",
+     "The thick outer jaw edges have broad, blurry orange and cream patches in the side views."
+    ],
+    "faults_B": [
+     "A bright white blob sits off-centre on the jaw crossbar and protrudes visibly in the side views.",
+     "The thick outer jaw edges have broad, blurry orange and cream patches in the side views."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "The white centre in A at least aligns with the gear. B has a conspicuous misplaced white lump that breaks the otherwise convincing painted design."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The back has broad, soft orange bands with much less defined fabric detail than the sides.",
+     "The lower inside of the hood has muddy, indistinct brown folds."
+    ],
+    "faults_B": [
+     "The forehead jewel is almost completely white and sticks out as a bright lump in profile.",
+     "The back has broad, soft orange bands with much less defined fabric detail than the sides.",
+     "The lower inside of the hood has muddy, indistinct brown folds."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "Both have a strong hood silhouette. A's shaded jewel looks more convincingly seated in its gold setting."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The chest jewel is blown out into a featureless white circle.",
+     "Both armholes have ragged, paper-thin inner edges and stray slivers crossing the openings.",
+     "The shoulder plates taper into sharp, uneven hanging strips in profile."
+    ],
+    "faults_B": [
+     "The chest jewel has an irregular pale centre with jagged, disconnected-looking white facets around its rim.",
+     "Both armholes have ragged, paper-thin inner edges and stray slivers crossing the openings.",
+     "The shoulder plates taper into sharp, uneven hanging strips in profile."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "B retains more shading in the chest jewel but its broken-looking rim is distracting. Both have equally rough side silhouettes despite the attractive painted back."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The bowstring is missing between the limb tips, with only a short white segment beside the grip.",
+     "The central ornament breaks into disconnected, jagged pieces with visible gaps in the rightmost view.",
+     "The lower limb tip has thin spikes projecting beyond its curled end."
+    ],
+    "faults_B": [
+     "The lower limb tip has thin spikes beside the string attachment.",
+     "The string becomes a thick, uneven white streak over the lower limb in the rightmost view."
+    ],
+    "A": 3,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a complete, immediately readable bow silhouette and a substantially cleaner central assembly. A looks broken from multiple angles."
+   }
+  ]
+ }
+}

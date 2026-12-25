@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rightmost sun emblem has a hard, irregular white spot in its centre.",
+     "A bright white sliver protrudes from the right edge of the front-facing boot.",
+     "The rear ankle panel has soft, unevenly painted borders."
+    ],
+    "faults_B": [
+     "The rear ankle panel has soft, unevenly painted borders.",
+     "The cream toe has a broad, washed-out highlight with little painted definition."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has cleaner sun emblems without the distracting white flecks. The silhouette and main painted forms are nearly identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The blade's central white strip has a conspicuous flat step below its pointed upper end.",
+     "Both narrow blade faces have streaky, indistinct orange markings.",
+     "The rightmost grip has much less distinct leather wrapping than the broad views."
+    ],
+    "faults_B": [
+     "The central white strip is extremely bright and largely featureless.",
+     "Both narrow blade faces have streaky, indistinct orange markings.",
+     "The rightmost grip has much less distinct leather wrapping than the broad views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has a more continuous, pointed central blade inset. The improvement is small, and the weaker side painting remains."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The large blue crystals have cloudy, blurred shading that obscures their facets.",
+     "The purple rock base looks soft and lumpy, with poorly separated stones.",
+     "Several smaller crystals blend into one another at their roots."
+    ],
+    "faults_B": [
+     "The tall central crystal in the second view has thin, streaky pink lines across its tip.",
+     "Bright cyan patches at the crystal roots obscure some of the boundaries against the rocks."
+    ],
+    "A": 6,
+    "B": 9,
+    "better": "B",
+    "clearly": true,
+    "why": "B has much sharper crystal planes, distinct individual stones and stronger separation between the luminous crystals and their base. The cluster reads immediately at small size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Two parallel white strings run through the open bow in both broad views.",
+     "A large pale, flattened ornament sits behind the grip and appears as projecting lobes in the narrow view.",
+     "Small white string ends protrude beyond the lower curled limb."
+    ],
+    "faults_B": [
+     "The bowstring is a thick, uniformly bright white line with visibly jagged edges.",
+     "The upper central silver surfaces in the narrow view are washed out, losing painted detail."
+    ],
+    "A": 4,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a single coherent string and a clean opening around the grip. A's doubled strings and projecting pale ornament make the bow look incorrectly assembled."
+   }
+  ]
+ }
+}

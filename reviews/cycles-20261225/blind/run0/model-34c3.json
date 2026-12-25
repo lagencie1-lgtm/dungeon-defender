@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The blue centre looks blurred, with an indistinct diamond-shaped highlight.",
+     "The small crystal clusters along the front rim merge into jagged blue blobs."
+    ],
+    "faults_B": [
+     "The pale centre has almost no internal definition and blends into the surrounding stone.",
+     "The rim crystals have patchy purple and cyan colouring that obscures their facets.",
+     "The inner and outer stone rings are difficult to distinguish at small size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a distinct magical centre, better separation between the stone rings and more readable crystals from every angle."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The side views show an enormous unsupported overhang of paving slabs above a very thin wall.",
+     "The back has broad, dark brick faces with much less painted detail than the front.",
+     "The glowing cracks look like isolated orange slashes with little surrounding fracture detail."
+    ],
+    "faults_B": [
+     "The side views show the same disproportionately deep overhang above a thin wall.",
+     "The rear brickwork is muddy, with several mortar lines disappearing into shadow.",
+     "The front cracks are thin and faint enough to disappear at phone size."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's luminous fissures and stronger brick-edge highlights communicate the volcanic material more convincingly. Both share the awkward side silhouette."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bright yellow flower centre loses much of its internal detail in the front view.",
+     "The overlapping leaves, vines and small mushrooms around the barrel become visually crowded at gameplay size."
+    ],
+    "faults_B": [
+     "The large petals and rear buds have broad, smooth patches with very little painted vein detail.",
+     "The yellow-green foliage merges with the gold barrel bands at gameplay size.",
+     "The front flower centre appears pale and indistinct around its lower edge."
+    ],
+    "A": 9,
+    "B": 8,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more deliberate petal brushwork, deeper foliage shadows and clearer separation between the plant and barrel. Its flower silhouette remains immediately recognizable beside the hero."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The opening at the bottom front contains a large, nearly featureless dark patch with a hard vertical edge.",
+     "The long roots on the side walls have stretched, streaky bark detail and abrupt upper ends.",
+     "The canopy has several blunt, rounded lobes with little individual leaf definition in the shadows."
+    ],
+    "faults_B": [
+     "A detached stone block visibly floats above the broken wall in the second view.",
+     "A pale horizontal brick projects across the dark opening at the bottom front, appearing suspended inside it.",
+     "The canopy has soft, smeared yellow-green patches, especially across the rear and right sides."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has more coherent ruined masonry and sharper foliage painting. B's floating block and awkwardly obstructed opening make the structure look visibly broken."
+   }
+  ]
+ }
+}

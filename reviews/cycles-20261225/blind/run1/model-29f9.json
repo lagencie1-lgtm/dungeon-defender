@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear red panels are almost completely blank, with little painted depth.",
+     "The smaller crystals merge into the dark base of the central crystal.",
+     "The white top surface is washed out around the crystal cluster."
+    ],
+    "faults_B": [
+     "The rear red panels lack distinctive painted detail.",
+     "The white top surface loses detail in the brightest areas.",
+     "The silver snowflake becomes difficult to distinguish at gameplay size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more distinct crystal facets, stronger separation between the smaller crystals and clearer stonework. The improvement is modest at phone size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A conspicuous white zigzag seam runs down the right side through the belt and lower hem.",
+     "The armholes have irregular, overlapping dark flaps with ragged edges.",
+     "The green fabric beneath the front medallion has muddy, indistinct folds."
+    ],
+    "faults_B": [
+     "A bright broken seam crosses the right side of the torso, belt and skirt.",
+     "The armholes expose large dark inner surfaces with uneven, torn-looking edges.",
+     "The front shoulders are visibly uneven, with a dark hanging flap on the right."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have attractive leaf ornamentation and a recognizable silhouette, but the conspicuous side seam and poorly resolved armholes undermine both versions."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The central gemstone is almost solid white, obscuring its facets.",
+     "Small detached bright slivers appear beside the upper rim in the right-side view.",
+     "The lower rear scrollwork has soft, uneven edges."
+    ],
+    "faults_B": [
+     "Detached white fragments float beyond the gemstone in the side views.",
+     "Bright stray streaks appear above the rim and beside the suspension loop.",
+     "The central gemstone has a large jagged white patch across its face."
+    ],
+    "A": 7,
+    "B": 5,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a considerably cleaner profile. B retains more shading inside the gemstone, but the detached white fragments visibly break the silhouette."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A triangular gap interrupts the shingles near the middle of the left-side roof.",
+     "The rear gable contains a thin crooked strip hanging from the roof peak.",
+     "The side wall planks and roof tiles have broad, flat areas with little painted material detail."
+    ],
+    "faults_B": [
+     "A triangular gap remains between shingles near the middle of the left-side roof.",
+     "A thin crooked strip hangs into the open rear gable.",
+     "The rear horizontal timber has a rough, irregular upper edge."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has substantially better painted shingle edges, wood grain, masonry shading and material separation. The building holds its depth and character much better at small size, despite the remaining roof defects."
+   }
+  ]
+ }
+}

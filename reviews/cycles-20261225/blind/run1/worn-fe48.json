@@ -1,0 +1,43 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The helmet's back is a broad, nearly featureless pink surface with a dark horizontal seam beneath the rim.",
+     "The shoulder crystals merge into lumpy purple masses, especially in the side view.",
+     "The chest jewel and several hip and knee highlights are blown out to white, obscuring their painted detail."
+    ],
+    "faults_B": [
+     "In the front view the helmet faces sharply sideways while the breastplate faces forward.",
+     "The back of the helmet has a large smooth purple area with little painted definition.",
+     "The small shoulder crystals look scattered and uneven, with several reduced to tiny purple stubs."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more distinct armour layers, cleaner shoulder contours and stronger separation between purple plates and silver trim at phone size. The sideways helmet compromises its front silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The side shoulder plate has a conspicuous muddy grey-green smear across its upper surface.",
+     "The back of the helmet and both rear shoulder plates lose most of the dark painted detailing visible from the front.",
+     "The outer forearm and side of the shin have blurry, uneven brown patches between the orange bands."
+    ],
+    "faults_B": [
+     "The side view shows a dark open gap between the upper arm and breastplate beneath the shoulder.",
+     "The weapon guard has soft, irregular orange forms with little definition around the blade base.",
+     "The broad boot toes are visibly faceted and have much less painted detail than the shin plates."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B carries the dark forged-metal finish, glowing cracks and crisp orange edging around the entire helmet and shoulders. The armour reads as a coherent fire knight from every angle, with substantially cleaner side and rear surfaces."
+   }
+  ]
+ }
+}

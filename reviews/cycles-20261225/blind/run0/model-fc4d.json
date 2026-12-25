@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The broad yellow dome has soft, streaky shading with little definition across the front and back.",
+     "The thin supports beneath the arch look uneven and taper to blunt ends.",
+     "The dark rectangular ornament protrudes awkwardly from the edge in the front and back views."
+    ],
+    "faults_B": [
+     "The shell is split into disconnected curved fragments with large open gaps.",
+     "Most views expose dark brown interior surfaces with almost none of the yellow exterior visible.",
+     "Thin floating slivers and jagged edges surround the broken shell in the second view."
+    ],
+    "A": 7,
+    "B": 1,
+    "better": "A",
+    "clearly": true,
+    "why": "A has a complete, rounded armour silhouette from every angle. B is fragmented beyond recognition."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The chest jewel is blown out to a featureless white patch and projects conspicuously in both side views.",
+     "The shoulder trim ends in thin, ragged points around the arm openings.",
+     "The lower side plates have blurry, streaked orange highlights."
+    ],
+    "faults_B": [
+     "The chest jewel has an irregular pale centre with a jagged outline.",
+     "The outer shoulder trim forms a thin detached-looking arc in the rightmost view.",
+     "The lower side plates have soft, smeared orange highlights."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "Both have strong layered armour silhouettes and a well-painted back. B's less glaring chest jewel preserves more of the surrounding metalwork."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The rocky base has a few scattered bright flecks that look like paint specks.",
+     "The small central blue crystal blends into the larger blue crystal in the front view."
+    ],
+    "faults_B": [
+     "The large blue crystal in the second view has a broad, cloudy pink-white patch obscuring its facets.",
+     "The rocky base loses much of its surface definition, especially across the back.",
+     "The overlapping crystals have weak edge separation in the rightmost view."
+    ],
+    "A": 9,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A's crisp facets, deeper contact shadows and distinct rocky base give the cluster more volume and clearer individual crystals at phone size."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The back of the boot has a broad muddy olive patch with angular dark marks near the heel.",
+     "The moss around the cuff looks lumpy and blurred, particularly in the second view.",
+     "The gold leaf ornament on the toe merges into the similarly coloured toe cap."
+    ],
+    "faults_B": [
+     "The rear panel has conspicuous triangular dark patches just above the sole.",
+     "The moss around the upper rim looks blurry and clumped together.",
+     "The front diamond has a hazy pale centre with poorly defined edges."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a readable chunky boot silhouette, distinctive thorn vines and strong gold edging. Their softer rear panels and uneven moss detail are comparable."
+   }
+  ]
+ }
+}

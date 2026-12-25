@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The central gem has a jagged white patch that obscures its facets.",
+     "Detached white slivers surround the outer rim and hanging loop in the right-hand view.",
+     "The gem breaks into irregular white fragments in both side views."
+    ],
+    "faults_B": [
+     "The central gem is almost solid white, with very little readable facet shading.",
+     "The gem projects prominently from the setting as a blunt angular block in both side views.",
+     "The rear lantern and leaves blend into the surrounding metal."
+    ],
+    "A": 4,
+    "B": 6,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a substantially cleaner outline and a coherent gemstone shape. A has conspicuous white fragments that make the asset look broken."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A large pale streak obscures the purple folds on the left-hand side of the crown.",
+     "The rear crown has broad, softly blurred shading with little fabric definition.",
+     "The white centre of the star buckle loses its internal detail."
+    ],
+    "faults_B": [
+     "A large pale streak obscures the purple folds on the left-hand side of the crown.",
+     "The rear crown has broad, softly blurred shading with little fabric definition.",
+     "The star buckle becomes a bright white protrusion in the side views."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have an immediately recognizable crooked wizard-hat silhouette and nearly identical painting flaws. Neither has a meaningful advantage at phone size."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bowstrings appear as short disconnected segments beneath the bow tips in the front and rear views.",
+     "The rear crank and overlapping wooden fittings merge into a cluttered central mass.",
+     "The striped braces and small fasteners become indistinct at gameplay size."
+    ],
+    "faults_B": [
+     "The bowstrings appear as short disconnected segments beneath the bow tips in the front and rear views.",
+     "The orange bow limbs blend into the wooden firing mechanism and support structure.",
+     "The rear crank and surrounding fittings are difficult to distinguish from one another."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's dark metal bow separates the weapon from its wooden base, making the crossbow much easier to recognize in the gameplay view. B loses that distinction."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "A second paw-print medallion appears on the back of the collar.",
+     "The moss on the near ear in the left-hand profile has a blurry, uneven edge.",
+     "At gameplay size the grey face, ears and body merge into a small mottled shape."
+    ],
+    "faults_B": [
+     "A second paw-print medallion appears on the back of the collar.",
+     "The bright yellow-green moss on the crown and back has patches of nearly solid yellow.",
+     "At gameplay size the facial features are difficult to distinguish."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's more distinct moss edges, warmer eyes and stronger separation around the collar give the puppy slightly more presence at small size. Both share the appealing silhouette and duplicated collar ornament."
+   }
+  ]
+ }
+}

@@ -810,6 +810,14 @@ function TerrainBuilder.Keep(c)
 		surface(CFrame.lookAt(c + (from + to) / 2 + Vector3.new(0, -2, 0), c + to + Vector3.new(0, -2, 0)),
 			Vector3.new(HubLayout.PathWidth, 4, (to - from).Magnitude), M.Cobblestone)
 	end
+	-- a flat round of paving under every station's stone ring: where a path met the plaza at an angle the ground had a
+	-- lip, and the ring lay on that lip, up to 0.8 studs over the rest of the ground (2026-12-25, measured)
+	for _, s in HubLayout.Stations do
+		local station = Vector3.new(s.At.X, 0, s.At.Z)
+		local ringAt = c + station - station.Unit * (s.RingOffset or HubLayout.RingOffset)
+		t:FillCylinder(CFrame.new(ringAt + Vector3.new(0, 1, 0)), 10, HubLayout.RingRadius + 3, M.Air)
+		t:FillCylinder(CFrame.new(ringAt + Vector3.new(0, -2, 0)), 4, HubLayout.RingRadius + 3, M.Cobblestone)
+	end
 	-- rolling hills outside the walls, higher further out, and a ring of mountains as the far skyline
 	for _ = 1, 26 do
 		local a = rng:NextNumber(0, math.pi * 2)

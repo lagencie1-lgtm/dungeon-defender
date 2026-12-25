@@ -18,6 +18,7 @@ local SKIN_MARKER = "c_0_255_0"
 local LOOK_SCALE = 1.35 -- monsters are drawn this much bigger than their hit size (see goblinMesh)
 -- the enemy each image-to-3D model was painted as: it keeps the model's own colours, its variants get a tint
 local PLAIN_KIND = { Goblin = true, ["Ember Imp"] = true, ["Obsidian Knight"] = true, ["Magma Slime"] = true, Shade = true }
+local TURNED = { enemy_slime = 14 }
 local function goblinMesh(model, body, stats)
 	-- a rigged version (bones, art/blender/rig_monster.py) wins once it has loaded; the solid one stays the fallback
 	local base = stats.Model or ("enemy_" .. string.lower(stats.Look or "Goblin"))
@@ -36,6 +37,11 @@ local function goblinMesh(model, body, stats)
 	-- drawn 1.35x the hit size: from the top-down run camera on a phone the goblins were specks (cycle 6 film);
 	-- hits, health and speed stay as they were
 	look:ScaleTo(look:GetScale() * (s * 1.95 * LOOK_SCALE) / size.Y)
+	-- the slime's face sits 14 degrees to one side of its model's front (measured 2026-12-25): it looked past the road
+	local turned = TURNED[base]
+	if turned then
+		look:PivotTo(look:GetPivot() * CFrame.Angles(0, math.rad(turned), 0))
+	end
 	local box, newSize = look:GetBoundingBox()
 	local bottom = box.Position - Vector3.new(0, newSize.Y / 2, 0)
 	-- the feet: the body rides s * 0.74 over the ground (see the walk in Start), so the model's bottom goes there

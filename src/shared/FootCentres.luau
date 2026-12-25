@@ -1,0 +1,32 @@
+-- Written by scripts/foot_centres.py (measured on the live meshes): the middle of what touches the ground, from the middle
+-- of the model's box (x right, z back), half its width and depth (w, d), and how much higher one side of a crooked
+-- foot sits than the other (t: that much has to go into the ground); all in shares of the model's height.
+return {
+	crystal_cluster = { x = -0.0135, z = 0.0232, w = 0.2937, d = 0.3074, t = 0.0158 },
+	keep_field_bush = { x = 0.1179, z = 0.0080, w = 0.6114, d = 0.6125, t = 0.0167 },
+	keep_hero = { x = -0.0660, z = -0.0281, w = 0.3066, d = 0.3046, t = 0.0000 },
+	keep_lantern = { x = 0.0894, z = -0.0000, w = 0.0916, d = 0.0903, t = 0.0000 },
+	keep_quests = { x = 0.0672, z = 0.0001, w = 0.3951, d = 0.1200, t = 0.0000 },
+	map_cave_crystals = { x = 0.0391, z = -0.0016, w = 0.2982, d = 0.3272, t = 0.0002 },
+	map_cave_crystals_b = { x = 0.0042, z = -0.0000, w = 0.6888, d = 0.5395, t = 0.0000 },
+	map_cave_lantern = { x = 0.1387, z = 0.0000, w = 0.2433, d = 0.2085, t = 0.0005 },
+	map_forest_lantern = { x = 0.0889, z = 0.0000, w = 0.2317, d = 0.2021, t = 0.0007 },
+	map_forest_mushrooms = { x = 0.0204, z = 0.0626, w = 0.2953, d = 0.2848, t = 0.0015 },
+	map_forest_outcrop = { x = 0.0081, z = -0.0136, w = 0.6492, d = 0.6035, t = 0.0073 },
+	map_magma_spires = { x = 0.0009, z = 0.0008, w = 0.4223, d = 0.4301, t = 0.0000 },
+	map_magma_spires_b = { x = 0.0104, z = 0.0000, w = 0.3393, d = 0.2740, t = 0.0004 },
+	map_magma_wall = { x = -0.0000, z = 0.0003, w = 0.6746, d = 0.2210, t = 0.0001 },
+	mapkit_arch_crystal = { x = 0.0003, z = -0.0000, w = 0.6371, d = 0.1753, t = 0.0073 },
+	mapkit_arch_forest = { x = 0.0000, z = 0.0000, w = 0.6617, d = 0.2034, t = 0.0060 },
+	mapkit_pillar_crystal = { x = 0.0204, z = 0.0172, w = 0.2991, d = 0.2489, t = 0.0239 },
+	mapkit_pillar_magma = { x = 0.0239, z = 0.0061, w = 0.3409, d = 0.2974, t = 0.0145 },
+	mapkit_tower_forest = { x = 0.0349, z = 0.0282, w = 0.2685, d = 0.2736, t = 0.0028 },
+	mapkit_wall_forest = { x = -0.0213, z = 0.0190, w = 1.0620, d = 0.4202, t = 0.0289 },
+	plaza_board = { x = 0.0526, z = 0.0001, w = 0.4212, d = 0.1212, t = 0.0000 },
+	plaza_lantern = { x = -0.1589, z = 0.0000, w = 0.2648, d = 0.2578, t = 0.0024 },
+	plaza_lectern = { x = 0.0906, z = -0.0149, w = 0.4982, d = 0.3900, t = 0.0000 },
+	tree_dead = { x = 0.0231, z = 0.0282, w = 0.2011, d = 0.1967, t = 0.0487 },
+	tree_oak = { x = 0.0403, z = -0.0185, w = 0.2233, d = 0.3092, t = 0.0354 },
+	tree_oak_b = { x = 0.1399, z = 0.0070, w = 0.2046, d = 0.1919, t = 0.0362 },
+	tree_oak_c = { x = 0.0029, z = -0.0216, w = 0.1527, d = 0.1659, t = 0.0219 },
+}

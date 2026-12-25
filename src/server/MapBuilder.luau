@@ -10,6 +10,7 @@ local MapOutline = require(ReplicatedStorage.Shared.MapOutline)
 local MapKit = require(script.Parent.MapKit)
 local Ground = require(ReplicatedStorage.Shared.Ground)
 local MapMood = require(ReplicatedStorage.Shared.MapMood)
+local FootCentres = require(ReplicatedStorage.Shared.FootCentres)
 
 -- puts a Blender model (from ArtService) into the map, scaled to `height`, standing on `cframe`
 -- (its front facing the cframe's look direction). Returns the model, or nil when it isn't loaded yet.
@@ -46,6 +47,43 @@ local KIT_SWAPS = {
 	map_magma_forge = { Width = 12.4, Height = 17 },
 	map_magma_wall = { Width = 14, Height = 9 },
 }
+
+-- what is planted on open ground: it goes down until its whole foot is in the ground, and a tree that would hang over
+-- a cliff is left out (2026-12-25, the 20 cycles: 20 trees and crystals stood with half their roots in the air)
+local PLANTED = { tree_oak = true, tree_oak_b = true, tree_oak_c = true, tree_dead = true, crystal_cluster = true,
+	map_cave_crystals = true, map_cave_crystals_b = true, map_magma_spires = true, map_magma_spires_b = true,
+	map_forest_outcrop = true, mapkit_pillar_crystal = true, mapkit_pillar_magma = true, mapkit_tower_forest = true,
+	mapkit_arch_forest = true, mapkit_arch_crystal = true, mapkit_wall_forest = true, map_magma_wall = true }
+local function rootIn(look)
+	local foot = FootCentres[look.Name]
+	if not foot then
+		return look
+	end
+	local box, size = look:GetBoundingBox()
+	local h = size.Y
+	local low, high = math.huge, -math.huge
+	for i = 0, 8 do
+		local a, r = i * math.pi / 4, i == 0 and 0 or 0.75
+		local at = box * Vector3.new((foot.x + math.cos(a) * r * foot.w) * h, 0, (foot.z + math.sin(a) * r * foot.d) * h)
+		local y, material = Ground.At(at.X, at.Z)
+		if material == Enum.Material.Air then
+			return look -- (no ground there yet)
+		end
+		low, high = math.min(low, y), math.max(high, y)
+	end
+	local bottom = low - 0.1 - foot.t * h
+	local buried = (high - bottom) / h
+	if buried > 0.4 then
+		look:Destroy()
+		return nil
+	end
+	-- (only ever down: what a layout sinks on purpose stays sunk)
+	local drop = box.Position.Y - h / 2 - bottom
+	if drop > 0 then
+		look:PivotTo(look:GetPivot() - Vector3.new(0, drop, 0))
+	end
+	return look
+end
 
 local function placeModel(parent, name, cframe, height)
 	local s = swap[name]
@@ -87,13 +125,18 @@ local function placeModel(parent, name, cframe, height)
 	look:ScaleTo(look:GetScale() * height / size.Y)
 	-- stand the bottom centre on the spot, then turn it to face the right way
 	local box, newSize = look:GetBoundingBox()
-	local bottom = box.Position - Vector3.new(0, newSize.Y / 2, 0)
+	-- (the middle of its foot, not of its box: a lantern's lamp or a leaning crown hangs out to one side)
+	local foot = FootCentres[name]
+	local bottom = box.Position + Vector3.new(foot and foot.x * newSize.Y or 0, -newSize.Y / 2, foot and foot.z * newSize.Y or 0)
 	local offset = look:GetPivot().Position - bottom
 	look:PivotTo(cframe * CFrame.new(offset))
 	for _, p in look:GetDescendants() do
 		if p:IsA("BasePart") then
 			p.Anchored = true
 		end
+	end
+	if PLANTED[name] and not rootIn(look) then
+		return nil
 	end
 	look.Parent = parent
 	return look

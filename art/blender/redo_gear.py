@@ -396,6 +396,78 @@ def pad(which):
             flat(S.mesh(v, f), tuple(min(1, q * (1.2 if a else 1.45)) for q in plate))
 
 
+# ---- sleeves (2026-12-25, the 20 cycles: the upper arm wore the forearm's guard a second time, so the arm read as two boxes with
+# their rims standing out). What shows between shoulder pad and forearm guard, 1 x 1 x 1.17 like the blocky arm: plate sets get
+# lames, mail sets a mail sleeve, cloth sets a folded sleeve. It narrows to the elbow, so the forearm guard's rim goes over it.
+SLEEVE_STYLE = {"cinderforge": "lames", "riftkeeper": "lames", "suncrest": "lames", "hearthwatch": "mail", "moonstone": "mail", "rimewarden": "mail",
+                "brambleguard": "cloth", "lanternwood": "cloth"}
+
+
+def sleeve(which):
+    shell, plate, trim, strap, stone, sign = SETS[which]
+    style = SLEEVE_STYLE[which]
+    H = 1.17
+    if which == "lanternwood":
+        trim = (0.58, 0.33, 0.16)
+
+    def P(a, z, off=0.0, fold=0.0):
+        t = min(1.0, max(0.0, z / H))
+        k = 0.405 + 0.055 * min(1.0, t / 0.35) ** 0.8                 # (half width: 0.405 at the elbow, 0.46 from a third up)
+        c, s_ = math.cos(a), math.sin(a)
+        e = 2 / 4.6
+        k += off + fold * math.sin(3 * a + 5.0 * t + 0.6) * (1 - t) ** 0.4
+        return Vector((math.copysign(abs(c) ** e, c) * k, math.copysign(abs(s_) ** e, s_) * k, z))
+
+    def tube(lo, hi, off, thick, c, n=40, m=2, edge=0.5, fold=0.0, closed=False):
+        """a band round the arm; lo and hi give its edges by angle from the front; closed: a solid plug, no inside"""
+        lo = lo if callable(lo) else (lambda q, k=lo: k)
+        hi = hi if callable(hi) else (lambda q, k=hi: k)
+        v = []
+        for side in ((1,) if closed else (0, 1)):
+            for j in range(m + 1):
+                for i in range(n):
+                    a = i / n * TAU
+                    q = (a - FRONT + math.pi) % TAU - math.pi
+                    rim = edge if j in (0, m) else 1.0
+                    v.append(P(a, lo(q) + (hi(q) - lo(q)) * j / m, off + (thick * rim if side else 0), fold))
+        k, f = n * (m + 1), []
+        for j in range(m):
+            for i in range(n):
+                p, r = j * n + i, j * n + (i + 1) % n
+                f.append([p, r, r + n, p + n])
+                if not closed:
+                    f.append([k + p, k + r, k + r + n, k + p + n])
+        if closed:
+            f += [list(range(n)), [m * n + i for i in range(n)]]
+        else:
+            for i in range(n):
+                for j in (0, m):
+                    p, r = j * n + i, j * n + (i + 1) % n
+                    f.append([p, r, k + r, k + p])
+        return flat(smooth(S.mesh(v, f), 40), c)
+
+    def rivet(q, z, off, r=0.028):
+        flat(lib.sphere("r", r, P(FRONT + q, z, off), W, segments=6), tuple(min(1, k * 1.2) for k in trim))
+    under = {"lames": tuple(q * 0.62 for q in plate), "mail": tuple(0.55 + 0.25 * q for q in shell), "cloth": tuple(q * 0.95 for q in plate)}[style]
+    tube(0.0, H, 0.0, 0.0, under, m=14, edge=1.0, fold=0.012 if style == "cloth" else 0.0, closed=True)
+    if style == "lames":            # the higher plate lies over the lower one, each with its bright edge and a soft point outside
+        dip = lambda q: 0.035 * max(0.0, 1 - abs(abs(q) - math.pi / 2) / 0.9)
+        for i, (z, off) in enumerate(((0.10, 0.004), (0.36, 0.014), (0.62, 0.024), (0.88, 0.034))):
+            low = lambda q, z=z: z - dip(q)
+            tube(low, lambda q, z=z: z + 0.30, off - 0.02, 0.036, plate, m=3, edge=0.8)
+            tube(lambda q, l=low: l(q) - 0.012, lambda q, l=low: l(q) + 0.045, off - 0.02, 0.05, trim, m=1, edge=1.0)
+            for q in (0.0, math.pi):
+                rivet(q, z + 0.105, off + 0.012)
+    else:
+        tube(0.05, 0.15, -0.01, 0.036, trim, m=3, edge=0.55)                     # the hem
+        tube(0.40, 0.52, -0.01, 0.034, strap, m=3, edge=0.6)                     # one strap with its buckle in front
+        b = P(FRONT, 0.46, 0.028)
+        flat(bevel(lib.box("Buckle", (0.19, 0.035, 0.17), b, W), 0.015, 1), tuple(min(1, k * 1.1) for k in trim))
+        flat(lib.box("Hole", (0.10, 0.04, 0.085), b, W), tuple(q * 0.6 for q in strap))
+        for q in (0.8, -0.8, 2.4, -2.4):
+            rivet(q, 0.46, 0.022, 0.024)
+
+
 # ---- weapons ----------------------------------------------------------------------------------------------------------
 def blade(stations, c, edge, groove, fuller=0.0):
     """a blade along +Z. stations: (z, middle x, half width, half thickness); a flat, two true bevels and a sunk groove"""
@@ -613,6 +685,8 @@ if kind in ("bracer", "greave", "cuisse"):
     guard(kind, which)
 elif kind == "padr":
     pad(which)
+elif kind == "sleeve":
+    sleeve(which)
 elif kind == "staff":
     staff(which)
 elif kind == "wrench":

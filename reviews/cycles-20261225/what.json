@@ -70,5 +70,122 @@
    "span": 1.4,
    "az0": -105
   }
+ ],
+ "gear_sleeve_brambleguard": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "moss-green cloth with soft folds and a fine leaf-vein weave, brass hem, brown leather strap with a brass buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_cinderforge": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "overlapping near-black iron plates with two or three thin glowing orange cracks, copper edges and rivets; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_hearthwatch": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "warm grey-brown chain mail of clear round rings in neat rows, brass hem, dark red leather strap with a brass buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_lanternwood": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "golden-yellow cloth with soft folds, brown leather hem and strap with a golden buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_moonstone": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "grey-blue chain mail of clear round rings in neat rows, polished silver hem, night-blue leather strap with a silver buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_riftkeeper": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "overlapping amethyst-purple plates with a few faint glowing violet veins, pale pink-silver edges and rivets; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_rimewarden": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "icy light-blue chain mail of clear round rings in neat rows, white-silver hem, deep blue leather strap with a silver buckle; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_sleeve_suncrest": [
+  "a fantasy armour's upper-arm sleeve, a rounded square tube seen alone (the shoulder pad covers its top, the forearm guard its lower end)",
+  "overlapping cream-white enamelled plates, polished gold edges and rivets; calm, broad surfaces, one crisp highlight along every edge and a soft shadow under it, no symbols, no text",
+  {
+   "elev": 12,
+   "span": 1.3,
+   "az0": 0
+  }
+ ],
+ "gear_helm": [
+  "a knight's helm of blue-grey steel with warm brass bands and a white plume, a hollow armour piece seen alone, exactly this design",
+  "blue-grey steel plates all round (both sides and the back the same blue-grey, no beige), warm brass bands, brass discs over the ears, white plume; on the back: blue-grey steel plates like the front, the brass band running over the top down to the neck, a second brass band round the back at ear height with four rivets, an overlapping neck plate with a brass edge; the white plume stays white; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_cinderforge": [
+  "an ember-forged helm of dark iron with copper bands and thin glowing cracks, a hollow armour piece seen alone, exactly this design",
+  "dark iron plates all round (both sides and the back the same dark iron) with thin glowing orange cracks, copper bands and rivets, a white-hot diamond stone in front; on the back: dark iron plates like the front with two or three thin glowing orange cracks, the copper band running over the top down to the neck, copper edge with rivets at the bottom, an overlapping neck plate; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_hearthwatch": [
+  "a guard's helm of brushed bronze-grey steel with a red crest and a red neck cloth, a hollow armour piece seen alone, exactly this design",
+  "brushed bronze-grey steel, bronze edges, a red feather crest with clear layered feathers, a red neck cloth, a white diamond stone in front; on the back: clean bronze-grey steel plates, one bronze band round the back at ear height with four rivets, one bronze ridge under the crest down to the neck, a neat leather neck strap with one buckle in the middle, clean red cloth with soft folds; the red crest with clear layered feathers; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_helm_riftkeeper": [
+  "a pale amethyst crystal knight's helm with light rose-silver bands and violet crystals, a hollow armour piece seen alone, exactly this design",
+  "pale amethyst plates with light rose-silver bands, violet crystals on top and at the ears, a white-violet diamond stone in front; on the back: pale amethyst plates like the front, two rose-silver bands crossing at the back, a small violet diamond where they cross, a rose-silver edge at the bottom; the crystals stay violet; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "gear_chestplate": [
+  "a knight's chestplate of blue-grey steel with warm brass edges and a brown leather belt, a hollow armour piece seen alone, exactly this design",
+  "blue-grey steel plates all round, warm brass edges, brown leather belt, a round white stone in front; on the back: blue-grey steel back plates like the front, a raised spine ridge, brass edges round the shoulder plates and along the lower rib plates, two brown leather straps with brass buckles, the leather belt all round; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, left and right mirror each other",
+  {
+   "elev": 10,
+   "span": 1.2,
+   "az0": 0
+  }
  ]
 }

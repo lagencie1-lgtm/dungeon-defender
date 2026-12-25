@@ -71,7 +71,7 @@ hand, arm = at("^RightHand"), at("gear_padr")
 V = dict(front=([-3.2, mid[1] + 1.6, -7.4], mid, 45), back=([3.2, mid[1] + 1.6, 7.4], mid, 45), right=([8, mid[1] + 1.2, 0], mid, 45),
          left=([-8, mid[1] + 1.2, 0], mid, 45), feet=([-2, foot + 2.4, -4.2], [0, foot + 1, 0], 45), feetback=([2, foot + 2.4, 4.2], [0, foot + 1, 0], 45),
          knees=([-1.2, foot + 1.6, -4.6], [0, foot + 1.5, 0], 32), kneeside=([4.6, foot + 1.6, -1], [0, foot + 1.3, 0], 32), chest=([-1.2, foot + 4.4, -4.2], [0, foot + 3.6, 0], 40),
-         shoulder=([4.2, foot + 4.8, -2.4], [arm[0], foot + 3.9, 0], 32), shoulderback=([3.6, foot + 4.8, 3.6], [arm[0], foot + 3.9, 0], 32), hand=([hand[0] + 1.6, hand[1] + 1, hand[2] - 3.4], hand, 42))
+         kneeback=([1.4, foot + 1.9, 4.4], [0, foot + 1.6, 0], 30), shoulder=([4.2, foot + 4.8, -2.4], [arm[0], foot + 3.9, 0], 32), shoulderback=([3.6, foot + 4.8, 3.6], [arm[0], foot + 3.9, 0], 32), hand=([hand[0] + 1.6, hand[1] + 1, hand[2] - 3.4], hand, 42))
 T = os.path.join(R.T, "dress"); os.makedirs(T, exist_ok=True)
 tag = re.sub(r"\W", "", os.path.basename(a.out))
 views = [v for v in a.views.split(",") if v]

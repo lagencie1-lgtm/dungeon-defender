@@ -474,18 +474,19 @@ local LEVEL_LOOKS = {
 		{ Name = "tower_guard_l3", Height = 10.40, Mark = Vector3.new(-4.65, -0.20, 0.56), Muzzle = Vector3.new(0.00, 9.36, 0.00) },
 	},
 	-- the Oak Barricade (art/blender/tower_barricade_detail.py prints each HEIGHT): built along X, so it spans the path;
-	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees)
+	-- Yaw turns a look if its spikes ever face the wrong way in the game (degrees); SkinYaw turns only its skins and units
+	-- (2026-12-25: those were built with the spikes on the player's side)
 	Barricade = {
 		{ Name = "tower_barricade_l1", Height = 4.65, Muzzle = Vector3.new(0, 3, 0) },
-		{ Name = "tower_barricade_l2", Height = 6.23, Muzzle = Vector3.new(0, 4, 0) },
-		{ Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
+		{ Name = "tower_barricade_l2", Height = 6.23, Muzzle = Vector3.new(0, 4, 0), SkinYaw = 180 },
+		{ Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0), SkinYaw = 180 },
 	},
 }
 TowerService.LevelLooks = LEVEL_LOOKS
 -- level 3 looks of a branching defender, by branch
 local BRANCH_LOOKS = {
 	Barricade = {
-		Thornwall = { Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0) },
+		Thornwall = { Name = "tower_barricade_thorn", Height = 6.11, Muzzle = Vector3.new(0, 4, 0), SkinYaw = 180 },
 		-- (2026-12-24: the root wall built again is lower; the looks made earlier keep their height)
 		Rootwall = { Name = "tower_barricade_root", Height = 7.65, Muzzle = Vector3.new(0, 4, 0), Heights = {
 			tower_barricade_root_frostfall = 9.50, tower_barricade_root_ancientrootwall = 9.50, tower_barricade_root_ironoakwall = 9.50 } },
@@ -591,7 +592,8 @@ local function useModel(model, towerType, at, drop, level, noArchers, branch)
 	look:ScaleTo(look:GetScale() * height / size.Y)
 	-- a path defender turns to span the path (`at` carries its turn; the others stand as built)
 	local entry = levelEntry(towerType, level, branch)
-	local turn = at.Rotation * CFrame.Angles(0, math.rad(entry and entry.Yaw or 0), 0)
+	local yaw = entry and ((entry.Yaw or 0) + (name ~= entry.Name and entry.SkinYaw or 0)) or 0
+	local turn = at.Rotation * CFrame.Angles(0, math.rad(yaw), 0)
 	if Config.Towers[towerType].OnPath then
 		local pivot = look:GetPivot()
 		look:PivotTo(CFrame.new(pivot.Position) * turn * pivot.Rotation)

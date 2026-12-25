@@ -502,5 +502,194 @@
    "span": 1.2,
    "az0": 0
   }
+ ],
+ "gear_cuisse_moonstone": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "night-blue plates with a soft marbled tone and a lighter centre, polished cool silver edges and rivets (never pink or gold), silver crescents, a white stone in front, dark chain mail between the plates, a night-blue strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_riftkeeper": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "deep amethyst plates with a soft lighter centre, pale rose-silver bands with a clear silver shine and rivets, violet diamond crystals with clear light and dark facets, a dark plum strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_cinderforge": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "overlapping dark iron plates (dark grey-brown, clearly darker than the copper) with a few thin glowing orange cracks, bright copper edges and rivets, a red-brown leather strap with a copper buckle, a white-hot stone in a copper ring in front; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_brambleguard": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "moss-green leather with a fine leaf-vein pattern, brass edges, three big golden oak leaves with clear veins, one slim dark thorn vine, a pale stone in front, a dark brown leather strap with a brass buckle; the flat top is dark brown and quiet; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_lanternwood": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "honey-yellow leather with fine stitching along its edges and a soft darker tone toward the lower end, dark brown leather straps and rims with stitches, copper rivets, a lantern sign on the back, a white stone in a copper star in front; the sides get the same stitched seams and one small painted leaf each, no empty areas; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_thorn_frostfall": [
+  "a log barricade in winter dress with a row of sharp spikes in front, a round wooden shield with a golden rim, snow, fairy lights and presents, exactly this shape",
+  "warm brown logs with clear bark lines, clean white snow, white icing lines, candy cane stripes in red and white, the spikes dark red with black-brown tips so that they stand out clearly, a golden shield rim and boss on both sides, green fir garland with red berries; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_root_ironoakwall": [
+  "a log barricade overgrown by thick tree roots, with a small green tree on top and a round shield in the middle, exactly this shape",
+  "the thick roots dark grey-brown with clear bark lines, the logs behind them lighter warm honey-brown so that roots and wall can be told apart, bright golden bands, post caps, shield rim and boss, fresh green leaves and moss, pale log ends with clear rings; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_barricade_root_frostfall": [
+  "a log barricade overgrown by thick tree roots in winter dress, with a small snowy tree on top and a round shield in the middle, exactly this shape",
+  "the thick roots dark grey-brown with clear bark lines, the logs behind them lighter warm honey-brown so that roots and wall can be told apart, clean white snow, candy cane posts in red and white, a green garland with red berries, small presents, a golden shield rim and boss; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l2_scrapworks": [
+  "a big crossbow tower built from scrap parts on a round stone base, exactly this shape",
+  "the big bow of dark blue-grey steel with bright worn edges, a cream string, a bright steel bolt tip and red feathers that stand out, the stock and frame of warm brown wood with rust-red metal plates and copper bolts, olive-green plates with cream stripes, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l2_frostfall": [
+  "a big crossbow tower in winter dress on a round snowy stone base, exactly this shape",
+  "the big bow with clear red and white candy cane stripes under clean white snow, a cream string, a bright steel bolt tip and red feathers that stand out, frame of dark warm brown wood with white icing lines, golden fittings, a green garland with red berries, light-blue icicles, small presents; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_ballista_l3_frostfall": [
+  "a round fortress tower with two big crossbows in winter dress, exactly this shape",
+  "the two bows dark green with golden ends and fittings so that they stand out clearly from the red floor, cream strings, bright steel bolt tips with red feathers, cream stone walls with clear joints, clean white snow, red banners with a white snowflake, a green garland, small presents; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l2_winterheart": [
+  "a pink frost tower with a crown of big crystals on a round stone base, exactly this shape",
+  "pink-violet crystals with clear flat facets, on every crystal one light, one middle and one dark facet and a thin bright edge between them, no clouds in them, golden curls clearly drawn, crimson ribs, lilac panels with one big clear white snowflake each, cream-gold bands, white icicles, a lilac stone base with moss; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_frost_l3_blizzardcrystal": [
+  "an ice crystal shrine with golden rings on a snowy round tower, exactly this shape",
+  "clear saturated light-blue ice crystals with flat facets (light, middle and deeper blue, thin white edge between them), the middle crystal a deeper glowing blue, golden rings and bands, the tower's stones pale grey-blue so that they stand apart from the clean white snow, a golden snowflake on the white banner; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2_frostfall": [
+  "a storm tower in winter dress: a tall four-sided slate spire with a striped lightning rod on a wooden and stone base, exactly this shape",
+  "deep blue slate panels with a soft lighter centre, one big clear glowing light-violet lightning bolt on each of the four panels, clean white snow and light-blue icicles, red and white candy cane rod with golden ball and prongs, warm brown wood, white icing lines, small presents, pale base stones with snow; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2_scrapworks": [
+  "a storm tower built from scrap metal: a tall four-sided spire with a copper lightning rod on a wooden and stone base, exactly this shape",
+  "rust-red and olive-green metal plates with rivets and seams, blue-grey steel patches, one big clear glowing light-yellow lightning bolt on each of the four panels, bright polished copper rod and ball, brass bands, dark warm brown wood, pale base stones with grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "plaza_counter": [
+  "a merchant's wooden counter with a pair of scales on it, stone feet and rope-bound posts, exactly this design",
+  "dark warm brown planks with clear wood lines, a lighter counter top, the scales of polished bright gold standing out clearly, cream ropes with clear twisted strands, cool light grey stone blocks with clear joints, a red cloth with a golden border; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "plaza_lighthouse": [
+  "a round stone lighthouse with a lantern room and a dome on a square base, with barrels beside the door, exactly this design",
+  "cream stone blocks with clear joints and a few darker and lighter stones all the way round, the dome in deep teal-green with golden ribs, the lantern glass glowing pale yellow, golden railings, dark brown wooden door, window frames and barrels with iron bands, cool grey base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_bloom_l2": [
+  "two big closed purple flowers growing from a wooden barrel on a round stone base, exactly this shape",
+  "purple petals with soft lighter edges and fine darker lines, the puckered flower mouths dark poison green outside with a bright glowing yellow-green opening and one glowing drop, fresh green stems and leaves with a light middle line, dark brown barrel wood with clear lines, golden bands, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_sower_l1": [
+  "a wooden seed thrower: a barrel base with a throwing arm and a scoop full of spiky bramble balls, exactly this shape",
+  "the bramble balls dark green with bright crimson thorn tips so that each ball can be told apart, the scoop of light honey-brown wood with clear lines, cream ropes, dark brown barrel wood, golden bands with rivets, a fresh light-green vine, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_sower_l2": [
+  "a wooden seed thrower: a barrel base with a throwing arm and a scoop full of spiky bramble balls, exactly this shape",
+  "the bramble balls dark green with bright crimson thorn tips so that each ball can be told apart, the scoop of light honey-brown wood with clear lines, cream ropes, dark brown barrel wood, golden bands with rivets, a fresh light-green vine, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_sower_l3": [
+  "a big wooden seed thrower: a barrel base with one big and one small throwing arm with scoops full of spiky bramble balls, exactly this shape",
+  "the bramble balls dark green with bright crimson thorn tips so that each ball can be told apart, the scoops of light honey-brown wood with clear lines, cream ropes, dark brown barrel wood, golden bands with rivets, a fresh light-green vine, pale base stones; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
  ]
 }

@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The purple rune stones overlap on both side views, producing doubled, smeared lightning symbols.",
+     "The turquoise glass has cloudy, indistinct patches across its centre.",
+     "The gold ribs and stone mounts around the lantern are uneven and crowded."
+    ],
+    "faults_B": [
+     "The central rune stones overlap on both side views, leaving two lightning symbols almost touching.",
+     "A pale stone projects vertically across the glass on the side views.",
+     "The pale swirl inside the lantern is blurry and disappears at phone size."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's luminous turquoise chamber remains a distinct magical focal point at phone size. B has cleaner individual lightning symbols, but its chamber loses definition at a distance."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "A loose rectangular brick appears to float above the broken wall in the second view.",
+     "A horizontal brick hangs across the opening at the bottom of the front wall.",
+     "The canopy has broad, blurry green patches with poorly defined leaf clusters."
+    ],
+    "faults_B": [
+     "The front opening contains a conspicuous nearly black, flat-looking patch.",
+     "The long roots on the outside walls resemble straight brown strips with little branching.",
+     "Several stone faces on the side walls have muddy, uneven shading."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B has a more coherent broken wall, better-defined foliage and stronger separation between the roots and masonry. A's suspended bricks make the ruin look accidentally broken."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The front spikes merge into the similarly coloured timber behind them.",
+     "The upper-left portion of the front shield rim has a ragged, broken-looking gold patch.",
+     "The stacked log ends on the sides have soft, indistinct circular markings."
+    ],
+    "faults_B": [
+     "The front shield has irregular gold streaks across its dark face.",
+     "The spikes compress into a nearly solid red wedge in the side views.",
+     "The gold bindings around the front rail have uneven, mottled edges."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B's contrasting shield, pointed spike tips and brighter bindings make the barricade easier to recognise at gameplay size. A's red and brown forms blend together."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The molten cracks are faint, blurry orange streaks that disappear into the stone.",
+     "The fallen column section has a large, nearly featureless dark circular face.",
+     "The lower stone courses and pedestal blend together in muddy brown shading."
+    ],
+    "faults_B": [
+     "The glowing cracks repeat very similar zigzag shapes across separate stone sections.",
+     "The fallen section's glowing fissure ends abruptly at the edge of its circular face."
+    ],
+    "A": 5,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B immediately reads as a ruined volcanic pillar. Its sharp fissures, distinct stone courses and illuminated fallen section communicate the theme from every angle. A looks comparatively unfinished."
+   }
+  ]
+ }
+}

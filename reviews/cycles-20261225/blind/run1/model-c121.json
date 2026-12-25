@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The foliage on the three raised sections forms flattened, lumpy clumps with blurry leaf edges.",
+     "The loose block in front of the right half sits at an awkward angle against the bottom course.",
+     "The rear lower stones have broad, indistinct patches of brown shading."
+    ],
+    "faults_B": [
+     "The foliage blends into the grass, especially along the back of the wall.",
+     "The stone faces have soft, muddy shading that obscures their individual shapes.",
+     "The loose block projects awkwardly from the front of the lower course."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has more distinct stone faces and better-defined foliage. The silhouette and underlying weaknesses are nearly identical."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The smaller crystals crowd together into an indistinct blue mass on the right side.",
+     "The ornaments, greenery and snow around the upper rim become visually tangled at phone size.",
+     "The red and gold decorations around the base compete with the central snowflake banner."
+    ],
+    "faults_B": [
+     "The pale crystal highlights merge into the snowy rim, weakening the separation between the two materials.",
+     "The rear banner has a blurry, incomplete-looking blue snowflake.",
+     "The pale base stones and snow blend together, particularly on the side views."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": true,
+    "why": "A retains a recognizable blue crystal crown, a legible snowflake and stronger separation between materials at actual playing size. B loses much of that definition."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The bottom courses disappear into the dark brown ground, especially from behind.",
+     "The rear brick faces are murky and have poorly defined edges.",
+     "The scattered rubble along the front is difficult to distinguish from the ground."
+    ],
+    "faults_B": [
+     "The rear wall has little surface detail across its broad, dark brick faces.",
+     "The two broken ends have nearly uniform orange highlights across their upper surfaces.",
+     "Several small rubble pieces at the foot of the wall have indistinct, rounded shapes."
+    ],
+    "A": 5,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B makes the stepped silhouette, individual masonry courses and glowing fractures much easier to recognize against the terrain. A loses substantial portions of the wall in shadow."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The intensely orange deck overwhelms the individual plank textures.",
+     "The rear view shows conspicuous broken black lines between the central planks.",
+     "The flames are small, jagged shapes that merge with the bright post caps."
+    ],
+    "faults_B": [
+     "The deck and masonry share similar dull brown values, making the bridge look flat.",
+     "The rear planks have uneven dark gaps and thin broken lines between them.",
+     "The front masonry almost disappears into the surrounding terrain."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A gives the crossing a clearer visual identity at small size and separates the walking surface from the supporting walls. Its excessive orange lighting sacrifices some of the wood detail visible in B."
+   }
+  ]
+ }
+}

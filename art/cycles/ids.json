@@ -948,8 +948,8 @@
   "paint_of": "2876e2e2b3"
  },
  "mapkit_pillar_forest": {
-  "paint": "113919774904342",
-  "paint_of": "f34059d2cf"
+  "paint": "81026545498986",
+  "paint_of": "a3b391f99c"
  },
  "mapkit_pillar_magma": {
   "paint": "89064382755285",
@@ -1222,8 +1222,8 @@
   "paint_of": "534dd876f8"
  },
  "tower_lantern_l2": {
-  "paint": "91237736492339",
-  "paint_of": "7471edb228"
+  "paint": "137970198291887",
+  "paint_of": "e2e5943f3d"
  },
  "tower_lantern_l3": {
   "paint": "104124512238828",
@@ -1246,8 +1246,8 @@
   "paint_of": "870cc16d35"
  },
  "tower_ranger_l2_scrapworks": {
-  "paint": "86137417487140",
-  "paint_of": "6e8cf457f6"
+  "paint": "93075083729928",
+  "paint_of": "c546de3f4e"
  },
  "tower_ranger_l3_scrapworks": {
   "paint": "100460027392252",
@@ -1324,10 +1324,8 @@
   "icon_of": "d9be0d06e1"
  },
  "tree_dead": {
-  "model": "118603753065864",
-  "model_of": "a1f6bf96cc",
-  "paint": "137869097075142",
-  "paint_of": "1f60de85bc"
+  "model": "77784018869190",
+  "model_of": "93944b6bd9"
  },
  "tree_oak": {
   "model": "125022992617098",

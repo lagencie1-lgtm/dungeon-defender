@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The scales along the back of the head and spine bunch into a dense mass of pointed shapes.",
+     "The near wing almost disappears into the shoulder in both side views.",
+     "At phone size the face and limbs collapse into a small purple cluster."
+    ],
+    "faults_B": [
+     "The near wing blends into the shoulder in both side views.",
+     "The dark claws lose definition against the feet.",
+     "At phone size the eyes and muzzle are barely distinguishable."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B has cleaner separation between the large scales across the back and a more readable facial expression. Both have appealing silhouettes but lose considerable detail at gameplay size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The deck boards in the rear view have conspicuous dotted black seams.",
+     "The front stone railing has unevenly sized blocks with several very dark joints."
+    ],
+    "faults_B": [
+     "The rear deck has thin, broken black lines between the boards.",
+     "The stonework on the front and rear railings looks soft and indistinct.",
+     "The crystal tips on the posts are difficult to distinguish from their purple bases."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A has more clearly defined masonry and more distinct crystal ornaments. The bridge silhouette and deck readability are nearly identical."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Two lightning medallions crowd together at the centre of each side view.",
+     "A narrow upright stone protrudes in front of the glass on both sides.",
+     "The pale swirl inside the glass has soft, indistinct edges."
+    ],
+    "faults_B": [
+     "The lightning medallions overlap in both side views, producing doubled, garbled symbols.",
+     "Several stones around the glass have irregular purple and gold streaks across their edges.",
+     "The glass has a conspicuous horizontal colour break and a faint circular mark on the rear panel."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A has cleaner lightning symbols and more coherent painted surfaces around the lantern. B stands out well at phone size, but the overlapping ornaments and muddled markings are conspicuous from multiple angles."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Small bright and dark gaps interrupt the mortar joints throughout the stone base.",
+     "Several roof tile edges have thin, broken dark outlines.",
+     "The foreground railing blends into the similarly coloured balcony floor."
+    ],
+    "faults_B": [
+     "The roof has heavy dark streaks and uneven patches beneath the overlapping shingles.",
+     "Scattered black pinholes and bright slivers break up the stone joints on every face.",
+     "The lower stone courses have irregular dark horizontal bands, especially in the rear view."
+    ],
+    "A": 7,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's roof and stonework look cleaner and more deliberately painted. B has stronger balcony definition, but its blotchy shingle shadows and dark masonry seams make the building look busier."
+   }
+  ]
+ }
+}

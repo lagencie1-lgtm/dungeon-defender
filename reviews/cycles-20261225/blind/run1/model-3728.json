@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The upright stones have broad, blurry diagonal colour patches with little surface definition.",
+     "The moss on the lintel and fallen block merges into dark, indistinct clumps.",
+     "The long stone faces look noticeably plainer than the chipped edges and rubble."
+    ],
+    "faults_B": [
+     "The diagonal joints repeat too regularly across both uprights, especially from the back.",
+     "The moss has very bright yellow highlights that obscure some of its leaf detail.",
+     "The small carving on the front lintel is faint and difficult to distinguish."
+    ],
+    "A": 6,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate stonework, clearer surface definition and better separation between the moss and stone. The ruin retains its simple silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The gold trim around the upper rim becomes tangled and uneven in the rear view.",
+     "The snowflake on the rear panel has soft, irregular edges.",
+     "The small crystals around the main spike merge into a busy band of cyan highlights."
+    ],
+    "faults_B": [
+     "The upper crystal tips are washed out to nearly solid white, losing facet definition.",
+     "The rear gold-bordered panel is completely blank despite the prominent front emblem.",
+     "The pale crystal cluster, snow and white pedestal blend together at phone size."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A immediately reads as an ice tower at gameplay size. Its blue crystal facets, darker pedestal shadows and gold ornament remain distinct from every direction."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "Several front roof shingles have conspicuous dark vertical splits along the lower edge.",
+     "The masonry has tiny bright and dark pinholes at numerous block intersections.",
+     "The thin railing posts and floorboards become visually crowded in the side views."
+    ],
+    "faults_B": [
+     "The railing posts blend into the similarly coloured floorboards, especially from the front.",
+     "The stone block intersections have conspicuous dark specks and bright seams.",
+     "The roof shingles have uneven, dark horizontal bands beneath their overlapping edges."
+    ],
+    "A": 8,
+    "B": 8,
+    "better": "same",
+    "clearly": false,
+    "why": "Both have a strong watchtower silhouette, convincing layered roofs and clearly separated stone and timber sections. The roof colour change does little to alter their overall quality."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The broad stone tops are pale and nearly featureless in the brightest areas.",
+     "The dark gaps between slabs vary abruptly in width, particularly in the rear view.",
+     "The thin yellow-green marks along several edges look like isolated streaks."
+    ],
+    "faults_B": [
+     "The stone tops have cloudy, smeared brown-grey patches, especially on the right slab in the second view.",
+     "The dark side edges form a heavy, nearly continuous outline around several slabs.",
+     "The small green marks along the edges are indistinct."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has cleaner, more readable paving shapes. B adds surface variation, but its cloudy shading makes the small stones look dirtier and less deliberately painted."
+   }
+  ]
+ }
+}

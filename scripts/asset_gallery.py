@@ -93,7 +93,16 @@ def main():
         open(project, "w", encoding="utf-8").write(text)
         os.makedirs(os.path.join(ROOT, "tools"), exist_ok=True)
         place = os.path.join(ROOT, "tools", NAME + ".rbxl")
-        subprocess.run([os.path.join(ROOT, "tools", "rojo.exe"), "build", project, "-o", place], check=True)
+        # --art <git ref>: the pieces of that version (origin/main: as they are live) in today's photo rig
+        table = os.path.join(ROOT, "src", "shared", "Art.luau")
+        kept = open(table, "rb").read()
+        try:
+            if arg("--art"):
+                open(table, "wb").write(subprocess.run(["git", "-C", ROOT, "show", arg("--art") + ":src/shared/Art.luau"],
+                                                       check=True, capture_output=True).stdout)
+            subprocess.run([os.path.join(ROOT, "tools", "rojo.exe"), "build", project, "-o", place], check=True)
+        finally:
+            open(table, "wb").write(kept)
         os.remove(project)
         shutil.copy(os.path.join(ROOT, "test", "film", "HTD_Film.plugin.lua"),
                     os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Plugins\HTD_Film.lua"))

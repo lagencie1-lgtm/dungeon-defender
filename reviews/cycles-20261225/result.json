@@ -1699,6 +1699,268 @@
    "new: B separates wood, iron, rope, stone and glowing glass convincingly. The lantern remains a distinct focal point in the phone view."
   ]
  },
+ "tower_ranger_l3_scrapworks": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The rear staircase ends against a solid wall with no opening.",
+   "The orange roof panels, ribs and circular ornaments blend together under the bright highlights.",
+   "The gears and hanging metal ornaments are close in colour to the wood and lose definition at phone size.",
+   "The rear staircase ends against a solid vertical stack of stone blocks.",
+   "The copper roof ornaments blend into the orange tiles, especially from the sides.",
+   "The pale gears, ropes and fittings on the lower walls merge into a busy orange mass at phone size."
+  ],
+  "faults_new": [
+   "The rear staircase ends against a solid wall with no opening.",
+   "The small gears, ropes and red ornaments crowd the lower walls and become specks at phone size.",
+   "The roof tiles have uneven, bulbous edges around the eaves.",
+   "The rear staircase ends against a solid vertical stack of stone blocks.",
+   "The circular roof ornaments have uneven, dented-looking rims.",
+   "The numerous small gears, plates and fittings compete for attention on both lower side walls."
+  ],
+  "why": [
+   "new: A has stronger separation between the roof, metal bands, wooden walls and decorative fittings. Its main structural features remain more distinct at gameplay size.",
+   "new: B separates the red roof, blue-grey ironwork, gold gears and wooden body more convincingly. The tower retains its mechanical character better when reduced to phone size."
+  ]
+ },
+ "mapkit_low_forest": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The foliage on the pillars forms soft, flattened lumps with little leaf definition.",
+   "A loose rectangular block sticks straight out from the front of the bottom course.",
+   "The middle and lower stone courses merge into a fairly uniform brown strip.",
+   "The foliage blends into the grass, especially along the back of the wall.",
+   "The stone faces have soft, muddy shading that obscures their individual shapes.",
+   "The loose block projects awkwardly from the front of the lower course."
+  ],
+  "faults_new": [
+   "A loose rectangular block sticks straight out from the front of the bottom course.",
+   "The foliage forms nearly identical flattened clumps on all three pillars.",
+   "Small bright green patches along the front mortar joints look like isolated flecks.",
+   "The foliage on the three raised sections forms flattened, lumpy clumps with blurry leaf edges.",
+   "The loose block in front of the right half sits at an awkward angle against the bottom course.",
+   "The rear lower stones have broad, indistinct patches of brown shading."
+  ],
+  "why": [
+   "new: B has more distinct stone faces, clearer mortar lines and better separation between the foliage and masonry. The silhouette is equally simple in both.",
+   "new: A has more distinct stone faces and better-defined foliage. The silhouette and underlying weaknesses are nearly identical."
+  ]
+ },
+ "keep_coal": {
+  "old": [
+   6,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The central rocks in the first side view collapse into a tangle of dark angular slivers.",
+   "The shovel blade blends into the pale rock faces in the front view.",
+   "At gameplay size the shovel is barely visible and the contents become a dark patch.",
+   "The dark rocks merge into a nearly featureless mass at phone size.",
+   "The shovel handle is barely distinguishable against the ground in the small view.",
+   "The lower wooden boards and corner posts blend together in the side views."
+  ],
+  "faults_new": [
+   "Several rocks in the first side view overlap in thin, pointed fragments.",
+   "The shovel blade is difficult to distinguish from the lighter rocks in the front view.",
+   "At gameplay size the shovel handle nearly disappears.",
+   "The shovel blade is largely hidden behind the rocks in the front view.",
+   "At phone size the shovel handle nearly disappears and the individual rocks merge together."
+  ],
+  "why": [
+   "new: B's bright wooden rim, dark reinforced corners and more clearly lit rock facets make the container and its contents easier to distinguish from every angle, including the phone view.",
+   "new: A's brighter rock facets and contrasting iron corner straps make the contents and construction easier to distinguish at small scale."
+  ]
+ },
+ "gear_amulet_brambleguard": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The centre stone has a large cloudy white patch that obscures its facets.",
+   "The rear leaf and thorn engraving has jagged dark grooves and several pinched intersections.",
+   "The silver rim and hanging loop have uneven, angular contours and broad washed-out highlights.",
+   "The central gemstone has a large washed-out white centre with barely visible facets.",
+   "The silver rim and hanging loop have broad, nearly white patches that obscure their bevels.",
+   "The back is almost entirely pale grey, with thin dark creases doing most of the work of defining the decoration."
+  ],
+  "faults_new": [
+   "The hanging loop has a visibly polygonal inner opening and uneven shoulders.",
+   "The lower outside rim disappears against the dark green background in places.",
+   "The small green tufts between the vines look fuzzy beside the sharply defined gold leaves.",
+   "The green tufts between the front vines look like blurry, uneven blobs.",
+   "The raised vines and leaves on the back merge into the olive background.",
+   "The gold hanging loop has a visibly angular, uneven inner edge."
+  ],
+  "why": [
+   "new: B has a much clearer focal gem, more convincing material highlights and a coherent raised pattern on the back. The gold loop and leaves keep the amulet recognizable at small size.",
+   "new: A has a much stronger gemstone focal point, clearer material definition and more legible front decoration at phone size."
+  ]
+ },
+ "mapkit_pillar_forest": {
+  "old": [
+   6,
+   7
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "won": 0,
+  "lost": 2,
+  "clearly": 0,
+  "faults_old": [
+   "The shaft has broad, flat brown facets with very little painted stone detail.",
+   "The moss on the top and fallen stone looks like overlapping rounded blobs.",
+   "The ends of the fallen column are blurry and almost featureless.",
+   "The shaft still has broad vertical bands that make the stone look faceted and repetitive.",
+   "The dark horizontal joints are uneven and slightly grainy.",
+   "The moss on the detached stone overhangs its edges in a flattened clump."
+  ],
+  "faults_new": [
+   "The middle shaft segment has a conspicuous grey-purple band across every view.",
+   "The vertical streaks on the shaft look stretched, particularly on the uppermost block.",
+   "The moss has indistinct, lumpy edges.",
+   "The column shaft has conspicuous straight vertical colour bands across otherwise plain stone.",
+   "Several horizontal joints have unusually bright, thin rims.",
+   "The moss on the detached stone forms a broad, lumpy cap with little separation between leaves."
+  ],
+  "why": [
+   "old: A has a more coherent stone surface. B has slightly stronger edge definition, but the alternating shaft colours and vertical streaks make the pillar look patchy.",
+   "old: B has better depth beneath the moss and more convincing shading around the stone joints. Both versions have a readable silhouette but relatively crude stone surfaces."
+  ]
+ },
+ "tower_frost_l2_blizzardcrystal": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The crystal tips and smaller surrounding shards wash into nearly solid white.",
+   "The large rear panel is blank, with faint, uneven shading.",
+   "The lower gold trim has irregular white protrusions in both side views.",
+   "The upper crystal tips are washed out to nearly solid white, losing facet definition.",
+   "The rear gold-bordered panel is completely blank despite the prominent front emblem.",
+   "The pale crystal cluster, snow and white pedestal blend together at phone size."
+  ],
+  "faults_new": [
+   "The gold trim has excessively bright orange patches around the upper brackets.",
+   "The small crystals merge into a jagged, indistinct cluster at the base of the main crystal.",
+   "The lower gold trim is interrupted by irregular grey-white lumps on both sides.",
+   "The gold trim around the upper rim becomes tangled and uneven in the rear view.",
+   "The snowflake on the rear panel has soft, irregular edges.",
+   "The small crystals around the main spike merge into a busy band of cyan highlights."
+  ],
+  "why": [
+   "new: B preserves distinct crystal facets, separates the ice from the snow and carries the snowflake emblem onto the back. Its ice-tower identity survives much better at phone size.",
+   "new: A immediately reads as an ice tower at gameplay size. Its blue crystal facets, darker pedestal shadows and gold ornament remain distinct from every direction."
+  ]
+ },
+ "mapkit_bridge_magma": {
+  "old": [
+   5,
+   6
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The dark front masonry nearly disappears against the brown ground.",
+   "The walkway planks have broad, blurry shading with little visible wood grain.",
+   "The dark rails and corner posts blend together in the end views.",
+   "The deck and masonry share similar dull brown values, making the bridge look flat.",
+   "The rear planks have uneven dark gaps and thin broken lines between them.",
+   "The front masonry almost disappears into the surrounding terrain."
+  ],
+  "faults_new": [
+   "The entire walkway is intensely orange, with very little variation between planks.",
+   "The rear view shows conspicuous broken black lines between several planks.",
+   "The walkway is so bright that the small flames lose their visual prominence.",
+   "The intensely orange deck overwhelms the individual plank textures.",
+   "The rear view shows conspicuous broken black lines between the central planks.",
+   "The flames are small, jagged shapes that merge with the bright post caps."
+  ],
+  "why": [
+   "new: B makes the crossing and its masonry boundaries easier to distinguish at a glance. The uniformly glowing deck and broken plank seams still look crude.",
+   "new: A gives the crossing a clearer visual identity at small size and separates the walking surface from the supporting walls. Its excessive orange lighting sacrifices some of the wood detail visible in B."
+  ]
+ },
+ "tower_barricade_l2_frostfall": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The circular shield blends into the orange timber, especially at phone size.",
+   "The exposed log ends on both sides look like flat cream discs with orange dots.",
+   "The front garland and presents are blurry and merge into the lower logs.",
+   "The orange central shield blends into the similarly coloured wooden wall at phone size.",
+   "The exposed log ends have large, flat orange circles with little convincing wood grain.",
+   "The bright orange posts and horizontal logs have weak separation, particularly on the back."
+  ],
+  "faults_new": [
+   "The small decorations beneath the shield become a crowded strip of colour at phone size.",
+   "The upper log ends in the side views have soft, indistinct edges against the surrounding snow.",
+   "The exposed log ends in both side views are pale and comparatively flat.",
+   "The small decorations beneath the snowy upper rail merge into a busy strip at phone size.",
+   "The gifts and lower garland become difficult to distinguish in the gameplay view."
+  ],
+  "why": [
+   "new: B has more deliberate wood grain, convincing cut-log ends and stronger separation between the shield, timber, snow and decorations. The central shield remains immediately readable at gameplay size.",
+   "new: A's deep red shield, darker timber and more defined painted details give the wall a strong focal point and convincing depth from multiple angles. B loses much of that definition in its uniform orange surfaces."
+  ]
+ },
  "gear_cuisse_brambleguard": {
   "old": [
    6,
@@ -2089,6 +2351,136 @@
    "new: B has a coherent armour silhouette, distinct ice crystals and a readable snowflake emblem. A is visibly broken from every angle."
   ]
  },
+ "mapkit_wall_magma": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The lower courses of bricks merge into the brown ground.",
+   "The rear face is muddy, with little separation between individual bricks.",
+   "The side views lose much of the brick and rubble detail in dark reddish shading.",
+   "The bottom courses disappear into the dark brown ground, especially from behind.",
+   "The rear brick faces are murky and have poorly defined edges.",
+   "The scattered rubble along the front is difficult to distinguish from the ground."
+  ],
+  "faults_new": [
+   "The rear face has a broad stretch of nearly featureless dark brickwork.",
+   "The loose stones at the foot of the wall have soft, indistinct edges.",
+   "The orange highlights along the upper bricks are unusually bright and uniform.",
+   "The rear wall has little surface detail across its broad, dark brick faces.",
+   "The two broken ends have nearly uniform orange highlights across their upper surfaces.",
+   "Several small rubble pieces at the foot of the wall have indistinct, rounded shapes."
+  ],
+  "why": [
+   "new: A has stronger separation between brick courses, more convincing glowing fissures and a more readable broken outline against the ground.",
+   "new: B makes the stepped silhouette, individual masonry courses and glowing fractures much easier to recognize against the terrain. A loses substantial portions of the wall in shadow."
+  ]
+ },
+ "tower_frost_l1_blizzardcrystal": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   9
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The crystal has large, nearly pure white facets that obscure its internal structure.",
+   "The snow, stone pedestal and icy fragments blend together across the sides and base.",
+   "The gold snowflake and its pale backing lose definition at phone size.",
+   "Large crystal facets turn almost completely white in the side and rear views.",
+   "The snow-covered rim and base lose their edges in broad patches of white.",
+   "The smaller ice shards blend into the surrounding snow and stone."
+  ],
+  "faults_new": [
+   "The small ice fragments around the bottom form uneven, lumpy clusters.",
+   "The rear stone panels have softer, less distinct painted detail than the front.",
+   "The small ice shards around the base merge into irregular blue-white lumps.",
+   "The snowflake on the front banner loses definition at phone size."
+  ],
+  "why": [
+   "new: B immediately reads as an ice tower at phone size. Its crystal facets, snow, shaded masonry and gold fittings remain visually distinct from every direction.",
+   "new: A reads instantly as an ice tower. Its crystal facets, snow, shaded stone and gold trim remain distinct from every angle. B loses considerable surface detail and elemental identity in the bright highlights."
+  ]
+ },
+ "tower_barricade_l2_ironoakwall": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The brown shield centre merges with the surrounding timber at phone size.",
+   "The exposed log ends on both sides look flat and softly painted.",
+   "The two small gold shapes on the back have indistinct, flattened outlines.",
+   "The gold bands on the inner posts poke through the rear logs as two isolated gold slivers.",
+   "The exposed log ends on both sides are flat pale discs with little wood grain.",
+   "The central shield blends into the surrounding brown logs at phone size."
+  ],
+  "faults_new": [
+   "The exposed log ends on both sides are unusually pale and flat, with barely visible grain.",
+   "The two small gold shapes on the rear logs look like isolated smudges.",
+   "The gold decoration inside the front shield becomes indistinct at phone size.",
+   "Two isolated gold patches protrude through the rear logs beside the shield.",
+   "The exposed log ends have much less painted detail than the bark.",
+   "The small gold decorations inside the front shield become indistinct at phone size."
+  ],
+  "why": [
+   "new: Both have an appealing, unmistakable barricade silhouette. A's green shield separates the central emblem from the logs more effectively, especially in the gameplay view.",
+   "new: B makes the shield immediately distinguishable from the timber and gives the log surfaces more depth. The silhouette and awkward rear protrusions are essentially identical."
+  ]
+ },
+ "tower_ballista_l1_piercerballista": {
+  "old": [
+   8,
+   8
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 0,
+  "lost": 1,
+  "clearly": 0,
+  "faults_old": [
+   "The gold arrowhead blends into the gold bow fittings in the front view.",
+   "The red clusters around the base have crowded, indistinct individual shapes.",
+   "The numerous narrow gold rails and studs become visually busy at phone size.",
+   "The red decorations around the base form crowded, indistinct clusters.",
+   "The dark central housing in the rear view has broad, nearly featureless panels.",
+   "The numerous gold bands and studs merge into thin stripes at gameplay size."
+  ],
+  "faults_new": [
+   "The dark grey arrowhead loses contrast against the grass in the side views.",
+   "The intensely bright gold edging competes with the bow and projectile for attention.",
+   "The red clusters and hanging banners around the base merge into a busy band at phone size.",
+   "The front-facing bolt tip overlaps the central bow assembly and is difficult to distinguish at gameplay size.",
+   "The red leaf-like decorations around the base merge into irregular clumps.",
+   "The gold rails, rivets and bindings compete for attention with the weapon at phone size."
+  ],
+  "why": [
+   "same: Both have a strong crossbow silhouette and consistent detailing around the tower. B's silver point is more distinct from the fittings head-on, while A's gold point is clearer from the sides. Neither has a decisive overall advantage.",
+   "old: B's brighter bolt head makes the weapon direction easier to pick out against the grass. Both have a strong crossbow silhouette and convincing construction, with similarly crowded ornamentation."
+  ]
+ },
  "gear_amulet_riftkeeper": {
   "old": [
    5,
@@ -2218,6 +2610,136 @@
   "why": [
    "new: A has substantially sharper leaf relief, cleaner gold borders, a convincing recessed opening and a more legible leather buckle. B loses painted definition and structural clarity around the sides and back.",
    "new: B has cleaner ornamental edges, a much more convincing leather buckle and stronger separation between the leaves, vines and armour."
+  ]
+ },
+ "mapkit_pad_crystal": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The pale centre has almost no internal definition and blends into the surrounding stone.",
+   "The rim crystals have patchy purple and cyan colouring that obscures their facets.",
+   "The inner and outer stone rings are difficult to distinguish at small size.",
+   "The pale centre has a soft, cloudy surface with no distinct focal detail.",
+   "The crystals along the near rim merge into irregular blue-purple blobs.",
+   "The stone rings are very similar in brightness, flattening the platform."
+  ],
+  "faults_new": [
+   "The blue centre looks blurred, with an indistinct diamond-shaped highlight.",
+   "The small crystal clusters along the front rim merge into jagged blue blobs.",
+   "The blue central diamond has blurry edges and a smeared glow.",
+   "Several crystal clusters appear attached to the vertical outside edge of the platform.",
+   "The dark joints between the stones vary noticeably in width."
+  ],
+  "why": [
+   "new: A has a distinct magical centre, better separation between the stone rings and more readable crystals from every angle.",
+   "new: B has a clear magical centre, stronger separation between the stone rings and more recognisable crystal silhouettes. Its purpose reads much faster at small size."
+  ]
+ },
+ "mapkit_face_magma": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The side views show the same disproportionately deep overhang above a thin wall.",
+   "The rear brickwork is muddy, with several mortar lines disappearing into shadow.",
+   "The front cracks are thin and faint enough to disappear at phone size.",
+   "The dark rear bricks lose most of their separation against the brown ground.",
+   "The three orange cracks on the front are thin, isolated strokes with very little surrounding glow.",
+   "The pale cap and dark wall appear visually disconnected, especially from the side."
+  ],
+  "faults_new": [
+   "The side views show an enormous unsupported overhang of paving slabs above a very thin wall.",
+   "The back has broad, dark brick faces with much less painted detail than the front.",
+   "The glowing cracks look like isolated orange slashes with little surrounding fracture detail.",
+   "The orange marks on the cap are blurry streaks compared with the sharply defined cracks on the front.",
+   "The rear wall has much less visible fiery detail than the front.",
+   "The cap extends disproportionately far beyond the narrow wall in both side views."
+  ],
+  "why": [
+   "new: A's luminous fissures and stronger brick-edge highlights communicate the volcanic material more convincingly. Both share the awkward side silhouette.",
+   "new: B's glowing fissures, illuminated brick edges and stronger separation between individual stones make the volcanic theme much easier to recognise at small size."
+  ]
+ },
+ "tower_bloom_l3": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   9,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The large petals and rear buds have broad, smooth patches with very little painted vein detail.",
+   "The yellow-green foliage merges with the gold barrel bands at gameplay size.",
+   "The front flower centre appears pale and indistinct around its lower edge.",
+   "The large flower's yellow centre looks blurry and unevenly mottled.",
+   "The side buds have pale, indistinct openings that merge into the surrounding leaves.",
+   "The vines and small leaves across the barrel lose definition, especially on the back."
+  ],
+  "faults_new": [
+   "The bright yellow flower centre loses much of its internal detail in the front view.",
+   "The overlapping leaves, vines and small mushrooms around the barrel become visually crowded at gameplay size.",
+   "The large flower's centre is intensely yellow, obscuring some of its internal detail.",
+   "The overlapping buds and leaves form a crowded mass in the side views.",
+   "The small foliage around the foundation becomes visually noisy at phone size."
+  ],
+  "why": [
+   "new: A has more deliberate petal brushwork, deeper foliage shadows and clearer separation between the plant and barrel. Its flower silhouette remains immediately recognizable beside the hero.",
+   "new: B has more deliberate petal shading, better-defined vines and stronger separation between the foliage and barrel. The flower remains more legible at gameplay size."
+  ]
+ },
+ "mapkit_tower_forest": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "A detached stone block visibly floats above the broken wall in the second view.",
+   "A pale horizontal brick projects across the dark opening at the bottom front, appearing suspended inside it.",
+   "The canopy has soft, smeared yellow-green patches, especially across the rear and right sides.",
+   "A loose rectangular brick appears to float above the broken wall in the second view.",
+   "A horizontal brick hangs across the opening at the bottom of the front wall.",
+   "The canopy has broad, blurry green patches with poorly defined leaf clusters."
+  ],
+  "faults_new": [
+   "The opening at the bottom front contains a large, nearly featureless dark patch with a hard vertical edge.",
+   "The long roots on the side walls have stretched, streaky bark detail and abrupt upper ends.",
+   "The canopy has several blunt, rounded lobes with little individual leaf definition in the shadows.",
+   "The front opening contains a conspicuous nearly black, flat-looking patch.",
+   "The long roots on the outside walls resemble straight brown strips with little branching.",
+   "Several stone faces on the side walls have muddy, uneven shading."
+  ],
+  "why": [
+   "new: A has more coherent ruined masonry and sharper foliage painting. B's floating block and awkwardly obstructed opening make the structure look visibly broken.",
+   "new: B has a more coherent broken wall, better-defined foliage and stronger separation between the roots and masonry. A's suspended bricks make the ruin look accidentally broken."
   ]
  },
  "tower_ballista_l3_titanballista": {
@@ -3128,6 +3650,267 @@
    "new: B preserves the lightning symbol more consistently across the front and back. Its stronger separation between the gold bands, purple panels and wooden supports makes the tower easier to identify in the phone view."
   ]
  },
+ "map_magma_spires_b": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The upper ledges have blurry pink and orange patches that soften their edges.",
+   "The narrow side has a dark, smeared recess beneath the upper ledge.",
+   "The opposite side has a broad, muddy red centre with little definition between rock faces.",
+   "The upper ledges in the narrow side view have soft, smeared highlights.",
+   "The broad rear face loses most of its facet definition in dark red.",
+   "The lower right outcrop has a blurry transition between its pink top and red sides."
+  ],
+  "faults_new": [
+   "The narrow side has a dark triangular patch beneath the upper ledge that looks like a hole.",
+   "The glowing fissure runs into the outer edge on the narrow side, leaving a clipped yellow stripe.",
+   "The rear and opposite side have large, nearly featureless dark red faces.",
+   "The narrow side has a dark triangular blotch beneath the upper ledge.",
+   "The rear-facing surfaces have little variation beyond dark red facets."
+  ],
+  "why": [
+   "new: A has sharper rock planes, more deliberate edge highlights and a stronger separation between the molten cracks and surrounding stone.",
+   "new: B has more sharply defined rock planes and ledges, with a more legible glowing fissure. The silhouette is equally recognisable in both."
+  ]
+ },
+ "tower_lantern_l3": {
+  "old": [
+   6,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The front eye is pale and blurry, with a green pupil that nearly disappears at phone size.",
+   "The central orb has conspicuous horizontal bands and abrupt angular changes in shading across the sides and back.",
+   "The base engravings form crowded, uneven lines that become visual noise at small size.",
+   "The eye on the front globe is a pale, blurry patch with a dark dot that almost disappears at phone size.",
+   "The rear globe has a conspicuous horizontal colour break across its middle.",
+   "The small orbiting globes have muddy, uneven transitions between their green centres and gold rims."
+  ],
+  "faults_new": [
+   "The rear turquoise orb has a cloudy grey patch across its centre.",
+   "The small hanging orbs overlap the central gold supports in the side views, obscuring their outlines.",
+   "The engraved diamonds around the stone base are uneven and faint.",
+   "The small globes overlap the central globe and crown in the side views, obscuring their outlines.",
+   "The rear globe has a cloudy grey-green patch in its centre.",
+   "The gold ornament around the crown and small globes becomes visually crowded at phone size."
+  ],
+  "why": [
+   "new: A's gold eye remains recognisable against the luminous turquoise orb at gameplay size. B loses that defining feature and its orb looks visibly patchier from several angles.",
+   "new: B's outlined eye remains recognisable beside the hero, giving the tower a distinctive identity. Its stronger separation of glowing glass, gold trim and dark supports also holds up better at phone size."
+  ]
+ },
+ "mapkit_furnace_magma": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "Two jagged yellow flames hang against the front brickwork above and beside the opening.",
+   "The furnace interior looks like a flat orange semicircle with a dark curved band.",
+   "The rear metal straps and rivets are dark and difficult to distinguish from the bricks.",
+   "Two thin, detached-looking flames sit on the front brickwork above and beside the furnace opening.",
+   "The projecting track appears suspended above the ground in both side views.",
+   "The rear iron bands and brick faces merge into a dark, low-contrast surface."
+  ],
+  "faults_new": [
+   "A bright vertical orange streak crosses the brickwork to the left of the furnace opening.",
+   "The dark horizontal rail cuts across the brightest part of the fire.",
+   "The small rubble pieces beside the front track merge into the ground.",
+   "The projecting track appears suspended above the ground in both side views.",
+   "A narrow orange streak runs down the solid brickwork left of the furnace opening.",
+   "The chimney top looks like a solid flat disc with no visible opening."
+  ],
+  "why": [
+   "new: A has a more convincing illuminated furnace, cleaner metalwork and better brick definition around the entire building. B's detached-looking flames are particularly distracting.",
+   "new: B's brighter furnace mouth and glowing track communicate heat more immediately. The brick edges and rear metal bands are also more distinct, and the flames sit more convincingly inside the opening."
+  ]
+ },
+ "mapkit_set_forest": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The pillar faces contain broad, blurry diagonal colour patches with little stone detail.",
+   "Dark smudges run beneath the moss along the front lintel and fallen block.",
+   "The rear pillars and lintel look unusually plain, with barely visible surface definition.",
+   "The upright stones have broad, blurry diagonal colour patches with little surface definition.",
+   "The moss on the lintel and fallen block merges into dark, indistinct clumps.",
+   "The long stone faces look noticeably plainer than the chipped edges and rubble."
+  ],
+  "faults_new": [
+   "The diagonal joints repeat at very regular intervals along both pillars, giving the stone a striped appearance.",
+   "The moss across the lintel forms several similarly sized bright yellow-green lumps.",
+   "The small leaf carving on the front lintel is faint and disappears at small size.",
+   "The diagonal joints repeat too regularly across both uprights, especially from the back.",
+   "The moss has very bright yellow highlights that obscure some of its leaf detail.",
+   "The small carving on the front lintel is faint and difficult to distinguish."
+  ],
+  "why": [
+   "new: A's defined stone joints, chipped edges and carved motif give the ruin a more finished hand-painted appearance from multiple angles. B retains the readable silhouette but loses much of the material detail.",
+   "new: B has more deliberate stonework, clearer surface definition and better separation between the moss and stone. The ruin retains its simple silhouette."
+  ]
+ },
+ "mapkit_face_crystal": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "Both side views show a large expanse of paving projecting beyond a very thin upright wall.",
+   "The back has an uneven horizontal strip cutting across the upper row of bricks.",
+   "The front brick faces have broad, blurry patches of purple shading.",
+   "Both end views show an enormous unsupported overhang on one side of the thin wall.",
+   "The back has a dark, uneven horizontal strip beneath the capstones, with overlapping rectangular shapes.",
+   "The lower front bricks have soft, indistinct patches of purple paint."
+  ],
+  "faults_new": [
+   "Both side views show a large expanse of paving projecting beyond a very thin upright wall.",
+   "A dark horizontal gap separates the front capstones from the brickwork below.",
+   "The blue crystal clusters have soft, indistinct facets, especially from the front.",
+   "Both end views show the capstones projecting far beyond one side of the wall.",
+   "The underside of the rear capstones has a heavy dark band and uneven block edges.",
+   "The blue crystal facets look washed out against the pale upper stones."
+  ],
+  "why": [
+   "new: A has cleaner, more coherent brickwork across the back. Both retain an awkwardly top-heavy side silhouette.",
+   "new: B has more distinct brick faces, stronger bevels and clearer separation between courses. Both share the awkward, conspicuously unbalanced end silhouette."
+  ]
+ },
+ "mapkit_flags_forest": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The gaps between the central stones widen into conspicuous triangular holes.",
+   "The stone tops have cloudy, indistinct patches of shading.",
+   "The small stone at the left of the back view is unusually narrow and dark.",
+   "The stone tops have cloudy, smeared brown-grey patches, especially on the right slab in the second view.",
+   "The dark side edges form a heavy, nearly continuous outline around several slabs.",
+   "The small green marks along the edges are indistinct."
+  ],
+  "faults_new": [
+   "The gaps between the central stones widen into conspicuous triangular holes.",
+   "Several stone tops are so uniformly bright that their painted surface detail nearly disappears.",
+   "Small yellow marks along the outer edges of the paving look like isolated smudges.",
+   "The broad stone tops are pale and nearly featureless in the brightest areas.",
+   "The dark gaps between slabs vary abruptly in width, particularly in the rear view.",
+   "The thin yellow-green marks along several edges look like isolated streaks."
+  ],
+  "why": [
+   "new: B's lighter tops and distinctly darker edges make the individual paving stones easier to distinguish at phone size, although the surface painting remains weak.",
+   "new: A has cleaner, more readable paving shapes. B adds surface variation, but its cloudy shading makes the small stones look dirtier and less deliberately painted."
+  ]
+ },
+ "tree_dead": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   6,
+   6
+  ],
+  "won": 0,
+  "lost": 2,
+  "clearly": 0,
+  "faults_old": [
+   "The second view has a blunt horizontal join where the trunk meets the flared roots.",
+   "Several branches overlap into a crowded bundle of spikes in the side views.",
+   "The lower trunk and roots have broad, smeared brown streaks with little definition between them.",
+   "The upper front fork has a dark, knotted lump.",
+   "The trunk meets the roots along a visible horizontal seam in the side view.",
+   "Several long bark stripes look stretched around the rear trunk."
+  ],
+  "faults_new": [
+   "A conspicuous dark circular spot sits beneath the upper fork in the front view.",
+   "The second view has a sharp horizontal seam across the trunk just above the roots.",
+   "Bright peach streaks run along the trunk and branch tips, making parts of the bark look glossy.",
+   "A dark round pit interrupts the upper front fork.",
+   "The side view shows a hard horizontal seam where the trunk meets the roots.",
+   "Bright pink streaks run through the trunk and wash out the bark detail."
+  ],
+  "why": [
+   "old: A reads more consistently as twisted dead wood across all four angles. B has stronger definition around the roots, but the dark front spot and harsh highlights distract from the form.",
+   "old: B has more convincing bark shading and fewer distracting bright patches. Both have an awkward upper fork and an obvious root junction."
+  ]
+ },
+ "map_forest_outcrop": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The bright yellow moss loses much of its leaf detail across the upper surfaces.",
+   "The orange vine has broad, smooth stretches with little visible wood grain, especially on the front.",
+   "The rear boulders have blurry pink-brown shading that obscures their individual stone planes.",
+   "The moss is nearly solid bright yellow across the upper surfaces, obscuring individual leaf shapes.",
+   "The rear rock faces are broad, blurry purple patches with little painted definition.",
+   "The orange root loses its surface detail along the front curve."
+  ],
+  "faults_new": [
+   "The vine ends in a blunt curled lump on top when seen from the back.",
+   "The small fern leaves merge into a fuzzy yellow-green patch at the base in the second view.",
+   "The root ends in a conspicuous rounded lump on top when viewed from behind.",
+   "The foliage at the front base merges into a dense cluster that partly obscures the mushrooms."
+  ],
+  "why": [
+   "new: A preserves distinct rock facets, flowing wood grain and layered moss across the different views. B loses considerable painted detail in all three materials, particularly on the back.",
+   "new: B separates the moss, root and stone with much more deliberate painted shading. The rock facets and cracks remain legible even from behind."
+  ]
+ },
  "gear_boot_rimewarden": {
   "old": [
    6,
@@ -3648,6 +4431,135 @@
   "why": [
    "same: Both have the same readable curved silhouette, strong material separation and visible weaknesses. The slight difference in jewel shading has no meaningful effect on the asset's quality.",
    "same: Both have an immediately recognisable curved sword silhouette and a convincing wrapped grip. Their visible weaknesses are effectively identical."
+  ]
+ },
+ "tower_frost_l2_frostfall": {
+  "old": [
+   6,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The rear banner has a faint, misshapen blue emblem.",
+   "The pale crystal facets blend into the snow along the crown.",
+   "The side panels have broad, blurry beige patches with little surface definition.",
+   "The pale crystal highlights merge into the snowy rim, weakening the separation between the two materials.",
+   "The rear banner has a blurry, incomplete-looking blue snowflake.",
+   "The pale base stones and snow blend together, particularly on the side views."
+  ],
+  "faults_new": [
+   "The coloured bulbs and gold trim beneath the snow merge into a busy, uneven strip.",
+   "The small presents and foliage around the base become indistinct at phone size.",
+   "The smaller crystals crowd together into an indistinct blue mass on the right side.",
+   "The ornaments, greenery and snow around the upper rim become visually tangled at phone size.",
+   "The red and gold decorations around the base compete with the central snowflake banner."
+  ],
+  "why": [
+   "new: B has more distinct crystal facets, legible snowflakes on both banners and stronger separation between the ice, snow and supporting structure at phone size.",
+   "new: A retains a recognizable blue crystal crown, a legible snowflake and stronger separation between materials at actual playing size. B loses much of that definition."
+  ]
+ },
+ "mapkit_pad_magma": {
+  "old": [
+   5,
+   5
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The central stone is nearly featureless and blends into the surrounding ring.",
+   "The outer stone edges disappear against the similarly dark ground.",
+   "The glowing seams are thin and intermittently indistinct.",
+   "The central slab is a featureless pink disc with a cloudy patch across it.",
+   "The narrow red cracks disappear into the brown stone in several places.",
+   "The outer rim has a thin, uneven silhouette with little separation from the ground."
+  ],
+  "faults_new": [
+   "The central orange marking is blurry and becomes an indistinct streak from either side.",
+   "The shaded outer rim blends into the ground.",
+   "The glowing mark in the centre is a blurry orange smear with no clear shape.",
+   "The outer stone ring has uneven, chipped-looking edges and irregular gaps.",
+   "Several glowing cracks narrow abruptly or disappear between adjacent stones."
+  ],
+  "why": [
+   "new: B's illuminated centre and more continuous glowing seams make the circular structure much easier to recognize as a magical floor feature.",
+   "new: A immediately reads as a heated or magical stone platform. B loses that identity at phone size and resembles ordinary paving."
+  ]
+ },
+ "tower_bloom_l1": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The front of the flower has a conspicuous pinched, smeared patch where the petals meet.",
+   "The bright yellow leaves and stem lose much of their internal definition.",
+   "The barrel staves have broad, flat brown areas with little visible wood texture.",
+   "The front and sides of the pink bud have conspicuous pale, blotchy patches across the petals.",
+   "The yellow-green leaves and stem lose much of their internal shading and blend together at phone size.",
+   "The closed bud and small rear opening give little indication of the tower's attacking function."
+  ],
+  "faults_new": [
+   "The front petals converge into a stretched, vertically streaked crease.",
+   "The yellow opening on the back has an irregular, dark pinhole at its centre.",
+   "The front-facing flower is a closed round bud with no visible firing opening.",
+   "The green opening on the back has a thick, unevenly lobed rim around a very small dark centre.",
+   "At phone size the flower reads more readily as a decorative potted plant than a defensive tower."
+  ],
+  "why": [
+   "new: B's layered petals, shaded leaves and painted wood grain give the plant substantially better volume and material definition. The flower remains distinct at phone size.",
+   "new: A has more deliberate petal shading, richer foliage, clearer wood grain and better separation between the plant and barrel. Its forms retain more depth in the phone view."
+  ]
+ },
+ "tower_ranger_l2_scrapworks": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 0,
+  "faults_old": [
+   "The front banner has an irregular orange and cream blotch with no clearly readable emblem.",
+   "The rear banner is largely blank, with a muddy dark patch across its upper section.",
+   "The roof, timber balcony and lower metalwork share similar orange-brown tones, weakening their separation at phone size.",
+   "The rear staircase ends against a solid bricked-up arch.",
+   "The yellow rear banner has a muddy, indistinct lower edge.",
+   "The front pennant's orange marking blends into the surrounding metalwork at phone size."
+  ],
+  "faults_new": [
+   "The rear banner has two stacked gear emblems with uneven outlines and a ragged lower edge.",
+   "The side balcony railings contain tangled, doubled-looking diagonal bars.",
+   "The side wall gears and surrounding metal plates have rough, smeared edges.",
+   "The front roof has a conspicuous grey patch interrupting the red shingles.",
+   "The rear staircase ends against a solid bricked-up arch.",
+   "The side balcony rails and their metal fittings look tangled and uneven."
+  ],
+  "why": [
+   "old: B has cleaner roof shingles, more orderly railings and more distinct mechanical fittings. A has stronger colour separation and a more recognizable front emblem, making the advantage narrow.",
+   "new: B's red roof, blue-grey body and gold gear emblem separate more distinctly at phone size. A has cleaner balcony details but a less distinctive front."
   ]
  },
  "gear_bracer_moonstone": {
@@ -6330,6 +7242,137 @@
    "old: A gives the pearl convincing rounded volume and keeps the gold setting distinct from every angle. B loses most of the crystal's surface detail in a flat white mass."
   ]
  },
+ "tower_barricade_thorn_ironoakwall": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The wooden centre of the shield blends into the wall behind it, especially from the front.",
+   "The front spikes overlap the shield and run together near their bases.",
+   "The small gold decorations along the bottom of the back wall look like indistinct blobs.",
+   "The front spikes merge into the similarly coloured timber behind them.",
+   "The upper-left portion of the front shield rim has a ragged, broken-looking gold patch.",
+   "The stacked log ends on the sides have soft, indistinct circular markings."
+  ],
+  "faults_new": [
+   "The front spikes obscure most of the circular shield, breaking up its outline.",
+   "The exposed log ends on both sides have blurry, uneven concentric rings.",
+   "At phone size the dark red spikes blend into the wooden crossbar.",
+   "The front shield has irregular gold streaks across its dark face.",
+   "The spikes compress into a nearly solid red wedge in the side views.",
+   "The gold bindings around the front rail have uneven, mottled edges."
+  ],
+  "why": [
+   "new: Both read immediately as spiked barricades. A has a more distinct shield and clearer separation between the central wall and its fittings at phone size.",
+   "new: B's contrasting shield, pointed spike tips and brighter bindings make the barricade easier to recognise at gameplay size. A's red and brown forms blend together."
+  ]
+ },
+ "mapkit_low_magma": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The lower two courses merge into the brown ground, particularly in the side views.",
+   "The pale tops of the battlements stand out much more strongly than their dark supporting bricks.",
+   "The orange marks on the lower course are faint, blurry slivers.",
+   "The bottom course almost disappears into the brown ground, particularly from the back.",
+   "The orange fissures are faint, isolated streaks that barely register at small size.",
+   "The pale battlement tops have broad flat patches with little visible surface detail."
+  ],
+  "faults_new": [
+   "The lower bricks are close in value to the ground, weakening the bottom outline.",
+   "Several glowing marks on the lower course look like soft orange streaks without distinct crack edges.",
+   "The end views show broad, softly painted brick faces with little surface definition.",
+   "The bright orange fissures look like isolated painted slashes across otherwise intact brick faces.",
+   "Several battlement tops have conspicuously similar bright horizontal edge highlights.",
+   "The lowest bricks still blend into the ground in the end views."
+  ],
+  "why": [
+   "new: A has more legible masonry, stronger bevel lighting and a clearer volcanic character. B loses much of the wall below its battlements.",
+   "new: B separates the masonry courses and battlements more convincingly, and the glowing cracks remain legible at a distance. A loses much of its lower silhouette against the terrain."
+  ]
+ },
+ "tower_ranger_l3_volleyranger": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "The rear staircase ends against a blocked stone arch.",
+   "Bright highlights wash out portions of the lower masonry and the rocks around the base.",
+   "The orange symbols on the pale side banners have soft, irregular edges.",
+   "The rear staircase climbs directly into a solid stone wall.",
+   "The right side of the lower masonry is washed out, losing several block edges.",
+   "The roof tiles and gold ribs blend together in the brightest areas."
+  ],
+  "faults_new": [
+   "The rear staircase leads directly into a sealed arch filled with stone blocks.",
+   "The gold emblem above the front door has tangled, indistinct edges.",
+   "The vines on the side walls have several swollen, poorly separated leaves.",
+   "The rear staircase climbs directly into a solid stone wall.",
+   "The ivy on both sides forms bulky green clumps with indistinct leaves.",
+   "The small gold emblem above the front door nearly disappears at phone size."
+  ],
+  "why": [
+   "new: Both have an excellent tower silhouette and retain their identity beside the hero. A has better depth beneath the roof and more distinct stonework, foliage and banners. Both share the conspicuous blocked rear entrance.",
+   "new: B has more distinct roof tiles, deeper recesses and better separation between the stone, wood and gold at phone size. Both share the conspicuous blocked rear staircase."
+  ]
+ },
+ "mapkit_pillar_magma": {
+  "old": [
+   6,
+   5
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The top drum sits visibly crooked on the stack.",
+   "The fallen drum's exposed circular face is almost featureless, with a barely visible crack.",
+   "The dark lower drums and base blend together against the brown ground.",
+   "The molten cracks are faint, blurry orange streaks that disappear into the stone.",
+   "The fallen column section has a large, nearly featureless dark circular face.",
+   "The lower stone courses and pedestal blend together in muddy brown shading."
+  ],
+  "faults_new": [
+   "The top drum sits at a pronounced angle against the otherwise level stack.",
+   "The glowing fissures repeat nearly identical zigzag shapes across separate drums.",
+   "The joints between several drums form thick, dark, uneven bands.",
+   "The glowing cracks repeat very similar zigzag shapes across separate stone sections.",
+   "The fallen section's glowing fissure ends abruptly at the edge of its circular face."
+  ],
+  "why": [
+   "new: A reads convincingly as a ruined volcanic pillar. Its illuminated fractures remain distinct across the standing and fallen pieces, while B loses much of that visual information and surface depth.",
+   "new: B immediately reads as a ruined volcanic pillar. Its sharp fissures, distinct stone courses and illuminated fallen section communicate the theme from every angle. A looks comparatively unfinished."
+  ]
+ },
  "tower_storm_l3_scrapworks": {
   "old": [
    7,
@@ -6586,6 +7629,138 @@
   "why": [
    "new: B carries the angular painted armour around the entire bracer. Its sharper metal highlights, darker plate recesses and distinct leather strap make the construction much easier to understand.",
    "new: A carries crisp facets, glowing fissures and convincing material separation around the entire bracer. B loses much of that definition beyond the front."
+  ]
+ },
+ "keep_ring": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The four marker blocks blend into the surrounding orange stones.",
+   "The far edge becomes a narrow strip with very little readable surface detail.",
+   "The dark gaps between stones vary conspicuously in width.",
+   "The pale marker blocks blend into the surrounding orange paving.",
+   "The near edge has a thin, uneven dark strip beneath the stones.",
+   "Several paving joints disappear along the far arc."
+  ],
+  "faults_new": [
+   "The rim is extremely thin, especially along the far edge, where individual stones become difficult to distinguish.",
+   "The bright white patches on the four grey blocks obscure their surface detail.",
+   "The inner edge has an uneven, broken-looking dark outline.",
+   "The pale marker blocks have conspicuous grey-purple sides that look disconnected from the warm paving.",
+   "Small dark gaps and uneven seams interrupt the near arc.",
+   "The far arc becomes very thin, with little visible surface detail."
+  ],
+  "why": [
+   "new: The contrasting marker blocks make A's circular arrangement slightly easier to understand at phone size. Both versions have a very thin silhouette.",
+   "new: B separates the four markers from the ordinary paving more effectively, making the ring easier to interpret at a glance. The underlying shape and finish are otherwise very similar."
+  ]
+ },
+ "tower_ballista_l2": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 2,
+  "faults_old": [
+   "The front-facing bolt overlaps the central mounting hardware, making the firing mechanism difficult to distinguish.",
+   "The bow arms and wooden stock have similar reddish midtones, particularly in the side views.",
+   "The rear crank and gear merge into a cluster of orange shapes.",
+   "The reddish bow limbs blend into the wooden stock, particularly from the front.",
+   "The rear winding mechanism has little contrast against the timber behind it.",
+   "The bright yellow highlights around the stone base wash out some of the individual blocks."
+  ],
+  "faults_new": [
+   "The front-facing bolt still disappears into the central mounting hardware at phone size.",
+   "The rear crank overlaps the gear, obscuring its individual shapes.",
+   "The brightest gold fittings have small patches of nearly white highlights.",
+   "From the front, the bolt head overlaps the central gold fittings and obscures the firing mechanism.",
+   "The rear crank and gear merge into a crowded cluster of gold and brown shapes.",
+   "The grass around the stone base breaks into tiny, noisy yellow-green flecks."
+  ],
+  "why": [
+   "new: B separates the steel bow, wooden frame and gold fittings more convincingly. The stronger shadows around the supports and sharper painted edges hold up better in the phone view.",
+   "new: A separates the steel bow, timber frame and gold hardware more convincingly. Its crossbow silhouette remains easier to recognise beside the hero at actual play size."
+  ]
+ },
+ "mapkit_face_forest": {
+  "old": [
+   5,
+   7
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 1,
+  "faults_old": [
+   "Both side views reveal a very thin supporting wall beneath a disproportionately deep overhanging slab.",
+   "The middle courses on the back are compressed into irregular horizontal strips.",
+   "The front stone faces have faint, muddy patches and poorly defined joints.",
+   "The moss on the cap and front joint has soft, indistinct edges.",
+   "The thin stone courses immediately beneath the rear cap blend together.",
+   "The large one-sided cap overhang makes the wall look disproportionately thin from the side."
+  ],
+  "faults_new": [
+   "The side silhouette still resembles a shelf with a large unsupported overhang.",
+   "The back has a narrow, uneven band of masonry beneath the capstones.",
+   "The moss on the front joint reads as a small isolated green smear.",
+   "The moss on the front mortar joint looks like a blurry cluster of yellow-green lumps.",
+   "The back has a cramped band of thin, uneven stone courses beneath the cap.",
+   "The cap projects far beyond the thin supporting wall on one side, giving the side profile a top-heavy appearance."
+  ],
+  "why": [
+   "new: B has more deliberate stone shading, clearer bevels and better separation between courses. The awkward side profile remains a substantial weakness in both.",
+   "same: Both have essentially the same silhouette, masonry detail and weaknesses. The warmer stone colour in B makes little difference to readability."
+  ]
+ },
+ "mapkit_stairs_forest": {
+  "old": [
+   6,
+   6
+  ],
+  "new": [
+   7,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The low end post appears detached from the first stair in the third view.",
+   "The warm, similarly shaded stone faces make adjacent blocks blend together, particularly on the right-facing side.",
+   "Several joints across the lower side wall have conspicuous bright, pinched corners.",
+   "The lower blocks have uneven, wavy edges and irregular joints across the front.",
+   "The broad side faces look flat and softly smeared.",
+   "The pale stair tops lose much of their edge detail in the brightest areas."
+  ],
+  "faults_new": [
+   "The low end post projects awkwardly away from the first stair in the third view.",
+   "The side masonry has several pinched, irregular intersections between adjacent blocks.",
+   "The upper moss forms a flattened yellow-green clump with little discernible leaf detail.",
+   "Several front block joints are pinched or uneven, especially near the middle.",
+   "The broad side faces have conspicuous diagonal bands of shading.",
+   "The moss on the highest post looks like a flattened, indistinct clump."
+  ],
+  "why": [
+   "new: A's darker recesses and more distinct stone faces make the stair structure easier to read. Both share the awkward end-post placement and uneven masonry.",
+   "new: B gives the individual stones more convincing volume and clearer separation. Both retain uneven masonry, but the staircase reads more cleanly in B."
   ]
  },
  "gear_sword_great_lanternwood": {
@@ -7727,6 +8902,137 @@
   "why": [
    "same: Both have a readable chunky boot silhouette, distinctive thorn vines and strong gold edging. Their softer rear panels and uneven moss detail are comparable.",
    "same: Both have a strong boot silhouette and appealing woodland decoration, but the rear and inner side lack the front's painted definition. The differences are negligible at phone size."
+  ]
+ },
+ "pet_babydragon": {
+  "old": [
+   8,
+   7
+  ],
+  "new": [
+   8,
+   8
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": 1,
+  "faults_old": [
+   "The near wing blends into the shoulder in both side views.",
+   "The dark claws lose definition against the feet.",
+   "At phone size the eyes and muzzle are barely distinguishable.",
+   "The right-facing profile has conspicuous pale yellow-white patches across the purple thigh and flank.",
+   "The rear scales soften into broad, indistinct purple patches around the rump and tail.",
+   "At gameplay size the face and forelegs merge into a tiny purple cluster."
+  ],
+  "faults_new": [
+   "The scales along the back of the head and spine bunch into a dense mass of pointed shapes.",
+   "The near wing almost disappears into the shoulder in both side views.",
+   "At phone size the face and limbs collapse into a small purple cluster.",
+   "The overlapping scales along the rear neck and spine create a crowded, jagged pattern.",
+   "The wings nearly disappear against the body in both side views.",
+   "At gameplay size the eyes and muzzle are difficult to distinguish."
+  ],
+  "why": [
+   "old: B has cleaner separation between the large scales across the back and a more readable facial expression. Both have appealing silhouettes but lose considerable detail at gameplay size.",
+   "new: B has more consistent scale painting across the flank, legs and tail, with better-defined claws and facial features. A's conspicuous pale flank patches break up the body unnaturally."
+  ]
+ },
+ "mapkit_bridge_crystal": {
+  "old": [
+   7,
+   6
+  ],
+  "new": [
+   8,
+   7
+  ],
+  "won": 2,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The rear deck has thin, broken black lines between the boards.",
+   "The stonework on the front and rear railings looks soft and indistinct.",
+   "The crystal tips on the posts are difficult to distinguish from their purple bases.",
+   "The front parapet has muddy purple blocks with poorly defined lower edges.",
+   "The wooden deck has broad, blurry streaks, especially in the side views.",
+   "The crystals on the corner posts are tiny and merge into the post caps."
+  ],
+  "faults_new": [
+   "The deck boards in the rear view have conspicuous dotted black seams.",
+   "The front stone railing has unevenly sized blocks with several very dark joints.",
+   "The wooden deck still has soft, streaky grain in both side views.",
+   "The front parapet has an unusually dark recessed patch near its middle.",
+   "The corner crystals have indistinct, jagged outlines."
+  ],
+  "why": [
+   "new: A has more clearly defined masonry and more distinct crystal ornaments. The bridge silhouette and deck readability are nearly identical.",
+   "new: B has more distinct masonry, better defined post caps and clearer separation between the deck and railings."
+  ]
+ },
+ "tower_lantern_l2": {
+  "old": [
+   7,
+   7
+  ],
+  "new": [
+   6,
+   7
+  ],
+  "won": 1,
+  "lost": 1,
+  "clearly": -1,
+  "faults_old": [
+   "Two lightning medallions crowd together at the centre of each side view.",
+   "A narrow upright stone protrudes in front of the glass on both sides.",
+   "The pale swirl inside the glass has soft, indistinct edges.",
+   "The central rune stones overlap on both side views, leaving two lightning symbols almost touching.",
+   "A pale stone projects vertically across the glass on the side views.",
+   "The pale swirl inside the lantern is blurry and disappears at phone size."
+  ],
+  "faults_new": [
+   "The lightning medallions overlap in both side views, producing doubled, garbled symbols.",
+   "Several stones around the glass have irregular purple and gold streaks across their edges.",
+   "The glass has a conspicuous horizontal colour break and a faint circular mark on the rear panel.",
+   "The purple rune stones overlap on both side views, producing doubled, smeared lightning symbols.",
+   "The turquoise glass has cloudy, indistinct patches across its centre.",
+   "The gold ribs and stone mounts around the lantern are uneven and crowded."
+  ],
+  "why": [
+   "old: A has cleaner lightning symbols and more coherent painted surfaces around the lantern. B stands out well at phone size, but the overlapping ornaments and muddled markings are conspicuous from multiple angles.",
+   "new: A's luminous turquoise chamber remains a distinct magical focal point at phone size. B has cleaner individual lightning symbols, but its chamber loses definition at a distance."
+  ]
+ },
+ "keep_watchtower": {
+  "old": [
+   7,
+   8
+  ],
+  "new": [
+   7,
+   8
+  ],
+  "won": 1,
+  "lost": 0,
+  "clearly": 0,
+  "faults_old": [
+   "The roof has heavy dark streaks and uneven patches beneath the overlapping shingles.",
+   "Scattered black pinholes and bright slivers break up the stone joints on every face.",
+   "The lower stone courses have irregular dark horizontal bands, especially in the rear view.",
+   "Several front roof shingles have conspicuous dark vertical splits along the lower edge.",
+   "The masonry has tiny bright and dark pinholes at numerous block intersections.",
+   "The thin railing posts and floorboards become visually crowded in the side views."
+  ],
+  "faults_new": [
+   "Small bright and dark gaps interrupt the mortar joints throughout the stone base.",
+   "Several roof tile edges have thin, broken dark outlines.",
+   "The foreground railing blends into the similarly coloured balcony floor.",
+   "The railing posts blend into the similarly coloured floorboards, especially from the front.",
+   "The stone block intersections have conspicuous dark specks and bright seams.",
+   "The roof shingles have uneven, dark horizontal bands beneath their overlapping edges."
+  ],
+  "why": [
+   "new: A's roof and stonework look cleaner and more deliberately painted. B has stronger balcony definition, but its blotchy shingle shadows and dark masonry seams make the building look busier.",
+   "same: Both have a strong watchtower silhouette, convincing layered roofs and clearly separated stone and timber sections. The roof colour change does little to alter their overall quality."
   ]
  },
  "worn Rimewarden": {

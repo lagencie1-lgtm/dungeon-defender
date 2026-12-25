@@ -1,0 +1,79 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The large flower's yellow centre looks blurry and unevenly mottled.",
+     "The side buds have pale, indistinct openings that merge into the surrounding leaves.",
+     "The vines and small leaves across the barrel lose definition, especially on the back."
+    ],
+    "faults_B": [
+     "The large flower's centre is intensely yellow, obscuring some of its internal detail.",
+     "The overlapping buds and leaves form a crowded mass in the side views.",
+     "The small foliage around the foundation becomes visually noisy at phone size."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": true,
+    "why": "B has more deliberate petal shading, better-defined vines and stronger separation between the foliage and barrel. The flower remains more legible at gameplay size."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The column shaft has conspicuous straight vertical colour bands across otherwise plain stone.",
+     "Several horizontal joints have unusually bright, thin rims.",
+     "The moss on the detached stone forms a broad, lumpy cap with little separation between leaves."
+    ],
+    "faults_B": [
+     "The shaft still has broad vertical bands that make the stone look faceted and repetitive.",
+     "The dark horizontal joints are uneven and slightly grainy.",
+     "The moss on the detached stone overhangs its edges in a flattened clump."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has better depth beneath the moss and more convincing shading around the stone joints. Both versions have a readable silhouette but relatively crude stone surfaces."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The pale marker blocks blend into the surrounding orange paving.",
+     "The near edge has a thin, uneven dark strip beneath the stones.",
+     "Several paving joints disappear along the far arc."
+    ],
+    "faults_B": [
+     "The pale marker blocks have conspicuous grey-purple sides that look disconnected from the warm paving.",
+     "Small dark gaps and uneven seams interrupt the near arc.",
+     "The far arc becomes very thin, with little visible surface detail."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B separates the four markers from the ordinary paving more effectively, making the ring easier to interpret at a glance. The underlying shape and finish are otherwise very similar."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The exposed log ends in both side views are pale and comparatively flat.",
+     "The small decorations beneath the snowy upper rail merge into a busy strip at phone size.",
+     "The gifts and lower garland become difficult to distinguish in the gameplay view."
+    ],
+    "faults_B": [
+     "The orange central shield blends into the similarly coloured wooden wall at phone size.",
+     "The exposed log ends have large, flat orange circles with little convincing wood grain.",
+     "The bright orange posts and horizontal logs have weak separation, particularly on the back."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A's deep red shield, darker timber and more defined painted details give the wall a strong focal point and convincing depth from multiple angles. B loses much of that definition in its uniform orange surfaces."
+   }
+  ]
+ }
+}

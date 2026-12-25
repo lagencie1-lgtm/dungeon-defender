@@ -79,7 +79,8 @@ def pair(a, b, f):
 
 def pictures(old, new):
     os.makedirs(os.path.join(OUT, "pairs"), exist_ok=True)
-    old = os.path.join(GAL, old)
+    olds = [os.path.join(GAL, t) for t in old.split(",")]                       # (the newest take first as well)
+    pick = lambda name: next((t for t in olds if os.path.exists(os.path.join(t, name + ".png"))), olds[-1])  # noqa: E731
     key = json.load(open(KEY)) if os.path.exists(KEY) else {}
     import cards
     todo, seen, PIECES = [], set(), set(cards.pieces())
@@ -98,10 +99,10 @@ def pictures(old, new):
             seen.add(n)
             if n.startswith("new_") and n.endswith("-sides"):
                 k = n[4:-6]
-                todo.append((k, "model", row_of(old, k), row_of(new, k if real else "new_" + k)))
+                todo.append((k, "model", row_of(pick(k + "-sides"), k), row_of(new, k if real else "new_" + k)))
             elif n.endswith("-wornfront"):
                 k = n[:-10]
-                todo.append(("worn " + k, "worn", worn(old, k), worn(new, k)))
+                todo.append(("worn " + k, "worn", worn(pick(k + "-wornfront"), k), worn(new, k)))
     icons = os.path.join(ROOT, "art", "cycles", "icons")
     for f in sorted(os.listdir(icons)):
         if f.endswith(".png"):

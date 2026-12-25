@@ -121,6 +121,18 @@ local function buildStage(mapId)
 		f.Parent = stage
 	end
 end
+-- (cycle 20: the judge saw flat white stones) the glowing part of a hero's piece in the colour HeroService gives it
+local function stoneColor(name)
+	if not string.find(name, "gear_", 1, true) then
+		return nil
+	end
+	for _, set in require(ReplicatedStorage.Shared.GearLooks).Sets do
+		if string.find(name, "_" .. string.lower(set.Id), 1, true) then
+			return set.Color
+		end
+	end
+	return Config.Swords[1].Color
+end
 local function put(name, at, yaw, height)
 	local m = plainModel(name):Clone()
 	local _, size = m:GetBoundingBox()
@@ -135,10 +147,15 @@ local function put(name, at, yaw, height)
 	local box, s = m:GetBoundingBox()
 	local feet = CFrame.new(box.Position - Vector3.new(0, s.Y / 2, 0))
 	m:PivotTo(CFrame.new(at) * CFrame.Angles(0, yaw, 0) * feet:Inverse() * m:GetPivot())
+	local shine = stoneColor(name)
 	for _, p in m:GetDescendants() do
 		if p:IsA("BasePart") then
 			p.Anchored = true
 			p.CanCollide = false
+			if shine and p.Name == "c_255_255_255" then
+				p.Color = shine
+				p.Material = Enum.Material.Neon
+			end
 		end
 	end
 	return m, s

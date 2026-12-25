@@ -1,0 +1,77 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "The rear staircase ends against a solid bricked-up arch.",
+     "The yellow rear banner has a muddy, indistinct lower edge.",
+     "The front pennant's orange marking blends into the surrounding metalwork at phone size."
+    ],
+    "faults_B": [
+     "The front roof has a conspicuous grey patch interrupting the red shingles.",
+     "The rear staircase ends against a solid bricked-up arch.",
+     "The side balcony rails and their metal fittings look tangled and uneven."
+    ],
+    "A": 7,
+    "B": 8,
+    "better": "B",
+    "clearly": false,
+    "why": "B's red roof, blue-grey body and gold gear emblem separate more distinctly at phone size. A has cleaner balcony details but a less distinctive front."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The upper ledges in the narrow side view have soft, smeared highlights.",
+     "The broad rear face loses most of its facet definition in dark red.",
+     "The lower right outcrop has a blurry transition between its pink top and red sides."
+    ],
+    "faults_B": [
+     "The narrow side has a dark triangular blotch beneath the upper ledge.",
+     "The rear-facing surfaces have little variation beyond dark red facets."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B has more sharply defined rock planes and ledges, with a more legible glowing fissure. The silhouette is equally recognisable in both."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The shovel blade is largely hidden behind the rocks in the front view.",
+     "At phone size the shovel handle nearly disappears and the individual rocks merge together."
+    ],
+    "faults_B": [
+     "The dark rocks merge into a nearly featureless mass at phone size.",
+     "The shovel handle is barely distinguishable against the ground in the small view.",
+     "The lower wooden boards and corner posts blend together in the side views."
+    ],
+    "A": 8,
+    "B": 7,
+    "better": "A",
+    "clearly": false,
+    "why": "A's brighter rock facets and contrasting iron corner straps make the contents and construction easier to distinguish at small scale."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "Two thin, detached-looking flames sit on the front brickwork above and beside the furnace opening.",
+     "The projecting track appears suspended above the ground in both side views.",
+     "The rear iron bands and brick faces merge into a dark, low-contrast surface."
+    ],
+    "faults_B": [
+     "The projecting track appears suspended above the ground in both side views.",
+     "A narrow orange streak runs down the solid brickwork left of the furnace opening.",
+     "The chimney top looks like a solid flat disc with no visible opening."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": true,
+    "why": "B's brighter furnace mouth and glowing track communicate heat more immediately. The brick edges and rear metal bands are also more distinct, and the flames sit more convincingly inside the opening."
+   }
+  ]
+ }
+}

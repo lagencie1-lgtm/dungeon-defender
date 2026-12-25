@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6.3-astra",
+ "data": {
+  "pictures": [
+   {
+    "number": 1,
+    "faults_A": [
+     "Both side views show a large expanse of paving projecting beyond a very thin upright wall.",
+     "A dark horizontal gap separates the front capstones from the brickwork below.",
+     "The blue crystal clusters have soft, indistinct facets, especially from the front."
+    ],
+    "faults_B": [
+     "Both side views show a large expanse of paving projecting beyond a very thin upright wall.",
+     "The back has an uneven horizontal strip cutting across the upper row of bricks.",
+     "The front brick faces have broad, blurry patches of purple shading."
+    ],
+    "A": 6,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A has cleaner, more coherent brickwork across the back. Both retain an awkwardly top-heavy side silhouette."
+   },
+   {
+    "number": 2,
+    "faults_A": [
+     "The gaps between the central stones widen into conspicuous triangular holes.",
+     "The stone tops have cloudy, indistinct patches of shading.",
+     "The small stone at the left of the back view is unusually narrow and dark."
+    ],
+    "faults_B": [
+     "The gaps between the central stones widen into conspicuous triangular holes.",
+     "Several stone tops are so uniformly bright that their painted surface detail nearly disappears.",
+     "Small yellow marks along the outer edges of the paving look like isolated smudges."
+    ],
+    "A": 6,
+    "B": 7,
+    "better": "B",
+    "clearly": false,
+    "why": "B's lighter tops and distinctly darker edges make the individual paving stones easier to distinguish at phone size, although the surface painting remains weak."
+   },
+   {
+    "number": 3,
+    "faults_A": [
+     "The second view has a blunt horizontal join where the trunk meets the flared roots.",
+     "Several branches overlap into a crowded bundle of spikes in the side views.",
+     "The lower trunk and roots have broad, smeared brown streaks with little definition between them."
+    ],
+    "faults_B": [
+     "A conspicuous dark circular spot sits beneath the upper fork in the front view.",
+     "The second view has a sharp horizontal seam across the trunk just above the roots.",
+     "Bright peach streaks run along the trunk and branch tips, making parts of the bark look glossy."
+    ],
+    "A": 7,
+    "B": 6,
+    "better": "A",
+    "clearly": false,
+    "why": "A reads more consistently as twisted dead wood across all four angles. B has stronger definition around the roots, but the dark front spot and harsh highlights distract from the form."
+   },
+   {
+    "number": 4,
+    "faults_A": [
+     "The vine ends in a blunt curled lump on top when seen from the back.",
+     "The small fern leaves merge into a fuzzy yellow-green patch at the base in the second view."
+    ],
+    "faults_B": [
+     "The bright yellow moss loses much of its leaf detail across the upper surfaces.",
+     "The orange vine has broad, smooth stretches with little visible wood grain, especially on the front.",
+     "The rear boulders have blurry pink-brown shading that obscures their individual stone planes."
+    ],
+    "A": 8,
+    "B": 6,
+    "better": "A",
+    "clearly": true,
+    "why": "A preserves distinct rock facets, flowing wood grain and layered moss across the different views. B loses considerable painted detail in all three materials, particularly on the back."
+   }
+  ]
+ }
+}

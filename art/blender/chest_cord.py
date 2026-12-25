@@ -139,18 +139,22 @@ for i, item in enumerate(args):
                 if at is not None:
                     pts[-1].append(at + d * r * 0.6)
         p, n = hit(x0, top)
-        below = [hit(x0, top - q)[0] for q in (0.03, 0.07, 0.11, 0.15)]
-        below = [q for q in below if q]
-        lean = math.atan2(below[-1].y - p.y, p.z - below[-1].z) if below else 0.0
-        front = min([p.y] + [q.y for q in below])
-        rows.append((key, mid, size, pts, Vector((mid.x + x0 * size.x, front, mid.z + top * size.z)), r))
+        # (2026-12-25, photos of the worn sets: the pendant hung upright in the air in front of a belly that falls back) it LIES
+        # on the chest: of all leans that keep its back in front of the chest, the one with the least air behind it
+        tall = float(places[key][5] if len(places[key]) > 5 else places.get("_pendant", 0.2)) * size.x
+        spots = [(q * tall, hit(x0 + w, top - q * tall / size.z)[0]) for q in (0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95) for w in (-0.05, 0, 0.05)]
+        spots = [(q, h.y) for q, h in spots if h]
+        front, lean = min(((min(y - g * q for q, y in spots), g) for g in [n / 50 for n in range(-25, 26)]), key=lambda c: sum(y - c[0] - c[1] * q for q, y in spots))
+        foot = Vector((mid.x + x0 * size.x, front + lean * tall, mid.z + top * size.z - tall))
+        print("PENDANT", key, "lean", lean, "air", round(sum(y - front - lean * q for q, y in spots) / len(spots), 4), "upright", round(sum(y - min(y for _, y in spots) for _, y in spots) / len(spots), 4))
+        rows.append((key, mid, size, pts, Vector((mid.x + x0 * size.x, front, mid.z + top * size.z)), r, foot))
         for half in pts:
             for a, b in zip(half, half[1:]):
                 extra.append(line(a, b, r, steel))
         if pend:
             pm, pv, pf, pmid, psize = load(pend[0], pend[1])
             s = float(places[key][5] if len(places[key]) > 5 else places.get("_pendant", 0.2)) * size.x / psize.z
-            m = Matrix.Translation((mid.x + x0 * size.x, front - psize.y * s * 0.45, mid.z + top * size.z - psize.z * s * 0.5)) @ Matrix.Scale(s, 4) @ Matrix.Translation(-pmid)
+            m = Matrix.Translation((mid.x + x0 * size.x, front, mid.z + top * size.z)) @ Matrix.Rotation(math.atan(lean), 4, "X") @ Matrix.Translation((0, -psize.y * s * 0.45, -psize.z * s * 0.5)) @ Matrix.Scale(s, 4) @ Matrix.Translation(-pmid)
             for o in pm:
                 o.matrix_world = shift @ m
     for o in made:
@@ -188,12 +192,12 @@ for tag, turn in (("", 0.0),) if mode == "look" else (("", 0.0), ("_side", 50.0)
 if mode == "cord":
     with open(luau, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("-- Where an amulet's cord lies on each chest piece (art/blender/chest_cord.py; do not edit). Fractions of the armour's\n")
-        fh.write("-- box from its middle, Roblox axes: left and right = the cord from the pendant up over the collar; hang = the ring's place.\n")
+        fh.write("-- box from its middle, Roblox axes: left and right = the cord from the pendant up over the collar; hang = the ring's place, foot = where the pendant's lower end rests.\n")
         fh.write("return {\n")
-        for key, mid, size, pts, hang, r in rows:
+        for key, mid, size, pts, hang, r, foot in rows:
             def V(p):
                 q = p - mid
                 return "Vector3.new(%.3f, %.3f, %.3f)" % (-q.x / size.x, q.z / size.z, q.y / size.y)
-            fh.write("\t%s = { hang = %s,\n\t\t{ %s },\n\t\t{ %s } },\n" % (key, V(hang), ", ".join(V(p) for p in pts[0]), ", ".join(V(p) for p in pts[1])))
+            fh.write("\t%s = { hang = %s, foot = %s,\n\t\t{ %s },\n\t\t{ %s } },\n" % (key, V(hang), V(foot), ", ".join(V(p) for p in pts[0]), ", ".join(V(p) for p in pts[1])))
         fh.write("}\n")
 print("CORD DONE", len(rows))

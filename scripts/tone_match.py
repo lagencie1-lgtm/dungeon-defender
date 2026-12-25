@@ -1,5 +1,5 @@
 """The new pads and sleeves in the colour of their own chest piece (2026-12-25: the pads were a deeper green, blue and black than the
-armour they belong to). Only the plates' own hue moves; metal rims, leaves, gems and leather stay. python scripts/tone_match.py (once: reads git's paint)"""
+armour they belong to). Only the plates' own hue moves; metal rims, leaves, gems and leather stay. python scripts/tone_match.py <rule> ... (each once: it changes the file)"""
 import io, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -9,6 +9,10 @@ RULE = {"brambleguard": [(70, 125), (0.35, 1), (0.05, 0.55), -20, 0.92, 1.22],
         "moonstone": [(200, 250), (0.18, 1), (0.05, 1), -12, 0.80, 1.28],
         "cinderforge": [(-180, 180), (0.0, 0.62), (0.0, 0.32), None, 0.42, 1.55],
         "lanternwood": [(30, 60), (0.6, 1), (0.25, 1), -5, 0.93, 1.0]}
+RULE["moonstone+"] = RULE["moonstone"]             # (the second round: bracers and shin guards painted anew, each once)
+RULE["riftkeeper+"] = [(285, 345), (0.25, 1), (0.05, 0.75), -24, 0.95, 1.12]
+RULE["rimewarden+"] = [(195, 225), (0.35, 1), (0.2, 1), -2, 0.80, 1.06]
+PIECES = {"moonstone+": ("bracer", "greave"), "riftkeeper+": ("bracer", "greave"), "rimewarden+": ("padr",)}
 
 
 def soft(x, lo, hi, w):
@@ -16,9 +20,9 @@ def soft(x, lo, hi, w):
 
 
 for s, (h, st, v, dh, ks, kv) in RULE.items():
-    if sys.argv[1:] and s not in sys.argv[1:]: continue
-    for piece in ("padr", "sleeve"):
-        p = "art/cycles/gear_%s_%s_paint.png" % (piece, s); f = os.path.join(ROOT, p)
+    if s not in sys.argv[1:]: continue
+    for piece in PIECES.get(s, ("padr", "sleeve")):
+        s = s.strip("+"); p = "art/cycles/gear_%s_%s_paint.png" % (piece, s); f = os.path.join(ROOT, p)
         im = Image.open(f).convert("RGB")
         a = np.asarray(im).astype(float) / 255; mx, mn = a.max(2), a.min(2); d = mx - mn + 1e-9
         r, g, b = a[..., 0], a[..., 1], a[..., 2]

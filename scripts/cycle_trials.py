@@ -37,6 +37,8 @@ def paint_of(k):
 def one(k):
     src, out, glow, note = [os.path.join(R.T, "c_" + k + x) for x in (".fbx", ".mesh", "_glow.mesh", ".json")]
     new = os.path.join(C, k + ".fbx")
+    if not os.path.exists(new):
+        new = os.path.join(R.T, k + ".fbx")            # (a moving monster keeps its live model, only its paint is new)
     if not os.path.exists(note) or not os.path.exists(src) or open(src, "rb").read() != open(new, "rb").read():
         shutil.copy(new, src)
         r = subprocess.run([R.P.BLENDER, "-b", "-P", os.path.join(R.ROOT, "art", "blender", "mesh_text.py"), "--", src, out, glow], capture_output=True, text=True, encoding="utf-8", errors="ignore")
@@ -62,7 +64,9 @@ def one(k):
 
 
 if __name__ == "__main__":
-    keys = sorted(f[:-4] for f in os.listdir(C) if f.endswith(".fbx") and re.search(sys.argv[2] if len(sys.argv) > 2 else ".", f))
+    files = os.listdir(C)
+    keys = sorted({f[:-4] for f in files if f.endswith(".fbx")} | {f[:-10] for f in files if f.endswith("_rigged_paint.png")})
+    keys = [k for k in keys if re.search(sys.argv[2] if len(sys.argv) > 2 else ".", k)]
     with cf.ThreadPoolExecutor(6) as ex:
         out = list(ex.map(one, keys))
     print(len(out), "trials; without paint:", [e["name"] for e in out if not e["texture"]])

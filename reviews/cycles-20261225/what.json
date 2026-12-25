@@ -295,5 +295,212 @@
    "span": 1.2,
    "az0": 0
   }
+ ],
+ "gear_bracer_brambleguard": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "moss-green leather with a fine leaf-vein pattern, brass edges, a golden oak leaf and a small pale stone in front, brown lacing on the back, on each plain side one slim thorn vine with a small golden leaf climbing from the lower edge, small moss tufts at the corners; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_cinderforge": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "dark iron plates with two or three thin glowing orange cracks, copper edges and copper rivets, a red-brown leather strap all the way round, a white-hot stone in a copper ring in front; the plain sides and the back get overlapping dark iron plates with one thin orange crack each; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_moonstone": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "night-blue enamel with a soft marbled tone, polished silver scalloped edges, a silver crescent with a white stone in front and a silver crescent on the back, one slim silver line and three tiny silver stars on each side; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_riftkeeper": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "deep amethyst plates with a soft lighter centre, pale rose-silver bands, violet diamond crystals with clear light and dark facets, thin glowing violet rune marks; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_bracer_rimewarden": [
+  "a fantasy armour's forearm guard (a closed cuff round the arm), seen alone, exactly this design",
+  "light ice-blue plates, polished white-silver edges, a deep blue strap with a silver buckle, a white snowflake and light-blue ice crystals in front; sides and back get faint frost ferns and one ice crystal each, the inside dark blue; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_moonstone": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "grey-blue chain mail of clear round rings in neat rows, night-blue plates with a soft marbled tone, polished cool silver edges (never pink), silver crescents, a white stone in front, a night-blue strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_rimewarden": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "white-silver chain mail of clear thick rings over deep blue cloth, light ice-blue plates with polished silver edges, a round ice stone in front, ice crystals at the corners, a deep blue strap with a silver buckle, white snowflakes; the sides the same light ice-blue plates as the front, no flat dark blue areas; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_cinderforge": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "overlapping dark iron plates with a few thin glowing orange cracks, copper edges and rivets, red-brown leather straps with copper buckles, a white-hot stone in front; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_greave_riftkeeper": [
+  "a fantasy armour's shin guard (a closed tube round the lower leg), seen alone, exactly this design",
+  "deep amethyst plates with a soft lighter centre, pale rose-silver bands with a clear silver shine, violet diamond crystals with light and dark facets, a dark plum strap with a silver buckle; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "gear_cuisse_rimewarden": [
+  "a fantasy armour's thigh guard (a closed tube round the thigh), seen alone, exactly this design",
+  "light ice-blue plates with polished white-silver edges, small light-blue ice teeth, white snowflakes and frost ferns, a deep blue strap with a silver buckle, a round ice stone in front; the sides the same light ice-blue plates as the front, no flat dark blue areas; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.25,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l1": [
+  "a small storm tower: one pointed standing stone in a wooden collar on a round stone base, exactly this shape",
+  "pale grey-lilac stone with clear flat faces, one big clear glowing violet lightning bolt carved into the front face and the same bolt on the back face, a few thin glowing violet veins running from it over the sides, warm brown planks with golden bands, sand-coloured base stones with fresh grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l1_frostfall": [
+  "a small storm tower in winter dress: one pointed standing stone in a wooden collar on a round stone base with snow, exactly this shape",
+  "pale blue-grey stone with clear flat faces and clean white snow caps, one big clear glowing violet lightning bolt carved into the front face and the same bolt on the back face, warm brown planks with golden bands, red and white candy canes, green fir twigs with red berries; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "tower_storm_l2": [
+  "a storm tower: a tall four-sided slate spire with a golden finial on a wooden and stone base, exactly this shape",
+  "deep violet slate panels with a soft lighter centre, one big clear glowing light-violet lightning bolt on each of the four panels, polished golden bands, warm brown wood panels, pale stone frames, sand-coloured base stones with fresh grass tufts; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_forest_mushrooms": [
+  "a group of forest toadstools on a mossy mound, exactly this design",
+  "one big bright red cap with round cream spots all the way round (the whole cap the same red, no orange or white patches), cream gills and stems, two small magenta caps, fresh green moss mound with brown earth; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_forest_outcrop": [
+  "a group of round grey forest rocks with moss and one thick brown root, exactly this design",
+  "cool grey stone with clear flat faces and a few darker cracks, fresh green moss caps with clear leafy edges, a warm brown root with bark lines, small green ferns; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 180
+  }
+ ],
+ "map_magma_brazier": [
+  "a square stone fire bowl of a lava forge with coals and a flame, exactly this design",
+  "dark basalt blocks in grey-brown with clear flat faces, iron bands with copper diamond studs, thin glowing orange joints between the stones, glowing orange coals, a yellow-orange flame; the stone clearly dark and grey-brown, never plain red; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "map_cave_crystals_b": [
+  "a cluster of big cave crystals on a rock foot, exactly this design",
+  "light blue and violet crystals, every crystal with clear flat facets, one light facet, one middle and one dark, a thin bright edge between them, a dark blue-violet rock foot with small crystal chips; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 18,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "enemy_goblin_rigged": [
+  "a grinning green goblin in a brown leather vest, seen alone, exactly this creature and this face",
+  "fresh green skin with soft darker shading, lighter inner ears, dark brown tuft of hair, brown leather vest with stitched seams, brown belt with a golden buckle, brown wrist straps and boots; on the back: the vest with a stitched middle seam, two leather patches, the belt going round, shoulder blades softly shaded; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "enemy_imp_rigged": [
+  "a cheeky little red fire imp with horns, small wings and a tail, seen alone, exactly this creature and this face",
+  "warm red skin with softly darker back and arms, orange glowing belly cracks only on the front, dark maroon horns and claws with light tips, wings with darker bones and lighter orange skin, a row of small darker spots down the back, a dark tail tip; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "enemy_shade_rigged": [
+  "a small floating ghost in a torn violet hooded cloak with glowing eyes, seen alone, exactly this creature",
+  "violet cloth with clear painted folds, darker violet in the folds and at the torn lower edges, a lighter violet hem, the inside of the hood nearly black, two white-violet eyes, a golden clasp; the inside of every hole in the cloth very dark violet, never white or grey; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "boss_molten_golem_rigged": [
+  "a huge golem of dark volcanic rock with glowing lava between the plates, seen alone, exactly this creature and this face",
+  "dark plum-brown basalt plates with clear flat faces and one crisp light edge, glowing lava in the gaps from deep orange to yellow in the middle, fists glowing hot; on the back: the same clear rock plates with lava gaps; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "boss_shadow_queen_rigged": [
+  "a proud shadow queen in a long violet gown with a high collar and a crown, seen alone, exactly this figure and this face",
+  "deep violet gown with clear long folds, lighter lilac trim lines, pale lilac skin, dark violet hair with soft strands, a crystal crown in violet; on the back: long hair in clear strands, a cape with folds and a lilac trim, the hem fading into light lilac smoke; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
+ ],
+ "guard_post_guard": [
+  "a young town guard with a round helmet, a spear and a round wooden shield, seen alone, exactly this figure and this face",
+  "brown-grey steel helmet with a golden brim and rivets, red tunic with a white castle tower and white trim, grey chain mail sleeves, brown belt and boots with straps, a wooden spear with a steel tip, one oval wooden shield with a golden rim, rivets and boss, its inner side plain brown wood with a leather strap; hands with clearly separated fingers; on the back: the tunic with a middle seam, belt going round; every edge with one crisp highlight and a soft shadow under it, broad calm surfaces, the two sides and the back painted as carefully as the front, no blurry patches, no smears",
+  {
+   "elev": 12,
+   "span": 1.2,
+   "az0": 0
+  }
  ]
 }

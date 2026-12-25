@@ -1220,6 +1220,10 @@ local function giveArmor(player, character)
 			return chest and AmuletCords[chest.key] and chest.at(p) or torso.CFrame * (p * torso.Size)
 		end
 		local mount = torso.CFrame.Rotation + at(cord.hang)
+		if cord.foot and chest and AmuletCords[chest.key] then
+			-- (2026-12-25) the pendant lies on the chest: it leans the way the armour falls back under it
+			mount = CFrame.fromMatrix(at(cord.hang), torso.CFrame.RightVector, (at(cord.hang) - at(cord.foot)).Unit)
+		end
 		-- (2026-12-17) the set's own Tripo amulet on a short cord; the blocks below for a set without one
 		local meshed = attachGear(character, torso, "gear_amulet", nil, 1, "Y", amulet.Color, amulet,
 			{ amulet = true, name = "HeroAmulet", unit = unit, mount = mount })
@@ -1315,7 +1319,7 @@ local function giveWeapon(player, character)
 	-- (Lemp 2026-12-24) the bow's wooden handle in the fist, not the middle of its box, which is the air between the wood
 	-- and the string: how far the handle stands from the middle in studs, measured on each set's model
 	-- (turned so the string is on the archer's side: it hung to the left, the bow flat to the enemy in every shot)
-	bowGrip *= CFrame.Angles(0, math.pi / 2, 0) * CFrame.new(-(skin.PaintTint and BOW_HANDLE[skin.Id] or 0.32), 0, 0)
+	bowGrip *= CFrame.Angles(0, math.pi / 2, 0) * CFrame.new(-(skin.PaintTint and BOW_HANDLE[skin.Id] or 0.18), 0, 0)
 	local headScale = head and head.Size.Y / 1.2 or 1
 	local function hat(model, height, lift)
 		if not helmetWorn and head then

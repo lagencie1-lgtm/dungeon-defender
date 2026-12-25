@@ -11,7 +11,7 @@ import redo_trials as R  # noqa: E402
 
 A = argparse.ArgumentParser(); A.add_argument("log"); A.add_argument("set"); A.add_argument("out")
 A.add_argument("--views", default="front,back,right,feet,knees,chest"); A.add_argument("--hide", default=""); A.add_argument("--poke", default="")
-A.add_argument("--use", nargs="*", default=[]); A.add_argument("--old", action="store_true"); A.add_argument("--legs", default=""); A.add_argument("--shoe", type=float, default=0); A.add_argument("--w", type=int, default=700)
+A.add_argument("--use", nargs="*", action="extend", default=[]); A.add_argument("--old", action="store_true"); A.add_argument("--legs", default=""); A.add_argument("--shoe", type=float, default=0); A.add_argument("--w", type=int, default=700)
 a = A.parse_args()
 use = {u.split("=")[0]: u.split("=")[1:] for u in a.use}
 GLOW = {"Brambleguard": (.62, .85, .3), "Cinderforge": (1, .5, .15), "Hearthwatch": (1, .75, .25), "Lanternwood": (1, .85, .45), "Moonstone": (.85, .92, 1), "Riftkeeper": (.65, .3, 1), "Rimewarden": (.45, .85, 1), "Suncrest": (1, .85, .3)}
